@@ -30,6 +30,11 @@
       padding: 0;
     }
 
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
     body {
       background-color: var(--bg-linen);
       color: var(--ink-main);
@@ -137,7 +142,7 @@
 
     .cards {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 20px;
     }
 
@@ -218,7 +223,7 @@
 
     .spec-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px 14px;
       background: var(--bg-linen);
       padding: 14px;
