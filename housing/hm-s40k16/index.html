@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>条件適合 賃貸物件比較シート（40㎡以上・駅徒歩5分・日当たり・駐輪場）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-linen: #FAF8F5;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F4EFE6;
+      --brand-green: #1B3B2B;
+      --brand-green-soft: #264F3B;
+      --accent-brass: #B88E3E;
+      --accent-brass-light: #F7F1E3;
+      --ink-main: #0F172A;
+      --ink-sub: #475569;
+      --border-warm: #E5DEC9;
+      --tag-ok-bg: #EBF5EE;
+      --tag-ok-fg: #1B4D30;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-linen);
+      color: var(--ink-main);
+      font-family: 'Noto Sans JP', sans-serif;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 56px;
+    }
+
+    .hero {
+      background-color: var(--brand-green);
+      color: #F8FAFC;
+      padding: 36px 20px 30px;
+      border-bottom: 3px solid var(--accent-brass);
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      color: #DFC48C;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(20px, 4.8vw, 28px);
+      line-height: 1.45;
+      margin-bottom: 14px;
+    }
+
+    .criteria-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .criteria-chip {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(223, 196, 140, 0.4);
+      color: #F8FAFC;
+      font-size: 12px;
+      padding: 4px 11px;
+      border-radius: 4px;
+    }
+
+    .main-wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 24px 16px 0;
+    }
+
+    .insight-box {
+      background: var(--bg-subtle);
+      border-left: 4px solid var(--accent-brass);
+      padding: 16px 18px;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 24px;
+      font-size: 14px;
+      color: var(--ink-main);
+    }
+
+    .insight-box strong {
+      color: var(--brand-green);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .filter-btn {
+      min-height: 44px;
+      padding: 8px 16px;
+      border: 1px solid var(--border-warm);
+      background: var(--bg-card);
+      color: var(--ink-main);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.18s, color 0.18s, border-color 0.18s;
+    }
+
+    .filter-btn.active {
+      background: var(--brand-green);
+      color: #FFFFFF;
+      border-color: var(--brand-green);
+    }
+
+    .count-note {
+      font-size: 13px;
+      color: var(--ink-sub);
+      margin-bottom: 16px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-warm);
+      border-radius: 10px;
+      padding: 22px 20px;
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+    }
+
+    .card.featured {
+      border-top: 4px solid var(--brand-green);
+    }
+
+    .card-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 4px;
+    }
+
+    .badge-zone {
+      background: var(--brand-green);
+      color: #FFFFFF;
+    }
+
+    .badge-total-ok {
+      background: var(--accent-brass-light);
+      color: #7C5816;
+      border: 1px solid #DFC48C;
+    }
+
+    .badge-sun {
+      background: var(--tag-ok-bg);
+      color: var(--tag-ok-fg);
+    }
+
+    .card-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 19px;
+      color: var(--ink-main);
+      line-height: 1.4;
+    }
+
+    .price-block {
+      text-align: right;
+    }
+
+    .price-main {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--brand-green);
+      line-height: 1.2;
+    }
+
+    .price-sub {
+      font-size: 12px;
+      color: var(--ink-sub);
+      margin-top: 2px;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px 14px;
+      background: var(--bg-linen);
+      padding: 14px;
+      border-radius: 8px;
+      margin: 14px 0;
+      font-size: 13px;
+    }
+
+    .spec-item span {
+      display: block;
+      font-size: 11px;
+      color: var(--ink-sub);
+    }
+
+    .spec-item strong {
+      font-weight: 700;
+      color: var(--ink-main);
+    }
+
+    .card-desc {
+      font-size: 14px;
+      color: var(--ink-main);
+      margin-bottom: 16px;
+    }
+
+    .check-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .check-pill {
+      font-size: 12px;
+      background: #F1F5F9;
+      color: #1E293B;
+      padding: 3px 9px;
+      border-radius: 4px;
+    }
+
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 46px;
+      background: var(--brand-green);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      border-radius: 6px;
+      transition: background 0.18s;
+    }
+
+    .btn-link:hover {
+      background: var(--brand-green-soft);
+    }
+
+    @media (min-width: 680px) {
+      .spec-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .btn-link {
+        width: auto;
+        padding: 0 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="container">
+      <div class="eyebrow">2026.12.04 実在募集データ厳選</div>
+      <h1>40㎡以上・駅徒歩5分・16万円以下・日当たり＆駐輪場つき賃貸リスト</h1>
+      <div class="criteria-bar">
+        <span class="criteria-chip">駅徒歩5分以内</span>
+        <span class="criteria-chip">中目黒まで40分以内</span>
+        <span class="criteria-chip">16万円以下</span>
+        <span class="criteria-chip">専有40㎡以上</span>
+        <span class="criteria-chip">バス・トイレ別</span>
+        <span class="criteria-chip">ベランダあり</span>
+        <span class="criteria-chip">南向き・2面採光</span>
+        <span class="criteria-chip">自転車置き場あり</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <div class="insight-box">
+      <strong>エリア相場のポイント：</strong>仲御徒町駅・秋葉原駅の改札徒歩5分圏は40㎡超だと18万〜24万円が中心のため、<strong>すぐ隣の上野御徒町・新御徒町・浅草橋（秋葉原徒歩8分）</strong>と、日比谷線直通の<strong>中央区（小伝馬町・八丁堀・東日本橋）・港区（白金高輪・泉岳寺）</strong>が全条件を満たす狙い目です。管理費込み16万円以下の5件と、本体賃料16万円以下の4件に分けて掲載しています。
+    </div>
+
+    <div class="filter-group" role="tablist" aria-label="エリア絞り込み">
+      <button class="filter-btn active" data-filter="all">すべて表示（9件）</button>
+      <button class="filter-btn" data-filter="total16">管理費込み16万以下（5件）</button>
+      <button class="filter-btn" data-filter="akiba">仲御徒町〜秋葉原圏（5件）</button>
+      <button class="filter-btn" data-filter="chuo">中央区（3件）</button>
+      <button class="filter-btn" data-filter="minato">港区（1件）</button>
+    </div>
+
+    <p class="count-note" id="countNote">全9件を表示中（すべて個別募集ページで駐輪場・バルコニー・バストイレ別・採光を実確認済）</p>
+
+    <div class="cards" id="cardList">
+
+      <!-- 1 -->
+      <article class="card featured" data-tags="akiba total16">
+        <div class="card-top">
+          <div>
+            <div class="badges">
+              <span class="badge badge-zone">仲御徒町〜秋葉原圏</span>
+              <span class="badge badge-total-ok">管理費込 14.0万円</span>
+              <span class="badge badge-sun">南西向き・角部屋</span>
+            </div>
+            <h2 class="card-title">アーバンステージ上野 2階</h2>
+          </div>
+          <div class="price-block">
+            <div class="price-main">13.3万円</div>
+            <div class="price-sub">管理費 7,000円（総額14.0万円）</div>
+          </div>
+        </div>
+        <div class="spec-grid">
+          <div class="spec-item"><span>最寄駅</span><strong>上野駅 歩3分 / 上野御徒町 歩4分</strong></div>
+          <div class="spec-item"><span>中目黒駅まで</span><strong>約33分（日比谷線直通）</strong></div>
+          <div class="spec-item"><span>広さ・間取り</span><strong>40.21㎡・1LDK</strong></div>
+          <div class="spec-item"><span>築年・構造</span><strong>2001年築・SRC造10階建</strong></div>
+        </div>
+        <p class="card-desc">管理費込み14.0万円で40㎡超・SRC造・角住戸という高コスパ物件。日比谷線の上野駅・仲御徒町駅が生活圏で、秋葉原へも自転車ですぐの好立地です。</p>
+        <div class="check-row">
+          <span class="check-pill">南西向き</span>
+          <span class="check-pill">バルコニー</span>
+          <span class="check-pill">バス・トイレ別</span>
+          <span class="check-pill">独立洗面台</span>
+          <span class="check-pill">駐輪場（月1,100円）</span>
+          <span class="check-pill">オートロック・宅配BOX</span>
+        </div>
+        <a class="btn-link" href="https://suumo.jp/chintai/jnc_000111524599/" target="_blank" rel="noopener noreferrer">SUUMOで募集詳細を見る</a>
+      </article>
+
+      <!-- 2 -->
+      <article class="card featured" data-tags="akiba total16">
+        <div class="card-top">
+          <div>
+            <div class="badges">
+              <span class="badge badge-zone">仲御徒町〜秋葉原圏</span>
+              <span class="badge badge-total-ok">管理費込 15.8万円</span>
+              <span class="badge badge-sun">南向き・角部屋</span>
+            </div>
+            <h2 class="card-title">Popolare（ポポラーレ）浅草橋 4階</h2>
+          </div>
+          <div class="price-block">
+            <div class="price-main">15.0万円</div>
+            <div class="price-sub">管理費 8,000円（総額15.8万円）</div>
+          </div>
+        </div>
+        <div class="spec-grid">
+          <div class="spec-item"><span>最寄駅</span><strong>浅草橋駅 歩5分（秋葉原駅 歩8分）</strong></div>
+          <div class="spec-item"><span>中目黒駅まで</span><strong>約30分（秋葉原から日比谷線直通）</strong></div>
+          <div class="spec-item"><span>広さ・間取り</span><strong>43.03㎡・1LDK</strong></div>
+          <div class="spec-item"><span>築年・構造</span><strong>2004年築・SRC造10階建</strong></div>
+        </div>
+        <p class="card-desc">秋葉原駅まで徒歩8分・自転車3分圏。43㎡のゆとりある南向き角部屋で、ネット100M無料・追焚機能・駐輪場（1世帯1台）まで揃って総額15.8万円に収まります。</p>
+        <div class="check-row">
+          <span class="check-pill">南向き</span>
+          <span class="check-pill">バルコニー</span>
+          <span class="check-pill">バス・トイレ別</span>
+          <span class="check-pill">独立洗面台・追焚</span>
+          <span class="check-pill">駐輪場あり（1台）</span>
+          <span class="check-pill">ネット無料</span>
+        </div>
+        <a class="btn-link" href="https://suumo.jp/chintai/jnc_000111023897/" target="_blank" rel="noopener noreferrer">SUUMOで募集詳細を見る</a>
+      </article>
+
+      <!-- 3 -->
+      <article class="card featured" data-tags="akiba total16">
+        <div class="card-top">
+          <div>
+            <div class="badges">
+              <span class="badge badge-zone">仲御徒町〜秋葉原圏</span>
+              <span class="badge badge-total-ok">管理費込 16.0万円</span>
+              <span class="badge badge-sun">全室南向き・2面採光</span>
+            </div>
+            <h2 class="card-title">ファインアドレス新御徒町 4階</h2>
+          </div>
+          <div class="price-block">
+            <div class="price-main">16.0万円</div>
+            <div class="price-sub">管理費 0円（総額16.0万円）</div>
+          </div>
+        </div>
+        <div class="spec-grid">
+          <div class="spec-item"><span>最寄駅</span><strong>新御徒町駅 歩5分</strong></div>
+          <div class="spec-item"><span>中目黒駅まで</span><strong>約34分（日比谷線乗継）</strong></div>
+          <div class="spec-item"><span>広さ・間取り</span><strong>40.79㎡・1LDK</strong></div>
+          <div class="spec-item"><span>築年・構造</span><strong>2007年築・RC造14階建</strong></div>
+        </div>
+        <p class="card-desc">管理費0円で総額16.0万円ぴったり。全室南向きの2面採光・対面システムキッチン・浴室乾燥・追焚完備で、仲御徒町・秋葉原エリアへ自転車5分で移動できます。</p>
+        <div class="check-row">
+          <span class="check-pill">全室南向き</span>
+          <span class="check-pill">バルコニー</span>
+          <span class="check-pill">バス・トイレ別</span>
+          <span class="check-pill">独立洗面・浴室乾燥</span>
+          <span class="check-pill">駐輪場あり</span>
+          <span class="check-pill">オートロック</span>
+        </div>
+        <a class="btn-link" href="https://suumo.jp/chintai/jnc_000110816977/" target="_blank" rel="noopener noreferrer">SUUMOで募集詳細を見る</a>
+      </article>
+
+      <!-- 4 -->
+      <article class="card featured" data-tags="minato total16">
+        <div class="card-top">
+          <div>
+            <div class="badges">
+              <span class="badge badge-zone">港区</span>
+              <span class="badge badge-total-ok">管理費込 16.0万円・敷礼0</span>
+              <span class="badge badge-sun">南東向き・角部屋</span>
+            </div>
+            <h2 class="card-title">Hill top高輪（ヒルトップタカナワ）2階</h2>
+          </div>
+          <div class="price-block">
+            <div class="price-main">15.5万円</div>
+            <div class="price-sub">管理費 5,000円（総額16.0万円）</div>
+          </div>
+        </div>
+        <div class="spec-grid">
+          <div class="spec-item"><span>最寄駅</span><strong>泉岳寺駅 歩4分 / 白金高輪駅 歩5分</strong></div>
+          <div class="spec-item"><span>中目黒駅まで</span><strong>約17分（目黒・恵比寿経由）</strong></div>
+          <div class="spec-item"><span>広さ・間取り</span><strong>45.50㎡・1LDK</strong></div>
+          <div class="spec-item"><span>築年・構造</span><strong>1972年築・RC造7階建</strong></div>
+        </div>
+        <p class="card-desc">港区高輪1丁目アドレスで45.5㎡・総額16.0万円・敷金礼金ゼロ（※契約時メンテ費1ヶ月有）。南東向き角部屋で明るく、駐輪場・バイク置場・事務所相談まで揃う希少物件です。</p>
+        <div class="check-row">
+          <span class="check-pill">南東向き</span>
+          <span class="check-pill">バルコニー</span>
+          <span class="check-pill">バス・トイレ別</span>
+          <span class="check-pill">独立洗面台</span>
+          <span class="check-pill">駐輪場・バイク置場</span>
+          <span class="check-pill">事務所・ペット相談可</span>
+        </div>
+        <a class="btn-link" href="https://suumo.jp/chintai/jnc_000110906120/" target="_blank" rel="noopener noreferrer">SUUMOで募集詳細を見る</a>
+      </article>
+
+      <!-- 5 -->
+      <article class="card" data-tags="akiba total16">
+        <div class="card-top">
+          <div>
+            <div class="badges">
+              <span class="badge badge-zone">仲御徒町〜秋葉原圏</span>
+              <span class="badge badge-total-ok">管理費込 13.2万円</span>
+              <span class="badge badge-sun">南向き・2面採光</span>
+            </div>
+            <h2 class="card-title">アローマ東上野 6階</h2>
+          </div>
+          <div class="price-block">
+            <div class="price-main">12.2万円</div>
+            <div class="price-sub">管理費 1.0万円（総額13.2万円）</div>
+          </div>
+        </div>
+        <div class="spec-grid">
+          <div class="spec-item"><span>最寄駅</span><strong>新御徒町駅 歩4分 / 稲荷町駅 歩4分</strong></div>
+          <div class="spec-item"><span>中目黒駅まで</span><strong>約33分（上野から日比谷線）</strong></div>
+          <div class="spec-item"><span>広さ・間取り</span><strong>40.48㎡・2DK</strong></div>
+          <div class="spec-item"><span>築年・構造</span><strong>1989年築・7階建の6階</strong></div>
+        </div>
+        <p class="card-desc">固定費を最小限に抑えたい場合の特選候補。7階建の6階・南向き・2面採光で日当たりと風通しが良く、40㎡超で総額13.2万円を実現できます。</p>
+        <div class="check-row">
+          <span class="check-pill">南向き・6階</span>
+          <span class="check-pill">バルコニー</span>
+          <span class="check-pill">バス・トイレ別</span>
+          <span class="check-pill">2面採光</span>
+          <span class="check-pill">駐輪場あり</span>
+        </div>
+        <a class="btn-link" href="https://suumo.jp/chintai/jnc_000109986479/" target="_blank" rel="noopener noreferrer">SUUMOで募集詳細を見る</a>
+      </article>
+
+      <!-- 6 -->
+      <article class="card" data-tags="chuo">
+        <div class="card-top">
+          <div>
+            <div class="badges">
+              <span class="badge badge-zone">中央区・日比谷線直結</span>
+              <span class="badge badge-sun">角住戸・2面採光</span>
+            </div>
+            <h2 class="card-title">日本橋ミスモ 3階</h2>
+          </div>
+          <div class="price-block">
+            <div class="price-main">15.7万円</div>
+            <div class="price-sub">＋管理費 1.2万円（本体16万以下）</div>
+          </div>
+        </div>
+        <div class="spec-grid">
+          <div class="spec-item"><span>最寄駅</span><strong>日比谷線 小伝馬町駅 歩3分 / 人形町 歩5分</strong></div>
+          <div class="spec-item"><span>中目黒駅まで</span><strong>約27分（日比谷線直通）</strong></div>
+          <div class="spec-item"><span>広さ・間取り</span><strong>40.24㎡・1SK</strong></div>
+          <div class="spec-item"><span>築年・構造</span><strong>2006年築・SRC造12階建</strong></div>
+        </div>
+        <p class="card-desc">秋葉原駅のすぐ隣駅（小伝馬町徒歩3分）かつ人形町も徒歩5分の中央区日本橋エリア。中目黒まで日比谷線1本27分で、設備グレードの高い分譲仕様マンションです。</p>
+        <div class="check-row">
+          <span class="check-pill">2面採光・角部屋</span>
+          <span class="check-pill">バルコニー</span>
+          <span class="check-pill">バス・トイレ別</span>
+          <span class="check-pill">独立洗面・追焚・浴室乾燥</span>
+          <span class="check-pill">駐輪場あり</span>
+        </div>
+        <a class="btn-link" href="https://suumo.jp/chintai/jnc_000111340624/" target="_blank" rel="noopener noreferrer">SUUMOで募集詳細を見る</a>
+      </article>
+
+      <!-- 7 -->
+      <article class="card" data-tags="chuo">
+        <div class="card-top">
+          <div>
+            <div class="badges">
+              <span class="badge badge-zone">中央区・日比谷線直結</span>
+              <span class="badge badge-sun">角住戸・2面採光・礼金0</span>
+            </div>
+            <h2 class="card-title">アムス八丁堀I 4階</h2>
+          </div>
+          <div class="price-block">
+            <div class="price-main">16.0万円</div>
+            <div class="price-sub">＋管理費 7,000円（礼金0・FR1ヶ月）</div>
+          </div>
+        </div>
+        <div class="spec-grid">
+          <div class="spec-item"><span>最寄駅</span><strong>日比谷線・JR 八丁堀駅 歩5分</strong></div>
+          <div class="spec-item"><span>中目黒駅まで</span><strong>約21分（日比谷線直通）</strong></div>
+          <div class="spec-item"><span>広さ・間取り</span><strong>42.15㎡・1LDK＋WIC</strong></div>
+          <div class="spec-item"><span>築年・構造</span><strong>2004年築・RC造12階建</strong></div>
+        </div>
+        <p class="card-desc">中目黒まで日比谷線直通21分。隅田川テラスに近い中央区新川の落ち着いた環境で、礼金ゼロ＋フリーレント1ヶ月相談可のため初期費用も大きく抑えられます。</p>
+        <div class="check-row">
+          <span class="check-pill">2面採光・角部屋</span>
+          <span class="check-pill">バルコニー</span>
+          <span class="check-pill">バス・トイレ別</span>
+          <span class="check-pill">独立洗面・WIC</span>
+          <span class="check-pill">駐輪場・バイク置場</span>
+        </div>
+        <a class="btn-link" href="https://suumo.jp/chintai/jnc_000111340605/" target="_blank" rel="noopener noreferrer">SUUMOで募集詳細を見る</a>
+      </article>
+
+      <!-- 8 -->
+      <article class="card" data-tags="chuo">
+        <div class="card-top">
+          <div>
+            <div class="badges">
+              <span class="badge badge-zone">中央区</span>
+              <span class="badge badge-sun">7階・南東角・全室南向き</span>
+            </div>
+            <h2 class="card-title">グランドコーポ東日本橋 7階</h2>
+          </div>
+          <div class="price-block">
+            <div class="price-main">16.0万円</div>
+            <div class="price-sub">＋管理費 1.0万円（本体16万以下）</div>
+          </div>
+        </div>
+        <div class="spec-grid">
+          <div class="spec-item"><span>最寄駅</span><strong>東日本橋駅 歩3分 / 馬喰横山駅 歩3分</strong></div>
+          <div class="spec-item"><span>中目黒駅まで</span><strong>約28分（日比谷線乗継）</strong></div>
+          <div class="spec-item"><span>広さ・間取り</span><strong>40.62㎡・大型ワンルーム</strong></div>
+          <div class="spec-item"><span>築年・構造</span><strong>2002年築・SRC造10階建</strong></div>
+        </div>
+        <p class="card-desc">日当たり重視なら特におすすめの7階・東南角部屋（南面バルコニー・陽当り良好明記）。秋葉原エリアへも自転車6〜7分で、隅田川沿いの散歩も楽しめます。</p>
+        <div class="check-row">
+          <span class="check-pill">南東角・南面バルコニー</span>
+          <span class="check-pill">陽当り良好</span>
+          <span class="check-pill">バス・トイレ別</span>
+          <span class="check-pill">独立洗面台</span>
+          <span class="check-pill">駐輪場あり</span>
+        </div>
+        <a class="btn-link" href="https://suumo.jp/chintai/jnc_000108948615/" target="_blank" rel="noopener noreferrer">SUUMOで募集詳細を見る</a>
+      </article>
+
+      <!-- 9 -->
+      <article class="card" data-tags="akiba">
+        <div class="card-top">
+          <div>
+            <div class="badges">
+              <span class="badge badge-zone">仲御徒町〜秋葉原圏</span>
+              <span class="badge badge-sun">9階高層・南向き・築13年</span>
+            </div>
+            <h2 class="card-title">ルッソアグランデ 9階</h2>
+          </div>
+          <div class="price-block">
+            <div class="price-main">16.0万円</div>
+            <div class="price-sub">＋管理費 1.3万円（本体16万以下）</div>
+          </div>
+        </div>
+        <div class="spec-grid">
+          <div class="spec-item"><span>最寄駅</span><strong>新御徒町駅 歩5分（仲御徒町駅 歩9分）</strong></div>
+          <div class="spec-item"><span>中目黒駅まで</span><strong>約31〜34分（日比谷線利用）</strong></div>
+          <div class="spec-item"><span>広さ・間取り</span><strong>41.81㎡・1LDK</strong></div>
+          <div class="spec-item"><span>築年・構造</span><strong>2013年築（築13年）・10階建9階</strong></div>
+        </div>
+        <p class="card-desc">築浅と高層階の日当たりを優先したい方向け。10階建の9階・南向き・2面採光で遮るものが少なく、日比谷線の仲御徒町駅へも徒歩9分（自転車3分）です。</p>
+        <div class="check-row">
+          <span class="check-pill">9階・南向き</span>
+          <span class="check-pill">陽当り良好・2面採光</span>
+          <span class="check-pill">バルコニー</span>
+          <span class="check-pill">バス・トイレ別</span>
+          <span class="check-pill">駐輪場あり</span>
+        </div>
+        <a class="btn-link" href="https://suumo.jp/chintai/jnc_000111251849/" target="_blank" rel="noopener noreferrer">SUUMOで募集詳細を見る</a>
+      </article>
+
+    </div>
+  </main>
+
+  <script>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.card');
+    const countNote = document.getElementById('countNote');
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.filter;
+        let visible = 0;
+        cards.forEach(card => {
+          const tags = card.dataset.tags.split(' ');
+          if (f === 'all' || tags.includes(f)) {
+            card.style.display = '';
+            visible++;
+          } else {
+            card.style.display = 'none';
+          }
+        });
+        countNote.textContent = `${visible}件を表示中（すべて個別募集ページで駐輪場・バルコニー・バストイレ別・採光を実確認済）`;
+      });
+    });
+  </script>
+</body>
+</html>
