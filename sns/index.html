@@ -447,9 +447,11 @@
 
       function resolveNextPath(role, tab) {
         const isStudio = tab === 'studio';
-        if (role === 'personal') return isStudio ? '/personal/studio' : '/personal';
-        if (role === 'world-anatomy') return isStudio ? '/world-anatomy/studio' : '/world-anatomy';
-        return isStudio ? '/work/studio' : '/work';
+        const rawHash = String(window.location.hash || '').trim();
+        const safeHash = /^#(?:item|published)=[a-zA-Z0-9_-]{1,64}$/.test(rawHash) ? rawHash : '';
+        if (role === 'personal') return (isStudio ? '/personal/studio' : '/personal') + safeHash;
+        if (role === 'world-anatomy') return (isStudio ? '/world-anatomy/studio' : '/world-anatomy') + safeHash;
+        return (isStudio ? '/work/studio' : '/work') + safeHash;
       }
 
       function applyRole(role) {
