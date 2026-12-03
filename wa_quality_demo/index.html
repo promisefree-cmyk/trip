@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>WORLD ANATOMY｜クレジット上位版 比較試写室</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --card: #131923;
+      --border: rgba(255, 255, 255, 0.10);
+      --gold: #f5b942;
+      --cyan: #58c7f3;
+      --text: #eef3f9;
+      --muted: #9aa7b8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px 14px 44px;
+      background: radial-gradient(circle at top, #151e2e 0%, var(--bg) 55%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      line-height: 1.55;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 18px; }
+    .eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      border: 1px solid rgba(245, 185, 66, 0.4);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 { margin: 0 0 6px; font-size: clamp(20px, 4.6vw, 30px); font-weight: 800; }
+    .sub { margin: 0; color: var(--muted); font-size: 13px; }
+    .sync-bar { display: flex; justify-content: center; gap: 10px; margin: 16px 0 20px; flex-wrap: wrap; }
+    button.sync-btn {
+      background: linear-gradient(135deg, #f5b942, #e09124);
+      color: #11151d;
+      border: none;
+      border-radius: 999px;
+      padding: 11px 22px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(245, 185, 66, 0.28);
+    }
+    button.ghost-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 11px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+    }
+    .card.featured {
+      border-color: rgba(245, 185, 66, 0.55);
+      box-shadow: 0 14px 40px rgba(245, 185, 66, 0.14);
+    }
+    .card-head {
+      padding: 14px 16px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .badge.new { background: rgba(245, 185, 66, 0.18); color: var(--gold); border: 1px solid rgba(245, 185, 66, 0.5); }
+    .badge.old { background: rgba(255, 255, 255, 0.08); color: var(--muted); border: 1px solid var(--border); }
+    .title { font-size: 16px; font-weight: 800; margin: 4px 16px 10px; }
+    video {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      display: block;
+      background: #000;
+    }
+    .notes {
+      padding: 12px 16px 16px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .notes ul { margin: 6px 0 0; padding-left: 18px; }
+    .notes li { margin-bottom: 4px; }
+    .notes strong { color: var(--text); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="eyebrow">WORLD ANATOMY QUALITY CHECK</div>
+      <h1>クレジット上位版 vs いままでの0クレジット版</h1>
+      <p class="sub">まったく同じシーン指示「氷点下の凍った車ガラスに熱湯」で比べた実写比較です（8秒・音あり）</p>
+    </header>
+
+    <div class="sync-bar">
+      <button class="sync-btn" onclick="syncPlay()">▶ 両方を最初から同時再生</button>
+      <button class="ghost-btn" onclick="syncPause()">⏸ 一時停止</button>
+    </div>
+
+    <div class="grid">
+      <section class="card featured">
+        <div class="card-head">
+          <span class="badge new">★ NEW：付属クレジット版（24消費）</span>
+          <span style="font-size:12px;color:#f5b942;font-weight:700;">Omni 1.2 Flash / 追加料金0円</span>
+        </div>
+        <div class="title">本物の霜の結晶 → 熱湯で溶け → その後にひび割れ</div>
+        <video id="vNew" src="./omni12_24cr.mp4" playsinline controls preload="metadata"></video>
+        <div class="notes">
+          <strong>進化したポイント</strong>
+          <ul>
+            <li>ガラス一面の<strong>繊細な霜の結晶</strong>とヤカンの映り込みが実写レベル</li>
+            <li>お湯が当たった円から<strong>じわっと氷が溶けて流れ落ちる</strong>物理が自然</li>
+            <li>お湯をかけた<strong>あとに</strong>シャープな亀裂が走る（時間順が破綻しない）</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <span class="badge old">今まで：0クレジット版</span>
+          <span style="font-size:12px;color:#9aa7b8;">Veo 3.1 Lite 低優先</span>
+        </div>
+        <div class="title">これまでの通常設定（クレジット消費なし）</div>
+        <video id="vOld" src="./veo31_0cr.mp4" playsinline controls preload="metadata"></video>
+        <div class="notes">
+          <strong>いままでの気になる点</strong>
+          <ul>
+            <li>お湯が当たる前からすでにガラスが割れている</li>
+            <li>ヤカンや雪の質感がややCGっぽく、水の流れも単調</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+  </div>
+  <script>
+    const vNew = document.getElementById('vNew');
+    const vOld = document.getElementById('vOld');
+    function syncPlay() {
+      vNew.currentTime = 0;
+      vOld.currentTime = 0;
+      vNew.muted = false;
+      vOld.muted = true; // 音が混ざらないよう上位版のみ音声ON
+      vNew.play().catch(() => {});
+      vOld.play().catch(() => {});
+    }
+    function syncPause() {
+      vNew.pause();
+      vOld.pause();
+    }
+  </script>
+</body>
+</html>
