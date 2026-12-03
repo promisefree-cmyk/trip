@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>ドッツ（dots）向け 動画制作パーフェクト指示書</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FAF8F5; --surface: #FFFFFF; --ink: #022441;
+    --accent: #1B4332; --gold: #C89B3C; --border: #DCE4EE; --muted: #526377;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "Noto Sans JP", -apple-system, sans-serif; line-height: 1.75;
+  }
+  header {
+    background: var(--ink); color: #FFFFFF; padding: 30px 20px;
+    border-bottom: 4px solid var(--gold);
+  }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 18px; }
+  .badge {
+    display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.08em;
+    color: #F3D37A; border: 1px solid rgba(243,211,122,0.45);
+    padding: 4px 12px; border-radius: 999px; margin-bottom: 10px;
+  }
+  h1 { margin: 0 0 8px; font-size: clamp(22px, 4vw, 30px); font-weight: 800; line-height: 1.3; }
+  .lead { margin: 0; font-size: 14px; color: #D7E3F0; }
+  main { padding: 28px 0 64px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+    padding: 24px; margin-bottom: 24px; box-shadow: 0 8px 24px rgba(2,36,65,0.05);
+  }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+  h2 { margin: 0; font-size: 19px; font-weight: 800; }
+  .copy-btn {
+    min-height: 46px; padding: 0 20px; border-radius: 12px; border: none;
+    background: var(--accent); color: #FFFFFF; font-size: 15px; font-weight: 800; cursor: pointer;
+  }
+  .copy-btn:hover { background: var(--ink); }
+  pre {
+    margin: 0; padding: 18px; border-radius: 14px; background: #0E1F30; color: #EAF2FA;
+    font-family: "Noto Sans JP", monospace; font-size: 13.5px; line-height: 1.75;
+    white-space: pre-wrap; word-break: break-word;
+  }
+  .tips {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px;
+  }
+  .tip {
+    background: #F4F7FB; border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px;
+  }
+  .tip strong { display: block; font-size: 14px; margin-bottom: 4px; color: var(--ink); }
+  .tip p { margin: 0; font-size: 13px; color: var(--muted); }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .link-btn {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px;
+    border-radius: 10px; background: #F3F6FA; border: 1.5px solid var(--border);
+    color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 700;
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <span class="badge">DOTS AI PROMPT TEMPLATE</span>
+    <h1>ドッツ（dots）に同じ品質の動画を作らせる完全指示書</h1>
+    <p class="lead">下のテンプレートをコピーし、【1. 紹介する対象】の5行だけ書き換えてドッツへ渡すと、作画崩壊・口元の浮き・語尾のくどさを最初から防いで一発で仕上がります。</p>
+  </div>
+</header>
+<main class="wrap">
+  <div class="card">
+    <div class="bar">
+      <h2>そのまま使えるコピペ用プロンプト</h2>
+      <button class="copy-btn" onclick="copyText(this)">全文をコピーする</button>
+    </div>
+    <pre id="dots-prompt">あなたはプロの2Dアニメーション監督兼エンジニアです。
+以下の条件を100%守り、作画崩壊ゼロ・口元の違和感ゼロの「Instagramリール用 縦動画（1080×1920・9:16）」を制作してください。
+
+【1. 紹介する対象（ここを書き換えて使用）】
+・院名／ブランド名：（例：ACカイロプラクティック ／ レゾナンスカイロプラクティック代々木公園）
+・公式ホームページURL：（例：https://www.ac-chiro.com/）
+・マスコットキャラ：（添付画像あり、または特徴・体型「少しふっくらお腹の白い柴犬」等を指定）
+・特に伝えたい特徴：（アクセス、専門資格、施術の特徴、医療連携・実績、スタッフ、営業時間など）
+・最後の締めの言葉：（例：「〇〇で身体を整えよう！」＋「プロフィールのリンク／公式LINEから予約案内」）
+
+【2. 情報と表現の絶対ルール】
+・必ず指定の公式ホームページを実際に読み込み、書かれている事実のみを使うこと（階数・営業時間・実績・スタッフ名などの推測や捏造は厳禁）。
+・カイロプラクティックや整体の紹介では、医療行為と誤解される言葉（「治療」「治療院」「治す」「治る」）を使わず、「ケア」「整える」「サポート」など安全でやさしい日本語にすること。
+・難しい専門用語は避け、小学生でも一目でわかる自然な日本語にすること。
+
+【3. 制作手順（必ず2段階で進めること）】
+■ 第1段階：作画崩壊を防ぐキャラクター設計書を先に作る
+・いきなり動画にせず、まず「5方向三面図（正面・斜め前・真横・斜め後ろ・真後ろ）・表情8種・専用ポーズ6種・動かせるパーツ分解図」をベクター（SVG）で作成し、色コード・線幅・頭身・お腹の丸み・ロゴ位置（左胸のみ・背中はなし等）を完全固定すること。
+
+■ 第2段階：Instagram縦動画（1080×1920・24fps・約50〜60秒）を制作
+・口元の動きの絶対ルール（後付け感・浮き防止）：
+  閉じた口の上から丸い口を後から重ね貼りする表現は絶対禁止。
+  必ず「頭パーツのグループ内部」に口パーツを一体化して内蔵し、頭が揺れたり傾いたりしても口・鼻・ほっぺが1つに連動するようにすること。
+  音声の音量と母音に合わせて「閉じ・小開き・中開き・大開き・丸口」の5段階を完全に差し替えるアニメ式リップシンクにすること（1フレームの二重線や浮きも禁止）。
+・全身の自然な動き：
+  呼吸・まばたき・手や羽やしっぽの揺れ・頭のうなずきを、わずかな時間差（連動）と弾力をつけて滑らかに動かすこと。
+
+【4. 声・話し方・語尾のルール】
+・親しみやすく聞き取りやすい敬語とテンポ（約50〜60秒）にすること。
+・キャラ語尾（「ワン！」など）を入れる場合、毎文につけると耳障りになるため「大きなまとまりの終わりだけ（動画全体で合計2〜3回まで）」に絞ること。
+・BGMは音声を邪魔しない明るいアコースティック系を薄めに入れ、音量を聞きやすく整えること。
+
+【5. 画面レイアウトと字幕（Instagramセーフゾーン厳守）】
+・縦9:16（1080×1920）で、上段「動く図解カード」・中段「マスコット」・下段「大きな字幕」の3段に分け、文字とキャラの重なりを0pxにすること。
+・Instagramの右端ボタン列と下端キャプション欄に文字がかぶらない安全領域内に収めること。
+・字幕は黒い箱背景を使わず、極太の丸ゴシック体＋多層フチ取り（白リム＋濃色縁＋重要語のみ色変え）で、音なし視聴でも100%内容が伝わる大きさにすること。
+
+【6. 完了前の必須セルフ検品（これを合格してから提出）】
+① 音声を最初から最後まで聞き、読み間違い・途切れ・語尾の多すぎがないか確認する。
+② しゃべりながら頭が動く場面の「口元拡大・連続8コマ」を画像出力して目視し、浮きやズレが0pxであることを確認する。
+③ 完成動画から「1秒ごとの全フレーム静止画」を切り出して目視し、文字切れ・文字被り・作画崩れが0件であることを確認する。
+④ 動画（MP4）と、Instagram投稿用の説明文・ハッシュタグ案をセットで提出する。</pre>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-bottom:14px;">一発でプロ品質にする4つの急所</h2>
+    <div class="tips">
+      <div class="tip"><strong>1. 先に三面図を固定させる</strong><p>動画から始めさせず「まずベクター設計書」を指定することで作画崩壊をゼロにします。</p></div>
+      <div class="tip"><strong>2. 口元は「頭の中に一体化」</strong><p>「上から丸を貼るの禁止・5段階差し替え」と明記すると後付け感が完全に消えます。</p></div>
+      <div class="tip"><strong>3. 語尾の回数を数字で指定</strong><p>「まとまりの終わりだけ計2〜3回」と書くと、うるさくならず愛らしく整います。</p></div>
+      <div class="tip"><strong>4. 検品ゲートを義務付ける</strong><p>「口元連続8コマ＋1秒ごと全画面の目視検品」を指示に入れると崩れをAI自身が防ぎます。</p></div>
+    </div>
+    <div class="links">
+      <a class="link-btn" href="reel.html?v=3">ACくん紹介リール試写室へ</a>
+      <a class="link-btn" href="../resonance-reel/">レゾナンス代々木公園 試写室へ</a>
+    </div>
+  </div>
+</main>
+<script>
+function copyText(btn) {
+  navigator.clipboard.writeText(document.getElementById('dots-prompt').textContent).then(() => {
+    btn.textContent = 'コピーしました！';
+    setTimeout(() => btn.textContent = '全文をコピーする', 2000);
+  });
+}
+</script>
+</body>
+</html>
