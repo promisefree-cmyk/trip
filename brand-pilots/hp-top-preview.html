@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>公式HPトップ・ブランド紹介動画 設置プレビュー｜Rooton Chiropractic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --linen: #FAF8F4;
+  --linen-deep: #F1ECE1;
+  --obsidian: #111517;
+  --obsidian-card: #161C1E;
+  --forest: #1B3B2B;
+  --forest-dark: #10241A;
+  --gold: #C5A059;
+  --gold-bright: #E2C68A;
+  --ink: #18211C;
+  --muted: #4E5B54;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  background: var(--obsidian);
+  color: var(--ink);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+.serif { font-family: "Shippori Mincho", "Yu Mincho", serif; }
+.sp-br { display: none; }
+
+/* Preview switcher bar */
+.preview-bar {
+  position: sticky; top: 0; z-index: 60;
+  background: rgba(16, 36, 26, 0.97);
+  backdrop-filter: blur(8px);
+  color: #FAF8F4;
+  border-bottom: 2px solid var(--gold);
+  padding: 10px 16px;
+}
+.preview-bar-inner {
+  max-width: 1180px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 8px 12px;
+}
+.preview-tag { font-size: 12px; font-weight: 700; color: var(--gold-bright); letter-spacing: 0.06em; }
+.mode-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+.mode-btn {
+  cursor: pointer; border: 1px solid rgba(197,160,89,0.55); background: transparent;
+  color: #FAF8F4; border-radius: 999px; padding: 6px 14px; font-size: 12px; font-weight: 700;
+  transition: all 0.16s ease;
+}
+.mode-btn.active { background: var(--gold); color: #10241A; border-color: var(--gold); }
+
+/* Mock Rooton Header (faithful to live rootonchiro.com) */
+.rt-header {
+  background: rgba(250, 248, 244, 0.98);
+  border-bottom: 1px solid rgba(27, 59, 43, 0.10);
+  padding: 11px 20px;
+}
+.rt-header-inner {
+  max-width: 1180px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.rt-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--forest); }
+.rt-brand img { width: 40px; height: 40px; border-radius: 50%; object-fit: contain; }
+.rt-brand-txt { font-size: 11px; line-height: 1.38; font-weight: 700; color: var(--forest); }
+.rt-nav-cta {
+  background: var(--forest); color: #FAF8F4; text-decoration: none;
+  padding: 8px 18px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  white-space: nowrap;
+}
+
+/* HERO SECTION — Desktop faithful to rootonchiro.com */
+.v2-hero {
+  position: relative;
+  min-height: 600px;
+  display: flex; align-items: center;
+  overflow: hidden;
+  background: #181612;
+}
+.v2-hero-bg {
+  position: absolute; inset: 0;
+  background-image: url('assets/hp_hero_poster_desktop.jpg');
+  background-size: cover; background-position: center right;
+}
+.v2-hero-bg-video {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: right center;
+  display: none;
+}
+body.mode-b .v2-hero-bg { opacity: 0; }
+body.mode-b .v2-hero-bg-video { display: block; opacity: 1; }
+.v2-hero-scrim {
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(250,247,240,0.88) 0%, rgba(250,247,240,0.72) 42%, rgba(250,247,240,0.06) 62%, rgba(250,247,240,0.0) 100%);
+}
+body.mode-b .v2-hero-scrim {
+  background: linear-gradient(90deg, rgba(11,16,14,0.97) 0%, rgba(11,16,14,0.94) 46%, rgba(11,16,14,0.30) 64%, rgba(11,16,14,0.05) 100%);
+}
+.v2-hero-inner {
+  position: relative; z-index: 2;
+  max-width: 1180px; width: 100%; margin: 0 auto;
+  padding: 64px 28px 58px;
+}
+.v2-hero-copy { max-width: 600px; }
+.v2-eyebrow {
+  font-size: 11px; letter-spacing: 0.22em; font-weight: 700;
+  color: #8C6239; margin-bottom: 14px;
+}
+body.mode-b .v2-eyebrow { color: var(--gold-bright); }
+.v2-hero-title {
+  color: var(--ink);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+body.mode-b .v2-hero-title { color: #FAF8F4; }
+.hero-line-1 {
+  display: block;
+  font-size: clamp(26px, 3.05vw, 40px);
+  line-height: 1.38;
+  white-space: nowrap;
+}
+.hero-line-2 {
+  display: block;
+  margin-top: 8px;
+  font-size: clamp(20px, 2.25vw, 29px);
+  line-height: 1.48;
+  white-space: nowrap;
+}
+.v2-mark {
+  font-style: normal;
+  padding: 0 3px;
+  background: linear-gradient(transparent 62%, rgba(197, 160, 89, 0.36) 62%);
+}
+body.mode-b .v2-mark {
+  color: var(--gold-bright);
+  background: linear-gradient(transparent 62%, rgba(197, 160, 89, 0.28) 62%);
+}
+.v2-hero-lead {
+  margin-top: 18px; font-size: 14.5px; color: var(--muted); line-height: 1.85;
+}
+body.mode-b .v2-hero-lead { color: #D7E0DA; }
+
+.v2-actions {
+  margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+}
+.btn-reserve {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  background: #171B19; color: #FAF8F4; text-decoration: none;
+  padding: 15px 30px; border-radius: 10px; font-size: 15px; font-weight: 700;
+  box-shadow: 0 12px 26px rgba(16, 24, 20, 0.20);
+  transition: transform 0.16s ease;
+}
+.btn-reserve:hover { transform: translateY(-1px); }
+body.mode-b .btn-reserve { background: var(--gold); color: #10241A; }
+
+.btn-film {
+  cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--forest);
+  border: 1.5px solid var(--gold);
+  padding: 13px 22px; border-radius: 10px;
+  font-size: 14px; font-weight: 700;
+  backdrop-filter: blur(6px);
+  transition: all 0.16s ease;
+}
+.btn-film:hover { background: #FFFFFF; transform: translateY(-1px); box-shadow: 0 10px 24px rgba(197,160,89,0.22); }
+body.mode-b .btn-film {
+  background: rgba(255, 255, 255, 0.08);
+  color: #FAF8F4;
+  border-color: rgba(226, 198, 138, 0.72);
+}
+.play-dot {
+  width: 24px; height: 24px; border-radius: 50%;
+  background: var(--forest); color: #FAF8F4;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 10px; padding-left: 2px;
+}
+body.mode-b .play-dot { background: var(--gold); color: #10241A; }
+
+.v2-trust {
+  list-style: none; margin-top: 26px;
+  display: flex; flex-wrap: wrap; gap: 8px 18px;
+  font-size: 12.5px; color: var(--muted);
+}
+body.mode-b .v2-trust { color: #CFDAD3; }
+.v2-trust li::before { content: "• "; color: var(--gold); font-weight: 900; }
+
+/* BRAND FILM SHOWCASE SECTION — Seamless dark museum continuation */
+.film-section {
+  background: var(--obsidian);
+  color: #FAF8F4;
+  padding: 64px 20px 72px;
+  border-top: 1px solid rgba(197, 160, 89, 0.24);
+}
+.film-section-inner {
+  max-width: 980px; margin: 0 auto;
+}
+.sec-eyebrow {
+  font-size: 11px; letter-spacing: 0.24em; font-weight: 700; color: var(--gold-bright);
+  text-align: center;
+}
+.sec-heading {
+  text-align: center; font-size: clamp(22px, 2.8vw, 31px);
+  color: #FAF8F4; margin-top: 10px; font-weight: 600; line-height: 1.48;
+}
+.sec-sub {
+  text-align: center; font-size: 14px; color: #B8C4BD;
+  max-width: 620px; margin: 12px auto 34px; line-height: 1.8;
+}
+
+/* ZERO-OVERLAP CINEMA CARD: Clean unobstructed poster + dedicated cinema control bar below */
+.cinema-card {
+  max-width: 880px; margin: 0 auto;
+  border-radius: 18px; overflow: hidden;
+  border: 1.5px solid rgba(197, 160, 89, 0.52);
+  background: #0A100D;
+  box-shadow: 0 28px 68px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.cinema-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold-bright);
+}
+.cinema-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #070C09;
+  overflow: hidden;
+}
+.cinema-stage img {
+  width: 100%; height: 100%;
+  object-fit: cover; display: block;
+  transition: transform 0.5s ease;
+}
+.cinema-card:hover .cinema-stage img { transform: scale(1.018); }
+
+.cinema-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; flex-wrap: wrap;
+  padding: 18px 24px;
+  background: linear-gradient(90deg, #12211A 0%, #172B21 100%);
+  border-top: 1px solid rgba(197, 160, 89, 0.28);
+}
+.cinema-bar-left {
+  display: flex; align-items: center; gap: 14px;
+}
+.cinema-play-circle {
+  width: 48px; height: 48px; flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--gold); color: #10241A;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 17px; padding-left: 3px;
+  box-shadow: 0 8px 20px rgba(197, 160, 89, 0.30);
+  transition: transform 0.18s ease;
+}
+.cinema-card:hover .cinema-play-circle { transform: scale(1.06); }
+.cinema-bar-title {
+  color: #FAF8F4; font-size: 17px; font-weight: 600; line-height: 1.35;
+}
+.cinema-bar-meta {
+  color: var(--gold-bright); font-size: 12px; letter-spacing: 0.06em; margin-top: 3px;
+}
+.cinema-bar-pill {
+  background: rgba(250, 248, 244, 0.08);
+  border: 1px solid rgba(226, 198, 138, 0.52);
+  color: #FAF8F4;
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-size: 12.5px; font-weight: 700;
+  white-space: nowrap;
+}
+
+.perf-note {
+  max-width: 880px; margin: 22px auto 0;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(197, 160, 89, 0.22);
+  border-radius: 14px; padding: 14px 18px;
+  font-size: 13px; color: #D7E0DA;
+  display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: center;
+}
+.perf-note strong { color: var(--gold-bright); }
+
+/* THEATER LIGHTBOX MODAL */
+.modal {
+  position: fixed; inset: 0; z-index: 100;
+  background: rgba(7, 13, 11, 0.94);
+  backdrop-filter: blur(8px);
+  display: none; align-items: center; justify-content: center;
+  padding: 16px;
+}
+.modal.open { display: flex; }
+.modal-box {
+  width: 100%; max-width: 960px;
+  background: #0F1A14; border-radius: 18px;
+  border: 1.5px solid rgba(197,160,89,0.55);
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.65);
+}
+.modal-top {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 18px; border-bottom: 1px solid rgba(197,160,89,0.22);
+  color: var(--gold-bright); font-size: 13px; font-weight: 700;
+}
+.modal-close {
+  cursor: pointer; background: rgba(255,255,255,0.1); color: #FAF8F4;
+  border: 1px solid rgba(255,255,255,0.25); border-radius: 999px;
+  padding: 5px 14px; font-size: 12.5px; font-weight: 700;
+}
+.modal-vid-wrap { background: #000; display: flex; justify-content: center; }
+.modal-vid-wrap video { width: 100%; max-height: 70vh; display: block; object-fit: contain; }
+.modal-foot {
+  padding: 14px 18px; display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 10px; background: #13241B;
+}
+.modal-foot span { font-size: 13px; color: #DCE6E0; }
+.modal-foot-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.modal-cta {
+  background: var(--gold); color: #10241A; text-decoration: none;
+  padding: 8px 18px; border-radius: 999px; font-size: 13px; font-weight: 800;
+}
+.modal-cta.sub {
+  background: transparent; color: #FAF8F4; border: 1px solid rgba(250,248,244,0.4);
+}
+
+/* MOBILE (<= 767px) — Faithful to real rootonchiro.com dark-bottom unobstructed photo hero */
+@media (max-width: 767px) {
+  .sp-br { display: inline; }
+  .preview-bar { padding: 8px 12px; }
+  .preview-tag { font-size: 11px; }
+  .mode-btn { font-size: 11px; padding: 6px 11px; width: 100%; text-align: left; }
+
+  .v2-hero {
+    min-height: 700px;
+    align-items: flex-end;
+    background: #181612;
+  }
+  .v2-hero-bg {
+    background-image: url('assets/hp_hero_poster_mobile.jpg');
+    background-size: 100% auto;
+    background-repeat: no-repeat;
+    background-position: center top;
+  }
+  .v2-hero-bg-video {
+    height: 62%;
+    object-position: 82% 18%;
+  }
+  .v2-hero-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(24,22,18,0.0) 0%,
+      rgba(24,22,18,0.0) 42%,
+      rgba(24,22,18,0.78) 57%,
+      rgba(24,22,18,0.97) 68%,
+      #181612 100%
+    );
+  }
+  body.mode-b .v2-hero-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(11,16,14,0.05) 0%,
+      rgba(11,16,14,0.12) 42%,
+      rgba(11,16,14,0.88) 58%,
+      rgba(11,16,14,0.98) 70%,
+      #0B100E 100%
+    );
+  }
+  .v2-hero-inner { padding: 380px 18px 34px; }
+  .v2-eyebrow { color: var(--gold-bright); font-size: 10.5px; margin-bottom: 10px; }
+  .v2-hero-title { color: #FAF8F4; }
+  .hero-line-1 { font-size: 24px; }
+  .hero-line-2 { font-size: 20px; margin-top: 6px; }
+  .v2-mark { color: var(--gold-bright); background: linear-gradient(transparent 62%, rgba(197,160,89,0.32) 62%); }
+  .v2-hero-lead { color: #DDD9D0; font-size: 13.5px; margin-top: 14px; }
+  .v2-actions { flex-direction: column; align-items: stretch; margin-top: 22px; gap: 10px; }
+  .btn-reserve { background: #FAF8F4; color: #181612; width: 100%; }
+  .btn-film {
+    background: rgba(255, 255, 255, 0.08);
+    color: #FAF8F4;
+    border-color: var(--gold);
+    width: 100%;
+  }
+  .play-dot { background: var(--gold); color: #10241A; }
+  .v2-trust { color: #C7C2B8; font-size: 12px; margin-top: 20px; }
+
+  .film-section { padding: 48px 16px 56px; }
+  .sec-heading { font-size: 22px; }
+  .sec-sub { font-size: 13.5px; margin-bottom: 24px; }
+  .cinema-card { max-width: 344px; }
+  .cinema-stage { aspect-ratio: 9 / 16; }
+  .cinema-stage img { content: url('assets/poster_master_45s.jpg?v=8'); }
+  .cinema-bar { padding: 14px 16px; gap: 12px; }
+  .cinema-play-circle { width: 42px; height: 42px; font-size: 15px; }
+  .cinema-bar-title { font-size: 15px; }
+  .cinema-bar-meta { font-size: 11px; }
+  .cinema-bar-pill { width: 100%; text-align: center; padding: 9px 14px; }
+  .perf-note { font-size: 12px; padding: 12px 14px; }
+}
+</style>
+</head>
+<body class="mode-a">
+<div class="preview-bar">
+  <div class="preview-bar-inner">
+    <span class="preview-tag">🏛️ 公式HPトップ 設置イメージプレビュー（本番反映前の確認用）</span>
+    <div class="mode-tabs">
+      <button id="btn-mode-a" class="mode-btn active" onclick="setMode('a')">✨ 案A：現行桜ヒーロー＋洗練ボタン＆直下シアター（おすすめ）</button>
+      <button id="btn-mode-b" class="mode-btn" onclick="setMode('b')">🎬 案B：背景動画そのものを洗練ブランド映像へ切替比較</button>
+    </div>
+  </div>
+</div>
+
+<header class="rt-header">
+  <div class="rt-header-inner">
+    <a class="rt-brand" href="#top">
+      <img src="assets/logo_rooton_hd.png" alt="Rooton Chiropractic">
+      <span class="rt-brand-txt">東京・中目黒の<br>カイロプラクティック</span>
+    </a>
+    <a class="rt-nav-cta" href="https://rootonchiro.com/" target="_blank">現行の本番HPを見る ↗</a>
+  </div>
+</header>
+
+<section class="v2-hero">
+  <div class="v2-hero-bg"></div>
+  <video id="bg-brand-vid" class="v2-hero-bg-video" autoplay loop muted playsinline preload="none" poster="assets/poster_F.jpg?v=8"></video>
+  <div class="v2-hero-scrim"></div>
+  <div class="v2-hero-inner">
+    <div class="v2-hero-copy">
+      <div class="v2-eyebrow">ROOTON CHIROPRACTIC · NAKAMEGURO</div>
+      <h1 class="v2-hero-title serif">
+        <span class="hero-line-1">「異常なし」なのに、痛い。</span>
+        <span class="hero-line-2">その原因、<em class="v2-mark">筋膜</em>かもしれません。</span>
+      </h1>
+      <p class="v2-hero-lead">
+        画像に写らない筋膜のねじれを探し、心とからだの緊張の糸を根本から整えます。
+      </p>
+      <div class="v2-actions">
+        <a class="btn-reserve" href="https://rootonchiro.com/" target="_blank">
+          <span>予約する</span><span>→</span>
+        </a>
+        <button class="btn-film" onclick="openFilmModal()">
+          <span class="play-dot">▶</span>
+          <span>1分でわかるRooton（音あり）</span>
+        </button>
+      </div>
+      <ul class="v2-trust">
+        <li>中目黒駅 徒歩5分</li>
+        <li>WHO基準カイロプラクター（国内約3%）</li>
+        <li>初回 約60分・13,000円</li>
+        <li>AI翻訳で70言語以上対応</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="film-section">
+  <div class="film-section-inner">
+    <div class="sec-eyebrow">BRAND FILM — 心とからだの緊張の糸をゆるめる</div>
+    <h2 class="sec-heading serif">いま、無意識に<br class="sp-br">肩が上がっていませんか。</h2>
+    <p class="sec-sub">初めてのカイロプラクティックを安心して迎えていただくために、院の雰囲気・3Dでの仕組み解説・杉山先生の想いを1本にまとめました。</p>
+
+    <div class="cinema-card" onclick="openFilmModal()" role="button" tabindex="0" aria-label="Rootonブランド紹介動画を再生">
+      <div class="cinema-stage">
+        <img src="assets/poster_master_65s.jpg?v=8" alt="Rooton ブランド紹介動画">
+      </div>
+      <div class="cinema-bar">
+        <div class="cinema-bar-left">
+          <div class="cinema-play-circle">▶</div>
+          <div>
+            <div class="cinema-bar-title serif">ブランド紹介ムービーを再生</div>
+            <div class="cinema-bar-meta">PC：横78秒フル版 ／ スマホ：縦56秒専用版・音あり</div>
+          </div>
+        </div>
+        <div class="cinema-bar-pill">タップして音あり再生 ↗</div>
+      </div>
+    </div>
+
+    <div class="perf-note">
+      <span>⚡ <strong>表示速度の低下ゼロ</strong>：タップした時だけ動画を読み込むため検索順位を守ります</span>
+      <span>📱 <strong>スマホ自動最適化</strong>：PCは横78秒、スマホは縦56秒が自動で再生されます</span>
+    </div>
+  </div>
+</section>
+
+<div id="film-modal" class="modal" onclick="if(event.target===this) closeFilmModal()">
+  <div class="modal-box">
+    <div class="modal-top">
+      <span id="modal-label">🏛️ Rooton ブランド紹介ムービー</span>
+      <button class="modal-close" onclick="closeFilmModal()">✕ 閉じる</button>
+    </div>
+    <div class="modal-vid-wrap">
+      <video id="modal-video" controls playsinline webkit-playsinline></video>
+    </div>
+    <div class="modal-foot">
+      <span>心とからだの緊張の糸を、根本からやさしく整えます。</span>
+      <div class="modal-foot-btns">
+        <a class="modal-cta sub" href="https://rootonchiro.com/3d-anatomy/" target="_blank">無料3D筋膜図鑑</a>
+        <a class="modal-cta" href="https://rootonchiro.com/" target="_blank">初回予約へ →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function setMode(m) {
+  document.body.className = 'mode-' + m;
+  document.getElementById('btn-mode-a').classList.toggle('active', m === 'a');
+  document.getElementById('btn-mode-b').classList.toggle('active', m === 'b');
+  const bgv = document.getElementById('bg-brand-vid');
+  if (m === 'b') {
+    const bgSrc = 'videos/pilot_F_luxury_spine3d_16x9.mp4?v=7';
+    const bgPoster = 'assets/poster_F.jpg?v=8';
+    if (bgv.getAttribute('src') !== bgSrc) {
+      bgv.setAttribute('poster', bgPoster);
+      bgv.setAttribute('src', bgSrc);
+    }
+    bgv.play().catch(()=>{});
+  } else {
+    bgv.pause();
+  }
+}
+function openFilmModal() {
+  const isMobile = window.innerWidth <= 767;
+  const v = document.getElementById('modal-video');
+  const src = isMobile ? 'videos/master_vertical_45s_9x16.mp4?v=8' : 'videos/master_flagship_65s_16x9.mp4?v=8';
+  const poster = isMobile ? 'assets/poster_master_45s.jpg?v=8' : 'assets/poster_master_65s.jpg?v=8';
+  document.getElementById('modal-label').textContent = isMobile
+    ? '📱 Rooton ブランド紹介（スマホ縦型・56秒・音あり）'
+    : '🏛️ Rooton ブランド紹介（フル版・78秒・音あり）';
+  if (v.getAttribute('src') !== src) {
+    v.setAttribute('poster', poster);
+    v.setAttribute('src', src);
+  }
+  document.getElementById('film-modal').classList.add('open');
+  v.play().catch(()=>{});
+}
+function closeFilmModal() {
+  const v = document.getElementById('modal-video');
+  v.pause();
+  document.getElementById('film-modal').classList.remove('open');
+}
+</script>
+</body>
+</html>
