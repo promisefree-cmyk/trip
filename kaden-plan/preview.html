@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>第1話 試写室｜けんか家電メモ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #FAF8F4;
+      --surface: #FFFFFF;
+      --sand: #F2EDE4;
+      --sand-border: #E3DBD0;
+      --ink: #1E1D1B;
+      --muted: #5C5852;
+      --terracotta: #C85A32;
+      --terracotta-soft: #FAEEEA;
+      --sage: #2B6B57;
+      --sage-soft: #EAF3EF;
+      --radius: 14px;
+      --max-w: 880px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--sand-border);
+      padding: 14px 20px;
+    }
+
+    .topbar-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: var(--sand);
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .back-link:hover {
+      background: #E8E0D4;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--terracotta);
+      background: var(--terracotta-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    main {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-family: 'Shippori Mincho', Georgia, serif;
+      font-size: clamp(24px, 4.5vw, 32px);
+      line-height: 1.35;
+    }
+
+    .subtitle {
+      margin: 0 0 26px;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+
+    .screening-grid {
+      display: grid;
+      grid-template-columns: minmax(280px, 380px) 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    @media (max-width: 760px) {
+      .screening-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .phone-frame {
+      background: #171614;
+      border-radius: 26px;
+      padding: 12px;
+      box-shadow: 0 18px 40px rgba(30, 29, 27, 0.16);
+      max-width: 380px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .phone-frame video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      border-radius: 16px;
+      background: #23211E;
+      object-fit: cover;
+    }
+
+    .notes-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--sand-border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .card.is-accent {
+      border-left: 4px solid var(--terracotta);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    .badge-sage {
+      background: var(--sage-soft);
+      color: var(--sage);
+    }
+
+    .badge-terra {
+      background: var(--terracotta-soft);
+      color: var(--terracotta);
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: 17px;
+      line-height: 1.45;
+    }
+
+    ul.clean {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    ul.clean li {
+      margin-bottom: 8px;
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      background: var(--terracotta);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .btn-primary:hover {
+      background: #B04A25;
+    }
+
+    footer {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 18px 20px 32px;
+      border-top: 1px solid var(--sand-border);
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="back-link" href="./">← 企画書・台本へ戻る</a>
+      <span class="eyebrow">第1話 試作プレビュー（社内試写室）</span>
+    </div>
+  </header>
+
+  <main>
+    <h1>第1話：加湿器の“白い粉＆カビ地獄”でケンカした夜</h1>
+    <p class="subtitle">縦型ショート（約44秒・音声あり）の完成イメージ試作です。音を出して冒頭から最後まで通してご確認ください。</p>
+
+    <div class="screening-grid">
+      <div class="phone-frame">
+        <video controls playsinline preload="metadata" poster="ep01_poster.jpg">
+          <source src="ep01_proto_v1.mp4" type="video/mp4" />
+          お使いの端末では動画を再生できません。
+        </video>
+      </div>
+
+      <div class="notes-col">
+        <div class="card is-accent">
+          <span class="badge badge-sage">試作で再現できている部分</span>
+          <h2>アニメ劇・3D対比・テロップ・音楽の全体テンポ</h2>
+          <ul class="clean">
+            <li><strong>キャラ一貫性：</strong>レン＆ミオの日常ケンカから仲直りまで、同じ絵柄・服装でつながります。</li>
+            <li><strong>3D仕組み対比：</strong>超音波式の粒子・雑菌と沸騰スチーム式の蒸気を動きで一目で比べられます。</li>
+            <li><strong>離脱防止＆PR配慮：</strong>無音タメ→眼鏡キラリの転換、画面幅に合わせた太丸フチ字幕、左上のPR表記まで実装済みです。</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-terra">本番公開前の2つの仕上げ</span>
+          <h2>実物レビュー差し替え＆最終アップグレード</h2>
+          <ul class="clean">
+            <li><strong>後半のスマホ実写差し替え：</strong>後半の白いポット加湿器パートを、手元の実物（フタ開閉・手入れ・温湿度計）のスマホ撮影3カットに差し替えます。</li>
+            <li><strong>動画動き・声の本番化：</strong>無料動画生成枠の回復後に動きを滑らかに差し替え、声も自然な本番音声へアップグレードして完成です。</li>
+          </ul>
+          <div class="actions-row">
+            <a class="btn-primary" href="./">企画書・他エピソード台本を見る</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    けんか家電メモ｜共同制作試写室（検索非公開・社内確認用）
+  </footer>
+</body>
+</html>
