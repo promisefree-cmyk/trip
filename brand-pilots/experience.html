@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>ほどける、60分。体験没入ブランドムービー試写室｜Rooton Chiropractic 中目黒</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --linen: #FAF8F4;
+  --linen-soft: #F3EFE6;
+  --white: #FFFFFF;
+  --forest: #1B3B2B;
+  --forest-deep: #12281D;
+  --gold: #C5A059;
+  --gold-soft: #DFC386;
+  --ink: #1D2520;
+  --muted: #58655E;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  background: var(--linen);
+  color: var(--ink);
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+.serif { font-family: "Shippori Mincho", "Yu Mincho", serif; }
+
+/* Header */
+.top-header {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(250, 248, 244, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(27, 59, 43, 0.10);
+  padding: 12px 20px;
+}
+.top-header-inner {
+  max-width: 1080px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--forest); }
+.brand img { width: 38px; height: 38px; border-radius: 50%; object-fit: contain; }
+.brand-txt { font-size: 11px; font-weight: 700; line-height: 1.35; }
+.pill-tag {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+  color: #8C6239; background: var(--linen-soft);
+  border: 1px solid rgba(197, 160, 89, 0.45);
+  padding: 5px 12px; border-radius: 999px; white-space: nowrap;
+}
+
+/* Main Screening Stage */
+.stage {
+  max-width: 1020px; margin: 0 auto;
+  padding: 44px 20px 56px;
+}
+.eyebrow {
+  text-align: center; font-size: 11px; font-weight: 700;
+  letter-spacing: 0.24em; color: #8C6239;
+}
+.main-title {
+  text-align: center; font-size: clamp(26px, 4vw, 40px);
+  color: var(--forest); font-weight: 600; margin-top: 10px; line-height: 1.4;
+}
+.main-sub {
+  text-align: center; font-size: 14.5px; color: var(--muted);
+  max-width: 640px; margin: 12px auto 28px;
+}
+
+/* Format Switcher */
+.format-switch {
+  display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+.fmt-btn {
+  cursor: pointer; border: 1.5px solid rgba(27, 59, 43, 0.22);
+  background: var(--white); color: var(--forest);
+  padding: 10px 20px; border-radius: 999px; font-size: 13px; font-weight: 700;
+  transition: all 0.16s ease;
+}
+.fmt-btn.active {
+  background: var(--forest); color: var(--linen); border-color: var(--forest);
+  box-shadow: 0 8px 22px rgba(27, 59, 43, 0.18);
+}
+
+/* Sunlit Museum Video Frame */
+.player-shell {
+  margin: 0 auto;
+  background: var(--white);
+  border-radius: 22px;
+  border: 1.5px solid rgba(197, 160, 89, 0.45);
+  box-shadow: 0 24px 60px rgba(27, 59, 43, 0.10);
+  overflow: hidden;
+  transition: max-width 0.25s ease;
+}
+.player-shell.is-wide { max-width: 920px; }
+.player-shell.is-vert { max-width: 390px; }
+.video-wrap {
+  background: #141916;
+  display: flex; justify-content: center;
+}
+.video-wrap video {
+  width: 100%; display: block; object-fit: contain;
+}
+.player-shell.is-wide video { aspect-ratio: 16 / 9; }
+.player-shell.is-vert video { aspect-ratio: 9 / 16; max-height: 76vh; }
+.player-foot {
+  padding: 16px 22px;
+  background: var(--white);
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 10px;
+  border-top: 1px solid rgba(27, 59, 43, 0.08);
+}
+.player-foot-title { font-size: 14px; font-weight: 700; color: var(--forest); }
+.player-foot-meta { font-size: 12px; color: var(--muted); }
+
+/* 4 Sensory Pillars */
+.pillars {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+  margin-top: 34px;
+}
+.pillar {
+  background: var(--white); border-radius: 16px; padding: 18px 16px;
+  border: 1px solid rgba(27, 59, 43, 0.09);
+}
+.pillar-num { font-size: 11px; font-weight: 800; color: var(--gold); letter-spacing: 0.14em; }
+.pillar-title { font-size: 15px; font-weight: 700; color: var(--forest); margin-top: 4px; }
+.pillar-desc { font-size: 12.5px; color: var(--muted); margin-top: 6px; line-height: 1.65; }
+
+/* Sunlit HP Integration Preview */
+.hp-preview-sec {
+  background: var(--linen-soft);
+  border-top: 1px solid rgba(197, 160, 89, 0.30);
+  padding: 54px 20px 68px;
+}
+.hp-preview-inner { max-width: 980px; margin: 0 auto; }
+.hp-mock {
+  margin-top: 26px;
+  border-radius: 22px; overflow: hidden;
+  border: 1.5px solid rgba(197, 160, 89, 0.45);
+  box-shadow: 0 22px 54px rgba(27, 59, 43, 0.12);
+  background: var(--linen);
+}
+.hp-hero-mock {
+  position: relative; min-height: 440px;
+  display: flex; align-items: center;
+  background-image: url('assets/hp_hero_poster_desktop.jpg');
+  background-size: cover; background-position: center right;
+}
+.hp-hero-scrim {
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(250,248,244,0.92) 0%, rgba(250,248,244,0.74) 44%, rgba(250,248,244,0.04) 68%, transparent 100%);
+}
+.hp-hero-copy {
+  position: relative; z-index: 2; padding: 42px 36px; max-width: 540px;
+}
+.hp-hero-h { font-size: clamp(20px, 2.3vw, 27px); color: var(--ink); line-height: 1.48; font-weight: 600; white-space: nowrap; }
+.hp-hero-p { font-size: 13.5px; color: var(--muted); margin-top: 12px; }
+.hp-hero-btns { margin-top: 22px; display: flex; gap: 10px; flex-wrap: wrap; }
+.hp-btn-main {
+  background: #171B19; color: var(--linen); text-decoration: none;
+  padding: 12px 24px; border-radius: 10px; font-size: 13.5px; font-weight: 700;
+}
+.hp-btn-exp {
+  cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,0.92); color: var(--forest);
+  border: 1.5px solid var(--gold); padding: 11px 18px; border-radius: 10px;
+  font-size: 13px; font-weight: 700;
+}
+.hp-mini-dot {
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--forest); color: var(--linen);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 9px; padding-left: 2px;
+}
+
+.hp-below-band {
+  padding: 26px 32px 30px;
+  background: var(--white);
+  border-top: 1px solid rgba(27, 59, 43, 0.08);
+  display: grid; grid-template-columns: 1.15fr 1fr; gap: 24px; align-items: center;
+}
+.hp-below-thumb {
+  border-radius: 14px; overflow: hidden; cursor: pointer;
+  border: 1px solid rgba(197, 160, 89, 0.45);
+  box-shadow: 0 12px 28px rgba(27, 59, 43, 0.10);
+}
+.hp-below-thumb img { width: 100%; display: block; aspect-ratio: 16 / 9; object-fit: cover; }
+.hp-below-bar {
+  background: var(--linen); padding: 10px 14px;
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 12px; font-weight: 700; color: var(--forest);
+  border-top: 1px solid rgba(27, 59, 43, 0.08);
+}
+.hp-below-txt h3 { font-size: 20px; color: var(--forest); line-height: 1.45; }
+.hp-below-txt p { font-size: 13px; color: var(--muted); margin-top: 10px; line-height: 1.8; }
+.hp-below-cta {
+  margin-top: 16px; cursor: pointer;
+  background: var(--forest); color: var(--linen); border: none;
+  padding: 10px 20px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+}
+
+@media (max-width: 767px) {
+  .stage { padding: 28px 16px 40px; }
+  .pillars { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .hp-hero-mock {
+    min-height: 480px; align-items: flex-end;
+    background-image: url('assets/hp_hero_poster_mobile.jpg');
+    background-size: 100% auto; background-position: center top; background-repeat: no-repeat;
+    background-color: #181612;
+  }
+  .hp-hero-scrim {
+    background: linear-gradient(180deg, transparent 0%, transparent 40%, rgba(24,22,18,0.84) 58%, #181612 75%, #181612 100%);
+  }
+  .hp-hero-copy { padding: 250px 18px 24px; }
+  .hp-hero-h { color: #FAF8F4; font-size: 18.5px; }
+  .hp-hero-p { color: #D7D2C8; font-size: 12.5px; }
+  .hp-hero-btns { flex-direction: column; }
+  .hp-btn-main { background: #FAF8F4; color: #181612; text-align: center; }
+  .hp-btn-exp { background: rgba(255,255,255,0.10); color: #FAF8F4; justify-content: center; }
+  .hp-mini-dot { background: var(--gold); color: #10241A; }
+  .hp-below-band { grid-template-columns: 1fr; padding: 20px 18px 24px; gap: 16px; }
+}
+</style>
+</head>
+<body>
+<header class="top-header">
+  <div class="top-header-inner">
+    <a class="brand" href="#top">
+      <img src="assets/logo_rooton_hd.png" alt="Rooton Chiropractic">
+      <span class="brand-txt">Rooton Chiropractic<br>中目黒 体験没入ムービー試写室</span>
+    </a>
+    <span class="pill-tag">自然光・体験没入版</span>
+  </div>
+</header>
+
+<main id="top" class="stage">
+  <div class="eyebrow">IMMERSIVE EXPERIENCE FILM — 解剖図ゼロ・実写シネマ体験</div>
+  <h1 class="main-title serif">ほどける、60分。</h1>
+  <p class="main-sub">中目黒の静かな自然光、急がず寄り添う時間、指先からほどけるやさしい施術、そして立ち上がった瞬間の軽さと深い呼吸を、そのまま体験できる約1分の紹介ムービーです。</p>
+
+  <div class="format-switch">
+    <button id="btn-wide" class="fmt-btn" onclick="switchFormat('wide')">🖥️ PC・HP横型フル版（16:9・音あり）</button>
+    <button id="btn-vert" class="fmt-btn" onclick="switchFormat('vert')">📱 スマホ縦型専用版（9:16・音あり）</button>
+  </div>
+
+  <div id="player-shell" class="player-shell is-wide">
+    <div class="video-wrap">
+      <video id="exp-video" controls playsinline webkit-playsinline preload="metadata"></video>
+    </div>
+    <div class="player-foot">
+      <div>
+        <div id="foot-title" class="player-foot-title serif">ほどける、60分。― Rooton Chiropractic 中目黒 ―</div>
+        <div id="foot-meta" class="player-foot-meta">穏やかな女性の語り × 朝の生グランドピアノ × 中目黒の自然環境音（約71秒）</div>
+      </div>
+      <span class="pill-tag">音あり推奨</span>
+    </div>
+  </div>
+
+  <div class="pillars">
+    <div class="pillar">
+      <div class="pillar-num">01 / PLACE</div>
+      <div class="pillar-title serif">どんな空間？</div>
+      <div class="pillar-desc">中目黒駅徒歩5分。桜と緑が見える大きな窓から自然光が入る、静かな空間。</div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">02 / FLOW</div>
+      <div class="pillar-title serif">どんな流れ？</div>
+      <div class="pillar-desc">急がず話を聴く→動きを確かめる→やさしく整える→日常の呼吸を共有する流れ。</div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">03 / TOUCH</div>
+      <div class="pillar-title serif">怖くない？</div>
+      <div class="pillar-desc">いきなり強い刺激はせず、まず指先でこわばりをほどいてからそっと整えます。</div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">04 / FEELING</div>
+      <div class="pillar-title serif">体はどう感じる？</div>
+      <div class="pillar-desc">思わず深い息がこぼれる脱力感と、立ち上がった瞬間の肩の軽さ・呼吸の深さ。</div>
+    </div>
+  </div>
+</main>
+
+<section class="hp-preview-sec">
+  <div class="hp-preview-inner">
+    <div class="eyebrow">HOMEPAGE MATCH PREVIEW — 明るい自然光トーンで統一</div>
+    <h2 class="main-title serif" style="font-size:clamp(21px,3vw,30px);">もし公式HPに載せるなら（明るい空間トーン統一案）</h2>
+    <p class="main-sub" style="margin-bottom:0;">暗い解剖CGを一切外し、現行の目黒川・桜のトップ画面と同じ自然光＆杉山先生で統一した設置イメージです（本番HPはまだ未変更です）。</p>
+
+    <div class="hp-mock">
+      <div class="hp-hero-mock">
+        <div class="hp-hero-scrim"></div>
+        <div class="hp-hero-copy">
+          <div class="hp-hero-h serif">「異常なし」なのに、痛い。<br>その原因、筋膜かもしれません。</div>
+          <p class="hp-hero-p">画像に写らない筋膜のねじれを探し、心とからだの緊張の糸を根本から整えます。</p>
+          <div class="hp-hero-btns">
+            <a class="hp-btn-main" href="https://rootonchiro.com/" target="_blank">予約する →</a>
+            <button class="hp-btn-exp" onclick="playFromTop()">
+              <span class="hp-mini-dot">▶</span>
+              <span>60分の体験をのぞいてみる（1分）</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hp-below-band">
+        <div class="hp-below-thumb" onclick="playFromTop()" role="button" tabindex="0">
+          <img src="assets/poster_experience_16x9.jpg?v=1" alt="Rooton 中目黒 60分の体験ムービー">
+          <div class="hp-below-bar">
+            <span>▶ 1分で体感する、中目黒の60分（音あり）</span>
+            <span>71秒 ↗</span>
+          </div>
+        </div>
+        <div class="hp-below-txt">
+          <h3 class="serif">はじめてのカイロプラクティックを、<br>安心して迎えていただくために。</h3>
+          <p>どんな空間で、どんな流れで、体はどんなふうに感じるのか。難しい専門用語や解剖図ではなく、実際の60分の空気感をそのまま1分にまとめました。</p>
+          <button class="hp-below-cta" onclick="playFromTop()">▶ 上のシアターで再生する</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+const SOURCES = {
+  wide: {
+    src: 'videos/master_experience_film_16x9.mp4?v=2',
+    poster: 'assets/poster_experience_16x9.jpg?v=2',
+    meta: 'PC・HP横型フル版（16:9）｜穏やかな女性の語り × 生グランドピアノ × 自然環境音（約71秒）'
+  },
+  vert: {
+    src: 'videos/master_experience_film_9x16.mp4?v=2',
+    poster: 'assets/poster_experience_9x16.jpg?v=2',
+    meta: 'スマホ縦型専用版（9:16）｜穏やかな女性の語り × 生グランドピアノ × 自然環境音（約71秒）'
+  }
+};
+let currentFmt = null;
+function switchFormat(fmt, autoplay) {
+  const v = document.getElementById('exp-video');
+  const shell = document.getElementById('player-shell');
+  const cfg = SOURCES[fmt];
+  const wasPlaying = !v.paused && currentFmt !== null;
+  currentFmt = fmt;
+  shell.className = 'player-shell ' + (fmt === 'vert' ? 'is-vert' : 'is-wide');
+  document.getElementById('btn-wide').classList.toggle('active', fmt === 'wide');
+  document.getElementById('btn-vert').classList.toggle('active', fmt === 'vert');
+  document.getElementById('foot-meta').textContent = cfg.meta;
+  v.setAttribute('poster', cfg.poster);
+  v.setAttribute('src', cfg.src);
+  if (autoplay || wasPlaying) { v.play().catch(()=>{}); }
+}
+function playFromTop() {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  const v = document.getElementById('exp-video');
+  setTimeout(() => { v.play().catch(()=>{}); }, 350);
+}
+switchFormat(window.innerWidth <= 767 ? 'vert' : 'wide', false);
+</script>
+</body>
+</html>
