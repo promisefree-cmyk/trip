@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>けんか家電メモ｜共同企画・台本ノート</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #FAF8F4;
+      --surface: #FFFFFF;
+      --sand: #F2EDE4;
+      --sand-border: #E3DBD0;
+      --ink: #1E1D1B;
+      --muted: #5C5852;
+      --terracotta: #C85A32;
+      --terracotta-soft: #FAEEEA;
+      --sage: #2B6B57;
+      --sage-soft: #EAF3EF;
+      --amber: #B45309;
+      --amber-soft: #FEF6EA;
+      --radius: 12px;
+      --max-w: 880px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    .serif {
+      font-family: 'Shippori Mincho', Georgia, serif;
+    }
+
+    /* Header */
+    .hero {
+      padding: 28px 20px 20px;
+      border-bottom: 1px solid var(--sand-border);
+      background: var(--surface);
+    }
+
+    .hero-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--terracotta);
+      background: var(--terracotta-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-family: 'Shippori Mincho', serif;
+      font-size: clamp(26px, 5vw, 36px);
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    .hero-sub {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 600px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-copy {
+      appearance: none;
+      border: 1px solid var(--terracotta);
+      background: var(--terracotta);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 10px 18px;
+      min-height: 44px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-copy:hover {
+      background: #B04A25;
+    }
+
+    .btn-copy:active {
+      transform: scale(0.98);
+    }
+
+    .copy-feedback {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--sage);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .copy-feedback.is-visible {
+      opacity: 1;
+    }
+
+    /* Sticky Top Tabs */
+    .tab-nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 248, 244, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--sand-border);
+    }
+
+    .tab-nav {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      padding: 8px 12px;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 4px;
+      min-height: 44px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    .tab-btn:hover {
+      background: var(--sand);
+      color: var(--ink);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+
+    /* Main Container */
+    main {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 28px 20px 72px;
+    }
+
+    .panel {
+      display: none;
+      animation: fadeIn 0.18s ease-out;
+    }
+
+    .panel.is-active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+      font-family: 'Shippori Mincho', serif;
+      font-size: 22px;
+      line-height: 1.4;
+      margin: 34px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--sand-border);
+    }
+
+    h2:first-child {
+      margin-top: 4px;
+    }
+
+    h3 {
+      font-size: 17px;
+      line-height: 1.5;
+      margin: 0 0 8px;
+    }
+
+    p {
+      margin: 0 0 14px;
+    }
+
+    /* Editorial Blocks */
+    .lead-box {
+      background: var(--surface);
+      border: 1px solid var(--sand-border);
+      border-left: 4px solid var(--terracotta);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+
+    .lead-box strong {
+      color: var(--terracotta);
+    }
+
+    .name-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .name-row {
+      background: var(--surface);
+      border: 1px solid var(--sand-border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .name-row.is-pick {
+      border-color: var(--terracotta);
+      background: #FFFDFB;
+    }
+
+    .badge {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 4px;
+    }
+
+    .badge-pick {
+      background: var(--terracotta);
+      color: #FFFFFF;
+    }
+
+    .badge-alt {
+      background: var(--sand);
+      color: var(--muted);
+    }
+
+    .badge-sage {
+      background: var(--sage-soft);
+      color: var(--sage);
+    }
+
+    .badge-warn {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    /* Timeline Table / Stack */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .beat {
+      background: var(--surface);
+      border: 1px solid var(--sand-border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      display: grid;
+      grid-template-columns: 105px 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .beat-time {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--terracotta);
+      background: var(--terracotta-soft);
+      padding: 4px 8px;
+      border-radius: 6px;
+      text-align: center;
+    }
+
+    .beat.is-real .beat-time {
+      color: var(--sage);
+      background: var(--sage-soft);
+    }
+
+    .beat.is-drop .beat-time {
+      color: var(--amber);
+      background: var(--amber-soft);
+    }
+
+    @media (max-width: 560px) {
+      .beat {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+      .beat-time {
+        justify-self: start;
+      }
+    }
+
+    /* Split Cards (2-column max, asymmetric feel) */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 680px) {
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--sand-border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .card-sand {
+      background: var(--sand);
+      border: 1px solid var(--sand-border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 20px;
+    }
+
+    .meta-dl {
+      margin: 10px 0 0;
+      display: grid;
+      gap: 8px;
+    }
+
+    .meta-dl div {
+      font-size: 14.5px;
+    }
+
+    .meta-dl dt {
+      font-weight: 700;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .meta-dl dd {
+      margin: 0;
+    }
+
+    .prompt-code {
+      margin-top: 10px;
+      padding: 12px 14px;
+      background: #F6F3EC;
+      border: 1px solid var(--sand-border);
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: #36332E;
+      word-break: break-word;
+    }
+
+    /* Episode Switcher */
+    .ep-switcher {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .ep-btn {
+      appearance: none;
+      border: 1px solid var(--sand-border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 10px 14px;
+      min-height: 44px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .ep-btn[aria-selected="true"] {
+      background: var(--terracotta);
+      border-color: var(--terracotta);
+      color: #FFFFFF;
+    }
+
+    .ep-view {
+      display: none;
+    }
+
+    .ep-view.is-active {
+      display: block;
+    }
+
+    .script-shot {
+      background: var(--surface);
+      border: 1px solid var(--sand-border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 12px;
+    }
+
+    .shot-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .shot-time {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--terracotta);
+      background: var(--terracotta-soft);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .shot-title {
+      font-weight: 700;
+      font-size: 15.5px;
+    }
+
+    .telop-line {
+      display: inline-block;
+      background: var(--sand);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 14px;
+      font-weight: 700;
+      margin: 4px 4px 4px 0;
+    }
+
+    .telop-em {
+      color: var(--terracotta);
+    }
+
+    .quote-box {
+      border-left: 3px solid var(--sand-border);
+      padding-left: 12px;
+      margin: 8px 0;
+      color: var(--ink);
+    }
+
+    /* Interactive Checklist */
+    .check-group {
+      background: var(--surface);
+      border: 1px solid var(--sand-border);
+      border-radius: var(--radius);
+      padding: 18px 18px 8px;
+      margin-bottom: 20px;
+    }
+
+    .check-progress {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--sage);
+      margin-bottom: 12px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 4px;
+      min-height: 44px;
+      border-top: 1px solid var(--sand);
+      cursor: pointer;
+    }
+
+    .check-item:first-of-type {
+      border-top: none;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      accent-color: var(--sage);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .check-item.is-checked .check-text {
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .check-text strong {
+      display: block;
+      font-size: 14.5px;
+      margin-bottom: 2px;
+    }
+
+    .check-text span {
+      display: block;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .template-pre {
+      background: #F6F3EC;
+      border: 1px solid var(--sand-border);
+      border-radius: var(--radius);
+      padding: 16px;
+      font-size: 13.5px;
+      line-height: 1.7;
+      white-space: pre-wrap;
+      margin: 12px 0;
+    }
+
+    ul.clean-list {
+      margin: 0 0 12px;
+      padding-left: 20px;
+    }
+
+    ul.clean-list li {
+      margin-bottom: 6px;
+    }
+
+    footer {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 20px;
+      border-top: 1px solid var(--sand-border);
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <span class="eyebrow">共同運用スタート企画書（社内共有用）</span>
+      <h1>けんか家電メモ</h1>
+      <p class="hero-sub">家事のイライラ、家電で終わらせる同棲2年目。前半8割の日常アニメ＆3D仕組み解説と、後半2割の実物レビューで「買って後悔しない」を届ける共同アフィリエイト企画です。</p>
+      <div class="hero-actions">
+        <button type="button" class="btn-copy" id="copyPlanBtn">先輩へ送る確認メモをコピー</button>
+        <span class="copy-feedback" id="copyFeedback" role="status" aria-live="polite">コピーしました</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="tab-nav-wrap">
+    <nav class="tab-nav" role="tablist" aria-label="企画書メニュー">
+      <button type="button" class="tab-btn" role="tab" aria-selected="true" data-tab="overview">全体設計</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="chars">キャラ設定</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="scripts">初回3本台本</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="safety">安全チェック</button>
+    </nav>
+  </div>
+
+  <main>
+    <!-- TAB 1: 全体設計 -->
+    <section id="panel-overview" class="panel is-active" role="tabpanel">
+      <h2>1. なぜこの企画で勝てるのか</h2>
+      <div class="lead-box">
+        <p style="margin-bottom:8px;"><strong>雑誌のような全機種テストは不要です。</strong>AIが最も強い「共感できる日常劇」と「目に見えない気流・菌・構造の3D可視化」、さらに「星1〜2レビュー数百件から後悔条件だけを抜き出す解析」に振り切ります。</p>
+        <p style="margin-bottom:0;">そして最後の2割で<strong>スマホ実写の手元映像と正直な欠点1つ</strong>を見せることで、著作権と広告規約を守りながら高い購入率（CVR）を実現します。</p>
+      </div>
+
+      <h2>2. ブランド名候補</h2>
+      <div class="name-list">
+        <div class="name-row is-pick">
+          <span class="badge badge-pick">推奨A案</span>
+          <strong>けんか家電メモ</strong>
+          <span style="color:var(--muted); font-size:14.5px;">短く覚えやすく、冒頭0.5秒で内容と関係性が伝わる番組タイトル。シリーズ化に最適。</span>
+        </div>
+        <div class="name-row">
+          <span class="badge badge-alt">比較B案</span>
+          <strong>ずぼら同棲と家電の沼</strong>
+          <span style="color:var(--muted); font-size:14.5px;">深夜のながら見層に刺さるゆるいトーン。</span>
+        </div>
+        <div class="name-row">
+          <span class="badge badge-alt">比較C案</span>
+          <strong>星1レビューしか信じない同棲日記</strong>
+          <span style="color:var(--muted); font-size:14.5px;">辛口分析の個性は強いが、検索入力するには長め。</span>
+        </div>
+      </div>
+
+      <h2>3. 8:2 黄金タイムライン（45〜50秒）</h2>
+      <div class="timeline">
+        <div class="beat">
+          <div class="beat-time">0.0 - 2.5秒</div>
+          <div><strong>冒頭ケンカフック</strong><br />挨拶ゼロでいきなり違和感と本音をぶつける（1画面13〜20文字）。</div>
+        </div>
+        <div class="beat">
+          <div class="beat-time">2.5 - 3.8秒</div>
+          <div><strong>番組アイキャッチ</strong><br />「けんか家電メモ」の紙メモスタンプ演出でシリーズ格を固定。</div>
+        </div>
+        <div class="beat">
+          <div class="beat-time">3.8 - 22.0秒</div>
+          <div><strong>アニメ劇＋ロゴなし3D仕組み図解＋星1分析</strong><br />0.3秒で伝わる日常比喩と3D断面図で「安物買いが失敗する理由」を解説。</div>
+        </div>
+        <div class="beat is-drop">
+          <div class="beat-time">22.0 - 22.35秒</div>
+          <div><strong>0.35秒 無音ドロップ</strong><br />BGMを一瞬だけ切り、実写パートへの集中スイッチを入れる。</div>
+        </div>
+        <div class="beat is-real">
+          <div class="beat-time">22.35 - 42.0秒</div>
+          <div><strong>実物スマホ実写レビュー（PR表記あり）</strong><br />手元の実物でサイズ感・音・手入れを見せ、必ず「正直なデメリット」を1つ伝える。</div>
+        </div>
+        <div class="beat is-real">
+          <div class="beat-time">42.0 - 48.0秒</div>
+          <div><strong>問いかけ＋まとめ誘導＋1.8秒ホールド</strong><br />コメントしやすい2択質問とプロフィールまとめページ案内で迷わせない。</div>
+        </div>
+      </div>
+
+      <h2>4. 2台のPCでの役割分担と共有ルール</h2>
+      <div class="two-col">
+        <div class="card">
+          <span class="badge badge-pick">自分側PC</span>
+          <h3>企画・台本・AI素材生成</h3>
+          <ul class="clean-list">
+            <li>企画と台本作成（GitHubで共有）</li>
+            <li>無料Google Flow ULTRAでアニメ素材生成</li>
+            <li>テロップ・編集仕上げ → ドライブ『03_完成品』へ</li>
+            <li>作業メモは自分の専用ログのみ更新</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="badge badge-sage">先輩側PC・端末</span>
+          <h3>YouTube管理・投稿・実写分担</h3>
+          <ul class="clean-list">
+            <li>先輩の番号・専用GoogleでYouTube管理＆投稿</li>
+            <li>手元家電の実写カット撮影 → 『02_先輩作業用』へ</li>
+            <li>無料Google Flow生成の分担（枠2倍活用）</li>
+            <li>作業メモは先輩専用ログのみ更新</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: キャラ設定 -->
+    <section id="panel-chars" class="panel" role="tabpanel">
+      <h2>同棲2年目の2人（完全オリジナル設定）</h2>
+      <p style="color:var(--muted);">どの実在店舗や他チャンネルとも一切無関係な、家電分析専用の完全オリジナルキャラクターです。AI生成時は見た目・服装を毎回固定してシリーズの一貫性を保ちます。</p>
+
+      <div class="two-col">
+        <div class="card">
+          <span class="badge badge-alt">彼氏・28歳</span>
+          <h3>レン（愛されズボラ担当）</h3>
+          <dl class="meta-dl">
+            <div>
+              <dt>キャラクターと役割</dt>
+              <dd>在宅ワーク多め。値段と見た目だけで安い家電をポチって失敗しがちで、視聴者の素朴な疑問（「全部同じじゃないの？」）を代弁する役。</dd>
+            </div>
+            <div>
+              <dt>ビジュアル固定</dt>
+              <dd>黒髪マッシュヘア、ネイビーのゆるめスウェット、ダークグレーの部屋着パンツ、白ソックス。</dd>
+            </div>
+            <div>
+              <dt>口調</dt>
+              <dd>「え、水入れてるだけなのにダメなの？」「だって安かったし…」</dd>
+            </div>
+          </dl>
+          <div class="prompt-code">Ren, a 28-year-old Japanese man with messy black mash hair, wearing a relaxed navy blue crewneck sweatshirt and dark lounge pants, expressive casual posture.</div>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-pick">彼女・27歳</span>
+          <h3>ミオ（星1レビュー解析担当）</h3>
+          <dl class="meta-dl">
+            <div>
+              <dt>キャラクターと役割</dt>
+              <dd>効率と手入れの楽さを最優先する現実派。買う前に必ず星1〜2レビューを100件読み込み、構造の弱点を見抜く頭脳役。</dd>
+            </div>
+            <div>
+              <dt>ビジュアル固定</dt>
+              <dd>茶色がかった黒髪の低めお団子ヘア、細フレームの家メガネ、生成りベージュのカーディガン、白Tシャツ。</dd>
+            </div>
+            <div>
+              <dt>口調</dt>
+              <dd>「また見た目だけで買ったでしょ」「星1レビュー読んだ？」</dd>
+            </div>
+          </dl>
+          <div class="prompt-code">Mio, a 27-year-old Japanese woman with dark brown hair in a low messy bun, thin round glasses, wearing a cream beige knit cardigan over a white tee, sharp yet affectionate expression.</div>
+        </div>
+      </div>
+
+      <h2>Google Flow ULTRA 共通ルール（無料枠固定）</h2>
+      <div class="card-sand">
+        <p style="margin-bottom:8px;"><strong>スタイル共通プロンプト：</strong></p>
+        <div class="prompt-code" style="margin-top:0; margin-bottom:12px;">Warm Japanese slice-of-life 2D anime style, soft clean cel-shading, cozy modern Tokyo 1LDK apartment interior, warm morning and evening natural lighting, expressive acting, no text, no brand logos.</div>
+        <p style="margin-bottom:0; font-size:14px;">※AIパートに映す家電は必ず <code>generic unbranded minimalist white appliance, no logo, no text</code> を指定し、実在メーカーの見た目やロゴを勝手に作らないルールにしています。</p>
+      </div>
+    </section>
+
+    <!-- TAB 3: 初回3本台本 -->
+    <section id="panel-scripts" class="panel" role="tabpanel">
+      <h2>初回3本 ショート台本パック</h2>
+      <div class="ep-switcher" role="tablist" aria-label="エピソード切替">
+        <button type="button" class="ep-btn" role="tab" aria-selected="true" data-ep="ep1">第1話｜加湿器（12月本命）</button>
+        <button type="button" class="ep-btn" role="tab" aria-selected="false" data-ep="ep2">第2話｜サーキュレーター</button>
+        <button type="button" class="ep-btn" role="tab" aria-selected="false" data-ep="ep3">第3話｜コードレス掃除機</button>
+      </div>
+
+      <!-- EP 1 -->
+      <div id="ep-ep1" class="ep-view is-active">
+        <div class="lead-box">
+          <h3 style="margin-bottom:4px;">第1話：『加湿器の“白い粉＆カビ地獄”でケンカした夜』</h3>
+          <p style="margin-bottom:0; font-size:14.5px;">狙い商品：手入れ簡単なスチーム式加湿器 ＋ 温湿度計／フック：<strong>「安い加湿器、部屋にカビ撒いてるよ。」</strong></p>
+        </div>
+
+        <div class="script-shot">
+          <div class="shot-head"><span class="shot-time">0.0 - 2.5秒</span><span class="shot-title">冒頭ケンカフック</span></div>
+          <div class="quote-box"><strong>ミオ：</strong>「ちょっとレン、また安物買ったでしょ。テレビの横、白い粉だらけなんだけど」</div>
+          <div><span class="telop-line">安い加湿器</span><span class="telop-line">部屋に<span class="telop-em">カビ</span>撒いてるよ</span></div>
+        </div>
+
+        <div class="script-shot">
+          <div class="shot-head"><span class="shot-time">2.5 - 3.8秒</span><span class="shot-title">番組アイキャッチ</span></div>
+          <p style="margin:0; font-size:14.5px;">紙メモ風スタンプ『けんか家電メモ #01』＋軽いチャイム音。</p>
+        </div>
+
+        <div class="script-shot">
+          <div class="shot-head"><span class="shot-time">3.8 - 22.0秒</span><span class="shot-title">3D仕組み図解＋星1レビュー解析</span></div>
+          <div class="quote-box"><strong>レン：</strong>「え、水入れてるだけなのにダメなの？」<br /><strong>ミオ：</strong>「超音波式は水をそのまま砕いて飛ばすから、掃除サボるとタンクの菌まで部屋に撒き散らすの。星1レビュー見ると“1週間でヌメリ地獄”“フィルター交換が高すぎる”ばっかり」</div>
+          <p style="margin:6px 0; font-size:14px; color:var(--muted);">映像：ロゴなし汎用機2台の断面比較（水と雑菌がそのまま飛ぶ超音波式 vs お湯を沸かす蒸気だけのスチーム式）。</p>
+          <div><span class="telop-line">超音波式＝<span class="telop-em">水をそのまま撒く</span></span><span class="telop-line">サボると<span class="telop-em">菌も空気中へ</span></span><span class="telop-line">星1の地雷：<span class="telop-em">ヌメリと維持費</span></span></div>
+        </div>
+
+        <div class="script-shot">
+          <div class="shot-head"><span class="shot-time">22.0 - 22.35秒</span><span class="shot-title">無音ドロップ転換</span></div>
+          <p style="margin:0; font-size:14.5px;">BGMを一瞬止め、ミオがメガネをクイッと上げる効果音で実写パートへ。</p>
+        </div>
+
+        <div class="script-shot">
+          <div class="shot-head"><span class="shot-time">22.35 - 42.0秒</span><span class="shot-title">スマホ実写レビュー（画面内に小さく PR 表記）</span></div>
+          <div class="quote-box"><strong>ミオ：</strong>「だからうちはフィルターなしの沸騰スチーム式一択。沸騰させるから雑菌が飛びにくくて、手入れもポットみたいに丸洗いするだけ。ただ正直、電気代は少し高くなるし、お湯が沸くポコポコ音は寝室だと気になります」</div>
+          <p style="margin:6px 0; font-size:14px; color:var(--muted);">撮影カット：①フタを開けた広口タンク ②湯気が出る上面 ③サッと拭く動き ④手元サイズの温湿度計。</p>
+          <div><span class="telop-line">フィルター無し<span class="telop-em">丸洗いだけ</span></span><span class="telop-line">菌が飛びにくい<span class="telop-em">沸騰式</span></span><span class="telop-line">正直な欠点：<span class="telop-em">電気代と沸騰音</span></span></div>
+        </div>
+
+        <div class="script-shot">
+          <div class="shot-head"><span class="shot-time">42.0 - 48.0秒</span><span class="shot-title">問いかけ＋まとめ誘導＋1.8s静止</span></div>
+          <div class="quote-box"><strong>レン：</strong>「掃除サボりがちな俺は、高くてもこっちが安全ってことか…」</div>
+          <div><span class="telop-line">あなたは<span class="telop-em">手入れの楽さ派？</span></span><span class="telop-line">電気代派？</span><span class="telop-line">使ったモデル＆湿度計は<span class="telop-em">プロフのまとめへ(PR)</span></span></div>
+        </div>
+      </div>
+
+      <!-- EP 2 -->
+      <div id="ep-ep2" class="ep-view">
+        <div class="lead-box">
+          <h3 style="margin-bottom:4px;">第2話：『洗濯物の“生乾き臭”と部屋干し場所取り戦争』</h3>
+          <p style="margin-bottom:0; font-size:14.5px;">狙い商品：工具なしで全分解水洗いできるサーキュレーター／フック：<strong>「扇風機じゃなく、空気の壁を壊す。」</strong></p>
+        </div>
+
+        <div class="script-shot">
+          <div class="shot-head"><span class="shot-time">0.0 - 2.5秒</span><span class="shot-title">冒頭ケンカフック</span></div>
+          <div class="quote-box"><strong>ミオ：</strong>「ねえレン、このタオルまた雑巾みたいな臭いしてるんだけど」</div>
+          <div><span class="telop-line">扇風機じゃなく</span><span class="telop-line"><span class="telop-em">空気の壁</span>を壊す。</span></div>
+        </div>
+
+        <div class="script-shot">
+          <div class="shot-head"><span class="shot-time">2.5 - 3.8秒</span><span class="shot-title">番組アイキャッチ</span></div>
+          <p style="margin:0; font-size:14.5px;">紙メモ風スタンプ『けんか家電メモ #02』。</p>
+        </div>
+
+        <div class="script-shot">
+          <div class="shot-head"><span class="shot-time">3.8 - 22.0秒</span><span class="shot-title">3D仕組み図解＋星1レビュー解析</span></div>
+          <div class="quote-box"><strong>レン：</strong>「え、扇風機ずっと当ててるのに何で！？」<br /><strong>ミオ：</strong>「扇風機は風が散るから、服の周りの湿った“空気の壁”を壊せないの。あとサーキュレーターの星1レビューで一番多いのが“ホコリが溜まるのに分解できなくて詰んだ”って声」</div>
+          <p style="margin:6px 0; font-size:14px; color:var(--muted);">映像：濡れたシャツの周りの青い湿気バリアを、直進する渦の風が真下から貫通して吹き飛ばす3D図解。</p>
+          <div><span class="telop-line">服の周りの<span class="telop-em">湿気バリア</span></span><span class="telop-line">まっすぐ風で<span class="telop-em">一気に剥がす</span></span><span class="telop-line">星1の地雷：<span class="telop-em">羽根が洗えない</span></span></div>
+        </div>
+
+        <div class="script-shot">
+          <div class="shot-head"><span class="shot-time">22.0 - 22.35秒</span><span class="shot-title">無音ドロップ転換</span></div>
+          <p style="margin:0; font-size:14.5px;">洗濯バサミのパチン音＋0.35秒の無音ブレイク。</p>
+        </div>
+
+        <div class="script-shot">
+          <div class="shot-head"><span class="shot-time">22.35 - 42.0秒</span><span class="shot-title">スマホ実写レビュー（画面内に小さく PR 表記）</span></div>
+          <div class="quote-box"><strong>ミオ：</strong>「だから買うなら“工具なしで全部外して丸洗いできるタイプ”一択。直進の風を洗濯物の真下から当てると乾くスピードが別物です。ただ正直、風量最大だとテレビが聞こえにくいくらい音は大きめなので、寝る前は弱めが安心」</div>
+          <p style="margin:6px 0; font-size:14px; color:var(--muted);">撮影カット：①前ガードと羽根を両手で3秒分解 ②洗面台で水洗い ③洗濯物の真下から風を送る角度。</p>
+          <div><span class="telop-line">工具なしで<span class="telop-em">丸ごと水洗い</span></span><span class="telop-line">真下からの<span class="telop-em">直撃風</span></span><span class="telop-line">正直な欠点：<span class="telop-em">強運転の音は大きめ</span></span></div>
+        </div>
+
+        <div class="script-shot">
+          <div class="shot-head"><span class="shot-time">42.0 - 48.0秒</span><span class="shot-title">問いかけ＋まとめ誘導＋1.8s静止</span></div>
+          <div class="quote-box"><strong>レン：</strong>「俺、今までホコリ付きの風を服に当ててたのか…」</div>
+          <div><span class="telop-line">部屋干し派？<span class="telop-em">乾燥機派？</span></span><span class="telop-line">分解できるモデルと干し道具は<span class="telop-em">プロフのまとめへ(PR)</span></span></div>
+        </div>
+      </div>
+
+      <!-- EP 3 -->
+      <div id="ep-ep3" class="ep-view">
+        <div class="lead-box">
+          <h3 style="margin-bottom:4px;">第3話：『掃除機かけない問題、悪いのは彼氏じゃなかった』</h3>
+          <p style="margin-bottom:0; font-size:14.5px;">狙い商品：超軽量コードレス掃除機（または自動収集ドック付き）／フック：<strong>「掃除しない彼氏、悪いの道具でした。」</strong></p>
+        </div>
+
+        <div class="script-shot">
+          <div class="shot-head"><span class="shot-time">0.0 - 2.5秒</span><span class="shot-title">冒頭ケンカフック</span></div>
+          <div class="quote-box"><strong>ミオ：</strong>「ねぇ、休みの日くらい掃除機かけてって言ったよね？」</div>
+          <div><span class="telop-line">掃除しない彼氏</span><span class="telop-line">悪いの<span class="telop-em">道具</span>でした。</span></div>
+        </div>
+
+        <div class="script-shot">
+          <div class="shot-head"><span class="shot-time">2.5 - 3.8秒</span><span class="shot-title">番組アイキャッチ</span></div>
+          <p style="margin:0; font-size:14.5px;">紙メモ風スタンプ『けんか家電メモ #03』。</p>
+        </div>
+
+        <div class="script-shot">
+          <div class="shot-head"><span class="shot-time">3.8 - 22.0秒</span><span class="shot-title">3D仕組み図解＋星1レビュー解析</span></div>
+          <div class="quote-box"><strong>レン：</strong>「いや、押し入れから出してコード繋ぐのが重いんだよ…！」<br /><strong>ミオ：</strong>「調べたらズボラが掃除しない一番の原因は“出すまでの3手間の重さ”。しかも安い軽量機を星1レビューで見ると“ヘッドに毛が絡んで毎回ハサミで切る地獄”“ゴミ捨てでホコリが舞う”って後悔ばっかり」</div>
+          <p style="margin:6px 0; font-size:14px; color:var(--muted);">映像：「扉を開ける・出す・コンセント」の3つの赤い壁を越える図解＋ローラーに毛が絡まる断面。</p>
+          <div><span class="telop-line">出すまでの<span class="telop-em">3手間が壁</span></span><span class="telop-line">安物の罠：<span class="telop-em">毛絡みとホコリ舞う</span></span><span class="telop-line">1秒で使える<span class="telop-em">出しっぱなし設計</span></span></div>
+        </div>
+
+        <div class="script-shot">
+          <div class="shot-head"><span class="shot-time">22.0 - 22.35秒</span><span class="shot-title">無音ドロップ転換</span></div>
+          <p style="margin:0; font-size:14.5px;">掃除機がスタンドからスッと持ち上がる音＋0.35秒無音。</p>
+        </div>
+
+        <div class="script-shot">
+          <div class="shot-head"><span class="shot-time">22.35 - 42.0秒</span><span class="shot-title">スマホ実写レビュー（画面内に小さく PR 表記）</span></div>
+          <div class="quote-box"><strong>レン：</strong>「出しっぱなしで1秒で使える軽いモデルに変えたら、なぜか俺のほうが毎日かけるようになりました。ただ正直、パワー最大だとバッテリーは15分くらいしか持たないので、広いお家を1回で全部やる人は予備バッテリーかドック付き必須です」</div>
+          <p style="margin:6px 0; font-size:14px; color:var(--muted);">撮影カット：①スタンドから片手で1秒ピックアップ ②ゴミを吸う手元 ③ヘッド裏のブラシ確認。</p>
+          <div><span class="telop-line">出しっぱなしで<span class="telop-em">1秒スタート</span></span><span class="telop-line">毛が絡みにくい<span class="telop-em">ヘッド構造</span></span><span class="telop-line">正直な欠点：<span class="telop-em">強モードは短め</span></span></div>
+        </div>
+
+        <div class="script-shot">
+          <div class="shot-head"><span class="shot-time">42.0 - 48.0秒</span><span class="shot-title">問いかけ＋まとめ誘導＋1.8s静止</span></div>
+          <div class="quote-box"><strong>ミオ：</strong>「最初からこれ置いとけばケンカしなかったね」</div>
+          <div><span class="telop-line">掃除機かけるの<span class="telop-em">どっちの役目？</span></span><span class="telop-line">ズボラでも続いた掃除機は<span class="telop-em">プロフのまとめへ(PR)</span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: 安全チェック -->
+    <section id="panel-safety" class="panel" role="tabpanel">
+      <h2>BAN防止＆公開前チェック（保存機能付き）</h2>
+      <p style="color:var(--muted);">チェック状態はこの端末に自動保存されます。開設前・動画公開前に2人で確認してください。</p>
+
+      <div class="check-group" id="checklist-setup">
+        <span class="badge badge-warn">アカウント開設・運用ルール</span>
+        <div class="check-progress" data-progress="setup">進捗：0 / 5 完了</div>
+
+        <label class="check-item">
+          <input type="checkbox" data-check-id="s1" data-group="setup" />
+          <span class="check-text">
+            <strong>専用メールの完全分離</strong>
+            <span>新しいGoogleアカウントを作り、既存アカウントの復旧連絡先やログイン同期に混ぜない。</span>
+          </span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" data-check-id="s2" data-group="setup" />
+          <span class="check-text">
+            <strong>YouTubeは先輩の端末・番号で固定管理</strong>
+            <span>通常・中級・上級機能認証を先輩側で完了し、別端末・別地域IPからの同時ログインを避ける。</span>
+          </span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" data-check-id="s3" data-group="setup" />
+          <span class="check-text">
+            <strong>Instagram / TikTokの連携すべてオフ</strong>
+            <span>専用メールだけで新規作成し、連絡先同期・個人アカウントとの統合リンクを全部切る。</span>
+          </span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" data-check-id="s4" data-group="setup" />
+          <span class="check-text">
+            <strong>使い捨てSMS・VPNを絶対に使わない</strong>
+            <span>正規の携帯番号と普段使う正規回線・専用Chromeプロファイルで運用する。</span>
+          </span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" data-check-id="s5" data-group="setup" />
+          <span class="check-text">
+            <strong>開設後3〜7日の温め期間</strong>
+            <span>作成直後の連投や外部リンク貼付を控え、自然な視聴・保存の後に初回投稿を行う。</span>
+          </span>
+        </label>
+      </div>
+
+      <div class="check-group" id="checklist-publish">
+        <span class="badge badge-sage">毎回公開前の法令・規約チェック</span>
+        <div class="check-progress" data-progress="publish">進捗：0 / 5 完了</div>
+
+        <label class="check-item">
+          <input type="checkbox" data-check-id="p1" data-group="publish" />
+          <span class="check-text">
+            <strong>メーカー画像・Amazon画像の転載ゼロ</strong>
+            <span>公式写真や販売ページのスクショ・切り抜き・AI加工を1枚も使っていない。</span>
+          </span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" data-check-id="p2" data-group="publish" />
+          <span class="check-text">
+            <strong>実物の見た目誤認ゼロ（8:2分離）</strong>
+            <span>AIパートはロゴなし汎用家電のみ。紹介商品そのものは後半のスマホ実写だけで見せる。</span>
+          </span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" data-check-id="p3" data-group="publish" />
+          <span class="check-text">
+            <strong>ステマ規制対応（動画内・概要欄のPR表記）</strong>
+            <span>画面内の見やすい位置と投稿文の先頭に『PR』が明記されている。</span>
+          </span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" data-check-id="p4" data-group="publish" />
+          <span class="check-text">
+            <strong>正直なデメリット1点＆根拠なき断定なし</strong>
+            <span>「絶対壊れない」「一番安い」等の誇張がなく、音や電気代などの注意点も伝えている。</span>
+          </span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" data-check-id="p5" data-group="publish" />
+          <span class="check-text">
+            <strong>AI生成ラベル＆Amazon価格ルール順守</strong>
+            <span>各SNSのAI申告トグルを適切に設定し、テキスト内で商品価格を固定表記していない。</span>
+          </span>
+        </label>
+      </div>
+
+      <h2>先輩との事前合意メモ（LINE送信用）</h2>
+      <p style="font-size:14.5px; color:var(--muted);">あとで収益が出て会社化する際に揉めないよう、最初に1通だけ残しておく用テンプレートです。</p>
+      <div class="template-pre" id="agreementText">『けんか家電メモ』共同運用の確認メモ
+
+1. 役割とアカウント
+・企画・台本・AIアニメ制作：自分
+・YouTube管理・投稿・実写分担：先輩
+・共同事業の資産として扱い、単独での削除・売却・別利用はしない。
+
+2. 利益と経費の分け方
+・報酬分配：【 例：経費差し引き後 50% : 50% 】
+・検証用に買った家電や消耗品はレシートを共有し、利益から精算。
+・受取側の税負担が増えないよう、確定申告分も考慮して精算する。
+
+3. 会社化の目安
+・月間の手残り利益が【 例：月30万円を3ヶ月連続 】を超えたら法人化を相談し、口座と契約を法人へ移行する。</div>
+      <button type="button" class="btn-copy" id="copyAgreementBtn">この合意メモをコピー</button>
+      <span class="copy-feedback" id="agreementFeedback" role="status" aria-live="polite">コピーしました</span>
+    </section>
+  </main>
+
+  <footer>
+    けんか家電メモ｜共同企画プレビュー（検索非公開・社内共有用）
+  </footer>
+
+  <script>
+    (function () {
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const panels = document.querySelectorAll('.panel');
+
+      function activateTab(tabName) {
+        tabBtns.forEach(btn => {
+          const isMatch = btn.dataset.tab === tabName;
+          btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+        });
+        panels.forEach(panel => {
+          panel.classList.toggle('is-active', panel.id === 'panel-' + tabName);
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => activateTab(btn.dataset.tab));
+      });
+
+      const epBtns = document.querySelectorAll('.ep-btn');
+      const epViews = document.querySelectorAll('.ep-view');
+
+      epBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.ep;
+          epBtns.forEach(b => b.setAttribute('aria-selected', b === btn ? 'true' : 'false'));
+          epViews.forEach(v => v.classList.toggle('is-active', v.id === 'ep-' + target));
+        });
+      });
+
+      // Checklist persistence
+      const STORAGE_KEY = 'kaden_memo_checks_v1';
+      let saved = {};
+      try {
+        saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      } catch (e) {
+        saved = {};
+      }
+
+      const checkboxes = document.querySelectorAll('input[data-check-id]');
+
+      function refreshCheckUI() {
+        const counts = { setup: { done: 0, total: 0 }, publish: { done: 0, total: 0 } };
+        checkboxes.forEach(cb => {
+          const g = cb.dataset.group;
+          counts[g].total += 1;
+          if (cb.checked) counts[g].done += 1;
+          cb.closest('.check-item').classList.toggle('is-checked', cb.checked);
+        });
+        Object.keys(counts).forEach(g => {
+          const el = document.querySelector('[data-progress="' + g + '"]');
+          if (el) el.textContent = '進捗：' + counts[g].done + ' / ' + counts[g].total + ' 完了';
+        });
+      }
+
+      checkboxes.forEach(cb => {
+        if (saved[cb.dataset.checkId]) cb.checked = true;
+        cb.addEventListener('change', () => {
+          saved[cb.dataset.checkId] = cb.checked;
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+          } catch (e) {}
+          refreshCheckUI();
+        });
+      });
+      refreshCheckUI();
+
+      // Copy helpers
+      function copyText(text, feedbackEl) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showFeedback(feedbackEl)).catch(() => fallbackCopy(text, feedbackEl));
+        } else {
+          fallbackCopy(text, feedbackEl);
+        }
+      }
+
+      function fallbackCopy(text, feedbackEl) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        showFeedback(feedbackEl);
+      }
+
+      function showFeedback(el) {
+        el.classList.add('is-visible');
+        setTimeout(() => el.classList.remove('is-visible'), 2200);
+      }
+
+      document.getElementById('copyPlanBtn').addEventListener('click', () => {
+        const msg = [
+          'お疲れ様です！家電アフィリエイトの初回企画と台本3本をまとめました。',
+          '',
+          '【企画タイトル案】『けんか家電メモ』',
+          '・同棲2年目のカップル（レン＆ミオ）の日常アニメ×星1レビュー分析×実物レビュー',
+          '・前半8割AIアニメ＋3D図解、後半2割スマホ実写で規約・著作権リスクを回避します',
+          '',
+          '【初回3本テーマ】',
+          '① 加湿器の白い粉＆カビ問題',
+          '② 部屋干しの生乾き臭＆サーキュレーター',
+          '③ 掃除機をかけない彼氏の心理と1秒設計',
+          '',
+          '下の企画書ページからキャラ設定や台本も見られるので、名前や進め方の希望があれば教えてください！',
+          window.location.href
+        ].join('\n');
+        copyText(msg, document.getElementById('copyFeedback'));
+      });
+
+      document.getElementById('copyAgreementBtn').addEventListener('click', () => {
+        const text = document.getElementById('agreementText').textContent;
+        copyText(text, document.getElementById('agreementFeedback'));
+      });
+    })();
+  </script>
+</body>
+</html>
