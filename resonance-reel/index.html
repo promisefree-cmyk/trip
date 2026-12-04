@@ -117,6 +117,23 @@
     transition: background 0.2s ease;
   }
   .btn:hover { background: #1D382B; }
+  .btn.sub {
+    background: #F4EFE6;
+    color: var(--ink);
+    border: 1px solid var(--border);
+  }
+  .btn.sub:hover { background: #EAE2D3; }
+  .btn.ready {
+    background: #1C6B52;
+    border-color: #1C6B52;
+  }
+  .save-note {
+    margin: 2px 0 0;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--muted);
+    text-align: center;
+  }
   h2 {
     margin: 0 0 14px;
     font-family: "Shippori Mincho", "Yu Mincho", serif;
@@ -211,7 +228,9 @@
         </video>
       </div>
       <div class="btn-stack">
-        <a class="btn" href="resonance_intro_instagram_reel.mp4?v=2" download="resonance_reso_instagram_pv.mp4">動画を保存する（MP4）</a>
+        <button id="save-main-btn" class="btn" type="button" onclick="saveVideoSmart()">動画を保存する（スマホ写真・PC対応）</button>
+        <button id="save-file-btn" class="btn sub" type="button" onclick="downloadVideoDirect()">ファイルとして直接保存する</button>
+        <p id="save-status" class="save-note">iPhoneは上のボタンから「ビデオを保存」を選ぶと写真アプリに入ります（LINE等から開いた場合はSafariで開くと保存できます）</p>
       </div>
     </div>
     <div class="card">
@@ -250,6 +269,110 @@ https://powerplate-news.com/
 </main>
 <footer>RESONANCE CHIROPRACTIC YOYOGI PARK — PRIVATE REVIEW ROOM</footer>
 <script>
+const VIDEO_URL = "resonance_intro_instagram_reel.mp4?v=2";
+const VIDEO_FILENAME = "resonance_reso_instagram_pv.mp4";
+let cachedBlob = null;
+let cachedFile = null;
+let isFetching = false;
+
+async function ensureVideoBlob(btn, statusEl) {
+  if (cachedBlob) return cachedBlob;
+  if (isFetching) return null;
+  isFetching = true;
+  const orig = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = "動画データを読み込み中…";
+  try {
+    const res = await fetch(VIDEO_URL, { cache: "force-cache" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const total = Number(res.headers.get("content-length") || 0);
+    if (res.body && total > 0) {
+      const reader = res.body.getReader();
+      const chunks = [];
+      let loaded = 0;
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        chunks.push(value);
+        loaded += value.length;
+        const pct = Math.min(99, Math.round((loaded / total) * 100));
+        btn.textContent = "保存の準備中… " + pct + "%";
+      }
+      cachedBlob = new Blob(chunks, { type: "video/mp4" });
+    } else {
+      cachedBlob = await res.blob();
+    }
+    cachedFile = new File([cachedBlob], VIDEO_FILENAME, { type: "video/mp4" });
+    return cachedBlob;
+  } catch (e) {
+    statusEl.textContent = "読み込みに失敗しました。通信環境をご確認のうえ再度お試しください。";
+    return null;
+  } finally {
+    isFetching = false;
+    btn.disabled = false;
+    if (!cachedBlob) btn.textContent = orig;
+  }
+}
+
+function triggerBlobDownload(blob) {
+  const objUrl = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = objUrl;
+  a.download = VIDEO_FILENAME;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(objUrl), 60000);
+}
+
+async function saveVideoSmart() {
+  const btn = document.getElementById("save-main-btn");
+  const statusEl = document.getElementById("save-status");
+  const wasCached = Boolean(cachedFile);
+  if (!cachedFile) {
+    const blob = await ensureVideoBlob(btn, statusEl);
+    if (!blob) return;
+  }
+  const canFileShare = typeof navigator.canShare === "function" && navigator.canShare({ files: [cachedFile] });
+  if (canFileShare) {
+    try {
+      await navigator.share({ files: [cachedFile], title: "Reso × レゾナンス代々木公園 紹介PV" });
+      btn.classList.remove("ready");
+      btn.textContent = "動画を保存する（スマホ写真・PC対応）";
+      statusEl.textContent = "共有メニューを開きました。「ビデオを保存」で写真アプリに保存できます。";
+      return;
+    } catch (err) {
+      if (err && err.name === "AbortError") {
+        btn.classList.remove("ready");
+        btn.textContent = "動画を保存する（スマホ写真・PC対応）";
+        return;
+      }
+      if (!wasCached) {
+        btn.classList.add("ready");
+        btn.textContent = "準備完了！もう一度タップして写真へ保存";
+        statusEl.textContent = "準備ができました。上の緑ボタンをもう一度タップすると保存メニューが開きます。";
+        return;
+      }
+    }
+  }
+  triggerBlobDownload(cachedBlob);
+  btn.classList.remove("ready");
+  btn.textContent = "保存を開始しました";
+  statusEl.textContent = "ダウンロードを開始しました（スマホは「ファイル」またはダウンロードフォルダに入ります）。";
+  setTimeout(() => { btn.textContent = "動画を保存する（スマホ写真・PC対応）"; }, 2400);
+}
+
+async function downloadVideoDirect() {
+  const btn = document.getElementById("save-file-btn");
+  const statusEl = document.getElementById("save-status");
+  const blob = await ensureVideoBlob(btn, statusEl);
+  if (!blob) return;
+  triggerBlobDownload(blob);
+  btn.textContent = "保存を開始しました";
+  statusEl.textContent = "動画ファイルの保存を開始しました。";
+  setTimeout(() => { btn.textContent = "ファイルとして直接保存する"; }, 2400);
+}
+
 function copyCaption(btn) {
   navigator.clipboard.writeText(document.getElementById('ig-caption').textContent).then(() => {
     btn.textContent = 'コピーしました';
