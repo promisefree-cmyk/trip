@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>🏡 『ガチガチさんち（根本家）』公式キャラクター図鑑＆週3連載ガイド</title>
+<title>📺 『ガチガチさんち ― 根本家のまいにち ―』公式シリーズ構成＆8キャラ設定資料集</title>
 <style>
 :root {
   --linen: #FAF8F5;
@@ -14,13 +14,14 @@
   --gold-deep: #8C6239;
   --ink: #18211C;
   --muted: #526059;
+  --soft-green: #EDF4F0;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
   font-family: "Noto Sans JP", "Yu Gothic", sans-serif;
   background: var(--linen);
   color: var(--ink);
-  line-height: 1.7;
+  line-height: 1.72;
 }
 .serif { font-family: "Noto Serif JP", "Yu Mincho", serif; }
 header {
@@ -30,214 +31,342 @@ header {
   border-bottom: 3px solid var(--gold);
 }
 .wrap { max-width: 1120px; margin: 0 auto; }
-.eyebrow { font-size: 11px; letter-spacing: 0.2em; color: #D9BC7A; font-weight: 700; }
+.eyebrow { font-size: 11px; letter-spacing: 0.18em; color: #D9BC7A; font-weight: 700; }
 h1 { font-size: clamp(20px, 3vw, 29px); margin-top: 4px; font-weight: 600; }
 .sub { font-size: 13.5px; color: #D8E2DC; margin-top: 6px; }
-.nav-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.nav-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 14px; }
 .nav-pill {
   display: inline-block; text-decoration: none; font-size: 12.5px; font-weight: 700;
-  padding: 7px 15px; border-radius: 999px; border: 1px solid var(--gold);
+  padding: 7px 14px; border-radius: 999px; border: 1px solid var(--gold);
   color: #FAF8F5;
 }
 .nav-pill.gold { background: var(--gold); color: #10241A; }
 
-main { padding: 26px 18px 64px; }
+main { padding: 26px 18px 68px; }
 .hero-card {
   background: #FFFFFF; border-radius: 20px; overflow: hidden;
   border: 1.5px solid rgba(197,160,89,0.5);
   box-shadow: 0 18px 44px rgba(16,36,26,0.10);
-  margin-bottom: 34px;
+  margin-bottom: 32px;
 }
 .hero-card img { width: 100%; height: auto; display: block; background: #FAF4E6; }
-.hero-body { padding: 20px 22px; }
-.hero-body h2 { font-size: 20px; color: var(--forest); margin-bottom: 8px; }
+.hero-body { padding: 22px; }
+.theme-banner {
+  background: linear-gradient(135deg, #163023 0%, #1B3B2B 100%);
+  color: #FAF8F5; border-radius: 14px; padding: 18px 20px; margin-bottom: 16px;
+  border: 1px solid rgba(197,160,89,0.45);
+}
+.theme-banner .t-label { font-size: 11px; letter-spacing: 0.2em; color: #D9BC7A; font-weight: 700; }
+.theme-banner .t-main { font-size: clamp(18px, 2.5vw, 23px); margin-top: 4px; font-weight: 600; }
+.theme-banner .t-sub { font-size: 13.5px; color: #DCE6E0; margin-top: 4px; }
 .hero-body p { font-size: 14px; color: var(--muted); }
-.highlight-box {
-  margin-top: 14px; padding: 14px 16px; border-radius: 12px;
+.principle-pill {
+  margin-top: 14px; padding: 13px 16px; border-radius: 12px;
   background: var(--linen-deep); border-left: 4px solid var(--gold);
   font-size: 13.5px; color: var(--forest);
 }
 
 .sec-title {
   font-size: clamp(19px, 2.5vw, 23px); color: var(--forest);
-  padding-bottom: 10px; margin: 34px 0 18px;
+  padding-bottom: 10px; margin: 36px 0 18px;
   border-bottom: 1.5px solid rgba(27,59,43,0.16);
 }
-.cast-grid {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 16px;
-}
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 15px; }
+
 .char-card {
-  background: #FFFFFF; border-radius: 16px; padding: 18px;
+  background: #FFFFFF; border-radius: 18px; padding: 20px;
   border: 1px solid rgba(27,59,43,0.14);
-  box-shadow: 0 8px 22px rgba(15,23,42,0.05);
-  display: flex; flex-direction: column; gap: 8px;
+  box-shadow: 0 10px 26px rgba(15,23,42,0.05);
+  display: flex; flex-direction: column; gap: 10px;
 }
-.char-card.new-star {
-  border: 2px solid var(--gold);
-  background: linear-gradient(180deg, #FFFDF7 0%, #FFFFFF 100%);
-}
-.char-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.char-name { font-size: 17px; font-weight: 800; color: var(--forest); }
+.char-card.star { border: 2px solid var(--gold); background: linear-gradient(180deg, #FFFDF8 0%, #FFFFFF 100%); }
+.char-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.char-name { font-size: 18px; font-weight: 800; color: var(--forest); }
 .badge {
   font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 999px;
-  background: var(--linen-deep); color: var(--gold-deep); white-space: nowrap;
+  background: var(--linen-deep); color: var(--gold-deep);
 }
 .badge.gold { background: var(--gold); color: #10241A; }
 .char-role { font-size: 12.5px; font-weight: 700; color: var(--gold-deep); }
-.quote {
-  font-size: 13px; font-weight: 700; color: var(--forest);
-  background: var(--linen); padding: 7px 11px; border-radius: 10px;
+.concept-box {
+  background: var(--soft-green); border-radius: 10px; padding: 9px 12px;
+  font-size: 13.5px; font-weight: 700; color: var(--forest);
 }
 .char-txt { font-size: 13px; color: var(--muted); }
-.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
-.tags span {
-  font-size: 11.5px; padding: 3px 9px; border-radius: 999px;
-  background: #EDF4F0; color: var(--forest); font-weight: 600;
+.acting-pair {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 2px;
+}
+.act-box {
+  border-radius: 10px; padding: 9px 10px; font-size: 12px; line-height: 1.55;
+}
+.act-box.tense { background: #FDF3EF; border: 1px solid #F1C9BA; color: #7C3620; }
+.act-box.relax { background: #EEF7F2; border: 1px solid #B7DEC9; color: #194D33; }
+.act-box strong { display: block; font-size: 11px; margin-bottom: 2px; }
+
+details {
+  margin-top: 4px; border-top: 1px dashed rgba(27,59,43,0.16); padding-top: 8px;
+}
+summary {
+  cursor: pointer; font-size: 12.5px; font-weight: 700; color: var(--forest);
+  list-style: none;
+}
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "＋ "; color: var(--gold-deep); }
+details[open] summary::before { content: "－ "; }
+.detail-body { margin-top: 8px; font-size: 12.5px; color: var(--muted); display: flex; flex-direction: column; gap: 6px; }
+.detail-body strong { color: var(--forest); }
+
+.info-card {
+  background: #FFFFFF; border-radius: 16px; padding: 17px;
+  border: 1px solid rgba(27,59,43,0.14);
+}
+.info-card h3 { font-size: 15.5px; color: var(--forest); margin-bottom: 6px; }
+.info-card p { font-size: 13px; color: var(--muted); }
+.blog-tag {
+  display: inline-block; margin-top: 8px; font-size: 11.5px; font-weight: 700;
+  color: var(--gold-deep); background: var(--linen-deep); padding: 3px 10px; border-radius: 999px;
 }
 
-.schedule-grid {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-  gap: 16px;
+.rules-box {
+  background: #FFFFFF; border-radius: 16px; padding: 20px 22px;
+  border: 1.5px solid rgba(197,160,89,0.45);
 }
-.week-card {
-  background: #FFFFFF; border-radius: 16px; padding: 18px;
-  border: 1px solid rgba(27,59,43,0.15);
-}
-.week-card h3 { font-size: 16px; color: var(--forest); margin-bottom: 10px; }
-.slot { margin-bottom: 10px; font-size: 13px; }
-.slot strong { color: var(--forest); }
-.slot.sat {
-  background: var(--linen-deep); padding: 10px 12px; border-radius: 10px;
-  border-left: 3px solid var(--gold); margin-bottom: 0;
-}
+.rules-box ol { padding-left: 20px; font-size: 13.5px; color: var(--ink); }
+.rules-box li { margin-bottom: 7px; }
 </style>
 </head>
 <body>
 <header>
   <div class="wrap">
-    <div class="eyebrow">RAYLEIGH OFFICIAL CANON v3.0 — 週3回ストーリー連載 × 土曜あさ9時ブログ連動</div>
-    <h1 class="serif">🏡 『ガチガチさんち（根本家）』全8キャラ公式図鑑</h1>
-    <p class="sub">父母＋高1バスケ部兄＋小3妹＋祖父母＋柴犬のびまる＋杉山先生（Mrボディハック）</p>
+    <div class="eyebrow">LONG-FORM ANIME SERIES BIBLE v4.0 — 口癖固定廃止・長編アニメ仕様</div>
+    <h1 class="serif">📺 『ガチガチさんち ― 根本家のまいにち ―』公式設定資料集</h1>
+    <p class="sub">100話・四季のイベント・学校・部活・気象ゆらぎまで自走する、根本家（全8キャラ）の内面＆演技バイブル</p>
     <div class="nav-row">
       <a class="nav-pill gold" href="index.html?v=11">🎬 動画試写室へ戻る</a>
-      <a class="nav-pill" href="#cast">👥 全8キャラ一覧</a>
-      <a class="nav-pill" href="#schedule">📅 週3回・4週ストーリー表</a>
+      <a class="nav-pill" href="#cast">👥 全8キャラ演技設計</a>
+      <a class="nav-pill" href="#stages">🏘️ 6大舞台マップ</a>
+      <a class="nav-pill" href="#engines">⚙️ 100話の6大エンジン</a>
     </div>
   </div>
 </header>
 
 <main class="wrap">
   <section class="hero-card">
-    <img src="assets/cast_lineup_8char_nemoto_16x9.jpg?v=3" alt="根本家（ガチガチさんち）全8キャラクター勢ぞろい公式シート">
+    <img src="assets/cast_lineup_8char_nemoto_16x9.jpg?v=4" alt="根本家（ガチガチさんち）全8キャラクター勢ぞろい公式シート">
     <div class="hero-body">
-      <h2 class="serif">正式苗字：根本（ねもと）家 ／ 愛称「ガチガチさんち」の由来</h2>
-      <p>目黒区・中目黒の隣町エリアに暮らす三世代6人＋柴犬のにぎやか一家。家族みんな真面目で頑張りすぎるあまり、72歳のおじいちゃん（げんぞう）と柴犬のびまる以外は体のどこかがガチガチ。院名Rooton（根っこ・根本）と同じ<strong>「根本（ねもと）」</strong>が苗字なのに、家族みんな真面目で頑張りすぎてすぐ固まってしまうことから、近所や杉山先生の間で親しみを込めて<strong>「ガチガチさんち」</strong>と呼ばれています。</p>
-      <div class="highlight-box">
-        <strong>🎬 明日12/5（土）あさ9時SPとの自然なつなぎ方</strong>：12/5の導入アニメにいた男の子は「バスケ部オフで私服姿の兄・ゆうた」、妹・こはるは「お友達の誕生日会で留守だった」設定。次回12/8（火）の冒頭でこはるが「私だけ置いてずるーい！」と突っ込み、8人新体制へ鮮やかに合流します。
+      <div class="theme-banner">
+        <div class="t-label">CORE THEME — 作品の背骨</div>
+        <div class="t-main serif">「がんばり屋ほど、ちょっと力みすぎちゃうだけ。」</div>
+        <div class="t-sub">心と体の“根っこ（Rooton）”がほどけるとき、明日は少しやさしくなる。</div>
+      </div>
+      <p>目黒川沿いの下町人情あふれる街に暮らす<strong>根本（ねもと）家</strong>。家族みんな真面目で一生懸命すぎるあまり、つい心も体も力んでしまうことから、商店街や杉山先生に親しみを込めて<strong>「ガチガチさんち」</strong>と呼ばれています。</p>
+      <div class="principle-pill">
+        <strong>🎬 長編アニメ仕様への大刷新（口癖固定を廃止）</strong>：単発の決め台詞に縛るのではなく、全員に<strong>「価値観・愛されギャップ・感情4段階の話し方・暮らし・緊張と脱力の視覚演技・成長アーク」</strong>を設計。どんな日常や季節イベントでも自然に物語が生まれます。
       </div>
     </div>
   </section>
 
-  <h2 id="cast" class="sec-title serif">👥 全8キャラクター設定（8色・頭文字完全分離）</h2>
-  <section class="cast-grid">
+  <h2 id="cast" class="sec-title serif">👥 全8キャラクター深掘り設計（タップで話し方4段階・暮らし・成長アークを表示）</h2>
+  <section class="grid-2">
     <article class="char-card">
-      <div class="char-head"><span class="char-name">根本 けんじ</span><span class="badge">お父さん・43歳</span></div>
-      <div class="char-role">会社員（都内デスクワーク）｜ 水色×紺</div>
-      <div class="quote">「靴下が…あと5センチ遠い…」</div>
-      <p class="char-txt">家族思いで誠実なお人好し。仕事も家事も気合で乗り切ろうとして腰や背中を固め、毎朝靴下に敗北する愛されパパ。</p>
-      <div class="tags"><span>朝の靴下腰ピキッ</span><span>デスクワーク腰</span><span>雪かき・冬キャンプ</span></div>
-    </article>
-
-    <article class="char-card">
-      <div class="char-head"><span class="char-name">根本 みほ</span><span class="badge">お母さん・41歳</span></div>
-      <div class="char-role">主婦兼パート事務 ｜ テラコッタ×生成り</div>
-      <div class="quote">「揉んでも10分で戻るんだけど〜！」</div>
-      <p class="char-txt">一家の太陽で段取り上手。自分のケアは後回しで、つい肩を強く揉んでは10分で戻る頑張り屋（中目黒の来店メイン層共感役）。</p>
-      <div class="tags"><span>洗濯・家事の肩こり</span><span>低気圧・自律神経</span><span>朝の食いしばり</span></div>
-    </article>
-
-    <article class="char-card new-star">
-      <div class="char-head"><span class="char-name">根本 ゆうた</span><span class="badge gold">NEW 高1兄・16歳</span></div>
-      <div class="char-role">高校1年・男子バスケ部 ｜ 紺×白×オレンジ</div>
-      <div class="quote">「リングまで…あと5センチなんだよ！」</div>
-      <p class="char-txt">努力家で根は妹思いの兄貴。クールぶって「若いから平気！」と強がった直後に体中ピキッとなり妹に秒でバラされる。父と「親子あと5センチ」の鉄板対比。</p>
-      <div class="tags"><span>バスケ着地・膝＆足首</span><span>シュート肩前側</span><span>勉強＆スマホ首</span></div>
-    </article>
-
-    <article class="char-card new-star">
-      <div class="char-head"><span class="char-name">根本 こはる</span><span class="badge gold">NEW 小3妹・9歳</span></div>
-      <div class="char-role">小学3年・お絵描き＆シール好き ｜ 山吹×赤</div>
-      <div class="quote">「え〜っ！またガチガチじゃん！」</div>
-      <p class="char-txt">好奇心旺盛で観察眼が鋭い太陽ガール。視聴者の「なんで腰が重いのにそこを押さえるの？」を無邪気に代弁する進行＆ツッコミ役。</p>
-      <div class="tags"><span>重いランドセル姿勢</span><span>お絵描き・授業猫背</span><span>冬休みこたつ丸まり</span></div>
+      <div class="char-head"><span class="char-name">根本 けんじ</span><span class="badge">父・43歳・営業課長</span></div>
+      <div class="char-role">落ち着いた紺×キャメル ｜ 縦長四角シルエット</div>
+      <div class="concept-box">“ちゃんとした大黒柱”でいたい、真面目で不器用な愛家族お父さん</div>
+      <p class="char-txt">頼まれると断れない誠実な課長。極度の心配性＆方向音痴で分刻みの旅行計画を立てて駅で迷い、虫と怖い映画はこはるより苦手。</p>
+      <div class="acting-pair">
+        <div class="act-box tense"><strong>緊張サイン（作画）</strong>両肩15度上昇・首が埋まる四角い鎧・左手でうなじさすり・眉間縦じわ</div>
+        <div class="act-box relax"><strong>脱力サイン（作画）</strong>長い息で0.5秒かけ両肩が2段階ストン落ち・輪郭が丸く和らぐ</div>
+      </div>
+      <details><summary>話し方4段階・暮らし・成長アークを見る</summary>
+        <div class="detail-body">
+          <div><strong>話し方</strong>：平常は穏やかな相槌／ワクワク時は少年のように段取り熱弁／ピンチ時は「平気平気」と短く強がり目が泳ぐ／脱力時は低く柔らかな本音。</div>
+          <div><strong>暮らし</strong>：日曜朝の薄いコーヒー・メンチカツ・手帳眺めが好き。満員電車とみほの「ちょっと話があるんだけど」が苦手。</div>
+          <div><strong>長期成長</strong>：一人で背負い込む大黒柱から「家族を頼ることも信頼」と肩の力が抜けた自然体の父へ。</div>
+        </div>
+      </details>
     </article>
 
     <article class="char-card">
-      <div class="char-head"><span class="char-name">根本 ふみ</span><span class="badge">おばあちゃん・70歳</span></div>
-      <div class="char-role">ガーデニング＆料理名人 ｜ くすみピンク</div>
-      <div class="quote">「庭仕事のあとは階段がつらいわねぇ」</div>
-      <p class="char-txt">穏やかで上品な料理上手。庭仕事やごちそう作りに夢中になって何時間もしゃがみ続け、膝と腰が固まりがち。</p>
-      <div class="tags"><span>庭仕事あとの膝</span><span>階段・太もも付け根</span><span>寒い朝の手こわばり</span></div>
+      <div class="char-head"><span class="char-name">根本 みほ</span><span class="badge">母・41歳・主婦＆パン屋パート</span></div>
+      <div class="char-role">あたたかな杏色×クリーム白 ｜ 軽快エプロンシルエット</div>
+      <div class="concept-box">家の空気をまるごと温める、気配り上手な“先回り太陽ママ”</div>
+      <p class="char-txt">三世代の潤滑油で段取り上手だが実はおっちょこちょい。スマホを手に持ちながら探し、特売で同じ醤油を3本買い、隠れプリンは毎回こはるにバレる。</p>
+      <div class="acting-pair">
+        <div class="act-box tense"><strong>緊張サイン（作画）</strong>顎前傾・爪先重心・ハの字眉の笑顔・何を取りに来たか忘れ0.3秒静止</div>
+        <div class="act-box relax"><strong>脱力サイン（作画）</strong>椅子の背もたれへ「ぽすっ」・前髪が揺れ膝上で両手がひらりと開く</div>
+      </div>
+      <details><summary>話し方4段階・暮らし・成長アークを見る</summary>
+        <div class="detail-body">
+          <div><strong>話し方</strong>：明るく軽快／ワクワク時は早口で身振り大／ピンチ時は笑顔のまま半音上がり動き倍速／脱力時は語尾がふんわり伸び少女トーンに。</div>
+          <div><strong>暮らし</strong>：焼きたてパンの香り・夜のほうじ茶が好き。夕方の「今日のごはん何？」同時コールと急な冷え込みが苦手。</div>
+          <div><strong>長期成長</strong>：完璧に回す母から「手を抜いて頼っていい」と思える“休む上手なお母さん”へ。</div>
+        </div>
+      </details>
+    </article>
+
+    <article class="char-card star">
+      <div class="char-head"><span class="char-name">根本 ゆうた</span><span class="badge gold">高1・16歳・男子バスケ部</span></div>
+      <div class="char-role">さわやかな群青×オレンジ ｜ 成長期の細長い縦ライン</div>
+      <div class="concept-box">理想の自分に追いつきたい、まっすぐで不器用な“全力空回りボーイ”</div>
+      <p class="char-txt">朝練一番乗りの真面目な高1。家ではクールぶるが極度の妹思いでクリームパンと苺牛乳が好物。テスト前に突然部屋掃除を始める。</p>
+      <div class="acting-pair">
+        <div class="act-box tense"><strong>緊張サイン（作画）</strong>顎引きすぎ・首筋力み・拳握り・全身が棒のように直線化（硬質リズム）</div>
+        <div class="act-box relax"><strong>脱力サイン（作画）</strong>手首・肩・膝に“しなる柳の曲線”復活・照れくさそうに鼻の下こすり</div>
+      </div>
+      <details><summary>話し方4段階・暮らし・成長アークを見る</summary>
+        <div class="detail-body">
+          <div><strong>話し方</strong>：低めで短い等身大口調／ワクワク時はクールを保てず早口／ピンチ時は語気が硬くなりすぐ後悔／脱力時は素直な少年口調に。</div>
+          <div><strong>暮らし</strong>：夕陽の体育館・揚げたてコロッケ・こっそりのびまるのお腹に顔うずめが好き。人前スピーチと冬の布団脱出が苦手。</div>
+          <div><strong>長期成長</strong>：根性で力むほど強いと思っていた高1が「ここぞまで力を抜ける人が本当に強い」と体で理解していく。</div>
+        </div>
+      </details>
+    </article>
+
+    <article class="char-card star">
+      <div class="char-head"><span class="char-name">根本 こはる</span><span class="badge gold">小3・9歳・なぜなぜ探検家</span></div>
+      <div class="char-role">ひまわり黄×いちご赤 ｜ 弾む丸み＋よく揺れる髪</div>
+      <div class="concept-box">世界をまるごと虫メガネでのぞき込む、まっすぐな“なぜなぜ探検家”</div>
+      <p class="char-txt">大人が見過ごす不思議を見つける太陽ガール。実は負けず嫌いで夕方こっそり逆上がり特訓する努力家。雷の夜は急な甘えん坊に変身。</p>
+      <div class="acting-pair">
+        <div class="act-box tense"><strong>緊張サイン（作画）</strong>普段の弾みがピタッと停止・肩すぼめ・首前傾・内股のダンゴムシ姿勢</div>
+        <div class="act-box relax"><strong>脱力サイン（作画）</strong>両腕パァッと大バンザイ背伸び・揺れる髪がフワッと大きく跳ねる</div>
+      </div>
+      <details><summary>話し方4段階・暮らし・成長アークを見る</summary>
+        <div class="detail-body">
+          <div><strong>話し方</strong>：スキップのように弾む口調／ワクワク時は息継ぎを忘れて早口／ピンチ時はほっぺプクッか小さな声／脱力時は雲が晴れるように即笑顔。</div>
+          <div><strong>暮らし</strong>：自由帳の家族図鑑・目黒川のカモ数え・杉山先生の骨格模型が好き。ピーマンと静かな全校集会が苦手。</div>
+          <div><strong>長期成長</strong>：自分の楽しいで突っ走る9歳から、家族の頑張りやしんどさにそっと気づける心のやわらかいお姉さんへ。</div>
+        </div>
+      </details>
     </article>
 
     <article class="char-card">
-      <div class="char-head"><span class="char-name">根本 げんぞう</span><span class="badge">おじいちゃん・72歳</span></div>
-      <div class="char-role">元職人（朝散歩＆銭湯マニア）｜ 藍色×木目</div>
-      <div class="quote">「ガハハ！散歩と銭湯のおかげでピンピンじゃ！」</div>
-      <p class="char-txt">家族で唯一ピンピンな陽気ムードメーカー。張り切りすぎて冬キャンプや大掃除で先走る愛され健康お手本キャラ。</p>
-      <div class="tags"><span>足裏・ふくらはぎ脱力</span><span>真冬の冷え対策</span><span>入浴後の自律神経</span></div>
+      <div class="char-head"><span class="char-name">根本 ふみ</span><span class="badge">祖母・70歳・暮らしの達人</span></div>
+      <div class="char-role">うす藤色×抹茶グリーン ｜ やわらかな洋梨シルエット</div>
+      <div class="concept-box">家族の無事を願いながら暮らしを紡ぐ、やさしい“心配性の暮らし達人”</div>
+      <p class="char-txt">梅仕事や煮物で家の匂いを作る上品な祖母だが実はミーハー。流行りのスイーツや体操をすぐ試し3日で飽きる。絵文字びっしりスマホ送信。</p>
+      <div class="acting-pair">
+        <div class="act-box tense"><strong>緊張サイン（作画）</strong>胸の前で腕を内向きに抱え・背中丸まり・肩先だけ小さく上下する浅い息</div>
+        <div class="act-box relax"><strong>脱力サイン（作画）</strong>閉じていた胸がふんわりひらき視線が遠くの空へ・目尻の笑いじわ3本</div>
+      </div>
+      <details><summary>話し方4段階・暮らし・成長アークを見る</summary>
+        <div class="detail-body">
+          <div><strong>話し方</strong>：まるみのある優しい丁寧語／ワクワク時は両手を胸前で合わせ少女声／ピンチ時は早口でソワソワ心配／脱力時はじんわり広がる笑顔声。</div>
+          <div><strong>暮らし</strong>：縁側の緑茶・和菓子・商店街の井戸端会議が好き。台風や寒波の予報と家電の初期設定が苦手。</div>
+          <div><strong>長期成長</strong>：「もう歳だから」と控えめだった序盤から「いくつになっても体は応えてくれる」と散歩や楽しみを広げていく。</div>
+        </div>
+      </details>
     </article>
 
     <article class="char-card">
-      <div class="char-head"><span class="char-name">のびまる</span><span class="badge">柴犬・3歳</span></div>
-      <div class="char-role">全話出演・無言マスコット ｜ 赤柴オレンジ</div>
-      <div class="quote">（無言でビヨ〜ンとのびポーズ！）</div>
-      <p class="char-txt">マイペースな癒やし担当。家族がガチガチで大騒ぎする横で、空気を読まず極上の背骨のびを披露して笑いを誘う。</p>
-      <div class="tags"><span>全話無言出演</span><span>3秒フック癒やし</span><span>脱力のシンボル</span></div>
+      <div class="char-head"><span class="char-name">根本 げんぞう</span><span class="badge">祖父・72歳・元熟練職人</span></div>
+      <div class="char-role">渋い藍ねず×木肌ブラウン ｜ どっしり台形シルエット</div>
+      <div class="concept-box">“若いもんには負けん”と胸を張る、照れ屋で愛情深い“昭和の頑固ロマンチスト”</div>
+      <p class="char-txt">腕組みして威厳を保ちたがるが、こはるとのびまるの前では0.1秒で崩壊。隠れどら焼きで口元に餡子がつき、動画サイトの職人技に夢中。</p>
+      <div class="acting-pair">
+        <div class="act-box tense"><strong>緊張サイン（作画）</strong>反りすぎ腰＋腕組みつっかえ棒・呼ばれて上半身ごとロボット振り向き</div>
+        <div class="act-box relax"><strong>脱力サイン（作画）</strong>腕がほどけ背中が自然な丸みへ落ち・太い眉が平行になってほころぶ</div>
+      </div>
+      <details><summary>話し方4段階・暮らし・成長アークを見る</summary>
+        <div class="detail-body">
+          <div><strong>話し方</strong>：角のない江戸っ子職人語／ワクワク時は咳払いから少年のように段取り熱弁／ピンチ時は弱音を吐かず声だけ大きく／脱力時は渋く優しい一言。</div>
+          <div><strong>暮らし</strong>：早朝の目黒川散歩・盆栽と家の修繕・富士見湯・どら焼きが好き。「無理しないで」の過保護とカタカナ語が苦手。</div>
+          <div><strong>長期成長</strong>：「無理して踏ん張る＝現役」から「道具に油をさすように力を抜いて手入れするのが一流」と腑に落ちるカッコいい祖父へ。</div>
+        </div>
+      </details>
     </article>
 
     <article class="char-card">
-      <div class="char-head"><span class="char-name">杉山 慶彦 先生</span><span class="badge">Mrボディハック</span></div>
-      <div class="char-role">WHO基準カイロプラクター ｜ 深緑×黒×金</div>
-      <div class="quote">「今日もボディハックで、スッキリ解決！」</div>
-      <p class="char-txt">東京カレッジ・オブ・カイロプラクティック卒の頼れる街の先生。3Dで本当の原因を見せ、10秒の「押さえて動かして脱力」ケアでスッキリ導く。</p>
-      <div class="tags"><span>3D筋膜透視解説</span><span>10秒脱力ケア</span><span>中目黒Rooton予約</span></div>
+      <div class="char-head"><span class="char-name">のびまる</span><span class="badge">愛犬・柴犬（3歳）</span></div>
+      <div class="char-role">こんがり柴茶×モスグリーン首輪 ｜ 無言の脱力師匠</div>
+      <div class="concept-box">“ほら、そんなに力まなくていいよ”と背中で語る、無言の脱力師匠</div>
+      <p class="char-txt">家族の異変に膝へ顎を乗せる賢い癒やし犬。散歩途中の「拒否柴」発動＆冷蔵庫の音には0.1秒で出現。掃除機と雷だけはこはるの後ろへ隠れる。</p>
+      <div class="acting-pair">
+        <div class="act-box tense"><strong>異変察知サイン</strong>ヒコーキ耳・下がる尻尾・小さく丸まる・鼻先で膝をチョンと突く</div>
+        <div class="act-box relax"><strong>名物脱力作画</strong>背骨が波打つ極上のび・舌くるん大あくび・床へペターンお腹見せ寝</div>
+      </div>
+      <details><summary>暮らし・役割を見る</summary>
+        <div class="detail-body">
+          <div><strong>役割</strong>：言葉も心の声も一切なし。人間が考えすぎて固まる横で伸びて眠る姿そのものが、自然な緊張と脱力の巡りを映す鏡。</div>
+          <div><strong>暮らし</strong>：午前10時の縁側日向・げんぞう早朝散歩・精肉店の前が好き。</div>
+        </div>
+      </details>
+    </article>
+
+    <article class="char-card">
+      <div class="char-head"><span class="char-name">杉山 慶彦 先生</span><span class="badge">Mrボディハック・30代</span></div>
+      <div class="char-role">黒スクラブ×深緑×メガネ（髭なし）｜ WHO基準カイロプラクター</div>
+      <div class="concept-box">体の“なぜ？”をやさしい物語に変える、街の信頼できる“体の翻訳家”</div>
+      <p class="char-txt">東京カレッジ・オブ・カイロプラクティック卒の確かな見立ての持ち主。白板の絵が味ありすぎてこはるに「これタコ？」とツッコまれるお茶目な一面も。</p>
+      <div class="acting-pair">
+        <div class="act-box tense"><strong>自然体の立ち姿</strong>力みのないスッとした直立で、けんじやげんぞうの力みと並ぶだけで対比が完成</div>
+        <div class="act-box relax"><strong>信頼の演出作画</strong>こはるやふみと話す時は必ず膝を折って目線の高さへ降り、落ち着いた間合いで調律</div>
+      </div>
+      <details><summary>話し方4段階・暮らし・成長アークを見る</summary>
+        <div class="detail-body">
+          <div><strong>話し方</strong>：透き通る穏やかな丁寧語／ワクワク時はメガネの奥の目が細くなり身近なたとえ話／悩みを聴く時は声の調子を落とし深く頷く／脱力時は嬉しそうに微笑む。</div>
+          <div><strong>暮らし</strong>：中目黒の朝散歩・丁寧なコーヒー・たとえ話ネタ帳・商店街の和菓子が好き。難しい言葉で人を不安にさせることが苦手。</div>
+          <div><strong>長期成長</strong>：街に深く根付き、根本家の暮らしから「体のことは暮らしと心の真ん中にある」と街とともに育っていく。</div>
+        </div>
+      </details>
     </article>
   </section>
 
-  <h2 id="schedule" class="sec-title serif">📅 週3回ストーリー連載 × 土曜あさ9時ブログ連動（最初の4週間）</h2>
-  <p style="font-size:13.5px; color:var(--muted); margin-bottom:16px;">1話の出演は<strong>「主役＋相方（2〜3人）＋杉山先生＋のびまる」</strong>に絞って作画とテンポを安定させ、土曜あさ9時の特別編は<strong>1ヶ月先取りテーマで全5媒体動画＋Rooton公式HPブログ＋noteの3毛作</strong>で展開します。</p>
-
-  <section class="schedule-grid">
-    <article class="week-card">
-      <h3 class="serif">第1週（12/8〜12/12）</h3>
-      <div class="slot"><strong>火 19:00（日常①）</strong>：こはる（小3）重いランドセル＆授業猫背！首に触れず親指付け根から脱力（8人新体制お披露目）</div>
-      <div class="slot"><strong>木 19:00（日常②）</strong>：みほ（母）体操服＆バスケ着の冬洗濯で右肩ガチガチ！胸と腕の緊張をほどく</div>
-      <div class="slot sat"><strong>土 あさ9:00（特別編・ブログ連動）</strong>：急な寒波と低気圧で首元すくみ・頭重・眠りが浅い自律神経リセット</div>
-    </article>
-
-    <article class="week-card">
-      <h3 class="serif">第2週（12/15〜12/19）</h3>
-      <div class="slot"><strong>火 19:00（日常①）</strong>：ゆうた（高1バスケ部）ジャンプ着地でふくらはぎ＆膝「リングあと5cm」足首脱力</div>
-      <div class="slot"><strong>木 19:00（日常②）</strong>：ふみ（祖母）クリスマス料理の立ちっぱなし膝＆腰！太もも付け根から脱力</div>
-      <div class="slot sat"><strong>土 あさ9:00（特別編・ブログ連動）</strong>：クリスマス買い出し・雪かき・年末大掃除の「冬の腰ピキッ！」予防と体の使い方</div>
-    </article>
-
-    <article class="week-card">
-      <h3 class="serif">第3週（12/22〜12/26）</h3>
-      <div class="slot"><strong>火 19:00（日常①）</strong>：けんじ（父）師走残業＆通勤スマホ背中バキバキ！親子でみぞおち横・胸ひらきケア</div>
-      <div class="slot"><strong>木 19:00（日常②）</strong>：こはる（妹）イブの床座り＆ケーキ猫背を翌朝に残さない10秒背骨リセット</div>
-      <div class="slot sat"><strong>土 あさ9:00（特別編・ブログ連動）</strong>：冬キャンプ設営・冷たい寝袋・長距離ドライブで腰と首を固めないコツ</div>
-    </article>
-
-    <article class="week-card">
-      <h3 class="serif">第4週（12/29〜1/2）</h3>
-      <div class="slot"><strong>火 19:00（日常①）</strong>：みほ（母）大掃除の高い棚＆換気扇で腕が上がらない！鎖骨下と脇の前から脱力</div>
-      <div class="slot"><strong>木 19:00（日常②）</strong>：げんぞう（祖父）72歳ピンピンの秘訣！年越し前の足裏＆ふくらはぎ脱力リズム</div>
-      <div class="slot sat"><strong>土 あさ9:00（特別編・ブログ連動）</strong>：初詣の底冷え・人混み疲れ・こたつ丸まりを翌日に残さない自律神経＆骨盤ケア</div>
-    </article>
+  <h2 id="stages" class="sec-title serif">🏘️ 物語が広がる6大舞台マップ（中目黒）</h2>
+  <section class="grid-3">
+    <div class="info-card"><h3>① 根本家（築32年・二世帯風）</h3><p>ちゃぶ台・こたつ・陽だまりの縁側・2階の兄妹部屋。障子一枚で気配が伝わり本音がバレる物語の心臓部。</p></div>
+    <div class="info-card"><h3>② 目黒川沿いの通学路＆散歩道</h3><p>桜並木と四季の風。早朝散歩・部活朝練・登校・買い物が交差して話が自然に動き出す幕開けの道。</p></div>
+    <div class="info-card"><h3>③ 中目黒・根っこ商店街</h3><p>八百屋・揚げたてコロッケの精肉店・みほが働く小さなパン屋・和菓子屋。街の人情と季節感の舞台。</p></div>
+    <div class="info-card"><h3>④ 都立目黒台高校 体育館</h3><p>バッシュの音と夕陽。ゆうたの部活・仲間との切磋琢磨・スランプと力み解放を描く青春舞台。</p></div>
+    <div class="info-card"><h3>⑤ 近所の銭湯「富士見湯」</h3><p>富士山のペンキ絵と湯気。男三代・女三代が照れを脱いで本音をこぼし合う、裸の付き合いの聖域。</p></div>
+    <div class="info-card"><h3>⑥ 中目黒Rooton（街の体の図書室）</h3><p>木と白の明るい空間。杉山先生が暮らしのクセから緊張の根っこを楽しく翻訳し、家族がホッとする止まり木。</p></div>
   </section>
+
+  <h2 id="engines" class="sec-title serif">⚙️ 100話量産できる「6大ストーリー・エンジン（ブログ＆3D図鑑連動）」</h2>
+  <section class="grid-3">
+    <div class="info-card">
+      <h3>① 日常すれ違い回</h3>
+      <p>思いやりの空回りや分刻み旅行しおり・冷蔵庫プリン事件などで家の中がピリピリ→笑い合って一気に脱力。</p>
+      <span class="blog-tag">ブログ連動：気を遣う人の肩＆夜の呼吸</span>
+    </div>
+    <div class="info-card">
+      <h3>② 学校・部活チャレンジ回</h3>
+      <p>ゆうたのフリースローや定期テスト、こはるの逆上がり特訓。「力を抜くからしなやかに動ける」気づきの回。</p>
+      <span class="blog-tag">ブログ連動：本番の力み＆子どもの姿勢</span>
+    </div>
+    <div class="info-card">
+      <h3>③ 季節・祝日お出かけ回</h3>
+      <p>お花見場所取り・盆踊り・運動会・大掃除・初詣。張り切りすぎた体を街の知恵と富士見湯でペース調整。</p>
+      <span class="blog-tag">ブログ連動：大掃除・移動の腰脚ケア</span>
+    </div>
+    <div class="info-card">
+      <h3>④ 気象＆自律神経のゆらぎ回</h3>
+      <p>梅雨・台風・寒暖差で全員やる気ゼロ。「天気と一緒に揺らぐのが自然」と省エネモードを公認する癒やし回。</p>
+      <span class="blog-tag">ブログ連動：気圧・寒暖差と自律神経</span>
+    </div>
+    <div class="info-card">
+      <h3>⑤ 三世代ギャップほっこり回</h3>
+      <p>げんぞう初スマホ挑戦・男三代富士見湯サミット・梅仕事と時短の折衷案。世代を超えて温かく繋がる回。</p>
+      <span class="blog-tag">ブログ連動：スマホ首＆年齢別ケア</span>
+    </div>
+    <div class="info-card">
+      <h3>⑥ 家族イベント＆キャンプ回</h3>
+      <p>初めての冬キャンプ設営・母の日極秘作戦・こはる9歳誕生日。ハプニングを笑い合い焚き火の前でふっと脱力。</p>
+      <span class="blog-tag">ブログ連動：アウトドア＆イベント疲労</span>
+    </div>
+  </section>
+
+  <h2 class="sec-title serif">🎬 アニメーター＆脚本家向け「5つの黄金律」</h2>
+  <div class="rules-box">
+    <ol>
+      <li><strong>口癖ギャグ固定の完全禁止</strong>：すべての台詞は「その人の価値観 × その場の感情4段階」から毎回自然に紡ぐ。</li>
+      <li><strong>「緊張」と「脱力」の二極表現</strong>：こわばり・力みと、ゆるみ・ほどけを軸に描き、伝わりにくい専門語や誇張を使わない。</li>
+      <li><strong>映像で見せて言葉で説教しない</strong>：肩が上がる・上半身ごと振り向く・のびまるが伸びる・肩がストンと落ちる動きと間合いで語る。</li>
+      <li><strong>法規・ブランド表記の厳守</strong>：Mrボディハック（@mrbodyhack）、WHO基準カイロプラクター、東京カレッジ・オブ・カイロプラクティック卒業を厳守し、医療断定語はゼロ。</li>
+      <li><strong>1話完結 × ゆるやかな連続性</strong>：どの回から見ても笑えてホッとでき、続けて見るほど家族のささやかな成長に胸が温まる。</li>
+    </ol>
+  </div>
 </main>
 </body>
 </html>
