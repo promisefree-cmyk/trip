@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>3D筋膜・筋肉図鑑 — 次世代リニューアル構想＆ビフォー・アフター</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --surface: #FFFDF9;
+      --linen: #F2ECE2;
+      --ink: #1B231F;
+      --muted: #58635D;
+      --forest: #1B3B2B;
+      --forest-soft: rgba(27, 59, 43, 0.08);
+      --brass: #B88E3E;
+      --brass-line: rgba(184, 142, 62, 0.34);
+      --line: rgba(27, 35, 31, 0.11);
+      --crimson: #B93829;
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+      line-height: 1.78;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 18px 88px;
+    }
+
+    header.hero {
+      padding: 36px 0 28px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--forest);
+      background: var(--forest-soft);
+      border: 1px solid rgba(27, 59, 43, 0.16);
+      border-radius: 999px;
+      padding: 5px 13px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: "Shippori Mincho", serif;
+      font-size: clamp(24px, 5.8vw, 38px);
+      line-height: 1.32;
+      margin: 0 0 14px;
+      letter-spacing: 0.01em;
+      color: var(--ink);
+    }
+
+    .lead {
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 700px;
+      margin: 0 0 20px;
+    }
+
+    .verdict {
+      background: var(--surface);
+      border: 1px solid var(--brass-line);
+      border-left: 4px solid var(--forest);
+      border-radius: 14px;
+      padding: 16px 18px;
+      font-size: 14.5px;
+    }
+
+    .verdict strong {
+      color: var(--forest);
+    }
+
+    .section-head {
+      margin: 44px 0 18px;
+    }
+
+    .section-num {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--brass);
+      margin-bottom: 4px;
+    }
+
+    h2 {
+      font-family: "Shippori Mincho", serif;
+      font-size: clamp(20px, 4.6vw, 28px);
+      line-height: 1.38;
+      margin: 0 0 8px;
+    }
+
+    .section-sub {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .scene-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 18px 22px;
+      margin-bottom: 26px;
+      box-shadow: 0 14px 32px -26px rgba(27, 35, 31, 0.28);
+    }
+
+    .scene-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .scene-title {
+      font-family: "Shippori Mincho", serif;
+      font-size: clamp(18px, 4.3vw, 22px);
+      margin: 0;
+      line-height: 1.4;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: var(--linen);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 3px;
+      border: 1px solid var(--line);
+    }
+
+    .mode-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .mode-btn[aria-pressed="true"] {
+      background: var(--forest);
+      color: #FAF8F5;
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .frame-box {
+      background: var(--linen);
+      border-radius: 14px;
+      padding: 12px;
+      border: 1px solid var(--line);
+    }
+
+    .frame-box.is-after {
+      background: #F4EFE6;
+      border-color: var(--brass-line);
+    }
+
+    .frame-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--muted);
+    }
+
+    .frame-box.is-after .frame-label {
+      color: var(--forest);
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(27, 35, 31, 0.08);
+      color: var(--muted);
+    }
+
+    .frame-box.is-after .badge {
+      background: var(--forest);
+      color: #FAF8F5;
+    }
+
+    .frame-box img {
+      display: block;
+      width: 100%;
+      max-height: 620px;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #FAF8F5;
+    }
+
+    .scene-card[data-view="after"] .frame-box.is-before {
+      display: none;
+    }
+
+    .scene-card[data-view="before"] .frame-box.is-after {
+      display: none;
+    }
+
+    .points {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .point-box {
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13.8px;
+      border: 1px solid var(--line);
+      background: #FAF8F5;
+    }
+
+    .point-box.is-now {
+      border-left: 3px solid var(--crimson);
+    }
+
+    .point-box.is-next {
+      border-left: 3px solid var(--forest);
+      background: rgba(27, 59, 43, 0.04);
+    }
+
+    .point-tag {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--muted);
+    }
+
+    .point-box.is-now .point-tag { color: var(--crimson); }
+    .point-box.is-next .point-tag { color: var(--forest); }
+
+    .extra-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .extra-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .extra-card h3 {
+      font-family: "Shippori Mincho", serif;
+      font-size: 17px;
+      margin: 0 0 8px;
+      color: var(--forest);
+    }
+
+    .extra-card p {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .roadmap {
+      background: var(--forest);
+      color: #F6F2EA;
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      margin-top: 34px;
+    }
+
+    .roadmap h2 {
+      color: #FAF8F5;
+      margin-bottom: 10px;
+    }
+
+    .roadmap p {
+      font-size: 14px;
+      color: rgba(250, 248, 245, 0.85);
+      margin: 0 0 16px;
+    }
+
+    .plan-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .plan-item {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 13px 15px;
+      font-size: 13.8px;
+    }
+
+    .plan-item strong {
+      display: block;
+      color: #E7CC92;
+      margin-bottom: 3px;
+    }
+
+    .foot-links {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 22px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      border: 1px solid var(--forest);
+      background: var(--forest);
+      color: #FAF8F5;
+    }
+
+    .btn-link.is-ghost {
+      background: var(--surface);
+      color: var(--forest);
+      border-color: var(--brass-line);
+    }
+
+    @media (min-width: 820px) {
+      .wrap { padding: 0 28px 96px; }
+      .scene-card[data-view="both"] .compare-grid {
+        grid-template-columns: 1fr 1.25fr;
+        align-items: start;
+      }
+      .scene-card[data-view="both"] .frame-box.is-before,
+      .scene-card[data-view="both"] .frame-box.is-after {
+        display: block;
+      }
+      .points { grid-template-columns: 1fr 1fr; }
+      .extra-grid { grid-template-columns: 1fr 1fr; }
+      .plan-list { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="kicker">次世代リニューアル提案｜本番3D画面の精密見直し</div>
+      <h1>いまの3D図鑑を、「触って納得できる」美術館水準のアプリへ。</h1>
+      <p class="lead">稼働中の本番アプリをスマホ・PCの実画面と中身の両面から見直しました。全47動作の解剖データと公式HP連携はそのまま資産として活かし、3Dのリアルさと使いやすさだけを一段上の次元へ引き上げる具体案です。</p>
+      <div class="verdict">
+        <strong>参謀の結論：ゼロから全部捨てる必要はありません。</strong><br />
+        すでに完成している47動作の臨床データは100%守りつつ、<strong>「① 3Dの質感と手技のリアルさ」「② 全面3D＋ガラス操作シート」「③ 比較スライダー・呼吸タイマー・肉声ツアー」</strong>だけを新しく作り替えるのが最短で最も効果が高い選択です。
+      </div>
+    </header>
+
+    <div class="section-head">
+      <div class="section-num">BEFORE / AFTER 01</div>
+      <h2>画面の広さと探し方：全面3D＋直接タップ検索</h2>
+      <p class="section-sub">ボタンで「次世代案」と「いまの本番画面」を切り替えながら見比べられます。</p>
+    </div>
+
+    <article class="scene-card" data-view="after" data-scene="1">
+      <div class="scene-top">
+        <h3 class="scene-title">① トップ画面：狭い3D窓と箱の渋滞をなくし、体を直接触って探す</h3>
+        <div class="mode-switch" role="group" aria-label="表示切替">
+          <button type="button" class="mode-btn" data-set="after" aria-pressed="true">次世代案</button>
+          <button type="button" class="mode-btn" data-set="before" aria-pressed="false">いまの本番</button>
+          <button type="button" class="mode-btn" data-set="both" aria-pressed="false">並べて比較</button>
+        </div>
+      </div>
+      <div class="compare-grid">
+        <div class="frame-box is-before">
+          <div class="frame-label"><span>いまの本番画面</span><span class="badge">現在</span></div>
+          <img src="img/before_01_home.jpg" alt="現在の本番3D図鑑のスマホトップ画面" loading="lazy" />
+        </div>
+        <div class="frame-box is-after">
+          <div class="frame-label"><span>次世代イメージ：全面3D＋部位ピン＋ガラスシート</span><span class="badge">次世代案</span></div>
+          <img src="img/after_01_home.jpg" alt="次世代の全面3Dトップ画面と部位直接タップイメージ" />
+        </div>
+      </div>
+      <div class="points">
+        <div class="point-box is-now">
+          <span class="point-tag">いまの弱点</span>
+          スマホでは3Dが上38%に小さく押し込められ、足元の影がなく宙に浮いた薄い印象。下は四角いカードとバーが積み重なり窮屈に見えます。
+        </div>
+        <div class="point-box is-next">
+          <span class="point-tag">次世代でこう変わる</span>
+          画面の70%を全面3Dにし、足元の柔らかな影と筋繊維の立体陰影で「本物の標本」の質感へ。体の「首・肩」「腰」「股関節」を直接タップするだけで原因動作へ入れます。
+        </div>
+      </div>
+    </article>
+
+    <div class="section-head">
+      <div class="section-num">BEFORE / AFTER 02</div>
+      <h2>アナトミートレインの本質：「引っ張り合い」を指で体感</h2>
+      <p class="section-sub">昼の和紙モードと、夜の美術館ダークモードの両方で立体感が際立ちます。</p>
+    </div>
+
+    <article class="scene-card" data-view="after" data-scene="2">
+      <div class="scene-top">
+        <h3 class="scene-title">② 原因の動き：薄い絹ベールの筋膜しわ ＋「楽な姿勢 ⇄ クセ」比較スライダー</h3>
+        <div class="mode-switch" role="group" aria-label="表示切替">
+          <button type="button" class="mode-btn" data-set="after" aria-pressed="true">次世代案</button>
+          <button type="button" class="mode-btn" data-set="before" aria-pressed="false">いまの本番</button>
+          <button type="button" class="mode-btn" data-set="both" aria-pressed="false">並べて比較</button>
+        </div>
+      </div>
+      <div class="compare-grid">
+        <div class="frame-box is-before">
+          <div class="frame-label"><span>いまの本番画面</span><span class="badge">現在</span></div>
+          <img src="img/before_02_cause.jpg" alt="現在の本番3D図鑑の原因解説画面" loading="lazy" />
+        </div>
+        <div class="frame-box is-after">
+          <div class="frame-label"><span>次世代イメージ：筋膜しわ連動＋比較スライダー（明・暗2モード）</span><span class="badge">次世代案</span></div>
+          <img src="img/after_02_cause.jpg" alt="次世代の筋膜張力表現と姿勢比較スライダーのイメージ" loading="lazy" />
+        </div>
+      </div>
+      <div class="points">
+        <div class="point-box is-now">
+          <span class="point-tag">いまの弱点</span>
+          赤と青が別々に塗られている印象が強く、「前が縮むから後ろが引かれる」力の連鎖が直感しにくい。下も2列の筋肉ボタンが狭く、文字が途中で折れています。
+        </div>
+        <div class="point-box is-next">
+          <span class="point-tag">次世代でこう変わる</span>
+          半透明の薄い絹のような筋膜シートが動きに合わせて引き絞られ、指でスライダーを左右に動かすと「楽な姿勢 ⇄ スマホ首」の引っ張り差を自分で体感できます。
+        </div>
+      </div>
+    </article>
+
+    <div class="section-head">
+      <div class="section-num">BEFORE / AFTER 03</div>
+      <h2>セルフケア体験：彫刻3Dハンド ＋ 30秒いっしょに呼吸タイマー</h2>
+      <p class="section-sub">いちばん「手作り感」が出ていた2D手アイコンを刷新し、毎日使いたくなるケア画面へ。</p>
+    </div>
+
+    <article class="scene-card" data-view="after" data-scene="3">
+      <div class="scene-top">
+        <h3 class="scene-title">③ ゆるめる順番：半透明の彫刻3Dハンド圧迫表現 ＋ 呼吸リング</h3>
+        <div class="mode-switch" role="group" aria-label="表示切替">
+          <button type="button" class="mode-btn" data-set="after" aria-pressed="true">次世代案</button>
+          <button type="button" class="mode-btn" data-set="before" aria-pressed="false">いまの本番</button>
+          <button type="button" class="mode-btn" data-set="both" aria-pressed="false">並べて比較</button>
+        </div>
+      </div>
+      <div class="compare-grid">
+        <div class="frame-box is-before">
+          <div class="frame-label"><span>いまの本番画面</span><span class="badge">現在</span></div>
+          <img src="img/before_03_care.jpg" alt="現在の本番3D図鑑のセルフケア画面" loading="lazy" />
+        </div>
+        <div class="frame-box is-after">
+          <div class="frame-label"><span>次世代イメージ：彫刻3Dハンド＆波紋＋30秒呼吸タイマー</span><span class="badge">次世代案</span></div>
+          <img src="img/after_03_care.jpg" alt="次世代の彫刻3Dハンドと30秒呼吸タイマーのセルフケア画面イメージ" loading="lazy" />
+        </div>
+      </div>
+      <div class="points">
+        <div class="point-box is-now">
+          <span class="point-tag">いまの弱点</span>
+          3Dの骨格・筋肉の上に黒枠の平面イラスト風の手が貼られており、世界観のリアルさが落ちている。また「30秒ほぐす」が文章だけで、一緒に実践する仕掛けがありません。
+        </div>
+        <div class="point-box is-next">
+          <span class="point-tag">次世代でこう変わる</span>
+          彫刻のように美しい半透明の3Dハンドが指腹でやさしく圧を伝え、筋膜に静かな波紋が広がる演出へ。さらに「ゆっくり吐く」30秒リングに合わせて、3手順を迷わず最後まで実践できます。
+        </div>
+      </div>
+    </article>
+
+    <div class="section-head">
+      <div class="section-num">PLUS UPGRADES</div>
+      <h2>見た目以上に効く、2つの体験アップデート</h2>
+      <p class="section-sub">患者様への院内説明と、帰宅後のLINE共有・予約導線がさらに強くなります。</p>
+    </div>
+
+    <div class="extra-grid">
+      <div class="extra-card">
+        <h3>1. 機械音声を卒業し「肉声×自動カメラツアー」へ</h3>
+        <p>現在の端末まかせのロボット読み上げをやめ、公式HPコラムと同じ自然な肉声ナレーションへ刷新。「まず胸の前が固まり…」と話した瞬間に胸へ自動で寄り、「首うしろが引かれます」で背中側へ滑らかに回る30秒ツアーを実現できます。</p>
+      </div>
+      <div class="extra-card">
+        <h3>2. 院内カウンセリング専用の「2画面・処方共有」モード</h3>
+        <p>施術後に「今日ほぐしてほしい3ステップ」を選ぶだけで、専用の短い案内カード付きリンクを1タップ作成。ご自宅で呼吸タイマーを見ながら復習できるので、施術のもちが良くなり信頼と次回予約に直結します。</p>
+      </div>
+    </div>
+
+    <section class="roadmap" aria-label="進め方の3選択肢">
+      <h2>進め方の3パターン（おすすめは「案A」）</h2>
+      <p>いま稼働中の本番ページを止めずに、新しい見た目と操作感を安全に組み上げられます。</p>
+      <ul class="plan-list">
+        <li class="plan-item">
+          <strong>案A（おすすめ）：全部まとめて次世代v2へ刷新</strong>
+          47動作データはそのままで、全面3D＋ボトムシート＋リアル質感＆彫刻3Dハンド＋比較スライダー＋30秒呼吸タイマーを一貫設計で刷新。
+        </li>
+        <li class="plan-item">
+          <strong>案B：まず「見た目と操作」だけ最速刷新</strong>
+          画面の全面3D化・ガラスシート・筋繊維＆筋膜のリアル質感・彫刻3Dハンド＋比較スライダーを先に公開し、肉声ツアーは後から追加。
+        </li>
+        <li class="plan-item">
+          <strong>案C：代表1動作（スマホ首）で実動く試作を先に確認</strong>
+          本番へ入れる前に、スマホで実際に触って動かせる試作版を1動作だけ先に作って感触を確かめてから全47動作へ展開。
+        </li>
+      </ul>
+      <div class="foot-links">
+        <a class="btn-link" href="https://rootonchiro.com/3d-anatomy/" target="_blank" rel="noopener noreferrer">いまの本番3D図鑑と見比べる ↗</a>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    document.querySelectorAll('.scene-card').forEach((card) => {
+      const btns = card.querySelectorAll('.mode-btn');
+      const setView = (mode) => {
+        card.setAttribute('data-view', mode);
+        btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.set === mode)));
+      };
+      if (window.innerWidth >= 820) setView('both');
+      btns.forEach((btn) => {
+        btn.addEventListener('click', () => setView(btn.dataset.set));
+      });
+    });
+  </script>
+</body>
+</html>
