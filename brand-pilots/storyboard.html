@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>PV 絵コンテ確認（全10シーン・60秒）｜Rooton Chiropractic 中目黒 × Mrボディハック</title>
+<title>PV 絵コンテ確認 v2（全10シーン・コメント欄付き）｜Rooton Chiropractic 中目黒</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
@@ -18,7 +18,7 @@
   --forest: #1B3B2B;
   --gold: #C5A059;
   --gold-ink: #7F5F20;
-  --border: rgba(27, 59, 43, 0.12);
+  --border: rgba(27, 59, 43, 0.13);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
@@ -26,30 +26,31 @@ body {
   background: var(--bg);
   color: var(--ink);
   line-height: 1.75;
+  padding-bottom: 108px;
   -webkit-font-smoothing: antialiased;
 }
 .serif { font-family: "Shippori Mincho", "Yu Mincho", serif; }
-.wrap { max-width: 920px; margin: 0 auto; padding: 36px 18px 80px; }
-.header { text-align: center; padding-bottom: 32px; border-bottom: 1px solid var(--border); }
+.wrap { max-width: 920px; margin: 0 auto; padding: 34px 18px 40px; }
+.header { text-align: center; padding-bottom: 28px; border-bottom: 1px solid var(--border); }
 .eyebrow {
   display: inline-block; padding: 4px 14px; border-radius: 999px;
   background: rgba(197, 160, 89, 0.16); color: var(--gold-ink);
-  font-size: 11.5px; font-weight: 700; letter-spacing: 0.10em;
+  font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em;
 }
 h1 {
   font-size: clamp(24px, 5vw, 38px); font-weight: 600; color: var(--forest);
   margin-top: 14px; line-height: 1.35;
 }
 .lead {
-  max-width: 640px; margin: 12px auto 0; font-size: 14.5px; color: var(--muted);
+  max-width: 660px; margin: 12px auto 0; font-size: 14.5px; color: var(--muted);
 }
 .summary-grid {
   display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
-  margin: 28px 0 36px;
+  margin: 26px 0 34px;
 }
 .sum-box {
   background: var(--card); border: 1px solid var(--border);
-  border-radius: 14px; padding: 16px;
+  border-radius: 14px; padding: 15px 16px;
 }
 .sum-k { font-size: 11px; font-weight: 700; color: var(--gold-ink); letter-spacing: 0.08em; }
 .sum-v { font-size: 13.5px; font-weight: 700; color: var(--forest); margin-top: 4px; }
@@ -63,7 +64,7 @@ h1 {
 }
 .card-head {
   display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
-  padding: 14px 20px; background: var(--sub);
+  padding: 13px 20px; background: var(--sub);
   border-bottom: 1px solid var(--border);
 }
 .scene-no {
@@ -84,203 +85,466 @@ h1 {
 }
 .scene-note { font-size: 13.5px; color: var(--muted); margin-top: 8px; }
 
-.foot-note {
-  margin-top: 40px; padding: 20px 22px; border-radius: 14px;
-  background: var(--sub); border: 1px solid var(--border);
-  font-size: 13.5px; color: var(--ink);
+/* Per-scene comment box */
+.comment-box {
+  margin-top: 16px; padding-top: 14px;
+  border-top: 1px dashed var(--border);
 }
+.comment-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin-bottom: 6px;
+}
+.comment-top label {
+  font-size: 12px; font-weight: 700; color: var(--forest);
+}
+.saved-badge {
+  font-size: 11px; font-weight: 700; color: var(--gold-ink);
+  opacity: 0; transition: opacity 0.25s ease;
+}
+.saved-badge.show { opacity: 1; }
+textarea {
+  width: 100%; font-family: inherit; font-size: 14px; line-height: 1.6;
+  color: var(--ink); background: #FAF8F3;
+  border: 1.5px solid rgba(27, 59, 43, 0.16); border-radius: 10px;
+  padding: 10px 12px; resize: vertical; outline: none;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+textarea:focus {
+  border-color: var(--gold); background: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.14);
+}
+
+.overall-card {
+  margin-top: 32px; background: var(--card); border: 1.5px solid rgba(197, 160, 89, 0.45);
+  border-radius: 18px; padding: 20px 22px;
+}
+.overall-title { font-size: 15px; font-weight: 800; color: var(--forest); margin-bottom: 6px; }
+.overall-sub { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+
+.copy-preview {
+  display: none; margin-top: 14px; padding: 12px; border-radius: 10px;
+  background: var(--sub); border: 1px solid var(--border);
+}
+.copy-preview.show { display: block; }
+.copy-preview pre {
+  white-space: pre-wrap; font-family: inherit; font-size: 13px; color: var(--ink);
+}
+
+/* Sticky bottom feedback bar */
+.sticky-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+  background: rgba(24, 34, 29, 0.96); backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(197, 160, 89, 0.35);
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+}
+.sticky-inner {
+  max-width: 920px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+}
+.count-txt { font-size: 13px; font-weight: 700; color: #F6F3EC; }
+.count-txt span { color: #E8CE90; font-size: 15px; }
+.bar-btns { display: flex; align-items: center; gap: 8px; }
+.btn-copy {
+  cursor: pointer; border: none; border-radius: 999px;
+  background: var(--gold); color: #121A16;
+  font-size: 13px; font-weight: 800; padding: 10px 18px;
+  transition: transform 0.12s ease, opacity 0.15s ease;
+}
+.btn-copy:active { transform: scale(0.97); }
+.btn-clear {
+  cursor: pointer; border: 1px solid rgba(246, 243, 236, 0.28); border-radius: 999px;
+  background: transparent; color: #CFD8D2;
+  font-size: 12px; font-weight: 700; padding: 9px 14px;
+}
+.toast {
+  position: fixed; left: 50%; bottom: 78px; transform: translateX(-50%) translateY(12px);
+  background: var(--forest); color: #F6F3EC; border: 1px solid var(--gold);
+  padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 700;
+  opacity: 0; pointer-events: none; transition: all 0.22s ease; z-index: 60;
+  white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow: ellipsis;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
 @media (max-width: 720px) {
-  .wrap { padding: 24px 14px 64px; }
+  .wrap { padding: 22px 14px 36px; }
   .summary-grid { grid-template-columns: 1fr; gap: 10px; }
   .scene-pace { margin-left: 0; width: 100%; }
   .card-head { padding: 12px 16px; }
   .card-body { padding: 14px 16px 18px; }
+  .sticky-inner { justify-content: center; }
 }
 </style>
 </head>
 <body>
 <main class="wrap">
   <header class="header">
-    <span class="eyebrow">動画制作前・絵コンテ確認（全10シーン／60秒）</span>
+    <span class="eyebrow">動画制作前・絵コンテ確認 v2（全10シーン／コメント記入対応）</span>
     <h1 class="serif">ほどける体へ — 絵コンテ案</h1>
-    <p class="lead">動画化する前に、各シーンで「何を伝えるか」「どんな見た目と余白にするか」を10枚に整理しました。言葉や順番の入れ替え・削除など、気になった箇所をそのままお知らせください。</p>
+    <p class="lead">5階一枚ガラスの広々とした目黒川ビューと、全身のつながりを「金色のゴールデンライン」で描いたストレッチ3Dへ刷新しました。各シーンの下にそのままコメントを記入し、下のボタンでまとめてコピーしてチャットに貼れます。</p>
   </header>
 
   <section class="summary-grid">
     <div class="sum-box">
-      <div class="sum-k">ご本人写真</div>
-      <div class="sum-v">全編で1回だけ（SCENE 04）</div>
-      <div class="sum-d">文字が体に重ならない余白配置にし、最後の画面もロゴのみでスッキリまとめました。</div>
+      <div class="sum-k">室内デザイン統一</div>
+      <div class="sum-v">5階・一枚ガラスの広々空間</div>
+      <div class="sum-d">SCENE 06・08を、トップページと同じ5階目黒川ビューの一枚ガラス空間へ統一しました。</div>
     </div>
     <div class="sum-box">
-      <div class="sum-k">引き算デザイン</div>
-      <div class="sum-v">1シーン＝1メッセージ</div>
-      <div class="sum-d">枠線・カード・暗幕・スマホ端末をすべて外し、案Aの余白と彫刻の美しさを主役にしています。</div>
+      <div class="sum-k">3D全身ストレッチ</div>
+      <div class="sum-v">伸びる場所を「金色ライン」で表現</div>
+      <div class="sum-d">体側・前側ランジ・背面（前屈）の全身3Dストレッチに金色のラインを通し、連動を一目で伝えます。</div>
     </div>
     <div class="sum-box">
-      <div class="sum-k">テンポと音楽</div>
-      <div class="sum-v">疾走感 → 終盤は生ピアノ</div>
-      <div class="sum-d">前半〜中盤は心地よいスピードでテンポよく進み、最後の2シーンで静かなピアノの余韻へ着地します。</div>
+      <div class="sum-k">コメント記入＆保存</div>
+      <div class="sum-v">各シーン下にメモ欄を設置</div>
+      <div class="sum-d">入力内容は自動保存されます。下の「まとめてコピー」から1タップでチャットへ送れます。</div>
     </div>
   </section>
 
   <section class="timeline">
 
-    <article class="card">
+    <article class="card" data-scene="01">
       <div class="card-head">
         <span class="scene-no">SCENE 01</span>
         <span class="scene-time">0:00 – 0:04</span>
         <span class="scene-pace">静かな立ち上がり → 鋭く切替</span>
       </div>
       <div class="frame-wrap">
-        <img src="assets/v4_storyboard/scene_01.jpg?v=1" alt="SCENE 01" loading="lazy">
+        <img src="assets/v4_storyboard/scene_01.jpg?v=2" alt="SCENE 01" loading="lazy">
       </div>
       <div class="card-body">
         <div class="copy-label">画面に出す言葉</div>
         <div class="copy-txt">「異常なし」なのに、つらい。</div>
         <p class="scene-note">余白たっぷりの温アイボリーに1行だけ。冒頭で「まさに自分のことだ」と足を止めてもらう導入です。</p>
+        <div class="comment-box">
+          <div class="comment-top">
+            <label for="cmt-01">💬 SCENE 01 へのコメント・修正メモ</label>
+            <span class="saved-badge" id="saved-01">保存済</span>
+          </div>
+          <textarea id="cmt-01" data-key="scene_01" rows="2" placeholder="気になる点や変えたい言葉・動きを自由にメモできます（例：ここをもう少し明るく、言葉を短く など）"></textarea>
+        </div>
       </div>
     </article>
-    <article class="card">
+    <article class="card" data-scene="02">
       <div class="card-head">
         <span class="scene-no">SCENE 02</span>
         <span class="scene-time">0:04 – 0:10</span>
-        <span class="scene-pace">スピーディー（案A・首肩）</span>
+        <span class="scene-pace">スピーディー（全身・体側ストレッチ＋金ライン）</span>
       </div>
       <div class="frame-wrap">
-        <img src="assets/v4_storyboard/scene_02.jpg?v=1" alt="SCENE 02" loading="lazy">
+        <img src="assets/v4_storyboard/scene_02.jpg?v=2" alt="SCENE 02" loading="lazy">
       </div>
       <div class="card-body">
         <div class="copy-label">画面に出す言葉</div>
         <div class="copy-txt">痛い場所と、原因の場所はちがう。</div>
-        <p class="scene-note">案Aの首・肩アートを右に、文字を左の純白余白へ分離。ルートンの一番伝えたい考え方を0.3秒で届けます。</p>
+        <p class="scene-note">体側をぐっと伸ばす全身3Dモデルに、足先〜わき腹〜指先まで伸びる金色のゴールデンラインを重ね、つながりを0.3秒で可視化します。</p>
+        <div class="comment-box">
+          <div class="comment-top">
+            <label for="cmt-02">💬 SCENE 02 へのコメント・修正メモ</label>
+            <span class="saved-badge" id="saved-02">保存済</span>
+          </div>
+          <textarea id="cmt-02" data-key="scene_02" rows="2" placeholder="気になる点や変えたい言葉・動きを自由にメモできます（例：ここをもう少し明るく、言葉を短く など）"></textarea>
+        </div>
       </div>
     </article>
-    <article class="card">
+    <article class="card" data-scene="03">
       <div class="card-head">
         <span class="scene-no">SCENE 03</span>
         <span class="scene-time">0:10 – 0:16</span>
-        <span class="scene-pace">スピーディー（案A・背中骨盤）</span>
+        <span class="scene-pace">スピーディー（全身・胸ひらきランジ＋金ライン）</span>
       </div>
       <div class="frame-wrap">
-        <img src="assets/v4_storyboard/scene_03.jpg?v=1" alt="SCENE 03" loading="lazy">
+        <img src="assets/v4_storyboard/scene_03.jpg?v=2" alt="SCENE 03" loading="lazy">
       </div>
       <div class="card-body">
         <div class="copy-label">画面に出す言葉</div>
         <div class="copy-txt">体は、ぜんぶつながっている。</div>
-        <p class="scene-note">今度は左右を反転させて背中〜骨盤アートを提示。目線が気持ちよく流れ、首・肩・腰の連動が直感で伝わります。</p>
+        <p class="scene-note">脚から太もも前・お腹・胸・首へと一本の金色ラインが駆け上がるランジ姿勢。左右を反転させて目線が心地よく流れます。</p>
+        <div class="comment-box">
+          <div class="comment-top">
+            <label for="cmt-03">💬 SCENE 03 へのコメント・修正メモ</label>
+            <span class="saved-badge" id="saved-03">保存済</span>
+          </div>
+          <textarea id="cmt-03" data-key="scene_03" rows="2" placeholder="気になる点や変えたい言葉・動きを自由にメモできます（例：ここをもう少し明るく、言葉を短く など）"></textarea>
+        </div>
       </div>
     </article>
-    <article class="card">
+    <article class="card" data-scene="04">
       <div class="card-head">
         <span class="scene-no">SCENE 04</span>
         <span class="scene-time">0:16 – 0:22</span>
         <span class="scene-pace">リズム解放・ご本人登場（全編1回のみ）</span>
       </div>
       <div class="frame-wrap">
-        <img src="assets/v4_storyboard/scene_04.jpg?v=1" alt="SCENE 04" loading="lazy">
+        <img src="assets/v4_storyboard/scene_04.jpg?v=2" alt="SCENE 04" loading="lazy">
       </div>
       <div class="card-body">
         <div class="copy-label">画面に出す言葉</div>
         <div class="copy-txt">杉山 慶彦 ／ WHO基準カイロプラクター</div>
-        <p class="scene-note">ご本人の実写写真は全編でここ1回だけ。文字が体に一切かぶらない配置で、安心感と専門性を静かに伝えます。</p>
+        <p class="scene-note">ご本人の実写写真は全編でここ1回だけ。文字が体に一切かぶらない余白配置で、安心感と専門性を静かに伝えます。</p>
+        <div class="comment-box">
+          <div class="comment-top">
+            <label for="cmt-04">💬 SCENE 04 へのコメント・修正メモ</label>
+            <span class="saved-badge" id="saved-04">保存済</span>
+          </div>
+          <textarea id="cmt-04" data-key="scene_04" rows="2" placeholder="気になる点や変えたい言葉・動きを自由にメモできます（例：ここをもう少し明るく、言葉を短く など）"></textarea>
+        </div>
       </div>
     </article>
-    <article class="card">
+    <article class="card" data-scene="05">
       <div class="card-head">
         <span class="scene-no">SCENE 05</span>
         <span class="scene-time">0:22 – 0:28</span>
         <span class="scene-pace">目黒川を駆け抜けるスピード感</span>
       </div>
       <div class="frame-wrap">
-        <img src="assets/v4_storyboard/scene_05.jpg?v=1" alt="SCENE 05" loading="lazy">
+        <img src="assets/v4_storyboard/scene_05.jpg?v=2" alt="SCENE 05" loading="lazy">
       </div>
       <div class="card-body">
         <div class="copy-label">画面に出す言葉</div>
         <div class="copy-txt">中目黒・目黒川沿い。</div>
         <p class="scene-note">桜並木を抜ける空撮で気持ちいい疾走感を演出。中目黒の立地と爽やかな空気感を記憶に残します。</p>
+        <div class="comment-box">
+          <div class="comment-top">
+            <label for="cmt-05">💬 SCENE 05 へのコメント・修正メモ</label>
+            <span class="saved-badge" id="saved-05">保存済</span>
+          </div>
+          <textarea id="cmt-05" data-key="scene_05" rows="2" placeholder="気になる点や変えたい言葉・動きを自由にメモできます（例：ここをもう少し明るく、言葉を短く など）"></textarea>
+        </div>
       </div>
     </article>
-    <article class="card">
+    <article class="card" data-scene="06">
       <div class="card-head">
         <span class="scene-no">SCENE 06</span>
         <span class="scene-time">0:28 – 0:34</span>
-        <span class="scene-pace">すっと落ち着く空間カット</span>
+        <span class="scene-pace">すっと落ち着く5階パノラマ空間</span>
       </div>
       <div class="frame-wrap">
-        <img src="assets/v4_storyboard/scene_06.jpg?v=1" alt="SCENE 06" loading="lazy">
+        <img src="assets/v4_storyboard/scene_06.jpg?v=2" alt="SCENE 06" loading="lazy">
       </div>
       <div class="card-body">
         <div class="copy-label">画面に出す言葉</div>
         <div class="copy-txt">バキバキに頼らない、静かなケア。</div>
-        <p class="scene-note">朝の光が差す中目黒の院内空間。「怖そう・痛そう」というカイロの不安を、空間の美しさと1行で解消します。</p>
+        <p class="scene-note">トップページと同じ空気感の「5階から目黒川を見渡す一枚ガラスの広々とした空間」。怖さを消し、静かな安心感を伝えます。</p>
+        <div class="comment-box">
+          <div class="comment-top">
+            <label for="cmt-06">💬 SCENE 06 へのコメント・修正メモ</label>
+            <span class="saved-badge" id="saved-06">保存済</span>
+          </div>
+          <textarea id="cmt-06" data-key="scene_06" rows="2" placeholder="気になる点や変えたい言葉・動きを自由にメモできます（例：ここをもう少し明るく、言葉を短く など）"></textarea>
+        </div>
       </div>
     </article>
-    <article class="card">
+    <article class="card" data-scene="07">
       <div class="card-head">
         <span class="scene-no">SCENE 07</span>
         <span class="scene-time">0:34 – 0:41</span>
-        <span class="scene-pace">テンポ良く（案A・濃色筋膜）</span>
+        <span class="scene-pace">テンポ良く（濃色・前屈ストレッチ＋金ライン）</span>
       </div>
       <div class="frame-wrap">
-        <img src="assets/v4_storyboard/scene_07.jpg?v=1" alt="SCENE 07" loading="lazy">
+        <img src="assets/v4_storyboard/scene_07.jpg?v=2" alt="SCENE 07" loading="lazy">
       </div>
       <div class="card-body">
         <div class="copy-label">画面に出す言葉</div>
-        <div class="copy-txt">見てわかる、無料3D筋膜図鑑。／ 全47の動きを、公式HPで公開中</div>
-        <p class="scene-note">スマホ端末は出さず、案Aの漆黒×真珠の筋膜アートを主役に。公式HPの目玉コンテンツを上品に案内します。</p>
+        <div class="copy-txt">見てわかる、無料3D筋膜図鑑。／ かかとから首まで、全47の動きを公開中</div>
+        <p class="scene-note">前屈ストレッチの背面全体（かかと→ふくらはぎ→もも裏→腰→背中→首）を貫く金色ゴールデンラインで、3D図鑑の魅力を直感的に見せます。</p>
+        <div class="comment-box">
+          <div class="comment-top">
+            <label for="cmt-07">💬 SCENE 07 へのコメント・修正メモ</label>
+            <span class="saved-badge" id="saved-07">保存済</span>
+          </div>
+          <textarea id="cmt-07" data-key="scene_07" rows="2" placeholder="気になる点や変えたい言葉・動きを自由にメモできます（例：ここをもう少し明るく、言葉を短く など）"></textarea>
+        </div>
       </div>
     </article>
-    <article class="card">
+    <article class="card" data-scene="08">
       <div class="card-head">
         <span class="scene-no">SCENE 08</span>
         <span class="scene-time">0:41 – 0:47</span>
-        <span class="scene-pace">軽やかな抜け感</span>
+        <span class="scene-pace">軽やかな抜け感（トップ頁と同じ5階一枚ガラス）</span>
       </div>
       <div class="frame-wrap">
-        <img src="assets/v4_storyboard/scene_08.jpg?v=1" alt="SCENE 08" loading="lazy">
+        <img src="assets/v4_storyboard/scene_08.jpg?v=2" alt="SCENE 08" loading="lazy">
       </div>
       <div class="card-body">
         <div class="copy-label">画面に出す言葉</div>
         <div class="copy-txt">「緊張」から、「脱力」へ。</div>
-        <p class="scene-note">朝の窓辺でふっと息を吐く表情。施術後に体が軽くなり、呼吸が深まる心地よさをそのまま映します。</p>
+        <p class="scene-note">トップページと同じ5階一枚ガラスの明るい空間で、力みが抜けて呼吸が深まる心地よさをそのまま映します。</p>
+        <div class="comment-box">
+          <div class="comment-top">
+            <label for="cmt-08">💬 SCENE 08 へのコメント・修正メモ</label>
+            <span class="saved-badge" id="saved-08">保存済</span>
+          </div>
+          <textarea id="cmt-08" data-key="scene_08" rows="2" placeholder="気になる点や変えたい言葉・動きを自由にメモできます（例：ここをもう少し明るく、言葉を短く など）"></textarea>
+        </div>
       </div>
     </article>
-    <article class="card">
+    <article class="card" data-scene="09">
       <div class="card-head">
         <span class="scene-no">SCENE 09</span>
         <span class="scene-time">0:47 – 0:53</span>
         <span class="scene-pace">生ピアノの静かな余韻へ</span>
       </div>
       <div class="frame-wrap">
-        <img src="assets/v4_storyboard/scene_09.jpg?v=1" alt="SCENE 09" loading="lazy">
+        <img src="assets/v4_storyboard/scene_09.jpg?v=2" alt="SCENE 09" loading="lazy">
       </div>
       <div class="card-body">
         <div class="copy-label">画面に出す言葉</div>
         <div class="copy-txt">心とからだの緊張の糸をゆるめる。</div>
         <p class="scene-note">ここでビートがほどけて生ピアノへ転換。1本の細い金糸がふっとゆるむ動きで、ブランドの想いを深く残します。</p>
+        <div class="comment-box">
+          <div class="comment-top">
+            <label for="cmt-09">💬 SCENE 09 へのコメント・修正メモ</label>
+            <span class="saved-badge" id="saved-09">保存済</span>
+          </div>
+          <textarea id="cmt-09" data-key="scene_09" rows="2" placeholder="気になる点や変えたい言葉・動きを自由にメモできます（例：ここをもう少し明るく、言葉を短く など）"></textarea>
+        </div>
       </div>
     </article>
-    <article class="card">
+    <article class="card" data-scene="10">
       <div class="card-head">
         <span class="scene-no">SCENE 10</span>
         <span class="scene-time">0:53 – 1:00</span>
         <span class="scene-pace">ピアノ余韻・フィナーレ</span>
       </div>
       <div class="frame-wrap">
-        <img src="assets/v4_storyboard/scene_10.jpg?v=1" alt="SCENE 10" loading="lazy">
+        <img src="assets/v4_storyboard/scene_10.jpg?v=2" alt="SCENE 10" loading="lazy">
       </div>
       <div class="card-body">
         <div class="copy-label">画面に出す言葉</div>
         <div class="copy-txt">Rooton Chiropractic 中目黒 × Mrボディハック ／ rootonchiro.com</div>
         <p class="scene-note">装飾枠や顔写真を重ねず、ロゴと案内先だけを余白の中に静かに配置。最後まですっきり見やすく結びます。</p>
+        <div class="comment-box">
+          <div class="comment-top">
+            <label for="cmt-10">💬 SCENE 10 へのコメント・修正メモ</label>
+            <span class="saved-badge" id="saved-10">保存済</span>
+          </div>
+          <textarea id="cmt-10" data-key="scene_10" rows="2" placeholder="気になる点や変えたい言葉・動きを自由にメモできます（例：ここをもう少し明るく、言葉を短く など）"></textarea>
+        </div>
       </div>
     </article>
   </section>
 
-  <div class="foot-note">
-    <strong>ご確認メモ：</strong> もし「公式HPは92ページある／70言語対応している」などの情報も入れたい場合は、SCENE 07 の付近にスッキリ組み込めます。この10シーンの方向性・言葉・順番でOKか、直したいシーン番号をお知らせください。OKをいただいてから60秒動画（PC横型・スマホ縦型）を仕上げます。
-  </div>
+  <section class="overall-card">
+    <div class="overall-title">💬 全体へのコメント・追加したい情報</div>
+    <div class="overall-sub">全体の雰囲気やスピード感、入れたい情報（「HP92ページ」「70言語対応」など）があればこちらにどうぞ。</div>
+    <textarea id="cmt-overall" data-key="overall" rows="3" placeholder="例：全体OKなのでこのまま動画化してほしい／SCENE 07の言葉を少し変えたい など"></textarea>
+    <div id="copy-preview" class="copy-preview">
+      <div class="copy-label" style="margin-bottom:6px;">コピーされた内容（そのままチャットへ貼り付けできます）</div>
+      <pre id="copy-preview-txt"></pre>
+    </div>
+  </section>
 </main>
+
+<div class="sticky-bar">
+  <div class="sticky-inner">
+    <div class="count-txt">入力済みコメント：<span id="cmt-count">0</span>件</div>
+    <div class="bar-btns">
+      <button type="button" class="btn-clear" onclick="clearAllComments()">クリア</button>
+      <button type="button" class="btn-copy" onclick="copyAllComments()">📋 コメントをまとめてコピー</button>
+    </div>
+  </div>
+</div>
+<div id="toast" class="toast">コピーしました！チャットに貼り付けて送信してください</div>
+
+<script>
+const STORE_KEY = 'rooton_pv_storyboard_comments_v2';
+const fields = Array.from(document.querySelectorAll('textarea[data-key]'));
+
+function loadComments() {
+  try {
+    const data = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+    fields.forEach(el => {
+      if (data[el.dataset.key]) el.value = data[el.dataset.key];
+    });
+  } catch (e) {}
+  updateCount();
+}
+
+function saveComments(changedKey) {
+  const data = {};
+  fields.forEach(el => {
+    const v = el.value.trim();
+    if (v) data[el.dataset.key] = el.value;
+  });
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(data)); } catch (e) {}
+  updateCount();
+  if (changedKey && changedKey.startsWith('scene_')) {
+    const num = changedKey.replace('scene_', '');
+    const b = document.getElementById('saved-' + num);
+    if (b) {
+      b.classList.add('show');
+      clearTimeout(b._t);
+      b._t = setTimeout(() => b.classList.remove('show'), 1400);
+    }
+  }
+}
+
+function updateCount() {
+  const n = fields.filter(el => el.value.trim().length > 0).length;
+  document.getElementById('cmt-count').textContent = n;
+}
+
+function buildSummaryText() {
+  const lines = ['【PV絵コンテ コメント】'];
+  fields.forEach(el => {
+    const v = el.value.trim();
+    if (!v) return;
+    if (el.dataset.key === 'overall') {
+      lines.push('■ 全体メモ：' + v);
+    } else {
+      const num = el.dataset.key.replace('scene_', '');
+      lines.push('■ SCENE ' + num + '：' + v);
+    }
+  });
+  return lines.length > 1 ? lines.join('\n') : '';
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._t);
+  t._t = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+async function copyAllComments() {
+  const txt = buildSummaryText();
+  if (!txt) {
+    showToast('まずは気になるシーンの下にコメントを入力してください');
+    return;
+  }
+  const prev = document.getElementById('copy-preview');
+  document.getElementById('copy-preview-txt').textContent = txt;
+  prev.classList.add('show');
+  try {
+    await navigator.clipboard.writeText(txt);
+    showToast('コピーしました！そのままチャットに貼り付けて送信できます');
+  } catch (e) {
+    const ta = document.createElement('textarea');
+    ta.value = txt;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    showToast('コピーしました！チャットに貼り付けて送信してください');
+  }
+}
+
+function clearAllComments() {
+  if (!fields.some(el => el.value.trim())) return;
+  if (!confirm('入力したコメントをすべて消去しますか？')) return;
+  fields.forEach(el => el.value = '');
+  try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+  document.getElementById('copy-preview').classList.remove('show');
+  updateCount();
+  showToast('コメントをクリアしました');
+}
+
+fields.forEach(el => {
+  el.addEventListener('input', () => saveComments(el.dataset.key));
+});
+loadComments();
+</script>
 </body>
 </html>
