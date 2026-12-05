@@ -1,0 +1,1570 @@
+<!DOCTYPE html>
+<html lang="ja" class="theme-dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0C1411" id="meta-theme" />
+  <title>Rooton 3D 図鑑｜真珠シルク筋膜 × 張力しわ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Shippori+Mincho:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* Default: AB-2 Dark Museum Obsidian + Moss-Glass Controls (MengTo/Skills) */
+    :root, html.theme-dark, body.theme-dark {
+      --bg-top: #15221D;
+      --bg-mid: #0C1411;
+      --bg-bot: #070C0A;
+      --ink: #F5F0E6;
+      --ink-soft: rgba(235, 226, 210, 0.68);
+      --brand: #EFE2C5;
+      --gold: #DFC389;
+      --gold-rim: rgba(235, 214, 168, 0.24);
+      --gold-line: rgba(223, 195, 137, 0.46);
+      --pine: #1B3B2B;
+      --pine-hover: #234A36;
+      --pine-ink: #F7F3EA;
+      --card-top: rgba(18, 29, 24, 0.90);
+      --card-bot: rgba(11, 18, 15, 0.95);
+      --card-border: rgba(223, 195, 137, 0.17);
+      --pill-bg: rgba(255, 255, 255, 0.06);
+      --pill-border: rgba(223, 195, 137, 0.20);
+      --dock-fade-0: rgba(10, 16, 13, 0);
+      --dock-fade-1: rgba(10, 16, 13, 0.72);
+      --dock-fade-2: rgba(10, 16, 13, 0.96);
+      --shadow: 0 18px 48px rgba(0, 0, 0, 0.62);
+      --serif: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+      --sans: "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", system-ui, sans-serif;
+    }
+
+    /* HP-Harmonized Light Warm Linen Twin */
+    html.theme-light, body.theme-light {
+      --bg-top: #FAF8F4;
+      --bg-mid: #F4EFE7;
+      --bg-bot: #EAE2D6;
+      --ink: #1F2622;
+      --ink-soft: rgba(31, 38, 34, 0.64);
+      --brand: #1E2521;
+      --gold: #A7823B;
+      --gold-rim: rgba(255, 255, 255, 0.85);
+      --gold-line: rgba(27, 59, 43, 0.36);
+      --pine: #1B3B2B;
+      --pine-hover: #254F3A;
+      --pine-ink: #F8F5EE;
+      --card-top: rgba(252, 250, 246, 0.92);
+      --card-bot: rgba(247, 243, 236, 0.96);
+      --card-border: rgba(31, 38, 34, 0.10);
+      --pill-bg: rgba(228, 220, 206, 0.72);
+      --pill-border: rgba(31, 38, 34, 0.11);
+      --dock-fade-0: rgba(244, 239, 231, 0);
+      --dock-fade-1: rgba(244, 239, 231, 0.74);
+      --dock-fade-2: rgba(244, 239, 231, 0.96);
+      --shadow: 0 14px 36px rgba(34, 28, 18, 0.12);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 50% 34%, var(--bg-top) 0%, var(--bg-mid) 58%, var(--bg-bot) 100%);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+      transition: background 0.35s ease, color 0.3s ease;
+    }
+
+    #stage {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: grab;
+    }
+    #stage:active { cursor: grabbing; }
+
+    /* Centered Museum Serif Brand + Discreet Right Theme Pill */
+    .top-bar {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(100%, 460px);
+      z-index: 20;
+      padding: max(16px, env(safe-area-inset-top)) 14px 6px;
+      display: grid;
+      grid-template-columns: 76px 1fr 76px;
+      align-items: center;
+      pointer-events: none;
+    }
+    .brand {
+      grid-column: 2;
+      text-align: center;
+      font-family: var(--serif);
+      font-size: clamp(21px, 5.7vw, 27px);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--brand);
+      text-shadow: 0 2px 20px rgba(0, 0, 0, 0.42);
+      white-space: nowrap;
+      transition: color 0.3s ease;
+    }
+    html.theme-light .brand { text-shadow: none; }
+
+    .theme-pill {
+      grid-column: 3;
+      justify-self: end;
+      pointer-events: auto;
+      display: inline-flex;
+      padding: 2.5px;
+      border-radius: 999px;
+      background: var(--pill-bg);
+      border: 1px solid var(--pill-border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .theme-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink-soft);
+      font-family: var(--sans);
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+      white-space: nowrap;
+    }
+    .theme-btn.is-active {
+      background: var(--pine);
+      color: var(--pine-ink);
+    }
+
+    /* Main Bottom Dock (Exact v4_var_ab2_fusion_dark Composition) */
+    .bottom-dock {
+      position: fixed;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%);
+      width: min(100%, 440px);
+      z-index: 20;
+      padding: 26px 14px max(12px, env(safe-area-inset-bottom));
+      background: linear-gradient(180deg, var(--dock-fade-0) 0%, var(--dock-fade-1) 42%, var(--dock-fade-2) 100%);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      pointer-events: none;
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+    .bottom-dock.is-hidden {
+      opacity: 0;
+      transform: translate(-50%, 24px);
+    }
+    .bottom-dock.is-hidden * { pointer-events: none !important; }
+
+    /* Champagne-Gold Hairline Posture Scrubber */
+    .scrubber-wrap {
+      padding: 0 4px;
+      pointer-events: auto;
+    }
+    .scrubber-pct-row {
+      position: relative;
+      height: 19px;
+      margin-bottom: 2px;
+    }
+    .scrubber-pct {
+      position: absolute;
+      top: 0;
+      left: 66%;
+      transform: translateX(-50%);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--gold);
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.72);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    html.theme-light .scrubber-pct { text-shadow: none; }
+    .scrubber-row {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .scrubber-end {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      white-space: nowrap;
+    }
+    .scrubber-input {
+      -webkit-appearance: none;
+      appearance: none;
+      flex: 1;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(218, 189, 130, 0.35) 0%, #D9B670 100%);
+      outline: none;
+      cursor: pointer;
+    }
+    .scrubber-input::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #F7E8C3 0%, #CFA964 62%, #987436 100%);
+      border: 1.5px solid rgba(255, 250, 238, 0.86);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.52);
+      transition: transform 85ms ease;
+    }
+    .scrubber-input:active::-webkit-slider-thumb { transform: scale(1.12); }
+    .scrubber-input::-moz-range-thumb {
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #F7E8C3 0%, #CFA964 62%, #987436 100%);
+      border: 1.5px solid rgba(255, 250, 238, 0.86);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.52);
+    }
+
+    /* Moss-Glass Dark Museum Card (MengTo/Skills: deep olive gradient + 1px warm top inset rim!) */
+    .sheet {
+      pointer-events: auto;
+      background: linear-gradient(180deg, var(--card-top) 0%, var(--card-bot) 100%);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 10px 14px 11px;
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      box-shadow: inset 0 1px 0 var(--gold-rim), var(--shadow);
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+    .sheet-handle {
+      width: 34px;
+      height: 3.5px;
+      border-radius: 99px;
+      background: rgba(160, 152, 138, 0.24);
+      margin: 0 auto 8px;
+    }
+    .sheet-title {
+      margin: 0 0 10px;
+      text-align: center;
+      font-size: 17.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--ink);
+    }
+
+    /* Live Audio Guide Caption Banner (hidden when idle) */
+    .tour-banner {
+      display: none;
+      margin: -2px 0 10px;
+      padding: 8px 11px;
+      border-radius: 14px;
+      background: rgba(223, 195, 137, 0.10);
+      border: 1px solid rgba(223, 195, 137, 0.28);
+    }
+    .tour-banner.is-active { display: block; }
+    .tour-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .tour-tag { display: inline-flex; align-items: center; gap: 5px; }
+    .tour-pulse {
+      width: 6px; height: 6px; border-radius: 50%; background: var(--gold);
+      animation: pulse 1.2s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1);} 50%{opacity:0.35;transform:scale(0.8);} }
+    .tour-caption {
+      margin: 0 0 6px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+    .tour-track {
+      height: 3px;
+      border-radius: 99px;
+      background: rgba(160, 152, 138, 0.18);
+      overflow: hidden;
+    }
+    .tour-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #C7A05B, #F0DAB0);
+      transition: width 0.2s linear;
+    }
+
+    /* Primary & Outline Action Pills (44px+ tactile Moss-Glass press!) */
+    .cta-row {
+      display: grid;
+      grid-template-columns: 1.14fr 0.86fr;
+      gap: 9px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: 999px;
+      font-family: var(--sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      transition: transform 85ms ease, background 180ms ease, border-color 180ms ease;
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary {
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: linear-gradient(180deg, #214534 0%, #193527 100%);
+      color: var(--pine-ink);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 4px 14px rgba(0, 0, 0, 0.26);
+    }
+    .btn-primary.is-playing {
+      background: linear-gradient(180deg, #8B3929 0%, #6E2B1E 100%);
+      border-color: rgba(242, 165, 146, 0.35);
+    }
+    .btn-outline {
+      border: 1px solid var(--gold-line);
+      background: transparent;
+      color: var(--brand);
+    }
+
+    /* Whisper-Quiet Micro Control Footer */
+    .micro-bar {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--card-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .micro-group { display: inline-flex; align-items: center; gap: 2px; }
+    .micro-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink-soft);
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: color 0.18s, background 0.18s;
+      white-space: nowrap;
+    }
+    .micro-btn.is-active {
+      color: var(--gold);
+      background: rgba(223, 195, 137, 0.14);
+    }
+    html.theme-light .micro-btn.is-active {
+      color: var(--pine);
+      background: rgba(27, 59, 43, 0.10);
+    }
+    .micro-div { width: 1px; height: 12px; background: var(--card-border); flex: 0 0 1px; }
+
+    /* Zero-Blur Split-View 30s Rhythmic Breathing Timer Dock */
+    .care-dock {
+      position: fixed;
+      left: 50%;
+      bottom: 0;
+      transform: translate(-50%, 108%);
+      width: min(100%, 440px);
+      z-index: 30;
+      padding: 18px 14px max(12px, env(safe-area-inset-bottom));
+      background: linear-gradient(180deg, var(--dock-fade-0) 0%, var(--dock-fade-1) 24%, var(--dock-fade-2) 100%);
+      pointer-events: none;
+      opacity: 0;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+    }
+    .care-dock.is-open { transform: translate(-50%, 0); opacity: 1; }
+    .care-card {
+      pointer-events: auto;
+      background: linear-gradient(180deg, var(--card-top) 0%, var(--card-bot) 100%);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 13px 14px 14px;
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      box-shadow: inset 0 1px 0 var(--gold-rim), var(--shadow);
+    }
+    .care-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .phase-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: rgba(209, 98, 72, 0.18);
+      border: 1px solid rgba(235, 138, 114, 0.42);
+      color: #F4B3A2;
+      transition: all 0.25s ease;
+    }
+    html.theme-light .phase-pill { color: #9C3A26; }
+    .phase-pill.is-stretch {
+      background: rgba(54, 128, 92, 0.20);
+      border-color: rgba(132, 206, 168, 0.46);
+      color: #BCEAD1;
+    }
+    html.theme-light .phase-pill.is-stretch { color: #1B5A3A; }
+    .phase-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+    .care-set { font-size: 11.5px; font-weight: 700; color: var(--gold); white-space: nowrap; }
+    .care-grid { display: flex; align-items: center; gap: 13px; margin-bottom: 11px; }
+    .ring-box {
+      position: relative;
+      width: 80px;
+      height: 80px;
+      flex: 0 0 80px;
+      display: grid;
+      place-items: center;
+    }
+    .ring-box svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+    .ring-num { text-align: center; line-height: 1.1; }
+    .ring-num strong { display: block; font-family: var(--serif); font-size: 25px; font-weight: 600; color: var(--gold); }
+    .ring-num span { font-size: 10px; color: var(--ink-soft); }
+    .care-info { flex: 1; min-width: 0; }
+    .care-info h2 { margin: 0 0 4px; font-family: var(--serif); font-size: 15px; font-weight: 600; color: var(--ink); }
+    .care-info p { margin: 0 0 7px; font-size: 11.8px; line-height: 1.5; color: var(--ink-soft); }
+    .rhythm-bar { height: 5px; border-radius: 99px; background: rgba(160, 152, 138, 0.18); overflow: hidden; }
+    .rhythm-fill { height: 100%; width: 50%; border-radius: 99px; background: linear-gradient(90deg, #3C8C66 0%, #DFC389 55%, #D4654B 100%); }
+    .rhythm-labels { display: flex; justify-content: space-between; margin-top: 3px; font-size: 10px; color: var(--ink-soft); }
+
+    /* Clean Loader */
+    .loader {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: radial-gradient(ellipse at 50% 40%, var(--bg-top) 0%, var(--bg-bot) 100%);
+      transition: opacity 0.42s ease;
+    }
+    .loader.is-done { opacity: 0; pointer-events: none; }
+    .spinner {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid rgba(223, 195, 137, 0.22);
+      border-top-color: var(--gold);
+      animation: spin 0.85s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loader-txt { font-size: 12px; letter-spacing: 0.04em; color: var(--ink-soft); }
+  </style>
+</head>
+<body class="theme-dark">
+  <div id="stage" aria-label="真珠シルク筋膜3D標本"></div>
+
+  <header class="top-bar">
+    <div class="brand">Rooton 3D 図鑑</div>
+    <div class="theme-pill" role="group" aria-label="背景切替">
+      <button type="button" class="theme-btn" data-theme="light">通常</button>
+      <button type="button" class="theme-btn is-active" data-theme="dark">濃色</button>
+    </div>
+  </header>
+
+  <section class="bottom-dock" id="main-dock">
+    <div class="scrubber-wrap">
+      <div class="scrubber-pct-row">
+        <span class="scrubber-pct" id="pct-text">75%</span>
+      </div>
+      <div class="scrubber-row">
+        <span class="scrubber-end">楽な姿勢</span>
+        <input type="range" min="0" max="100" value="75" id="posture-slider" class="scrubber-input" aria-label="スマホ首の深さ" />
+        <span class="scrubber-end">スマホ首</span>
+      </div>
+    </div>
+
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <h1 class="sheet-title">スマホを見下ろすクセ</h1>
+
+      <div class="tour-banner" id="tour-banner" aria-live="polite">
+        <div class="tour-meta">
+          <span class="tour-tag"><span class="tour-pulse"></span><span id="tour-step-label">音声ガイド再生中</span></span>
+          <span id="tour-time">0:00</span>
+        </div>
+        <p class="tour-caption" id="tour-caption">胸の白い真珠シルク筋膜にしわが寄り、首の後ろが引っぱられる様子を案内します。</p>
+        <div class="tour-track"><div class="tour-fill" id="tour-fill"></div></div>
+      </div>
+
+      <div class="cta-row">
+        <button type="button" class="btn btn-primary" id="btn-audio">30秒 音声ガイドで見る</button>
+        <button type="button" class="btn btn-outline" id="btn-care">ゆるめる手順へ</button>
+      </div>
+
+      <div class="micro-bar">
+        <div class="micro-group" role="group" aria-label="表示切替">
+          <button type="button" class="micro-btn" data-mode="fascia">筋膜</button>
+          <button type="button" class="micro-btn" data-mode="muscle">筋肉</button>
+          <button type="button" class="micro-btn is-active" data-mode="both">両方</button>
+        </div>
+        <span class="micro-div" aria-hidden="true"></span>
+        <div class="micro-group" role="group" aria-label="カメラ角度">
+          <button type="button" class="micro-btn is-active" data-angle="front">正面</button>
+          <button type="button" class="micro-btn" data-angle="side">横</button>
+          <button type="button" class="micro-btn" data-angle="back">後ろ</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Zero-Blur Split-View 30s Breathing Timer Dock -->
+  <section class="care-dock" id="care-dock" aria-hidden="true">
+    <div class="care-card">
+      <div class="care-top">
+        <span class="phase-pill" id="phase-pill"><span class="phase-dot"></span><span id="phase-text">4秒 吸う・胸の筋膜が縮む</span></span>
+        <span class="care-set" id="care-set">1 / 3 セット</span>
+      </div>
+      <div class="care-grid">
+        <div class="ring-box">
+          <svg viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="43" fill="none" stroke="rgba(160,152,138,0.18)" stroke-width="5" />
+            <circle id="timer-ring" cx="50" cy="50" r="43" fill="none" stroke="#DFC389" stroke-width="5" stroke-linecap="round" stroke-dasharray="270.18" stroke-dashoffset="0" />
+          </svg>
+          <div class="ring-num">
+            <strong id="timer-sec">30</strong>
+            <span>秒</span>
+          </div>
+        </div>
+        <div class="care-info">
+          <h2 id="care-heading">鎖骨の下をやさしくゆるめる</h2>
+          <p id="care-desc">鎖骨の下を指の腹で軽く押さえ、上の3Dのリズムに合わせて「縮む⇄伸びる」を3回くり返します。</p>
+          <div class="rhythm-bar"><div class="rhythm-fill" id="rhythm-fill"></div></div>
+          <div class="rhythm-labels"><span>伸びてゆるむ（吐く6秒）</span><span>しわ寄せ（吸う4秒）</span></div>
+        </div>
+      </div>
+      <div class="cta-row">
+        <button type="button" class="btn btn-primary" id="btn-timer-toggle">30秒タイマー開始</button>
+        <button type="button" class="btn btn-outline" id="btn-care-done">通常画面に戻る</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="loader" id="loader">
+    <div class="spinner"></div>
+    <div class="loader-txt" id="loader-txt">真珠シルク3D標本を読み込み中…</div>
+  </div>
+
+  <audio id="guide-audio" preload="none" src="./audio/phone-neck.mp3"></audio>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    const stage = document.getElementById('stage');
+    const loaderEl = document.getElementById('loader');
+    const loaderTxt = document.getElementById('loader-txt');
+    const mainDock = document.getElementById('main-dock');
+    const careDock = document.getElementById('care-dock');
+    const slider = document.getElementById('posture-slider');
+    const pctText = document.getElementById('pct-text');
+    const metaTheme = document.getElementById('meta-theme');
+
+    // === 1. Studio Renderer (AgX + Soft Contact Shadows + Explicit Retina DPR <= 2.0) ===
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.toneMapping = THREE.AgXToneMapping;
+    renderer.toneMappingExposure = 1.04;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    stage.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+
+    // === 2. Custom Studio Lightformer PMREM (pmndrs/drei Lightformer architecture for anisotropic silk luster!) ===
+    function buildMuseumStudioPMREM() {
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      const env = new THREE.Scene();
+      env.background = new THREE.Color(0x191F1C);
+
+      // Large warm softbox key (+38deg az, +42deg el)
+      const keyPanel = new THREE.Mesh(
+        new THREE.PlaneGeometry(6.5, 5.2),
+        new THREE.MeshBasicMaterial({ color: new THREE.Color(0xFFF3E0).multiplyScalar(2.35), side: THREE.DoubleSide })
+      );
+      keyPanel.position.set(3.8, 3.6, 3.8);
+      keyPanel.lookAt(0, 0, 0);
+      env.add(keyPanel);
+
+      // Crisp overhead-rear pearl rim strip (makes silk pleats & skull crown glow like studio photography!)
+      const rimStrip = new THREE.Mesh(
+        new THREE.PlaneGeometry(5.5, 2.2),
+        new THREE.MeshBasicMaterial({ color: new THREE.Color(0xFAF0DC).multiplyScalar(2.6), side: THREE.DoubleSide })
+      );
+      rimStrip.position.set(-2.4, 3.4, -4.4);
+      rimStrip.lookAt(0, 0, 0);
+      env.add(rimStrip);
+
+      // Opposite gentle cool-slate fill panel
+      const fillPanel = new THREE.Mesh(
+        new THREE.PlaneGeometry(5.2, 4.4),
+        new THREE.MeshBasicMaterial({ color: new THREE.Color(0xCBD9E8).multiplyScalar(0.62), side: THREE.DoubleSide })
+      );
+      fillPanel.position.set(-4.6, 1.4, 2.4);
+      fillPanel.lookAt(0, 0, 0);
+      env.add(fillPanel);
+
+      // Warm subtle floor bounce
+      const bouncePanel = new THREE.Mesh(
+        new THREE.PlaneGeometry(6.0, 6.0),
+        new THREE.MeshBasicMaterial({ color: new THREE.Color(0x5A483A).multiplyScalar(0.45), side: THREE.DoubleSide })
+      );
+      bouncePanel.position.set(0, -4.2, 0.5);
+      bouncePanel.lookAt(0, 0, 0);
+      env.add(bouncePanel);
+
+      const rt = pmrem.fromScene(env, 0.045);
+      pmrem.dispose();
+      return rt.texture;
+    }
+    scene.environment = buildMuseumStudioPMREM();
+    scene.environmentIntensity = 0.44;
+
+    // === 3. Calibrated Museum 3-Point Rig with Sub-Millimeter Soft Shadow Map ===
+    const keyLight = new THREE.DirectionalLight(0xFFF2DE, 2.55);
+    keyLight.position.set(1.25, 1.65, 1.55);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(1024, 1024);
+    keyLight.shadow.camera.near = 0.6;
+    keyLight.shadow.camera.far = 4.5;
+    keyLight.shadow.camera.left = -0.44;
+    keyLight.shadow.camera.right = 0.44;
+    keyLight.shadow.camera.top = 0.44;
+    keyLight.shadow.camera.bottom = -0.44;
+    keyLight.shadow.bias = -0.00035;
+    keyLight.shadow.normalBias = 0.008;
+    scene.add(keyLight);
+
+    const fillLight = new THREE.DirectionalLight(0xC8D8E8, 0.52);
+    fillLight.position.set(-1.65, 0.55, 1.15);
+    scene.add(fillLight);
+
+    const rimLight = new THREE.DirectionalLight(0xF8ECDA, 1.60);
+    rimLight.position.set(-0.95, 1.45, -1.75);
+    scene.add(rimLight);
+
+    const hemiLight = new THREE.HemisphereLight(0xEAE2D6, 0x0B120F, 0.24);
+    scene.add(hemiLight);
+
+    // === 4. Camera Framing (Exact v4_var_ab2_fusion_dark 3/4 Portrait Proportions in SI Meters!) ===
+    const camera = new THREE.PerspectiveCamera(29, window.innerWidth / window.innerHeight, 0.04, 18);
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.068;
+    controls.enablePan = false;
+    controls.minDistance = 0.58;
+    controls.maxDistance = 2.4;
+    controls.minPolarAngle = 0.32;
+    controls.maxPolarAngle = 2.25;
+
+    const isPortrait = () => window.innerHeight > window.innerWidth;
+    const baseDist = () => (isPortrait() ? 1.77 : 1.15);
+    const baseTargetY = () => (isPortrait() ? -0.072 : -0.005);
+
+    const CAMERA_PRESETS = {
+      // Iconic AB-2 Dark 3/4 portrait (serene ~30px breathing gap below title + draped silk chest center-stage!)
+      front: () => {
+        const d = baseDist();
+        return {
+          pos: new THREE.Vector3(-d * 0.55, 0.055, d * 0.835),
+          target: new THREE.Vector3(0.0, baseTargetY(), 0.01),
+        };
+      },
+      frontTour: () => {
+        const d = baseDist() * 1.02;
+        return {
+          pos: new THREE.Vector3(-d * 0.50, 0.045, d * 0.865),
+          target: new THREE.Vector3(0.0, baseTargetY() - 0.008, 0.015),
+        };
+      },
+      side: () => {
+        const d = baseDist() * 1.02;
+        return {
+          pos: new THREE.Vector3(-d * 0.96, 0.05, d * 0.20),
+          target: new THREE.Vector3(0.0, baseTargetY() + 0.008, 0.01),
+        };
+      },
+      back: () => {
+        const d = baseDist() * 0.99;
+        return {
+          pos: new THREE.Vector3(-d * 0.54, 0.085, -d * 0.84),
+          target: new THREE.Vector3(0.0, baseTargetY() + 0.008, -0.01),
+        };
+      },
+      // Split-view framing for 30s breathing timer: skull cleanly below title + chest silk pleats right above timer dock!
+      care: () => {
+        const d = isPortrait() ? 1.88 : 1.20;
+        return {
+          pos: new THREE.Vector3(-d * 0.50, 0.03, d * 0.865),
+          target: new THREE.Vector3(0.0, isPortrait() ? -0.105 : -0.035, 0.01),
+        };
+      },
+    };
+
+    let camGoal = null;
+    function goToPreset(name, instant = false) {
+      const p = (CAMERA_PRESETS[name] || CAMERA_PRESETS.front)();
+      if (instant) {
+        camera.position.copy(p.pos);
+        controls.target.copy(p.target);
+        controls.update();
+        camGoal = null;
+      } else {
+        camGoal = { pos: p.pos, target: p.target };
+      }
+      if (['front', 'side', 'back'].includes(name)) {
+        document.querySelectorAll('[data-angle]').forEach((b) => {
+          b.classList.toggle('is-active', b.dataset.angle === name);
+        });
+      }
+    }
+    goToPreset('front', true);
+    controls.addEventListener('start', () => { camGoal = null; });
+
+    // === 5. Shared Shader Uniforms ===
+    const sharedUniforms = {
+      uPosture: { value: 0.75 },
+      uThemeDark: { value: 1.0 },
+      uFasciaOnly: { value: 0.0 },
+      uTourBoost: { value: 0.0 },
+      uTime: { value: 0.0 },
+    };
+
+    // === 6. Zero-Salmon Retina Carved Muscle GLSL Helper (Unified Terracotta + Sculpted Slate-Blue Back) ===
+    const MUSCLE_GLSL_HELPERS = /* glsl */ `
+      uniform float uPosture;
+      uniform float uThemeDark;
+      varying vec2 vFlowUv;
+      varying vec3 vLocalPos;
+      varying vec3 vLocalNormal;
+      varying vec4 vFiberDirAttr;
+
+      float hash21(vec2 p) {
+        p = fract(p * vec2(123.34, 456.21));
+        p += dot(p, p + 45.32);
+        return fract(p.x * p.y);
+      }
+      float vnoise2(vec2 p) {
+        vec2 i = floor(p); vec2 f = fract(p);
+        f = f * f * (3.0 - 2.0 * f);
+        return mix(mix(hash21(i), hash21(i + vec2(1.0, 0.0)), f.x),
+                   mix(hash21(i + vec2(0.0, 1.0)), hash21(i + vec2(1.0, 1.0)), f.x), f.y);
+      }
+      float vnoise3(vec3 p) {
+        vec3 i = floor(p); vec3 f = fract(p);
+        f = f * f * (3.0 - 2.0 * f);
+        float n00 = mix(hash21(i.xy + i.z * 17.3), hash21(i.xy + vec2(1.0, 0.0) + i.z * 17.3), f.x);
+        float n10 = mix(hash21(i.xy + vec2(0.0, 1.0) + i.z * 17.3), hash21(i.xy + vec2(1.0, 1.0) + i.z * 17.3), f.x);
+        float n01 = mix(hash21(i.xy + (i.z + 1.0) * 17.3), hash21(i.xy + vec2(1.0, 0.0) + (i.z + 1.0) * 17.3), f.x);
+        float n11 = mix(hash21(i.xy + vec2(0.0, 1.0) + (i.z + 1.0) * 17.3), hash21(i.xy + vec2(1.0, 1.0) + (i.z + 1.0) * 17.3), f.x);
+        return mix(mix(n00, n10, f.y), mix(n01, n11, f.y), f.z);
+      }
+
+      vec2 computeCarvedMuscleRidges(out float combNoise) {
+        float isFan = step(0.50, vFiberDirAttr.a);
+        if (isFan > 0.5) {
+          float w = (vnoise2(vec2(vFlowUv.x * 16.0, vFlowUv.y * 28.0)) - 0.5) * 0.0040;
+          float across = vFlowUv.y + w;
+          float r1 = pow(abs(sin(3.14159265 * across / 0.0084)), 0.42);
+          float r2 = pow(abs(sin(3.14159265 * across / 0.0022)), 0.48);
+          combNoise = (vnoise2(vec2(vFlowUv.y * 95.0, vFlowUv.x * 8.0)) - 0.5) * 0.22;
+          return vec2(r1, r2);
+        } else {
+          vec3 T = normalize(vFiberDirAttr.rgb * 2.0 - 1.0 + vec3(1e-5));
+          vec3 upRef = abs(T.y) < 0.88 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0);
+          vec3 B1 = normalize(cross(upRef, T));
+          vec3 B2 = normalize(cross(T, B1));
+          float along = dot(vLocalPos, T);
+          vec3 Pperp = vLocalPos - T * along;
+          float w = (vnoise3(vLocalPos * 22.0) - 0.5) * 0.0036;
+          vec2 q = vec2(dot(Pperp, B1) + w, dot(Pperp, B2) - w * 0.7);
+          vec3 Nloc = normalize(vLocalNormal);
+          vec3 Nperp = Nloc - T * dot(Nloc, T);
+          Nperp = length(Nperp) > 1e-4 ? normalize(Nperp) : B1;
+          vec3 W1 = B1, W2 = 0.5 * B1 + 0.8660254 * B2, W3 = -0.5 * B1 + 0.8660254 * B2;
+          float wt1 = pow(max(0.0, 1.0 - abs(dot(Nperp, W1))), 2.0) + 0.02;
+          float wt2 = pow(max(0.0, 1.0 - abs(dot(Nperp, W2))), 2.0) + 0.02;
+          float wt3 = pow(max(0.0, 1.0 - abs(dot(Nperp, W3))), 2.0) + 0.02;
+          float wSum = wt1 + wt2 + wt3;
+          float p1 = q.x, p2 = 0.5 * q.x + 0.8660254 * q.y, p3 = -0.5 * q.x + 0.8660254 * q.y;
+          float r1 = (wt1 * pow(abs(sin(3.14159265 * p1 / 0.0086)), 0.42) +
+                      wt2 * pow(abs(sin(3.14159265 * p2 / 0.0086)), 0.42) +
+                      wt3 * pow(abs(sin(3.14159265 * p3 / 0.0086)), 0.42)) / wSum;
+          float r2 = (wt1 * pow(abs(sin(3.14159265 * p1 / 0.0023)), 0.48) +
+                      wt2 * pow(abs(sin(3.14159265 * p2 / 0.0023)), 0.48) +
+                      wt3 * pow(abs(sin(3.14159265 * p3 / 0.0023)), 0.48)) / wSum;
+          combNoise = (vnoise3(Pperp * 85.0 + T * along * 6.0) - 0.5) * 0.22;
+          return vec2(r1, r2);
+        }
+      }
+    `;
+
+    // === 7. Scene Meshes & Dynamic Material Handles ===
+    const morphMeshes = [];
+    let muscMesh = null;
+    let fasciaMesh = null;
+    let fasciaMat = null;
+    let isDarkTheme = true;
+    let currentMode = 'both';
+    let targetTourBoost = 0.0;
+
+    function applyTheme(dark) {
+      isDarkTheme = dark;
+      document.documentElement.classList.toggle('theme-dark', dark);
+      document.documentElement.classList.toggle('theme-light', !dark);
+      document.body.classList.toggle('theme-dark', dark);
+      document.body.classList.toggle('theme-light', !dark);
+      metaTheme.setAttribute('content', dark ? '#0C1411' : '#F4EFE7');
+      sharedUniforms.uThemeDark.value = dark ? 1.0 : 0.0;
+
+      if (dark) {
+        renderer.toneMappingExposure = 1.04;
+        scene.environmentIntensity = 0.44;
+        keyLight.intensity = 2.55;
+        fillLight.color.setHex(0xC8D8E8);
+        fillLight.intensity = 0.52;
+        rimLight.intensity = 1.60;
+        hemiLight.color.setHex(0xEAE2D6);
+        hemiLight.groundColor.setHex(0x0B120F);
+        hemiLight.intensity = 0.24;
+      } else {
+        renderer.toneMappingExposure = 1.02;
+        scene.environmentIntensity = 0.34;
+        keyLight.intensity = 2.15;
+        fillLight.color.setHex(0xF3ECE2);
+        fillLight.intensity = 1.02;
+        rimLight.intensity = 0.72;
+        hemiLight.color.setHex(0xFAF6EE);
+        hemiLight.groundColor.setHex(0xD8CEC0);
+        hemiLight.intensity = 0.52;
+      }
+
+      document.querySelectorAll('[data-theme]').forEach((b) => {
+        b.classList.toggle('is-active', (b.dataset.theme === 'dark') === dark);
+      });
+    }
+
+    function setDisplayMode(mode) {
+      currentMode = mode;
+      document.querySelectorAll('[data-mode]').forEach((b) => {
+        b.classList.toggle('is-active', b.dataset.mode === mode);
+      });
+      if (muscMesh) muscMesh.visible = (mode !== 'fascia');
+      if (fasciaMesh) fasciaMesh.visible = (mode !== 'muscle');
+      sharedUniforms.uFasciaOnly.value = mode === 'fascia' ? 1.0 : 0.0;
+    }
+
+    function applyPosture(v) {
+      const clamped = Math.max(0, Math.min(1, v));
+      sharedUniforms.uPosture.value = clamped;
+      for (const m of morphMeshes) {
+        if (m.morphTargetInfluences && m.morphTargetInfluences.length > 0) {
+          m.morphTargetInfluences[0] = clamped;
+        }
+      }
+      // Dynamically intensify 2K Baked Sculpted Silk Pleat Normal Depth from 0% (smooth sheer) -> 100% (crisp satin pleats!)
+      if (fasciaMat) {
+        const pleatStrength = 0.02 + Math.pow(clamped, 0.85) * 1.32;
+        fasciaMat.normalScale.set(pleatStrength, pleatStrength);
+      }
+
+      const pct = Math.round(clamped * 100);
+      slider.value = String(pct);
+      pctText.textContent = `${pct}%`;
+      pctText.style.left = `${15 + clamped * 70}%`;
+    }
+
+    // === 8. Load Pro Cloth-Sim AB-2 Pearl-Silk GLB ===
+    const MODEL_URL = './models/ab2_silk_pro.glb?v=20261205d';
+    const gltfLoader = new GLTFLoader();
+    gltfLoader.setMeshoptDecoder(MeshoptDecoder);
+
+    gltfLoader.load(
+      MODEL_URL,
+      (gltf) => {
+        const root = gltf.scene;
+        root.traverse((obj) => {
+          if (!obj.isMesh) return;
+          const n = obj.name || '';
+          if (obj.morphTargetInfluences && obj.morphTargetInfluences.length > 0) {
+            morphMeshes.push(obj);
+          }
+
+          if (n.includes('SkullPorcelain') || n.includes('SkeletonBust')) {
+            const srcMap = obj.material && obj.material.map ? obj.material.map : null;
+            obj.material = new THREE.MeshPhysicalMaterial({
+              map: srcMap,
+              color: 0xFFF7EA,
+              roughness: 0.78,
+              metalness: 0.0,
+              clearcoat: 0.0,
+              sheen: 0.16,
+              sheenRoughness: 0.88,
+              sheenColor: new THREE.Color(0xF5E8D0),
+              envMapIntensity: 0.28,
+            });
+            obj.castShadow = true;
+            obj.receiveShadow = true;
+          } else if (n.includes('TeethIvory')) {
+            obj.material = new THREE.MeshPhysicalMaterial({
+              color: new THREE.Color(0xEFE6D5),
+              roughness: 0.42,
+              metalness: 0.0,
+              clearcoat: 0.0,
+              envMapIntensity: 0.30,
+            });
+            obj.castShadow = true;
+            obj.receiveShadow = true;
+          } else if (n.includes('MuscleBust')) {
+            muscMesh = obj;
+            const geom = obj.geometry;
+            const c0 = geom.getAttribute('color');
+            const count = geom.getAttribute('position').count;
+            const fArr = new Float32Array(count * 4);
+            for (let i = 0; i < count; i++) {
+              fArr[i * 4 + 0] = c0 ? c0.getX(i) : 0.5;
+              fArr[i * 4 + 1] = c0 ? c0.getY(i) : 1.0;
+              fArr[i * 4 + 2] = c0 ? c0.getZ(i) : 0.5;
+              fArr[i * 4 + 3] = (c0 && c0.itemSize >= 4) ? c0.getW(i) : 0.0;
+            }
+            geom.setAttribute('aFiberDir', new THREE.BufferAttribute(fArr, 4));
+            if (c0) geom.deleteAttribute('color');
+            if (!geom.getAttribute('uv1')) {
+              const uv0 = geom.getAttribute('uv');
+              geom.setAttribute('uv1', uv0 ? uv0.clone() : new THREE.BufferAttribute(new Float32Array(count * 2), 2));
+            }
+
+            const structMap = obj.material && obj.material.map ? obj.material.map : null;
+            if (structMap) {
+              structMap.colorSpace = THREE.NoColorSpace;
+              structMap.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+              structMap.needsUpdate = true;
+            }
+
+            const muscMat = new THREE.MeshPhysicalMaterial({
+              map: structMap,
+              color: 0xFFFFFF,
+              roughness: 0.75,
+              metalness: 0.0,
+              clearcoat: 0.0,
+              sheen: 0.34,
+              sheenRoughness: 0.85,
+              sheenColor: new THREE.Color(0xD8B4A6),
+              envMapIntensity: 0.24,
+            });
+            muscMat.customProgramCacheKey = () => 'ab2_pro_muscle_v6';
+            muscMat.onBeforeCompile = (shader) => {
+              shader.uniforms.uPosture = sharedUniforms.uPosture;
+              shader.uniforms.uThemeDark = sharedUniforms.uThemeDark;
+
+              shader.vertexShader = shader.vertexShader
+                .replace(
+                  '#include <common>',
+                  `#include <common>
+                   attribute vec2 uv1;
+                   attribute vec4 aFiberDir;
+                   varying vec2 vFlowUv;
+                   varying vec3 vLocalPos;
+                   varying vec3 vLocalNormal;
+                   varying vec4 vFiberDirAttr;`
+                )
+                .replace(
+                  '#include <begin_vertex>',
+                  `#include <begin_vertex>
+                   vFlowUv = uv1;
+                   vLocalPos = position;
+                   vLocalNormal = normal;
+                   vFiberDirAttr = aFiberDir;`
+                );
+
+              shader.fragmentShader = shader.fragmentShader
+                .replace('#include <common>', `#include <common>\n${MUSCLE_GLSL_HELPERS}`)
+                .replace(
+                  '#include <map_fragment>',
+                  `vec3 structData = vec3(0.85, 0.0, 0.50);
+                   #ifdef USE_MAP
+                     structData = texture2D( map, vMapUv ).rgb;
+                   #endif
+                   float bakedAO = clamp(structData.r, 0.20, 1.0);
+                   float rawTendon = clamp(structData.g, 0.0, 1.0);
+                   float toneId = clamp(structData.b, 0.45, 0.55);
+
+                   float modeCode = vFiberDirAttr.a;
+                   float isStretchBlue = (step(0.18, modeCode) * (1.0 - step(0.50, modeCode))) + step(0.84, modeCode);
+
+                   float combNoise = 0.0;
+                   vec2 ridges = computeCarvedMuscleRidges(combNoise);
+                   float macroR = ridges.x;
+                   float microR = ridges.y;
+
+                   float tendonBlend = smoothstep(0.24, 0.78, rawTendon + combNoise * (1.0 - step(0.95, rawTendon)));
+                   float grooveCarve = clamp((1.0 - macroR) * 0.72 + (1.0 - microR) * 0.28, 0.0, 1.0);
+                   grooveCarve *= (1.0 - tendonBlend * 0.86);
+
+                   // Rich burnt Italian terracotta wax-clay matching v4_var_ab2_fusion_dark (makes white pearl-silk pleats POP!)
+                   vec3 clayBase = mix(
+                     vec3(0.468, 0.126, 0.074),
+                     vec3(0.455, 0.110, 0.058),
+                     uThemeDark
+                   );
+                   clayBase *= mix(0.95, 1.05, (toneId - 0.45) / 0.10);
+
+                   // Smoothly transition stretched upper-back trapezius -> sculpted slate-blue as posture increases!
+                   float blueAct = isStretchBlue * smoothstep(0.06, 0.72, uPosture);
+                   vec3 slateBlue = vec3(0.088, 0.168, 0.280);
+                   vec3 bellyCol = mix(clayBase, slateBlue, blueAct);
+
+                   // ZERO-SALMON LAW: ONLY dark carved chisel grooves (strictly 0% white marbling!)
+                   vec3 grooveTint = mix(vec3(0.044, 0.009, 0.004), vec3(0.014, 0.026, 0.046), blueAct);
+                   vec3 carvedBelly = mix(bellyCol, grooveTint, grooveCarve * 0.65);
+
+                   vec3 tendonBase = vec3(0.755, 0.685, 0.585);
+                   vec3 tendonCol = mix(tendonBase, vec3(0.50, 0.44, 0.36), (1.0 - microR) * 0.18);
+                   vec3 finalCol = mix(carvedBelly, tendonCol, tendonBlend);
+
+                   vec3 aoFloor = mix(vec3(0.26, 0.12, 0.10), vec3(0.44, 0.38, 0.32), tendonBlend);
+                   finalCol *= mix(aoFloor, vec3(1.0), bakedAO);
+
+                   // Graceful dark museum bust fade near bottom edge (matches v4_var_ab2_fusion_dark!)
+                   float bustFade = smoothstep(-0.295, -0.220, vLocalPos.y);
+                   finalCol *= mix(0.45, 1.0, bustFade);
+
+                   diffuseColor.rgb = finalCol;
+                   float _carveBumpH = (macroR * 0.72 + microR * 0.28) * (1.0 - tendonBlend * 0.80);
+                   float _grooveRough = mix(mix(0.74, 0.90, grooveCarve), 0.65, tendonBlend);`
+                )
+                .replace(
+                  '#include <roughnessmap_fragment>',
+                  `#include <roughnessmap_fragment>
+                   roughnessFactor = _grooveRough;`
+                )
+                .replace(
+                  '#include <normal_fragment_maps>',
+                  `#include <normal_fragment_maps>
+                   vec3 dPosX = dFdx(vViewPosition);
+                   vec3 dPosY = dFdy(vViewPosition);
+                   float dHX = dFdx(_carveBumpH);
+                   float dHY = dFdy(_carveBumpH);
+                   vec3 surfGrad = cross(dPosY, normal) * dHX + cross(normal, dPosX) * dHY;
+                   float gradScale = 1.0 / max(length(cross(dPosX, dPosY)), 1e-6);
+                   vec3 pert = surfGrad * min(gradScale, 900.0) * 0.0022;
+                   normal = normalize(normal - clamp(pert, vec3(-0.42), vec3(0.42)));`
+                );
+            };
+            obj.material = muscMat;
+            obj.castShadow = true;
+            obj.receiveShadow = true;
+          } else if (n.includes('FasciaSilkHero')) {
+            fasciaMesh = obj;
+            const geom = obj.geometry;
+
+            // Preserve biomechanical zone vertex color (R=shorten, G=stretch, B=edge_feather, A=bridge)
+            const cAttr = geom.getAttribute('color');
+            const count = geom.getAttribute('position').count;
+            const zArr = new Float32Array(count * 4);
+            for (let i = 0; i < count; i++) {
+              zArr[i * 4 + 0] = cAttr ? cAttr.getX(i) : 0.5;
+              zArr[i * 4 + 1] = cAttr ? cAttr.getY(i) : 0.0;
+              zArr[i * 4 + 2] = cAttr ? cAttr.getZ(i) : 1.0;
+              zArr[i * 4 + 3] = (cAttr && cAttr.itemSize >= 4) ? cAttr.getW(i) : 0.2;
+            }
+            geom.setAttribute('aZone', new THREE.BufferAttribute(zArr, 4));
+            if (cAttr) geom.deleteAttribute('color');
+
+            // Extract embedded 2K High-to-Low Cloth-Sim Data Map (R=FoldThickness, G=Cycles FoldAO, B=CrestSheen) + 2K Normal Map!
+            const silkDataMap = obj.material && obj.material.map ? obj.material.map : null;
+            const silkNormalMap = obj.material && obj.material.normalMap ? obj.material.normalMap : null;
+            if (silkDataMap) {
+              silkDataMap.colorSpace = THREE.NoColorSpace;
+              silkDataMap.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+              silkDataMap.needsUpdate = true;
+            }
+            if (silkNormalMap) {
+              silkNormalMap.colorSpace = THREE.NoColorSpace;
+              silkNormalMap.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+              silkNormalMap.needsUpdate = true;
+            }
+
+            // TRUE VELVETY SATIN-MATTE PEARL SILK MeshPhysicalMaterial (ZERO glossy plastic wrap glints!)
+            fasciaMat = new THREE.MeshPhysicalMaterial({
+              map: silkDataMap,
+              normalMap: silkNormalMap,
+              normalScale: new THREE.Vector2(0.90, 0.90),
+              color: 0xFFFFFF,
+              roughness: 0.58,
+              metalness: 0.0,
+              clearcoat: 0.0,
+              sheen: 1.0,
+              sheenRoughness: 0.42,
+              sheenColor: new THREE.Color(0xE0D7C8),
+              anisotropy: 0.60,
+              iridescence: 0.08,
+              iridescenceIOR: 1.30,
+              iridescenceThicknessRange: [120, 280],
+              envMapIntensity: 0.34,
+              transparent: true,
+              depthTest: true,
+              depthWrite: false,
+              side: THREE.FrontSide,
+            });
+            fasciaMat.customProgramCacheKey = () => 'ab2_pro_pearl_silk_v64';
+            fasciaMat.onBeforeCompile = (shader) => {
+              shader.uniforms.uPosture = sharedUniforms.uPosture;
+              shader.uniforms.uThemeDark = sharedUniforms.uThemeDark;
+              shader.uniforms.uFasciaOnly = sharedUniforms.uFasciaOnly;
+              shader.uniforms.uTourBoost = sharedUniforms.uTourBoost;
+              shader.uniforms.uTime = sharedUniforms.uTime;
+
+              shader.vertexShader = shader.vertexShader
+                .replace(
+                  '#include <common>',
+                  `#include <common>
+                   attribute vec4 aZone;
+                   varying vec4 vZone;
+                   varying vec3 vSilkLocalPos;`
+                )
+                .replace(
+                  '#include <begin_vertex>',
+                  `#include <begin_vertex>
+                   vZone = aZone;
+                   vSilkLocalPos = transformed;`
+                );
+
+              shader.fragmentShader = shader.fragmentShader
+                .replace(
+                  '#include <common>',
+                  `#include <common>
+                   uniform float uPosture;
+                   uniform float uThemeDark;
+                   uniform float uFasciaOnly;
+                   uniform float uTourBoost;
+                   uniform float uTime;
+                   varying vec4 vZone;
+                   varying vec3 vSilkLocalPos;`
+                )
+                .replace(
+                  '#include <map_fragment>',
+                  `// Sample 2K High-to-Low Cloth-Sim Silk Data: R=Fold & Overlap Thickness, G=Cycles Fold-Valley AO, B=Crest Sheen
+                   vec3 sData = vec3(0.0, 1.0, 0.0);
+                   #ifdef USE_MAP
+                     sData = texture2D( map, vMapUv ).rgb;
+                   #endif
+                   float foldThick  = clamp(sData.r, 0.0, 1.0);
+                   float foldAO     = clamp(sData.g, 0.25, 1.0);
+                   float pleatCrest = clamp(sData.b, 0.0, 1.0);
+
+                   float shortenZ = clamp(vZone.r, 0.0, 1.0);
+                   float stretchZ = clamp(vZone.g, 0.0, 1.0);
+                   float edgeF    = clamp(vZone.b, 0.0, 1.0);
+                   float bridgeZ  = clamp(vZone.a, 0.0, 1.0);
+
+                   if (edgeF < 0.015) discard;
+
+                   // User A2 Choice: Whisper-sheer & smooth at 0% (楽な姿勢) -> Razor-fine converging silk pleats & double-layer thickness at 75-100%!
+                   float pAct = smoothstep(0.03, 0.90, uPosture);
+                   float shAct = shortenZ * pAct;
+                   float stAct = stretchZ * pAct;
+
+                   // === RETINA-SHARP CONVERGING PEARL-SILK MICRO-PLEATS (Exact v4_var_ab2_fusion_dark!) ===
+                   float ax = abs(vSilkLocalPos.x);
+                   float frontMask = smoothstep(-0.025, 0.055, vSilkLocalPos.z);
+                   // Smooth organic drapery warp so silk threads sweep organically across sternum & pectoralis
+                   float warp = 0.14 * sin(vSilkLocalPos.x * 12.5 + vSilkLocalPos.y * 10.5)
+                              + 0.08 * sin(ax * 21.0 - vSilkLocalPos.y * 17.0 + 1.1);
+
+                   // Family 1: Axillary converging long silk tension threads (24 crisp medium folds + 56 razor-fine gleaming creases!)
+                   float ang = atan(vSilkLocalPos.y - (-0.132), -(ax - 0.198) + 0.030);
+                   float phMed  = ang * 24.0 + warp * 2.5 + sin(ax * 9.5) * 0.42;
+                   float phFine = ang * 56.0 + warp * 4.4 + sin(ax * 17.0 + 0.7) * 0.52;
+                   float phMicro = ang * 112.0 + warp * 6.0;
+
+                   // Narrow glistening silk crests (high exponent -> razor-clean pleats, ZERO broad cloudy fog!)
+                   float rMed   = pow(0.5 + 0.5 * cos(phMed), 3.6);
+                   float rFine  = pow(0.5 + 0.5 * cos(phFine), 4.8);
+                   float rMicro = pow(0.5 + 0.5 * cos(phMicro), 4.0);
+                   // Crisp shadowed crease trough right beside each gleaming silk crest!
+                   float rValley = pow(0.5 - 0.5 * cos(phMed + 0.35), 2.8) * 0.58
+                                 + pow(0.5 - 0.5 * cos(phFine + 0.35), 3.0) * 0.42;
+
+                   // Family 2: Oblique upper-collar shawl drape sweeping diagonally across upper chest & sternum!
+                   float diagPh = (vSilkLocalPos.y + 0.055) * 66.0 - vSilkLocalPos.x * 44.0 + warp * 2.8;
+                   float dCrest = pow(0.5 + 0.5 * cos(diagPh), 3.8) * 0.65
+                                + pow(0.5 + 0.5 * cos(diagPh * 2.25 + 0.6), 5.2) * 0.35;
+                   float dValley = pow(0.5 - 0.5 * cos(diagPh + 0.35), 2.8);
+                   float shawlBand = exp(-pow((ax - 0.052) / 0.135, 2.0)) * frontMask
+                                   * smoothstep(-0.245, -0.045, vSilkLocalPos.y);
+
+                   // Family 3: Outer deltoid silky contour wrap
+                   float shCap = smoothstep(0.125, 0.215, ax) * exp(-pow((vSilkLocalPos.y + 0.068) / 0.115, 2.0));
+                   float capPh = (-vSilkLocalPos.z * 58.0 + (vSilkLocalPos.y + 0.02) * 34.0) + warp * 2.0;
+                   float capCrest = pow(0.5 + 0.5 * cos(capPh), 3.6) * shCap;
+
+                   // Organic length variation so threads taper gracefully instead of uniform stripes
+                   float lenFade = 0.68 + 0.32 * sin(ax * 14.0 + vSilkLocalPos.y * 12.0 + 0.6);
+                   float crispThread = clamp((rMed * 0.56 + rFine * 0.54 + rMicro * 0.20 + dCrest * shawlBand * 0.52 + capCrest * 0.44) * lenFade, 0.0, 1.0);
+                   float doubleOverlap = clamp((rMed * dCrest * shawlBand * 1.85) + bridgeZ * 0.52 * frontMask, 0.0, 1.0);
+                   float valleyShade = clamp((rValley * 0.72 + dValley * shawlBand * 0.38) * shAct, 0.0, 1.0);
+
+                   // Combined baked Cycles Fold-AO + razor-fine crease valley shadow!
+                   float dynFoldAO = mix(1.0, mix(0.42, 1.0, foldAO), pAct) * (1.0 - valleyShade * 0.42);
+
+                   // Warm Pearl-Ivory Silk Base (#FAF6EE) — ZERO grey cast in Light theme!
+                   vec3 pearlBase = mix(vec3(0.99, 0.97, 0.94), vec3(0.98, 0.95, 0.91), uThemeDark);
+                   vec3 troughTint = mix(vec3(0.76, 0.65, 0.58), vec3(0.52, 0.29, 0.23), uThemeDark);
+                   vec3 coolSheer = mix(vec3(0.86, 0.91, 0.96), vec3(0.78, 0.86, 0.95), uThemeDark);
+
+                   vec3 silkCol = mix(troughTint, pearlBase, smoothstep(0.24, 0.88, dynFoldAO));
+                   silkCol = mix(silkCol, coolSheer, stAct * 0.24);
+                   // Luminous satin pearl luster strictly along narrow silk pleat crests & double-layer sternum overlap!
+                   silkCol += vec3(0.22, 0.20, 0.17) * (crispThread * 0.72 + pleatCrest * 0.28 + doubleOverlap * 0.25) * pAct;
+
+                   // Delicate traveling champagne tension shimmer during Audio Guide & Breathing Timer
+                   float flowW = 0.5 + 0.5 * sin(vSilkLocalPos.y * 22.0 - uTime * 2.5 + ax * 14.0);
+                   float tourG = uTourBoost * pow(flowW, 3.0) * (0.30 + 0.70 * shAct);
+                   silkCol += vec3(0.26, 0.21, 0.14) * tourG;
+
+                   diffuseColor.rgb = silkCol;
+                   // Velvety satin-matte silk roughness (ZERO plastic wrap glints, soft gleam strictly along narrow crests!)
+                   float _silkRough = mix(0.64, 0.44, crispThread * pAct);
+                   float _silkBumpH = (crispThread * 0.75 + doubleOverlap * 0.25) * (shAct + shCap * pAct * 0.45) * edgeF;
+                   float _foldThick = foldThick;
+                   float _crispThread = crispThread;
+                   float _doubleOverlap = doubleOverlap;
+                   float _pAct = pAct;
+                   float _shAct = shAct;
+                   float _stAct = stAct;
+                   float _edgeF = edgeF;
+                   float _bridgeZ = bridgeZ;
+                   float _tourG = tourG;`
+                )
+                .replace(
+                  '#include <roughnessmap_fragment>',
+                  `#include <roughnessmap_fragment>
+                   roughnessFactor = _silkRough;`
+                )
+                .replace(
+                  '#include <normal_fragment_maps>',
+                  `#include <normal_fragment_maps>
+                   // Micro-pleat normal relief so museum key & rim lights physically catch every 1.5mm silk crease!
+                   vec3 sPosX = dFdx(vViewPosition);
+                   vec3 sPosY = dFdy(vViewPosition);
+                   float sHX = dFdx(_silkBumpH);
+                   float sHY = dFdy(_silkBumpH);
+                   vec3 sGrad = cross(sPosY, normal) * sHX + cross(normal, sPosX) * sHY;
+                   float sScale = 1.0 / max(length(cross(sPosX, sPosY)), 1e-6);
+                   vec3 sPert = sGrad * min(sScale, 900.0) * 0.0026;
+                   normal = normalize(normal - clamp(sPert, vec3(-0.46), vec3(0.46)));`
+                )
+                .replace(
+                  '#include <opaque_fragment>',
+                  `// Physically inspired Grazing Fresnel + Razor-Crisp Layered Pearl Organza Opacity (Exact v4_var_ab2_fusion_dark!)
+                   vec3 Vdir = normalize(vViewPosition);
+                   float NdotV = max(dot(normalize(normal), Vdir), 0.001);
+                   float fresnel = pow(1.0 - NdotV, 2.35);
+
+                   // At 0%: ultra-clean whisper sheer (0.012 base + 0.032 rim -> ZERO grey floating shoulder halo!)
+                   // At 75-100%: crystal-sheer muscle valleys (0.09) + razor-bright white silk pleats & milky sternum overlap (0.68-0.84)!
+                   float baseA = mix(0.012, mix(0.068, 0.088, uThemeDark), _pAct * (0.25 + 0.75 * _shAct))
+                               + _bridgeZ * mix(0.012, mix(0.18, 0.24, uThemeDark), _pAct);
+                   float pleatRibbonA = (_crispThread * 0.56 + _doubleOverlap * 0.34 + _foldThick * 0.16)
+                                      * _pAct * (0.22 + 0.78 * _shAct);
+                   float rimMax = mix(0.24, 0.48, uThemeDark);
+                   float rimA = fresnel * mix(0.030, rimMax, _pAct) * (1.0 - 0.45 * _stAct);
+                   float stretchThin = _stAct * 0.055;
+
+                   float alpha = clamp(baseA + pleatRibbonA + rimA - stretchThin + _tourG * 0.14, 0.01, 0.88);
+                   alpha = mix(alpha, clamp(alpha * 1.65 + 0.18, 0.10, 0.92), uFasciaOnly);
+
+                   float bustFadeA = smoothstep(-0.290, -0.225, vSilkLocalPos.y);
+                   alpha *= smoothstep(0.015, 0.92, _edgeF) * bustFadeA;
+
+                   outgoingLight += vec3(0.99, 0.96, 0.91) * fresnel * mix(0.08, 0.30, uThemeDark) * _pAct;
+                   diffuseColor.a = alpha;
+                   #include <opaque_fragment>`
+                );
+            };
+            obj.material = fasciaMat;
+            obj.renderOrder = 12;
+          }
+        });
+
+        scene.add(root);
+        setDisplayMode('both');
+        applyPosture(0.75);
+
+        const qTheme = new URLSearchParams(window.location.search).get('theme');
+        applyTheme(qTheme !== 'light'); // Default: AB-2 Dark Museum Obsidian!
+
+        loaderEl.classList.add('is-done');
+      },
+      (xhr) => {
+        if (xhr.total) {
+          const pct = Math.min(99, Math.round((xhr.loaded / xhr.total) * 100));
+          loaderTxt.textContent = `真珠シルク3D標本を読み込み中… ${pct}%`;
+        }
+      },
+      (err) => {
+        console.error(err);
+        loaderTxt.textContent = '読み込みに失敗しました。再読み込みしてください。';
+      }
+    );
+
+    // === 9. UI Controls, Audio Guide Tour & Split-View 30s Breathing Timer ===
+    slider.addEventListener('input', () => {
+      stopAudioTour();
+      applyPosture(Number(slider.value) / 100);
+    });
+
+    document.querySelectorAll('[data-theme]').forEach((b) => {
+      b.addEventListener('click', () => applyTheme(b.dataset.theme === 'dark'));
+    });
+    document.querySelectorAll('[data-mode]').forEach((b) => {
+      b.addEventListener('click', () => setDisplayMode(b.dataset.mode));
+    });
+    document.querySelectorAll('[data-angle]').forEach((b) => {
+      b.addEventListener('click', () => goToPreset(b.dataset.angle));
+    });
+
+    // Audio Guide Tour (44s studio voiceover synced to silk fascia pleat tightening & camera views!)
+    const audioEl = document.getElementById('guide-audio');
+    const btnAudio = document.getElementById('btn-audio');
+    const tourBanner = document.getElementById('tour-banner');
+    const tourStepLabel = document.getElementById('tour-step-label');
+    const tourTime = document.getElementById('tour-time');
+    const tourCaption = document.getElementById('tour-caption');
+    const tourFill = document.getElementById('tour-fill');
+    let tourPlaying = false;
+    let tourPhaseIdx = -1;
+
+    const TOUR_BEATS = [
+      { t: 0,  angle: 'frontTour', posture: 0.20, label: '楽な姿勢（0〜20%）', text: '頭が体の真上にあるとき、胸の真珠シルク筋膜は薄くなめらかです。' },
+      { t: 7,  angle: 'frontTour', posture: 0.85, label: '前側の緊張・しわ寄せ', text: 'スマホを見下ろすと胸と鎖骨の筋膜が緊張し、白い細かなしわと厚みが重なります。' },
+      { t: 18, angle: 'side',      posture: 0.92, label: '横から見た首の前ズレ', text: '頭が前に出るほど胸の前側が引っぱり込み、首の付け根に強い負担が集中します。' },
+      { t: 28, angle: 'back',      posture: 0.90, label: '後ろ側の引き伸ばし', text: '反対に首から背中の上側は青く張りつめたように引き伸ばされ、重だるさにつながります。' },
+      { t: 37, angle: 'frontTour', posture: 0.35, label: 'ゆるめるポイント', text: '胸の前側をやさしくゆるめると、しわがほどけて首の後ろまでふっと楽になります。' },
+    ];
+
+    function stopAudioTour() {
+      if (!tourPlaying) return;
+      tourPlaying = false;
+      targetTourBoost = 0.0;
+      audioEl.pause();
+      audioEl.currentTime = 0;
+      btnAudio.classList.remove('is-playing');
+      btnAudio.textContent = '30秒 音声ガイドで見る';
+      tourBanner.classList.remove('is-active');
+      tourPhaseIdx = -1;
+    }
+
+    btnAudio.addEventListener('click', () => {
+      if (tourPlaying) {
+        stopAudioTour();
+        return;
+      }
+      closeCareMode();
+      setDisplayMode('both');
+      tourPlaying = true;
+      targetTourBoost = 1.0;
+      tourPhaseIdx = -1;
+      btnAudio.classList.add('is-playing');
+      btnAudio.textContent = '音声ガイドを停止';
+      tourBanner.classList.add('is-active');
+      audioEl.currentTime = 0;
+      audioEl.play().catch(() => {});
+    });
+    audioEl.addEventListener('ended', stopAudioTour);
+
+    // Zero-Blur Split-View 30s Breathing Timer (4s inhale/gather <-> 6s exhale/release x 3 sets!)
+    const btnCare = document.getElementById('btn-care');
+    const btnTimerToggle = document.getElementById('btn-timer-toggle');
+    const btnCareDone = document.getElementById('btn-care-done');
+    const phasePill = document.getElementById('phase-pill');
+    const phaseText = document.getElementById('phase-text');
+    const careSet = document.getElementById('care-set');
+    const timerRing = document.getElementById('timer-ring');
+    const timerSec = document.getElementById('timer-sec');
+    const rhythmFill = document.getElementById('rhythm-fill');
+    const careHeading = document.getElementById('care-heading');
+    const careDesc = document.getElementById('care-desc');
+
+    const RING_CIRC = 270.18;
+    let careOpen = false;
+    let timerRunning = false;
+    let timerStartMs = 0;
+
+    function openCareMode() {
+      stopAudioTour();
+      careOpen = true;
+      setDisplayMode('both');
+      mainDock.classList.add('is-hidden');
+      careDock.classList.add('is-open');
+      careDock.setAttribute('aria-hidden', 'false');
+      targetTourBoost = 0.85;
+      goToPreset('care');
+      startBreathingTimer();
+    }
+
+    function closeCareMode() {
+      if (!careOpen) return;
+      careOpen = false;
+      timerRunning = false;
+      targetTourBoost = 0.0;
+      careDock.classList.remove('is-open');
+      careDock.setAttribute('aria-hidden', 'true');
+      mainDock.classList.remove('is-hidden');
+      btnTimerToggle.textContent = '30秒タイマー開始';
+      goToPreset('front');
+      applyPosture(0.75);
+    }
+
+    function startBreathingTimer() {
+      timerRunning = true;
+      timerStartMs = performance.now();
+      btnTimerToggle.textContent = '一時停止';
+      careHeading.textContent = '鎖骨の下をやさしくゆるめる';
+      careDesc.textContent = '鎖骨の下を指の腹で軽く押さえ、上の3Dのリズムに合わせて「しわ寄せ⇄ゆるむ」を3回くり返します。';
+    }
+
+    btnCare.addEventListener('click', openCareMode);
+    btnCareDone.addEventListener('click', closeCareMode);
+    btnTimerToggle.addEventListener('click', () => {
+      if (timerRunning) {
+        timerRunning = false;
+        btnTimerToggle.textContent = 'もう一度30秒開始';
+      } else {
+        startBreathingTimer();
+      }
+    });
+
+    // Clean QA inspection hook
+    window.__AB2_PRO__ = {
+      setTheme: (t) => applyTheme(t === 'dark'),
+      setMode: (m) => setDisplayMode(m),
+      setAngle: (a) => goToPreset(a, true),
+      setPosture: (v) => applyPosture(v),
+      openCare: () => openCareMode(),
+      closeCare: () => closeCareMode(),
+    };
+
+    // === 10. Smooth 60 FPS Render Loop ===
+    let lastNow = performance.now();
+    function animate(now) {
+      requestAnimationFrame(animate);
+      const dt = Math.min(0.05, (now - lastNow) * 0.001);
+      lastNow = now;
+      sharedUniforms.uTime.value = now * 0.001;
+      sharedUniforms.uTourBoost.value += (targetTourBoost - sharedUniforms.uTourBoost.value) * Math.min(1, dt * 5.0);
+
+      if (camGoal) {
+        camera.position.lerp(camGoal.pos, Math.min(1, dt * 4.5));
+        controls.target.lerp(camGoal.target, Math.min(1, dt * 4.5));
+        if (camera.position.distanceTo(camGoal.pos) < 0.004) camGoal = null;
+      }
+
+      if (tourPlaying && !audioEl.paused) {
+        const cur = audioEl.currentTime;
+        const dur = audioEl.duration || 44;
+        tourFill.style.width = `${Math.min(100, (cur / dur) * 100)}%`;
+        const m = Math.floor(cur / 60), s = Math.floor(cur % 60);
+        tourTime.textContent = `${m}:${String(s).padStart(2, '0')}`;
+        let idx = 0;
+        for (let i = 0; i < TOUR_BEATS.length; i++) if (cur >= TOUR_BEATS[i].t) idx = i;
+        const beat = TOUR_BEATS[idx];
+        if (idx !== tourPhaseIdx) {
+          tourPhaseIdx = idx;
+          tourStepLabel.textContent = beat.label;
+          tourCaption.textContent = beat.text;
+          goToPreset(beat.angle);
+        }
+        const curP = sharedUniforms.uPosture.value;
+        applyPosture(curP + (beat.posture - curP) * Math.min(1, dt * 1.8));
+      } else if (careOpen && timerRunning) {
+        const elapsed = (now - timerStartMs) / 1000;
+        if (elapsed >= 30) {
+          timerRunning = false;
+          timerSec.textContent = '0';
+          timerRing.style.strokeDashoffset = String(RING_CIRC);
+          btnTimerToggle.textContent = 'もう一度30秒行う';
+          careHeading.textContent = '30秒おつかれさまでした';
+          careDesc.textContent = '胸の真珠シルク筋膜のしわがほどけ、肩と首がふっと軽くなる感覚を味わってみてください。';
+          phasePill.classList.add('is-stretch');
+          phaseText.textContent = '完了・胸が開いてゆるみました';
+          applyPosture(0.10);
+          rhythmFill.style.width = '10%';
+        } else {
+          const rem = Math.ceil(30 - elapsed);
+          timerSec.textContent = String(rem);
+          timerRing.style.strokeDashoffset = String((elapsed / 30) * RING_CIRC);
+          const setIdx = Math.min(3, Math.floor(elapsed / 10) + 1);
+          careSet.textContent = `${setIdx} / 3 セット`;
+          const cycle = elapsed % 10;
+          let targetP;
+          if (cycle < 4.0) {
+            const u = cycle / 4.0;
+            const e = 0.5 - 0.5 * Math.cos(u * Math.PI);
+            targetP = 0.14 + 0.78 * e;
+            phasePill.classList.remove('is-stretch');
+            phaseText.textContent = `吸う（${Math.ceil(4 - cycle)}秒）・筋膜がしわ寄せ`;
+          } else {
+            const u = (cycle - 4.0) / 6.0;
+            const e = 0.5 - 0.5 * Math.cos(u * Math.PI);
+            targetP = 0.92 - 0.78 * e;
+            phasePill.classList.add('is-stretch');
+            phaseText.textContent = `吐く（${Math.ceil(10 - cycle)}秒）・すっと伸びてゆるむ`;
+          }
+          applyPosture(targetP);
+          rhythmFill.style.width = `${Math.round(targetP * 100)}%`;
+        }
+      }
+
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    requestAnimationFrame(animate);
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+  </script>
+</body>
+</html>
