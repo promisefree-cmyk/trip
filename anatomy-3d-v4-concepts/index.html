@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>Rooton 3D図鑑｜筋膜4デザイン案 × 写真級3D再設計プラン</title>
+  <title>Rooton 3D図鑑｜A×B融合＆新バリエーション4案比較</title>
   <style>
     :root {
       --bg: #F6F3EC;
@@ -22,6 +22,7 @@
       --sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", system-ui, sans-serif;
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     html, body {
       margin: 0;
       padding: 0;
@@ -35,17 +36,17 @@
     .wrap {
       max-width: 980px;
       margin: 0 auto;
-      padding: 20px 16px 64px;
+      padding: 18px 16px 68px;
     }
     header {
       text-align: center;
-      padding: 12px 4px 24px;
+      padding: 10px 4px 18px;
     }
     .eyebrow {
       display: inline-block;
       padding: 4px 12px;
       border-radius: 999px;
-      background: rgba(184, 142, 62, 0.14);
+      background: rgba(184, 142, 62, 0.16);
       color: var(--gold-ink);
       font-size: 11.5px;
       font-weight: 700;
@@ -62,18 +63,54 @@
     }
     .lead {
       margin: 0 auto;
-      max-width: 660px;
+      max-width: 680px;
       font-size: 14px;
       color: var(--muted);
     }
+    .quick-nav {
+      position: sticky;
+      top: 8px;
+      z-index: 30;
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 8px auto 22px;
+      padding: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 6px 20px rgba(24, 34, 29, 0.07);
+      width: fit-content;
+      max-width: 100%;
+    }
+    .quick-nav a {
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: background 0.2s, color 0.2s;
+    }
+    .quick-nav a.is-primary {
+      background: var(--green);
+      color: #FAF8F5;
+    }
+    .quick-nav a:hover:not(.is-primary) {
+      background: var(--sub);
+    }
     .sec-title {
-      margin: 34px 0 12px;
+      margin: 34px 0 10px;
       font-family: var(--serif);
       font-size: clamp(18px, 4.8vw, 23px);
       font-weight: 600;
       display: flex;
       align-items: center;
       gap: 10px;
+      scroll-margin-top: 72px;
     }
     .sec-title::before {
       content: "";
@@ -103,8 +140,11 @@
       flex-direction: column;
     }
     .card.is-rec {
-      border-color: rgba(184, 142, 62, 0.58);
-      box-shadow: 0 10px 30px rgba(184, 142, 62, 0.14);
+      border-color: rgba(184, 142, 62, 0.65);
+      box-shadow: 0 10px 30px rgba(184, 142, 62, 0.16);
+    }
+    .card.is-dark-card {
+      border-color: rgba(27, 59, 43, 0.34);
     }
     .card-img-btn {
       position: relative;
@@ -131,7 +171,7 @@
       bottom: 10px;
       padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(24, 34, 29, 0.72);
+      background: rgba(24, 34, 29, 0.74);
       color: #FAF8F5;
       font-size: 11px;
       font-weight: 700;
@@ -146,7 +186,7 @@
     .badge-row {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       flex-wrap: wrap;
     }
     .badge {
@@ -160,6 +200,10 @@
     .badge.is-gold {
       background: var(--green);
       color: #FAF8F5;
+    }
+    .badge.is-new {
+      background: rgba(184, 142, 62, 0.2);
+      color: var(--gold-ink);
     }
     .card h3 {
       margin: 0;
@@ -249,7 +293,7 @@
     }
     table {
       width: 100%;
-      min-width: 620px;
+      min-width: 580px;
       border-collapse: collapse;
       font-size: 12.5px;
     }
@@ -302,6 +346,7 @@
       border-radius: 20px;
       padding: 20px 18px;
       margin-top: 22px;
+      scroll-margin-top: 72px;
     }
     .decision-box h3 {
       margin: 0 0 10px;
@@ -368,121 +413,222 @@
 <body>
   <div class="wrap">
     <header>
-      <span class="eyebrow">ROOTON 3D ANATOMY · NEXT-GEN CONCEPT</span>
-      <h1>筋膜4デザイン案 × 写真級3Dの再設計プラン</h1>
+      <span class="eyebrow">ROOTON 3D ANATOMY · A×B HYBRID &amp; NEW VARIATIONS</span>
+      <h1>A×B融合案 × 新バリエーション 4選比較</h1>
       <p class="lead">
-        「筋膜が薄くて見えにくい」「写真のようなリアルな筋肉の絵柄にならない」という課題を根本から見直しました。まずは4つの筋膜デザイン案を見比べていただき、あわせて写真級3Dを0から作る本当の仕組みをご提案します。
+        ご好評いただいた「案A（真珠シルク膜）」と「案B（張力しわ筋膜）」を混ぜたハイブリッド2案と、さらに別角度で磨き上げた新バリエーション2案の計4案をまとめました。画像をタップすると全画面で拡大できます。
       </p>
     </header>
 
-    <h2 class="sec-title">1. 筋膜（ファシア）× 筋肉の4デザイン案</h2>
-    <p class="sec-sub">画像をタップすると全画面で拡大できます。筋肉と筋膜が重なったときの見え方の違いを見比べてみてください。</p>
+    <nav class="quick-nav" aria-label="ページ内ショートカット">
+      <a href="#new-variations" class="is-primary">NEW 4案を見る</a>
+      <a href="#compare-table">特徴比較</a>
+      <a href="#original-abcd">元の案A〜D</a>
+      <a href="#architecture">0から3D仕組み</a>
+      <a href="#decisions">決める3点</a>
+    </nav>
+
+    <h2 class="sec-title" id="new-variations">1. NEW：A×B融合 ＆ 新バリエーション（4案）</h2>
+    <p class="sec-sub">「真珠シルクの上品な透け感」と「張力しわのわかりやすさ」を軸に、4つの表現バリエーションを比較できます。</p>
 
     <div class="grid">
       <article class="card is-rec">
-        <button type="button" class="card-img-btn" data-zoom="./img/concept_a.jpg" aria-label="案Aを拡大表示">
-          <img src="./img/concept_a.jpg" alt="案A 真珠シルク膜と重なり濃化デザイン" loading="eager">
+        <button type="button" class="card-img-btn" data-zoom="./img/var_ab1.jpg" aria-label="案AB-1を拡大表示">
+          <img src="./img/var_ab1.jpg" alt="案AB-1 真珠シルク膜と張力しわ融合デザイン 通常ライト版" loading="eager">
           <span class="zoom-hint">タップで拡大</span>
         </button>
         <div class="card-body">
           <div class="badge-row">
-            <span class="badge is-gold">案A・バランス最有力</span>
+            <span class="badge is-gold">⭐ 案AB-1・王道最有力</span>
+            <span class="badge is-new">A＋B融合</span>
+            <span class="badge">通常ライト版</span>
+          </div>
+          <h3>真珠シルク膜 × 張力しわ（通常版）</h3>
+          <p>案Aの透き通る真珠シルク膜と重なり濃化に、案Bの「引っ張られる斜めの張力しわ」をそのまま融合。明るい画面でも筋膜の立体感と筋肉の筋目がどちらも主役になります。</p>
+          <ul class="tag-list">
+            <li>鎖骨・胸まわりに張力のしわが集まり、緊張と引きつれが一目でわかる</li>
+            <li>清潔感のある通常画面で、HP・院内カウンセリングどちらにも最適</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card is-dark-card">
+        <button type="button" class="card-img-btn" data-zoom="./img/var_ab2.jpg" aria-label="案AB-2を拡大表示">
+          <img src="./img/var_ab2.jpg" alt="案AB-2 真珠シルク膜と張力しわ融合デザイン 濃色ダーク版" loading="eager">
+          <span class="zoom-hint">タップで拡大</span>
+        </button>
+        <div class="card-body">
+          <div class="badge-row">
+            <span class="badge is-gold">案AB-2・濃色映え最強</span>
+            <span class="badge is-new">A＋B融合</span>
+            <span class="badge">濃色ダーク版</span>
+          </div>
+          <h3>真珠シルク膜 × 張力しわ（濃色版）</h3>
+          <p>同じA×B融合を深い濃色背景へ落とし込んだ美術館仕様。真珠シルクの光沢としわの陰影が最もくっきり浮かび上がり、通常／濃色切替の対になるデザインです。</p>
+          <ul class="tag-list">
+            <li>白い筋膜の細かなしわ・厚みの重なりがいちばん際立つ</li>
+            <li>案AB-1（通常）と案AB-2（濃色）をワンタップで切り替える構成が最強</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card">
+        <button type="button" class="card-img-btn" data-zoom="./img/var_v1.jpg" aria-label="案V1を拡大表示">
+          <img src="./img/var_v1.jpg" alt="案V1 シャンパン金糸の力の流れ筋膜バリエーション" loading="lazy">
+          <span class="zoom-hint">タップで拡大</span>
+        </button>
+        <div class="card-body">
+          <div class="badge-row">
+            <span class="badge is-new">案V1・別バリエーション①</span>
+            <span class="badge">力の流れ・金糸</span>
+          </div>
+          <h3>シャンパン金糸・力の流れ筋膜</h3>
+          <p>透明な真珠シルク膜の中に、胸から首・後頭部へ向かう「引っ張りの通り道」を上品なシャンパンゴールドの極細糸で織り込んだ案。アナトミートレインの連続性が0.3秒で伝わります。</p>
+          <ul class="tag-list">
+            <li>「どこからどこへ引かれているか」を線の流れで直感的に見せられる</li>
+            <li>Rootonのブランドカラー（シャンパン金）と世界観が完全に統一される</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card">
+        <button type="button" class="card-img-btn" data-zoom="./img/var_v2.jpg" aria-label="案V2を拡大表示">
+          <img src="./img/var_v2.jpg" alt="案V2 二層カットアウェイ・シフォン筋膜バリエーション" loading="lazy">
+          <span class="zoom-hint">タップで拡大</span>
+        </button>
+        <div class="card-body">
+          <div class="badge-row">
+            <span class="badge is-new">案V2・別バリエーション②</span>
+            <span class="badge">二層カットアウェイ</span>
+          </div>
+          <h3>二層カットアウェイ・シフォン筋膜</h3>
+          <p>筋肉を包む乳白シフォン筋膜の一部を標本のように美しくめくり上げ、下の立体的な筋肉と上の筋膜の張力を同時に見せる案。構造のわかりやすさが圧倒的です。</p>
+          <ul class="tag-list">
+            <li>「筋肉の上を薄い膜が覆っている」層構造が一般の方にも一瞬で伝わる</li>
+            <li>緊張側（赤）のしわと引かれる側（青）の張り具合の色移りが自然で美しい</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+
+    <h2 class="sec-title" id="compare-table">2. 新4案のひと目比較表</h2>
+    <div class="panel is-highlight">
+      <h3>迷ったときの選び方：通常／濃色切替なら「AB-1 ＋ AB-2」＋オプションで「V1の金糸」も融合可能</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>案</th>
+              <th>筋膜の見やすさ</th>
+              <th>筋肉のリアルさ</th>
+              <th>引っ張りの伝わり方</th>
+              <th>おすすめポイント</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="is-best">
+              <td><strong>⭐ AB-1（通常A×B）</strong></td>
+              <td>◎ 明るい背景でも明確</td>
+              <td>◎ 筋目がくっきり透過</td>
+              <td>◎ しわ＋濃化で直感的</td>
+              <td>ホームページ・通常表示のど真ん中。クセがなく誰が見ても洗練された印象。</td>
+            </tr>
+            <tr class="is-best">
+              <td><strong>⭐ AB-2（濃色A×B）</strong></td>
+              <td>◎◎ 最もくっきり浮き立つ</td>
+              <td>◎◎ 立体感と高級感が最高</td>
+              <td>◎ しわの陰影が劇的</td>
+              <td>濃色モード＆SNS動画で圧巻の映え。AB-1とセット運用がいちばん自然。</td>
+            </tr>
+            <tr>
+              <td><strong>V1（シャンパン金糸）</strong></td>
+              <td>◎ 上品で繊細な光沢</td>
+              <td>◎ 筋肉の輪郭を邪魔しない</td>
+              <td>◎◎ 力の方向線が0.3秒</td>
+              <td>「連動ライン」を強調したいときに強い。AB-1/AB-2に金糸だけ重ねることも可能。</td>
+            </tr>
+            <tr>
+              <td><strong>V2（二層シフォン）</strong></td>
+              <td>◎◎ 膜の厚みが一目瞭然</td>
+              <td>◎ めくれ部で素の筋肉を露出</td>
+              <td>◎ 層の違いと張力を両立</td>
+              <td>「筋膜とは何か」を初見のお客さまへ図鑑のように説明する力が最強。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <h2 class="sec-title" id="original-abcd">3. 参考：前回の元デザイン（案A・B・C・D）</h2>
+    <p class="sec-sub">元の案A・案Bと見比べると、A×B融合（AB-1 / AB-2）や新案（V1 / V2）の進化がはっきりわかります。</p>
+
+    <div class="grid">
+      <article class="card">
+        <button type="button" class="card-img-btn" data-zoom="./img/concept_a.jpg" aria-label="元の案Aを拡大表示">
+          <img src="./img/concept_a.jpg" alt="元の案A 真珠シルク膜と重なり濃化デザイン" loading="lazy">
+          <span class="zoom-hint">タップで拡大</span>
+        </button>
+        <div class="card-body">
+          <div class="badge-row">
+            <span class="badge">元・案A</span>
             <span class="badge">真珠シルク膜</span>
           </div>
           <h3>真珠シルク膜 × 重なり濃化</h3>
           <p>鎖骨や肩を包む透明感のある真珠白のシルク膜。下の筋肉の筋目をくっきり見せつつ、緊張・引かれ部分では重なりが自然に濃くなります。</p>
-          <ul class="tag-list">
-            <li>明るい画面でも筋膜の輪郭と光沢がはっきり見える</li>
-            <li>筋肉の立体感と筋膜のつながりを両方損なわない</li>
-          </ul>
         </div>
       </article>
 
       <article class="card">
-        <button type="button" class="card-img-btn" data-zoom="./img/concept_b.jpg" aria-label="案Bを拡大表示">
-          <img src="./img/concept_b.jpg" alt="案B タイツとテント張力しわ筋膜デザイン" loading="lazy">
+        <button type="button" class="card-img-btn" data-zoom="./img/concept_b.jpg" aria-label="元の案Bを拡大表示">
+          <img src="./img/concept_b.jpg" alt="元の案B タイツとテント張力しわ筋膜デザイン" loading="lazy">
           <span class="zoom-hint">タップで拡大</span>
         </button>
         <div class="card-body">
           <div class="badge-row">
-            <span class="badge">案B・施術説明に最強</span>
+            <span class="badge">元・案B</span>
             <span class="badge">タイツ×テント</span>
           </div>
           <h3>張力しわ筋膜（タイツ×テント）</h3>
           <p>胸から首・肩を1枚の薄い布のように包み、ギュッと緊張する側へ「布の引きつれジワ」が集まり、首後ろがピンと引かれる様子を0.3秒で伝えます。</p>
-          <ul class="tag-list">
-            <li>Rootonの「タイツ×テント」理論をそのまま視覚化</li>
-            <li>一般のお客さまでも一目で引っ張りの理由がわかる</li>
-          </ul>
         </div>
       </article>
 
       <article class="card">
-        <button type="button" class="card-img-btn" data-zoom="./img/concept_c.jpg" aria-label="案Cを拡大表示">
-          <img src="./img/concept_c.jpg" alt="案C 立体サテンガラス筋膜ラインデザイン" loading="lazy">
+        <button type="button" class="card-img-btn" data-zoom="./img/concept_c.jpg" aria-label="元の案Cを拡大表示">
+          <img src="./img/concept_c.jpg" alt="元の案C 立体サテンガラス筋膜ラインデザイン" loading="lazy">
           <span class="zoom-hint">タップで拡大</span>
         </button>
         <div class="card-body">
           <div class="badge-row">
-            <span class="badge">案C・濃色モード映え</span>
-            <span class="badge">ライン輪郭明確</span>
+            <span class="badge">元・案C</span>
+            <span class="badge">立体サテンガラス</span>
           </div>
           <h3>立体サテンガラス筋膜ライン</h3>
-          <p>すりガラスのように上品な筋膜プレートが筋肉の2ミリ上を覆い、繊細な縁の光でアナトミートレインのライン境界をくっきり分けます。</p>
-          <ul class="tag-list">
-            <li>骨・筋肉・筋膜の3層の違いが最も整理されて見える</li>
-            <li>11本のライン切替や濃色モードとの相性が抜群</li>
-          </ul>
+          <p>すりガラスのように上品な筋膜プレートが筋肉の上を覆い、繊細な縁の光でアナトミートレインのライン境界をくっきり分けます。</p>
         </div>
       </article>
 
       <article class="card">
-        <button type="button" class="card-img-btn" data-zoom="./img/concept_d.jpg" aria-label="案Dを拡大表示">
-          <img src="./img/concept_d.jpg" alt="案D 医療写真級ウェット筋膜標本デザイン" loading="lazy">
+        <button type="button" class="card-img-btn" data-zoom="./img/concept_d.jpg" aria-label="元の案Dを拡大表示">
+          <img src="./img/concept_d.jpg" alt="元の案D 医療写真級ウェット筋膜標本デザイン" loading="lazy">
           <span class="zoom-hint">タップで拡大</span>
         </button>
         <div class="card-body">
           <div class="badge-row">
-            <span class="badge">案D・最高峰リアリティ</span>
+            <span class="badge">元・案D</span>
             <span class="badge">標本写真級</span>
           </div>
           <h3>医療写真級ウェット筋膜標本</h3>
-          <p>実際の生体に近いみずみずしいツヤと白い腱膜の広がりを持つ美術館標本レベル。スタジオ照明の反射で圧倒的な専門性と高級感を出します。</p>
-          <ul class="tag-list">
-            <li>世界最高峰の解剖図鑑・写真集のような迫力</li>
-            <li>SNS動画や院内説明のブランド価値を一段引き上げる</li>
-          </ul>
+          <p>実際の生体に近いみずみずしいツヤと白い腱膜の広がりを持つ美術館標本レベル。スタジオ照明の反射で専門性と高級感を出します。</p>
         </div>
       </article>
     </div>
 
-    <h2 class="sec-title">2. なぜ今までの作り方では写真級にならなかったのか？</h2>
+    <h2 class="sec-title" id="architecture">4. 写真級3Dを0から作る仕組み（レイリー再設計プラン）</h2>
     <div class="panel">
-      <h3>結論：ご指摘のとおり「作り方（土台）」自体が別物でした</h3>
+      <h3>なぜ今まで写真級にならなかったか：土台の作り方が別物でした</h3>
       <p>
-        今の3Dは「表面の凹凸データも肌理の画像も入っていない軽い人体モデル」に、プログラムの計算だけで縞模様とリボンを後から描いている仕組みです。そのため、いくら色や線を調整しても見本のような写真級の質感には届きません。
-      </p>
-      <div class="cause-grid">
-        <div class="cause-box">
-          <strong>① 筋肉の彫刻と「白い腱膜」がない</strong>
-          <span>本物のような扇状の筋線維や、筋肉から白い腱へ滑らかに変わる造形・画像データが入っていないため、均等な縞模様に見えていました。</span>
-        </div>
-        <div class="cause-box">
-          <strong>② 隙間の深い影と光の透過がない</strong>
-          <span>鎖骨の奥や筋肉同士の境目に落ちるリアルな影を事前に焼き込んでいないため、平面的に見えやすくなります。</span>
-        </div>
-        <div class="cause-box">
-          <strong>③ 筋膜が「別計算のリボン」だった</strong>
-          <span>筋肉と別々に計算した薄いリボンを浮かべていたため、背景と同化して消えたり姿勢によって浮いたりしやすい構造でした。</span>
-        </div>
-      </div>
-    </div>
-
-    <h2 class="sec-title">3. 写真級3Dを0から作るための3つの仕組み比較</h2>
-    <div class="panel is-highlight">
-      <h3>レイリー総監督の見直し結論：手元の高性能PC（追加課金0円）で「案3」が最強</h3>
-      <p>
-        自作PCの高性能グラフィック環境と3D制作ソフトを使えば、<strong>月額API課金ゼロ</strong>で映画・医療図鑑と同じ「事前焼き込み（ベイク）方式」へ0から作り直せます。しかも作った1体の高精細3Dモデルは、アプリだけでなく<strong>SNSの3D解説動画にもそのまま使い回せる一生モノの資産</strong>になります。
+        今の3Dは「表面の凹凸データも白い腱膜の絵柄も入っていない軽い人体モデル」に、プログラムの計算だけで縞模様とリボンを描いている仕組みです。手元の高性能PCと3D制作ソフトで<strong>事前に凹凸・影・密着筋膜を焼き込む方式（追加API課金0円）</strong>へ刷新すると、スマホでも軽快なまま見本と同じ質感へ到達できます。
       </p>
       <div class="table-wrap">
         <table>
@@ -497,25 +643,25 @@
           </thead>
           <tbody>
             <tr>
-              <td><strong>案1：焼き込み型リアルタイム3D</strong><br>（医療アプリ王道）</td>
-              <td><strong>85〜88%</strong><br>見本に劇的に近づく</td>
-              <td>◎ 5Gでサクサク<br>（全身約5MB）</td>
-              <td>◎ 全47動作＋<br>将来の追加も自由</td>
+              <td><strong>案1：焼き込み型リアルタイム3D</strong></td>
+              <td><strong>85〜88%</strong></td>
+              <td>◎ 5Gでサクサク</td>
+              <td>◎ 全47動作対応</td>
               <td>本物の関節ボーン＋筋肉に密着する実体筋膜＋高精細の凹凸と影を事前焼き込み。360°自由に回せる。</td>
             </tr>
             <tr>
-              <td><strong>案2：映画級プリレンダ操作</strong><br>（Apple製品ページ方式）</td>
-              <td><strong>98〜100%</strong><br>写真そのまま</td>
-              <td>△ 47動作全部は<br>重すぎて破綻</td>
-              <td>✕ 自由タップや<br>動作追加が困難</td>
+              <td><strong>案2：映画級プリレンダ操作</strong></td>
+              <td><strong>98〜100%</strong></td>
+              <td>△ 47動作は重い</td>
+              <td>✕ 自由タップ困難</td>
               <td>代表の数パターンだけなら写真そのものだが、47動作すべて・自由回転・筋肉タップとは相性が悪い。</td>
             </tr>
             <tr class="is-best">
-              <td><strong>⭐ 案3：ハイブリッド方式</strong><br>（1体のマスターから二刀流）</td>
-              <td><strong>92〜97%</strong><br>体験全体が写真級</td>
-              <td>◎ 0秒で美しく開き<br>裏で軽快に3D起動</td>
-              <td>◎ 既存47動作と<br>音声を100%継承</td>
-              <td><strong>【最推奨】</strong>①アプリ本体は案1の焼き込み型リアルタイム3Dへ刷新 ②トップ画面と人気症状の「30秒ガイド」は写真級映像を自動出力 ③SNS動画素材にも共用。</td>
+              <td><strong>⭐ 案3：ハイブリッド方式（最推奨）</strong></td>
+              <td><strong>92〜97%</strong></td>
+              <td>◎ 0秒表示＋軽快</td>
+              <td>◎ 既存47動作継承</td>
+              <td>①アプリ本体は案1の焼き込み型リアルタイム3Dへ刷新 ②人気症状の30秒ガイドは映画級映像を出力 ③SNS動画素材にも共用。</td>
             </tr>
           </tbody>
         </table>
@@ -525,7 +671,7 @@
         <div class="step-box">
           <span class="step-num">STEP 1（3〜5日・まず1部位で実証）</span>
           <strong>「スマホ首」1部位だけで写真級テスト</strong>
-          <p>いきなり全身を作らず、まず見本2枚目の「スマホ首」1部位だけで新しい筋肉・密着筋膜・通常＆濃色を作り、実機スマホで納得いただいてから先へ進みます。</p>
+          <p>いきなり全身を作らず、まず「スマホ首」1部位だけで選んだデザインの筋肉・密着筋膜・通常＆濃色を作り、実機スマホで確認してから先へ進みます。</p>
         </div>
         <div class="step-box">
           <span class="step-num">STEP 2（1〜2週間・全身へ自動展開）</span>
@@ -535,20 +681,20 @@
         <div class="step-box">
           <span class="step-num">STEP 3（資産の横展開）</span>
           <strong>人気症状30秒ガイド＆SNS動画化</strong>
-          <p>同じ高精細3Dマスターから、院の予約につながる代表症状の映画級ガイドやSNS用3D解剖カットを量産できる体制にします。</p>
+          <p>同じ高精細3Dマスターから、予約につながる代表症状の映画級ガイドやSNS用3D解剖カットを量産できる体制にします。</p>
         </div>
       </div>
     </div>
 
-    <div class="decision-box">
+    <div class="decision-box" id="decisions">
       <h3>0から作り直す前に決めていただきたい3点</h3>
       <div class="decision-item">
-        <strong>① 筋膜のデザインはどれが一番しっくりきますか？（案A / B / C / D、または「A＋Bの組み合わせ」など）</strong>
-        <p>上の4枚を見比べて、いちばん好み・説明しやすい雰囲気をお選びください。</p>
+        <strong>① どのデザインが理想に一番近いですか？</strong>
+        <p>例：「通常はAB-1・濃色はAB-2のセット」「AB-1にV1のシャンパン金糸も薄く重ねる」「V2のめくれシフォンが最高」など、組み合わせも自在です。</p>
       </div>
       <div class="decision-item">
         <strong>② 土台となる高精細3Dモデルの調達方針</strong>
-        <p>・<strong>無料コース（0円）</strong>：公開解剖モデルを加工して作成（※クレジット表記が必要で、3Dデータ自体の独占販売には制限あり／HP公開や動画利用はOK）<br>
+        <p>・<strong>無料コース（0円）</strong>：公開解剖モデルを加工して作成（※クレジット表記が必要／HP公開や動画利用はOK）<br>
         ・<strong>買い切りプロ素体（1.5〜4万円前後・1回限り）</strong>：最初からプロ彫刻済みの全身モデルを購入し、100%自社資産として最短で最高画質へ到達</p>
       </div>
       <div class="decision-item">
