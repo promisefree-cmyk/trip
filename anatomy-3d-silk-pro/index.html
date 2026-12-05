@@ -513,7 +513,7 @@
       </div>
 
       <div class="cta-row">
-        <button type="button" class="btn btn-primary" id="btn-audio">30秒 音声ガイドで見る</button>
+        <button type="button" class="btn btn-primary" id="btn-audio">音声ガイドで見る</button>
         <button type="button" class="btn btn-outline" id="btn-care">ゆるめる手順へ</button>
       </div>
 
@@ -537,7 +537,7 @@
   <section class="care-dock" id="care-dock" aria-hidden="true">
     <div class="care-card">
       <div class="care-top">
-        <span class="phase-pill" id="phase-pill"><span class="phase-dot"></span><span id="phase-text">4秒 吸う・胸の筋膜が縮む</span></span>
+        <span class="phase-pill" id="phase-pill"><span class="phase-dot"></span><span id="phase-text">4秒 吸う・胸の筋膜がしわ寄せ</span></span>
         <span class="care-set" id="care-set">1 / 3 セット</span>
       </div>
       <div class="care-grid">
@@ -553,7 +553,7 @@
         </div>
         <div class="care-info">
           <h2 id="care-heading">鎖骨の下をやさしくゆるめる</h2>
-          <p id="care-desc">鎖骨の下を指の腹で軽く押さえ、上の3Dのリズムに合わせて「縮む⇄伸びる」を3回くり返します。</p>
+          <p id="care-desc">鎖骨の下を指の腹で軽く押さえ、上の3Dのリズムに合わせて「しわ寄せ⇄ゆるむ」を3回くり返します。</p>
           <div class="rhythm-bar"><div class="rhythm-fill" id="rhythm-fill"></div></div>
           <div class="rhythm-labels"><span>伸びてゆるむ（吐く6秒）</span><span>しわ寄せ（吸う4秒）</span></div>
         </div>
@@ -570,7 +570,7 @@
     <div class="loader-txt" id="loader-txt">真珠シルク3D標本を読み込み中…</div>
   </div>
 
-  <audio id="guide-audio" preload="none" src="./audio/phone-neck.mp3"></audio>
+  <audio id="guide-audio" preload="auto" src="./audio/phone-neck.mp3?v=20261206pro"></audio>
 
   <script type="importmap">
     {
@@ -1363,7 +1363,7 @@
       b.addEventListener('click', () => goToPreset(b.dataset.angle));
     });
 
-    // Audio Guide Tour (44s studio voiceover synced to silk fascia pleat tightening & camera views!)
+    // Audio Guide Tour (51.2s studio-mastered flagship Gemini 3.8 TTS narration synced to exact millisecond beats!)
     const audioEl = document.getElementById('guide-audio');
     const btnAudio = document.getElementById('btn-audio');
     const tourBanner = document.getElementById('tour-banner');
@@ -1375,11 +1375,11 @@
     let tourPhaseIdx = -1;
 
     const TOUR_BEATS = [
-      { t: 0,  angle: 'frontTour', posture: 0.20, label: '楽な姿勢（0〜20%）', text: '頭が体の真上にあるとき、胸の真珠シルク筋膜は薄くなめらかです。' },
-      { t: 7,  angle: 'frontTour', posture: 0.85, label: '前側の緊張・しわ寄せ', text: 'スマホを見下ろすと胸と鎖骨の筋膜が緊張し、白い細かなしわと厚みが重なります。' },
-      { t: 18, angle: 'side',      posture: 0.92, label: '横から見た首の前ズレ', text: '頭が前に出るほど胸の前側が引っぱり込み、首の付け根に強い負担が集中します。' },
-      { t: 28, angle: 'back',      posture: 0.90, label: '後ろ側の引き伸ばし', text: '反対に首から背中の上側は青く張りつめたように引き伸ばされ、重だるさにつながります。' },
-      { t: 37, angle: 'frontTour', posture: 0.35, label: 'ゆるめるポイント', text: '胸の前側をやさしくゆるめると、しわがほどけて首の後ろまでふっと楽になります。' },
+      { t: 0.00,  angle: 'frontTour', posture: 0.14, label: '楽な姿勢（0〜15%）', text: '楽な姿勢のとき、胸を包む真珠のような筋膜は、うすくなめらかに広がっています。' },
+      { t: 8.10,  angle: 'frontTour', posture: 0.88, label: '胸の前側のしわ寄せ', text: 'けれどスマホを見下ろすクセが続くと、胸と鎖骨の前の筋膜がギュッと緊張し、白い細かなしわと厚みが重なります。' },
+      { t: 19.85, angle: 'side',      posture: 0.94, label: '横から見た首の前ズレ', text: '横から見ると、頭が前へずれるほど胸の前側が引っぱり込み、首の付け根に強い負担が集まります。' },
+      { t: 28.80, angle: 'back',      posture: 0.92, label: '首の後ろ・背中の引き伸ばし', text: 'そのとき首の後ろから背中の上側は、青く張りつめたように引き伸ばされ、つらい重だるさにつながります。' },
+      { t: 38.85, angle: 'frontTour', posture: 0.18, label: 'ゆるめるポイント', text: '首の後ろをもむ前に、まず鎖骨の下と胸の前側をやさしくゆるめましょう。しわがほどけて、首までふっと軽くなります。' },
     ];
 
     function stopAudioTour() {
@@ -1389,7 +1389,7 @@
       audioEl.pause();
       audioEl.currentTime = 0;
       btnAudio.classList.remove('is-playing');
-      btnAudio.textContent = '30秒 音声ガイドで見る';
+      btnAudio.textContent = '音声ガイドで見る';
       tourBanner.classList.remove('is-active');
       tourPhaseIdx = -1;
     }
@@ -1401,6 +1401,8 @@
       }
       closeCareMode();
       setDisplayMode('both');
+      applyPosture(0.10);
+      goToPreset('frontTour');
       tourPlaying = true;
       targetTourBoost = 1.0;
       tourPhaseIdx = -1;
@@ -1501,10 +1503,11 @@
 
       if (tourPlaying && !audioEl.paused) {
         const cur = audioEl.currentTime;
-        const dur = audioEl.duration || 44;
+        const dur = audioEl.duration || 51.2;
         tourFill.style.width = `${Math.min(100, (cur / dur) * 100)}%`;
         const m = Math.floor(cur / 60), s = Math.floor(cur % 60);
-        tourTime.textContent = `${m}:${String(s).padStart(2, '0')}`;
+        const tm = Math.floor(dur / 60), ts = Math.floor(dur % 60);
+        tourTime.textContent = `${m}:${String(s).padStart(2, '0')} / ${tm}:${String(ts).padStart(2, '0')}`;
         let idx = 0;
         for (let i = 0; i < TOUR_BEATS.length; i++) if (cur >= TOUR_BEATS[i].t) idx = i;
         const beat = TOUR_BEATS[idx];
