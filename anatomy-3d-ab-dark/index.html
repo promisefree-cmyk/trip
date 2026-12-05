@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0E1311" />
+  <title>Rooton 3D 図鑑｜ABダーク・スマホ首 筋膜3D実証</title>
+  <style>
+    :root {
+      --bg-0: #090D0B;
+      --bg-1: #0F1613;
+      --bg-2: #18231E;
+      --ink: #F5F1E8;
+      --muted: rgba(235, 226, 210, 0.72);
+      --gold: #DFC286;
+      --gold-soft: rgba(223, 194, 134, 0.28);
+      --pine: #1B3B2B;
+      --pine-hi: #25503B;
+      --red-dot: #D1563E;
+      --blue-dot: #5C8DC0;
+      --glass: rgba(16, 23, 20, 0.84);
+      --border: rgba(223, 194, 134, 0.18);
+      --serif: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+      --sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 50% 34%, #1A2520 0%, #0E1412 64%, #080B0A 100%);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+    #stage {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: grab;
+    }
+    #stage:active { cursor: grabbing; }
+
+    /* Top Header — clean single bar, generous clearance above uncropped skull */
+    .top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      padding: max(14px, env(safe-area-inset-top)) 16px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      pointer-events: none;
+    }
+    .brand {
+      font-family: var(--serif);
+      font-size: clamp(20px, 5.2vw, 26px);
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      color: #EFE2C6;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.55);
+      pointer-events: auto;
+      white-space: nowrap;
+    }
+    .mode-pill {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(15, 22, 19, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+      backdrop-filter: blur(12px);
+      pointer-events: auto;
+    }
+    .mode-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+      white-space: nowrap;
+    }
+    .mode-btn.is-active {
+      background: var(--pine);
+      color: #F7F2E7;
+      box-shadow: inset 0 0 0 1px rgba(223, 194, 134, 0.3);
+    }
+
+    /* Bottom Control Dock — exact AB-2 proportions with subtle obsidian scrim for 100% text contrast */
+    .bottom-dock {
+      position: fixed;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%);
+      width: min(100%, 460px);
+      z-index: 20;
+      padding: 28px 12px max(12px, env(safe-area-inset-bottom));
+      background: linear-gradient(180deg, rgba(10, 15, 13, 0) 0%, rgba(10, 15, 13, 0.74) 36%, rgba(10, 15, 13, 0.94) 100%);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      pointer-events: none;
+    }
+
+    /* Camera Angle Strip */
+    .angle-row {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      pointer-events: auto;
+    }
+    .angle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid rgba(223, 194, 134, 0.22);
+      background: rgba(14, 20, 17, 0.78);
+      color: rgba(240, 232, 218, 0.86);
+      font-family: var(--sans);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+      backdrop-filter: blur(10px);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .angle-btn .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex: 0 0 auto;
+    }
+    .angle-btn .dot-red { background: var(--red-dot); }
+    .angle-btn .dot-blue { background: var(--blue-dot); }
+    .angle-btn .dot-gold { background: var(--gold); }
+    .angle-btn.is-active {
+      background: rgba(27, 59, 43, 0.92);
+      border-color: rgba(223, 194, 134, 0.58);
+      color: #FFF9EE;
+    }
+
+    /* Warm Brass Posture Scrubber */
+    .scrubber-wrap {
+      padding: 2px 6px 0;
+      pointer-events: auto;
+    }
+    .scrubber-labels {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      font-size: 12px;
+      color: rgba(235, 224, 202, 0.85);
+      margin-bottom: 5px;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8);
+    }
+    .scrubber-pct {
+      font-family: var(--serif);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-right: 4px;
+    }
+    .scrubber-input {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(223, 194, 134, 0.28) 0%, #DFC286 75%, #C9644A 100%);
+      outline: none;
+      cursor: pointer;
+    }
+    .scrubber-input::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 32%, #F8E8C2 0%, #CFA862 62%, #8C6A2E 100%);
+      border: 2px solid rgba(255, 248, 232, 0.85);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+    }
+    .scrubber-input::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 32%, #F8E8C2 0%, #CFA862 62%, #8C6A2E 100%);
+      border: 2px solid rgba(255, 248, 232, 0.85);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Frosted Obsidian Bottom Card */
+    .sheet {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 10px 14px 13px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
+      pointer-events: auto;
+    }
+    .sheet-handle {
+      width: 36px;
+      height: 4px;
+      border-radius: 99px;
+      background: rgba(223, 194, 134, 0.28);
+      margin: 0 auto 8px;
+    }
+    .sheet-title {
+      margin: 0;
+      text-align: center;
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: #FAF6ED;
+    }
+    .sheet-caption {
+      margin: 4px 0 11px;
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .sheet-caption b.c-red { color: #F08A73; font-weight: 700; }
+    .sheet-caption b.c-blue { color: #8BB7E4; font-weight: 700; }
+    .cta-row {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 9px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: 999px;
+      font-family: var(--sans);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.2s, border-color 0.2s;
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary {
+      border: 1px solid rgba(223, 194, 134, 0.25);
+      background: linear-gradient(180deg, #214935 0%, #173426 100%);
+      color: #FBF7EE;
+    }
+    .btn-primary.is-playing {
+      background: linear-gradient(180deg, #8F3B29 0%, #6D2A1C 100%);
+      border-color: rgba(240, 150, 125, 0.45);
+    }
+    .btn-outline {
+      border: 1px solid rgba(223, 194, 134, 0.55);
+      background: rgba(255, 255, 255, 0.03);
+      color: #EFE2C6;
+    }
+
+    /* Breathing Care Drawer (Zero Overlap, clean obsidian glass) */
+    .care-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(8, 12, 10, 0.58);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px 12px max(14px, env(safe-area-inset-bottom));
+    }
+    .care-overlay.is-open { display: flex; }
+    .care-card {
+      width: min(100%, 440px);
+      background: rgba(15, 22, 19, 0.96);
+      border: 1px solid rgba(223, 194, 134, 0.32);
+      border-radius: 24px;
+      padding: 18px 18px 20px;
+      box-shadow: 0 20px 56px rgba(0, 0, 0, 0.72);
+    }
+    .care-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .care-head h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 17px;
+      color: #F6EBD4;
+    }
+    .care-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--ink);
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .care-body {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+    .ring-box {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      flex: 0 0 96px;
+      display: grid;
+      place-items: center;
+    }
+    .ring-box svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+    .ring-num {
+      text-align: center;
+      line-height: 1.15;
+    }
+    .ring-num strong {
+      display: block;
+      font-family: var(--serif);
+      font-size: 26px;
+      color: var(--gold);
+    }
+    .ring-num span {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .care-steps {
+      flex: 1;
+      min-width: 0;
+      font-size: 13px;
+      line-height: 1.6;
+      color: rgba(245, 240, 230, 0.9);
+    }
+    .care-steps strong {
+      display: block;
+      color: var(--gold);
+      margin-bottom: 4px;
+      font-size: 13.5px;
+    }
+    .care-actions {
+      display: flex;
+      gap: 9px;
+    }
+    .care-actions .btn { flex: 1; }
+
+    /* Loading Overlay */
+    .loader {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: #0D1311;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      transition: opacity 0.45s ease;
+    }
+    .loader.is-done { opacity: 0; pointer-events: none; }
+    .spinner {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid rgba(223, 194, 134, 0.22);
+      border-top-color: var(--gold);
+      animation: spin 0.85s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loader-txt {
+      font-size: 13px;
+      color: rgba(239, 226, 198, 0.84);
+      letter-spacing: 0.04em;
+    }
+  </style>
+</head>
+<body>
+  <div id="stage" aria-label="スマホ首 3D筋膜・筋肉モデル"></div>
+
+  <header class="top-bar">
+    <div class="brand">Rooton 3D 図鑑</div>
+    <div class="mode-pill" role="tablist" aria-label="表示切替">
+      <button type="button" class="mode-btn is-active" data-mode="both" aria-selected="true">両方</button>
+      <button type="button" class="mode-btn" data-mode="fascia" aria-selected="false">筋膜</button>
+      <button type="button" class="mode-btn" data-mode="muscle" aria-selected="false">筋肉</button>
+    </div>
+  </header>
+
+  <section class="bottom-dock" aria-label="姿勢コントロール">
+    <div class="angle-row">
+      <button type="button" class="angle-btn is-active" data-angle="front">
+        <span class="dot dot-red"></span>縮む前側（シワ）
+      </button>
+      <button type="button" class="angle-btn" data-angle="side">
+        <span class="dot dot-gold"></span>横から
+      </button>
+      <button type="button" class="angle-btn" data-angle="back">
+        <span class="dot dot-blue"></span>伸びる後側（薄透け）
+      </button>
+    </div>
+
+    <div class="scrubber-wrap">
+      <div class="scrubber-labels">
+        <span>楽な姿勢</span>
+        <span><span class="scrubber-pct" id="pct-text">75%</span><span id="state-label">スマホ首</span></span>
+      </div>
+      <input
+        id="posture-slider"
+        class="scrubber-input"
+        type="range"
+        min="0"
+        max="100"
+        value="75"
+        aria-label="姿勢の深さスライダー"
+      />
+    </div>
+
+    <div class="sheet">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <h1 class="sheet-title">スマホを見下ろすクセ</h1>
+      <p class="sheet-caption" id="dynamic-caption">
+        <b class="c-red">前側</b>：縮んで筋膜にシワ寄せ ／ <b class="c-blue">後側</b>：引かれて薄く張り
+      </p>
+      <div class="cta-row">
+        <button type="button" class="btn btn-primary" id="btn-audio">30秒 音声ガイドで見る</button>
+        <button type="button" class="btn btn-outline" id="btn-care">ゆるめる手順へ</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 30s Breathing Care Sheet -->
+  <div class="care-overlay" id="care-overlay" role="dialog" aria-modal="true" aria-label="ゆるめる手順">
+    <div class="care-card">
+      <div class="care-head">
+        <h2>先にゆるめる場所：鎖骨の下・胸の前</h2>
+        <button type="button" class="care-close" id="btn-care-close" aria-label="閉じる">✕</button>
+      </div>
+      <div class="care-body">
+        <div class="ring-box">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(223,194,134,0.16)" stroke-width="6" />
+            <circle id="ring-progress" cx="50" cy="50" r="42" fill="none" stroke="#DFC286" stroke-width="6" stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="0" />
+          </svg>
+          <div class="ring-num">
+            <strong id="care-sec">30</strong>
+            <span id="care-phase">準備OK</span>
+          </div>
+        </div>
+        <div class="care-steps">
+          <strong>30秒 呼吸ガイド（3セット）</strong>
+          鎖骨の下に指先をそっと添え、鼻から4秒吸って口から6秒ふーっと吐きます。吐く息に合わせて胸のシワがほどけるイメージで肩の力を抜きます。
+        </div>
+      </div>
+      <div class="care-actions">
+        <button type="button" class="btn btn-primary" id="btn-timer-toggle">30秒タイマー開始</button>
+        <button type="button" class="btn btn-outline" id="btn-care-done">3Dに戻る</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="loader" id="loader">
+    <div class="spinner"></div>
+    <div class="loader-txt" id="loader-txt">高精細3Dモデルを読み込み中…</div>
+  </div>
+
+  <audio id="guide-audio" preload="none" src="./audio/phone-neck.mp3"></audio>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+    const stage = document.getElementById('stage');
+    const loaderEl = document.getElementById('loader');
+    const loaderTxt = document.getElementById('loader-txt');
+    const slider = document.getElementById('posture-slider');
+    const pctText = document.getElementById('pct-text');
+    const stateLabel = document.getElementById('state-label');
+    const captionEl = document.getElementById('dynamic-caption');
+
+    // === Renderer (Museum ACES Filmic, Velvet Matte Exposure — zero blown-out specular!) ===
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 0.86;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    stage.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+
+    // Soft Museum Studio Environment Reflection (low intensity so muscles stay velvety, never glossy plastic!)
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    scene.environmentIntensity = 0.24;
+
+    // 3-Point Museum Gallery Softbox Rig (Warm Sculpted Key, Subtle Slate Fill, Crisp Rim)
+    const keyLight = new THREE.DirectionalLight(0xFFF4E2, 2.05);
+    keyLight.position.set(2.4, 2.8, 2.6);
+    scene.add(keyLight);
+
+    const fillLight = new THREE.DirectionalLight(0x95B4D4, 0.62);
+    fillLight.position.set(-2.8, 1.0, 1.8);
+    scene.add(fillLight);
+
+    const rimLight = new THREE.DirectionalLight(0xF6E6C6, 1.35);
+    rimLight.position.set(-1.6, 2.4, -2.9);
+    scene.add(rimLight);
+
+    const underBounce = new THREE.HemisphereLight(0xE8DFCE, 0x111916, 0.34);
+    scene.add(underBounce);
+
+    // === Camera & Smooth Orbit ===
+    const camera = new THREE.PerspectiveCamera(34, window.innerWidth / window.innerHeight, 0.05, 30);
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.07;
+    controls.enablePan = false;
+    controls.minDistance = 2.4;
+    controls.maxDistance = 6.2;
+    controls.minPolarAngle = 0.35;
+    controls.maxPolarAngle = 2.35;
+
+    // Generous museum framing: ENTIRE uncropped skull cleanly below header + full chest pleats above bottom card!
+    const isPortrait = () => window.innerHeight > window.innerWidth;
+    const baseDist = () => (isPortrait() ? 4.95 : 3.55);
+    const baseTargetY = () => (isPortrait() ? -0.18 : 0.02);
+
+    const CAMERA_PRESETS = {
+      // Exact iconic AB-2 front-right 3/4 view showcasing anterior chest/clavicle gather wrinkles + uncropped bare skull!
+      front: () => {
+        const d = baseDist();
+        return {
+          pos: new THREE.Vector3(-d * 0.50, 0.26, d * 0.86),
+          target: new THREE.Vector3(0.0, baseTargetY(), 0.02),
+        };
+      },
+      // Clean side profile showcasing forward-head posture & anterior-vs-posterior tension balance
+      side: () => {
+        const d = baseDist() * 1.02;
+        return {
+          pos: new THREE.Vector3(-d * 0.96, 0.18, d * 0.18),
+          target: new THREE.Vector3(0.0, baseTargetY() + 0.04, 0.04),
+        };
+      },
+      // Rear 3/4 view showcasing thinned sheer taut fascia over slate-blue posterior neck & trapezius!
+      back: () => {
+        const d = baseDist() * 0.96;
+        return {
+          pos: new THREE.Vector3(-d * 0.58, 0.30, -d * 0.80),
+          target: new THREE.Vector3(0.0, baseTargetY() + 0.06, -0.02),
+        };
+      },
+    };
+
+    let camGoal = null;
+    function goToPreset(name, instant = false) {
+      const p = CAMERA_PRESETS[name]();
+      if (instant) {
+        camera.position.copy(p.pos);
+        controls.target.copy(p.target);
+        controls.update();
+        camGoal = null;
+      } else {
+        camGoal = { pos: p.pos, target: p.target };
+      }
+      document.querySelectorAll('.angle-btn').forEach((b) => {
+        b.classList.toggle('is-active', b.dataset.angle === name);
+      });
+    }
+    goToPreset('front', true);
+    controls.addEventListener('start', () => { camGoal = null; });
+
+    // === Shared Shader Uniforms ===
+    const sharedUniforms = {
+      uPosture: { value: 0.75 },
+      uFasciaOnly: { value: 0.0 },
+      uTime: { value: 0.0 },
+    };
+
+    // === Custom Physically-Based Pearl-Silk Tension Fascia Shader ===
+    // Shortened Anterior (vZone.r * uPosture): thickens + luminous pearl sheen + crisp diagonal gather wrinkles + subtle crimson fold warmth
+    // Stretched Posterior (vZone.g * uPosture): thins crystal-sheer (alpha ~0.05-0.09) + smooth flat + delicate longitudinal taut collagen threads!
+    const FASCIA_VERT = /* glsl */ `
+      attribute vec4 aZone;
+      attribute vec3 aPosePos;
+      attribute vec3 aPoseNormal;
+      uniform float uPosture;
+      varying vec4 vZone;
+      varying vec3 vLocalPos;
+      varying vec3 vWorldPos;
+      varying vec3 vWorldNormal;
+
+      void main() {
+        vZone = aZone;
+        vec3 transformed = mix(position, aPosePos, uPosture);
+        vec3 objectNormal = normalize(mix(normal, aPoseNormal, uPosture));
+        vLocalPos = transformed;
+        vec4 worldPos = modelMatrix * vec4(transformed, 1.0);
+        vWorldPos = worldPos.xyz;
+        vWorldNormal = normalize(mat3(modelMatrix) * objectNormal);
+        gl_Position = projectionMatrix * viewMatrix * worldPos;
+      }
+    `;
+
+    const FASCIA_FRAG = /* glsl */ `
+      precision highp float;
+      uniform float uPosture;
+      uniform float uFasciaOnly;
+      uniform float uTime;
+      uniform float uPassMul;
+
+      varying vec4 vZone;
+      varying vec3 vLocalPos;
+      varying vec3 vWorldPos;
+      varying vec3 vWorldNormal;
+
+      float hash(vec2 p) {
+        return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+      }
+      float noise2(vec2 p) {
+        vec2 i = floor(p);
+        vec2 f = fract(p);
+        f = f * f * (3.0 - 2.0 * f);
+        return mix(
+          mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x),
+          mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x),
+          f.y
+        );
+      }
+
+      void main() {
+        float shortenZone = clamp(vZone.r, 0.0, 1.0);
+        float stretchZone = clamp(vZone.g, 0.0, 1.0);
+        float edgeFeather = clamp(vZone.b, 0.0, 1.0);
+        float bridgeThick = clamp(vZone.a, 0.0, 1.0);
+
+        if (edgeFeather < 0.015) discard;
+
+        // Effective biomechanical strain driven smoothly by posture slider (0..1)
+        float sh = shortenZone * smoothstep(0.04, 0.95, uPosture);
+        float st = stretchZone * smoothstep(0.04, 0.95, uPosture);
+
+        // === 1. SHORTENED FRONT: Long Sweeping Diagonal Silk Gather Pleats (AB-2 Signature!) ===
+        float sx = vLocalPos.x >= 0.0 ? 1.0 : -1.0;
+        // Hub near anterior clavicle/sternum junction (Y-up in Three.js!)
+        vec2 hub = vec2(sx * 0.10, -0.10);
+        vec2 rel = vec2((vLocalPos.x - hub.x) * sx, vLocalPos.y - hub.y);
+        float ang = atan(rel.y, rel.x + 0.14);
+        float rad = length(rel);
+        float orgNoise = noise2(vec2(ang * 4.5, rad * 6.5)) * 0.50;
+
+        // Long sweeping diagonal silk drapes converging across chest & collarbone (crisp, natural fabric folds!)
+        float p1 = sin(ang * 13.0 + rad * 7.0 + orgNoise * 1.6);
+        float p2 = sin(ang * 27.0 - rad * 3.8 + vLocalPos.z * 9.0 + orgNoise * 2.2);
+        float p3 = sin(ang * 48.0 + rad * 10.0) * 0.22;
+        float rawFold = 0.58 * p1 + 0.30 * p2 + 0.12 * p3;
+        float silkFold = sign(rawFold) * pow(abs(rawFold), 0.75);
+        float foldCrest = smoothstep(-0.15, 0.82, silkFold);
+        float foldTrough = smoothstep(0.30, -0.82, silkFold);
+
+        // === 2. STRETCHED BACK: Zero Wrinkles + Ultra-Fine Smooth Taut Collagen Sheen ===
+        float tautStrands = pow(0.5 + 0.5 * sin((vLocalPos.x * 110.0 - vLocalPos.y * 28.0 * sx)), 10.0);
+        float tautSheen = tautStrands * st * 0.18;
+
+        // === 3. Screen-Space Normal Perturbation ONLY on Shortened Pleats (100% smooth on stretched back!) ===
+        vec3 N = normalize(vWorldNormal);
+        if (!gl_FrontFacing) N = -N;
+        vec3 dPdx = dFdx(vWorldPos);
+        vec3 dPdy = dFdy(vWorldPos);
+        float heightField = silkFold * (0.06 + 0.94 * sh) * (1.0 - 0.96 * st);
+        float dHdx = dFdx(heightField);
+        float dHdy = dFdy(heightField);
+        vec3 surfGrad = normalize(cross(dPdy, N) * dHdx + cross(N, dPdx) * dHdy + vec3(1e-6));
+        float bumpStrength = mix(0.04, 0.44, sh) * (1.0 - 0.95 * st);
+        N = normalize(N - surfGrad * bumpStrength);
+
+        vec3 V = normalize(cameraPosition - vWorldPos);
+        float NdotV = max(dot(N, V), 0.001);
+        float fresnel = pow(1.0 - NdotV, 2.35);
+
+        // === 4. Velvety Woven-Silk Museum Lighting (no plastic blob glare!) ===
+        vec3 L1 = normalize(vec3(2.4, 2.8, 2.6));
+        vec3 L2 = normalize(vec3(-2.8, 1.0, 1.8));
+        vec3 L3 = normalize(vec3(-1.6, 2.4, -2.9));
+
+        float diff1 = max(dot(N, L1), 0.0) * 0.72 + 0.28;
+        float diff2 = max(dot(N, L2), 0.0) * 0.35;
+        float diff3 = max(dot(N, L3), 0.0) * 0.55;
+
+        vec3 H1 = normalize(L1 + V);
+        vec3 H3 = normalize(L3 + V);
+        float spec1 = pow(max(dot(N, H1), 0.0), mix(18.0, 32.0, foldCrest)) * (0.28 + 0.52 * sh) * (1.0 - 0.75 * st);
+        float spec3 = pow(max(dot(N, H3), 0.0), 18.0) * 0.36;
+
+        vec3 pearlSilk = vec3(0.92, 0.90, 0.86);
+        vec3 warmTrough = vec3(0.60, 0.24, 0.19); // warm deep crimson translucency in compressed troughs
+        vec3 coolSheer = vec3(0.74, 0.84, 0.94);
+
+        vec3 baseCol = mix(pearlSilk, warmTrough, foldTrough * sh * 0.42);
+        baseCol = mix(baseCol, coolSheer, st * 0.38);
+        baseCol += vec3(0.14, 0.13, 0.10) * foldCrest * sh;
+
+        vec3 lit = baseCol * (0.44 + 0.54 * diff1 + 0.22 * diff2 + 0.30 * diff3);
+        lit += vec3(1.0, 0.97, 0.91) * (spec1 * 0.55 + spec3 * 0.36 + fresnel * 0.46);
+        lit += vec3(0.86, 0.93, 1.0) * tautSheen * (0.3 + 0.7 * fresnel);
+
+        // === 5. SIGNATURE BIOMECHANICAL OPACITY LAW (AB-2 Museum Pearl-Silk) ===
+        // - Neutral (0%): calm translucent silk (~0.14)
+        // - Shortened front (赤側): VALLEYS translucent (~0.24) exposing deep terracotta muscles,
+        //   RAISED DIAGONAL GATHER-WRINKLE RIDGES & clavicle bridge thicken dramatically (0.64..0.82) in luminous pearl-silver!
+        // - Stretched back (青側): ULTRA-THIN SHEER (~0.03..0.055 face-on!) exposing crisp blue stretched muscles cleanly!
+        float baseAlpha = 0.13 + bridgeThick * 0.14;
+        float shortenValley = sh * 0.12;
+        float shortenCrest = sh * (0.48 * pow(foldCrest, 1.15) + 0.15 * bridgeThick);
+        float stretchThin = st * 0.115;
+        float fresnelAlpha = fresnel * mix(0.24, 0.50, sh) * mix(1.0, 0.52, st);
+
+        float alpha = clamp(baseAlpha + shortenValley + shortenCrest - stretchThin + fresnelAlpha + tautSheen * 0.30, 0.025, 0.86);
+        alpha = mix(alpha, clamp(alpha * 1.52 + 0.10, 0.06, 0.92), uFasciaOnly);
+        alpha *= edgeFeather * uPassMul;
+
+        gl_FragColor = vec4(lit, alpha);
+      }
+    `;
+
+    let skelMesh = null;
+    let muscMesh = null;
+    let fasciaBack = null;
+    let fasciaFront = null;
+    let modelGroup = null;
+
+    // Load Blender 5.3 Cycles-baked GLB
+    const gltfLoader = new GLTFLoader();
+    gltfLoader.setMeshoptDecoder(MeshoptDecoder);
+    gltfLoader.load(
+      './models/phone_neck_ab2.glb?v=20261205a',
+      (gltf) => {
+        modelGroup = gltf.scene;
+        modelGroup.traverse((obj) => {
+          if (!obj.isMesh) return;
+          const n = obj.name || '';
+          if (n.includes('Skeleton')) {
+            skelMesh = obj;
+            if (obj.material) {
+              obj.material.roughness = 0.62;
+              obj.material.metalness = 0.0;
+              obj.material.envMapIntensity = 0.28;
+              obj.material.needsUpdate = true;
+            }
+          } else if (n.includes('Muscle')) {
+            muscMesh = obj;
+            // Copy glTF COLOR_0 cleanly into custom aMuscRole attribute so it never collides with Three.js vertexColors
+            const cAttr = obj.geometry.getAttribute('color');
+            if (cAttr) {
+              const count = cAttr.count;
+              const arr = new Float32Array(count * 4);
+              for (let i = 0; i < count; i++) {
+                arr[i * 4 + 0] = cAttr.getX(i);
+                arr[i * 4 + 1] = cAttr.getY(i);
+                arr[i * 4 + 2] = cAttr.getZ(i);
+                arr[i * 4 + 3] = cAttr.itemSize >= 4 ? cAttr.getW(i) : 1.0;
+              }
+              obj.geometry.setAttribute('aMuscRole', new THREE.BufferAttribute(arr, 4));
+              obj.geometry.deleteAttribute('color');
+            }
+            if (obj.material) {
+              // Deep velvety museum terracotta & slate-cobalt (ZERO glossy plastic glare!)
+              obj.material.roughness = 0.78;
+              obj.material.roughnessMap = null;
+              obj.material.metalness = 0.0;
+              obj.material.envMapIntensity = 0.20;
+              obj.material.vertexColors = false;
+              obj.material.customProgramCacheKey = () => 'ab2_muscle_v2';
+              obj.material.onBeforeCompile = (shader) => {
+                shader.uniforms.uPosture = sharedUniforms.uPosture;
+                shader.vertexShader = shader.vertexShader
+                  .replace('#include <common>', '#include <common>\nattribute vec4 aMuscRole;\nvarying vec4 vMuscRole;')
+                  .replace('#include <begin_vertex>', '#include <begin_vertex>\nvMuscRole = aMuscRole;');
+                shader.fragmentShader = shader.fragmentShader
+                  .replace('#include <common>', '#include <common>\nuniform float uPosture;\nvarying vec4 vMuscRole;')
+                  .replace(
+                    '#include <map_fragment>',
+                    `#include <map_fragment>
+                     // Deepen baked tones into rich museum terracotta & slate-cobalt
+                     diffuseColor.rgb = pow(max(diffuseColor.rgb, vec3(0.0001)), vec3(1.18)) * 0.94;
+                     float act = smoothstep(0.05, 0.70, uPosture);
+                     float lum = dot(diffuseColor.rgb, vec3(0.299, 0.587, 0.114));
+                     // At 0% (楽な姿勢), gently calm posterior slate-blue back toward warm neutral terracotta
+                     vec3 calmWarm = vec3(lum * 1.62, lum * 0.52, lum * 0.38);
+                     float tendonProtect = smoothstep(0.55, 0.88, vMuscRole.b);
+                     float isBlueBack = smoothstep(0.35, 0.70, vMuscRole.g);
+                     vec3 neutralTint = mix(diffuseColor.rgb, calmWarm, isBlueBack * (1.0 - tendonProtect) * 0.88);
+                     diffuseColor.rgb = mix(neutralTint, diffuseColor.rgb, act);
+                     if (vMuscRole.r > 0.5) {
+                       diffuseColor.rgb *= mix(vec3(0.92, 0.96, 0.98), vec3(1.10, 0.88, 0.84), act * (1.0 - tendonProtect));
+                     }`
+                  );
+              };
+              obj.material.needsUpdate = true;
+            }
+          } else if (n.includes('Fascia')) {
+            // Prepare bulletproof explicit aZone + aPosePos + aPoseNormal attributes directly from glTF morphTarget0!
+            const geom = obj.geometry;
+            const posAttr = geom.getAttribute('position');
+            const normAttr = geom.getAttribute('normal');
+            const count = posAttr.count;
+
+            const zAttr = geom.getAttribute('color');
+            const zArr = new Float32Array(count * 4);
+            for (let i = 0; i < count; i++) {
+              zArr[i * 4 + 0] = zAttr ? zAttr.getX(i) : 0.0;
+              zArr[i * 4 + 1] = zAttr ? zAttr.getY(i) : 0.0;
+              zArr[i * 4 + 2] = zAttr ? zAttr.getZ(i) : 1.0;
+              zArr[i * 4 + 3] = (zAttr && zAttr.itemSize >= 4) ? zAttr.getW(i) : 0.0;
+            }
+            geom.setAttribute('aZone', new THREE.BufferAttribute(zArr, 4));
+            if (zAttr) geom.deleteAttribute('color');
+
+            // glTF morph targets are relative deltas (unless morphTargetsRelative is false)
+            const mp = geom.morphAttributes.position && geom.morphAttributes.position[0];
+            const mn = geom.morphAttributes.normal && geom.morphAttributes.normal[0];
+            const isRel = geom.morphTargetsRelative !== false;
+            const posePos = new Float32Array(count * 3);
+            const poseNorm = new Float32Array(count * 3);
+            for (let i = 0; i < count; i++) {
+              const bx = posAttr.getX(i), by = posAttr.getY(i), bz = posAttr.getZ(i);
+              const nx = normAttr ? normAttr.getX(i) : 0, ny = normAttr ? normAttr.getY(i) : 1, nz = normAttr ? normAttr.getZ(i) : 0;
+              if (mp) {
+                posePos[i * 3 + 0] = isRel ? bx + mp.getX(i) : mp.getX(i);
+                posePos[i * 3 + 1] = isRel ? by + mp.getY(i) : mp.getY(i);
+                posePos[i * 3 + 2] = isRel ? bz + mp.getZ(i) : mp.getZ(i);
+              } else {
+                posePos[i * 3 + 0] = bx; posePos[i * 3 + 1] = by; posePos[i * 3 + 2] = bz;
+              }
+              if (mn) {
+                poseNorm[i * 3 + 0] = isRel ? nx + mn.getX(i) : mn.getX(i);
+                poseNorm[i * 3 + 1] = isRel ? ny + mn.getY(i) : mn.getY(i);
+                poseNorm[i * 3 + 2] = isRel ? nz + mn.getZ(i) : mn.getZ(i);
+              } else {
+                poseNorm[i * 3 + 0] = nx; poseNorm[i * 3 + 1] = ny; poseNorm[i * 3 + 2] = nz;
+              }
+            }
+            geom.setAttribute('aPosePos', new THREE.BufferAttribute(posePos, 3));
+            geom.setAttribute('aPoseNormal', new THREE.BufferAttribute(poseNorm, 3));
+
+            const makeFasciaMat = (side, passMul) =>
+              new THREE.ShaderMaterial({
+                vertexShader: FASCIA_VERT,
+                fragmentShader: FASCIA_FRAG,
+                uniforms: {
+                  uPosture: sharedUniforms.uPosture,
+                  uFasciaOnly: sharedUniforms.uFasciaOnly,
+                  uTime: sharedUniforms.uTime,
+                  uPassMul: { value: passMul },
+                },
+                transparent: true,
+                depthTest: true,
+                depthWrite: false,
+                side,
+              });
+
+            obj.material = makeFasciaMat(THREE.FrontSide, 1.0);
+            obj.renderOrder = 11;
+            obj.frustumCulled = false;
+            fasciaFront = obj;
+
+            fasciaBack = new THREE.Mesh(geom, makeFasciaMat(THREE.BackSide, 0.42));
+            fasciaBack.name = 'FasciaVeilBackPass';
+            fasciaBack.position.copy(obj.position);
+            fasciaBack.rotation.copy(obj.rotation);
+            fasciaBack.scale.copy(obj.scale);
+            fasciaBack.renderOrder = 10;
+            fasciaBack.frustumCulled = false;
+          }
+        });
+
+        if (fasciaBack && fasciaFront && fasciaFront.parent) {
+          fasciaFront.parent.add(fasciaBack);
+        }
+
+        scene.add(modelGroup);
+        applyPosture(0.75);
+        loaderEl.classList.add('is-done');
+      },
+      (xhr) => {
+        if (xhr.total) {
+          const p = Math.min(99, Math.round((xhr.loaded / xhr.total) * 100));
+          loaderTxt.textContent = `高精細3Dモデルを読み込み中… ${p}%`;
+        }
+      },
+      (err) => {
+        console.error(err);
+        loaderTxt.textContent = '3Dモデルの読み込みに失敗しました。再読み込みしてください。';
+      }
+    );
+
+    // === Posture Application (0.0 .. 1.0) ===
+    function applyPosture(t) {
+      t = Math.max(0, Math.min(1, t));
+      sharedUniforms.uPosture.value = t;
+      for (const m of [skelMesh, muscMesh, fasciaFront, fasciaBack]) {
+        if (m && m.morphTargetInfluences && m.morphTargetInfluences.length > 0) {
+          m.morphTargetInfluences[0] = t;
+        }
+      }
+      const pct = Math.round(t * 100);
+      slider.value = String(pct);
+      pctText.textContent = `${pct}%`;
+      if (pct < 20) {
+        stateLabel.textContent = '楽な姿勢';
+        captionEl.innerHTML = '筋膜は均等でなめらか。前後の引っ張りバランスが整っています';
+      } else if (pct < 60) {
+        stateLabel.textContent = 'スマホ首（軽度）';
+        captionEl.innerHTML = '<b class="c-red">前側</b>にシワが寄り始め、<b class="c-blue">後側</b>が少しずつ薄く引かれます';
+      } else {
+        stateLabel.textContent = 'スマホ首';
+        captionEl.innerHTML = '<b class="c-red">前側</b>：縮んで筋膜にシワ寄せ ／ <b class="c-blue">後側</b>：引かれて薄く張り';
+      }
+    }
+
+    slider.addEventListener('input', () => {
+      stopAudioTour();
+      applyPosture(Number(slider.value) / 100);
+    });
+
+    // === Display Mode (両方 / 筋膜 / 筋肉) ===
+    document.querySelectorAll('.mode-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.mode;
+        document.querySelectorAll('.mode-btn').forEach((b) => {
+          const on = b === btn;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-selected', String(on));
+        });
+        if (muscMesh) muscMesh.visible = (mode !== 'fascia');
+        const showFascia = (mode !== 'muscle');
+        if (fasciaFront) fasciaFront.visible = showFascia;
+        if (fasciaBack) fasciaBack.visible = showFascia;
+        sharedUniforms.uFasciaOnly.value = mode === 'fascia' ? 1.0 : 0.0;
+      });
+    });
+
+    // === Camera Angle Buttons ===
+    document.querySelectorAll('.angle-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        stopAudioTour();
+        goToPreset(btn.dataset.angle, false);
+      });
+    });
+
+    // === 30s Audio Tour with Synchronized Camera Choreography ===
+    const audioEl = document.getElementById('guide-audio');
+    const btnAudio = document.getElementById('btn-audio');
+    let tourActive = false;
+
+    function stopAudioTour() {
+      if (!tourActive) return;
+      tourActive = false;
+      audioEl.pause();
+      audioEl.currentTime = 0;
+      btnAudio.classList.remove('is-playing');
+      btnAudio.textContent = '30秒 音声ガイドで見る';
+    }
+
+    btnAudio.addEventListener('click', () => {
+      if (tourActive) {
+        stopAudioTour();
+        return;
+      }
+      tourActive = true;
+      btnAudio.classList.add('is-playing');
+      btnAudio.textContent = '音声ガイドを停止';
+      audioEl.currentTime = 0;
+      audioEl.play().catch(() => {});
+      goToPreset('front', false);
+    });
+    audioEl.addEventListener('ended', stopAudioTour);
+
+    // === 30s Breathing Care Overlay ===
+    const careOverlay = document.getElementById('care-overlay');
+    const btnCare = document.getElementById('btn-care');
+    const btnCareClose = document.getElementById('btn-care-close');
+    const btnCareDone = document.getElementById('btn-care-done');
+    const btnTimerToggle = document.getElementById('btn-timer-toggle');
+    const careSec = document.getElementById('care-sec');
+    const carePhase = document.getElementById('care-phase');
+    const ringProgress = document.getElementById('ring-progress');
+    const CIRC = 2 * Math.PI * 42;
+    let timerId = null;
+    let timerLeft = 30;
+
+    function resetTimer() {
+      if (timerId) clearInterval(timerId);
+      timerId = null;
+      timerLeft = 30;
+      careSec.textContent = '30';
+      carePhase.textContent = '準備OK';
+      ringProgress.style.strokeDashoffset = '0';
+      btnTimerToggle.textContent = '30秒タイマー開始';
+    }
+    function openCare() {
+      stopAudioTour();
+      resetTimer();
+      careOverlay.classList.add('is-open');
+    }
+    function closeCare() {
+      resetTimer();
+      careOverlay.classList.remove('is-open');
+    }
+    btnCare.addEventListener('click', openCare);
+    btnCareClose.addEventListener('click', closeCare);
+    btnCareDone.addEventListener('click', closeCare);
+    careOverlay.addEventListener('click', (e) => { if (e.target === careOverlay) closeCare(); });
+
+    btnTimerToggle.addEventListener('click', () => {
+      if (timerId) {
+        resetTimer();
+        return;
+      }
+      timerLeft = 30;
+      btnTimerToggle.textContent = 'ストップ';
+      const tick = () => {
+        const elapsed = 30 - timerLeft;
+        const mod = elapsed % 10;
+        careSec.textContent = String(timerLeft);
+        carePhase.textContent = timerLeft === 0 ? '完了！' : (mod < 4 ? '鼻から吸う' : '口から吐く');
+        ringProgress.style.strokeDashoffset = String(CIRC * (elapsed / 30));
+        // Gently animate 3D posture relaxing as breathing progresses!
+        applyPosture(Math.max(0.08, 0.75 * (timerLeft / 30)));
+        if (timerLeft <= 0) {
+          clearInterval(timerId);
+          timerId = null;
+          btnTimerToggle.textContent = 'もう一度やる';
+        }
+        timerLeft -= 1;
+      };
+      tick();
+      timerId = setInterval(tick, 1000);
+    });
+
+    // === Render Loop ===
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05);
+      sharedUniforms.uTime.value += dt;
+
+      // Audio Tour Choreography: Front Wrinkles -> Side Posture -> Rear Thinned Fascia -> Front Relax
+      if (tourActive && !audioEl.paused) {
+        const t = audioEl.currentTime;
+        if (t < 8) {
+          applyPosture(0.15 + 0.72 * Math.min(1, t / 6.5));
+          if (!camGoal) goToPreset('front', false);
+        } else if (t < 15) {
+          applyPosture(0.86);
+          goToPreset('side', false);
+        } else if (t < 23) {
+          applyPosture(0.86);
+          goToPreset('back', false);
+        } else {
+          const relax = Math.max(0.12, 0.86 - ((t - 23) / 7) * 0.74);
+          applyPosture(relax);
+          goToPreset('front', false);
+        }
+      }
+
+      if (camGoal) {
+        camera.position.lerp(camGoal.pos, 0.075);
+        controls.target.lerp(camGoal.target, 0.075);
+        if (camera.position.distanceTo(camGoal.pos) < 0.015) camGoal = null;
+      }
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    // Expose tiny test hook for automated Playwright multi-angle QA
+    window.__ab2 = {
+      setPosture: (v) => applyPosture(v),
+      setAngle: (name) => goToPreset(name, true),
+      isReady: () => Boolean(skelMesh && muscMesh && fasciaFront),
+    };
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+  </script>
+</body>
+</html>
