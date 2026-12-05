@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>月利500万円SNSアフィリエイト自動化モデル設計書</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #FAF8F4;
+      --surface: #FFFFFF;
+      --sand: #F2EDE4;
+      --sand-border: #E3DBD0;
+      --ink: #1E1D1B;
+      --muted: #5C5852;
+      --terracotta: #C85A32;
+      --terracotta-soft: #FAEEEA;
+      --sage: #2B6B57;
+      --sage-soft: #EAF3EF;
+      --amber: #B45309;
+      --amber-soft: #FEF6EA;
+      --danger: #B91C1C;
+      --danger-soft: #FEF2F2;
+      --radius: 12px;
+      --max-w: 880px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    /* Header */
+    .hero {
+      padding: 28px 20px 22px;
+      border-bottom: 1px solid var(--sand-border);
+      background: var(--surface);
+    }
+
+    .hero-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--amber);
+      background: var(--amber-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-family: 'Shippori Mincho', serif;
+      font-size: clamp(23px, 4.6vw, 33px);
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    .hero-sub {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 14.5px;
+      max-width: 680px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-nav,
+    .btn-copy {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-nav-sage {
+      border: 1px solid var(--sage);
+      background: var(--sage);
+      color: #FFFFFF;
+    }
+
+    .btn-nav-sage:hover {
+      background: #235847;
+    }
+
+    .btn-nav-terra {
+      border: 1px solid var(--terracotta);
+      background: var(--terracotta);
+      color: #FFFFFF;
+    }
+
+    .btn-nav-terra:hover {
+      background: #B04A25;
+    }
+
+    .btn-copy {
+      appearance: none;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .btn-copy:hover {
+      background: #363430;
+    }
+
+    .btn-copy:active,
+    .btn-nav:active {
+      transform: scale(0.98);
+    }
+
+    .copy-feedback {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--sage);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .copy-feedback.is-visible {
+      opacity: 1;
+    }
+
+    /* Sticky Top Tabs */
+    .tab-nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 248, 244, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--sand-border);
+    }
+
+    .tab-nav {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      gap: 6px;
+      padding: 8px 12px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .tab-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      appearance: none;
+      flex: 0 0 auto;
+      border: 1px solid var(--sand-border);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 14px;
+      min-height: 44px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    @media (min-width: 720px) {
+      .tab-nav {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+      }
+      .tab-btn {
+        padding: 8px 6px;
+        text-align: center;
+      }
+    }
+
+    .tab-btn:hover {
+      background: var(--sand);
+      color: var(--ink);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+
+    /* Main Container */
+    main {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 28px 20px 72px;
+    }
+
+    .panel {
+      display: none;
+      animation: fadeIn 0.18s ease-out;
+    }
+
+    .panel.is-active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+      font-family: 'Shippori Mincho', serif;
+      font-size: 21px;
+      line-height: 1.4;
+      margin: 34px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--sand-border);
+    }
+
+    h2:first-child {
+      margin-top: 4px;
+    }
+
+    h3 {
+      font-size: 16.5px;
+      line-height: 1.5;
+      margin: 0 0 8px;
+    }
+
+    p {
+      margin: 0 0 14px;
+    }
+
+    ul, ol {
+      margin: 0 0 16px;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    /* Score Comparison Banner */
+    .score-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 640px) {
+      .score-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .score-card {
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      border: 1px solid var(--sand-border);
+      background: var(--surface);
+    }
+
+    .score-card.is-bad {
+      background: var(--danger-soft);
+      border-color: #FECACA;
+    }
+
+    .score-card.is-good {
+      background: var(--sage-soft);
+      border-color: #B7DEC9;
+    }
+
+    .score-num {
+      font-family: 'Shippori Mincho', serif;
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.2;
+      margin: 4px 0 8px;
+    }
+
+    .score-card.is-bad .score-num {
+      color: var(--danger);
+    }
+
+    .score-card.is-good .score-num {
+      color: var(--sage);
+    }
+
+    .lead-box {
+      background: var(--surface);
+      border: 1px solid var(--sand-border);
+      border-left: 4px solid var(--terracotta);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 22px;
+    }
+
+    .lead-box.is-sage {
+      border-left-color: var(--sage);
+    }
+
+    .lead-box.is-amber {
+      border-left-color: var(--amber);
+      background: #FFFDF9;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 5px;
+      margin-bottom: 6px;
+    }
+
+    .badge-bad {
+      background: #FEE2E2;
+      color: var(--danger);
+    }
+
+    .badge-pick {
+      background: var(--terracotta);
+      color: #FFFFFF;
+    }
+
+    .badge-sage {
+      background: var(--sage-soft);
+      color: var(--sage);
+    }
+
+    .badge-warn {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .stack-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--sand-border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 680px) {
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .three-col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 720px) {
+      .three-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Tables with zero page overflow */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--sand-border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      margin-bottom: 22px;
+    }
+
+    table {
+      width: 100%;
+      min-width: 580px;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+
+    th, td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--sand);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--sand);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 12.5px;
+      white-space: nowrap;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .num {
+      text-align: right;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+    }
+
+    .row-highlight td {
+      background: #FFF9EE;
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .beat {
+      background: var(--surface);
+      border: 1px solid var(--sand-border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      display: grid;
+      grid-template-columns: 125px 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+
+    @media (max-width: 560px) {
+      .beat {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+    }
+
+    .beat-time {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--terracotta);
+      background: var(--terracotta-soft);
+      padding: 5px 8px;
+      border-radius: 6px;
+      text-align: center;
+      justify-self: start;
+    }
+
+    .beat.is-sage .beat-time {
+      color: var(--sage);
+      background: var(--sage-soft);
+    }
+
+    .beat.is-amber .beat-time {
+      color: var(--amber);
+      background: var(--amber-soft);
+    }
+
+    footer {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 20px;
+      border-top: 1px solid var(--sand-border);
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <span class="eyebrow">プロ統合査定・月利500万円設計書（検索非公開）</span>
+      <h1>月利500万円SNSアフィリエイト自動化モデル設計書</h1>
+      <p class="hero-sub">「大袈裟ツッコミ系フルアニメ × 毎月のベストバイ毎日紹介 × 物販直結 × 全自動化」を動画戦略・収益逆算・法務規約の3視点で厳しく査定し、実際に稼げて生き残る設計へ組み替えた青写真です。</p>
+      <div class="hero-actions">
+        <a class="btn-nav btn-nav-sage" href="./index.html">企画ノートに戻る</a>
+        <a class="btn-nav btn-nav-terra" href="./preview.html">第1話 試写室を見る</a>
+        <button type="button" class="btn-copy" id="copySummaryBtn">先輩へ送る要点メモをコピー</button>
+        <span class="copy-feedback" id="copyFeedback" role="status" aria-live="polite">コピーしました</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="tab-nav-wrap">
+    <nav class="tab-nav" role="tablist" aria-label="設計書セクション">
+      <button type="button" class="tab-btn" role="tab" aria-selected="true" data-tab="diagnosis">結論と7大リスク</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="revenue">更新数と収益逆算</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="engine">3ch構成と動画設計</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="compliance">法務・BAN防衛</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="roadmap">18ヶ月工程と税務</button>
+    </nav>
+  </div>
+
+  <main>
+    <!-- TAB 1: 結論と7大リスク -->
+    <section id="panel-diagnosis" class="panel is-active" role="tabpanel">
+      <h2>1. プロ統合査定の結論（まず知っておくべき現実）</h2>
+      <div class="score-grid">
+        <div class="score-card is-bad">
+          <span class="badge badge-bad">原案のまま走った場合</span>
+          <div class="score-num">12 / 100点</div>
+          <p style="margin-bottom:0; font-size:14px;"><strong>月利数万円〜ゼロで詰む／伸びた瞬間にアカウント停止＆報酬没収。</strong><br />Amazon・楽天単体では毎月1億再生が必要で、他社誌の自動収集や化粧品の誇張アニメは法規違反に直結します。</p>
+        </div>
+        <div class="score-card is-good">
+          <span class="badge badge-sage">4つの構造組み替え後</span>
+          <div class="score-num">90超 / 100点</div>
+          <p style="margin-bottom:0; font-size:14px;"><strong>12〜18ヶ月で月利500万円（年利6,000万円）が現実の射程圏。</strong><br />必要再生数を月800万回（約1/12以下）まで圧縮し、無料Flow枠だけで3専門アカウントを毎日回せます。</p>
+        </div>
+      </div>
+
+      <div class="lead-box">
+        <p style="margin-bottom:6px;"><strong>狙いの方向性は非常に優秀です：</strong>「そんなことないだろ！」とコメント欄にツッコミを入れたくなる大袈裟な導入で視聴者を止め、買う気の高い比較層へつなぐ発想自体は勝ちパターンそのものです。</p>
+        <p style="margin-bottom:0;">ただしプロの世界では、<strong>「どのリンクを売るか」「誰にアカウントを絞るか」「何割だけ人間が点検するか」</strong>を間違えると努力がすべて空回りします。</p>
+      </div>
+
+      <h2>2. 必ず直すべき原案の7大問題点</h2>
+      <div class="stack-list">
+        <div class="card">
+          <span class="badge badge-bad">問題① 収益算数の破綻</span>
+          <h3>Amazon・楽天だけでは月6,000万〜1億回再生が必要</h3>
+          <p style="margin-bottom:0; font-size:14.5px;">単価3,000円のシャンプー（料率4.5%＝報酬135円）で月550万円の報酬を作るには、<strong>月4万個以上（1日1,358個）</strong>を売る必要があり、雑多アカウントなら月2.7億再生が必要になって計算が合いません。</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-bad">問題② 雑多アカウントの自滅</span>
+          <h3>毎日バラバラの商品を出すとAIも視聴者も離れる</h3>
+          <p style="margin-bottom:0; font-size:14.5px;">家電好きが集まった翌日にシャンプーを出すと視聴維持率が急落し、再生が頭打ちになります。さらに同じ案件で月30〜100件送客できないため、<strong>報酬が2倍以上になる特別単価交渉が一生できません。</strong></p>
+        </div>
+        <div class="card">
+          <span class="badge badge-bad">問題③ 無料Flowの物理上限</span>
+          <h3>フルアニメ100%は1日1本で枠が枯渇する</h3>
+          <p style="margin-bottom:0; font-size:14.5px;">45秒フルアニメは15〜20カット必要です。無料 Google Flow ULTRA の安全上限（1日24カット目安・6時間待機）では1日1本しか作れず、毎日量産は不可能です。</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-bad">問題④ 「脳死でリンク」が押せない壁</span>
+          <h3>YouTube ShortsとTikTok通常投稿は外部URLが機能しない</h3>
+          <p style="margin-bottom:0; font-size:14.5px;">YouTube Shortsの概要欄・コメント欄は外部リンクが原則タップできず、手動コピペで9割が離脱します。媒体ごとの最短1〜2タップ設計が必須です。</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-bad">問題⑤ 他社ベストバイの著作権地雷</span>
+          <h3>LDKやmybestの順位・誌面の自動取得や転載は一発アウト</h3>
+          <p style="margin-bottom:0; font-size:14.5px;">認証ロゴや表紙、検証順位をそのまま動画化する自動化は著作権・商標権・不正競争防止法に触れ、大きくなった瞬間に削除請求・損害賠償リスクを受けます。</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-bad">問題⑥ 薬機法＆AI量産判定の二重BAN</span>
+          <h3>シャンプー・美容家電の「効果誇張アニメ」は制作者も処罰対象</h3>
+          <p style="margin-bottom:0; font-size:14.5px;">アニメの絵だけで「髪が生える・毛穴が消える・たるみが上がる」を描いた瞬間に薬機法違反となり、発生報酬の全額没収や強制解約につながります。またAI量産テンプレは収益化停止対象です。</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-bad">問題⑦ 100%完全無人の罠</span>
+          <h3>無人公開は「バズった1本」で全資産を焼く</h3>
+          <p style="margin-bottom:0; font-size:14.5px;">AIの勝手なロゴ描き込みや案件の急な終了・条件変更を無人投稿で垂れ流すと、100万再生された瞬間に通報が集中し、未払い報酬ごと凍結されます。</p>
+        </div>
+      </div>
+
+      <div class="lead-box is-sage">
+        <p style="margin-bottom:0;"><strong>結論：</strong>次の4つのタブで示す「3専門アカウント分割 × 高単価ASP＆TikTok Shop × 冒頭だけ無料Flowの3:5:2制作 × 95%自動＆5%人間最終検閲」へ組み替えれば、上記7つの穴をすべて塞いだまま月利500万円を狙えます。</p>
+      </div>
+    </section>
+
+    <!-- TAB 2: 更新数と収益逆算 -->
+    <section id="panel-revenue" class="panel" role="tabpanel">
+      <h2>1. 毎月のベストバイ更新数と「ネタの扱い方」</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>比較媒体</th>
+              <th>更新ペース</th>
+              <th>特集・検証数の実測（2025〜2026年）</th>
+              <th>正しい活用ライン</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>晋遊舎4誌</strong><br />LDK / LDK the Beauty<br />MONOQLO / 家電批評</td>
+              <td>各誌 毎月1回発行</td>
+              <td>1冊に数個〜十数個以上の検証企画（<strong>4誌合算で月約30〜50テーマ前後</strong>）。LDK単体でも年間5,200点超テスト（2025年5,201点／2026年5,276点）、総まとめで150超ジャンル。</td>
+              <td>自動取得・誌面画像・ロゴ使用は厳禁。<strong>人間が流行を掴む参考</strong>に留める。</td>
+            </tr>
+            <tr>
+              <td><strong>mybest（マイベスト）</strong></td>
+              <td>美容・家電等変化が早い分野は<strong>月1回程度更新</strong></td>
+              <td>日用品・美容・家電・生活雑貨まで<strong>数千〜万単位のカテゴリー</strong>を比較検証。</td>
+              <td>自動収集・順位丸写し禁止。メーカー公式数値や低評価傾向を独自再集計する。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>2. 残酷な逆算：Amazon / 楽天だけで月利500万円は無理な理由</h2>
+      <p style="font-size:14.5px; color:var(--muted);">2026年時点の料率：Amazon（美容・ドラッグストア 4.5〜5.0%／家電 2.0%、上限1,000円は2024年8月廃止済、ただし2026年4月よりSNS広告ブースト直リンク禁止）／楽天（美容 4.0%／家電 2.0%、通常枠は1個上限1,000円継続・料率アップ枠のみ撤廃）。経費月50万円込みで月売上550万円を作る場合：</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Amazon/楽天での商品例</th>
+              <th class="num">1件報酬</th>
+              <th class="num">月550万に必須の販売数</th>
+              <th class="num">必要クリック数</th>
+              <th class="num">必要な月間再生数</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>美容・ヘアケア単品</strong>（3,000円×4.5%）</td>
+              <td class="num">135円</td>
+              <td class="num">40,741個（1,358個/日）</td>
+              <td class="num">約50.9万回</td>
+              <td class="num" style="color:var(--danger);">約1億185万回</td>
+            </tr>
+            <tr>
+              <td><strong>ヘアケア等セット</strong>（5,000円×4.5%）</td>
+              <td class="num">225円</td>
+              <td class="num">24,445セット（815個/日）</td>
+              <td class="num">約30.6万回</td>
+              <td class="num" style="color:var(--danger);">約6,111万回</td>
+            </tr>
+            <tr>
+              <td><strong>中価格帯家電</strong>（25,000円×2.0%）</td>
+              <td class="num">500円</td>
+              <td class="num">11,000台（367台/日）</td>
+              <td class="num">約36.7万回</td>
+              <td class="num" style="color:var(--danger);">約9,167万回</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:13.5px; color:var(--muted); margin-top:-12px;">※美容単品5.0%適用時でも報酬150円・月36,667個（約9,167万再生）が必要です。さらに1アカウント雑多運用では購入率が落ち、月約2.7億再生が必要になるため成立しません。</p>
+
+      <h2>3. 月利500万円を実現する「4本柱モデル」（月800万再生で達成）</h2>
+      <p style="font-size:14.5px;">高単価案件と即買い導線を組み合わせ、1再生あたりの売上を約14倍（0.05円→0.75円）へ引き上げます。<strong>確定売上600万円 − 経費100万円 ＝ 月利500万円</strong>の方程式です。</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>収益の柱</th>
+              <th>案件・導線の仕組み</th>
+              <th class="num">月間確定売上</th>
+              <th>達成の逆算根拠</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="row-highlight">
+              <td><strong>柱① 主力エンジン</strong><br />高単価ASP案件</td>
+              <td>felmat／レントラックス／afb／A8.net の定期縛りなし・SNS公認案件（D2Cヘアケア・スキンケア・公式美容家電：通常2,000〜4,000円 → <strong>特単4,000〜12,000円</strong>）</td>
+              <td class="num" style="color:var(--sage);">320万円（53%）</td>
+              <td>500万再生 × 遷移1.8% × 比較ページ35% × 商品45% × 購入5.5% × 承認75% ＝ <strong>確定585件 × 平均5,500円</strong></td>
+            </tr>
+            <tr>
+              <td><strong>柱② 脳死1タップ枠</strong><br />TikTok Shop＋楽天高料率</td>
+              <td>日本TikTok Shop動画内カート（美容10〜20%、3点まとめ買い6,000〜9,000円）＋楽天独自料率アップ（10〜20%）</td>
+              <td class="num" style="color:var(--sage);">130万円（22%）</td>
+              <td>300万再生 × カートクリック1.5% × 購入3.5% × 承認85% ＝ <strong>確定1,339件 × 平均1,000円</strong></td>
+            </tr>
+            <tr>
+              <td><strong>柱③ リスト資産再販</strong><br />LINE診断＋比較ページ</td>
+              <td>「30秒 髪質・肌質・家電診断」公式LINEで登録者2万人規模を構築し、月末の厳選まとめを配信</td>
+              <td class="num" style="color:var(--sage);">90万円（15%）</td>
+              <td>月間新規4,000人（45万円）＋既存リスト2万人への月次案内（45万円）</td>
+            </tr>
+            <tr>
+              <td><strong>柱④ 固定保証＋拾い漏れ</strong><br />メーカー固定＋通常物販</td>
+              <td>家電・美容家電メーカー公式タイアップ（月2〜3本×15〜25万円固定）＋Amazon/楽天通常リンクのついで買い</td>
+              <td class="num" style="color:var(--sage);">60万円（10%）</td>
+              <td>固定タイアップ45〜50万円＋通常物販10〜15万円</td>
+            </tr>
+            <tr class="row-highlight">
+              <td><strong>合計（月800万再生）</strong></td>
+              <td>3媒体合算で月800万再生（1〜2本/日×3ch規模）</td>
+              <td class="num">確定600万円</td>
+              <td>ここから経費100万円（下記）を引いて<strong>月利500万円</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <span class="badge badge-warn">月間経費 100万円の内訳</span>
+          <ul style="margin:6px 0 0; font-size:14px;">
+            <li><strong>実物購入・検証費：15万円</strong>（後半2割の手元撮影用）</li>
+            <li><strong>編集仕上げ外注：40万円</strong>（テンポ・字幕品質の維持）</li>
+            <li><strong>自動化・配信ツール費：10万円</strong>（DM自動返信・LINE・管理基盤）</li>
+            <li><strong>勝ち動画の広告強化：20万円</strong>（売れた上位5%のみブースト ※Amazon直不可）</li>
+            <li><strong>税理士・薬機法監査：15万円</strong></li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="badge badge-sage">集中すべき上位3カテゴリー</span>
+          <ol style="margin:6px 0 0; font-size:14px;">
+            <li><strong>生活家電・美容家電・時短機器</strong>（薬機法リスク最小・固定タイアップ最強）</li>
+            <li><strong>悩み特化ヘアケア・バスセット</strong>（TikTok Shop 3点セット＋特単が最も取りやすい）</li>
+            <li><strong>悩み特化スキンケア</strong>（2番の視聴者と完全一致し顧客単価が2倍化）</li>
+          </ol>
+          <p style="margin:8px 0 0; font-size:13px; color:var(--danger);">※避けるべきもの：単価1,000円前後の市販洗剤・Amazon通常の大型白物家電</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: 3ch構成と動画設計 -->
+    <section id="panel-engine" class="panel" role="tabpanel">
+      <h2>1. なぜ「3専門アカウント」に分けるのか</h2>
+      <p style="font-size:14.5px;">毎日違うカテゴリーを出すとSNSのAIが対象読者を学習できず、購入率も下がります。同じ「清潔感・暮らしの時短」に関心がある層を逃さないよう、<strong>3つの専門アカウントに分割（端末・回線・ブラウザ完全分離）</strong>します。</p>
+      <div class="three-col">
+        <div class="card">
+          <span class="badge badge-pick">ch1：先行＆安全基盤</span>
+          <h3>生活・美容家電専門</h3>
+          <p style="font-size:13.5px; margin-bottom:0;">ドライヤー・加湿器・掃除家電・美顔器など。薬機法リスクが小さく、メーカー固定案件が最も取りやすい主軸。</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-sage">ch2：高利益エンジン</span>
+          <h3>ヘアケア・バスセット専門</h3>
+          <p style="font-size:13.5px; margin-bottom:0;">シャンプー＆トリートメントの3点セット買い（TikTok Shop）と高単価ASPで売上を伸ばす主力。</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-warn">ch3：買い回り＆再販</span>
+          <h3>スキンケア・清潔感専門</h3>
+          <p style="font-size:13.5px; margin-bottom:0;">ch2の視聴者・LINE登録者へ重ねて案内でき、顧客1人あたりの売上を2倍に広げる拡張枠。</p>
+        </div>
+      </div>
+      <div class="lead-box is-amber">
+        <p style="margin-bottom:0; font-size:14.5px;"><strong>「毎月のベストバイ」の正しい使い方：</strong>普段の8割は上記3分野を深掘り（各週3〜5本＝3ch合算で毎日1〜2本ペース）し、<strong>月末の2割だけ「今月の独自厳選まとめTOP5（高単価＆セット商品中心）」</strong>として総集編動画＆公式LINEで一斉案内するのが最も利益が残ります。</p>
+      </div>
+
+      <h2>2. 「そんなことないだろ！」大袈裟ツッコミの黄金比率 20：65：15</h2>
+      <p style="font-size:14.5px;"><strong>鉄則：商品の効果（髪が生える・シミが消える等）は絶対に誇張しない。</strong>誇張していいのは「使う前の失敗あるある」と「物理の仕組み・体感の比喩」だけです。</p>
+      <div class="timeline">
+        <div class="beat">
+          <div class="beat-time">冒頭 20%（0〜4秒）<br />無料Flow 2〜4カット</div>
+          <div>
+            <strong>失敗あるあるを大袈裟アニメ化 → 相棒がツッコむ2段構成</strong><br />
+            例：「安物ボトル底がヌルヌルすぎて風呂場がスケートリンク！」「風量強すぎて机のメモが台風！」<br />
+            → 直後に相棒が<strong>「いや物理的におかしいだろ！要は風量〇㎥/分で早く乾くって話な」</strong>と客観事実へ着地させ、コメント欄のツッコミ誘発と信用を両立します。
+          </div>
+        </div>
+        <div class="beat is-amber">
+          <div class="beat-time">中盤 65%（4〜32秒）<br />Flow消費 ゼロ</div>
+          <div>
+            <strong>自動生成の比較チャート・3D仕組み図解・低評価傾向分析</strong><br />
+            取得した公式仕様と不満傾向からプログラムが文字・グラフを自動描写。ここをプログラム生成にすることで、<strong>無料Flow 1日24カット上限のまま毎日6本以上分の冒頭素材</strong>が回ります（週1回、16:9の横長総集編へも自動再構成）。
+          </div>
+        </div>
+        <div class="beat is-sage">
+          <div class="beat-time">後半 15%（32〜45秒）<br />スマホ実写（全体の2割）</div>
+          <div>
+            <strong>自前撮影の手元レビュー ＋ 正直な弱点1点 ＋ 1タップ購入案内</strong><br />
+            週1回だけ10商品をまとめて30秒ずつ手元撮影。「詰替え口が少し狭いのが弱点。でも掃除をラクにしたいならコレ一択」と正直に言い切ることで購入率と承認率が跳ね上がります。
+          </div>
+        </div>
+      </div>
+
+      <h2>3. プラットフォーム別「迷わず1〜2タップ購入」最短ルート</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>媒体</th>
+              <th>引っかかりやすい壁</th>
+              <th>最短1〜2タップ購入の正解ルート</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>TikTok</strong></td>
+              <td>フォロワー1,000人未満はプロフURL不可。アニメで実物と見た目を変えると規約停止。</td>
+              <td><strong>動画左下のオレンジカート（TikTok Shop）</strong>が最強の即買い導線。アニメパートには実在パッケージを出さず、実写2割パートでのみ実物を見せる。</td>
+            </tr>
+            <tr>
+              <td><strong>Instagram Reels</strong></td>
+              <td>「プロフから飛んで」は9割が途中で離脱。DMへの直接ECリンク連投は凍結リスク。</td>
+              <td><strong>コメント自動DM返信</strong>（「比較セットは『1』とコメント」で即DM送付）を使い、送信間隔をランダム化。DM先は必ず<strong>自前の1クッション比較ページ</strong>にする。</td>
+            </tr>
+            <tr>
+              <td><strong>YouTube Shorts</strong></td>
+              <td>概要欄・コメント欄の外部URLが原則タップできない。</td>
+              <td>①条件達成後は画面上の<strong>ショッピングタグ</strong>を使用。<br />②<strong>関連動画</strong>で週1の16:9横長比較総集編へ1タップ誘導 → 長尺動画の概要欄先頭から比較ページへ送る。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:13.5px; color:var(--muted);">※<strong>1クッション比較ページを挟む4つの利点：</strong>①Amazon・楽天・公式セットを並べて選べて取りこぼしゼロ ②案件停止時も比較ページ1箇所の書き換えで過去の全バズ動画が活きる ③DMスパム凍結回避 ④公式LINE診断ボタンを置いてリスト化できる。</p>
+    </section>
+
+    <!-- TAB 4: 法務・BAN防衛 -->
+    <section id="panel-compliance" class="panel" role="tabpanel">
+      <h2>1. 4大法規・規約の「一発アウト」と安全な回避ライン</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>領域</th>
+              <th>一発アウト（即BAN・罰則・報酬没収）</th>
+              <th>100%安全運用の厳格ルール</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>著作権・商標権</strong><br />（ベストバイ媒体）</td>
+              <td>LDK・MONOQLO・家電批評等の誌面スクショ・表紙映り込み・認証ロゴ描画・mybest順位やレビュー原文の自動収集と転載。</td>
+              <td>他社媒体名やロゴは出さず、<strong>公式仕様・公的認証・低評価傾向の独自集計・自前撮影</strong>だけで「独自参考比較」を構成する。</td>
+            </tr>
+            <tr>
+              <td><strong>薬機法</strong><br />（シャンプー・美容家電）</td>
+              <td>アニメ映像や台詞での「髪が生える・毛穴消滅・シミ/シワが消える・たるみ引き上げ・医療級・皮膚科レベル」表現（制作者本人も処罰・全報酬没収）。</td>
+              <td>一般化粧品は定められた56効能の範囲内、美容家電は<strong>物理数値（風量・重さ・乾く時間）と使い心地</strong>のみ。身体変化を描くアニメが出たら即破棄。</td>
+            </tr>
+            <tr>
+              <td><strong>景品表示法</strong><br />（ステマ・No.1・価格）</td>
+              <td>PR表示隠し（2026年は投稿者個人への処分事例も顕在化）、根拠なき「ベストワン／No.1／最強／絶対」、価格固定表記、定期縛りの隠蔽。</td>
+              <td>動画内常時<code>PR</code>＋キャプション1行目<code>PR｜広告を含みます</code>を固定。禁止語辞書（ベストワン・No.1・最強・実質無料等）で自動差し戻し。<strong>定期縛り案件は原則扱わない。</strong></td>
+            </tr>
+            <tr>
+              <td><strong>SNS・Amazon規約</strong></td>
+              <td>①YouTube 2026年7月強化ルール：量産AI／<strong>AIキャラの医師・専門家成りすまし</strong><br />②TikTok：無申告AIGC・実物乖離<br />③Amazon：商品画像無断保存、2026年4月〜SNS有料広告ブースト直リンク禁止。</td>
+              <td>キャラは「普通の生活者カップル＋相棒」に固定。実写2割で独自性を証明し、AI生成ラベルをON。商品写真は自前撮影のみ、Amazon参加表記をLPに常設。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>2. なぜ「100%完全無人」をやめ「95%自動 × 5%人間検閲」にするか</h2>
+      <div class="lead-box">
+        <p style="margin-bottom:0; font-size:14.5px;">AI動画はテキスト指示を守っても<strong>「勝手な企業ロゴ描写」や「肌・髪が魔法のように変わる違法ビフォーアフター」をたまに生成</strong>します。またアフィリエイト案件の突然終了も日常茶飯事です。<strong>100万再生された瞬間に未払い報酬ごと口座凍結</strong>されないため、システム側で自動公開を禁止し、下書き止めにします。</p>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <span class="badge badge-sage">95% 自動化レイヤー（機械担当）</span>
+          <ol style="margin:6px 0 0; font-size:14px;">
+            <li>合法一次データの収集（他社比較サイトURLは自動遮断）</li>
+            <li>台本生成 ＋ <strong>NGワード自動検査</strong>（薬機法・景表法・商標辞書に1語でも当たれば自動書き直し）</li>
+            <li>冒頭Flowアニメ＋中盤図解＋音声・字幕の自動合成</li>
+            <li>比較ページ生成 ＋ 各SNSへの<strong>下書き（Draft）保存のみ</strong></li>
+          </ol>
+        </div>
+        <div class="card" style="border-color:var(--terracotta);">
+          <span class="badge badge-pick">5% 人間最終承認（1日10分・1本2分）</span>
+          <ol style="margin:6px 0 0; font-size:14px;">
+            <li><strong>映像1秒目視</strong>：Flow映像に勝手なロゴ・文字・違法な身体変化・文字被りがないか</li>
+            <li><strong>実物2割確認</strong>：スマホ手元撮影と「正直な弱点1つ」が入っているか</li>
+            <li><strong>PR・価格固定なし</strong>：画面と文章先頭に<code>PR</code>があり定期縛りを避けているか</li>
+            <li><strong>リンク実踏</strong>：比較ページと誘導先が開き、案件が現在も稼働中か</li>
+            <li><strong>AIラベル・端末確認</strong>：AI申告ONと1アカウント1端末ルールを見て公開承認</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: 18ヶ月工程と税務 -->
+    <section id="panel-roadmap" class="panel" role="tabpanel">
+      <h2>1. 月利30万 → 150万 → 500万への18ヶ月ロードマップ</h2>
+      <div class="timeline">
+        <div class="beat">
+          <div class="beat-time">1〜4ヶ月目<br />目標：月利30万円</div>
+          <div>
+            <strong>第1段階：勝ち型特定＆クローズドASP審査突破</strong><br />
+            まず<strong>「生活・美容家電」＋「ヘアケアセット」</strong>の1アカウントに集中（3媒体展開／月100〜150万再生／確定40万−経費10万）。90日以内に「クリック率1.0%超・売れる冒頭ツッコミ型」を確立し、月20〜30件の実績を持って <strong>felmat・レントラックス</strong> 等へ審査申請し専任担当をつけます。
+          </div>
+        </div>
+        <div class="beat is-amber">
+          <div class="beat-time">5〜10ヶ月目<br />目標：月利150万円</div>
+          <div>
+            <strong>第2段階：特単交渉・公式LINE稼働・法人設立</strong><br />
+            売れる上位3〜5商品へ送客を集中して<strong>特別単価（報酬1.5〜2.5倍）</strong>を獲得。インスタ自動DM＋30秒診断LINE＋定型編集の外注化をスタート。<strong>月利100万円を3ヶ月連続超えた時点</strong>で法人化を実行します。
+          </div>
+        </div>
+        <div class="beat is-sage">
+          <div class="beat-time">11〜18ヶ月目<br />目標：月利500万円</div>
+          <div>
+            <strong>第3段階：3専門アカウント展開・LINE再販・勝ち動画広告強化</strong><br />
+            スキンケア専門アカウントを追加してLINE再販で顧客単価を2倍化。メーカー固定タイアップと「自然再生で売れた上位5%動画のみ広告強化」を重ね、月800万再生・確定売上600万円−経費100万円＝<strong>月利500万円</strong>を安定化します。
+          </div>
+        </div>
+      </div>
+
+      <h2>2. 2026年税制＆黒字倒産を防ぐキャッシュフロー鉄則</h2>
+      <div class="stack-list">
+        <div class="card">
+          <span class="badge badge-bad">最大の落とし穴：2026年消費税と90日着金ラグ</span>
+          <p style="font-size:14.5px; margin-bottom:8px;">個人のまま年利6,000万円規模になると税負担が約5割を超えるため年利1,000〜1,200万円ラインで必ず法人化します。さらに<strong>2026年9月で法人の2割特例は終了済み</strong>、年商7,200万円規模では翌々期以降「原則課税」となるため、原価の少ないアフィリエイトでは年間数百万円の消費税納税が発生します。</p>
+          <ul style="margin-bottom:0; font-size:14px;">
+            <li><strong>納税隔離ルール</strong>：ASP着金と同時に<strong>売上の30〜35%を納税専用口座へ自動隔離</strong>し絶対に触らない。</li>
+            <li><strong>運転資金ロック</strong>：成果発生から実際の振込まで60〜105日かかるため、<strong>月間経費の4ヶ月分（最大400万円）</strong>を常時口座に確保。</li>
+            <li><strong>依存度上限</strong>：案件急停止に備え、<strong>単一案件25%以下・単一ASP40%以下</strong>に分散。</li>
+            <li><strong>適格請求書（T番号）と少額減価償却</strong>：検証家電・機材は正規販売店（インボイス対応）で購入し、1点30万円未満・年間300万円枠を厳守。</li>
+          </ul>
+        </div>
+
+        <div class="card" style="border-color:var(--sage);">
+          <span class="badge badge-sage">2人共同運営で9割が揉めるポイントの事前防止策</span>
+          <ul style="margin:6px 0 0; font-size:14px;">
+            <li><strong>出資比率「50%：50%」は禁止</strong>：意見が割れると会社が完全に停止します。最終決定側を<strong>51%：49%</strong>（または貢献に応じ60%：40%）に設定。</li>
+            <li><strong>配分計算の固定</strong>：「売上折半」ではなく、<strong>経費＋納税引当35%＋運転資金4ヶ月分を引いた純利益</strong>から役員報酬・配当を決定。</li>
+            <li><strong>権利と離脱ルールを最初に書面化</strong>：法人化と同時に全アカウント・ASP口座・LINEを法人名義へ統一し、どちらかが途中離脱する際の株式買い取り価格と引き継ぎ基準を事前に合意する。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    けんか家電メモ｜月利500万円モデル設計書（検索非公開・社内共有用）
+  </footer>
+
+  <script>
+    (function () {
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const panels = document.querySelectorAll('.panel');
+
+      function activateTab(tabName) {
+        tabBtns.forEach(btn => {
+          const isMatch = btn.dataset.tab === tabName;
+          btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+        });
+        panels.forEach(panel => {
+          panel.classList.toggle('is-active', panel.id === 'panel-' + tabName);
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => activateTab(btn.dataset.tab));
+      });
+
+      function copyText(text, feedbackEl) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showFeedback(feedbackEl)).catch(() => fallbackCopy(text, feedbackEl));
+        } else {
+          fallbackCopy(text, feedbackEl);
+        }
+      }
+
+      function fallbackCopy(text, feedbackEl) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        showFeedback(feedbackEl);
+      }
+
+      function showFeedback(el) {
+        el.classList.add('is-visible');
+        setTimeout(() => el.classList.remove('is-visible'), 2200);
+      }
+
+      document.getElementById('copySummaryBtn').addEventListener('click', () => {
+        const msg = [
+          'お疲れ様です！『大袈裟ツッコミ系×ベストバイ自動化で月利500万円』の検証結果と改善設計をまとめました。',
+          '',
+          '【大切な修正ポイント】',
+          '1. Amazon・楽天だけでは月1億再生必要で無理→高単価ASP×TikTok Shop（セット）×LINE診断で月800万再生・確定600万（経費100万引いて月利500万）に組み替え',
+          '2. 1アカウント雑多は伸びないので「家電」「ヘアケア」「スキンケア」の3専門chに分割（他社誌の丸写し・薬機法の効能誇張は厳禁）',
+          '3. 無料Google Flowの1日上限突破＆BAN防止のため「冒頭3秒だけFlow大袈裟ツッコミ＋中盤自動図解＋後半2割実物手元＋公開前だけ人間が1日10分チェック」に設計',
+          '',
+          '下の設計書ページに数字表と18ヶ月工程を全部まとめたので確認してください！',
+          window.location.href
+        ].join('\n');
+        copyText(msg, document.getElementById('copyFeedback'));
+      });
+    })();
+  </script>
+</body>
+</html>
