@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>エーシロウ 4本足ダッシュ比較＆裏返りボイス試聴室</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FAF8F5;
+    --surface: #FFFFFF;
+    --ink: #022441;
+    --scrub: #304C6E;
+    --peach: #D97742;
+    --mint: #0E8A6D;
+    --border: #DCE4EE;
+    --muted: #526377;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.65;
+  }
+  header {
+    background: var(--ink);
+    color: #FFFFFF;
+    padding: 24px 18px;
+    border-bottom: 4px solid #E79F77;
+  }
+  .wrap { max-width: 1020px; margin: 0 auto; padding: 0 16px; }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #FDE047;
+    border: 1px solid rgba(253,224,71,0.45);
+    padding: 3px 11px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 4.2vw, 28px); font-weight: 900; line-height: 1.3; }
+  .lead { margin: 0; font-size: 13.5px; color: #D7E3F0; }
+
+  main { padding: 22px 0 56px; }
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-bottom: 22px;
+  }
+  @media (max-width: 760px) {
+    .compare-grid { grid-template-columns: 1fr; }
+  }
+  .card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 20px;
+    padding: 18px;
+    box-shadow: 0 8px 24px rgba(2, 36, 65, 0.05);
+  }
+  .plan-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 900;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .plan-tag.a { background: #ECFDF5; color: #065F46; border: 1px solid #A7F3D0; }
+  .plan-tag.b { background: #FEF3E7; color: #9A3412; border: 1px solid #FDBA74; }
+  h2 { margin: 0 0 6px; font-size: 19px; font-weight: 900; }
+  .desc { margin: 0 0 14px; font-size: 13.5px; color: var(--muted); }
+
+  .stage-box {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 11;
+    border-radius: 16px;
+    background: radial-gradient(circle at 50% 48%, #FFFDF5 0%, #FEF3E7 65%, #FDE6D2 100%);
+    border: 2px solid #022441;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .stage-box svg.runner {
+    width: 76%;
+    height: auto;
+    max-height: 92%;
+    overflow: visible;
+  }
+  .bone-float {
+    position: absolute;
+    right: 12px;
+    top: 18%;
+    width: 56px;
+    height: 36px;
+    pointer-events: none;
+  }
+  .strip-label {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--scrub);
+    margin: 14px 0 8px;
+  }
+  .strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+  .frame-cell {
+    background: #FFFDF7;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 4px;
+    text-align: center;
+  }
+  .frame-cell svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    overflow: visible;
+  }
+  .frame-cap {
+    font-size: 10.5px;
+    font-weight: 800;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .audio-card {
+    background: var(--surface);
+    border: 2px solid var(--ink);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 8px 24px rgba(2, 36, 65, 0.06);
+  }
+  .audio-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    margin-top: 12px;
+  }
+  audio {
+    flex: 1 1 280px;
+    width: 100%;
+    height: 44px;
+  }
+  .speed-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .pill {
+    min-height: 40px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1.5px solid var(--border);
+    background: #FFFFFF;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .pill.active {
+    background: var(--ink);
+    color: #FDE047;
+    border-color: var(--ink);
+  }
+  .back-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 12px;
+    background: var(--scrub);
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 800;
+  }
+  .btn.sub {
+    background: #F3F6FA;
+    color: var(--ink);
+    border: 1.5px solid var(--border);
+  }
+  footer { text-align: center; font-size: 12px; color: var(--muted); padding: 0 16px 36px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <span class="badge">EISHIRO 4-LEGGED DASH A/B COMPARISON</span>
+    <h1>4本足ダッシュ比較＆本人「裏返りワンワン」試聴室</h1>
+    <p class="lead">①4本足フルアニメ疾走（案A）と ②アニメ定番のくるくる渦巻きダッシュ（案B）を動き・コマ送り画像で見比べられます。</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="speed-bar">
+    <button class="pill active" onclick="setMode('normal', this)">通常スピード再生</button>
+    <button class="pill" onclick="setMode('slow', this)">スロー再生（足の動きを確認）</button>
+    <button class="pill" onclick="setMode('pause', this)">一時停止</button>
+  </div>
+
+  <div class="compare-grid">
+    <!-- PLAN A -->
+    <div class="card">
+      <span class="plan-tag a">案A：本物の柴犬スタイル</span>
+      <h2>4本足フルアニメーション疾走</h2>
+      <p class="desc">前足2本・後ろ足2本をそれぞれ犬の駆け足（ギャロップ）でしっかり動かす表現。柴犬らしい躍動感と「急に犬に戻った感」がリアルに伝わります。</p>
+      <div class="stage-box">
+        <div id="live-a" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;"></div>
+        <svg class="bone-float" viewBox="0 0 90 50">
+          <g transform="translate(45,25) rotate(-18)">
+            <circle cx="-24" cy="-8" r="10" fill="#FFFDF7" stroke="#022441" stroke-width="4"/>
+            <circle cx="-24" cy="8" r="10" fill="#FFFDF7" stroke="#022441" stroke-width="4"/>
+            <circle cx="24" cy="-8" r="10" fill="#FFFDF7" stroke="#022441" stroke-width="4"/>
+            <circle cx="24" cy="8" r="10" fill="#FFFDF7" stroke="#022441" stroke-width="4"/>
+            <rect x="-24" y="-9" width="48" height="18" fill="#FFFDF7"/>
+            <line x1="-18" y1="-9" x2="18" y2="-9" stroke="#022441" stroke-width="4"/>
+            <line x1="-18" y1="9" x2="18" y2="9" stroke="#022441" stroke-width="4"/>
+          </g>
+        </svg>
+      </div>
+      <div class="strip-label">コマ送り比較（4フェーズ）</div>
+      <div class="strip" id="strip-a"></div>
+    </div>
+
+    <!-- PLAN B -->
+    <div class="card">
+      <span class="plan-tag b">案B：ギャグマンガ・アニメ定番</span>
+      <h2>4本足×くるくる渦巻き高速ダッシュ</h2>
+      <p class="desc">四つん這いで身を乗り出しつつ、前足・後ろ足が高速でくるくる渦巻き回転するアニメ表現。シュールなギャグオチとの相性が抜群で一目で笑えます。</p>
+      <div class="stage-box">
+        <div id="live-b" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;"></div>
+        <svg class="bone-float" viewBox="0 0 90 50">
+          <g transform="translate(45,25) rotate(-18)">
+            <circle cx="-24" cy="-8" r="10" fill="#FFFDF7" stroke="#022441" stroke-width="4"/>
+            <circle cx="-24" cy="8" r="10" fill="#FFFDF7" stroke="#022441" stroke-width="4"/>
+            <circle cx="24" cy="-8" r="10" fill="#FFFDF7" stroke="#022441" stroke-width="4"/>
+            <circle cx="24" cy="8" r="10" fill="#FFFDF7" stroke="#022441" stroke-width="4"/>
+            <rect x="-24" y="-9" width="48" height="18" fill="#FFFDF7"/>
+            <line x1="-18" y1="-9" x2="18" y2="-9" stroke="#022441" stroke-width="4"/>
+            <line x1="-18" y1="9" x2="18" y2="9" stroke="#022441" stroke-width="4"/>
+          </g>
+        </svg>
+      </div>
+      <div class="strip-label">コマ送り比較（4フェーズ）</div>
+      <div class="strip" id="strip-b"></div>
+    </div>
+  </div>
+
+  <div class="audio-card">
+    <span class="plan-tag a" style="background:#EFF6FF;color:#1E3A8A;border-color:#BFDBFE;">新ボイス試聴（本人声の裏返り）</span>
+    <h2>ラストオチ音声：渋い本人声→高くなって裏返る「うわっ、ワンッ！ワンワンッ！」</h2>
+    <p class="desc" style="margin-bottom:0;">可愛い別声ではなく、エーシロウ本人の渋い中年ボイスのまま焦って声が裏返る新テイクをオチ全体（決め台詞→骨投げ→裏返りワンワン→ヒソヒソ）で聴き比べられます。</p>
+    <div class="audio-row">
+      <audio controls preload="metadata" src="eishiro_scene08_crack_preview.mp3?v=1"></audio>
+    </div>
+  </div>
+
+  <div class="back-links">
+    <a class="btn" href="reel.html?v=8">現在の紹介リール試写室へ戻る</a>
+    <a class="btn sub" href="./?v=eishiro2">公式設定＆6大オチ設計書を見る</a>
+  </div>
+</main>
+
+<footer>AC Chiropractic Nakameguro — Private A/B Comparison Room (noindex)</footer>
+
+<script>
+const SVG_A = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 500 500\" width=\"500\" height=\"500\" overflow=\"visible\">\n    <!-- Dynamic floor shadow beneath galloping Shiba -->\n    <ellipse class=\"dash-shadow\" cx=\"242\" cy=\"436\" rx=\"122\" ry=\"16\" fill=\"#D2DFEC\" opacity=\"0.78\"/>\n\n    <!-- Comic speedlines & trailing dust puffs behind hind paws -->\n    <g class=\"dash-fx\">\n      <circle cx=\"86\" cy=\"410\" r=\"20\" fill=\"#FFFFFF\" stroke=\"#022441\" stroke-width=\"4.5\" opacity=\"0.90\"/>\n      <circle cx=\"56\" cy=\"422\" r=\"14\" fill=\"#FFFFFF\" stroke=\"#022441\" stroke-width=\"4.0\" opacity=\"0.78\"/>\n      <line x1=\"22\" y1=\"210\" x2=\"102\" y2=\"210\" stroke=\"#F59E0B\" stroke-width=\"6.5\" stroke-linecap=\"round\"/>\n      <line x1=\"8\" y1=\"264\" x2=\"88\" y2=\"264\" stroke=\"#E79F77\" stroke-width=\"5.5\" stroke-linecap=\"round\"/>\n      <line x1=\"34\" y1=\"322\" x2=\"108\" y2=\"322\" stroke=\"#F59E0B\" stroke-width=\"5.0\" stroke-linecap=\"round\"/>\n    </g>\n\n    <g class=\"dash-whole\">\n      <!-- FAR HIND LEG (pivoted at hip 170, 336) -->\n      <g class=\"leg-bl\">\n        <path d=\"M 152 332 L 188 332 L 182 396 L 154 396 Z\"\n              fill=\"#213854\" stroke=\"#022441\" stroke-width=\"11.2\" stroke-linejoin=\"round\"/>\n        <path d=\"M 150 402 C 150 384 196 384 196 402 C 196 412 184 414 172 414 C 158 414 150 412 150 402 Z\"\n              fill=\"#FFFFFF\" stroke=\"#022441\" stroke-width=\"11.2\" stroke-linejoin=\"round\"/>\n      </g>\n\n      <!-- FAR FRONT LEG (pivoted at shoulder 298, 326) -->\n      <g class=\"leg-fl\">\n        <path d=\"M 282 320 L 316 320 L 314 382 L 284 382 Z\"\n              fill=\"#213854\" stroke=\"#022441\" stroke-width=\"11.2\" stroke-linejoin=\"round\"/>\n        <path d=\"M 304 324 L 304 378\" stroke=\"#A9C4DF\" stroke-width=\"5.2\" stroke-linecap=\"round\"/>\n        <path d=\"M 282 390 C 282 372 328 372 328 390 C 328 400 316 402 304 402 C 290 402 282 400 282 390 Z\"\n              fill=\"#FFFFFF\" stroke=\"#022441\" stroke-width=\"11.2\" stroke-linejoin=\"round\"/>\n      </g>\n\n      \n    <!-- Curled fluffy white Shiba tail wagging happily at rear hip -->\n    <g class=\"dash-tail\">\n      <path d=\"M 142 308 C 102 304 82 274 96 246 C 110 218 148 220 162 246 C 172 264 162 296 142 308 Z\"\n            fill=\"#FFFFFF\" stroke=\"#022441\" stroke-width=\"11.2\" stroke-linejoin=\"round\"/>\n      <path d=\"M 152 248 C 136 246 118 254 118 270 C 118 282 132 288 140 280\"\n            fill=\"none\" stroke=\"#022441\" stroke-width=\"7.2\" stroke-linecap=\"round\"/>\n    </g>\n\n    <!-- Plump horizontal navy AC scrub body (chest right -> plump belly -> hip left) -->\n    <g class=\"dash-torso\">\n      <path d=\"M 148 268\n               C 192 252 268 248 318 258\n               C 338 282 342 324 320 348\n               C 276 374 198 374 152 348\n               C 132 332 130 286 148 268 Z\"\n            fill=\"#304C6E\" stroke=\"#022441\" stroke-width=\"11.2\" stroke-linejoin=\"round\"/>\n      <!-- Soft plump belly creases & side pocket -->\n      <path d=\"M 218 344 Q 238 352 258 344\" fill=\"none\" stroke=\"#213854\" stroke-width=\"5.2\" stroke-linecap=\"round\"/>\n      <path d=\"M 184 326 Q 204 334 220 326\" fill=\"none\" stroke=\"#022441\" stroke-width=\"7.2\" stroke-linecap=\"round\"/>\n      <!-- Sleek white AC scrub chest mark clearly visible on flank -->\n      <text x=\"252\" y=\"316\" text-anchor=\"middle\" transform=\"rotate(-8 252 316)\"\n            font-family=\"'Inter', 'Helvetica Neue', Arial, sans-serif\"\n            font-weight=\"700\" font-size=\"34\" letter-spacing=\"1.0\" fill=\"#FFFFFF\">AC</text>\n      <!-- Welded anatomical scrub collar + white fur neck bridge rising deep into skull (0.00px gap!) -->\n      <path d=\"M 284 252 L 344 248 L 340 296 L 288 294 Z\" fill=\"#304C6E\"/>\n      <path d=\"M 294 244 L 348 240 L 352 276 L 302 278 Z\" fill=\"#FFFFFF\"/>\n      <!-- Crisp V-collar lapel detail -->\n      <path d=\"M 294 256 L 326 286\" fill=\"none\" stroke=\"#022441\" stroke-width=\"8.2\" stroke-linecap=\"round\"/>\n    </g>\n\n      <!-- NEAR HIND LEG (pivoted at hip 182, 340) -->\n      <g class=\"leg-br\">\n        <path d=\"M 164 334 L 202 334 L 196 402 L 166 402 Z\"\n              fill=\"#304C6E\" stroke=\"#022441\" stroke-width=\"11.2\" stroke-linejoin=\"round\"/>\n        <path d=\"M 162 410 C 162 392 212 392 212 410 C 212 420 200 422 186 422 C 172 422 162 420 162 410 Z\"\n              fill=\"#FFFFFF\" stroke=\"#022441\" stroke-width=\"11.2\" stroke-linejoin=\"round\"/>\n        <line x1=\"195\" y1=\"408\" x2=\"195\" y2=\"418\" stroke=\"#022441\" stroke-width=\"4.4\" stroke-linecap=\"round\"/>\n      </g>\n\n      <!-- NEAR FRONT LEG (pivoted at shoulder 306, 326) -->\n      <g class=\"leg-fr\">\n        <path d=\"M 288 320 L 324 320 L 322 388 L 290 388 Z\"\n              fill=\"#304C6E\" stroke=\"#022441\" stroke-width=\"11.2\" stroke-linejoin=\"round\"/>\n        <path d=\"M 310 324 L 310 382\" stroke=\"#A9C4DF\" stroke-width=\"5.8\" stroke-linecap=\"round\"/>\n        <path d=\"M 288 396 C 288 378 338 378 338 396 C 338 406 326 408 312 408 C 298 408 288 406 288 396 Z\"\n              fill=\"#FFFFFF\" stroke=\"#022441\" stroke-width=\"11.2\" stroke-linejoin=\"round\"/>\n        <line x1=\"321\" y1=\"394\" x2=\"321\" y2=\"404\" stroke=\"#022441\" stroke-width=\"4.4\" stroke-linecap=\"round\"/>\n      </g>\n\n      \n    <g class=\"dash-head\">\n      <!-- Far ear (swept slightly back in excited sprint) -->\n      <path d=\"M 318 144 C 314 118 324 102 338 106 C 350 110 356 130 350 152 Z\"\n            fill=\"#FFFFFF\" stroke=\"#022441\" stroke-width=\"11.2\" stroke-linejoin=\"round\"/>\n      <!-- Main rounded Shiba head (side profile leaning eagerly forward-right) -->\n      <path d=\"M 332 138\n               C 284 138 254 170 256 218\n               C 258 262 294 286 344 284\n               C 380 282 408 266 420 245\n               C 429 238 434 228 432 217\n               C 430 206 421 199 409 197\n               C 404 158 376 138 332 138 Z\"\n            fill=\"#FFFFFF\" stroke=\"#022441\" stroke-width=\"11.2\" stroke-linejoin=\"round\"/>\n      <!-- Near ear swept eagerly back by wind -->\n      <path d=\"M 284 178 C 266 142 268 106 284 104 C 302 102 320 128 326 164 C 312 178 296 182 284 178 Z\"\n            fill=\"#FFFFFF\" stroke=\"none\"/>\n      <path d=\"M 284 178 C 266 142 268 106 284 104 C 302 102 320 128 326 164\"\n            fill=\"none\" stroke=\"#022441\" stroke-width=\"11.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n      <path d=\"M 287 123 C 296 124 310 144 312 160 C 313 168 299 172 292 168 C 287 165 282 136 287 123 Z\"\n            fill=\"#E79F77\"/>\n      <!-- Lifted excited eyebrow -->\n      <ellipse cx=\"372\" cy=\"176\" rx=\"8.5\" ry=\"4.8\" transform=\"rotate(-14 372 176)\" fill=\"#304D77\"/>\n      <!-- Bright sparkling chasing eye fixed on the flying bone -->\n      <g class=\"mascot-eye\">\n        <ellipse cx=\"380\" cy=\"204\" rx=\"11.2\" ry=\"12.6\" fill=\"#022441\"/>\n        <circle cx=\"383.5\" cy=\"199.5\" r=\"4.4\" fill=\"#FFFFFF\"/>\n        <circle cx=\"376.5\" cy=\"208.5\" r=\"2.2\" fill=\"#FFFFFF\"/>\n      </g>\n      <!-- Excited happy panting / barking dog mouth with cute flapping pink tongue! -->\n      <path d=\"M 418 238 C 412 266 388 266 386 242 C 397 245 410 244 418 238 Z\"\n            fill=\"#752D3B\" stroke=\"#022441\" stroke-width=\"6.4\" stroke-linejoin=\"round\"/>\n      <path d=\"M 392 255 C 400 247 415 251 418 262 C 412 271 395 268 392 255 Z\"\n            fill=\"#F39C8E\" stroke=\"#022441\" stroke-width=\"4.2\" stroke-linejoin=\"round\"/>\n      <path d=\"M 422 236 C 414 246 396 246 385 239\" fill=\"none\" stroke=\"#022441\" stroke-width=\"6.8\" stroke-linecap=\"round\"/>\n      <!-- Shiny Shiba nose -->\n      <path d=\"M 418 205 C 428 205 434 211 433 218 C 432 224 425 227 419 225 C 413 223 412 205 418 205 Z\"\n            fill=\"#022441\"/>\n      <!-- Cute subtle flustered cheek blush -->\n      <ellipse cx=\"364\" cy=\"236\" rx=\"14\" ry=\"8\" fill=\"#FF8C94\" opacity=\"0.55\"/>\n    </g>\n    </g></svg>";
+const SVG_B = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 500 500\" width=\"500\" height=\"500\" overflow=\"visible\">\n    <!-- Stretched speed floor shadow -->\n    <ellipse class=\"dash-shadow\" cx=\"242\" cy=\"436\" rx=\"134\" ry=\"15\" fill=\"#D2DFEC\" opacity=\"0.78\"/>\n\n    <!-- Energetic cartoon comic speedlines & billowing dust puffs! -->\n    <g class=\"dash-fx\">\n      <circle cx=\"72\" cy=\"404\" r=\"26\" fill=\"#FFFFFF\" stroke=\"#022441\" stroke-width=\"4.8\" opacity=\"0.94\"/>\n      <circle cx=\"40\" cy=\"418\" r=\"18\" fill=\"#FFFFFF\" stroke=\"#022441\" stroke-width=\"4.2\" opacity=\"0.84\"/>\n      <circle cx=\"102\" cy=\"418\" r=\"15\" fill=\"#FFFDF7\" stroke=\"#022441\" stroke-width=\"3.8\" opacity=\"0.82\"/>\n      <line x1=\"14\" y1=\"196\" x2=\"108\" y2=\"196\" stroke=\"#F59E0B\" stroke-width=\"7.0\" stroke-linecap=\"round\"/>\n      <line x1=\"4\" y1=\"252\" x2=\"94\" y2=\"252\" stroke=\"#E79F77\" stroke-width=\"6.0\" stroke-linecap=\"round\"/>\n      <line x1=\"26\" y1=\"308\" x2=\"112\" y2=\"308\" stroke=\"#F59E0B\" stroke-width=\"5.5\" stroke-linecap=\"round\"/>\n      <line x1=\"12\" y1=\"360\" x2=\"86\" y2=\"360\" stroke=\"#38BDF8\" stroke-width=\"5.0\" stroke-linecap=\"round\" opacity=\"0.7\"/>\n    </g>\n\n    <g class=\"dash-whole\">\n      <!-- Short navy scrub sleeve/pant stubs bridging torso cleanly into the twin spinning foot-wheels -->\n      <path d=\"M 156 330 L 204 330 L 198 370 L 160 370 Z\" fill=\"#304C6E\" stroke=\"#022441\" stroke-width=\"11.2\" stroke-linejoin=\"round\"/>\n      <path d=\"M 284 322 L 328 322 L 324 364 L 288 364 Z\" fill=\"#304C6E\" stroke=\"#022441\" stroke-width=\"11.2\" stroke-linejoin=\"round\"/>\n\n      <!-- Twin Spinning Anime Swirl-Blur Wheels (Rear Paws & Front Paws!) -->\n      \n        <g class=\"swirl-back\" transform=\"translate(178,388)\">\n          <!-- Warm comic motion-blur wheel base -->\n          <ellipse cx=\"0\" cy=\"0\" rx=\"52\" ry=\"39\" fill=\"#FFFDF7\" fill-opacity=\"0.92\"\n                   stroke=\"#022441\" stroke-width=\"7.5\" stroke-dasharray=\"48 16 32 14\"/>\n          <!-- Inner spinning scrub & ice-blue speed rings -->\n          <ellipse cx=\"0\" cy=\"0\" rx=\"40\" ry=\"29\" fill=\"none\"\n                   stroke=\"#304C6E\" stroke-width=\"6.5\" stroke-dasharray=\"34 18 24 14\" opacity=\"0.72\"/>\n          <ellipse cx=\"0\" cy=\"0\" rx=\"30\" ry=\"21\" fill=\"none\"\n                   stroke=\"#A9C4DF\" stroke-width=\"5.5\" stroke-dasharray=\"24 14\" opacity=\"0.88\"/>\n          <!-- Classic anime spiral core (うずまき!) -->\n          <path d=\"M 0 0 C 10 -10, 22 4, 10 16 C -6 28, -28 12, -20 -10 C -12 -30, 22 -32, 34 -10\"\n                fill=\"none\" stroke=\"#022441\" stroke-width=\"6.2\" stroke-linecap=\"round\"/>\n          <!-- Golden high-speed comic flash arcs -->\n          <path d=\"M -58 6 A 58 43 0 0 1 -10 -43\" fill=\"none\" stroke=\"#F59E0B\" stroke-width=\"5.0\" stroke-linecap=\"round\" opacity=\"0.85\"/>\n          <path d=\"M 12 43 A 58 43 0 0 1 58 -4\" fill=\"none\" stroke=\"#E79F77\" stroke-width=\"4.8\" stroke-linecap=\"round\" opacity=\"0.85\"/>\n          <!-- Flashing white chibi paw silhouettes peeking on opposite rim sides! -->\n          <ellipse cx=\"46\" cy=\"-10\" rx=\"16\" ry=\"11\" transform=\"rotate(-18 46 -10)\"\n                   fill=\"#FFFFFF\" stroke=\"#022441\" stroke-width=\"6.0\"/>\n          <ellipse cx=\"-46\" cy=\"12\" rx=\"16\" ry=\"11\" transform=\"rotate(-18 -46 12)\"\n                   fill=\"#FFFFFF\" stroke=\"#022441\" stroke-width=\"6.0\"/>\n        </g>\n      \n        <g class=\"swirl-front\" transform=\"translate(308,382)\">\n          <!-- Warm comic motion-blur wheel base -->\n          <ellipse cx=\"0\" cy=\"0\" rx=\"52\" ry=\"39\" fill=\"#FFFDF7\" fill-opacity=\"0.92\"\n                   stroke=\"#022441\" stroke-width=\"7.5\" stroke-dasharray=\"48 16 32 14\"/>\n          <!-- Inner spinning scrub & ice-blue speed rings -->\n          <ellipse cx=\"0\" cy=\"0\" rx=\"40\" ry=\"29\" fill=\"none\"\n                   stroke=\"#304C6E\" stroke-width=\"6.5\" stroke-dasharray=\"34 18 24 14\" opacity=\"0.72\"/>\n          <ellipse cx=\"0\" cy=\"0\" rx=\"30\" ry=\"21\" fill=\"none\"\n                   stroke=\"#A9C4DF\" stroke-width=\"5.5\" stroke-dasharray=\"24 14\" opacity=\"0.88\"/>\n          <!-- Classic anime spiral core (うずまき!) -->\n          <path d=\"M 0 0 C 10 -10, 22 4, 10 16 C -6 28, -28 12, -20 -10 C -12 -30, 22 -32, 34 -10\"\n                fill=\"none\" stroke=\"#022441\" stroke-width=\"6.2\" stroke-linecap=\"round\"/>\n          <!-- Golden high-speed comic flash arcs -->\n          <path d=\"M -58 6 A 58 43 0 0 1 -10 -43\" fill=\"none\" stroke=\"#F59E0B\" stroke-width=\"5.0\" stroke-linecap=\"round\" opacity=\"0.85\"/>\n          <path d=\"M 12 43 A 58 43 0 0 1 58 -4\" fill=\"none\" stroke=\"#E79F77\" stroke-width=\"4.8\" stroke-linecap=\"round\" opacity=\"0.85\"/>\n          <!-- Flashing white chibi paw silhouettes peeking on opposite rim sides! -->\n          <ellipse cx=\"46\" cy=\"-10\" rx=\"16\" ry=\"11\" transform=\"rotate(-18 46 -10)\"\n                   fill=\"#FFFFFF\" stroke=\"#022441\" stroke-width=\"6.0\"/>\n          <ellipse cx=\"-46\" cy=\"12\" rx=\"16\" ry=\"11\" transform=\"rotate(-18 -46 12)\"\n                   fill=\"#FFFFFF\" stroke=\"#022441\" stroke-width=\"6.0\"/>\n        </g>\n\n      \n    <!-- Curled fluffy white Shiba tail wagging happily at rear hip -->\n    <g class=\"dash-tail\">\n      <path d=\"M 142 308 C 102 304 82 274 96 246 C 110 218 148 220 162 246 C 172 264 162 296 142 308 Z\"\n            fill=\"#FFFFFF\" stroke=\"#022441\" stroke-width=\"11.2\" stroke-linejoin=\"round\"/>\n      <path d=\"M 152 248 C 136 246 118 254 118 270 C 118 282 132 288 140 280\"\n            fill=\"none\" stroke=\"#022441\" stroke-width=\"7.2\" stroke-linecap=\"round\"/>\n    </g>\n\n    <!-- Plump horizontal navy AC scrub body (chest right -> plump belly -> hip left) -->\n    <g class=\"dash-torso\">\n      <path d=\"M 148 268\n               C 192 252 268 248 318 258\n               C 338 282 342 324 320 348\n               C 276 374 198 374 152 348\n               C 132 332 130 286 148 268 Z\"\n            fill=\"#304C6E\" stroke=\"#022441\" stroke-width=\"11.2\" stroke-linejoin=\"round\"/>\n      <!-- Soft plump belly creases & side pocket -->\n      <path d=\"M 218 344 Q 238 352 258 344\" fill=\"none\" stroke=\"#213854\" stroke-width=\"5.2\" stroke-linecap=\"round\"/>\n      <path d=\"M 184 326 Q 204 334 220 326\" fill=\"none\" stroke=\"#022441\" stroke-width=\"7.2\" stroke-linecap=\"round\"/>\n      <!-- Sleek white AC scrub chest mark clearly visible on flank -->\n      <text x=\"252\" y=\"316\" text-anchor=\"middle\" transform=\"rotate(-8 252 316)\"\n            font-family=\"'Inter', 'Helvetica Neue', Arial, sans-serif\"\n            font-weight=\"700\" font-size=\"34\" letter-spacing=\"1.0\" fill=\"#FFFFFF\">AC</text>\n      <!-- Welded anatomical scrub collar + white fur neck bridge rising deep into skull (0.00px gap!) -->\n      <path d=\"M 284 252 L 344 248 L 340 296 L 288 294 Z\" fill=\"#304C6E\"/>\n      <path d=\"M 294 244 L 348 240 L 352 276 L 302 278 Z\" fill=\"#FFFFFF\"/>\n      <!-- Crisp V-collar lapel detail -->\n      <path d=\"M 294 256 L 326 286\" fill=\"none\" stroke=\"#022441\" stroke-width=\"8.2\" stroke-linecap=\"round\"/>\n    </g>\n      \n    <g class=\"dash-head\">\n      <!-- Far ear (swept slightly back in excited sprint) -->\n      <path d=\"M 318 144 C 314 118 324 102 338 106 C 350 110 356 130 350 152 Z\"\n            fill=\"#FFFFFF\" stroke=\"#022441\" stroke-width=\"11.2\" stroke-linejoin=\"round\"/>\n      <!-- Main rounded Shiba head (side profile leaning eagerly forward-right) -->\n      <path d=\"M 332 138\n               C 284 138 254 170 256 218\n               C 258 262 294 286 344 284\n               C 380 282 408 266 420 245\n               C 429 238 434 228 432 217\n               C 430 206 421 199 409 197\n               C 404 158 376 138 332 138 Z\"\n            fill=\"#FFFFFF\" stroke=\"#022441\" stroke-width=\"11.2\" stroke-linejoin=\"round\"/>\n      <!-- Near ear swept eagerly back by wind -->\n      <path d=\"M 284 178 C 266 142 268 106 284 104 C 302 102 320 128 326 164 C 312 178 296 182 284 178 Z\"\n            fill=\"#FFFFFF\" stroke=\"none\"/>\n      <path d=\"M 284 178 C 266 142 268 106 284 104 C 302 102 320 128 326 164\"\n            fill=\"none\" stroke=\"#022441\" stroke-width=\"11.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n      <path d=\"M 287 123 C 296 124 310 144 312 160 C 313 168 299 172 292 168 C 287 165 282 136 287 123 Z\"\n            fill=\"#E79F77\"/>\n      <!-- Lifted excited eyebrow -->\n      <ellipse cx=\"372\" cy=\"176\" rx=\"8.5\" ry=\"4.8\" transform=\"rotate(-14 372 176)\" fill=\"#304D77\"/>\n      <!-- Bright sparkling chasing eye fixed on the flying bone -->\n      <g class=\"mascot-eye\">\n        <ellipse cx=\"380\" cy=\"204\" rx=\"11.2\" ry=\"12.6\" fill=\"#022441\"/>\n        <circle cx=\"383.5\" cy=\"199.5\" r=\"4.4\" fill=\"#FFFFFF\"/>\n        <circle cx=\"376.5\" cy=\"208.5\" r=\"2.2\" fill=\"#FFFFFF\"/>\n      </g>\n      <!-- Excited happy panting / barking dog mouth with cute flapping pink tongue! -->\n      <path d=\"M 418 238 C 412 266 388 266 386 242 C 397 245 410 244 418 238 Z\"\n            fill=\"#752D3B\" stroke=\"#022441\" stroke-width=\"6.4\" stroke-linejoin=\"round\"/>\n      <path d=\"M 392 255 C 400 247 415 251 418 262 C 412 271 395 268 392 255 Z\"\n            fill=\"#F39C8E\" stroke=\"#022441\" stroke-width=\"4.2\" stroke-linejoin=\"round\"/>\n      <path d=\"M 422 236 C 414 246 396 246 385 239\" fill=\"none\" stroke=\"#022441\" stroke-width=\"6.8\" stroke-linecap=\"round\"/>\n      <!-- Shiny Shiba nose -->\n      <path d=\"M 418 205 C 428 205 434 211 433 218 C 432 224 425 227 419 225 C 413 223 412 205 418 205 Z\"\n            fill=\"#022441\"/>\n      <!-- Cute subtle flustered cheek blush -->\n      <ellipse cx=\"364\" cy=\"236\" rx=\"14\" ry=\"8\" fill=\"#FF8C94\" opacity=\"0.55\"/>\n    </g>\n    </g></svg>";
+
+function applyPlanAFrame(root, phase) {
+  // True 4-beat canine rotary gallop physics!
+  const s = Math.sin(phase);
+  const c = Math.cos(phase);
+  const whole = root.querySelector('.dash-whole');
+  const shadow = root.querySelector('.dash-shadow');
+  const tail = root.querySelector('.dash-tail');
+  const head = root.querySelector('.dash-head');
+  const legFR = root.querySelector('.leg-fr');
+  const legFL = root.querySelector('.leg-fl');
+  const legBR = root.querySelector('.leg-br');
+  const legBL = root.querySelector('.leg-bl');
+
+  const bounceY = -Math.max(0, s) * 18 + Math.max(0, -s) * 5;
+  const pitch = c * 5.2;
+  if (whole) whole.setAttribute('transform', `translate(0,${bounceY.toFixed(1)}) rotate(${pitch.toFixed(1)} 242 320)`);
+  if (shadow) {
+    const rx = 122 + s * 14;
+    shadow.setAttribute('rx', rx.toFixed(1));
+  }
+  // Articulated 4 paws (front & back stretch out wide when s > 0, tuck neatly under plump tummy when s < 0!)
+  const angFR = -Math.sin(phase + 0.15) * 44;
+  const angFL = -Math.sin(phase - 0.55) * 40;
+  const angBR = Math.sin(phase + 0.35) * 46;
+  const angBL = Math.sin(phase - 0.35) * 42;
+  if (legFR) legFR.setAttribute('transform', `rotate(${angFR.toFixed(1)} 306 326)`);
+  if (legFL) legFL.setAttribute('transform', `rotate(${angFL.toFixed(1)} 298 326)`);
+  if (legBR) legBR.setAttribute('transform', `rotate(${angBR.toFixed(1)} 182 340)`);
+  if (legBL) legBL.setAttribute('transform', `rotate(${angBL.toFixed(1)} 170 336)`);
+  if (tail) tail.setAttribute('transform', `rotate(${(Math.sin(phase*2)*16).toFixed(1)} 142 296)`);
+  if (head) head.setAttribute('transform', `rotate(${(-c * 3.5).toFixed(1)} 316 256)`);
+}
+
+function applyPlanBFrame(root, phase) {
+  // Classic anime spinning swirl-blur feet ('くるくる渦巻きダッシュ')!
+  const deg = (phase * 180 / Math.PI) * 2.4;
+  const whole = root.querySelector('.dash-whole');
+  const swF = root.querySelector('.swirl-front');
+  const swB = root.querySelector('.swirl-back');
+  const tail = root.querySelector('.dash-tail');
+  const head = root.querySelector('.dash-head');
+  const fx = root.querySelector('.dash-fx');
+
+  const bounceY = -Math.abs(Math.sin(phase * 1.6)) * 12;
+  const lean = -3.0 + Math.sin(phase * 2.0) * 2.2;
+  if (whole) whole.setAttribute('transform', `translate(0,${bounceY.toFixed(1)}) rotate(${lean.toFixed(1)} 242 325)`);
+  if (swF) swF.setAttribute('transform', `translate(308,382) rotate(${deg.toFixed(1)}) scale(1.03,0.96)`);
+  if (swB) swB.setAttribute('transform', `translate(178,388) rotate(${(deg + 95).toFixed(1)}) scale(1.03,0.96)`);
+  if (tail) tail.setAttribute('transform', `rotate(${(Math.sin(phase*3.2)*20).toFixed(1)} 142 296)`);
+  if (head) head.setAttribute('transform', `rotate(${(Math.sin(phase*2.2)*2.8).toFixed(1)} 316 256)`);
+  if (fx) fx.setAttribute('transform', `translate(${(Math.sin(phase*4)*8).toFixed(1)},0)`);
+}
+
+// Mount live interactive stages
+const liveA = document.getElementById('live-a');
+const liveB = document.getElementById('live-b');
+liveA.innerHTML = SVG_A;
+liveB.innerHTML = SVG_B;
+liveA.querySelector('svg').classList.add('runner');
+liveB.querySelector('svg').classList.add('runner');
+
+// Mount static 4-frame sequence comparison strips
+const labelsA = ['① 大きく伸ばす', '② 空中ジャンプ', '③ ぎゅっと縮む', '④ 地面を蹴る'];
+const labelsB = ['① 高速回転0°', '② 渦巻き90°', '③ 渦巻き180°', '④ 渦巻き270°'];
+const stripA = document.getElementById('strip-a');
+const stripB = document.getElementById('strip-b');
+[0.6, 1.8, 3.8, 5.2].forEach((ph, i) => {
+  const ca = document.createElement('div');
+  ca.className = 'frame-cell';
+  ca.innerHTML = SVG_A + `<div class="frame-cap">${labelsA[i]}</div>`;
+  applyPlanAFrame(ca, ph);
+  stripA.appendChild(ca);
+
+  const cb = document.createElement('div');
+  cb.className = 'frame-cell';
+  cb.innerHTML = SVG_B + `<div class="frame-cap">${labelsB[i]}</div>`;
+  applyPlanBFrame(cb, ph);
+  stripB.appendChild(cb);
+});
+
+// Smooth animation loop with speed toggle
+let mode = 'normal';
+let simPhase = 0.6;
+let lastTs = performance.now();
+
+function setMode(m, btn) {
+  mode = m;
+  document.querySelectorAll('.speed-bar .pill').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+}
+
+function tick(now) {
+  const dt = Math.min(0.05, (now - lastTs) / 1000);
+  lastTs = now;
+  const speed = (mode === 'normal') ? 13.5 : (mode === 'slow' ? 3.8 : 0.0);
+  simPhase += dt * speed;
+  applyPlanAFrame(liveA, simPhase);
+  applyPlanBFrame(liveB, simPhase);
+  // Subtle bone bobbing
+  document.querySelectorAll('.bone-float').forEach(el => {
+    const dy = Math.sin(simPhase * 0.7) * 7;
+    const rot = Math.sin(simPhase * 0.5) * 12;
+    el.style.transform = `translateY(${dy.toFixed(1)}px) rotate(${rot.toFixed(1)}deg)`;
+  });
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>
