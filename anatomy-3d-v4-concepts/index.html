@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Rooton 3D図鑑｜筋膜4デザイン案 × 写真級3D再設計プラン</title>
+  <style>
+    :root {
+      --bg: #F6F3EC;
+      --card: #FFFFFF;
+      --sub: #EFEAE0;
+      --ink: #18221D;
+      --muted: #526059;
+      --green: #1B3B2B;
+      --gold: #B88E3E;
+      --gold-ink: #7F5F20;
+      --red: #B8432E;
+      --blue: #3B648C;
+      --border: rgba(27, 59, 43, 0.13);
+      --serif: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+      --sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+    header {
+      text-align: center;
+      padding: 12px 4px 24px;
+    }
+    .eyebrow {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(184, 142, 62, 0.14);
+      color: var(--gold-ink);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-family: var(--serif);
+      font-size: clamp(22px, 5.8vw, 32px);
+      font-weight: 600;
+      line-height: 1.35;
+      letter-spacing: 0.02em;
+    }
+    .lead {
+      margin: 0 auto;
+      max-width: 660px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .sec-title {
+      margin: 34px 0 12px;
+      font-family: var(--serif);
+      font-size: clamp(18px, 4.8vw, 23px);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .sec-title::before {
+      content: "";
+      width: 4px;
+      height: 22px;
+      border-radius: 99px;
+      background: var(--gold);
+      flex: 0 0 auto;
+    }
+    .sec-sub {
+      margin: 0 0 16px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 6px 24px rgba(24, 34, 29, 0.06);
+      display: flex;
+      flex-direction: column;
+    }
+    .card.is-rec {
+      border-color: rgba(184, 142, 62, 0.58);
+      box-shadow: 0 10px 30px rgba(184, 142, 62, 0.14);
+    }
+    .card-img-btn {
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: #ECE7DC;
+      cursor: zoom-in;
+      overflow: hidden;
+    }
+    .card-img-btn img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 9 / 16;
+      object-fit: cover;
+      transition: transform 0.28s ease;
+    }
+    .card-img-btn:hover img { transform: scale(1.015); }
+    .zoom-hint {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(24, 34, 29, 0.72);
+      color: #FAF8F5;
+      font-size: 11px;
+      font-weight: 700;
+      backdrop-filter: blur(6px);
+    }
+    .card-body {
+      padding: 16px 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .badge-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--sub);
+      color: var(--ink);
+    }
+    .badge.is-gold {
+      background: var(--green);
+      color: #FAF8F5;
+    }
+    .card h3 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.38;
+    }
+    .card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .tag-list {
+      margin: 4px 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12.5px;
+      color: var(--ink);
+    }
+    .tag-list li {
+      padding-left: 14px;
+      position: relative;
+    }
+    .tag-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 18px;
+      box-shadow: 0 6px 24px rgba(24, 34, 29, 0.05);
+      margin-bottom: 16px;
+    }
+    .panel.is-highlight {
+      background: linear-gradient(180deg, #FFFFFF 0%, #FAF6EE 100%);
+      border-color: rgba(184, 142, 62, 0.55);
+    }
+    .panel h3 {
+      margin: 0 0 10px;
+      font-family: var(--serif);
+      font-size: 16.5px;
+      font-weight: 600;
+    }
+    .panel p {
+      margin: 0 0 10px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .panel p:last-child { margin-bottom: 0; }
+    .cause-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .cause-box {
+      background: var(--sub);
+      border-radius: 14px;
+      padding: 12px 13px;
+    }
+    .cause-box strong {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 4px;
+      color: var(--ink);
+    }
+    .cause-box span {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin-top: 8px;
+    }
+    table {
+      width: 100%;
+      min-width: 620px;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+    th, td {
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--sub);
+      font-weight: 700;
+      color: var(--ink);
+    }
+    tr.is-best td {
+      background: rgba(184, 142, 62, 0.08);
+    }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .step-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+    }
+    .step-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold-ink);
+      letter-spacing: 0.05em;
+    }
+    .step-box strong {
+      display: block;
+      font-family: var(--serif);
+      font-size: 15px;
+      margin: 3px 0 6px;
+    }
+    .step-box p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .decision-box {
+      background: var(--green);
+      color: #FAF8F5;
+      border-radius: 20px;
+      padding: 20px 18px;
+      margin-top: 22px;
+    }
+    .decision-box h3 {
+      margin: 0 0 10px;
+      font-family: var(--serif);
+      font-size: 18px;
+      color: #FAF8F5;
+    }
+    .decision-item {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+    .decision-item strong {
+      display: block;
+      font-size: 14px;
+      color: #EBD29B;
+      margin-bottom: 4px;
+    }
+    .decision-item p {
+      margin: 0;
+      font-size: 13px;
+      color: rgba(250, 248, 245, 0.92);
+    }
+    .live-link-bar {
+      margin-top: 18px;
+      text-align: center;
+    }
+    .live-link-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 22px;
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--green);
+      border: 1.5px solid var(--green);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(14, 20, 17, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      cursor: zoom-out;
+    }
+    .lightbox.is-open { display: flex; }
+    .lightbox img {
+      max-width: 100%;
+      max-height: 92dvh;
+      border-radius: 14px;
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="eyebrow">ROOTON 3D ANATOMY · NEXT-GEN CONCEPT</span>
+      <h1>筋膜4デザイン案 × 写真級3Dの再設計プラン</h1>
+      <p class="lead">
+        「筋膜が薄くて見えにくい」「写真のようなリアルな筋肉の絵柄にならない」という課題を根本から見直しました。まずは4つの筋膜デザイン案を見比べていただき、あわせて写真級3Dを0から作る本当の仕組みをご提案します。
+      </p>
+    </header>
+
+    <h2 class="sec-title">1. 筋膜（ファシア）× 筋肉の4デザイン案</h2>
+    <p class="sec-sub">画像をタップすると全画面で拡大できます。筋肉と筋膜が重なったときの見え方の違いを見比べてみてください。</p>
+
+    <div class="grid">
+      <article class="card is-rec">
+        <button type="button" class="card-img-btn" data-zoom="./img/concept_a.jpg" aria-label="案Aを拡大表示">
+          <img src="./img/concept_a.jpg" alt="案A 真珠シルク膜と重なり濃化デザイン" loading="eager">
+          <span class="zoom-hint">タップで拡大</span>
+        </button>
+        <div class="card-body">
+          <div class="badge-row">
+            <span class="badge is-gold">案A・バランス最有力</span>
+            <span class="badge">真珠シルク膜</span>
+          </div>
+          <h3>真珠シルク膜 × 重なり濃化</h3>
+          <p>鎖骨や肩を包む透明感のある真珠白のシルク膜。下の筋肉の筋目をくっきり見せつつ、緊張・引かれ部分では重なりが自然に濃くなります。</p>
+          <ul class="tag-list">
+            <li>明るい画面でも筋膜の輪郭と光沢がはっきり見える</li>
+            <li>筋肉の立体感と筋膜のつながりを両方損なわない</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card">
+        <button type="button" class="card-img-btn" data-zoom="./img/concept_b.jpg" aria-label="案Bを拡大表示">
+          <img src="./img/concept_b.jpg" alt="案B タイツとテント張力しわ筋膜デザイン" loading="lazy">
+          <span class="zoom-hint">タップで拡大</span>
+        </button>
+        <div class="card-body">
+          <div class="badge-row">
+            <span class="badge">案B・施術説明に最強</span>
+            <span class="badge">タイツ×テント</span>
+          </div>
+          <h3>張力しわ筋膜（タイツ×テント）</h3>
+          <p>胸から首・肩を1枚の薄い布のように包み、ギュッと緊張する側へ「布の引きつれジワ」が集まり、首後ろがピンと引かれる様子を0.3秒で伝えます。</p>
+          <ul class="tag-list">
+            <li>Rootonの「タイツ×テント」理論をそのまま視覚化</li>
+            <li>一般のお客さまでも一目で引っ張りの理由がわかる</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card">
+        <button type="button" class="card-img-btn" data-zoom="./img/concept_c.jpg" aria-label="案Cを拡大表示">
+          <img src="./img/concept_c.jpg" alt="案C 立体サテンガラス筋膜ラインデザイン" loading="lazy">
+          <span class="zoom-hint">タップで拡大</span>
+        </button>
+        <div class="card-body">
+          <div class="badge-row">
+            <span class="badge">案C・濃色モード映え</span>
+            <span class="badge">ライン輪郭明確</span>
+          </div>
+          <h3>立体サテンガラス筋膜ライン</h3>
+          <p>すりガラスのように上品な筋膜プレートが筋肉の2ミリ上を覆い、繊細な縁の光でアナトミートレインのライン境界をくっきり分けます。</p>
+          <ul class="tag-list">
+            <li>骨・筋肉・筋膜の3層の違いが最も整理されて見える</li>
+            <li>11本のライン切替や濃色モードとの相性が抜群</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card">
+        <button type="button" class="card-img-btn" data-zoom="./img/concept_d.jpg" aria-label="案Dを拡大表示">
+          <img src="./img/concept_d.jpg" alt="案D 医療写真級ウェット筋膜標本デザイン" loading="lazy">
+          <span class="zoom-hint">タップで拡大</span>
+        </button>
+        <div class="card-body">
+          <div class="badge-row">
+            <span class="badge">案D・最高峰リアリティ</span>
+            <span class="badge">標本写真級</span>
+          </div>
+          <h3>医療写真級ウェット筋膜標本</h3>
+          <p>実際の生体に近いみずみずしいツヤと白い腱膜の広がりを持つ美術館標本レベル。スタジオ照明の反射で圧倒的な専門性と高級感を出します。</p>
+          <ul class="tag-list">
+            <li>世界最高峰の解剖図鑑・写真集のような迫力</li>
+            <li>SNS動画や院内説明のブランド価値を一段引き上げる</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+
+    <h2 class="sec-title">2. なぜ今までの作り方では写真級にならなかったのか？</h2>
+    <div class="panel">
+      <h3>結論：ご指摘のとおり「作り方（土台）」自体が別物でした</h3>
+      <p>
+        今の3Dは「表面の凹凸データも肌理の画像も入っていない軽い人体モデル」に、プログラムの計算だけで縞模様とリボンを後から描いている仕組みです。そのため、いくら色や線を調整しても見本のような写真級の質感には届きません。
+      </p>
+      <div class="cause-grid">
+        <div class="cause-box">
+          <strong>① 筋肉の彫刻と「白い腱膜」がない</strong>
+          <span>本物のような扇状の筋線維や、筋肉から白い腱へ滑らかに変わる造形・画像データが入っていないため、均等な縞模様に見えていました。</span>
+        </div>
+        <div class="cause-box">
+          <strong>② 隙間の深い影と光の透過がない</strong>
+          <span>鎖骨の奥や筋肉同士の境目に落ちるリアルな影を事前に焼き込んでいないため、平面的に見えやすくなります。</span>
+        </div>
+        <div class="cause-box">
+          <strong>③ 筋膜が「別計算のリボン」だった</strong>
+          <span>筋肉と別々に計算した薄いリボンを浮かべていたため、背景と同化して消えたり姿勢によって浮いたりしやすい構造でした。</span>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="sec-title">3. 写真級3Dを0から作るための3つの仕組み比較</h2>
+    <div class="panel is-highlight">
+      <h3>レイリー総監督の見直し結論：手元の高性能PC（追加課金0円）で「案3」が最強</h3>
+      <p>
+        自作PCの高性能グラフィック環境と3D制作ソフトを使えば、<strong>月額API課金ゼロ</strong>で映画・医療図鑑と同じ「事前焼き込み（ベイク）方式」へ0から作り直せます。しかも作った1体の高精細3Dモデルは、アプリだけでなく<strong>SNSの3D解説動画にもそのまま使い回せる一生モノの資産</strong>になります。
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>作り方の案</th>
+              <th>見本への到達度</th>
+              <th>スマホの軽さ</th>
+              <th>全47動作の対応</th>
+              <th>特徴・向いている点</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>案1：焼き込み型リアルタイム3D</strong><br>（医療アプリ王道）</td>
+              <td><strong>85〜88%</strong><br>見本に劇的に近づく</td>
+              <td>◎ 5Gでサクサク<br>（全身約5MB）</td>
+              <td>◎ 全47動作＋<br>将来の追加も自由</td>
+              <td>本物の関節ボーン＋筋肉に密着する実体筋膜＋高精細の凹凸と影を事前焼き込み。360°自由に回せる。</td>
+            </tr>
+            <tr>
+              <td><strong>案2：映画級プリレンダ操作</strong><br>（Apple製品ページ方式）</td>
+              <td><strong>98〜100%</strong><br>写真そのまま</td>
+              <td>△ 47動作全部は<br>重すぎて破綻</td>
+              <td>✕ 自由タップや<br>動作追加が困難</td>
+              <td>代表の数パターンだけなら写真そのものだが、47動作すべて・自由回転・筋肉タップとは相性が悪い。</td>
+            </tr>
+            <tr class="is-best">
+              <td><strong>⭐ 案3：ハイブリッド方式</strong><br>（1体のマスターから二刀流）</td>
+              <td><strong>92〜97%</strong><br>体験全体が写真級</td>
+              <td>◎ 0秒で美しく開き<br>裏で軽快に3D起動</td>
+              <td>◎ 既存47動作と<br>音声を100%継承</td>
+              <td><strong>【最推奨】</strong>①アプリ本体は案1の焼き込み型リアルタイム3Dへ刷新 ②トップ画面と人気症状の「30秒ガイド」は写真級映像を自動出力 ③SNS動画素材にも共用。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="steps">
+        <div class="step-box">
+          <span class="step-num">STEP 1（3〜5日・まず1部位で実証）</span>
+          <strong>「スマホ首」1部位だけで写真級テスト</strong>
+          <p>いきなり全身を作らず、まず見本2枚目の「スマホ首」1部位だけで新しい筋肉・密着筋膜・通常＆濃色を作り、実機スマホで納得いただいてから先へ進みます。</p>
+        </div>
+        <div class="step-box">
+          <span class="step-num">STEP 2（1〜2週間・全身へ自動展開）</span>
+          <strong>全身モデル＆47動作・音声を接続</strong>
+          <p>合格した設定を自動処理で全身（骨・筋肉・白い腱膜・11ライン密着筋膜）へ展開し、今の47動作と収録済み音声ガイドをそのままつなぎ込みます。</p>
+        </div>
+        <div class="step-box">
+          <span class="step-num">STEP 3（資産の横展開）</span>
+          <strong>人気症状30秒ガイド＆SNS動画化</strong>
+          <p>同じ高精細3Dマスターから、院の予約につながる代表症状の映画級ガイドやSNS用3D解剖カットを量産できる体制にします。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="decision-box">
+      <h3>0から作り直す前に決めていただきたい3点</h3>
+      <div class="decision-item">
+        <strong>① 筋膜のデザインはどれが一番しっくりきますか？（案A / B / C / D、または「A＋Bの組み合わせ」など）</strong>
+        <p>上の4枚を見比べて、いちばん好み・説明しやすい雰囲気をお選びください。</p>
+      </div>
+      <div class="decision-item">
+        <strong>② 土台となる高精細3Dモデルの調達方針</strong>
+        <p>・<strong>無料コース（0円）</strong>：公開解剖モデルを加工して作成（※クレジット表記が必要で、3Dデータ自体の独占販売には制限あり／HP公開や動画利用はOK）<br>
+        ・<strong>買い切りプロ素体（1.5〜4万円前後・1回限り）</strong>：最初からプロ彫刻済みの全身モデルを購入し、100%自社資産として最短で最高画質へ到達</p>
+      </div>
+      <div class="decision-item">
+        <strong>③ 進め方：まず「スマホ首」1部位だけで写真級テスト版を作って見比べる流れでよいでしょうか？</strong>
+        <p>いきなり全身を作り直す無駄をなくし、まず1部位で「これだ！」と納得いただいてから全身47動作へ一気に広げます。</p>
+      </div>
+    </div>
+
+    <div class="live-link-bar">
+      <a class="live-link-btn" href="https://rootonchiro.com/3d-anatomy/" target="_blank" rel="noopener noreferrer">
+        現行アプリを開く（筋膜の見え方を応急修正済み）↗
+      </a>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="拡大プレビュー">
+    <img id="lightbox-img" src="" alt="拡大画像">
+  </div>
+
+  <script>
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightbox-img');
+    document.querySelectorAll('[data-zoom]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        lbImg.src = btn.getAttribute('data-zoom');
+        lb.classList.add('is-open');
+      });
+    });
+    lb.addEventListener('click', () => {
+      lb.classList.remove('is-open');
+      lbImg.src = '';
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') lb.classList.remove('is-open');
+    });
+  </script>
+</body>
+</html>
