@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#0C1411" id="meta-theme" />
-  <title>Rooton 3D 図鑑｜真珠シルク筋膜 × 張力しわ</title>
+  <title>Rooton 3D 図鑑｜スマホ首と筋膜の張力モデル</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Shippori+Mincho:wght@500;600&display=swap" rel="stylesheet" />
@@ -477,7 +477,7 @@
   </style>
 </head>
 <body class="theme-dark">
-  <div id="stage" aria-label="真珠シルク筋膜3D標本"></div>
+  <div id="stage" aria-label="筋膜と骨格の3D標本"></div>
 
   <header class="top-bar">
     <div class="brand">Rooton 3D 図鑑</div>
@@ -508,7 +508,7 @@
           <span class="tour-tag"><span class="tour-pulse"></span><span id="tour-step-label">音声ガイド再生中</span></span>
           <span id="tour-time">0:00</span>
         </div>
-        <p class="tour-caption" id="tour-caption">胸の白い真珠シルク筋膜にしわが寄り、首の後ろが引っぱられる様子を案内します。</p>
+        <p class="tour-caption" id="tour-caption">胸の筋膜にしわが寄り、首の後ろが引っぱられる様子を案内します。</p>
         <div class="tour-track"><div class="tour-fill" id="tour-fill"></div></div>
       </div>
 
@@ -567,10 +567,10 @@
 
   <div class="loader" id="loader">
     <div class="spinner"></div>
-    <div class="loader-txt" id="loader-txt">真珠シルク3D標本を読み込み中…</div>
+    <div class="loader-txt" id="loader-txt">3D標本を読み込み中…</div>
   </div>
 
-  <audio id="guide-audio" preload="auto" src="./audio/phone-neck.mp3?v=20261206pro"></audio>
+  <audio id="guide-audio" preload="auto" src="./audio/phone-neck.mp3?v=20261206clean"></audio>
 
   <script type="importmap">
     {
@@ -913,7 +913,7 @@
     }
 
     // === 8. Load Pro Cloth-Sim AB-2 Pearl-Silk GLB ===
-    const MODEL_URL = './models/ab2_silk_pro.glb?v=20261205d';
+    const MODEL_URL = './models/ab2_silk_pro.glb?v=20261206skull';
     const gltfLoader = new GLTFLoader();
     gltfLoader.setMeshoptDecoder(MeshoptDecoder);
 
@@ -944,12 +944,16 @@
             obj.castShadow = true;
             obj.receiveShadow = true;
           } else if (n.includes('TeethIvory')) {
+            const srcMap = obj.material && obj.material.map ? obj.material.map : null;
             obj.material = new THREE.MeshPhysicalMaterial({
-              color: new THREE.Color(0xEFE6D5),
-              roughness: 0.42,
+              map: srcMap,
+              color: 0xFFFBF2,
+              roughness: 0.40,
               metalness: 0.0,
               clearcoat: 0.0,
-              envMapIntensity: 0.30,
+              sheen: 0.10,
+              sheenRoughness: 0.80,
+              envMapIntensity: 0.28,
             });
             obj.castShadow = true;
             obj.receiveShadow = true;
@@ -1338,7 +1342,7 @@
       (xhr) => {
         if (xhr.total) {
           const pct = Math.min(99, Math.round((xhr.loaded / xhr.total) * 100));
-          loaderTxt.textContent = `真珠シルク3D標本を読み込み中… ${pct}%`;
+          loaderTxt.textContent = `3D標本を読み込み中… ${pct}%`;
         }
       },
       (err) => {
@@ -1375,11 +1379,11 @@
     let tourPhaseIdx = -1;
 
     const TOUR_BEATS = [
-      { t: 0.00,  angle: 'frontTour', posture: 0.14, label: '楽な姿勢（0〜15%）', text: '楽な姿勢のとき、胸を包む真珠のような筋膜は、うすくなめらかに広がっています。' },
-      { t: 8.10,  angle: 'frontTour', posture: 0.88, label: '胸の前側のしわ寄せ', text: 'けれどスマホを見下ろすクセが続くと、胸と鎖骨の前の筋膜がギュッと緊張し、白い細かなしわと厚みが重なります。' },
-      { t: 19.85, angle: 'side',      posture: 0.94, label: '横から見た首の前ズレ', text: '横から見ると、頭が前へずれるほど胸の前側が引っぱり込み、首の付け根に強い負担が集まります。' },
-      { t: 28.80, angle: 'back',      posture: 0.92, label: '首の後ろ・背中の引き伸ばし', text: 'そのとき首の後ろから背中の上側は、青く張りつめたように引き伸ばされ、つらい重だるさにつながります。' },
-      { t: 38.85, angle: 'frontTour', posture: 0.18, label: 'ゆるめるポイント', text: '首の後ろをもむ前に、まず鎖骨の下と胸の前側をやさしくゆるめましょう。しわがほどけて、首までふっと軽くなります。' },
+      { t: 0.00,  angle: 'frontTour', posture: 0.14, label: '楽な姿勢（0〜15%）', text: '楽な姿勢のとき、胸を包む筋膜は、うすくなめらかに広がっています。' },
+      { t: 6.95,  angle: 'frontTour', posture: 0.88, label: '胸の前側のしわ寄せ', text: 'けれどスマホを見下ろすクセが続くと、胸と鎖骨の前の筋膜がギュッと緊張し、白い細かなしわと厚みが重なります。' },
+      { t: 18.70, angle: 'side',      posture: 0.94, label: '横から見た首の前ズレ', text: '横から見ると、頭が前へずれるほど胸の前側が引っぱり込み、首の付け根に強い負担が集まります。' },
+      { t: 27.65, angle: 'back',      posture: 0.92, label: '首の後ろ・背中の引き伸ばし', text: 'そのとき首の後ろから背中の上側は、青く張りつめたように引き伸ばされ、つらい重だるさにつながります。' },
+      { t: 37.70, angle: 'frontTour', posture: 0.18, label: 'ゆるめるポイント', text: '首の後ろをもむ前に、まず鎖骨の下と胸の前側をやさしくゆるめましょう。しわがほどけて、首までふっと軽くなります。' },
     ];
 
     function stopAudioTour() {
@@ -1503,7 +1507,7 @@
 
       if (tourPlaying && !audioEl.paused) {
         const cur = audioEl.currentTime;
-        const dur = audioEl.duration || 51.2;
+        const dur = audioEl.duration || 50.05;
         tourFill.style.width = `${Math.min(100, (cur / dur) * 100)}%`;
         const m = Math.floor(cur / 60), s = Math.floor(cur % 60);
         const tm = Math.floor(dur / 60), ts = Math.floor(dur % 60);
@@ -1527,7 +1531,7 @@
           timerRing.style.strokeDashoffset = String(RING_CIRC);
           btnTimerToggle.textContent = 'もう一度30秒行う';
           careHeading.textContent = '30秒おつかれさまでした';
-          careDesc.textContent = '胸の真珠シルク筋膜のしわがほどけ、肩と首がふっと軽くなる感覚を味わってみてください。';
+          careDesc.textContent = '胸の筋膜のしわがほどけ、肩と首がふっと軽くなる感覚を味わってみてください。';
           phasePill.classList.add('is-stretch');
           phaseText.textContent = '完了・胸が開いてゆるみました';
           applyPosture(0.10);
