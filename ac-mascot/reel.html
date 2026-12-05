@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>看板犬えーしろー 紹介リール試写室（声2パターン比較）｜ACカイロプラクティック</title>
+<title>看板犬えーしろー 紹介リール試写室（声3パターン比較）｜ACカイロプラクティック</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -33,7 +33,7 @@
     padding: 26px 20px;
     border-bottom: 4px solid var(--peach);
   }
-  .wrap { max-width: 960px; margin: 0 auto; padding: 0 18px; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
   .badge {
     display: inline-block;
     font-size: 12px;
@@ -45,13 +45,13 @@
     border-radius: 999px;
     margin-bottom: 10px;
   }
-  h1 { margin: 0 0 6px; font-size: clamp(21px, 4vw, 29px); font-weight: 800; line-height: 1.3; }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 4vw, 28px); font-weight: 800; line-height: 1.3; }
   .lead { margin: 0; font-size: 14px; color: #D7E3F0; }
 
-  main { padding: 24px 0 64px; }
+  main { padding: 22px 0 64px; }
   .grid {
     display: grid;
-    grid-template-columns: minmax(280px, 380px) 1fr;
+    grid-template-columns: minmax(290px, 396px) 1fr;
     gap: 24px;
     align-items: start;
   }
@@ -62,38 +62,48 @@
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 20px;
-    padding: 20px;
+    padding: 18px;
     box-shadow: 0 8px 26px rgba(2, 36, 65, 0.05);
   }
   .voice-tabs {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
     margin-bottom: 14px;
   }
   .v-tab {
-    display: inline-flex;
+    display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 6px;
-    min-height: 48px;
-    padding: 8px 10px;
-    border-radius: 14px;
+    gap: 3px;
+    min-height: 56px;
+    padding: 7px 4px;
+    border-radius: 13px;
     border: 2px solid var(--border);
     background: #F4F7FB;
     color: var(--ink);
     font-family: inherit;
-    font-size: 14px;
+    font-size: 12px;
     font-weight: 800;
+    line-height: 1.2;
     white-space: nowrap;
     cursor: pointer;
     transition: all 0.15s;
   }
-  .v-tab svg { flex: 0 0 18px; }
+  .v-tab .sub-tag {
+    font-size: 10px;
+    font-weight: 700;
+    opacity: 0.78;
+  }
   .v-tab.active {
     background: var(--ink);
     color: #FDE047;
     border-color: var(--ink);
+  }
+  .v-tab.active .sub-tag {
+    color: #FFFFFF;
+    opacity: 0.92;
   }
   .phone-frame {
     width: 100%;
@@ -202,9 +212,9 @@
 <body>
 <header>
   <div class="wrap">
-    <span class="badge">INSTAGRAM REEL REVIEW ROOM — VOICE A/B</span>
-    <h1>看板犬「えーしろー」紹介リール試写室（縦 9:16）</h1>
-    <p class="lead">上のボタンで「かわいらしい声版」と「渋い声版」を1タップで見比べられます。気に入った方をそのままスマホへ保存できます。</p>
+    <span class="badge">INSTAGRAM REEL REVIEW ROOM — VOICE 3-WAY</span>
+    <h1>看板犬「えーしろー」紹介リール試写室</h1>
+    <p class="lead">参考動画風の「弾むわんこ声」を追加しました。上の3つのボタンで1タップ聴き比べ＆そのままスマホ保存できます。</p>
   </div>
 </header>
 
@@ -212,17 +222,21 @@
   <div class="grid">
     <div class="card">
       <div class="voice-tabs">
-        <button id="tab-cute" class="v-tab active" type="button" onclick="switchVoice('cute')">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><circle cx="7" cy="9" r="2.3"/><circle cx="12" cy="7" r="2.3"/><circle cx="17" cy="9" r="2.3"/><path d="M12 11.5c-3 0-5.5 2.4-5.5 5 0 1.7 1.3 2.8 3 2.8 1 0 1.8-.4 2.5-.4s1.5.4 2.5.4c1.7 0 3-1.1 3-2.8 0-2.6-2.5-5-5.5-5z"/></svg>
-          <span>かわいらしい声</span>
+        <button id="tab-wanko" class="v-tab active" type="button" onclick="switchVoice('wanko')">
+          <span>参考風わんこ</span>
+          <span class="sub-tag">NEW・高め弾む</span>
+        </button>
+        <button id="tab-cute" class="v-tab" type="button" onclick="switchVoice('cute')">
+          <span>かわいい声</span>
+          <span class="sub-tag">自然で明るめ</span>
         </button>
         <button id="tab-shibui" class="v-tab" type="button" onclick="switchVoice('shibui')">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
           <span>渋い声</span>
+          <span class="sub-tag">落ち着いた京都弁</span>
         </button>
       </div>
       <div class="phone-frame">
-        <video id="reel-video" controls playsinline preload="metadata" poster="ac_kun_intro_poster.jpg?v=11" src="ac_kun_intro_instagram_reel.mp4?v=11">
+        <video id="reel-video" controls playsinline preload="metadata" poster="ac_kun_intro_poster.jpg?v=12" src="eishiro_wanko_instagram_reel.mp4?v=12">
           お使いのブラウザでは動画を再生できません。
         </video>
       </div>
@@ -238,8 +252,8 @@
       <h2>動画の仕様と構成</h2>
       <div class="meta-list">
         <div class="meta-item"><span class="meta-k">サイズ</span><span class="meta-v">1080 × 1920（9:16）</span></div>
-        <div class="meta-item"><span class="meta-k">長さ</span><span class="meta-v" id="meta-dur">84.6秒</span></div>
-        <div class="meta-item"><span class="meta-k">選択中の声</span><span class="meta-v" id="meta-voice">かわいらしい看板犬声</span></div>
+        <div class="meta-item"><span class="meta-k">長さ</span><span class="meta-v" id="meta-dur">82.8秒</span></div>
+        <div class="meta-item"><span class="meta-k">選択中の声</span><span class="meta-v" id="meta-voice">参考動画風・弾むわんこ声</span></div>
         <div class="meta-item"><span class="meta-k">ラスト演出</span><span class="meta-v">4本足疾走→ニコニコ顔ズーム</span></div>
       </div>
 
@@ -273,15 +287,22 @@
 
 <script>
 const VARIANTS = {
+  wanko: {
+    url: "eishiro_wanko_instagram_reel.mp4?v=12",
+    filename: "ac_chiro_eishiro_wanko_reel.mp4",
+    dur: "82.8秒",
+    label: "参考動画風・弾むわんこ声",
+    shareTitle: "看板犬えーしろー 紹介リール（参考風わんこ声）"
+  },
   cute: {
-    url: "ac_kun_intro_instagram_reel.mp4?v=11",
+    url: "ac_kun_intro_instagram_reel.mp4?v=12",
     filename: "ac_chiro_eishiro_cute_reel.mp4",
     dur: "84.6秒",
-    label: "かわいらしい看板犬声",
+    label: "自然で明るいかわいらしい声",
     shareTitle: "看板犬えーしろー 紹介リール（かわいらしい声）"
   },
   shibui: {
-    url: "eishiro_shibui_instagram_reel.mp4?v=11",
+    url: "eishiro_shibui_instagram_reel.mp4?v=12",
     filename: "ac_chiro_eishiro_shibui_reel.mp4",
     dur: "82.5秒",
     label: "落ち着いた渋い京都弁声",
@@ -289,7 +310,7 @@ const VARIANTS = {
   }
 };
 
-let activeKey = "cute";
+let activeKey = "wanko";
 const blobCache = {};
 const fileCache = {};
 let isFetching = false;
@@ -298,8 +319,10 @@ function switchVoice(key) {
   if (key === activeKey) return;
   activeKey = key;
   const cfg = VARIANTS[key];
-  document.getElementById("tab-cute").classList.toggle("active", key === "cute");
-  document.getElementById("tab-shibui").classList.toggle("active", key === "shibui");
+  ["wanko", "cute", "shibui"].forEach(k => {
+    const el = document.getElementById("tab-" + k);
+    if (el) el.classList.toggle("active", k === key);
+  });
   const vid = document.getElementById("reel-video");
   vid.pause();
   vid.src = cfg.url;
