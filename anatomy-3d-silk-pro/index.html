@@ -252,12 +252,49 @@
       margin: 0 auto 8px;
     }
     .sheet-title {
-      margin: 0 0 10px;
+      margin: 0 0 6px;
       text-align: center;
-      font-size: 17.5px;
+      font-size: 17px;
       font-weight: 700;
       letter-spacing: 0.03em;
       color: var(--ink);
+    }
+
+    /* Ultra-clean 1-row 3-zone thickness & tension gradient legend */
+    .zone-legend {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 0 0 9px;
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--ink-soft);
+      white-space: nowrap;
+    }
+    .zone-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .zone-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .zone-dot.is-thick {
+      background: linear-gradient(135deg, #FFF7EC 0%, #E7BCA0 100%);
+      border: 1px solid rgba(255, 248, 236, 0.72);
+    }
+    .zone-dot.is-tense {
+      background: linear-gradient(135deg, #F6D082 0%, #DA9152 100%);
+      border: 1px solid rgba(246, 208, 130, 0.65);
+    }
+    .zone-dot.is-stretch {
+      background: linear-gradient(135deg, rgba(188, 224, 252, 0.92) 0%, rgba(92, 152, 212, 0.55) 100%);
+      border: 1px solid rgba(176, 216, 248, 0.65);
     }
 
     /* Live Audio Guide Caption Banner (hidden when idle) */
@@ -502,6 +539,11 @@
     <div class="sheet">
       <div class="sheet-handle"></div>
       <h1 class="sheet-title">スマホを見下ろすクセ</h1>
+      <div class="zone-legend" aria-label="筋膜の状態ガイド">
+        <span class="zone-chip"><span class="zone-dot is-thick"></span>厚く重なる</span>
+        <span class="zone-chip"><span class="zone-dot is-tense"></span>強く緊張</span>
+        <span class="zone-chip"><span class="zone-dot is-stretch"></span>薄く伸びる</span>
+      </div>
 
       <div class="tour-banner" id="tour-banner" aria-live="polite">
         <div class="tour-meta">
@@ -913,7 +955,7 @@
     }
 
     // === 8. Load Pro Cloth-Sim AB-2 Pearl-Silk GLB ===
-    const MODEL_URL = './models/ab2_silk_pro.glb?v=20261206skull';
+    const MODEL_URL = './models/ab2_silk_pro.glb?v=20261206khronos';
     const gltfLoader = new GLTFLoader();
     gltfLoader.setMeshoptDecoder(MeshoptDecoder);
 
@@ -930,14 +972,23 @@
 
           if (n.includes('SkullPorcelain') || n.includes('SkeletonBust')) {
             const srcMap = obj.material && obj.material.map ? obj.material.map : null;
+            const srcNorm = obj.material && obj.material.normalMap ? obj.material.normalMap : null;
+            if (srcNorm) {
+              srcNorm.colorSpace = THREE.NoColorSpace;
+              srcNorm.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+              srcNorm.needsUpdate = true;
+            }
+            const isSkull = n.includes('SkullPorcelain');
             obj.material = new THREE.MeshPhysicalMaterial({
               map: srcMap,
+              normalMap: srcNorm,
+              normalScale: new THREE.Vector2(isSkull ? 1.0 : 0.85, isSkull ? 1.0 : 0.85),
               color: 0xFFF7EA,
-              roughness: 0.78,
+              roughness: isSkull ? 0.68 : 0.76,
               metalness: 0.0,
               clearcoat: 0.0,
               sheen: 0.16,
-              sheenRoughness: 0.88,
+              sheenRoughness: 0.86,
               sheenColor: new THREE.Color(0xF5E8D0),
               envMapIntensity: 0.28,
             });
@@ -1127,29 +1178,29 @@
               silkNormalMap.needsUpdate = true;
             }
 
-            // TRUE VELVETY SATIN-MATTE PEARL SILK MeshPhysicalMaterial (ZERO glossy plastic wrap glints!)
+            // TRUE VELVETY SATIN-MATTE PEARL SILK MeshPhysicalMaterial (calibrated sheen=0.36 so linear 3-zone thickness gradients stay vivid under AgX!)
             fasciaMat = new THREE.MeshPhysicalMaterial({
               map: silkDataMap,
               normalMap: silkNormalMap,
               normalScale: new THREE.Vector2(0.90, 0.90),
               color: 0xFFFFFF,
-              roughness: 0.58,
+              roughness: 0.56,
               metalness: 0.0,
               clearcoat: 0.0,
-              sheen: 1.0,
-              sheenRoughness: 0.42,
-              sheenColor: new THREE.Color(0xE0D7C8),
-              anisotropy: 0.60,
-              iridescence: 0.08,
+              sheen: 0.36,
+              sheenRoughness: 0.48,
+              sheenColor: new THREE.Color(0xE8DFCE),
+              anisotropy: 0.55,
+              iridescence: 0.05,
               iridescenceIOR: 1.30,
-              iridescenceThicknessRange: [120, 280],
-              envMapIntensity: 0.34,
+              iridescenceThicknessRange: [120, 260],
+              envMapIntensity: 0.30,
               transparent: true,
               depthTest: true,
               depthWrite: false,
               side: THREE.FrontSide,
             });
-            fasciaMat.customProgramCacheKey = () => 'ab2_pro_pearl_silk_v64';
+            fasciaMat.customProgramCacheKey = () => 'ab2_pro_thickness_grad_v68';
             fasciaMat.onBeforeCompile = (shader) => {
               shader.uniforms.uPosture = sharedUniforms.uPosture;
               shader.uniforms.uThemeDark = sharedUniforms.uThemeDark;
@@ -1195,88 +1246,126 @@
                    float foldAO     = clamp(sData.g, 0.25, 1.0);
                    float pleatCrest = clamp(sData.b, 0.0, 1.0);
 
+                   // 3 Distinct Biomechanical Zones from COLOR_0:
+                   //   shortenZ (R) = 厚く重なる・縮みゾーン (Anterior Chest / Pectoralis)
+                   //   stretchZ (G) = 薄く引き伸ばされるゾーン (Posterior Neck / Upper Trapezius)
+                   //   tensionZ (A) = 強く緊張が走る張力帯 (Clavicle -> Deltopectoral -> Sternum pull lines)
                    float shortenZ = clamp(vZone.r, 0.0, 1.0);
                    float stretchZ = clamp(vZone.g, 0.0, 1.0);
                    float edgeF    = clamp(vZone.b, 0.0, 1.0);
-                   float bridgeZ  = clamp(vZone.a, 0.0, 1.0);
+                   float tensionZ = clamp(vZone.a, 0.0, 1.0);
 
                    if (edgeF < 0.015) discard;
 
-                   // User A2 Choice: Whisper-sheer & smooth at 0% (楽な姿勢) -> Razor-fine converging silk pleats & double-layer thickness at 75-100%!
-                   float pAct = smoothstep(0.03, 0.90, uPosture);
+                   float pAct = smoothstep(0.03, 0.88, uPosture);
                    float shAct = shortenZ * pAct;
                    float stAct = stretchZ * pAct;
+                   float tnAct = tensionZ * pAct;
 
-                   // === RETINA-SHARP CONVERGING PEARL-SILK MICRO-PLEATS (Exact v4_var_ab2_fusion_dark!) ===
+                   // === RETINA-SHARP CONVERGING SILK MICRO-PLEATS & DIRECTIONAL TENSION LINES ===
                    float ax = abs(vSilkLocalPos.x);
                    float frontMask = smoothstep(-0.025, 0.055, vSilkLocalPos.z);
-                   // Smooth organic drapery warp so silk threads sweep organically across sternum & pectoralis
+                   float backMask  = smoothstep( 0.030, -0.045, vSilkLocalPos.z);
                    float warp = 0.14 * sin(vSilkLocalPos.x * 12.5 + vSilkLocalPos.y * 10.5)
                               + 0.08 * sin(ax * 21.0 - vSilkLocalPos.y * 17.0 + 1.1);
 
-                   // Family 1: Axillary converging long silk tension threads (24 crisp medium folds + 56 razor-fine gleaming creases!)
+                   // Family 1: Axillary converging pleats across anterior chest (厚く重なるしわ寄せ)
                    float ang = atan(vSilkLocalPos.y - (-0.132), -(ax - 0.198) + 0.030);
-                   float phMed  = ang * 24.0 + warp * 2.5 + sin(ax * 9.5) * 0.42;
-                   float phFine = ang * 56.0 + warp * 4.4 + sin(ax * 17.0 + 0.7) * 0.52;
+                   float phMed   = ang * 24.0 + warp * 2.5 + sin(ax * 9.5) * 0.42;
+                   float phFine  = ang * 56.0 + warp * 4.4 + sin(ax * 17.0 + 0.7) * 0.52;
                    float phMicro = ang * 112.0 + warp * 6.0;
 
-                   // Narrow glistening silk crests (high exponent -> razor-clean pleats, ZERO broad cloudy fog!)
-                   float rMed   = pow(0.5 + 0.5 * cos(phMed), 3.6);
-                   float rFine  = pow(0.5 + 0.5 * cos(phFine), 4.8);
-                   float rMicro = pow(0.5 + 0.5 * cos(phMicro), 4.0);
-                   // Crisp shadowed crease trough right beside each gleaming silk crest!
+                   float rMed   = pow(0.5 + 0.5 * cos(phMed), 3.8);
+                   float rFine  = pow(0.5 + 0.5 * cos(phFine), 5.0);
+                   float rMicro = pow(0.5 + 0.5 * cos(phMicro), 4.2);
                    float rValley = pow(0.5 - 0.5 * cos(phMed + 0.35), 2.8) * 0.58
                                  + pow(0.5 - 0.5 * cos(phFine + 0.35), 3.0) * 0.42;
 
-                   // Family 2: Oblique upper-collar shawl drape sweeping diagonally across upper chest & sternum!
+                   // Family 2: Oblique upper-collar shawl fold creating double-layer stacked thickness
                    float diagPh = (vSilkLocalPos.y + 0.055) * 66.0 - vSilkLocalPos.x * 44.0 + warp * 2.8;
-                   float dCrest = pow(0.5 + 0.5 * cos(diagPh), 3.8) * 0.65
-                                + pow(0.5 + 0.5 * cos(diagPh * 2.25 + 0.6), 5.2) * 0.35;
+                   float dCrest = pow(0.5 + 0.5 * cos(diagPh), 4.0) * 0.65
+                                + pow(0.5 + 0.5 * cos(diagPh * 2.25 + 0.6), 5.4) * 0.35;
                    float dValley = pow(0.5 - 0.5 * cos(diagPh + 0.35), 2.8);
-                   float shawlBand = exp(-pow((ax - 0.052) / 0.135, 2.0)) * frontMask
+                   float shawlBand = exp(-pow((ax - 0.052) / 0.132, 2.0)) * frontMask
                                    * smoothstep(-0.245, -0.045, vSilkLocalPos.y);
 
-                   // Family 3: Outer deltoid silky contour wrap
+                   // Family 3: Outer deltoid & shoulder tension wrap
                    float shCap = smoothstep(0.125, 0.215, ax) * exp(-pow((vSilkLocalPos.y + 0.068) / 0.115, 2.0));
                    float capPh = (-vSilkLocalPos.z * 58.0 + (vSilkLocalPos.y + 0.02) * 34.0) + warp * 2.0;
                    float capCrest = pow(0.5 + 0.5 * cos(capPh), 3.6) * shCap;
 
-                   // Organic length variation so threads taper gracefully instead of uniform stripes
-                   float lenFade = 0.68 + 0.32 * sin(ax * 14.0 + vSilkLocalPos.y * 12.0 + 0.6);
-                   float crispThread = clamp((rMed * 0.56 + rFine * 0.54 + rMicro * 0.20 + dCrest * shawlBand * 0.52 + capCrest * 0.44) * lenFade, 0.0, 1.0);
-                   float doubleOverlap = clamp((rMed * dCrest * shawlBand * 1.85) + bridgeZ * 0.52 * frontMask, 0.0, 1.0);
+                   // Family 4: Crisp taut stretched fibers along posterior neck & upper trapezius (薄く伸びる張力線!)
+                   float stretchFibA = pow(0.5 + 0.5 * cos(ax * 115.0 + vSilkLocalPos.y * 55.0 + warp * 2.2), 3.0);
+                   float stretchFibB = pow(0.5 + 0.5 * cos(ax * 62.0 - vSilkLocalPos.y * 38.0), 2.4);
+                   float stretchLines = clamp((stretchFibA * 0.65 + stretchFibB * 0.45), 0.0, 1.0) * stAct;
+
+                   float lenFade = 0.72 + 0.28 * sin(ax * 14.0 + vSilkLocalPos.y * 12.0 + 0.6);
+                   float crispThread = clamp((rMed * 0.58 + rFine * 0.54 + rMicro * 0.20 + dCrest * shawlBand * 0.52 + capCrest * 0.44) * lenFade, 0.0, 1.0);
+                   float doubleOverlap = clamp((rMed * dCrest * shawlBand * 1.90) + foldThick * 0.42 * frontMask, 0.0, 1.0);
                    float valleyShade = clamp((rValley * 0.72 + dValley * shawlBand * 0.38) * shAct, 0.0, 1.0);
 
-                   // Combined baked Cycles Fold-AO + razor-fine crease valley shadow!
-                   float dynFoldAO = mix(1.0, mix(0.42, 1.0, foldAO), pAct) * (1.0 - valleyShade * 0.42);
+                   // === 3-ZONE PHYSICAL DEPTH-THICKNESS GRADIENT IN TRUE LINEAR RGB (AgX-Calibrated!) ===
+                   // 1) localThick [0..1]: Clear visual thickness ramp over muscles (thin sheer skirt -> mid stacked -> opaque piled crest!)
+                   float localThick = clamp(
+                     (foldThick * 0.38 * shAct + crispThread * 0.68 * shAct + doubleOverlap * 0.52 * pAct + shAct * 0.20),
+                     0.0, 1.0
+                   );
 
-                   // Warm Pearl-Ivory Silk Base (#FAF6EE) — ZERO grey cast in Light theme!
-                   vec3 pearlBase = mix(vec3(0.99, 0.97, 0.94), vec3(0.98, 0.95, 0.91), uThemeDark);
-                   vec3 troughTint = mix(vec3(0.76, 0.65, 0.58), vec3(0.52, 0.29, 0.23), uThemeDark);
-                   vec3 coolSheer = mix(vec3(0.86, 0.91, 0.96), vec3(0.78, 0.86, 0.95), uThemeDark);
+                   // Zone 1 (厚く重なる・前側胸): Linear warm rose-terracotta sheer edge -> warm peach-cream mid -> luminous opaque ivory crest!
+                   vec3 thickThinCol  = mix(vec3(0.68, 0.28, 0.18), vec3(0.58, 0.20, 0.12), uThemeDark);
+                   vec3 thickMidCol   = mix(vec3(0.88, 0.62, 0.46), vec3(0.84, 0.56, 0.40), uThemeDark);
+                   vec3 thickPeakCol  = mix(vec3(1.00, 0.95, 0.87), vec3(1.00, 0.94, 0.85), uThemeDark);
+                   vec3 zoneThickCol  = mix(thickThinCol, thickMidCol, smoothstep(0.12, 0.50, localThick));
+                   zoneThickCol       = mix(zoneThickCol, thickPeakCol, smoothstep(0.46, 0.84, localThick));
 
-                   vec3 silkCol = mix(troughTint, pearlBase, smoothstep(0.24, 0.88, dynFoldAO));
-                   silkCol = mix(silkCol, coolSheer, stAct * 0.24);
-                   // Luminous satin pearl luster strictly along narrow silk pleat crests & double-layer sternum overlap!
-                   silkCol += vec3(0.22, 0.20, 0.17) * (crispThread * 0.72 + pleatCrest * 0.28 + doubleOverlap * 0.25) * pAct;
+                   // Zone 2 (強く緊張・張り): True Linear-RGB Champagne-Gold -> Warm Amber along clavicle sub-band,
+                   // deltopectoral shoulder hinge, and upper anterior pull straps (100% distinct from creamy chest pleats!)
+                   float clavCorridor = exp(-pow((vSilkLocalPos.y - (-0.044)) / 0.046, 2.0)) * frontMask;
+                   float deltopecCorr = exp(-pow((ax - 0.142) / 0.048, 2.0)) * exp(-pow((vSilkLocalPos.y - (-0.095)) / 0.088, 2.0)) * frontMask;
+                   float tenseRaw     = clamp(max(max(clavCorridor * 1.25, deltopecCorr * 1.20), tensionZ * 0.85), 0.0, 1.0);
+                   float tenseWeight  = clamp(smoothstep(0.24, 0.80, tenseRaw) * pAct * (1.0 - 0.88 * backMask), 0.0, 1.0);
+                   vec3 tenseBaseCol  = mix(vec3(0.88, 0.34, 0.03), vec3(0.92, 0.38, 0.03), uThemeDark);
+                   vec3 tenseCrestCol = mix(vec3(1.00, 0.68, 0.16), vec3(1.00, 0.72, 0.18), uThemeDark);
+                   vec3 zoneTenseCol  = mix(tenseBaseCol, tenseCrestCol, clamp(crispThread * 0.68 + pleatCrest * 0.32, 0.0, 1.0));
+
+                   // Zone 3 (薄く伸びる・首の後ろ〜背中上部全体): True Linear-RGB Ice-Cerulean -> Crystal Sky-Blue stretched tension film!
+                   float backUpperMask = backMask * smoothstep(-0.275, -0.140, vSilkLocalPos.y);
+                   float stretchRaw    = max(stretchZ, backUpperMask * 0.92);
+                   float stretchWeight = clamp(smoothstep(0.10, 0.72, stretchRaw) * pAct * (0.28 + 0.72 * backMask), 0.0, 1.0);
+                   float stretchLines2 = clamp((stretchFibA * 0.65 + stretchFibB * 0.45), 0.0, 1.0) * stretchWeight;
+                   vec3 stretchBaseCol  = mix(vec3(0.06, 0.32, 0.82), vec3(0.05, 0.30, 0.88), uThemeDark);
+                   vec3 stretchCrestCol = mix(vec3(0.45, 0.76, 1.00), vec3(0.42, 0.74, 1.00), uThemeDark);
+                   vec3 zoneStretchCol  = mix(stretchBaseCol, stretchCrestCol, clamp(stretchLines2 * 0.85 + 0.12, 0.0, 1.0));
+
+                   // Cleanly blend all 3 physical states (thick ivory chest <-> amber tension bands <-> ice-blue stretched back!)
+                   vec3 silkCol = zoneThickCol;
+                   silkCol = mix(silkCol, zoneTenseCol, tenseWeight * 0.90);
+                   silkCol = mix(silkCol, zoneStretchCol, stretchWeight * 0.96);
+
+                   // Deep warm-umber fold valley shadow strictly on anterior bunched pleats
+                   float dynFoldAO = mix(1.0, mix(0.40, 1.0, foldAO), pAct) * (1.0 - valleyShade * 0.46);
+                   vec3 valleyDark = mix(vec3(0.54, 0.30, 0.22), vec3(0.32, 0.14, 0.09), uThemeDark);
+                   silkCol = mix(valleyDark, silkCol, mix(1.0, smoothstep(0.20, 0.84, dynFoldAO), 1.0 - 0.80 * stretchWeight));
+                   silkCol += vec3(0.15, 0.13, 0.10) * (crispThread * 0.58 + doubleOverlap * 0.25) * shAct * (1.0 - 0.85 * tenseWeight);
+                   silkCol += vec3(0.18, 0.10, 0.01) * crispThread * tenseWeight;
+                   silkCol += vec3(0.04, 0.18, 0.36) * stretchLines2;
 
                    // Delicate traveling champagne tension shimmer during Audio Guide & Breathing Timer
                    float flowW = 0.5 + 0.5 * sin(vSilkLocalPos.y * 22.0 - uTime * 2.5 + ax * 14.0);
-                   float tourG = uTourBoost * pow(flowW, 3.0) * (0.30 + 0.70 * shAct);
-                   silkCol += vec3(0.26, 0.21, 0.14) * tourG;
+                   float tourG = uTourBoost * pow(flowW, 3.0) * (0.30 + 0.70 * max(shAct, tnAct));
+                   silkCol += vec3(0.24, 0.18, 0.08) * tourG;
 
                    diffuseColor.rgb = silkCol;
-                   // Velvety satin-matte silk roughness (ZERO plastic wrap glints, soft gleam strictly along narrow crests!)
-                   float _silkRough = mix(0.64, 0.44, crispThread * pAct);
-                   float _silkBumpH = (crispThread * 0.75 + doubleOverlap * 0.25) * (shAct + shCap * pAct * 0.45) * edgeF;
-                   float _foldThick = foldThick;
+                   float _silkRough = mix(0.60, 0.38, clamp(crispThread * pAct + stretchLines2 * 0.60, 0.0, 1.0));
+                   float _silkBumpH = (crispThread * 0.78 + doubleOverlap * 0.22) * (shAct + shCap * pAct * 0.45) * edgeF
+                                    + stretchLines2 * 0.30 * edgeF;
+                   float _localThick = localThick;
+                   float _tenseWeight = tenseWeight;
+                   float _stretchWeight = stretchWeight;
+                   float _stretchLines = stretchLines2;
                    float _crispThread = crispThread;
-                   float _doubleOverlap = doubleOverlap;
                    float _pAct = pAct;
-                   float _shAct = shAct;
-                   float _stAct = stAct;
                    float _edgeF = edgeF;
-                   float _bridgeZ = bridgeZ;
                    float _tourG = tourG;`
                 )
                 .replace(
@@ -1287,40 +1376,41 @@
                 .replace(
                   '#include <normal_fragment_maps>',
                   `#include <normal_fragment_maps>
-                   // Micro-pleat normal relief so museum key & rim lights physically catch every 1.5mm silk crease!
                    vec3 sPosX = dFdx(vViewPosition);
                    vec3 sPosY = dFdy(vViewPosition);
                    float sHX = dFdx(_silkBumpH);
                    float sHY = dFdy(_silkBumpH);
                    vec3 sGrad = cross(sPosY, normal) * sHX + cross(normal, sPosX) * sHY;
                    float sScale = 1.0 / max(length(cross(sPosX, sPosY)), 1e-6);
-                   vec3 sPert = sGrad * min(sScale, 900.0) * 0.0026;
-                   normal = normalize(normal - clamp(sPert, vec3(-0.46), vec3(0.46)));`
+                   vec3 sPert = sGrad * min(sScale, 900.0) * 0.0028;
+                   normal = normalize(normal - clamp(sPert, vec3(-0.48), vec3(0.48)));`
                 )
                 .replace(
                   '#include <opaque_fragment>',
-                  `// Physically inspired Grazing Fresnel + Razor-Crisp Layered Pearl Organza Opacity (Exact v4_var_ab2_fusion_dark!)
+                  `// True Physical Opacity-Depth Gradient over muscles:
+                   //   * 0% Relaxed: ultra-clean whisper sheer (0.012)
+                   //   * 厚く重なる前側 (localThick): crisp sheer skirt (0.10) -> mid-depth (0.50) -> thick opaque piled-up crest (0.90)!
+                   //   * 強く緊張する張力帯 (tenseWeight): distinct warm amber band density (0.52 -> 0.80)!
+                   //   * 薄く引き伸ばされる後ろ側 (stretchWeight): sleek cool ice-blue stretched sheen (0.34 -> 0.60)!
                    vec3 Vdir = normalize(vViewPosition);
                    float NdotV = max(dot(normalize(normal), Vdir), 0.001);
-                   float fresnel = pow(1.0 - NdotV, 2.35);
+                   float fresnel = pow(1.0 - NdotV, 2.15);
 
-                   // At 0%: ultra-clean whisper sheer (0.012 base + 0.032 rim -> ZERO grey floating shoulder halo!)
-                   // At 75-100%: crystal-sheer muscle valleys (0.09) + razor-bright white silk pleats & milky sternum overlap (0.68-0.84)!
-                   float baseA = mix(0.012, mix(0.068, 0.088, uThemeDark), _pAct * (0.25 + 0.75 * _shAct))
-                               + _bridgeZ * mix(0.012, mix(0.18, 0.24, uThemeDark), _pAct);
-                   float pleatRibbonA = (_crispThread * 0.56 + _doubleOverlap * 0.34 + _foldThick * 0.16)
-                                      * _pAct * (0.22 + 0.78 * _shAct);
-                   float rimMax = mix(0.24, 0.48, uThemeDark);
-                   float rimA = fresnel * mix(0.030, rimMax, _pAct) * (1.0 - 0.45 * _stAct);
-                   float stretchThin = _stAct * 0.055;
+                   float thickA   = mix(0.012, 0.095, _pAct) + pow(_localThick, 1.38) * 0.80;
+                   float tenseA   = _tenseWeight * (0.48 + 0.34 * _crispThread);
+                   float stretchA = _stretchWeight * (0.32 + 0.30 * _stretchLines + 0.28 * fresnel);
+                   float rimMax   = mix(0.24, 0.44, uThemeDark);
+                   float rimA     = fresnel * mix(0.025, rimMax, _pAct) * (1.0 - 0.28 * _stretchWeight);
 
-                   float alpha = clamp(baseA + pleatRibbonA + rimA - stretchThin + _tourG * 0.14, 0.01, 0.88);
-                   alpha = mix(alpha, clamp(alpha * 1.65 + 0.18, 0.10, 0.92), uFasciaOnly);
+                   float alpha = clamp(max(max(thickA, tenseA), stretchA) + rimA * 0.72 + _tourG * 0.14, 0.012, 0.92);
+                   alpha = mix(alpha, clamp(alpha * 1.45 + 0.20, 0.12, 0.94), uFasciaOnly);
 
                    float bustFadeA = smoothstep(-0.290, -0.225, vSilkLocalPos.y);
                    alpha *= smoothstep(0.015, 0.92, _edgeF) * bustFadeA;
 
-                   outgoingLight += vec3(0.99, 0.96, 0.91) * fresnel * mix(0.08, 0.30, uThemeDark) * _pAct;
+                   vec3 rimGlowCol = mix(vec3(0.98, 0.90, 0.78), vec3(0.24, 0.64, 1.00), _stretchWeight);
+                   rimGlowCol = mix(rimGlowCol, vec3(1.00, 0.62, 0.14), _tenseWeight * 0.82);
+                   outgoingLight += rimGlowCol * fresnel * mix(0.10, 0.30, uThemeDark) * _pAct;
                    diffuseColor.a = alpha;
                    #include <opaque_fragment>`
                 );
