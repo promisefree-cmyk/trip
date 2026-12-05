@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>実家じまいメモ｜モデル① 試作動画＆3問無料診断</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #FAF8F4;
+      --surface: #FFFFFF;
+      --sand: #F2EDE4;
+      --sand-border: #E3DBD0;
+      --ink: #1E1D1B;
+      --muted: #5C5852;
+      --terracotta: #C85A32;
+      --terracotta-soft: #FAEEEA;
+      --sage: #2B6B57;
+      --sage-soft: #EAF3EF;
+      --amber: #B45309;
+      --amber-soft: #FEF6EA;
+      --danger: #B91C1C;
+      --danger-soft: #FEF2F2;
+      --radius: 14px;
+      --max-w: 940px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    /* Header */
+    .hero {
+      background: var(--surface);
+      border-bottom: 1px solid var(--sand-border);
+      padding: 26px 20px 22px;
+    }
+
+    .hero-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--terracotta);
+      background: var(--terracotta-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-family: 'Shippori Mincho', Georgia, serif;
+      font-size: clamp(23px, 4.6vw, 33px);
+      line-height: 1.35;
+      color: var(--ink);
+    }
+
+    .hero-sub {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 14.5px;
+      max-width: 720px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-nav,
+    .btn-copy {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 15px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-nav-sage {
+      background: var(--sage);
+      color: #FFFFFF;
+      border: 1px solid var(--sage);
+    }
+
+    .btn-nav-ink {
+      background: var(--ink);
+      color: #FFFFFF;
+      border: 1px solid var(--ink);
+    }
+
+    .btn-copy {
+      background: var(--terracotta);
+      color: #FFFFFF;
+      border: 1px solid var(--terracotta);
+    }
+
+    .btn-nav:hover,
+    .btn-copy:hover {
+      opacity: 0.9;
+    }
+
+    .copy-feedback {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--sage);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .copy-feedback.is-visible {
+      opacity: 1;
+    }
+
+    /* Sticky 2-Tab Navigation */
+    .tab-nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 248, 244, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--sand-border);
+    }
+
+    .tab-nav {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      padding: 8px 14px;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 10px 8px;
+      min-height: 46px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: center;
+    }
+
+    .tab-btn:hover {
+      background: var(--sand);
+      color: var(--ink);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+
+    /* Container */
+    main {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 28px 20px 72px;
+    }
+
+    .panel {
+      display: none;
+      animation: fadeIn 0.18s ease-out;
+    }
+
+    .panel.is-active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+      font-family: 'Shippori Mincho', serif;
+      font-size: 22px;
+      line-height: 1.4;
+      margin: 34px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--sand-border);
+    }
+
+    h2:first-child {
+      margin-top: 4px;
+    }
+
+    h3 {
+      font-size: 17px;
+      line-height: 1.45;
+      margin: 0 0 8px;
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    ul, ol {
+      margin: 0 0 14px;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    /* Screening Room Split */
+    .screening-grid {
+      display: grid;
+      grid-template-columns: minmax(270px, 360px) 1fr;
+      gap: 26px;
+      align-items: start;
+      margin-bottom: 36px;
+    }
+
+    @media (max-width: 780px) {
+      .screening-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .phone-frame {
+      background: #171614;
+      border-radius: 26px;
+      padding: 12px;
+      box-shadow: 0 18px 40px rgba(30, 29, 27, 0.16);
+      max-width: 360px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .phone-frame video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      border-radius: 16px;
+      background: #23211E;
+      object-fit: cover;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--sand-border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .card.is-accent {
+      border-left: 4px solid var(--terracotta);
+    }
+
+    .card.is-sage {
+      border-left: 4px solid var(--sage);
+    }
+
+    .card.is-amber {
+      border-left: 4px solid var(--amber);
+      background: #FFFDF8;
+    }
+
+    .btn-jump {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 18px;
+      border-radius: 10px;
+      background: var(--terracotta);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      margin-top: 6px;
+    }
+
+    .btn-jump:hover {
+      opacity: 0.92;
+    }
+
+    /* Diagnosis Module */
+    .diag-shell {
+      background: var(--surface);
+      border: 2px solid var(--sand-border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(30, 29, 27, 0.06);
+      margin-bottom: 28px;
+    }
+
+    .pr-bar {
+      background: var(--ink);
+      color: #FAF8F4;
+      padding: 10px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pr-pill {
+      display: inline-block;
+      background: var(--terracotta);
+      color: #FFFFFF;
+      padding: 2px 9px;
+      border-radius: 6px;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+    }
+
+    .diag-body {
+      padding: 24px 20px 26px;
+    }
+
+    .diag-progress-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .diag-step-label {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--terracotta);
+    }
+
+    .diag-track {
+      width: 100%;
+      height: 8px;
+      background: var(--sand);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+
+    .diag-fill {
+      height: 100%;
+      background: var(--terracotta);
+      width: 25%;
+      transition: width 0.25s ease;
+    }
+
+    .q-title {
+      font-family: 'Shippori Mincho', serif;
+      font-size: clamp(19px, 3.8vw, 23px);
+      line-height: 1.45;
+      margin: 0 0 8px;
+      color: var(--ink);
+    }
+
+    .q-note {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .opt-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .opt-btn {
+      appearance: none;
+      width: 100%;
+      min-height: 54px;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 2px solid var(--sand-border);
+      background: var(--paper);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.45;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+    }
+
+    .opt-btn:hover {
+      border-color: var(--terracotta);
+      background: #FFFDFB;
+    }
+
+    .opt-btn:active {
+      transform: scale(0.99);
+    }
+
+    .opt-key {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--sand);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .opt-sub {
+      display: block;
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .diag-controls {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-ghost {
+      appearance: none;
+      border: 1px solid var(--sand-border);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .btn-ghost:hover {
+      background: var(--sand);
+      color: var(--ink);
+    }
+
+    /* Result Box */
+    .res-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    .res-badge.is-sage {
+      background: var(--sage-soft);
+      color: var(--sage);
+    }
+
+    .res-badge.is-terra {
+      background: var(--terracotta-soft);
+      color: var(--terracotta);
+    }
+
+    .res-badge.is-amber {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .res-title {
+      font-family: 'Shippori Mincho', serif;
+      font-size: clamp(20px, 4vw, 25px);
+      line-height: 1.4;
+      margin: 0 0 12px;
+    }
+
+    .step-box {
+      background: var(--paper);
+      border: 1px solid var(--sand-border);
+      border-radius: 12px;
+      padding: 16px;
+      margin: 14px 0 18px;
+    }
+
+    .cta-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 16px 0 14px;
+    }
+
+    .btn-aff-cta {
+      appearance: none;
+      width: 100%;
+      min-height: 54px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: none;
+      background: var(--terracotta);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 15.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: opacity 0.15s ease;
+    }
+
+    .btn-aff-cta.is-secondary {
+      background: var(--sage);
+    }
+
+    .btn-aff-cta:hover {
+      opacity: 0.92;
+    }
+
+    /* Same-screen readable legal notice (NEVER collapsible) */
+    .legal-notice {
+      background: #FFF9EE;
+      border: 1px solid #E7D2B0;
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 14px;
+      line-height: 1.65;
+      color: #3D362D;
+      margin-top: 14px;
+    }
+
+    .legal-notice strong {
+      color: var(--amber);
+    }
+
+    /* Demo Link Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(30, 29, 27, 0.56);
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      border: 1px solid var(--sand-border);
+      border-radius: 16px;
+      max-width: 480px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Tables & Templates */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background: var(--surface);
+      border: 1px solid var(--sand-border);
+      border-radius: var(--radius);
+      margin-bottom: 22px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+      font-size: 14px;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--sand);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--sand);
+      font-weight: 700;
+    }
+
+    .template-pre {
+      background: #F6F3EC;
+      border: 1px solid var(--sand-border);
+      border-radius: 12px;
+      padding: 16px;
+      font-size: 13.5px;
+      line-height: 1.7;
+      white-space: pre-wrap;
+      margin: 12px 0;
+    }
+
+    footer {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 20px;
+      border-top: 1px solid var(--sand-border);
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <span class="eyebrow">モデル① 試作公開（検索非公開・実物撮影ゼロ型）</span>
+      <h1>実家じまいメモ｜試作動画 ＆ 3問無料診断</h1>
+      <p class="hero-sub">2027年3月31日の相続登記猶予期限と、管理不全空き家の固定資産税リスクを「一般人兄弟の調査劇」で分かりやすく届け、3問診断で対象外を防ぎながら最適な窓口へ案内する試作ページです。</p>
+      <div class="hero-actions">
+        <a class="btn-nav btn-nav-sage" href="./index.html">全体企画書</a>
+        <a class="btn-nav btn-nav-ink" href="./blue-ocean-2027.html">2027年ブルーオーシャン5選</a>
+        <button type="button" class="btn-copy" id="copyPageMemoBtn">先輩へ送る確認メモをコピー</button>
+        <span class="copy-feedback" id="copyFeedback" role="status" aria-live="polite">コピーしました</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="tab-nav-wrap">
+    <nav class="tab-nav" role="tablist" aria-label="表示切替">
+      <button type="button" class="tab-btn" role="tab" aria-selected="true" data-tab="demo">動画＆3問診断を体験</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="funnel">収益導線・法務チェック</button>
+    </nav>
+  </div>
+
+  <main>
+    <!-- TAB 1 -->
+    <section id="panel-demo" class="panel is-active" role="tabpanel">
+      <h2>1. 試作ショート動画（兄弟ドラマ＋制度図解／約54秒）</h2>
+      <div class="screening-grid">
+        <div class="phone-frame">
+          <video controls playsinline preload="metadata" poster="./ep03_jikka_poster.jpg">
+            <source src="./ep03_jikka_akiya_v1.mp4" type="video/mp4" />
+            お使いの環境では動画を再生できません。
+          </video>
+        </div>
+        <div>
+          <div class="card is-accent">
+            <h3>この動画の狙いと検証ポイント</h3>
+            <ul>
+              <li><strong>実物・他社スクショゼロ</strong>：AIの一般人兄弟（ユカ＆ケンジ）＋自作の法務省タイムライン・税金6倍グラフだけで完結。</li>
+              <li><strong>期限の緊急性</strong>：過去の相続未登記の猶予期限「2027年3月31日（残り約4ヶ月）」で40〜60代の保存率を狙います。</li>
+              <li><strong>安全設計</strong>：専門家なりすまし禁止を厳守し、動画冒頭から最後まで左上に <code>PR</code> 表記と注意点カットを配置しています。</li>
+            </ul>
+            <a class="btn-jump" href="#diagnosis-app">下の「3問無料診断」を実際に試す ↓</a>
+          </div>
+          <div class="card is-sage">
+            <h3>なぜ診断ページを1枚挟むのか？</h3>
+            <p style="margin-bottom:0;">「まだ親が住んでいる」「話がまとまっていない」人がいきなり一括査定に申し込むと非承認（報酬0円）になります。3問で状況を見極めて公的手続きルートへ逃がすことで、送客先の承認率80〜90%台を守れます。</p>
+          </div>
+        </div>
+      </div>
+
+      <h2 id="diagnosis-app">2. 30秒・3問 実家じまい＆空き家リスク無料診断（試作デモ）</h2>
+      <div class="diag-shell" aria-live="polite">
+        <div class="pr-bar">
+          <span class="pr-pill">PR</span>
+          <span>提携する無料査定・見積サービスの案内を含む試作診断ページ（2026年12月時点の概要）</span>
+        </div>
+        <div class="diag-body" id="diagBody">
+          <!-- Rendered by JS -->
+        </div>
+        <div style="padding:12px 20px; background:var(--sand); border-top:1px solid var(--sand-border); font-size:13.5px; color:var(--muted); line-height:1.6;">
+          ※本ページの診断・解説は公的制度の一般的な概要整理であり、個別の法律・登記・税務判断を行うものではありません。具体的な手続きは法務局・自治体・各専門家窓口へご確認ください。
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2 -->
+    <section id="panel-funnel" class="panel" role="tabpanel">
+      <h2>1. 4分岐の送客先と承認率防衛ルール</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>分岐ルート</th>
+              <th>判定条件（3問）</th>
+              <th>案内内容・想定ASPジャンル</th>
+              <th>承認率を守る工夫</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>分岐1：現状のまま買取・査定</strong></td>
+              <td>空き家・築古・荷物そのまま希望（Q3=A 等）</td>
+              <td>訳あり不動産・古家買取／一括査定（目安 10,000〜25,000円）</td>
+              <td>確認電話やエリア外を事前明記し、売却意向ありの世帯だけ送客</td>
+            </tr>
+            <tr>
+              <td><strong>分岐2：査定 ＋ 解体 2段比較</strong></td>
+              <td>土地売却・更地検討 ＋ 複数社比較（Q2=B かつ Q3=B）</td>
+              <td>空き家一括査定 ＋ 解体工事一括見積（合計 18,000〜40,000円帯）</td>
+              <td>先に解体して税金が上がる失敗を防ぐ順番解説で納得度向上</td>
+            </tr>
+            <tr>
+              <td><strong>分岐3：許可有無を確認して選べる片付け → 査定</strong></td>
+              <td>大量の荷物残存（Q2=C、かつ現状買取Q3=A以外）</td>
+              <td>一般廃棄物許可の有無を確認して選べる片付け見積比較（4,000〜8,000円）＋後続査定</td>
+              <td>無許可回収業者の除外・契約前の許可確認ガイドでトラブル防止</td>
+            </tr>
+            <tr>
+              <td><strong>分岐4：公的手続き優先シールド</strong></td>
+              <td>親が居住中(Q1=C)／未協議(Q1=D)／情報のみ(Q3=C)</td>
+              <td><strong>送客見送り</strong>：法務局「相続人申告登記（0円）」＆自治体窓口</td>
+              <td>対象外ユーザーを査定に送らず、ASPとの信頼と高承認率を維持</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>2. 運用前・法務チェックリスト（2026〜2027年対応）</h2>
+      <div class="card is-amber">
+        <ul>
+          <li><strong>独占業務の厳禁＆予防免責</strong>：相続登記の申請代行・報酬を伴うあっせんは行わず、法務局公式案内の一般整理と予防免責1文（「個別の法律・登記・税務判断ではない」）を常時表示する。</li>
+          <li><strong>一般廃棄物許可の確認案内</strong>：片付け見積を案内する際は「許可確認済み」と断定せず、契約前に事業者ごとの一般廃棄物収集運搬業許可（または許可業者との適法提携）をご自身でも確認する注意書きを添える。</li>
+          <li><strong>確認電話・対象外の同一画面表示</strong>：「無料査定後に業者から確認電話があること」「エリア外・売却意思なしは対象外であること」を小さく折り畳まず14px以上で明記する。</li>
+          <li><strong>AIラベル＆本番切出し</strong>：投稿時は「AI生成」ラベルを手動ONにし、本番SNSプロフィールURLへ載せる際は企画書リンク・本管理タブを外した診断単体ページへ切り出す。</li>
+        </ul>
+      </div>
+
+      <h2>3. SNS投稿文テンプレート（コピーしてそのまま使用可）</h2>
+      <div class="card">
+        <p style="margin-bottom:6px;">投稿文の1行目に必ず <code>PR｜広告を含みます</code> を配置します。</p>
+        <div class="template-pre" id="captionTemplate">PR｜広告を含みます（無料診断ページ内で提携査定・見積サービスをご案内しています）
+
+親名義のままの実家、過去の相続分も「2027年3月31日」が相続登記の猶予期限です。
+遺産分割がまだまとまらない場合も、法務局の「相続人申告登記（登録免許税0円）」で一時的に義務を果たせる制度があります。
+
+✅ プロフィールの「30秒・3問無料診断」で
+①今の名義状態でまずやるべき公的手続き
+②荷物そのまま売れるか／片付け・解体どちらが先か
+を無料で整理できます。
+
+※無料査定・見積を申し込む場合、確認のため提携事業者から電話・メール連絡が入ります。物件エリア・状態や売却意思のない申込は対象外となる場合があります。</div>
+        <button type="button" class="btn-copy" id="copyCaptionBtn">投稿文テンプレートをコピー</button>
+        <span class="copy-feedback" id="captionFeedback" role="status" aria-live="polite">コピーしました</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- Inline Demo Modal -->
+  <div class="modal-backdrop" id="demoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <span class="pr-pill" style="margin-bottom:10px;">試作プレビュー（リンク設定箇所）</span>
+      <h3 id="modalTitle" style="margin-bottom:8px;">提携アフィリエイト遷移の確認</h3>
+      <p id="modalDesc" style="font-size:14.5px; color:var(--muted); margin-bottom:16px;"></p>
+      <div class="legal-notice" style="margin-top:0; margin-bottom:16px;">
+        <strong>本番公開時の実装メモ：</strong>このボタンにASPで取得した計測URL（特別単価・確認済み案件）を設定します。飛び先がリンク切れ・条件変更されていないか週1回チェックします。
+      </div>
+      <button type="button" class="btn-aff-cta is-secondary" id="closeModalBtn">閉じる</button>
+    </div>
+  </div>
+
+  <footer>
+    実家じまいメモ 共同検証用プロトタイプ（検索エンジン非公開・2026年12月時点の調査に基づく試作）
+  </footer>
+
+  <script>
+    // Top Tabs
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('.panel');
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        tabBtns.forEach(b => b.setAttribute('aria-selected', String(b === btn)));
+        panels.forEach(p => p.classList.toggle('is-active', p.id === `panel-${target}`));
+      });
+    });
+
+    // Copy helpers
+    function bindCopy(btnId, feedbackId, getText) {
+      const btn = document.getElementById(btnId);
+      const fb = document.getElementById(feedbackId);
+      if (!btn) return;
+      btn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(getText());
+          fb.classList.add('is-visible');
+          setTimeout(() => fb.classList.remove('is-visible'), 2000);
+        } catch (e) {
+          fb.textContent = '選択してコピーしてください';
+          fb.classList.add('is-visible');
+        }
+      });
+    }
+
+    bindCopy('copyPageMemoBtn', 'copyFeedback', () =>
+      `【モデル①：実家じまいメモ 試作チェック共有】\n` +
+      `・試作ショート動画（兄弟ドラマ＋2027/3/31期限＆税金6倍図解 約54秒）\n` +
+      `・承認率を守る「3問・4分岐 無料診断ページ」\n` +
+      `※動画の雰囲気と、3問診断の分岐パターンを確認してほしいです！`
+    );
+
+    bindCopy('copyCaptionBtn', 'captionFeedback', () =>
+      document.getElementById('captionTemplate').innerText
+    );
+
+    // 3-Question Diagnosis State
+    const QUESTIONS = [
+      {
+        key: 'q1',
+        title: '質問 1 / 3：いまの実家の名義と状態はどれに近いですか？',
+        note: '名義状況によって、査定より先にやるべき公的手続きが変わります。',
+        options: [
+          { val: 'A', label: '親・祖父母の名義のまま空き家になっている', sub: '2024年4月1日以前に相続による取得を知っていた場合、2027年3月31日が猶予期限' },
+          { val: 'B', label: 'すでに自分の名義だが、空き家のまま残っている', sub: '管理不全空き家や固定資産税・維持費の判断が必要な状態' },
+          { val: 'C', label: 'まだ親が住んでいる（将来のための事前情報収集）', sub: '今すぐ売却予定はない段階' },
+          { val: 'D', label: '相続人（兄弟など）同士の話し合いがまとまっていない', sub: '遺産分割協議がまだ終わっていない状態' },
+        ]
+      },
+      {
+        key: 'q2',
+        title: '質問 2 / 3：建物と家財（荷物）の状態はいかがですか？',
+        note: '片付けや解体を先にしてしまうと損するケースもあるため、現状を教えてください。',
+        options: [
+          { val: 'A', label: '築年数が古く傷みがある・地方で売れにくそう', sub: '一般の仲介では買い手がつきにくいと感じている' },
+          { val: 'B', label: '建物は古いが、土地売却や更地にするのも検討したい', sub: '古家付きのまま売るか壊すか比べたい' },
+          { val: 'C', label: '家具や荷物・遺品が家の中に大量に残っている', sub: 'どこから片付ければいいか分からない' },
+          { val: 'D', label: 'まだ住める状態・まずはいくら位になるか相場を知りたい', sub: '複数の査定額を比べて判断したい' },
+        ]
+      },
+      {
+        key: 'q3',
+        title: '質問 3 / 3：いま一番優先したい進め方はどれですか？',
+        note: 'ご希望に合う手順・窓口だけをご案内します。',
+        options: [
+          { val: 'A', label: '片付けや修繕ゼロで、現状のまま買取・引き取り相談したい', sub: '手間や持ち出し費用をかけずに手放したい' },
+          { val: 'B', label: '複数社の査定額や見積りを比べてから決めたい', sub: '納得できる条件を見極めて進めたい' },
+          { val: 'C', label: 'まずは過料や税金6倍を避ける公的手続きだけ知りたい', sub: '売却相談の前に制度の確認を済ませたい' },
+        ]
+      }
+    ];
+
+    const state = { step: 0, answers: {} };
+    const diagBody = document.getElementById('diagBody');
+
+    const modal = document.getElementById('demoModal');
+    const modalDesc = document.getElementById('modalDesc');
+    document.getElementById('closeModalBtn').addEventListener('click', () => modal.classList.remove('is-open'));
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.remove('is-open');
+    });
+
+    function openDemoModal(ctaLabel) {
+      modalDesc.textContent = `選択された案内「${ctaLabel}」の本番ASPリンク（または法務局公式ガイドURL）へ遷移する箇所です。現在は試作プレビューのため、広告計測は発生しません。`;
+      modal.classList.add('is-open');
+    }
+
+    function computeBranch(a) {
+      if (a.q3 === 'C' || a.q1 === 'C' || a.q1 === 'D') return 4;
+      if (a.q2 === 'C' && a.q3 !== 'A') return 3;
+      if (a.q2 === 'B' && a.q3 === 'B') return 2;
+      return 1;
+    }
+
+    function renderResult() {
+      const a = state.answers;
+      const branch = computeBranch(a);
+      const needsNameReminder = (a.q1 === 'A' || a.q1 === 'D');
+
+      let badgeClass = 'is-terra';
+      let badgeText = '';
+      let title = '';
+      let summary = '';
+      let stepsHtml = '';
+      let ctaHtml = '';
+      let isAffiliateShown = true;
+
+      if (branch === 4) {
+        isAffiliateShown = false;
+        badgeClass = 'is-sage';
+        badgeText = '診断結果：まず公的手続き・家族整理ルート（過料・放置リスク回避）';
+        title = 'いま一括査定を出す前に、まず「相続人申告登記」と現状整理から進めましょう';
+        summary = a.q1 === 'C'
+          ? 'まだ親御さまが住まわれている段階や、今後の方針検討中は、急いで不動産査定へ申し込む必要はありません（電話連絡だけが先に入ってしまいます）。'
+          : '話し合いが未了のままでも、または公的手続きを最優先したい場合は、先に過料対策と管理確認を済ませるのが最も安全です。';
+        stepsHtml = `
+          <div class="step-box">
+            <h3 style="margin-bottom:8px;">今日確認できる 3つの公的ステップ</h3>
+            <ol style="margin-bottom:0;">
+              <li><strong>法務局「相続人申告登記」（登録免許税 0円）</strong>：遺産分割がまとまっていなくても、相続人の1人が単独で申し出ることで、2027年3月31日期限（2024年4月1日以前に相続を知っていた場合）の登記義務を一時的に果たせます。</li>
+              <li><strong>市区町村の「空き家相談窓口」確認</strong>：管理不全空き家の勧告条件（草木・老朽化の目安）や、自治体の空き家バンク・除却支援制度の有無を無料確認できます。</li>
+              <li><strong>家族会議用3点メモの共有</strong>：①名義人の確認 ②固定資産税の年額と支払者 ③「残す・貸す・手放す」の希望期限の3点だけ先に話し合いましょう。</li>
+            </ol>
+          </div>
+          <button type="button" class="btn-ghost" id="copyChecklistBtn">家族話し合い用3点チェックリストをコピー</button>
+          <span class="copy-feedback" id="checklistFeedback" style="margin-left:8px;">コピーしました</span>
+        `;
+      } else if (branch === 3) {
+        badgeClass = 'is-amber';
+        badgeText = '診断結果：一般廃棄物許可を確認して片付け比較 → 空き家査定ルート';
+        title = '大量の荷物を整理する際は「一般廃棄物収集運搬業許可」の確認が最優先です';
+        summary = '荷物が多いからといって無許可の回収業者へ頼むと不法投棄や高額請求トラブルの原因になります。また「荷物ごと買取できる不動産会社」に先に相談すると片付け費が浮く場合もあります。';
+        stepsHtml = `
+          <div class="step-box">
+            <h3 style="margin-bottom:8px;">損しない 2ステップ順番</h3>
+            <ol style="margin-bottom:0;">
+              <li><strong>ステップ1</strong>：市区町村の「一般廃棄物収集運搬業許可（または許可業者との適法提携）」を確認して選べる片付け見積比較で概算費を比べる。</li>
+              <li><strong>ステップ2</strong>：同時に、現状のまま買取できる専門会社でも相場を確認し、「片付け費用を引いてもプラスになる方」を選ぶ。</li>
+            </ol>
+            <p style="font-size:13.5px; color:var(--amber); font-weight:700; margin:10px 0 0;">※ご契約前に、必ず各事業者の一般廃棄物収集運搬業許可（または許可業者との適法提携）をご自身でもご確認ください。</p>
+          </div>
+        `;
+        ctaHtml = `
+          <div class="cta-stack">
+            <button type="button" class="btn-aff-cta" data-demo-cta="一般廃棄物許可の有無を確認して選べる片付け見積比較（無料・PR）">一般廃棄物許可の有無を確認して選べる片付け見積比較（無料・PR）</button>
+            <button type="button" class="btn-aff-cta is-secondary" data-demo-cta="現状そのまま買取・空き家無料査定（PR）">荷物そのまま買取・空き家査定もあわせて確認（無料・PR）</button>
+          </div>
+        `;
+      } else if (branch === 2) {
+        badgeClass = 'is-terra';
+        badgeText = '診断結果：売却査定 ＋ 解体見積 2段比較ルート';
+        title = 'いきなり解体せず「古家付きのまま査定」と「更地＋解体費」を両方比べましょう';
+        summary = '空き家を先に解体して更地にすると、翌年から土地の固定資産税の住宅用地特例が外れて税金が跳ね上がるケースがあります。必ず売却査定と解体見積をセットで比較してから決めるのが鉄則です。';
+        stepsHtml = `
+          <div class="step-box">
+            <h3 style="margin-bottom:8px;">おすすめの比較順番</h3>
+            <ol style="margin-bottom:0;">
+              <li><strong>ステップ1</strong>：今の建物のまま売った場合の価格（古家付き需要）を複数の不動産会社に無料査定してもらう。</li>
+              <li><strong>ステップ2</strong>：更地にして売る場合の価格から「解体工事の適正見積」を差し引き、手元に残る金額が多い方を選ぶ。</li>
+            </ol>
+          </div>
+        `;
+        ctaHtml = `
+          <div class="cta-stack">
+            <button type="button" class="btn-aff-cta" data-demo-cta="空き家・古家付き土地の無料一括査定（PR）">まずは現状のまま無料一括査定で相場を比べる（PR）</button>
+            <button type="button" class="btn-aff-cta is-secondary" data-demo-cta="解体工事の適正相場・無料一括見積（PR）">解体する場合の適正見積を無料比較する（PR）</button>
+          </div>
+        `;
+      } else {
+        badgeClass = 'is-terra';
+        badgeText = '診断結果：訳あり・古家そのまま専門買取＆一括査定ルート';
+        title = '築古・地方・荷物ありでも、修繕や片付けゼロのまま相場を比較できます';
+        summary = a.q3 === 'A'
+          ? '「手間をかけずそのまま引き取ってほしい」場合、一般の仲介では断られやすい築古や地方物件に特化した専門買取・一括査定を比較するのが最短です。'
+          : 'まずは複数社の査定額を並べて「いくらで手放せるか」を知ることで、管理費や固定資産税を払い続けるべきかの判断材料が揃います。';
+        stepsHtml = `
+          <div class="step-box">
+            <h3 style="margin-bottom:8px;">診断から進めるチェックポイント</h3>
+            <ul style="margin-bottom:0;">
+              <li>修繕やリフォームを自腹で行ってから査定に出す必要はありません（回収できない場合が多いため）。</li>
+              ${needsNameReminder ? '<li><strong>名義が親のままの場合：</strong>売却手続きと並行し、2027年3月31日までの相続登記義務（または法務局の相続人申告登記）も忘れずに進めてください。</li>' : ''}
+            </ul>
+          </div>
+        `;
+        ctaHtml = `
+          <div class="cta-stack">
+            <button type="button" class="btn-aff-cta" data-demo-cta="訳あり・築古・空き家専門の無料一括査定＆買取相談（PR）">築古・荷物そのままでも相談できる無料査定・買取を比べる（PR）</button>
+          </div>
+        `;
+      }
+
+      const legalBox = `
+        <div class="legal-notice">
+          <strong>【広告・お申し込み前のご注意（PR）】</strong><br />
+          ・本ページで紹介する無料査定・一括見積サービスは提携事業者の広告（PR）です。<br />
+          ・査定申込後は、物件内容確認のため提携事業者から電話またはメールでの連絡が入ります。<br />
+          ・対象外エリア・物件条件・売却や利用意思のない冷やかし申込は査定不可および対象外となります。
+        </div>
+      `;
+
+      diagBody.innerHTML = `
+        <div class="diag-progress-row">
+          <span class="diag-step-label">診断完了（あなたに合う進め方）</span>
+          <span style="font-size:13px; color:var(--muted);">回答：Q1=${a.q1} / Q2=${a.q2} / Q3=${a.q3}</span>
+        </div>
+        <div class="diag-track"><div class="diag-fill" style="width:100%;"></div></div>
+        <span class="res-badge ${badgeClass}">${badgeText}</span>
+        <h3 class="res-title">${title}</h3>
+        <p>${summary}</p>
+        ${stepsHtml}
+        ${ctaHtml}
+        ${isAffiliateShown ? legalBox : ''}
+        <div class="diag-controls">
+          <button type="button" class="btn-ghost" id="backBtn">← 前の質問へ戻る</button>
+          <button type="button" class="btn-ghost" id="resetBtn">最初からやり直す</button>
+        </div>
+      `;
+
+      document.getElementById('backBtn').addEventListener('click', () => {
+        state.step = 2;
+        renderStep();
+      });
+      document.getElementById('resetBtn').addEventListener('click', () => {
+        state.step = 0;
+        state.answers = {};
+        renderStep();
+      });
+
+      diagBody.querySelectorAll('[data-demo-cta]').forEach(btn => {
+        btn.addEventListener('click', () => openDemoModal(btn.dataset.demoCta));
+      });
+
+      const cpListBtn = document.getElementById('copyChecklistBtn');
+      if (cpListBtn) {
+        cpListBtn.addEventListener('click', async () => {
+          const txt =
+            "【実家の今後 家族話し合い3点メモ】\n" +
+            "1. 現在の登記名義は誰か（2027年3月31日までの相続登記期限に該当するか）\n" +
+            "2. 毎年の固定資産税と管理（草刈り・通気）を誰が負担しているか\n" +
+            "3. 「誰かが住む／貸す／手放す（売却・解体）」のどれを目指すか";
+          try {
+            await navigator.clipboard.writeText(txt);
+            const fb = document.getElementById('checklistFeedback');
+            fb.classList.add('is-visible');
+            setTimeout(() => fb.classList.remove('is-visible'), 2000);
+          } catch (e) {}
+        });
+      }
+    }
+
+    function renderStep() {
+      if (state.step >= QUESTIONS.length) {
+        renderResult();
+        return;
+      }
+      const q = QUESTIONS[state.step];
+      const pct = Math.round(((state.step + 1) / (QUESTIONS.length + 1)) * 100);
+
+      diagBody.innerHTML = `
+        <div class="diag-progress-row">
+          <span class="diag-step-label">${q.key.toUpperCase()}（3問中 ${state.step + 1}問目）</span>
+          <span style="font-size:13px; color:var(--muted);">所要目安：約30秒</span>
+        </div>
+        <div class="diag-track"><div class="diag-fill" style="width:${pct}%;"></div></div>
+        <h3 class="q-title">${q.title}</h3>
+        <p class="q-note">${q.note}</p>
+        <div class="opt-list">
+          ${q.options.map(opt => `
+            <button type="button" class="opt-btn" data-val="${opt.val}">
+              <span class="opt-key">${opt.val}</span>
+              <span>
+                ${opt.label}
+                <span class="opt-sub">${opt.sub}</span>
+              </span>
+            </button>
+          `).join('')}
+        </div>
+        ${state.step > 0 ? `
+          <div class="diag-controls">
+            <button type="button" class="btn-ghost" id="backStepBtn">← 1つ前に戻る</button>
+            <button type="button" class="btn-ghost" id="resetStepBtn">最初から</button>
+          </div>
+        ` : ''}
+      `;
+
+      diagBody.querySelectorAll('.opt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.answers[q.key] = btn.dataset.val;
+          state.step += 1;
+          renderStep();
+        });
+      });
+
+      const backBtn = document.getElementById('backStepBtn');
+      if (backBtn) {
+        backBtn.addEventListener('click', () => {
+          state.step = Math.max(0, state.step - 1);
+          renderStep();
+        });
+      }
+      const resetBtn = document.getElementById('resetStepBtn');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          state.step = 0;
+          state.answers = {};
+          renderStep();
+        });
+      }
+    }
+
+    renderStep();
+  </script>
+</body>
+</html>
