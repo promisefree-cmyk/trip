@@ -216,15 +216,18 @@
   }
   #live-stage svg { width: 100%; height: 100%; overflow: visible; }
 
-  .anim-breathe .mascot-head {
-    transform-origin: 250px 245px;
-    animation: headBob 2.6s ease-in-out infinite;
+  .anim-breathe .mascot-upper-body {
+    transform-box: view-box;
+    transform-origin: 250px 382px;
+    animation: upperBreathe 2.6s ease-in-out infinite;
   }
-  .anim-breathe .mascot-torso {
-    transform-origin: 250px 380px;
-    animation: torsoBreathe 2.6s ease-in-out infinite;
+  .anim-breathe .mascot-head {
+    transform-box: view-box;
+    transform-origin: 250px 250px;
+    animation: headNod 2.6s ease-in-out infinite;
   }
   .anim-breathe .mascot-tail {
+    transform-box: view-box;
     transform-origin: 198px 364px;
     animation: tailWag 0.65s ease-in-out infinite alternate;
   }
@@ -234,23 +237,22 @@
     animation: eyeBlink 4.2s infinite;
   }
   .anim-wave .mascot-arm-left {
+    transform-box: view-box;
     transform-origin: 196px 266px;
     animation: armWave 0.65s ease-in-out infinite alternate;
   }
-  .anim-stretch .mascot-torso,
-  .anim-stretch .mascot-head,
-  .anim-stretch .mascot-arm-left,
-  .anim-stretch .mascot-arm-right {
+  .anim-stretch .mascot-upper-body {
+    transform-box: view-box;
     transform-origin: 250px 382px;
     animation: stretchLift 2.2s ease-in-out infinite;
   }
-  @keyframes headBob {
-    0%, 100% { transform: translateY(0px) rotate(0deg); }
-    50% { transform: translateY(-4px) rotate(1.2deg); }
+  @keyframes upperBreathe {
+    0%, 100% { transform: scale(1, 1); }
+    50% { transform: scale(0.994, 1.016); }
   }
-  @keyframes torsoBreathe {
-    0%, 100% { transform: scaleY(1); }
-    50% { transform: scaleY(1.018); }
+  @keyframes headNod {
+    0%, 100% { transform: rotate(0deg) translateY(0px); }
+    50% { transform: rotate(1.6deg) translateY(0.8px); }
   }
   @keyframes tailWag {
     0% { transform: rotate(-7deg); }
@@ -265,8 +267,8 @@
     100% { transform: rotate(10deg); }
   }
   @keyframes stretchLift {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-9px); }
+    0%, 100% { transform: translateY(0px) scale(1, 1); }
+    50% { transform: translateY(-6px) scale(0.99, 1.02); }
   }
 
   .ctrl-group { margin-bottom: 18px; }
@@ -416,7 +418,7 @@
 
 <nav class="jump" aria-label="目次">
   <div class="jump-inner">
-    <a href="reel.html?v=7" style="background:var(--ink);color:#FDE047;border-color:var(--ink);">▶ エーシロウ紹介リール試写室</a>
+    <a href="reel.html?v=8" style="background:var(--ink);color:#FDE047;border-color:var(--ink);">▶ エーシロウ紹介リール試写室</a>
     <a href="#eishiro-bible">0. 公式設定・二刀流＆6大オチ</a>
     <a href="#turnaround">1. 全身5方向三面図</a>
     <a href="#expressions">2. 表情8種</a>
@@ -677,6 +679,23 @@ let currentExp = 'neutral';
 
 function renderStage() {
   stage.innerHTML = POSE_SVGS[currentPose];
+  // Wrap upper body parts (tail + arms + torso + neck bridge + head) into ONE hierarchical group -> ZERO neck/body detachment!
+  const svg = stage.querySelector('svg');
+  if (svg && !svg.querySelector('.mascot-upper-body')) {
+    const ns = 'http://www.w3.org/2000/svg';
+    const ub = document.createElementNS(ns, 'g');
+    ub.setAttribute('class', 'mascot-upper-body');
+    const keepGrounded = (el) => el.classList && (el.classList.contains('mascot-shadow') || el.classList.contains('mascot-legs'));
+    Array.from(svg.children).forEach(ch => {
+      if (!keepGrounded(ch)) ub.appendChild(ch);
+    });
+    const neck = document.createElementNS(ns, 'path');
+    neck.setAttribute('d', 'M 214 242 L 286 242 L 286 258 L 214 258 Z');
+    neck.setAttribute('fill', '#304C6E');
+    const headEl = ub.querySelector('.mascot-head');
+    if (headEl && headEl.parentNode) headEl.parentNode.insertBefore(neck, headEl);
+    svg.appendChild(ub);
+  }
   stage.className = 'anim-breathe';
   if (currentPose === 'wave') stage.classList.add('anim-wave');
   if (currentPose === 'stretch') stage.classList.add('anim-stretch');
