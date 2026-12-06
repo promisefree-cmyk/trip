@@ -136,8 +136,8 @@
     }
     .tab-switch {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
+      grid-template-columns: 1fr 1.15fr 0.85fr;
+      gap: 5px;
       padding: 4px;
       background: #F8FAFC;
       border: 1px solid var(--border);
@@ -355,8 +355,9 @@
     </div>
 
     <div class="tab-switch" role="tablist" aria-label="開くページ">
-      <button type="button" class="tab-btn active" id="tabStudioBtn" data-tab="studio" role="tab" aria-selected="true">専用投稿・予約ページ</button>
-      <button type="button" class="tab-btn" id="tabMasterBtn" data-tab="master" role="tab" aria-selected="false">全体マスター画面</button>
+      <button type="button" class="tab-btn active" id="tabStudioBtn" data-tab="studio" role="tab" aria-selected="true">投稿管制</button>
+      <button type="button" class="tab-btn" id="tabMediaBtn" data-tab="media" role="tab" aria-selected="false">動画・画像マスター</button>
+      <button type="button" class="tab-btn" id="tabMasterBtn" data-tab="master" role="tab" aria-selected="false">詳細全体</button>
     </div>
 
     <section id="autoPanel" class="auto-panel" aria-live="polite">
@@ -411,13 +412,17 @@
         : normalizeRole(localStorage.getItem(STORAGE_ROLE_KEY) || 'work');
 
       let selectedTab =
-        queryTab === 'master'
-          ? 'master'
-          : queryTab === 'studio'
-            ? 'studio'
-            : localStorage.getItem(STORAGE_TAB_KEY) === 'master'
-              ? 'master'
-              : 'studio';
+        queryTab === 'media'
+          ? 'media'
+          : queryTab === 'master'
+            ? 'master'
+            : queryTab === 'studio'
+              ? 'studio'
+              : localStorage.getItem(STORAGE_TAB_KEY) === 'media'
+                ? 'media'
+                : localStorage.getItem(STORAGE_TAB_KEY) === 'master'
+                  ? 'master'
+                  : 'studio';
 
       let autoCancelled = false;
 
@@ -425,6 +430,7 @@
       const roleWaBtn = document.getElementById('roleWaBtn');
       const rolePersonalBtn = document.getElementById('rolePersonalBtn');
       const tabStudioBtn = document.getElementById('tabStudioBtn');
+      const tabMediaBtn = document.getElementById('tabMediaBtn');
       const tabMasterBtn = document.getElementById('tabMasterBtn');
       const portalForm = document.getElementById('portalForm');
       const passcodeInput = document.getElementById('passcodeInput');
@@ -446,9 +452,14 @@
       }
 
       function resolveNextPath(role, tab) {
-        const isStudio = tab === 'studio';
         const rawHash = String(window.location.hash || '').trim();
-        const safeHash = /^#(?:item|published)=[a-zA-Z0-9_-]{1,64}$/.test(rawHash) ? rawHash : '';
+        const safeHash = /^#(?:item|published|edit|asset)=[a-zA-Z0-9_:-]{1,80}$/.test(rawHash) ? rawHash : '';
+        if (tab === 'media') {
+          if (role === 'personal') return '/personal/media' + safeHash;
+          if (role === 'world-anatomy') return '/world-anatomy/media' + safeHash;
+          return '/work/media' + safeHash;
+        }
+        const isStudio = tab === 'studio';
         if (role === 'personal') return (isStudio ? '/personal/studio' : '/personal') + safeHash;
         if (role === 'world-anatomy') return (isStudio ? '/world-anatomy/studio' : '/world-anatomy') + safeHash;
         return (isStudio ? '/work/studio' : '/work') + safeHash;
@@ -469,9 +480,11 @@
       }
 
       function applyTab(tab) {
-        selectedTab = tab === 'master' ? 'master' : 'studio';
+        selectedTab = tab === 'media' ? 'media' : tab === 'master' ? 'master' : 'studio';
         tabStudioBtn.classList.toggle('active', selectedTab === 'studio');
         tabStudioBtn.setAttribute('aria-selected', String(selectedTab === 'studio'));
+        tabMediaBtn.classList.toggle('active', selectedTab === 'media');
+        tabMediaBtn.setAttribute('aria-selected', String(selectedTab === 'media'));
         tabMasterBtn.classList.toggle('active', selectedTab === 'master');
         tabMasterBtn.setAttribute('aria-selected', String(selectedTab === 'master'));
         try {
@@ -590,7 +603,12 @@
           portalForm.classList.add('hidden');
           autoPanel.classList.add('show');
           autoTitle.textContent =
-            getRoleLabel(selectedRole) + (selectedTab === 'studio' ? ' 専用投稿ページへ接続中…' : ' マスターへ接続中…');
+            getRoleLabel(selectedRole) +
+            (selectedTab === 'media'
+              ? ' 動画・画像マスターへ接続中…'
+              : selectedTab === 'studio'
+                ? ' 投稿管制ページへ接続中…'
+                : ' マスターへ接続中…');
           autoSub.textContent = '暗号化ビーコンを読み込み、自宅PCの応答を確認しています';
         } else {
           showStatus('info', '最新の接続先を復号して確認しています…');
@@ -696,6 +714,7 @@
       roleWaBtn.addEventListener('click', () => applyRole('world-anatomy'));
       rolePersonalBtn.addEventListener('click', () => applyRole('personal'));
       tabStudioBtn.addEventListener('click', () => applyTab('studio'));
+      tabMediaBtn.addEventListener('click', () => applyTab('media'));
       tabMasterBtn.addEventListener('click', () => applyTab('master'));
 
       toggleEyeBtn.addEventListener('click', () => {
