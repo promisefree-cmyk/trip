@@ -881,12 +881,23 @@
 
     // === 7. Scene Meshes & Dynamic Material Handles ===
     const morphMeshes = [];
+    let skullMesh = null;
+    let skullBasePos = new THREE.Vector3();
     let muscMesh = null;
     let fasciaMesh = null;
     let fasciaMat = null;
     let isDarkTheme = true;
     let currentMode = 'both';
     let targetTourBoost = 0.0;
+
+    // Exact articulated SE(3) rigid transform for SkullPorcelain (ZERO deformation, synced 1:1 to Blender C0-C1 chain!)
+    const SKULL_RIGID = {
+      pivY: 0.1230,
+      pivZ: -0.0180,
+      dy: -0.0143,
+      dz: 0.0415,
+      rotX: -3.50 * Math.PI / 180,
+    };
 
     function applyTheme(dark) {
       isDarkTheme = dark;
@@ -942,6 +953,19 @@
           m.morphTargetInfluences[0] = clamped;
         }
       }
+      // Pure Rigid-Body SE(3) Skull Transform around C0-C1 Atlanto-Occipital Pivot (ZERO skull warping at ANY %!)
+      if (skullMesh) {
+        const theta = SKULL_RIGID.rotX * clamped;
+        skullMesh.rotation.set(theta, 0, 0);
+        const c = Math.cos(theta), s = Math.sin(theta);
+        const ry = SKULL_RIGID.pivY * c - SKULL_RIGID.pivZ * s;
+        const rz = SKULL_RIGID.pivY * s + SKULL_RIGID.pivZ * c;
+        skullMesh.position.set(
+          skullBasePos.x,
+          skullBasePos.y + (SKULL_RIGID.pivY - ry) + SKULL_RIGID.dy * clamped,
+          skullBasePos.z + (SKULL_RIGID.pivZ - rz) + SKULL_RIGID.dz * clamped
+        );
+      }
       // Dynamically intensify 2K Baked Sculpted Silk Pleat Normal Depth from 0% (smooth sheer) -> 100% (crisp satin pleats!)
       if (fasciaMat) {
         const pleatStrength = 0.02 + Math.pow(clamped, 0.85) * 1.32;
@@ -955,7 +979,7 @@
     }
 
     // === 8. Load Pro Cloth-Sim AB-2 Pearl-Silk GLB ===
-    const MODEL_URL = './models/ab2_silk_pro.glb?v=20261206khronos';
+    const MODEL_URL = './models/ab2_silk_pro.glb?v=20261206rigid3';
     const gltfLoader = new GLTFLoader();
     gltfLoader.setMeshoptDecoder(MeshoptDecoder);
 
@@ -971,6 +995,11 @@
           }
 
           if (n.includes('SkullPorcelain') || n.includes('SkeletonBust')) {
+            const isSkull = n.includes('SkullPorcelain');
+            if (isSkull) {
+              skullMesh = obj;
+              skullBasePos.copy(obj.position);
+            }
             const srcMap = obj.material && obj.material.map ? obj.material.map : null;
             const srcNorm = obj.material && obj.material.normalMap ? obj.material.normalMap : null;
             if (srcNorm) {
@@ -978,7 +1007,6 @@
               srcNorm.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
               srcNorm.needsUpdate = true;
             }
-            const isSkull = n.includes('SkullPorcelain');
             obj.material = new THREE.MeshPhysicalMaterial({
               map: srcMap,
               normalMap: srcNorm,
