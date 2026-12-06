@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>看板犬えーしろー 紹介リール試写室（声3パターン比較）｜ACカイロプラクティック</title>
+<title>看板犬えーしろー 紹介リール試写室（日英4パターン比較）｜ACカイロプラクティック</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -67,8 +67,8 @@
   }
   .voice-tabs {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 6px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
     margin-bottom: 14px;
   }
   .v-tab {
@@ -76,23 +76,23 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 3px;
-    min-height: 56px;
-    padding: 7px 4px;
+    gap: 2px;
+    min-height: 54px;
+    padding: 7px 8px;
     border-radius: 13px;
     border: 2px solid var(--border);
     background: #F4F7FB;
     color: var(--ink);
     font-family: inherit;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 800;
-    line-height: 1.2;
+    line-height: 1.25;
     white-space: nowrap;
     cursor: pointer;
     transition: all 0.15s;
   }
   .v-tab .sub-tag {
-    font-size: 10px;
+    font-size: 10.5px;
     font-weight: 700;
     opacity: 0.78;
   }
@@ -212,9 +212,9 @@
 <body>
 <header>
   <div class="wrap">
-    <span class="badge">INSTAGRAM REEL REVIEW ROOM — VOICE 3-WAY</span>
+    <span class="badge">INSTAGRAM REEL REVIEW ROOM — JP & EN 4-WAY</span>
     <h1>看板犬「えーしろー」紹介リール試写室</h1>
-    <p class="lead">参考動画風の「弾むわんこ声」を追加しました。上の3つのボタンで1タップ聴き比べ＆そのままスマホ保存できます。</p>
+    <p class="lead">新設の「英語ダークヒーロー版」をはじめ、日英4パターンを1タップで見比べてそのままスマホ保存できます。</p>
   </div>
 </header>
 
@@ -222,13 +222,17 @@
   <div class="grid">
     <div class="card">
       <div class="voice-tabs">
-        <button id="tab-wanko" class="v-tab active" type="button" onclick="switchVoice('wanko')">
+        <button id="tab-en_hero" class="v-tab active" type="button" onclick="switchVoice('en_hero')">
+          <span>英語ダークヒーロー</span>
+          <span class="sub-tag">NEW・渋い低音英語</span>
+        </button>
+        <button id="tab-wanko" class="v-tab" type="button" onclick="switchVoice('wanko')">
           <span>参考風わんこ</span>
-          <span class="sub-tag">NEW・高め弾む</span>
+          <span class="sub-tag">高め弾む日本語</span>
         </button>
         <button id="tab-cute" class="v-tab" type="button" onclick="switchVoice('cute')">
           <span>かわいい声</span>
-          <span class="sub-tag">自然で明るめ</span>
+          <span class="sub-tag">自然で明るい日本語</span>
         </button>
         <button id="tab-shibui" class="v-tab" type="button" onclick="switchVoice('shibui')">
           <span>渋い声</span>
@@ -236,7 +240,7 @@
         </button>
       </div>
       <div class="phone-frame">
-        <video id="reel-video" controls playsinline preload="metadata" poster="ac_kun_intro_poster.jpg?v=12" src="eishiro_wanko_instagram_reel.mp4?v=12">
+        <video id="reel-video" controls playsinline preload="metadata" poster="eishiro_en_hero_poster.jpg?v=13" src="eishiro_en_hero_instagram_reel.mp4?v=13">
           お使いのブラウザでは動画を再生できません。
         </video>
       </div>
@@ -252,33 +256,33 @@
       <h2>動画の仕様と構成</h2>
       <div class="meta-list">
         <div class="meta-item"><span class="meta-k">サイズ</span><span class="meta-v">1080 × 1920（9:16）</span></div>
-        <div class="meta-item"><span class="meta-k">長さ</span><span class="meta-v" id="meta-dur">82.8秒</span></div>
-        <div class="meta-item"><span class="meta-k">選択中の声</span><span class="meta-v" id="meta-voice">参考動画風・弾むわんこ声</span></div>
+        <div class="meta-item"><span class="meta-k">長さ</span><span class="meta-v" id="meta-dur">87.0秒</span></div>
+        <div class="meta-item"><span class="meta-k">選択中の声</span><span class="meta-v" id="meta-voice">英語・渋いダークヒーロー声</span></div>
         <div class="meta-item"><span class="meta-k">ラスト演出</span><span class="meta-v">4本足疾走→ニコニコ顔ズーム</span></div>
       </div>
 
       <div class="bar">
-        <h2 style="margin:0;">Instagram 投稿文（案）</h2>
+        <h2 id="caption-heading" style="margin:0;">Instagram 投稿文（英語案）</h2>
         <button class="copy-btn" onclick="copyCaption(this)">投稿文をコピー</button>
       </div>
-      <div id="ig-caption" class="caption-box">こんにちは！ACカイロプラクティックの看板犬、えーしろーどす🐾
-京都生まれ、中目黒育ち。自慢の院をご案内しますわ！
+      <div id="ig-caption" class="caption-box">Hello. I am Eishiro, the mascot dog of AC Chiropractic Nakameguro 🐾
+Born in Kyoto, raised in Nakameguro. Let me show you our clinic.
 
-🌿 中目黒・目黒川沿いのビル5階（駅から徒歩約4分・落ち着ける個室）
-✨ 名前「AC」＝ Active Care（自分の身体を自分で整えるケア）
-🏅 WHO国際基準の専門プロのみ担当／ボキボキしない方法も選べて安心
-🏥 同じビル1階・2階の「ロコクリニック中目黒さん」と医療連携
-🎉 開院15周年（2027年で16周年）・月間450人以上来院・延べ10万人超・クチコミ★4.9
-👨‍⚕️ 臨床歴22年の庭野院長＆筋膜ケアの得意な杉山先生が担当
-🌍 英語対応・お子様連れ・産前産後ケアも大歓迎どす
-🌙 火〜金は夜22時まで・土日も営業（お仕事帰りや休日も通いやすいんやで）
+🌿 5th floor along the Meguro River (4-min walk from Nakameguro Sta. · calm private rooms)
+✨ AC = Active Care — hands-on care plus daily posture &amp; self-care support
+🏅 WHO-standard professionals only · non-cracking options available for first-timers
+🏥 Medical partnership with Loco Clinic Nakameguro downstairs (1F &amp; 2F)
+🎉 15th Anniversary (16th in 2027) · 450+ monthly visits · 100,000+ total sessions · ★4.9 on Google
+👨‍⚕️ Director Sho Niwano (22 yrs clinical exp.) &amp; Fascia specialist Yoshihiko Sugiyama
+🌍 English-friendly · kids welcome · pre &amp; postnatal care available
+🌙 Open until 10 PM Tue–Fri &amp; open Sat–Sun (9:00–19:00, closed Mon)
 
-※動画の最後までぜひご覧ください🐾
+Watch until the very end... 🐾
 
-▼ ご予約・くわしいご案内はプロフィールのリンクから
+▼ Easy online booking via link in bio
 @acchiro_2011
 
-#ACカイロプラクティック #看板犬えーしろー #えーしろー #中目黒 #中目黒整体 #中目黒カイロプラクティック #目黒川 #カイロプラクティック #WHO基準カイロプラクター #筋膜ケア #産前産後ケア</div>
+#ACChiropractic #Nakameguro #TokyoChiropractor #EnglishSpeakingTokyo #MeguroRiver #ActiveCare #WHOStandard #FasciaCare #TokyoWellness #Eishiro</div>
     </div>
   </div>
 </main>
@@ -286,23 +290,43 @@
 <footer>AC Chiropractic Nakameguro — Private Review Room (noindex)</footer>
 
 <script>
+const CAPTIONS = {
+  ja: "こんにちは！ACカイロプラクティックの看板犬、えーしろーどす🐾\n京都生まれ、中目黒育ち。自慢の院をご案内しますわ！\n\n🌿 中目黒・目黒川沿いのビル5階（駅から徒歩約4分・落ち着ける個室）\n✨ 名前「AC」＝ Active Care（自分の身体を自分で整えるケア）\n🏅 WHO国際基準の専門プロのみ担当／ボキボキしない方法も選べて安心\n🏥 同じビル1階・2階の「ロコクリニック中目黒さん」と医療連携\n🎉 開院15周年（2027年で16周年）・月間450人以上来院・延べ10万人超・クチコミ★4.9\n👨‍⚕️ 臨床歴22年の庭野院長＆筋膜ケアの得意な杉山先生が担当\n🌍 英語対応・お子様連れ・産前産後ケアも大歓迎どす\n🌙 火〜金は夜22時まで・土日も営業（お仕事帰りや休日も通いやすいんやで）\n\n※動画の最後までぜひご覧ください🐾\n\n▼ ご予約・くわしいご案内はプロフィールのリンクから\n@acchiro_2011\n\n#ACカイロプラクティック #看板犬えーしろー #えーしろー #中目黒 #中目黒整体 #中目黒カイロプラクティック #目黒川 #カイロプラクティック #WHO基準カイロプラクター #筋膜ケア #産前産後ケア",
+  en: "Hello. I am Eishiro, the mascot dog of AC Chiropractic Nakameguro 🐾\nBorn in Kyoto, raised in Nakameguro. Let me show you our clinic.\n\n🌿 5th floor along the Meguro River (4-min walk from Nakameguro Sta. · calm private rooms)\n✨ AC = Active Care — hands-on care plus daily posture & self-care support\n🏅 WHO-standard professionals only · non-cracking options available for first-timers\n🏥 Medical partnership with Loco Clinic Nakameguro downstairs (1F & 2F)\n🎉 15th Anniversary (16th in 2027) · 450+ monthly visits · 100,000+ total sessions · ★4.9 on Google\n👨‍⚕️ Director Sho Niwano (22 yrs clinical exp.) & Fascia specialist Yoshihiko Sugiyama\n🌍 English-friendly · kids welcome · pre & postnatal care available\n🌙 Open until 10 PM Tue–Fri & open Sat–Sun (9:00–19:00, closed Mon)\n\nWatch until the very end... 🐾\n\n▼ Easy online booking via link in bio\n@acchiro_2011\n\n#ACChiropractic #Nakameguro #TokyoChiropractor #EnglishSpeakingTokyo #MeguroRiver #ActiveCare #WHOStandard #FasciaCare #TokyoWellness #Eishiro"
+};
+
 const VARIANTS = {
+  en_hero: {
+    url: "eishiro_en_hero_instagram_reel.mp4?v=13",
+    poster: "eishiro_en_hero_poster.jpg?v=13",
+    lang: "en",
+    filename: "ac_chiro_eishiro_en_hero_reel.mp4",
+    dur: "87.0秒",
+    label: "英語・渋いダークヒーロー声",
+    shareTitle: "Eishiro AC Chiropractic Reel (English Dark-Hero)"
+  },
   wanko: {
-    url: "eishiro_wanko_instagram_reel.mp4?v=12",
+    url: "eishiro_wanko_instagram_reel.mp4?v=13",
+    poster: "ac_kun_intro_poster.jpg?v=13",
+    lang: "ja",
     filename: "ac_chiro_eishiro_wanko_reel.mp4",
     dur: "82.8秒",
     label: "参考動画風・弾むわんこ声",
     shareTitle: "看板犬えーしろー 紹介リール（参考風わんこ声）"
   },
   cute: {
-    url: "ac_kun_intro_instagram_reel.mp4?v=12",
+    url: "ac_kun_intro_instagram_reel.mp4?v=13",
+    poster: "ac_kun_intro_poster.jpg?v=13",
+    lang: "ja",
     filename: "ac_chiro_eishiro_cute_reel.mp4",
     dur: "84.6秒",
     label: "自然で明るいかわいらしい声",
     shareTitle: "看板犬えーしろー 紹介リール（かわいらしい声）"
   },
   shibui: {
-    url: "eishiro_shibui_instagram_reel.mp4?v=12",
+    url: "eishiro_shibui_instagram_reel.mp4?v=13",
+    poster: "ac_kun_intro_poster.jpg?v=13",
+    lang: "ja",
     filename: "ac_chiro_eishiro_shibui_reel.mp4",
     dur: "82.5秒",
     label: "落ち着いた渋い京都弁声",
@@ -310,7 +334,7 @@ const VARIANTS = {
   }
 };
 
-let activeKey = "wanko";
+let activeKey = "en_hero";
 const blobCache = {};
 const fileCache = {};
 let isFetching = false;
@@ -319,16 +343,19 @@ function switchVoice(key) {
   if (key === activeKey) return;
   activeKey = key;
   const cfg = VARIANTS[key];
-  ["wanko", "cute", "shibui"].forEach(k => {
+  ["en_hero", "wanko", "cute", "shibui"].forEach(k => {
     const el = document.getElementById("tab-" + k);
     if (el) el.classList.toggle("active", k === key);
   });
   const vid = document.getElementById("reel-video");
   vid.pause();
+  vid.poster = cfg.poster;
   vid.src = cfg.url;
   vid.load();
   document.getElementById("meta-dur").textContent = cfg.dur;
   document.getElementById("meta-voice").textContent = cfg.label;
+  document.getElementById("caption-heading").textContent = cfg.lang === "en" ? "Instagram 投稿文（英語案）" : "Instagram 投稿文（日本語案）";
+  document.getElementById("ig-caption").textContent = CAPTIONS[cfg.lang];
   const mainBtn = document.getElementById("save-main-btn");
   mainBtn.classList.remove("ready");
   mainBtn.textContent = "この動画を保存する（スマホ写真・PC対応）";
