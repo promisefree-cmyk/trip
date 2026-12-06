@@ -199,7 +199,13 @@
       font-size: 11.5px;
       font-weight: 500;
       color: var(--ink-soft);
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.72);
       white-space: nowrap;
+    }
+    html.theme-light .scrubber-end {
+      color: #242E28;
+      font-weight: 600;
+      text-shadow: 0 1px 6px rgba(244, 239, 231, 0.96), 0 0 12px rgba(244, 239, 231, 0.90);
     }
     .scrubber-input {
       -webkit-appearance: none;
@@ -249,27 +255,69 @@
       height: 3.5px;
       border-radius: 99px;
       background: rgba(160, 152, 138, 0.24);
-      margin: 0 auto 8px;
+      margin: 0 auto 7px;
+    }
+    /* 3-Movement Biomechanical Pill Switcher (Law Spec v2.0) */
+    .motion-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin: 0 0 8px;
+    }
+    .motion-btn {
+      appearance: none;
+      min-height: 36px;
+      border: 1px solid var(--pill-border);
+      background: var(--pill-bg);
+      color: var(--ink-soft);
+      font-family: var(--sans);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      padding: 6px 4px;
+      border-radius: 999px;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background 180ms ease, color 180ms ease, border-color 180ms ease, transform 85ms ease;
+    }
+    .motion-btn:active { transform: scale(0.97); }
+    .motion-btn.is-active {
+      color: #101A16;
+      background: linear-gradient(180deg, #E8CA88 0%, #CCA559 100%);
+      border-color: rgba(242, 217, 160, 0.85);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+    }
+    html.theme-light .motion-btn.is-active {
+      color: #FAF8F4;
+      background: linear-gradient(180deg, #214534 0%, #193527 100%);
+      border-color: #193527;
     }
     .sheet-title {
-      margin: 0 0 6px;
+      margin: 0 0 2px;
       text-align: center;
-      font-size: 17px;
+      font-size: 15.5px;
       font-weight: 700;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.02em;
       color: var(--ink);
     }
+    .sheet-sub {
+      margin: 0 0 7px;
+      text-align: center;
+      font-size: 11px;
+      line-height: 1.45;
+      color: var(--ink-soft);
+    }
 
-    /* Ultra-clean 1-row 3-zone thickness & tension gradient legend */
+    /* Ultra-clean 1-row 3-tier tension & stretch legend (Law Spec v2.0) */
     .zone-legend {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
-      margin: 0 0 9px;
+      gap: 10px;
+      margin: 0 0 8px;
       font-size: 10.5px;
       font-weight: 500;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.01em;
       color: var(--ink-soft);
       white-space: nowrap;
     }
@@ -284,17 +332,17 @@
       border-radius: 50%;
       flex-shrink: 0;
     }
-    .zone-dot.is-thick {
-      background: linear-gradient(135deg, #FFF7EC 0%, #E7BCA0 100%);
-      border: 1px solid rgba(255, 248, 236, 0.72);
+    .zone-dot.is-core {
+      background: radial-gradient(circle at 35% 35%, #E8B852 0%, #A96918 75%, #7C480D 100%);
+      border: 1px solid rgba(236, 194, 106, 0.85);
     }
     .zone-dot.is-tense {
-      background: linear-gradient(135deg, #F6D082 0%, #DA9152 100%);
-      border: 1px solid rgba(246, 208, 130, 0.65);
+      background: linear-gradient(135deg, #F4E6C8 0%, #D5B57A 100%);
+      border: 1px solid rgba(235, 214, 168, 0.72);
     }
     .zone-dot.is-stretch {
-      background: linear-gradient(135deg, rgba(188, 224, 252, 0.92) 0%, rgba(92, 152, 212, 0.55) 100%);
-      border: 1px solid rgba(176, 216, 248, 0.65);
+      background: linear-gradient(135deg, #83A5C0 0%, #46627A 100%);
+      border: 1px solid rgba(154, 186, 212, 0.65);
     }
 
     /* Live Audio Guide Caption Banner (hidden when idle) */
@@ -531,18 +579,24 @@
       </div>
       <div class="scrubber-row">
         <span class="scrubber-end">楽な姿勢</span>
-        <input type="range" min="0" max="100" value="75" id="posture-slider" class="scrubber-input" aria-label="スマホ首の深さ" />
-        <span class="scrubber-end">スマホ首</span>
+        <input type="range" min="0" max="100" value="75" id="posture-slider" class="scrubber-input" aria-label="姿勢の深さ" />
+        <span class="scrubber-end" id="scrubber-end-label">スマホ首</span>
       </div>
     </div>
 
     <div class="sheet">
       <div class="sheet-handle"></div>
-      <h1 class="sheet-title">スマホを見下ろすクセ</h1>
-      <div class="zone-legend" aria-label="筋膜の状態ガイド">
-        <span class="zone-chip"><span class="zone-dot is-thick"></span>厚く重なる</span>
-        <span class="zone-chip"><span class="zone-dot is-tense"></span>強く緊張</span>
-        <span class="zone-chip"><span class="zone-dot is-stretch"></span>薄く伸びる</span>
+      <div class="motion-pills" role="group" aria-label="動き・クセの切替">
+        <button type="button" class="motion-btn is-active" data-motion="phone">スマホ首</button>
+        <button type="button" class="motion-btn" data-motion="rounded">巻き肩</button>
+        <button type="button" class="motion-btn" data-motion="spiral">片側ひねり</button>
+      </div>
+      <h1 class="sheet-title" id="sheet-title">スマホを見下ろすクセ</h1>
+      <p class="sheet-sub" id="sheet-sub">首の前が頭を引き、首の後ろの付け根に重みが集中する</p>
+      <div class="zone-legend" aria-label="張力の見方">
+        <span class="zone-chip"><span class="zone-dot is-core"></span>濃金：一番の張力芯</span>
+        <span class="zone-chip"><span class="zone-dot is-tense"></span>淡金：重なり帯</span>
+        <span class="zone-chip"><span class="zone-dot is-stretch"></span>青灰：伸びる側</span>
       </div>
 
       <div class="tour-banner" id="tour-banner" aria-live="polite">
@@ -738,8 +792,8 @@
     controls.maxPolarAngle = 2.25;
 
     const isPortrait = () => window.innerHeight > window.innerWidth;
-    const baseDist = () => (isPortrait() ? 1.77 : 1.15);
-    const baseTargetY = () => (isPortrait() ? -0.072 : -0.005);
+    const baseDist = () => (isPortrait() ? 1.84 : 1.15);
+    const baseTargetY = () => (isPortrait() ? -0.090 : -0.008);
 
     const CAMERA_PRESETS = {
       // Iconic AB-2 Dark 3/4 portrait (serene ~30px breathing gap below title + draped silk chest center-stage!)
@@ -801,19 +855,108 @@
     goToPreset('front', true);
     controls.addEventListener('start', () => { camGoal = null; });
 
-    // === 5. Shared Shader Uniforms ===
+    // === 5. Shared Shader Uniforms (Law Spec v2.0: Continuous 3-Motion Scalar Tension Field!) ===
     const sharedUniforms = {
       uPosture: { value: 0.75 },
       uThemeDark: { value: 1.0 },
       uFasciaOnly: { value: 0.0 },
       uTourBoost: { value: 0.0 },
       uTime: { value: 0.0 },
+      uMotionWeights: { value: new THREE.Vector3(1.0, 0.0, 0.0) }, // x=phone, y=rounded, z=spiral
     };
 
-    // === 6. Zero-Salmon Retina Carved Muscle GLSL Helper (Unified Terracotta + Sculpted Slate-Blue Back) ===
+    // === 5.5 Shared Biomechanical Continuous Scalar Tension Field T(p, motion) ===
+    // Single continuous scalar field driving BOTH Layer 2 (wide flush champagne-gold) & Layer 3 (deep burnished-amber core line)
+    // across 3 real anatomical movements with ZERO rope, ZERO raised step, ZERO neon bloom!
+    const BIOMECH_TENSION_GLSL = /* glsl */ `
+      uniform vec3 uMotionWeights;
+
+      float segDistSurf(vec3 p, vec3 a, vec3 b, float zWeight) {
+        vec3 pa = p - a, ba = b - a;
+        float h = clamp(dot(pa, ba) / max(dot(ba, ba), 1e-6), 0.0, 1.0);
+        vec3 d = pa - ba * h;
+        d.z *= zWeight;
+        return length(d);
+      }
+      // Returns vec2(wideZoneField, sharpCoreField) from ONE continuous anatomical curve (0% rope, 100% flush!)
+      vec2 tubePair(vec3 p, vec3 a, vec3 b, float rZone, float zWeight) {
+        float d = segDistSurf(p, a, b, zWeight);
+        float zf = exp(-(d * d) / (rZone * rZone));
+        float rCore = rZone * 0.34;
+        float cf = exp(-(d * d) / (rCore * rCore));
+        return vec2(zf, cf);
+      }
+      vec2 max2(vec2 a, vec2 b) { return max(a, b); }
+
+      // Evaluates continuous (Layer 2 wide golden zone, Layer 3 deep burnished-amber core line) + stretchBlueMask + pull-wave
+      // Waypoints clinically audited by Robin (Z-Anatomy Y-up SI meters: +X=Left, -X=Right, +Y=Up, +Z=Front)
+      vec2 evalBiomechTension(vec3 p, out float stretchBlueMask, out float waveCoord, out float isFrontCore) {
+        vec3 ps = vec3(abs(p.x), p.y, p.z);
+        float frontW = smoothstep(-0.016, 0.030, p.z);
+        float backW  = smoothstep( 0.018, -0.030, p.z);
+
+        // --- MOVEMENT 0: スマホ首 (Forward Head: SFL anterior SCM->SC->Sternum + SBL bilateral paraspinal C7-T1 peak!) ---
+        vec2 p0_scm1 = tubePair(ps, vec3(0.055,  0.118, -0.015), vec3(0.042,  0.050,  0.038), 0.030, 0.45);
+        vec2 p0_scm2 = tubePair(ps, vec3(0.042,  0.050,  0.038), vec3(0.016, -0.023,  0.072), 0.032, 0.35);
+        vec2 p0_ster = tubePair(ps, vec3(0.012, -0.023,  0.074), vec3(0.005, -0.120,  0.094), 0.036, 0.22);
+        vec2 p0_st2  = tubePair(ps, vec3(0.005, -0.120,  0.094), vec3(0.010, -0.235,  0.092), 0.036, 0.22) * 0.94;
+        vec2 p0_f    = max2(max2(p0_scm1, p0_scm2), max2(p0_ster, p0_st2)) * frontW;
+
+        vec2 p0_sub  = tubePair(ps, vec3(0.022,  0.126, -0.062), vec3(0.024,  0.070, -0.054), 0.030, 0.32);
+        vec2 p0_c7   = tubePair(ps, vec3(0.024,  0.070, -0.054), vec3(0.028,  0.010, -0.076), 0.036, 0.28);
+        vec2 p0_th   = tubePair(ps, vec3(0.028,  0.010, -0.076), vec3(0.030, -0.120, -0.098), 0.036, 0.25) * 0.90;
+        vec2 p0_trap = tubePair(ps, vec3(0.026,  0.068, -0.054), vec3(0.115, -0.010, -0.026), 0.032, 0.35) * 0.80;
+        vec2 p0_b    = max2(max2(p0_sub, p0_c7), max2(p0_th, p0_trap)) * backW;
+        vec2 t0      = clamp(max2(p0_f, p0_b), 0.0, 1.0);
+        float st0    = backW * smoothstep(-0.165, -0.020, p.y) * smoothstep(0.195, 0.040, abs(p.x));
+
+        // --- MOVEMENT 1: 巻き肩・腕組み (Rounded Shoulders: DFAL coracoid + SFAL subclavicular horizontal arch + DBAL rhomboids!) ---
+        float belowClav = smoothstep(-0.016, -0.036, p.y);
+        vec2 p1_df1  = tubePair(ps, vec3(0.080, -0.155,  0.082), vec3(0.132, -0.052,  0.048), 0.038, 0.28);
+        vec2 p1_df2  = tubePair(ps, vec3(0.132, -0.052,  0.048), vec3(0.152, -0.135,  0.062), 0.036, 0.30);
+        vec2 p1_sf1  = tubePair(ps, vec3(0.026, -0.074,  0.092), vec3(0.116, -0.082,  0.080), 0.040, 0.25);
+        vec2 p1_sf2  = tubePair(ps, vec3(0.116, -0.082,  0.080), vec3(0.162, -0.105,  0.058), 0.036, 0.30) * 0.92;
+        vec2 p1_f    = max2(max2(p1_df1, p1_df2), max2(p1_sf1, p1_sf2)) * frontW * belowClav;
+
+        vec2 p1_rh1  = tubePair(ps, vec3(0.012, -0.085, -0.098), vec3(0.068, -0.095, -0.098), 0.038, 0.25);
+        vec2 p1_rh2  = tubePair(ps, vec3(0.068, -0.095, -0.098), vec3(0.110, -0.105, -0.082), 0.038, 0.28);
+        vec2 p1_inf  = tubePair(ps, vec3(0.110, -0.105, -0.082), vec3(0.155, -0.092, -0.050), 0.036, 0.32) * 0.90;
+        vec2 p1_b    = max2(max2(p1_rh1, p1_rh2), p1_inf) * backW;
+        vec2 t1      = clamp(max2(p1_f, p1_b), 0.0, 1.0);
+        float st1    = backW * smoothstep(-0.235, -0.140, p.y) * smoothstep(0.035, -0.040, p.y);
+
+        // --- MOVEMENT 2: 片側ひねり・荷物 (Asymmetric Right-Hiked LL + Left-Rotation SPL Helix! +X=Left, -X=Right) ---
+        vec2 p2_rll1 = tubePair(p, vec3(-0.052,  0.118, -0.015), vec3(-0.088,  0.042, -0.022), 0.034, 0.40);
+        vec2 p2_rll2 = tubePair(p, vec3(-0.088,  0.042, -0.022), vec3(-0.162,  0.005, -0.005), 0.036, 0.38);
+        vec2 p2_rll3 = tubePair(p, vec3(-0.150, -0.045,  0.005), vec3(-0.138, -0.220,  0.012), 0.038, 0.45) * 0.88;
+        vec2 p2_spl1 = tubePair(p, vec3( 0.055,  0.118, -0.025), vec3( 0.000, -0.025, -0.082), 0.036, 0.30) * backW;
+        vec2 p2_spl2 = tubePair(p, vec3( 0.000, -0.025, -0.082), vec3(-0.078, -0.090, -0.090), 0.040, 0.26) * backW;
+        vec2 p2_spl3 = tubePair(p, vec3(-0.078, -0.090, -0.090), vec3(-0.142, -0.180,  0.015), 0.040, 0.42);
+        vec2 p2_spl4 = tubePair(p, vec3(-0.142, -0.180,  0.015), vec3(-0.042, -0.245,  0.088), 0.040, 0.28) * frontW;
+        vec2 p2_rscm = tubePair(p, vec3(-0.052,  0.115, -0.012), vec3(-0.018, -0.023,  0.070), 0.032, 0.38) * frontW;
+        vec2 p2_f    = max2(max2(p2_rll1, p2_rll2), max2(max2(p2_rll3, p2_spl3), max2(p2_spl4, p2_rscm)));
+        vec2 p2_b    = max2(max2(p2_spl1, p2_spl2), p2_rll1 * backW);
+        vec2 t2      = clamp(max2(p2_f, p2_b), 0.0, 1.0);
+        float st2    = smoothstep(-0.015, 0.050, p.x) * smoothstep(-0.240, -0.010, p.y) * smoothstep(0.055, -0.020, p.z);
+
+        vec2 T = t0 * uMotionWeights.x + t1 * uMotionWeights.y + t2 * uMotionWeights.z;
+        stretchBlueMask = clamp(st0 * uMotionWeights.x + st1 * uMotionWeights.y + st2 * uMotionWeights.z, 0.0, 1.0);
+        float fC = p0_f.x * uMotionWeights.x + p1_f.x * uMotionWeights.y + p2_f.x * uMotionWeights.z;
+        float bC = p0_b.x * uMotionWeights.x + p1_b.x * uMotionWeights.y + p2_b.x * uMotionWeights.z;
+        isFrontCore = step(bC, fC);
+        waveCoord = (p.y * 1.0) * uMotionWeights.x
+                  + (abs(p.x) * 1.15 - p.y * 0.35) * uMotionWeights.y
+                  + ((p.x - p.y) * 0.85) * uMotionWeights.z;
+        return clamp(T, 0.0, 1.0);
+      }
+    `;
+
+    // === 6. Zero-Salmon Retina Carved Muscle GLSL Helper (Reference-Image Velvety Burnt-Sienna + Flush 2-Tier Tension!) ===
     const MUSCLE_GLSL_HELPERS = /* glsl */ `
       uniform float uPosture;
       uniform float uThemeDark;
+      uniform float uTime;
+      ${BIOMECH_TENSION_GLSL}
       varying vec2 vFlowUv;
       varying vec3 vLocalPos;
       varying vec3 vLocalNormal;
@@ -879,7 +1022,7 @@
       }
     `;
 
-    // === 7. Scene Meshes & Dynamic Material Handles ===
+    // === 7. Scene Meshes, 3-Movement Biomechanical State & Dynamic Material Handles ===
     const morphMeshes = [];
     let skullMesh = null;
     let skullBasePos = new THREE.Vector3();
@@ -889,15 +1032,73 @@
     let isDarkTheme = true;
     let currentMode = 'both';
     let targetTourBoost = 0.0;
+    let currentMotionKey = 'phone';
+    let currentPostureVal = 0.75;
 
-    // Exact articulated SE(3) rigid transform for SkullPorcelain (ZERO deformation, synced 1:1 to Blender C0-C1 chain!)
-    const SKULL_RIGID = {
-      pivY: 0.1230,
-      pivZ: -0.0180,
-      dy: -0.0143,
-      dz: 0.0415,
-      rotX: -3.50 * Math.PI / 180,
+    const sheetTitleEl = document.getElementById('sheet-title');
+    const sheetSubEl = document.getElementById('sheet-sub');
+    const scrubberEndEl = document.getElementById('scrubber-end-label');
+
+    // Exact articulated SE(3) rigid skull transforms for all 3 movements (ZERO skull warping at ANY posture/motion!)
+    const MOTION_PROFILES = {
+      phone: {
+        weights: new THREE.Vector3(1.0, 0.0, 0.0),
+        endLabel: 'スマホ首',
+        title: 'スマホを見下ろすクセ',
+        sub: '首の前が頭を引き、首の後ろの付け根に重みが集中する',
+        morphScale: 1.0,
+        skull: { dy: -0.0143, dz: 0.0415, rotX: -3.50 * Math.PI / 180, rotY: 0.0, rotZ: 0.0 },
+      },
+      rounded: {
+        weights: new THREE.Vector3(0.0, 1.0, 0.0),
+        endLabel: '巻き肩',
+        title: '巻き肩・腕組みのクセ',
+        sub: '胸の奥が肩を前へ巻き込み、肩甲骨のまわりが外へ引かれ続ける',
+        morphScale: 0.62,
+        skull: { dy: -0.0082, dz: 0.0255, rotX: -2.00 * Math.PI / 180, rotY: 0.0, rotZ: 0.0 },
+      },
+      spiral: {
+        weights: new THREE.Vector3(0.0, 0.0, 1.0),
+        endLabel: '片側ひねり',
+        title: '片側ひねり・荷物のクセ',
+        sub: '片側のクセが、首から反対側の背中へ斜めにつながる',
+        morphScale: 0.50,
+        skull: { dy: -0.0068, dz: 0.0205, rotX: -1.80 * Math.PI / 180, rotY: 8.5 * Math.PI / 180, rotZ: 3.6 * Math.PI / 180 },
+      },
     };
+    const SKULL_PIV = new THREE.Vector3(0.0, 0.1230, -0.0180);
+
+    // 0.65s smooth cubic-bezier morphing state (Law Spec v2.0)
+    const motionAnim = {
+      active: false,
+      startMs: 0,
+      durMs: 650,
+      fromW: new THREE.Vector3(1, 0, 0),
+      toW: new THREE.Vector3(1, 0, 0),
+    };
+    function easeOutQuart(t) { return 1 - Math.pow(1 - t, 3.2); }
+
+    function setMotionMode(key, instant = false) {
+      if (!MOTION_PROFILES[key]) return;
+      currentMotionKey = key;
+      const prof = MOTION_PROFILES[key];
+      document.querySelectorAll('[data-motion]').forEach((b) => {
+        b.classList.toggle('is-active', b.dataset.motion === key);
+      });
+      if (sheetTitleEl) sheetTitleEl.textContent = prof.title;
+      if (sheetSubEl) sheetSubEl.textContent = prof.sub;
+      if (scrubberEndEl) scrubberEndEl.textContent = prof.endLabel;
+      if (instant) {
+        sharedUniforms.uMotionWeights.value.copy(prof.weights);
+        motionAnim.active = false;
+        applyPosture(currentPostureVal);
+      } else {
+        motionAnim.fromW.copy(sharedUniforms.uMotionWeights.value);
+        motionAnim.toW.copy(prof.weights);
+        motionAnim.startMs = performance.now();
+        motionAnim.active = true;
+      }
+    }
 
     function applyTheme(dark) {
       isDarkTheme = dark;
@@ -909,25 +1110,25 @@
       sharedUniforms.uThemeDark.value = dark ? 1.0 : 0.0;
 
       if (dark) {
-        renderer.toneMappingExposure = 1.04;
-        scene.environmentIntensity = 0.44;
-        keyLight.intensity = 2.55;
+        renderer.toneMappingExposure = 0.96;
+        scene.environmentIntensity = 0.34;
+        keyLight.intensity = 2.45;
         fillLight.color.setHex(0xC8D8E8);
-        fillLight.intensity = 0.52;
-        rimLight.intensity = 1.60;
+        fillLight.intensity = 0.44;
+        rimLight.intensity = 1.55;
         hemiLight.color.setHex(0xEAE2D6);
         hemiLight.groundColor.setHex(0x0B120F);
-        hemiLight.intensity = 0.24;
+        hemiLight.intensity = 0.20;
       } else {
-        renderer.toneMappingExposure = 1.02;
-        scene.environmentIntensity = 0.34;
-        keyLight.intensity = 2.15;
+        renderer.toneMappingExposure = 0.98;
+        scene.environmentIntensity = 0.30;
+        keyLight.intensity = 2.08;
         fillLight.color.setHex(0xF3ECE2);
-        fillLight.intensity = 1.02;
-        rimLight.intensity = 0.72;
+        fillLight.intensity = 0.92;
+        rimLight.intensity = 0.68;
         hemiLight.color.setHex(0xFAF6EE);
         hemiLight.groundColor.setHex(0xD8CEC0);
-        hemiLight.intensity = 0.52;
+        hemiLight.intensity = 0.48;
       }
 
       document.querySelectorAll('[data-theme]').forEach((b) => {
@@ -945,33 +1146,52 @@
       sharedUniforms.uFasciaOnly.value = mode === 'fascia' ? 1.0 : 0.0;
     }
 
-    function applyPosture(v) {
-      const clamped = Math.max(0, Math.min(1, v));
+    const _tmpEuler = new THREE.Euler(0, 0, 0, 'YXZ');
+    const _tmpQuat = new THREE.Quaternion();
+    const _tmpPivRot = new THREE.Vector3();
+
+    function updateRigFromState(postureVal, breathOffset = 0.0) {
+      const clamped = Math.max(0, Math.min(1, postureVal));
+      const mw = sharedUniforms.uMotionWeights.value;
+      const effMorph = Math.max(0, Math.min(1, clamped * (
+        MOTION_PROFILES.phone.morphScale * mw.x +
+        MOTION_PROFILES.rounded.morphScale * mw.y +
+        MOTION_PROFILES.spiral.morphScale * mw.z
+      ) + breathOffset));
       sharedUniforms.uPosture.value = clamped;
       for (const m of morphMeshes) {
         if (m.morphTargetInfluences && m.morphTargetInfluences.length > 0) {
-          m.morphTargetInfluences[0] = clamped;
+          m.morphTargetInfluences[0] = effMorph;
         }
       }
-      // Pure Rigid-Body SE(3) Skull Transform around C0-C1 Atlanto-Occipital Pivot (ZERO skull warping at ANY %!)
+      // Pure Rigid-Body SE(3) Skull Transform around C0-C1 Atlanto-Occipital Pivot (ZERO skull warping in ANY movement!)
       if (skullMesh) {
-        const theta = SKULL_RIGID.rotX * clamped;
-        skullMesh.rotation.set(theta, 0, 0);
-        const c = Math.cos(theta), s = Math.sin(theta);
-        const ry = SKULL_RIGID.pivY * c - SKULL_RIGID.pivZ * s;
-        const rz = SKULL_RIGID.pivY * s + SKULL_RIGID.pivZ * c;
+        const sp = MOTION_PROFILES.phone.skull, sr = MOTION_PROFILES.rounded.skull, ss = MOTION_PROFILES.spiral.skull;
+        const dy   = (sp.dy   * mw.x + sr.dy   * mw.y + ss.dy   * mw.z) * clamped;
+        const dz   = (sp.dz   * mw.x + sr.dz   * mw.y + ss.dz   * mw.z) * clamped;
+        const rotX = (sp.rotX * mw.x + sr.rotX * mw.y + ss.rotX * mw.z) * clamped;
+        const rotY = (sp.rotY * mw.x + sr.rotY * mw.y + ss.rotY * mw.z) * clamped;
+        const rotZ = (sp.rotZ * mw.x + sr.rotZ * mw.y + ss.rotZ * mw.z) * clamped;
+        _tmpEuler.set(rotX, rotY, rotZ, 'YXZ');
+        _tmpQuat.setFromEuler(_tmpEuler);
+        skullMesh.quaternion.copy(_tmpQuat);
+        _tmpPivRot.copy(SKULL_PIV).applyQuaternion(_tmpQuat);
         skullMesh.position.set(
-          skullBasePos.x,
-          skullBasePos.y + (SKULL_RIGID.pivY - ry) + SKULL_RIGID.dy * clamped,
-          skullBasePos.z + (SKULL_RIGID.pivZ - rz) + SKULL_RIGID.dz * clamped
+          skullBasePos.x + (SKULL_PIV.x - _tmpPivRot.x),
+          skullBasePos.y + (SKULL_PIV.y - _tmpPivRot.y) + dy,
+          skullBasePos.z + (SKULL_PIV.z - _tmpPivRot.z) + dz
         );
       }
-      // Dynamically intensify 2K Baked Sculpted Silk Pleat Normal Depth from 0% (smooth sheer) -> 100% (crisp satin pleats!)
       if (fasciaMat) {
-        const pleatStrength = 0.02 + Math.pow(clamped, 0.85) * 1.32;
+        const pleatStrength = 0.04 + Math.pow(clamped, 0.85) * 1.28;
         fasciaMat.normalScale.set(pleatStrength, pleatStrength);
       }
+    }
 
+    function applyPosture(v) {
+      const clamped = Math.max(0, Math.min(1, v));
+      currentPostureVal = clamped;
+      updateRigFromState(clamped, 0.0);
       const pct = Math.round(clamped * 100);
       slider.value = String(pct);
       pctText.textContent = `${pct}%`;
@@ -979,7 +1199,7 @@
     }
 
     // === 8. Load Pro Cloth-Sim AB-2 Pearl-Silk GLB ===
-    const MODEL_URL = './models/ab2_silk_pro.glb?v=20261206rigid3';
+    const MODEL_URL = './models/ab2_silk_pro.glb?v=20261206law4';
     const gltfLoader = new GLTFLoader();
     gltfLoader.setMeshoptDecoder(MeshoptDecoder);
 
@@ -1065,18 +1285,21 @@
             const muscMat = new THREE.MeshPhysicalMaterial({
               map: structMap,
               color: 0xFFFFFF,
-              roughness: 0.75,
+              roughness: 0.68,
               metalness: 0.0,
               clearcoat: 0.0,
-              sheen: 0.34,
-              sheenRoughness: 0.85,
-              sheenColor: new THREE.Color(0xD8B4A6),
-              envMapIntensity: 0.24,
+              specularIntensity: 0.22,
+              sheen: 0.14,
+              sheenRoughness: 0.72,
+              sheenColor: new THREE.Color(0xB86B55),
+              envMapIntensity: 0.22,
             });
-            muscMat.customProgramCacheKey = () => 'ab2_pro_muscle_v6';
+            muscMat.customProgramCacheKey = () => 'ab2_pro_muscle_law_v8';
             muscMat.onBeforeCompile = (shader) => {
               shader.uniforms.uPosture = sharedUniforms.uPosture;
               shader.uniforms.uThemeDark = sharedUniforms.uThemeDark;
+              shader.uniforms.uTime = sharedUniforms.uTime;
+              shader.uniforms.uMotionWeights = sharedUniforms.uMotionWeights;
 
               shader.vertexShader = shader.vertexShader
                 .replace(
@@ -1106,12 +1329,12 @@
                    #ifdef USE_MAP
                      structData = texture2D( map, vMapUv ).rgb;
                    #endif
-                   float bakedAO = clamp(structData.r, 0.20, 1.0);
+                   float bakedAO = clamp(structData.r, 0.16, 1.0);
                    float rawTendon = clamp(structData.g, 0.0, 1.0);
                    float toneId = clamp(structData.b, 0.45, 0.55);
 
                    float modeCode = vFiberDirAttr.a;
-                   float isStretchBlue = (step(0.18, modeCode) * (1.0 - step(0.50, modeCode))) + step(0.84, modeCode);
+                   float isStretchBlueAttr = (step(0.18, modeCode) * (1.0 - step(0.50, modeCode))) + step(0.84, modeCode);
 
                    float combNoise = 0.0;
                    vec2 ridges = computeCarvedMuscleRidges(combNoise);
@@ -1122,37 +1345,65 @@
                    float grooveCarve = clamp((1.0 - macroR) * 0.72 + (1.0 - microR) * 0.28, 0.0, 1.0);
                    grooveCarve *= (1.0 - tendonBlend * 0.86);
 
-                   // Rich burnt Italian terracotta wax-clay matching v4_var_ab2_fusion_dark (makes white pearl-silk pleats POP!)
+                   // Reference-image 1:1 deep velvety burnt-sienna terracotta sculpture (#9C4B38 -> #783324 -> #5E241A sRGB under AgX!)
                    vec3 clayBase = mix(
-                     vec3(0.468, 0.126, 0.074),
-                     vec3(0.455, 0.110, 0.058),
+                     vec3(0.320, 0.072, 0.038),
+                     vec3(0.285, 0.058, 0.028),
                      uThemeDark
                    );
-                   clayBase *= mix(0.95, 1.05, (toneId - 0.45) / 0.10);
+                   clayBase *= mix(0.94, 1.06, (toneId - 0.45) / 0.10);
 
-                   // Smoothly transition stretched upper-back trapezius -> sculpted slate-blue as posture increases!
-                   float blueAct = isStretchBlue * smoothstep(0.06, 0.72, uPosture);
-                   vec3 slateBlue = vec3(0.088, 0.168, 0.280);
-                   vec3 bellyCol = mix(clayBase, slateBlue, blueAct);
+                   // Continuous Biomechanical Scalar Tension Field (zone, sharpCore) shared with fascia!
+                   float dynStretchM = 0.0;
+                   float mWaveCoord = 0.0;
+                   float mFrontCore = 1.0;
+                   vec2 tPairM = evalBiomechTension(vLocalPos, dynStretchM, mWaveCoord, mFrontCore);
+                   float pActM = smoothstep(0.05, 0.85, uPosture);
 
-                   // ZERO-SALMON LAW: ONLY dark carved chisel grooves (strictly 0% white marbling!)
-                   vec3 grooveTint = mix(vec3(0.044, 0.009, 0.004), vec3(0.014, 0.026, 0.046), blueAct);
-                   vec3 carvedBelly = mix(bellyCol, grooveTint, grooveCarve * 0.65);
+                   // Movement-aware stretched slate-steel blue muscles (#5C7388 -> #3A4D60)
+                   float stretchComb = clamp(
+                     max(isStretchBlueAttr * uMotionWeights.x, dynStretchM) * pActM,
+                     0.0, 1.0
+                   );
+                   vec3 slateBlue = vec3(0.105, 0.182, 0.278);
+                   vec3 bellyCol = mix(clayBase, slateBlue, stretchComb);
 
-                   vec3 tendonBase = vec3(0.755, 0.685, 0.585);
-                   vec3 tendonCol = mix(tendonBase, vec3(0.50, 0.44, 0.36), (1.0 - microR) * 0.18);
+                   // ZERO-SALMON LAW: ONLY deep carved dark chisel grooves (0% white marbling!)
+                   vec3 grooveTint = mix(vec3(0.028, 0.005, 0.002), vec3(0.012, 0.022, 0.040), stretchComb);
+                   vec3 carvedBelly = mix(bellyCol, grooveTint, grooveCarve * 0.76);
+
+                   // Layer 2 (Wide Champagne-Gold) + Layer 3 (Distinct Deep Burnished-Amber Core) flush INSIDE exposed muscle fibers!
+                   float mTravel = 1.0 + 0.08 * sin(mWaveCoord * 18.0 - uTime * 2.0);
+                   float fibMod = 0.72 + 0.36 * macroR * (0.65 + 0.35 * microR);
+                   float mZone = smoothstep(0.16, 0.58, tPairM.x * pActM) * (1.0 - tendonBlend * 0.58);
+                   float mCore = smoothstep(0.22, 0.76, tPairM.y * pActM) * (1.0 - tendonBlend * 0.40);
+                   float mCorePin = pow(mCore, 1.45);
+
+                   vec3 mGoldZoneCol = mix(vec3(0.76, 0.56, 0.26), vec3(0.72, 0.52, 0.22), uThemeDark) * (0.76 + 0.32 * macroR);
+                   vec3 mCoreDeep    = vec3(0.22, 0.058, 0.003);
+                   vec3 mCoreRidge   = vec3(0.66, 0.285, 0.016);
+                   vec3 mGoldCoreCol = mix(mCoreDeep, mCoreRidge, clamp(macroR * 0.72 + microR * 0.28, 0.0, 1.0)) * mTravel;
+                   mGoldCoreCol = mix(mGoldCoreCol, vec3(0.32, 0.095, 0.004) * mTravel, mCorePin * 0.42);
+
+                   carvedBelly = mix(carvedBelly, mGoldZoneCol, clamp(mZone * 0.74 * fibMod, 0.0, 0.82));
+                   carvedBelly = mix(carvedBelly, mGoldCoreCol, clamp(mCore * 0.96 * fibMod, 0.0, 0.97));
+
+                   vec3 tendonBase = vec3(0.720, 0.650, 0.555);
+                   vec3 tendonCol = mix(tendonBase, vec3(0.46, 0.40, 0.33), (1.0 - microR) * 0.20);
                    vec3 finalCol = mix(carvedBelly, tendonCol, tendonBlend);
 
-                   vec3 aoFloor = mix(vec3(0.26, 0.12, 0.10), vec3(0.44, 0.38, 0.32), tendonBlend);
-                   finalCol *= mix(aoFloor, vec3(1.0), bakedAO);
+                   // Deep sculptural cavity AO matching museum wax/terracotta lighting
+                   float cavityAO = pow(bakedAO, 1.38);
+                   vec3 aoFloor = mix(vec3(0.18, 0.07, 0.055), vec3(0.40, 0.34, 0.28), tendonBlend);
+                   finalCol *= mix(aoFloor, vec3(1.0), cavityAO);
 
-                   // Graceful dark museum bust fade near bottom edge (matches v4_var_ab2_fusion_dark!)
+                   // Graceful dark museum bust fade near bottom edge
                    float bustFade = smoothstep(-0.295, -0.220, vLocalPos.y);
-                   finalCol *= mix(0.45, 1.0, bustFade);
+                   finalCol *= mix(0.42, 1.0, bustFade);
 
                    diffuseColor.rgb = finalCol;
                    float _carveBumpH = (macroR * 0.72 + microR * 0.28) * (1.0 - tendonBlend * 0.80);
-                   float _grooveRough = mix(mix(0.74, 0.90, grooveCarve), 0.65, tendonBlend);`
+                   float _grooveRough = mix(mix(0.58, 0.86, grooveCarve), 0.64, tendonBlend);`
                 )
                 .replace(
                   '#include <roughnessmap_fragment>',
@@ -1168,8 +1419,8 @@
                    float dHY = dFdy(_carveBumpH);
                    vec3 surfGrad = cross(dPosY, normal) * dHX + cross(normal, dPosX) * dHY;
                    float gradScale = 1.0 / max(length(cross(dPosX, dPosY)), 1e-6);
-                   vec3 pert = surfGrad * min(gradScale, 900.0) * 0.0022;
-                   normal = normalize(normal - clamp(pert, vec3(-0.42), vec3(0.42)));`
+                   vec3 pert = surfGrad * min(gradScale, 900.0) * 0.0032;
+                   normal = normalize(normal - clamp(pert, vec3(-0.48), vec3(0.48)));`
                 );
             };
             obj.material = muscMat;
@@ -1228,13 +1479,14 @@
               depthWrite: false,
               side: THREE.FrontSide,
             });
-            fasciaMat.customProgramCacheKey = () => 'ab2_pro_thickness_grad_v68';
+            fasciaMat.customProgramCacheKey = () => 'ab2_pro_law_3tier_v70';
             fasciaMat.onBeforeCompile = (shader) => {
               shader.uniforms.uPosture = sharedUniforms.uPosture;
               shader.uniforms.uThemeDark = sharedUniforms.uThemeDark;
               shader.uniforms.uFasciaOnly = sharedUniforms.uFasciaOnly;
               shader.uniforms.uTourBoost = sharedUniforms.uTourBoost;
               shader.uniforms.uTime = sharedUniforms.uTime;
+              shader.uniforms.uMotionWeights = sharedUniforms.uMotionWeights;
 
               shader.vertexShader = shader.vertexShader
                 .replace(
@@ -1260,6 +1512,7 @@
                    uniform float uFasciaOnly;
                    uniform float uTourBoost;
                    uniform float uTime;
+                   ${BIOMECH_TENSION_GLSL}
                    varying vec4 vZone;
                    varying vec3 vSilkLocalPos;`
                 )
@@ -1274,15 +1527,10 @@
                    float foldAO     = clamp(sData.g, 0.25, 1.0);
                    float pleatCrest = clamp(sData.b, 0.0, 1.0);
 
-                   // 3 Distinct Biomechanical Zones from COLOR_0:
-                   //   shortenZ (R) = 厚く重なる・縮みゾーン (Anterior Chest / Pectoralis)
-                   //   stretchZ (G) = 薄く引き伸ばされるゾーン (Posterior Neck / Upper Trapezius)
-                   //   tensionZ (A) = 強く緊張が走る張力帯 (Clavicle -> Deltopectoral -> Sternum pull lines)
                    float shortenZ = clamp(vZone.r, 0.0, 1.0);
                    float stretchZ = clamp(vZone.g, 0.0, 1.0);
                    float edgeF    = clamp(vZone.b, 0.0, 1.0);
                    float tensionZ = clamp(vZone.a, 0.0, 1.0);
-
                    if (edgeF < 0.015) discard;
 
                    float pAct = smoothstep(0.03, 0.88, uPosture);
@@ -1290,14 +1538,22 @@
                    float stAct = stretchZ * pAct;
                    float tnAct = tensionZ * pAct;
 
-                   // === RETINA-SHARP CONVERGING SILK MICRO-PLEATS & DIRECTIONAL TENSION LINES ===
+                   // === CONTINUOUS BIOMECHANICAL SCALAR TENSION FIELD (zone, sharpCore) (Law Spec v2.0!) ===
+                   float dynStretch = 0.0;
+                   float waveCoord  = 0.0;
+                   float isFrontC   = 1.0;
+                   vec2 tPair       = evalBiomechTension(vSilkLocalPos, dynStretch, waveCoord, isFrontC);
+                   float tZoneVal   = clamp(tPair.x * pAct, 0.0, 1.0);
+                   float tCoreVal   = clamp(tPair.y * pAct, 0.0, 1.0);
+
+                   // === RETINA-SHARP CONVERGING FASCIA MICRO-PLEATS & DIRECTIONAL STRETCH LINES ===
                    float ax = abs(vSilkLocalPos.x);
                    float frontMask = smoothstep(-0.025, 0.055, vSilkLocalPos.z);
                    float backMask  = smoothstep( 0.030, -0.045, vSilkLocalPos.z);
                    float warp = 0.14 * sin(vSilkLocalPos.x * 12.5 + vSilkLocalPos.y * 10.5)
                               + 0.08 * sin(ax * 21.0 - vSilkLocalPos.y * 17.0 + 1.1);
 
-                   // Family 1: Axillary converging pleats across anterior chest (厚く重なるしわ寄せ)
+                   // Family 1: Axillary converging pleats across anterior chest (縮む側の細かなシワ)
                    float ang = atan(vSilkLocalPos.y - (-0.132), -(ax - 0.198) + 0.030);
                    float phMed   = ang * 24.0 + warp * 2.5 + sin(ax * 9.5) * 0.42;
                    float phFine  = ang * 56.0 + warp * 4.4 + sin(ax * 17.0 + 0.7) * 0.52;
@@ -1309,12 +1565,13 @@
                    float rValley = pow(0.5 - 0.5 * cos(phMed + 0.35), 2.8) * 0.58
                                  + pow(0.5 - 0.5 * cos(phFine + 0.35), 3.0) * 0.42;
 
-                   // Family 2: Oblique upper-collar shawl fold creating double-layer stacked thickness
-                   float diagPh = (vSilkLocalPos.y + 0.055) * 66.0 - vSilkLocalPos.x * 44.0 + warp * 2.8;
+                   // Family 2: Oblique upper-collar & spiral shawl fold (reacts cleanly to Spiral/Rounded modes!)
+                   float spiralTilt = mix(-44.0, 52.0, uMotionWeights.z);
+                   float diagPh = (vSilkLocalPos.y + 0.055) * 66.0 + vSilkLocalPos.x * spiralTilt + warp * 2.8;
                    float dCrest = pow(0.5 + 0.5 * cos(diagPh), 4.0) * 0.65
                                 + pow(0.5 + 0.5 * cos(diagPh * 2.25 + 0.6), 5.4) * 0.35;
                    float dValley = pow(0.5 - 0.5 * cos(diagPh + 0.35), 2.8);
-                   float shawlBand = exp(-pow((ax - 0.052) / 0.132, 2.0)) * frontMask
+                   float shawlBand = exp(-pow((ax - 0.052) / 0.145, 2.0)) * frontMask
                                    * smoothstep(-0.245, -0.045, vSilkLocalPos.y);
 
                    // Family 3: Outer deltoid & shoulder tension wrap
@@ -1322,73 +1579,70 @@
                    float capPh = (-vSilkLocalPos.z * 58.0 + (vSilkLocalPos.y + 0.02) * 34.0) + warp * 2.0;
                    float capCrest = pow(0.5 + 0.5 * cos(capPh), 3.6) * shCap;
 
-                   // Family 4: Crisp taut stretched fibers along posterior neck & upper trapezius (薄く伸びる張力線!)
+                   // Family 4: Crisp taut stretched fibers along biomechanically stretched back/neck!
+                   float stretchWeight = clamp(max(dynStretch, stretchZ * uMotionWeights.x) * pAct, 0.0, 1.0);
                    float stretchFibA = pow(0.5 + 0.5 * cos(ax * 115.0 + vSilkLocalPos.y * 55.0 + warp * 2.2), 3.0);
                    float stretchFibB = pow(0.5 + 0.5 * cos(ax * 62.0 - vSilkLocalPos.y * 38.0), 2.4);
-                   float stretchLines = clamp((stretchFibA * 0.65 + stretchFibB * 0.45), 0.0, 1.0) * stAct;
+                   float stretchLines2 = clamp((stretchFibA * 0.65 + stretchFibB * 0.45), 0.0, 1.0) * stretchWeight;
 
                    float lenFade = 0.72 + 0.28 * sin(ax * 14.0 + vSilkLocalPos.y * 12.0 + 0.6);
                    float crispThread = clamp((rMed * 0.58 + rFine * 0.54 + rMicro * 0.20 + dCrest * shawlBand * 0.52 + capCrest * 0.44) * lenFade, 0.0, 1.0);
                    float doubleOverlap = clamp((rMed * dCrest * shawlBand * 1.90) + foldThick * 0.42 * frontMask, 0.0, 1.0);
                    float valleyShade = clamp((rValley * 0.72 + dValley * shawlBand * 0.38) * shAct, 0.0, 1.0);
 
-                   // === 3-ZONE PHYSICAL DEPTH-THICKNESS GRADIENT IN TRUE LINEAR RGB (AgX-Calibrated!) ===
-                   // 1) localThick [0..1]: Clear visual thickness ramp over muscles (thin sheer skirt -> mid stacked -> opaque piled crest!)
+                   // === LAW SPEC v2.0: 3-LAYER FLUSH OPTICAL HIERARCHY (0% ROPE, 0% NEON!) ===
+                   // Layer 1A: Translucent Off-White Fascia Wrinkles (#EAE5DC -> soft sheer skirt)
                    float localThick = clamp(
-                     (foldThick * 0.38 * shAct + crispThread * 0.68 * shAct + doubleOverlap * 0.52 * pAct + shAct * 0.20),
+                     (foldThick * 0.36 * shAct + crispThread * 0.66 * shAct + doubleOverlap * 0.48 * pAct + shAct * 0.16),
                      0.0, 1.0
                    );
+                   vec3 ivorySheerCol = mix(vec3(0.60, 0.54, 0.47), vec3(0.52, 0.46, 0.40), uThemeDark);
+                   vec3 ivoryCrestCol = mix(vec3(0.92, 0.89, 0.83), vec3(0.90, 0.87, 0.81), uThemeDark);
+                   vec3 baseFasciaCol = mix(ivorySheerCol, ivoryCrestCol, smoothstep(0.14, 0.78, localThick));
 
-                   // Zone 1 (厚く重なる・前側胸): Linear warm rose-terracotta sheer edge -> warm peach-cream mid -> luminous opaque ivory crest!
-                   vec3 thickThinCol  = mix(vec3(0.68, 0.28, 0.18), vec3(0.58, 0.20, 0.12), uThemeDark);
-                   vec3 thickMidCol   = mix(vec3(0.88, 0.62, 0.46), vec3(0.84, 0.56, 0.40), uThemeDark);
-                   vec3 thickPeakCol  = mix(vec3(1.00, 0.95, 0.87), vec3(1.00, 0.94, 0.85), uThemeDark);
-                   vec3 zoneThickCol  = mix(thickThinCol, thickMidCol, smoothstep(0.12, 0.50, localThick));
-                   zoneThickCol       = mix(zoneThickCol, thickPeakCol, smoothstep(0.46, 0.84, localThick));
+                   // Layer 1B: Stretched Dusty Slate-Steel Blue Sheen (#5C7388 -> #3A4D60)
+                   vec3 slateBaseCol  = mix(vec3(0.12, 0.22, 0.34), vec3(0.10, 0.20, 0.33), uThemeDark);
+                   vec3 slateCrestCol = mix(vec3(0.36, 0.50, 0.66), vec3(0.34, 0.48, 0.66), uThemeDark);
+                   vec3 zoneStretchCol = mix(slateBaseCol, slateCrestCol, clamp(stretchLines2 * 0.85 + 0.12, 0.0, 1.0));
+                   vec3 silkCol = mix(baseFasciaCol, zoneStretchCol, stretchWeight * 0.88);
 
-                   // Zone 2 (強く緊張・張り): True Linear-RGB Champagne-Gold -> Warm Amber along clavicle sub-band,
-                   // deltopectoral shoulder hinge, and upper anterior pull straps (100% distinct from creamy chest pleats!)
-                   float clavCorridor = exp(-pow((vSilkLocalPos.y - (-0.044)) / 0.046, 2.0)) * frontMask;
-                   float deltopecCorr = exp(-pow((ax - 0.142) / 0.048, 2.0)) * exp(-pow((vSilkLocalPos.y - (-0.095)) / 0.088, 2.0)) * frontMask;
-                   float tenseRaw     = clamp(max(max(clavCorridor * 1.25, deltopecCorr * 1.20), tensionZ * 0.85), 0.0, 1.0);
-                   float tenseWeight  = clamp(smoothstep(0.24, 0.80, tenseRaw) * pAct * (1.0 - 0.88 * backMask), 0.0, 1.0);
-                   vec3 tenseBaseCol  = mix(vec3(0.88, 0.34, 0.03), vec3(0.92, 0.38, 0.03), uThemeDark);
-                   vec3 tenseCrestCol = mix(vec3(1.00, 0.68, 0.16), vec3(1.00, 0.72, 0.18), uThemeDark);
-                   vec3 zoneTenseCol  = mix(tenseBaseCol, tenseCrestCol, clamp(crispThread * 0.68 + pleatCrest * 0.32, 0.0, 1.0));
+                   // Layer 2: Wide Flush Seamless Champagne-Gold Zone (smoothstep 0.16..0.60)
+                   float zoneMask = smoothstep(0.16, 0.60, tZoneVal);
+                   float fiberTex = mix(crispThread, stretchLines2, backMask * 0.75);
+                   float fibMod   = 0.74 + 0.36 * clamp(fiberTex + pleatCrest * 0.35, 0.0, 1.0);
+                   vec3 champZoneCol = mix(vec3(0.88, 0.72, 0.42), vec3(0.86, 0.69, 0.38), uThemeDark) * (0.80 + 0.26 * fiberTex);
+                   silkCol = mix(silkCol, champZoneCol, clamp(zoneMask * 0.84, 0.0, 0.90));
 
-                   // Zone 3 (薄く伸びる・首の後ろ〜背中上部全体): True Linear-RGB Ice-Cerulean -> Crystal Sky-Blue stretched tension film!
-                   float backUpperMask = backMask * smoothstep(-0.275, -0.140, vSilkLocalPos.y);
-                   float stretchRaw    = max(stretchZ, backUpperMask * 0.92);
-                   float stretchWeight = clamp(smoothstep(0.10, 0.72, stretchRaw) * pAct * (0.28 + 0.72 * backMask), 0.0, 1.0);
-                   float stretchLines2 = clamp((stretchFibA * 0.65 + stretchFibB * 0.45), 0.0, 1.0) * stretchWeight;
-                   vec3 stretchBaseCol  = mix(vec3(0.06, 0.32, 0.82), vec3(0.05, 0.30, 0.88), uThemeDark);
-                   vec3 stretchCrestCol = mix(vec3(0.45, 0.76, 1.00), vec3(0.42, 0.74, 1.00), uThemeDark);
-                   vec3 zoneStretchCol  = mix(stretchBaseCol, stretchCrestCol, clamp(stretchLines2 * 0.85 + 0.12, 0.0, 1.0));
+                   // Layer 3 (HERO): Deep Concentrated Burnished Antique-Amber Peak-Tension Core Line!
+                   // Flush inside Layer 2 via concentrated inner core * fiber modulation -> ZERO rope, ZERO neon, 100% distinct!
+                   float coreMask = smoothstep(0.20, 0.76, tCoreVal);
+                   float corePin  = pow(coreMask, 1.50);
+                   float pullWave = 1.0 + 0.08 * sin(waveCoord * 18.0 - uTime * 2.0);
+                   vec3 coreDeepCol  = mix(vec3(0.26, 0.072, 0.004), vec3(0.22, 0.058, 0.003), uThemeDark);
+                   vec3 coreCrestCol = mix(vec3(0.70, 0.30, 0.018), vec3(0.66, 0.27, 0.015), uThemeDark);
+                   vec3 corePeakCol  = mix(coreDeepCol, coreCrestCol, clamp(fiberTex * 0.68 + pleatCrest * 0.32, 0.0, 1.0)) * pullWave;
+                   corePeakCol       = mix(corePeakCol, vec3(0.30, 0.088, 0.004) * pullWave, corePin * 0.44);
+                   silkCol = mix(silkCol, corePeakCol, clamp(coreMask * 0.96 * fibMod, 0.0, 0.97));
 
-                   // Cleanly blend all 3 physical states (thick ivory chest <-> amber tension bands <-> ice-blue stretched back!)
-                   vec3 silkCol = zoneThickCol;
-                   silkCol = mix(silkCol, zoneTenseCol, tenseWeight * 0.90);
-                   silkCol = mix(silkCol, zoneStretchCol, stretchWeight * 0.96);
+                   // Real Fold-Valley Shadow & AO applied across ALL 3 layers (ensures 0% flat neon look!)
+                   float dynFoldAO = mix(1.0, mix(0.42, 1.0, foldAO), pAct) * (1.0 - valleyShade * 0.42);
+                   vec3 valleyDark = mix(vec3(0.46, 0.32, 0.24), vec3(0.24, 0.13, 0.08), uThemeDark);
+                   silkCol = mix(valleyDark, silkCol, mix(1.0, smoothstep(0.18, 0.84, dynFoldAO), 1.0 - 0.72 * stretchWeight));
+                   silkCol += vec3(0.10, 0.09, 0.07) * (crispThread * 0.46 + doubleOverlap * 0.20) * shAct * (1.0 - 0.80 * coreMask);
+                   silkCol += vec3(0.03, 0.10, 0.20) * stretchLines2 * (1.0 - 0.75 * coreMask);
 
-                   // Deep warm-umber fold valley shadow strictly on anterior bunched pleats
-                   float dynFoldAO = mix(1.0, mix(0.40, 1.0, foldAO), pAct) * (1.0 - valleyShade * 0.46);
-                   vec3 valleyDark = mix(vec3(0.54, 0.30, 0.22), vec3(0.32, 0.14, 0.09), uThemeDark);
-                   silkCol = mix(valleyDark, silkCol, mix(1.0, smoothstep(0.20, 0.84, dynFoldAO), 1.0 - 0.80 * stretchWeight));
-                   silkCol += vec3(0.15, 0.13, 0.10) * (crispThread * 0.58 + doubleOverlap * 0.25) * shAct * (1.0 - 0.85 * tenseWeight);
-                   silkCol += vec3(0.18, 0.10, 0.01) * crispThread * tenseWeight;
-                   silkCol += vec3(0.04, 0.18, 0.36) * stretchLines2;
-
-                   // Delicate traveling champagne tension shimmer during Audio Guide & Breathing Timer
-                   float flowW = 0.5 + 0.5 * sin(vSilkLocalPos.y * 22.0 - uTime * 2.5 + ax * 14.0);
-                   float tourG = uTourBoost * pow(flowW, 3.0) * (0.30 + 0.70 * max(shAct, tnAct));
-                   silkCol += vec3(0.24, 0.18, 0.08) * tourG;
+                   // Delicate traveling champagne luster during Audio Guide & Breathing Timer
+                   float flowW = 0.5 + 0.5 * sin(waveCoord * 20.0 - uTime * 2.4);
+                   float tourG = uTourBoost * pow(flowW, 3.0) * (0.28 + 0.72 * max(zoneMask, shAct));
+                   silkCol += vec3(0.18, 0.13, 0.05) * tourG;
 
                    diffuseColor.rgb = silkCol;
-                   float _silkRough = mix(0.60, 0.38, clamp(crispThread * pAct + stretchLines2 * 0.60, 0.0, 1.0));
-                   float _silkBumpH = (crispThread * 0.78 + doubleOverlap * 0.22) * (shAct + shCap * pAct * 0.45) * edgeF
-                                    + stretchLines2 * 0.30 * edgeF;
+                   float _silkRough = mix(0.62, 0.38, clamp(crispThread * pAct + stretchLines2 * 0.55 + coreMask * 0.35, 0.0, 1.0));
+                   float _silkBumpH = (crispThread * 0.78 + doubleOverlap * 0.22) * (shAct + shCap * pAct * 0.45 + zoneMask * 0.35) * edgeF
+                                    + stretchLines2 * 0.32 * edgeF;
                    float _localThick = localThick;
-                   float _tenseWeight = tenseWeight;
+                   float _tenseWeight = zoneMask;
+                   float _coreMask = coreMask;
                    float _stretchWeight = stretchWeight;
                    float _stretchLines = stretchLines2;
                    float _crispThread = crispThread;
@@ -1415,30 +1669,32 @@
                 )
                 .replace(
                   '#include <opaque_fragment>',
-                  `// True Physical Opacity-Depth Gradient over muscles:
+                  `// True Physical Opacity-Depth Gradient over muscles (Law Spec v2.0):
                    //   * 0% Relaxed: ultra-clean whisper sheer (0.012)
-                   //   * 厚く重なる前側 (localThick): crisp sheer skirt (0.10) -> mid-depth (0.50) -> thick opaque piled-up crest (0.90)!
-                   //   * 強く緊張する張力帯 (tenseWeight): distinct warm amber band density (0.52 -> 0.80)!
-                   //   * 薄く引き伸ばされる後ろ側 (stretchWeight): sleek cool ice-blue stretched sheen (0.34 -> 0.60)!
+                   //   * Off-white gathering pleats: crisp sheer skirt -> stacked crest (0.08 -> 0.78)
+                   //   * Layer 2 Champagne-Gold Zone: silky warm satin (0.36 -> 0.68)
+                   //   * Layer 3 Deep Burnished-Amber Core Line: focused rich core (0.72 -> 0.90) with 0% rope edge!
+                   //   * Stretched Slate-Blue Zone: taut sheer sheen (0.28 -> 0.56)
                    vec3 Vdir = normalize(vViewPosition);
                    float NdotV = max(dot(normalize(normal), Vdir), 0.001);
-                   float fresnel = pow(1.0 - NdotV, 2.15);
+                   float fresnel = pow(1.0 - NdotV, 2.25);
 
-                   float thickA   = mix(0.012, 0.095, _pAct) + pow(_localThick, 1.38) * 0.80;
-                   float tenseA   = _tenseWeight * (0.48 + 0.34 * _crispThread);
-                   float stretchA = _stretchWeight * (0.32 + 0.30 * _stretchLines + 0.28 * fresnel);
-                   float rimMax   = mix(0.24, 0.44, uThemeDark);
-                   float rimA     = fresnel * mix(0.025, rimMax, _pAct) * (1.0 - 0.28 * _stretchWeight);
+                   float thickA   = mix(0.012, 0.085, _pAct) + pow(_localThick, 1.38) * 0.72;
+                   float zoneA    = _tenseWeight * (0.34 + 0.32 * _crispThread);
+                   float coreA    = _coreMask * (0.70 + 0.22 * _crispThread);
+                   float stretchA = _stretchWeight * (0.26 + 0.26 * _stretchLines + 0.22 * fresnel);
+                   float rimMax   = mix(0.20, 0.36, uThemeDark);
+                   float rimA     = fresnel * mix(0.020, rimMax, _pAct) * (1.0 - 0.30 * _stretchWeight);
 
-                   float alpha = clamp(max(max(thickA, tenseA), stretchA) + rimA * 0.72 + _tourG * 0.14, 0.012, 0.92);
+                   float alpha = clamp(max(max(thickA, max(zoneA, coreA)), stretchA) + rimA * 0.65 + _tourG * 0.12, 0.012, 0.92);
                    alpha = mix(alpha, clamp(alpha * 1.45 + 0.20, 0.12, 0.94), uFasciaOnly);
 
                    float bustFadeA = smoothstep(-0.290, -0.225, vSilkLocalPos.y);
                    alpha *= smoothstep(0.015, 0.92, _edgeF) * bustFadeA;
 
-                   vec3 rimGlowCol = mix(vec3(0.98, 0.90, 0.78), vec3(0.24, 0.64, 1.00), _stretchWeight);
-                   rimGlowCol = mix(rimGlowCol, vec3(1.00, 0.62, 0.14), _tenseWeight * 0.82);
-                   outgoingLight += rimGlowCol * fresnel * mix(0.10, 0.30, uThemeDark) * _pAct;
+                   vec3 rimGlowCol = mix(vec3(0.92, 0.86, 0.78), vec3(0.32, 0.50, 0.68), _stretchWeight);
+                   rimGlowCol = mix(rimGlowCol, vec3(0.86, 0.64, 0.28), _tenseWeight * 0.70);
+                   outgoingLight += rimGlowCol * fresnel * mix(0.07, 0.20, uThemeDark) * _pAct;
                    diffuseColor.a = alpha;
                    #include <opaque_fragment>`
                 );
@@ -1477,6 +1733,12 @@
 
     document.querySelectorAll('[data-theme]').forEach((b) => {
       b.addEventListener('click', () => applyTheme(b.dataset.theme === 'dark'));
+    });
+    document.querySelectorAll('[data-motion]').forEach((b) => {
+      b.addEventListener('click', () => {
+        stopAudioTour();
+        setMotionMode(b.dataset.motion, false);
+      });
     });
     document.querySelectorAll('[data-mode]').forEach((b) => {
       b.addEventListener('click', () => setDisplayMode(b.dataset.mode));
@@ -1522,6 +1784,7 @@
         return;
       }
       closeCareMode();
+      setMotionMode('phone', true);
       setDisplayMode('both');
       applyPosture(0.10);
       goToPreset('frontTour');
@@ -1602,20 +1865,34 @@
     window.__AB2_PRO__ = {
       setTheme: (t) => applyTheme(t === 'dark'),
       setMode: (m) => setDisplayMode(m),
+      setMotion: (k) => setMotionMode(k, true),
       setAngle: (a) => goToPreset(a, true),
       setPosture: (v) => applyPosture(v),
       openCare: () => openCareMode(),
       closeCare: () => closeCareMode(),
     };
 
-    // === 10. Smooth 60 FPS Render Loop ===
+    // === 10. Smooth 60 FPS Render Loop (0.65s Biomech Morphing + 4s Subtle Breathing!) ===
     let lastNow = performance.now();
     function animate(now) {
       requestAnimationFrame(animate);
       const dt = Math.min(0.05, (now - lastNow) * 0.001);
       lastNow = now;
-      sharedUniforms.uTime.value = now * 0.001;
+      const tSec = now * 0.001;
+      sharedUniforms.uTime.value = tSec;
       sharedUniforms.uTourBoost.value += (targetTourBoost - sharedUniforms.uTourBoost.value) * Math.min(1, dt * 5.0);
+
+      if (motionAnim.active) {
+        const u = Math.min(1, (now - motionAnim.startMs) / motionAnim.durMs);
+        const e = easeOutQuart(u);
+        sharedUniforms.uMotionWeights.value.lerpVectors(motionAnim.fromW, motionAnim.toW, e);
+        updateRigFromState(currentPostureVal, 0.0);
+        if (u >= 1) motionAnim.active = false;
+      } else if (!tourPlaying && !(careOpen && timerRunning)) {
+        // Lifelike 4-second subtle chest/fascia breathing rhythm (amplitude 0.008 -> alive without jitter!)
+        const breath = Math.sin(tSec * (Math.PI * 0.5)) * 0.008;
+        updateRigFromState(currentPostureVal, breath);
+      }
 
       if (camGoal) {
         camera.position.lerp(camGoal.pos, Math.min(1, dt * 4.5));
