@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0C1411" />
+  <title>Rooton 3D 図鑑｜日常動作×多層筋膜アニメーション試作</title>
+  <style>
+    :root {
+      --bg: #0C1411;
+      --surface: #121D19;
+      --surface-2: #182621;
+      --ink: #F4EFE6;
+      --ink-soft: #B8B2A6;
+      --ink-dim: #8D887E;
+      --border: rgba(244, 239, 230, 0.12);
+      --border-strong: rgba(244, 239, 230, 0.22);
+      --red: #C82C33;
+      --red-deep: #8E171D;
+      --blue: #6487A8;
+      --gold: #E5C882;
+      --gold-deep: #B98E3F;
+      --forest: #1E4433;
+      --serif: "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      min-height: 100dvh;
+    }
+
+    .app {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: calc(10px + env(safe-area-inset-top)) 14px calc(28px + env(safe-area-inset-bottom));
+    }
+
+    /* Minimal Top Bar (Zero overlap with anatomy stage) */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .brand {
+      font-family: var(--serif);
+      font-size: 17px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .brand small {
+      display: block;
+      font-family: var(--sans);
+      font-size: 9.5px;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      margin-top: 1px;
+    }
+    .view-tabs {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .view-tab {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--ink-soft);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      min-height: 32px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .view-tab.is-active {
+      background: var(--forest);
+      color: var(--ink);
+      box-shadow: inset 0 0 0 1px rgba(229, 200, 130, 0.28);
+    }
+
+    .panel-view { display: none; }
+    .panel-view.is-active { display: block; }
+
+    /* Cinema Stage Card (Exact photo-grade WebGL2 Canvas, zero text over anatomy!) */
+    .stage-shell {
+      position: relative;
+      background: #0C1411;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      margin-bottom: 10px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+    .stage-viewport {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      max-height: 54dvh;
+      background: #0C1411;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      touch-action: pan-y;
+    }
+    #cinema-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      transition: opacity 0.24s ease;
+    }
+    #cinema-canvas.is-swapping { opacity: 0.35; }
+
+    /* Non-overlapping slim corner telemetry strictly inside top/bottom outer dark margin */
+    .stage-status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 13px;
+      background: linear-gradient(180deg, #101A16 0%, #121E19 100%);
+      border-top: 1px solid var(--border);
+      gap: 8px;
+    }
+    .stage-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .stage-pct {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Interactive 3-Color + All Layer Focus Strip (1-tap spotlight) */
+    .legend-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+    .leg-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-soft);
+      border-radius: 11px;
+      min-height: 36px;
+      padding: 5px 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+    }
+    .leg-btn.is-active {
+      color: var(--ink);
+      background: var(--surface-2);
+      border-color: rgba(229, 200, 130, 0.55);
+    }
+    .swatch { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .sw-all { background: conic-gradient(var(--red) 0 120deg, var(--blue) 120deg 240deg, var(--gold) 240deg 360deg); }
+    .sw-red { background: radial-gradient(circle at 35% 35%, #E03D44, #7D1016); }
+    .sw-blue { background: radial-gradient(circle at 35% 35%, #8BB0D2, #45627E); }
+    .sw-gold { width: 12px; height: 3.5px; border-radius: 99px; background: linear-gradient(90deg, #B88B3A, #F8E5B0, #B88B3A); }
+
+    /* Thumb Scrubber + Auto-Play / Slow Controls */
+    .control-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 11px 13px 12px;
+      margin-bottom: 10px;
+    }
+    .scrub-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 9px;
+    }
+    .scrub-lbl {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      white-space: nowrap;
+    }
+    .scrub-input {
+      -webkit-appearance: none;
+      appearance: none;
+      flex: 1;
+      height: 4px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(100,135,168,0.45) 0%, rgba(200,44,51,0.75) 65%, #E5C882 100%);
+      outline: none;
+      cursor: pointer;
+    }
+    .scrub-input::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #FAF0D1 0%, #D4AC5D 62%, #8F6825 100%);
+      border: 1.5px solid rgba(255, 250, 238, 0.9);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+    }
+    .scrub-input::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #FAF0D1 0%, #D4AC5D 62%, #8F6825 100%);
+      border: 1.5px solid rgba(255, 250, 238, 0.9);
+    }
+    .play-bar {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .ctrl-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      border-radius: 999px;
+      min-height: 36px;
+      padding: 6px 13px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .ctrl-btn.is-on {
+      background: var(--forest);
+      border-color: rgba(229, 200, 130, 0.45);
+      color: var(--gold);
+    }
+    .ctrl-hint {
+      margin-left: auto;
+      font-size: 10.5px;
+      color: var(--ink-dim);
+      white-space: nowrap;
+    }
+
+    /* 1-Tap Bundled Daily-Life 4-Scenario Switcher (2x2 Thumb Grid) */
+    .sec-kicker {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      margin: 0 0 7px 2px;
+    }
+    .scenario-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+    .sc-btn {
+      appearance: none;
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 11px;
+      min-height: 54px;
+      cursor: pointer;
+      transition: border-color 0.16s ease, background 0.16s ease, transform 0.1s ease;
+    }
+    .sc-btn:active { transform: scale(0.985); }
+    .sc-btn.is-active {
+      background: linear-gradient(180deg, #1A2D25 0%, #14221C 100%);
+      border-color: var(--gold);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+    .sc-title {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 2px;
+      white-space: nowrap;
+    }
+    .sc-btn.is-active .sc-title { color: var(--gold); }
+    .sc-tags {
+      display: block;
+      font-size: 10.5px;
+      color: var(--ink-soft);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Insight & 30s Care Card (Plain JLS Japanese) */
+    .insight-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 14px 15px;
+      margin-bottom: 12px;
+    }
+    .insight-catch {
+      font-family: var(--serif);
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+    .layer-rows {
+      display: grid;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+    .layer-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--ink-soft);
+      background: rgba(255, 255, 255, 0.025);
+      border-radius: 10px;
+      padding: 7px 9px;
+    }
+    .layer-badge {
+      flex: 0 0 auto;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-top: 1px;
+      white-space: nowrap;
+    }
+    .lb-red { background: rgba(200, 44, 51, 0.22); color: #F59DA1; border: 1px solid rgba(200, 44, 51, 0.45); }
+    .lb-gold { background: rgba(229, 200, 130, 0.16); color: #F2DB9F; border: 1px solid rgba(229, 200, 130, 0.45); }
+    .lb-blue { background: rgba(100, 135, 168, 0.22); color: #AED0EE; border: 1px solid rgba(100, 135, 168, 0.45); }
+
+    .care-toggle {
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+    .care-toggle summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--gold);
+      min-height: 36px;
+    }
+    .care-toggle summary::-webkit-details-marker { display: none; }
+    .care-body {
+      padding-top: 8px;
+      font-size: 12px;
+      line-height: 1.65;
+      color: var(--ink-soft);
+    }
+    .care-body ol { padding-left: 18px; display: grid; gap: 5px; }
+
+    /* Teaser Banner to Business Plan Tab */
+    .biz-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: linear-gradient(135deg, #172720 0%, #121D19 100%);
+      border: 1px solid rgba(229, 200, 130, 0.34);
+      border-radius: 16px;
+      padding: 12px 13px;
+      cursor: pointer;
+      width: 100%;
+      text-align: left;
+      color: var(--ink);
+    }
+    .biz-banner strong { display: block; font-size: 12.5px; color: var(--gold); margin-bottom: 2px; }
+    .biz-banner span { display: block; font-size: 11px; color: var(--ink-soft); line-height: 1.45; }
+    .biz-arrow { font-size: 16px; color: var(--gold); flex-shrink: 0; }
+
+    /* === TAB 2: APP MONETIZATION & SALES STRATEGY (Nami x Law) === */
+    .biz-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 15px 14px;
+      margin-bottom: 11px;
+    }
+    .biz-card.is-hero {
+      border-color: rgba(229, 200, 130, 0.45);
+      background: linear-gradient(180deg, #172620 0%, #121D19 100%);
+    }
+    .biz-kicker {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      margin-bottom: 5px;
+    }
+    .biz-h2 {
+      font-family: var(--serif);
+      font-size: 16.5px;
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+    .biz-p {
+      font-size: 12.5px;
+      line-height: 1.68;
+      color: var(--ink-soft);
+    }
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+      margin-top: 12px;
+    }
+    .kpi {
+      background: rgba(12, 20, 17, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 7px;
+      text-align: center;
+    }
+    .kpi strong { display: block; font-size: 15px; color: var(--gold); margin-bottom: 2px; }
+    .kpi span { display: block; font-size: 10px; color: var(--ink-soft); line-height: 1.35; }
+
+    .tbl-wrap { overflow-x: auto; margin-top: 10px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+    }
+    th, td {
+      text-align: left;
+      padding: 8px 7px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      line-height: 1.45;
+    }
+    th { color: var(--gold); font-weight: 700; font-size: 10.5px; white-space: nowrap; }
+    td { color: var(--ink-soft); }
+    td strong { color: var(--ink); }
+    .tag-best {
+      display: inline-block;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #0C1411;
+      background: var(--gold);
+      padding: 1px 6px;
+      border-radius: 999px;
+      margin-bottom: 3px;
+    }
+
+    .tier-list { display: grid; gap: 8px; margin-top: 10px; }
+    .tier {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 11px 12px;
+    }
+    .tier.is-gold { border-color: rgba(229, 200, 130, 0.5); }
+    .tier-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .tier-name { font-size: 13px; font-weight: 700; color: var(--ink); }
+    .tier-price { font-size: 14px; font-weight: 700; color: var(--gold); white-space: nowrap; }
+    .tier-desc { font-size: 11.5px; line-height: 1.55; color: var(--ink-soft); }
+
+    .warn-list {
+      margin-top: 8px;
+      padding-left: 17px;
+      display: grid;
+      gap: 6px;
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--ink-soft);
+    }
+    .warn-list strong { color: #F5B4A8; }
+
+    .disclaimer {
+      font-size: 10.5px;
+      line-height: 1.55;
+      color: var(--ink-dim);
+      text-align: center;
+      margin-top: 12px;
+      padding: 0 6px;
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        Rooton 3D 図鑑
+        <small>新・多層赤×青灰×張力芯 試作</small>
+      </div>
+      <nav class="view-tabs" role="tablist" aria-label="表示切替">
+        <button type="button" class="view-tab is-active" data-view="demo">動作アニメ</button>
+        <button type="button" class="view-tab" data-view="biz">アプリ販売案</button>
+      </nav>
+    </header>
+
+    <!-- === TAB 1: PLAYABLE PHOTO-EXACT MULTI-LAYER CINEMA ANIMATION PROTOTYPE === -->
+    <section class="panel-view is-active" id="view-demo">
+      <div class="stage-shell">
+        <div class="stage-viewport" id="stage-viewport">
+          <canvas id="cinema-canvas" aria-label="多層筋膜・骨格アニメーション"></canvas>
+        </div>
+        <div class="stage-status-bar">
+          <span class="stage-name" id="stage-name">デスク・スマホ首（PC・勉強・読書）</span>
+          <span class="stage-pct" id="stage-pct">負荷 85%</span>
+        </div>
+      </div>
+
+      <!-- 1-Tap Color-Layer Spotlight Bar -->
+      <div class="legend-strip" role="group" aria-label="層ごとの強調表示">
+        <button type="button" class="leg-btn is-active" data-focus="all"><span class="swatch sw-all"></span>全部</button>
+        <button type="button" class="leg-btn" data-focus="red"><span class="swatch sw-red"></span>重なり赤</button>
+        <button type="button" class="leg-btn" data-focus="blue"><span class="swatch sw-blue"></span>伸び青灰</button>
+        <button type="button" class="leg-btn" data-focus="gold"><span class="swatch sw-gold"></span>張力芯</button>
+      </div>
+
+      <!-- Thumb Scrubber + Play/Slow -->
+      <div class="control-card">
+        <div class="scrub-row">
+          <span class="scrub-lbl">楽な姿勢</span>
+          <input type="range" min="0" max="100" value="85" id="scrub-slider" class="scrub-input" aria-label="動作の深さ" />
+          <span class="scrub-lbl" id="scrub-end">クセ固定</span>
+        </div>
+        <div class="play-bar">
+          <button type="button" class="ctrl-btn is-on" id="btn-play">❚❚ 再生中</button>
+          <button type="button" class="ctrl-btn" id="btn-slow">0.5× スロー</button>
+          <span class="ctrl-hint">バーを指で動かして確認可</span>
+        </div>
+      </div>
+
+      <!-- 1-Tap Bundled Daily-Life Scenario Switcher -->
+      <div class="sec-kicker">日常の動作で1タップ切替（4大まとめ）</div>
+      <div class="scenario-grid" role="group" aria-label="日常動作の切替">
+        <button type="button" class="sc-btn is-active" data-sc="desk">
+          <span class="sc-title">1. デスク・スマホ首</span>
+          <span class="sc-tags">PC・スマホ・勉強・読書</span>
+        </button>
+        <button type="button" class="sc-btn" data-sc="swayback">
+          <span class="sc-title">2. 反り腰・立ち仕事</span>
+          <span class="sc-tags">立ち仕事・抱っこ・ヒール</span>
+        </button>
+        <button type="button" class="sc-btn" data-sc="cramp">
+          <span class="sc-title">3. 足がつる仕組み</span>
+          <span class="sc-tags">こむら返り・冷え・立ち疲れ</span>
+        </button>
+        <button type="button" class="sc-btn" data-sc="sitting">
+          <span class="sc-title">4. 座りっぱなし・足組み</span>
+          <span class="sc-tags">長時間座り・運転・片側重み</span>
+        </button>
+      </div>
+
+      <!-- Plain-Japanese Biomechanical Insight & 30s Care -->
+      <article class="insight-card">
+        <h2 class="insight-catch" id="ins-catch"></h2>
+        <div class="layer-rows">
+          <div class="layer-row"><span class="layer-badge lb-red">重なり濃赤</span><span id="ins-red"></span></div>
+          <div class="layer-row"><span class="layer-badge lb-gold">内側の金線</span><span id="ins-gold"></span></div>
+          <div class="layer-row"><span class="layer-badge lb-blue">伸びる青灰</span><span id="ins-blue"></span></div>
+        </div>
+        <details class="care-toggle" id="care-details">
+          <summary>
+            <span id="care-title">連動する30秒セルフケアを見る</span>
+            <span>開く</span>
+          </summary>
+          <div class="care-body">
+            <ol id="care-steps"></ol>
+          </div>
+        </details>
+      </article>
+
+      <button type="button" class="biz-banner" id="go-biz">
+        <div>
+          <strong>アプリ販売＆最高単価戦略を見る（ナミ×ロー）</strong>
+          <span>どこで一番高く売れるか・手残り96%の売り方・MrボディハックSNS販売計画</span>
+        </div>
+        <span class="biz-arrow">→</span>
+      </button>
+
+      <p class="disclaimer">※本試作は日常姿勢と体のつながりを学ぶための解説モデルです（医学的な診断・治療を目的としたものではありません）。公開中の公式ホームページは完成承認まで従来の安定版を維持しています。</p>
+    </section>
+
+    <!-- === TAB 2: APP MONETIZATION & SALES STRATEGY (Nami x Law) === -->
+    <section class="panel-view" id="view-biz">
+      <article class="biz-card is-hero">
+        <div class="biz-kicker">NAMI CFO × LAW STRATEGY · 最短＆最高手残りプラン</div>
+        <h2 class="biz-h2">アプリ販売は大正解。<br />ただし最初は「Webアプリ直販」一択</h2>
+        <p class="biz-p">いきなりApp Storeで一般向け月額980円を出すと、審査の壁・手数料15〜26%・アプリDL離脱・早期解約で消耗します。<strong>スマホのホーム画面に置ける自社Webアプリ＋Stripe直販（手残り96%）</strong>で即発売し、<strong>治療家・トレーナー向けPRO版</strong>を利益の柱にするのが最短ルートです。</p>
+        <div class="kpi-row">
+          <div class="kpi"><strong>96.0%</strong><span>Stripe直販の<br />手残り率</span></div>
+          <div class="kpi"><strong>¥4,980</strong><span>一般フル版<br />買い切り主力</span></div>
+          <div class="kpi"><strong>¥49,800</strong><span>プロ年間パス<br />利益の主軸</span></div>
+        </div>
+      </article>
+
+      <article class="biz-card">
+        <div class="biz-kicker">1. どこで売るのが一番高く・手残りが残るか</div>
+        <h2 class="biz-h2">販売チャネル別の手残り＆成約率比較</h2>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th>販売場所</th><th>手残り率</th><th>単価上限</th><th>SNS相性</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="tag-best">最優先</span><br /><strong>自社Webアプリ＋Stripe</strong></td>
+                <td><strong>96.0%</strong><br />審査なし</td>
+                <td><strong>上限なし</strong><br />~¥29.8万</td>
+                <td><strong>◎ 最高</strong><br />1タップ起動</td>
+              </tr>
+              <tr>
+                <td><strong>note（記事＋案内）</strong></td>
+                <td>76〜85%</td>
+                <td>~¥4,980</td>
+                <td>○ 集客向き</td>
+              </tr>
+              <tr>
+                <td><strong>App Store / Google Play</strong></td>
+                <td>74〜85%<br />審査あり</td>
+                <td>¥980〜<br />2,980</td>
+                <td>× DL待ちで<br />7〜8割離脱</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="biz-card">
+        <div class="biz-kicker">2. Mrボディハック SNS販売の価格設計（松・竹・梅）</div>
+        <h2 class="biz-h2">一般層は買い切り＋店舗送客、プロ層で高単価回収</h2>
+        <div class="tier-list">
+          <div class="tier">
+            <div class="tier-head"><span class="tier-name">無料HP版（集客＆中目黒予約）</span><span class="tier-price">¥0</span></div>
+            <p class="tier-desc">今回の厳選4動作を登録不要で体験。予約導線を最優先に置き、全国SNSファンを有料版へ自然案内。</p>
+          </div>
+          <div class="tier">
+            <div class="tier-head"><span class="tier-name">一般フル版（買い切り・SNS主力）</span><span class="tier-price">¥4,980</span></div>
+            <p class="tier-desc">全20動作以上＋角度・速度切替＋Mrボディハック解説＆セルフケア連動。月額980円の約2.3倍の手残りを初日回収。</p>
+          </div>
+          <div class="tier is-gold">
+            <div class="tier-head"><span class="tier-name">PRO臨床版（施術家・指導者）</span><span class="tier-price">先行 ¥29,800</span></div>
+            <p class="tier-desc">iPad大画面での顧客説明モード＋自院名入りQRケアシート発行＋商用説明許諾。本公開後は年額¥49,800（院内法人ライセンス¥148,000〜）。先行30名だけで約86万円を即回収。</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="biz-card">
+        <div class="biz-kicker">3. SNS発信 → 現金化 ＆ 踏んではいけない地雷</div>
+        <h2 class="biz-h2">月間手残り100万円への最短3ステップ</h2>
+        <ul class="warn-list">
+          <li><strong>Step 1（SNSでアニメ自体をバズらせる）</strong>：今回の写真級アニメーションをショート動画で発信し「自分で動かせる無料版はプロフへ」で自然流入。</li>
+          <li><strong>Step 2（プロ先着30名で開発費を先回収）</strong>：治療家・トレーナーへ先行モニター枠（¥29,800）を直販し、現場の声を取り込んで完成度を引き上げる。</li>
+          <li><strong>Step 3（一般フル版＋本番HP公開）</strong>：完成版を公式HPへ載せ替え。一般60本＋プロ12本＋法人1社の計73件/月で手残り100万円超。</li>
+          <li><strong>絶対ルール（法規・決済防衛）</strong>：「診断する・治る・治療」の文言は禁止し、「姿勢と動作の仕組みを学ぶ解説・指導ツール」として販売（決済凍結と審査落ちを完全回避）。</li>
+        </ul>
+      </article>
+
+      <button type="button" class="biz-banner" id="back-demo">
+        <div>
+          <strong>← 4大動作アニメーション試作へ戻る</strong>
+          <span>4大動作を1タップで切り替えて確認</span>
+        </div>
+        <span class="biz-arrow">↺</span>
+      </button>
+    </section>
+  </main>
+
+  <script>
+    const ASSET_V = '20261206c2';
+
+    const SCENARIOS = {
+      desk: {
+        name: 'デスク・スマホ首（PC・勉強・読書）',
+        endLabel: 'うつむき固定',
+        peakUrl: `./assets/desk_peak.webp?v=${ASSET_V}`,
+        neutUrl: `./assets/desk_neutral.webp?v=${ASSET_V}`,
+        maskUrl: `./assets/desk_mask.webp?v=${ASSET_V}`,
+        catchText: '頭が前に出るほど首と胸の奥が重なって縮み、背中は引っ張られ続ける',
+        red: 'あご下〜鎖骨・胸の奥で何層もの筋肉と筋膜が重なって縮み続け、重なりが深いほど赤みが濃くなります。',
+        gold: '一番縮み続ける首前から鎖骨の奥に、引き込みの芯となる繊細な金色の張力線が通ります。',
+        blue: '反対側のうなじ〜肩甲骨のあいだは、重い頭を支えるため引き伸ばされ続けます。',
+        careTitle: 'デスク・スマホ首の30秒ゆるめ手順',
+        careSteps: [
+          '鎖骨のすぐ下に指の腹を軽く当て、息をゆっくり吐きながら胸をやさしく開きます（15秒）。',
+          'あごを軽く引いたまま頭を後ろへ戻し、首の後ろがスッと伸びる位置で深呼吸を2回くり返します。',
+        ],
+        modeId: 0,
+      },
+      swayback: {
+        name: '反り腰・立ち仕事（抱っこ・ヒール）',
+        endLabel: '腰そり固定',
+        peakUrl: `./assets/swayback_peak.webp?v=${ASSET_V}`,
+        neutUrl: `./assets/swayback_neutral.webp?v=${ASSET_V}`,
+        maskUrl: `./assets/swayback_mask.webp?v=${ASSET_V}`,
+        catchText: '腰の後ろと股関節の前がハサミのように縮み、お腹とお尻は伸び続ける',
+        red: '腰のくびれ奥と太ももの付け根（股関節の前）で多層の筋膜が重なって縮み、濃い赤に変わります。',
+        gold: '腰の反り芯と付け根の奥、2つの縮み続けるエリアの中に一番強い張力の金色線が走ります。',
+        blue: '反対側の下っ腹とお尻〜もも裏は引き伸ばされ続け、体を支える力が入りにくくなります。',
+        careTitle: '反り腰・立ち仕事の30秒ゆるめ手順',
+        careSteps: [
+          '片脚を後ろへ軽く引き、息を吐きながら恥骨を少しだけ前へ起こす意識で股関節の前を伸ばします（左右15秒）。',
+          'みぞおちの力を抜き、吐く息で下っ腹がふんわり締まる感覚を確認します。',
+        ],
+        modeId: 1,
+      },
+      cramp: {
+        name: '足がつる仕組み（冷え・立ち疲れ）',
+        endLabel: '過緊張ロック',
+        peakUrl: `./assets/cramp_peak.webp?v=${ASSET_V}`,
+        neutUrl: `./assets/cramp_neutral.webp?v=${ASSET_V}`,
+        maskUrl: `./assets/cramp_mask.webp?v=${ASSET_V}`,
+        catchText: 'ふくらはぎからアキレス腱・足裏まで、1本のゴムのように縮み固まる',
+        red: 'ふくらはぎ表層と奥の層・筋膜が何重にも重なってギュッと縮み、濃い赤と細かいシワが出ます。',
+        gold: '縮み続けるふくらはぎの中心からアキレス腱・かかとへ、引きつりの芯となる金色線が1本通ります。',
+        blue: '反対のすねの前〜足の甲は引き伸ばされ続け、縮みを止めるブレーキが効きにくくなります。',
+        careTitle: '足がつりやすい夜の30秒予防ケア',
+        careSteps: [
+          '座って足首をゆっくり大きく回し、かかとを遠くへ押し出すようにアキレス腱を15秒伸ばします。',
+          '足指でグー・パーを5回くり返し、土踏まずとふくらはぎのめぐりを温めてから休みます。',
+        ],
+        modeId: 2,
+      },
+      sitting: {
+        name: '座りっぱなし・足組み（運転・片側重み）',
+        endLabel: '片側ねじれ固定',
+        peakUrl: `./assets/sitting_peak.webp?v=${ASSET_V}`,
+        neutUrl: `./assets/sitting_neutral.webp?v=${ASSET_V}`,
+        maskUrl: `./assets/sitting_mask.webp?v=${ASSET_V}`,
+        catchText: '片側の骨盤がねじれてお尻の奥が縮み固まり、反対の腰が引かれ続ける',
+        red: '重みをかけ続ける側のお尻の奥と股関節まわりで筋膜が折り重なり、赤みが濃く溜まります。',
+        gold: '固まり続けるお尻の深層から太もも外側へ、片側ロックの芯となる金色線が浮かびます。',
+        blue: '反対側の腰のすじとお尻の外側は斜めに引き伸ばされ続け、だるさや重さにつながります。',
+        careTitle: '座りっぱなし・足組みの30秒リセット',
+        careSteps: [
+          '椅子に座り、固まる側の足首を反対の膝の上へ軽く乗せ、背すじを保ったまま前へ少し倒します（左右15秒）。',
+          'お尻の左右の骨に均等に体重が乗る位置へ戻し、ゆっくり息を吐き切ります。',
+        ],
+        modeId: 3,
+      },
+    };
+
+    const canvas = document.getElementById('cinema-canvas');
+    const stageNameEl = document.getElementById('stage-name');
+    const stagePctEl = document.getElementById('stage-pct');
+    const scrubSlider = document.getElementById('scrub-slider');
+    const scrubEndEl = document.getElementById('scrub-end');
+    const btnPlay = document.getElementById('btn-play');
+    const btnSlow = document.getElementById('btn-slow');
+    const insCatch = document.getElementById('ins-catch');
+    const insRed = document.getElementById('ins-red');
+    const insGold = document.getElementById('ins-gold');
+    const insBlue = document.getElementById('ins-blue');
+    const careTitle = document.getElementById('care-title');
+    const careSteps = document.getElementById('care-steps');
+    const careDetails = document.getElementById('care-details');
+
+    let currentKey = 'desk';
+    let focusMode = 0; // 0=all, 1=red, 2=blue, 3=gold
+    let postureT = 0.85;
+    let isPlaying = true;
+    let speedScale = 1.0;
+    let cyclePhase = 0.35; // starts smoothly near high tension so opening frame is rich & moving!
+    let lastNow = performance.now();
+
+    // === WebGL2 Photo-Exact Biomechanical Kinematic Engine (60fps, 0% Bone Distortion!) ===
+    const gl = canvas.getContext('webgl2', { antialias: true, alpha: false, preserveDrawingBuffer: true })
+            || canvas.getContext('webgl', { antialias: true, alpha: false, preserveDrawingBuffer: true });
+
+    let program = null;
+    let uniforms = {};
+    let meshVertCount = 0;
+    const textureCache = {};
+
+    const VS_SRC = `
+      precision highp float;
+      attribute vec2 aPos;
+      attribute vec2 aUv;
+      uniform float uT;
+      uniform float uTime;
+      uniform float uMode;
+      varying vec2 vUv;
+
+      float sstep(float e0, float e1, float x) {
+        float t = clamp((x - e0) / (e1 - e0), 0.0, 1.0);
+        return t * t * (3.0 - 2.0 * t);
+      }
+      vec2 rotAround(vec2 p, vec2 piv, float ang) {
+        float c = cos(ang), s = sin(ang);
+        vec2 d = p - piv;
+        return piv + vec2(d.x * c - d.y * s, d.x * s + d.y * c);
+      }
+
+      void main() {
+        // uT = 0.0 (Relaxed Neutral) -> 1.0 (Peak Photo Frame, zero warp at 1.0!)
+        // Deform AWAY from Peak (1.0) back toward Neutral (0.0) using rigid-bone masks so bone distortion is strictly 0.000%!
+        float relax = 1.0 - uT;
+        float breath = sin(uTime * 1.65) * 0.0028;
+        vec2 p = aPos; // NDC -1..1, y=+1 top, y=-1 bottom
+        vec2 uv = aUv; // uv.y = 0 top, uv.y = 1 bottom
+
+        if (uMode < 0.5) {
+          // SCENARIO 1: DESK / PHONE NECK
+          // Rigid Ivory Skull region (uv.y < 0.445) glides cleanly BACK-LEFT & slightly UP as posture relaxes to 0%!
+          // Pure rigid rotation + translation across the entire skull = ZERO skull warping!
+          float skullW = 1.0 - sstep(0.39, 0.48, uv.y);
+          float neckUpper = (1.0 - sstep(0.45, 0.62, uv.y)) * sstep(0.35, 0.45, uv.y);
+          vec2 piv = vec2(0.06, 0.14);
+          vec2 pRot = rotAround(p, piv, -0.052 * relax);
+          vec2 rigidDelta = (pRot - p) + vec2(-0.062 * relax, 0.026 * relax);
+          p += rigidDelta * skullW;
+          // Smooth neck-chest connective glide (zero tearing between rigid skull & torso)
+          p += vec2(-0.036 * relax, 0.015 * relax) * neckUpper;
+          // Subtle anterior chest decompression expansion when relaxing + natural breathing
+          float chestExp = sstep(0.50, 0.68, uv.y) * (1.0 - sstep(0.80, 0.94, uv.y));
+          p.x += (p.x - 0.05) * (0.018 * relax + breath * 1.3) * chestExp;
+          p.y += breath * 0.8 * chestExp;
+        } else if (uMode < 1.5) {
+          // SCENARIO 2: SWAYBACK / STANDING WORK
+          // Rigid Pelvis rotates slightly posteriorly toward neutral as relax -> 1, lumbar arch flattens cleanly!
+          float pelvW = sstep(0.36, 0.54, uv.y) * (1.0 - sstep(0.76, 0.92, uv.y));
+          vec2 hipPiv = vec2(0.04, -0.18);
+          vec2 pRot = rotAround(p, hipPiv, 0.068 * relax);
+          p = mix(p, pRot, pelvW);
+          // Lumbar arch gently unwinds backward (less lordotic inward curve at 0%)
+          float archBand = exp(-pow((uv.y - 0.42) / 0.14, 2.0));
+          p.x -= 0.038 * relax * archBand;
+          // Subtle rib breathing
+          float ribW = (1.0 - sstep(0.28, 0.48, uv.y));
+          p.x += p.x * breath * 1.4 * ribW;
+        } else if (uMode < 2.5) {
+          // SCENARIO 3: LEG CRAMP (Plantarflexed peak -> gently dorsiflexed neutral at 0%)
+          // Rigid heel & foot (uv.y > 0.72) rotates cleanly around ankle pivot with ZERO bone warp!
+          float footW = sstep(0.68, 0.78, uv.y);
+          vec2 anklePiv = vec2(-0.08, -0.56);
+          vec2 pRot = rotAround(p, anklePiv, -0.125 * relax);
+          p = mix(p, pRot, footW);
+          // Calf gastrocnemius bulge gently relaxes & elongates downward toward neutral
+          float calfW = exp(-pow((uv.y - 0.34) / 0.14, 2.0)) * (1.0 - sstep(0.46, 0.60, uv.x));
+          p.x += 0.026 * relax * calfW;
+          p.y -= 0.024 * relax * calfW;
+          // Subtle cramp micro-tremor only near 92%..100% peak!
+          float crampTrem = sstep(0.86, 1.0, uT) * sin(uTime * 15.0) * 0.0022 * calfW;
+          p.x += crampTrem;
+        } else {
+          // SCENARIO 4: PROLONGED SITTING & CROSSED-LEGS PELVIC TWIST
+          // Right hitched pelvis (uv.x > 0.48) levels cleanly down toward balanced symmetry at 0%!
+          float rightSide = sstep(0.36, 0.66, uv.x);
+          float hipBand = sstep(0.22, 0.44, uv.y) * (1.0 - sstep(0.76, 0.94, uv.y));
+          vec2 sacPiv = vec2(-0.06, -0.02);
+          vec2 pRot = rotAround(p, sacPiv, 0.048 * relax);
+          p = mix(p, pRot, hipBand * 0.78);
+          p.y -= 0.034 * relax * rightSide * hipBand;
+          // Subtle breathing in upper lumbar
+          float topW = 1.0 - sstep(0.25, 0.48, uv.y);
+          p.x += p.x * breath * 1.2 * topW;
+        }
+
+        vUv = uv;
+        gl_Position = vec4(p, 0.0, 1.0);
+      }
+    `;
+
+    const FS_SRC = `
+      precision highp float;
+      uniform sampler2D uNeutral;
+      uniform sampler2D uPeak;
+      uniform sampler2D uMask;
+      uniform float uT;
+      uniform float uTime;
+      uniform float uFocus; // 0=all, 1=red, 2=blue, 3=gold
+      uniform float uMode;
+      varying vec2 vUv;
+
+      float sstep(float e0, float e1, float x) {
+        float t = clamp((x - e0) / (e1 - e0), 0.0, 1.0);
+        return t * t * (3.0 - 2.0 * t);
+      }
+
+      void main() {
+        vec3 neut = texture2D(uNeutral, vUv).rgb;
+        vec3 peak = texture2D(uPeak, vUv).rgb;
+        vec3 m    = texture2D(uMask, vUv).rgb;
+        float mRed  = m.r;
+        float mBlue = m.g;
+        float mGold = m.b;
+
+        // Progressive Biomechanical Staging (Robin's 0% -> 35% -> 60% -> 100% curve!):
+        // 1) Multi-layer Crimson-Red deepens progressively (outer layer first, deepest overlap core intensifies 45%->100%)
+        float tRedOuter = sstep(0.06, 0.72, uT);
+        float tRedDeep  = sstep(0.38, 1.00, uT);
+        float redAct    = clamp(mRed * (tRedOuter * 0.78 + tRedDeep * 0.34), 0.0, 1.0);
+
+        // 2) Stretched Slate-Blue pulls taut cleanly from 12% -> 92%
+        float blueAct   = clamp(mBlue * sstep(0.10, 0.88, uT), 0.0, 1.0);
+
+        // 3) Flush Champagne-Gold Tension Core ignites STRICTLY inside the shortened crimson zone from 40% -> 100%!
+        float goldRamp  = sstep(0.38, 0.98, uT);
+        float goldAct   = clamp(mGold * goldRamp, 0.0, 1.0);
+
+        // Base photographic blend preserving 100% of every muscle striation & translucent fascia thread
+        float baseBlend = clamp(max(max(redAct, blueAct), goldAct), 0.0, 1.0);
+        // Subtle overall studio contrast lift as tension builds
+        vec3 col = mix(neut, peak, clamp(baseBlend * 0.96 + uT * 0.06, 0.0, 1.0));
+
+        // Progressive multi-layer deep crimson richness at high posture (shows multi-layer stacking depth!)
+        vec3 deepStackTint = vec3(col.r * 1.04, col.g * 0.78, col.b * 0.80);
+        col = mix(col, deepStackTint, mRed * mRed * tRedDeep * 0.38);
+
+        // Delicate living traveling force shimmer strictly inside the flush champagne-gold tension core (0% neon!)
+        float waveAxis = (uMode < 0.5) ? (vUv.y * 1.15 + vUv.x * 0.45)
+                       : (uMode < 1.5) ? (vUv.y * 1.20)
+                       : (uMode < 2.5) ? (vUv.y * 1.35)
+                       : (vUv.x * 1.10 + vUv.y * 0.65);
+        float pulse = 0.5 + 0.5 * sin(waveAxis * 16.0 - uTime * 2.5);
+        vec3 goldLuster = vec3(0.98, 0.86, 0.56);
+        col += goldLuster * goldAct * (0.045 + 0.085 * pow(pulse, 2.2));
+
+        // 1-Tap Layer Focus Spotlight (dim unrelated foreground gently so selected layer pops cleanly!)
+        float bgLum = dot(col, vec3(0.299, 0.587, 0.114));
+        float isFg = sstep(0.08, 0.16, bgLum);
+        if (uFocus > 0.5 && uFocus < 1.5) {
+          float keep = clamp(mRed * 1.5, 0.0, 1.0);
+          col = mix(col * mix(1.0, 0.46, isFg), col * vec3(1.06, 0.95, 0.95), keep);
+        } else if (uFocus > 1.5 && uFocus < 2.5) {
+          float keep = clamp(mBlue * 1.6, 0.0, 1.0);
+          col = mix(col * mix(1.0, 0.46, isFg), col * vec3(0.96, 1.04, 1.12), keep);
+        } else if (uFocus > 2.5) {
+          float keep = clamp(mGold * 1.8, 0.0, 1.0);
+          col = mix(col * mix(1.0, 0.42, isFg), col + vec3(0.14, 0.11, 0.04) * keep, keep);
+        }
+
+        gl_FragColor = vec4(col, 1.0);
+      }
+    `;
+
+    function initWebGL() {
+      if (!gl) return false;
+      function compile(type, src) {
+        const sh = gl.createShader(type);
+        gl.shaderSource(sh, src);
+        gl.compileShader(sh);
+        if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+          console.error(gl.getShaderInfoLog(sh));
+          return null;
+        }
+        return sh;
+      }
+      const vs = compile(gl.VERTEX_SHADER, VS_SRC);
+      const fs = compile(gl.FRAGMENT_SHADER, FS_SRC);
+      if (!vs || !fs) return false;
+      program = gl.createProgram();
+      gl.attachShader(program, vs);
+      gl.attachShader(program, fs);
+      gl.linkProgram(program);
+      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+        console.error('WebGL Link Error:', gl.getProgramInfoLog(program));
+        return false;
+      }
+      gl.useProgram(program);
+
+      // Build dense 72x108 deformable grid mesh (ultra-smooth rigid-bone + soft-tissue kinematics)
+      const cols = 72, rows = 108;
+      const verts = [];
+      for (let r = 0; r < rows; r++) {
+        const v0 = r / rows, v1 = (r + 1) / rows;
+        const y0 = 1.0 - v0 * 2.0, y1 = 1.0 - v1 * 2.0;
+        for (let c = 0; c < cols; c++) {
+          const u0 = c / cols, u1 = (c + 1) / cols;
+          const x0 = u0 * 2.0 - 1.0, x1 = u1 * 2.0 - 1.0;
+          verts.push(
+            x0, y0, u0, v0,  x1, y0, u1, v0,  x0, y1, u0, v1,
+            x1, y0, u1, v0,  x1, y1, u1, v1,  x0, y1, u0, v1
+          );
+        }
+      }
+      meshVertCount = verts.length / 4;
+      const buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(verts), gl.STATIC_DRAW);
+
+      const aPos = gl.getAttribLocation(program, 'aPos');
+      const aUv = gl.getAttribLocation(program, 'aUv');
+      gl.enableVertexAttribArray(aPos);
+      gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 16, 0);
+      gl.enableVertexAttribArray(aUv);
+      gl.vertexAttribPointer(aUv, 2, gl.FLOAT, false, 16, 8);
+
+      uniforms = {
+        uNeutral: gl.getUniformLocation(program, 'uNeutral'),
+        uPeak: gl.getUniformLocation(program, 'uPeak'),
+        uMask: gl.getUniformLocation(program, 'uMask'),
+        uT: gl.getUniformLocation(program, 'uT'),
+        uTime: gl.getUniformLocation(program, 'uTime'),
+        uFocus: gl.getUniformLocation(program, 'uFocus'),
+        uMode: gl.getUniformLocation(program, 'uMode'),
+      };
+      gl.uniform1i(uniforms.uNeutral, 0);
+      gl.uniform1i(uniforms.uPeak, 1);
+      gl.uniform1i(uniforms.uMask, 2);
+      return true;
+    }
+
+    function loadImage(url) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => resolve(img);
+        img.onerror = reject;
+        img.src = url;
+      });
+    }
+
+    function uploadTex(img) {
+      const tex = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+      return tex;
+    }
+
+    async function ensureScenarioLoaded(key) {
+      if (textureCache[key]) return textureCache[key];
+      const sc = SCENARIOS[key];
+      const [neutImg, peakImg, maskImg] = await Promise.all([
+        loadImage(sc.neutUrl),
+        loadImage(sc.peakUrl),
+        loadImage(sc.maskUrl),
+      ]);
+      const pack = {
+        neut: uploadTex(neutImg),
+        peak: uploadTex(peakImg),
+        mask: uploadTex(maskImg),
+      };
+      textureCache[key] = pack;
+      return pack;
+    }
+
+    function resizeCanvas() {
+      const vp = document.getElementById('stage-viewport');
+      const rect = vp.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      // Fit 9:16 portrait photography inside 4:5 stage cleanly with dark obsidian #0C1411 side harmony
+      const w = Math.max(1, Math.round(rect.width * dpr));
+      const h = Math.max(1, Math.round(rect.height * dpr));
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+      }
+    }
+
+    function renderFrame(now) {
+      const dt = Math.min((now - lastNow) / 1000, 0.08);
+      lastNow = now;
+
+      if (isPlaying) {
+        // Organic 6.2s cinema breathing loop: 0% (hold) -> 100% (hold) -> 0%
+        cyclePhase = (cyclePhase + (dt * speedScale) / 6.2) % 1.0;
+        let t;
+        if (cyclePhase < 0.10) {
+          t = 0.0;
+        } else if (cyclePhase < 0.50) {
+          const u = (cyclePhase - 0.10) / 0.40;
+          t = u * u * (3.0 - 2.0 * u);
+        } else if (cyclePhase < 0.72) {
+          t = 1.0;
+        } else {
+          const u = (cyclePhase - 0.72) / 0.28;
+          t = 1.0 - (u * u * (3.0 - 2.0 * u));
+        }
+        postureT = t;
+        const pct = Math.round(postureT * 100);
+        scrubSlider.value = String(pct);
+        stagePctEl.textContent = `負荷 ${pct}%`;
+      }
+
+      const pack = textureCache[currentKey];
+      if (gl && program && pack) {
+        resizeCanvas();
+        const cw = canvas.width, ch = canvas.height;
+        gl.viewport(0, 0, cw, ch);
+        gl.clearColor(12 / 255, 20 / 255, 17 / 255, 1.0);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+
+        // Preserve exact 9:16 photo aspect ratio centered inside the 4:5 viewport (zero stretching!)
+        const imgAspect = 720 / 1280;
+        const vpAspect = cw / ch;
+        let vw = cw, vh = ch, vx = 0, vy = 0;
+        if (vpAspect > imgAspect) {
+          // Slightly zoomed ~1.12x vertically so subject fills the museum viewport luxuriously without cutting head/foot!
+          vh = Math.round(ch * 1.06);
+          vw = Math.round(vh * imgAspect);
+          vx = Math.round((cw - vw) * 0.5);
+          vy = Math.round((ch - vh) * 0.5);
+        } else {
+          vw = cw;
+          vh = Math.round(vw / imgAspect);
+          vy = Math.round((ch - vh) * 0.5);
+        }
+        gl.viewport(vx, vy, vw, vh);
+        gl.useProgram(program);
+
+        gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, pack.neut);
+        gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, pack.peak);
+        gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, pack.mask);
+
+        gl.uniform1f(uniforms.uT, postureT);
+        gl.uniform1f(uniforms.uTime, now * 0.001);
+        gl.uniform1f(uniforms.uFocus, focusMode);
+        gl.uniform1f(uniforms.uMode, SCENARIOS[currentKey].modeId);
+
+        gl.drawArrays(gl.TRIANGLES, 0, meshVertCount);
+      }
+
+      requestAnimationFrame(renderFrame);
+    }
+
+    function updateCopy(key) {
+      const sc = SCENARIOS[key];
+      stageNameEl.textContent = sc.name;
+      scrubEndEl.textContent = sc.endLabel;
+      insCatch.textContent = sc.catchText;
+      insRed.textContent = sc.red;
+      insGold.textContent = sc.gold;
+      insBlue.textContent = sc.blue;
+      careTitle.textContent = sc.careTitle;
+      careSteps.innerHTML = sc.careSteps.map((s) => `<li>${s}</li>`).join('');
+      careDetails.open = false;
+      document.querySelectorAll('.sc-btn').forEach((b) => {
+        b.classList.toggle('is-active', b.dataset.sc === key);
+      });
+    }
+
+    async function selectScenario(key, keepInstant = false) {
+      if (!SCENARIOS[key]) return;
+      if (!keepInstant) canvas.classList.add('is-swapping');
+      updateCopy(key);
+      await ensureScenarioLoaded(key);
+      currentKey = key;
+      if (!keepInstant) {
+        setTimeout(() => canvas.classList.remove('is-swapping'), 90);
+      }
+    }
+
+    function setPlaying(flag) {
+      isPlaying = flag;
+      btnPlay.textContent = isPlaying ? '❚❚ 再生中' : '▶ 再生';
+      btnPlay.classList.toggle('is-on', isPlaying);
+    }
+
+    function setViewTab(view) {
+      document.querySelectorAll('.view-tab').forEach((b) => {
+        b.classList.toggle('is-active', b.dataset.view === view);
+      });
+      document.getElementById('view-demo').classList.toggle('is-active', view === 'demo');
+      document.getElementById('view-biz').classList.toggle('is-active', view === 'biz');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Wire interactions
+    document.querySelectorAll('.view-tab').forEach((b) => {
+      b.addEventListener('click', () => setViewTab(b.dataset.view));
+    });
+    document.getElementById('go-biz').addEventListener('click', () => setViewTab('biz'));
+    document.getElementById('back-demo').addEventListener('click', () => setViewTab('demo'));
+
+    document.querySelectorAll('.sc-btn').forEach((b) => {
+      b.addEventListener('click', () => selectScenario(b.dataset.sc));
+    });
+
+    const FOCUS_MAP = { all: 0, red: 1, blue: 2, gold: 3 };
+    document.querySelectorAll('.leg-btn').forEach((b) => {
+      b.addEventListener('click', () => {
+        focusMode = FOCUS_MAP[b.dataset.focus] ?? 0;
+        document.querySelectorAll('.leg-btn').forEach((x) => x.classList.toggle('is-active', x === b));
+      });
+    });
+
+    scrubSlider.addEventListener('input', () => {
+      setPlaying(false);
+      postureT = Number(scrubSlider.value) / 100;
+      stagePctEl.textContent = `負荷 ${Math.round(postureT * 100)}%`;
+    });
+
+    btnPlay.addEventListener('click', () => setPlaying(!isPlaying));
+    btnSlow.addEventListener('click', () => {
+      speedScale = speedScale < 0.8 ? 1.0 : 0.45;
+      btnSlow.classList.toggle('is-on', speedScale < 0.8);
+      btnSlow.textContent = speedScale < 0.8 ? '0.5× スロー中' : '0.5× スロー';
+    });
+
+    // Expose crisp QA hook for automated Playwright inspection
+    window.__cinemaQA = {
+      setState: async (key, pct, focus = 'all') => {
+        setPlaying(false);
+        await selectScenario(key, true);
+        postureT = pct / 100;
+        scrubSlider.value = String(pct);
+        stagePctEl.textContent = `負荷 ${pct}%`;
+        focusMode = FOCUS_MAP[focus] ?? 0;
+        document.querySelectorAll('.leg-btn').forEach((x) => x.classList.toggle('is-active', x.dataset.focus === focus));
+      },
+      setTab: (view) => setViewTab(view),
+    };
+
+    (async () => {
+      const qsTab = new URLSearchParams(window.location.search).get('tab');
+      if (qsTab === 'biz') setViewTab('biz');
+      initWebGL();
+      await selectScenario('desk', true);
+      requestAnimationFrame(renderFrame);
+      // Preload remaining 3 scenarios in background (<600KB total!) for 0ms 1-tap switching
+      ['swayback', 'cramp', 'sitting'].forEach((k) => ensureScenarioLoaded(k));
+    })();
+  </script>
+</body>
+</html>
