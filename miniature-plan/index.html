@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>ミニチュア風（チルトシフト）動画｜マネタイズ＆チャンネル戦略提案書</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #FAF8F4;
+      --surface: #FFFFFF;
+      --sand: #F2EDE4;
+      --sand-border: #E3DBD0;
+      --ink: #1E1D1B;
+      --muted: #5C5852;
+      --terracotta: #C85A32;
+      --terracotta-soft: #FAEEEA;
+      --sage: #2B6B57;
+      --sage-soft: #EAF3EF;
+      --amber: #B45309;
+      --amber-soft: #FEF6EA;
+      --danger: #B91C1C;
+      --danger-soft: #FEF2F2;
+      --radius: 12px;
+      --max-w: 900px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 32px 20px 26px;
+      border-bottom: 1px solid var(--sand-border);
+      background: var(--surface);
+    }
+
+    .hero-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--sage);
+      background: var(--sage-soft);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-family: 'Shippori Mincho', serif;
+      font-size: clamp(20px, 5vw, 32px);
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    .hero-sub {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 14.5px;
+      max-width: 720px;
+    }
+
+    .honest-note {
+      background: var(--amber-soft);
+      border: 1px solid #F0D9B5;
+      border-left: 4px solid var(--amber);
+      border-radius: 10px;
+      padding: 12px 15px;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: #4A3516;
+      margin-bottom: 18px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-action {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-primary {
+      border: 1px solid var(--sage);
+      background: var(--sage);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: #235847;
+    }
+
+    .btn-copy {
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .btn-copy:hover {
+      background: #363430;
+    }
+
+    .btn-action:active {
+      transform: scale(0.98);
+    }
+
+    .copy-feedback {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--sage);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .copy-feedback.is-visible {
+      opacity: 1;
+    }
+
+    /* Sticky Jump Nav */
+    .jump-nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 248, 244, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--sand-border);
+    }
+
+    .jump-nav {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      gap: 6px;
+      padding: 8px 12px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .jump-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .jump-link {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 8px 13px;
+      border: 1px solid var(--sand-border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 8px;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .jump-link:hover {
+      background: var(--sand);
+      color: var(--ink);
+    }
+
+    .jump-link.is-active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+
+    /* Main Container */
+    main {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 28px 20px 80px;
+    }
+
+    section {
+      scroll-margin-top: 68px;
+      margin-bottom: 48px;
+    }
+
+    h2 {
+      font-family: 'Shippori Mincho', serif;
+      font-size: clamp(19px, 3.6vw, 23px);
+      line-height: 1.4;
+      margin: 0 0 16px;
+      padding-bottom: 9px;
+      border-bottom: 1px solid var(--sand-border);
+      color: var(--ink);
+    }
+
+    h3 {
+      font-size: 16.5px;
+      line-height: 1.5;
+      margin: 0 0 8px;
+      color: var(--ink);
+    }
+
+    p {
+      margin: 0 0 14px;
+    }
+
+    ul, ol {
+      margin: 0 0 16px;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 7px;
+    }
+
+    .section-lead {
+      font-size: 14.5px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    /* Cards & Callouts */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 720px) {
+      .summary-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--sand-border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+
+    .card.is-sage {
+      border-color: var(--sage);
+      background: #FAFCFB;
+    }
+
+    .card.is-terra {
+      border-color: var(--terracotta);
+      background: #FFFDFB;
+    }
+
+    .card.is-amber {
+      border-color: #D9B382;
+      background: #FFFDF9;
+    }
+
+    .lead-box {
+      background: var(--surface);
+      border: 1px solid var(--sand-border);
+      border-left: 4px solid var(--terracotta);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 20px;
+    }
+
+    .lead-box.is-sage {
+      border-left-color: var(--sage);
+      background: #FAFCFB;
+    }
+
+    .lead-box.is-danger {
+      border-left-color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .lead-box.is-amber {
+      border-left-color: var(--amber);
+      background: #FFFDF8;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 5px;
+      margin-bottom: 8px;
+    }
+
+    .badge-terra {
+      background: var(--terracotta);
+      color: #FFFFFF;
+    }
+
+    .badge-sage {
+      background: var(--sage-soft);
+      color: var(--sage);
+    }
+
+    .badge-warn {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .badge-danger {
+      background: #FEE2E2;
+      color: var(--danger);
+    }
+
+    .badge-neutral {
+      background: var(--sand);
+      color: var(--muted);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 680px) {
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stack-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--sand-border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      margin-bottom: 22px;
+    }
+
+    table {
+      width: 100%;
+      min-width: 660px;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+
+    th, td {
+      padding: 12px 13px;
+      border-bottom: 1px solid var(--sand);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--sand);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 12.5px;
+      white-space: nowrap;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .row-pick td {
+      background: #F6FAF8;
+    }
+
+    .row-warn td {
+      background: #FFFBF4;
+    }
+
+    /* Simulator */
+    .sim-box {
+      background: var(--surface);
+      border: 1px solid var(--sand-border);
+      border-top: 4px solid var(--sage);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 22px;
+    }
+
+    .sim-group {
+      margin-bottom: 18px;
+    }
+
+    .sim-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .choice-btn {
+      appearance: none;
+      min-height: 44px;
+      padding: 9px 13px;
+      border: 1px solid var(--sand-border);
+      background: var(--paper);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .choice-btn:hover {
+      background: var(--sand);
+    }
+
+    .choice-btn[aria-pressed="true"] {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #FFFFFF;
+    }
+
+    .range-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    input[type="range"] {
+      flex: 1 1 220px;
+      min-height: 44px;
+      accent-color: var(--sage);
+      cursor: pointer;
+    }
+
+    .range-readout {
+      min-width: 110px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--sage);
+    }
+
+    .sim-results {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 640px) {
+      .sim-results {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sim-stat {
+      background: var(--sand);
+      border-radius: 10px;
+      padding: 13px 14px;
+    }
+
+    .sim-stat.is-accent {
+      background: var(--sage-soft);
+      border: 1px solid #BBD8CD;
+    }
+
+    .sim-stat-title {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .sim-stat-value {
+      display: block;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .sim-stat-sub {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .sim-advice {
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: var(--paper);
+      border: 1px solid var(--sand-border);
+      border-radius: 8px;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+
+    /* Law 4 grid */
+    .law-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 720px) {
+      .law-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 440px) {
+      .law-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .law-box {
+      background: var(--surface);
+      border: 1px solid var(--sand-border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .law-num {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--terracotta);
+      background: var(--terracotta-soft);
+      padding: 2px 7px;
+      border-radius: 4px;
+      margin-bottom: 6px;
+    }
+
+    .law-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .law-desc {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    /* Scene Grid */
+    .scene-cat-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--sand);
+      padding: 6px 12px;
+      border-radius: 8px;
+      margin: 22px 0 12px;
+    }
+
+    .scene-card {
+      background: var(--surface);
+      border: 1px solid var(--sand-border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+
+    .scene-meta {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--sand);
+      font-size: 13px;
+    }
+
+    @media (max-width: 580px) {
+      .scene-meta {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .scene-meta div {
+      background: var(--paper);
+      padding: 7px 10px;
+      border-radius: 6px;
+    }
+
+    .meta-k {
+      font-weight: 700;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+
+    /* Crew Cards */
+    .crew-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 680px) {
+      .crew-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .crew-lead {
+      grid-column: 1 / -1;
+      border: 1.5px solid var(--sage);
+      background: #F7FBF9;
+    }
+
+    footer {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 22px 20px 36px;
+      border-top: 1px solid var(--sand-border);
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <span class="eyebrow">動画戦略・収益化提案書（検索非公開）</span>
+      <h1>ミニチュア風動画（チルトシフト）<br />マネタイズ＆チャンネル戦略</h1>
+      <p class="hero-sub">「再生数は取れるのに、お金にならない」罠を回避し、本業と既存チャンネルの伸びを邪魔せず最短で収益へ変えるための実行プランです。</p>
+
+      <div class="honest-note">
+        <strong>前提の共有：</strong>ご共有のInstagramリンクはブラウザ未接続のため直接映像を視聴できていません。そのため本提案書では、代表的な「ミニチュア風レンズ（チルトシフト）表現」の3タイプ（①実写の高所俯瞰タイムラプス、②AIによるミニチュア世界、③人体・仕組みの極小表現）をすべて網羅して分析・設計しています。
+      </div>
+
+      <div class="hero-actions">
+        <a class="btn-action btn-primary" href="#sec-roadmap">2週間・0円テスト手順を見る</a>
+        <button type="button" class="btn-action btn-copy" id="copySummaryBtn">要点メモをコピー</button>
+        <span class="copy-feedback" id="copyFeedback" role="status" aria-live="polite">コピーしました</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="jump-nav-wrap">
+    <nav class="jump-nav" aria-label="提案書セクション目次">
+      <a class="jump-link is-active" href="#sec-summary">結論</a>
+      <a class="jump-link" href="#sec-reality">稼げる5ルート</a>
+      <a class="jump-link" href="#sec-compare">収益比較・試算</a>
+      <a class="jump-link" href="#sec-channel">混ぜる vs 新設</a>
+      <a class="jump-link" href="#sec-scenes">撮影・生成10選</a>
+      <a class="jump-link" href="#sec-command">総指揮・体制</a>
+      <a class="jump-link" href="#sec-roadmap">実行プラン</a>
+    </nav>
+  </div>
+
+  <main>
+    <!-- 1. エグゼクティブ・サマリー -->
+    <section id="sec-summary">
+      <h2>結論サマリー：3つの最重要判断</h2>
+      <div class="summary-grid">
+        <div class="card is-terra">
+          <span class="badge badge-terra">結論①｜収益の現実</span>
+          <h3>再生は取れるが「ショート単体」では稼げない</h3>
+          <p style="font-size:14px; margin-bottom:0;">日本のInstagramは再生ボーナスがほぼ0円、YouTubeショートも1,000再生あたり約10〜50円と薄利です。<strong>「YouTube長尺（16:9）＋英語圏」や「デジタル商品・既存導線」へ繋いで初めてお金になります。</strong></p>
+        </div>
+        <div class="card is-sage">
+          <span class="badge badge-sage">結論②｜チャンネル方針</span>
+          <h3>最初は新設せず「WORLD ANATOMY融合」で3本テスト</h3>
+          <p style="font-size:14px; margin-bottom:0;">いきなり新チャンネルを増やすと制作力と優先順位が分散します。まずは既存の<strong>WORLD ANATOMY</strong>の枠内で追加0円テストを行い、<strong>1本5万再生超</strong>が出たら英語特化チャンネルとして独立させます。</p>
+        </div>
+        <div class="card is-amber">
+          <span class="badge badge-warn">結論③｜指揮官の選定</span>
+          <h3>総指揮は「冥王レイリー」が最適</h3>
+          <p style="font-size:14px; margin-bottom:0;">本業の<strong>Mrボディハック</strong>を最優先に守りながら、動画制作枠の配分・日英チャンネル運用・数値による自動改善を一元管理できるため、レイリー中心の5人連携体制を推奨します。</p>
+        </div>
+      </div>
+
+      <div class="lead-box is-sage">
+        <p style="margin-bottom:0; font-size:14.5px;"><strong>辛辣な参謀視点での一言：</strong>「綺麗でおもちゃみたいな街の映像」をただ流すだけでは、趣味の自己満足で終わりやすく、YouTubeの収益化審査（反復コンテンツ判定）にも落ちます。<strong>「仕組みの解説・物語・固有の音響」</strong>を1つ足すだけで、再生と収益が同時に跳ねる資産へ化けます。</p>
+      </div>
+    </section>
+
+    <!-- 2. 第1章：なぜ再生は取れるのに、9割が稼げないのか？ -->
+    <section id="sec-reality">
+      <h2>第1章：なぜ再生は取れるのに、9割が稼げないのか？</h2>
+      <p class="section-lead">お見立て通り、ミニチュア風映像は言葉が不要で視覚的インパクトが強いため「再生数・維持率」は取りやすいジャンルです。しかし、プラットフォームの仕組みを知らずに始めると時給数百円以下で消耗します。</p>
+
+      <div class="two-col">
+        <div class="lead-box is-danger" style="margin-bottom:0;">
+          <span class="badge badge-danger">落とし穴①｜ショート再生報酬の低さ</span>
+          <h3>バズっても手元にお金が残らない</h3>
+          <ul style="font-size:13.5px; margin-bottom:0;">
+            <li><strong>Instagram（日本）：</strong>有機的なリール再生だけで入るボーナスは原則ほぼ0円（招待制の限定施策を除く）。</li>
+            <li><strong>YouTubeショート：</strong>1,000再生あたりの収益目安（RPM）は日本向けで18〜23円、米国向けで38〜53円程度。言葉不要で単価の低い地域に拡散すると<strong>5〜15円台</strong>まで下がります。</li>
+            <li><strong>TikTok：</strong>収益プログラムは「1分以上のオリジナル動画」限定。日本アカウントはフォロワー5万人以上が条件となり、短い風景ループは対象外です。</li>
+          </ul>
+        </div>
+        <div class="lead-box is-amber" style="margin-bottom:0;">
+          <span class="badge badge-warn">落とし穴②｜審査落ち＆機材・時間の沼</span>
+          <h3>AI量産はBANリスク、実写は場所制約</h3>
+          <ul style="font-size:13.5px; margin-bottom:0;">
+            <li><strong>YouTube「非真正・反復コンテンツ」却下：</strong>AIで作ったミニチュア風景＋汎用BGMのループ量産は、人が作った独自価値が薄いと判定され収益化審査で落ちます。</li>
+            <li><strong>実写機材の出費と制限：</strong>本物のチルトシフトレンズは10〜30万円。さらに高層ビルの展望台は三脚禁止が多く、撮影移動だけで時間単価が崩れます。</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 style="margin-top:24px;">お金に変える5つの本命マネタイズルート</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>マネタイズ手法</th>
+              <th>収益の仕組み・単価目安</th>
+              <th>立ち上がり速度</th>
+              <th>相性と評価</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="row-pick">
+              <td><strong>① YouTube長尺（16:9）× 英語圏</strong><br /><small style="color:var(--muted);">8〜60分の没入解説・まとめ</small></td>
+              <td>1,000再生あたり <strong>約380〜1,200円超</strong><br /><small>ショートを集客口にして長尺へ誘導</small></td>
+              <td>中期（3〜9ヶ月）</td>
+              <td><strong>◎ 本命王道</strong><br /><small>自動収益の柱になる</small></td>
+            </tr>
+            <tr class="row-pick">
+              <td><strong>② 既存動画の「視覚フック」統合</strong><br /><small style="color:var(--muted);">WORLD ANATOMY / Mrボディハック</small></td>
+              <td>既存チャンネルの再生・本業予約を底上げ<br /><small>本業予約は広告の50〜200倍価値</small></td>
+              <td><strong>最速（今週〜）</strong></td>
+              <td><strong>◎ 追加投資0円</strong><br /><small>無駄打ちゼロでテスト可</small></td>
+            </tr>
+            <tr>
+              <td><strong>③ 作り方・編集プリセット販売</strong><br /><small style="color:var(--muted);">note / デジタル教材 / LUT設定</small></td>
+              <td>1部 <strong>1,980〜4,980円</strong>（手残り約9割）<br /><small>月50〜150部で月10〜50万円</small></td>
+              <td>中期（バズ後すぐ）</td>
+              <td><strong>○ 利益率最強</strong><br /><small>コメント欄の「どうやって撮るの？」を商品化</small></td>
+            </tr>
+            <tr>
+              <td><strong>④ 観光・不動産・企業PR案件</strong><br /><small style="color:var(--muted);">自治体・商業施設・鉄道・工場</small></td>
+              <td>1案件 <strong>10万〜50万円</strong><br /><small>「街や施設を可愛く見せる」特化営業</small></td>
+              <td>後期（実績10本〜）</td>
+              <td><strong>△ 労働型（高単価）</strong><br /><small>やり過ぎると本業時間を圧迫</small></td>
+            </tr>
+            <tr>
+              <td><strong>⑤ 4K実写ストック動画販売</strong><br /><small style="color:var(--muted);">Adobe Stock / Pond5 / Shutterstock</small></td>
+              <td>1DL <strong>約300〜2,000円</strong>（積立型）<br /><small>500本以上で月3〜10万円目安</small></td>
+              <td>長期（1年〜）</td>
+              <td><strong>△ お出かけ副産物向け</strong><br /><small>専用撮影ではなく旅行ついでに出品</small></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. 第2章：他コンテンツとの収益・時間単価 徹底比較 -->
+    <section id="sec-compare">
+      <h2>第2章：他コンテンツとの収益・時間単価 徹底比較</h2>
+      <p class="section-lead">現在動かしているコンテンツと比べ、ミニチュア風動画にどれだけの期待値があるかを客観数値で比較しました。</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>コンテンツ路線</th>
+              <th>1,000再生あたり<br />実質価値の目安</th>
+              <th>月10万再生 / 100万再生時の<br />目安月収</th>
+              <th>軌道後（6〜12ヶ月）<br />現実的な月収レンジ</th>
+              <th>自動化適性＆<br />審査リスク</th>
+              <th>総合<br />判定</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="row-pick">
+              <td><strong>本業：Mrボディハック</strong><br /><small style="color:var(--muted);">実績平均 約784再生・最優先</small></td>
+              <td><strong>1,500〜5,000円+</strong><br /><small>（予約・3D図鑑導線含む）</small></td>
+              <td>15万〜50万円+<br /><small>／ 150万円〜（予約キャパ上限あり）</small></td>
+              <td><strong>月50万〜200万円+</strong><br /><small>（院の売上・直販資産へ直結）</small></td>
+              <td>適性：高い（週次自動）<br />リスク：医療表現のみ注意</td>
+              <td><strong>S</strong><br /><small>最優先</small></td>
+            </tr>
+            <tr>
+              <td><strong>既存：WORLD ANATOMY</strong><br /><small style="color:var(--muted);">日本平均 約2,251再生（最大2万）／英語稼働中</small></td>
+              <td>日本：20〜400円<br />英語：<strong>400〜1,200円</strong><br /><small>（長尺化時）</small></td>
+              <td>約1〜6万円（日）<br />約4〜12万円（英長尺）<br /><small>／ 100万時 30〜80万円</small></td>
+              <td><strong>月5万〜40万円</strong><br /><small>（英語長尺＋総集編で上振れ）</small></td>
+              <td>適性：<strong>極高（自律OS）</strong><br />リスク：独自解説で安全</td>
+              <td><strong>A</strong><br /><small>主力</small></td>
+            </tr>
+            <tr class="row-pick">
+              <td><strong>【推奨】WORLD ANATOMY<br />× ミニチュア融合型</strong></td>
+              <td>英語長尺：<strong>500〜1,400円</strong><br /><small>（視覚フックで維持率底上げ）</small></td>
+              <td>約5〜12万円（10万）<br />約50〜120万円（100万）</td>
+              <td><strong>月15万〜80万円</strong><br /><small>（既存基盤にそのまま乗る）</small></td>
+              <td>適性：<strong>極高（既存枠流用）</strong><br />リスク：解説付きで安全</td>
+              <td><strong>S</strong><br /><small>最短</small></td>
+            </tr>
+            <tr class="row-warn">
+              <td><strong>【条件付】ミニチュア独立<br />（英語長尺＋教材・ストック）</strong></td>
+              <td>英語長尺：380〜1,000円<br />＋教材/PR上乗せ</td>
+              <td>約4〜15万円（10万）<br />約40〜150万円（100万）</td>
+              <td><strong>月10万〜100万円</strong><br /><small>（独立条件突破後・BtoB含む）</small></td>
+              <td>適性：中〜高（AI8:実写2）<br />リスク：物語必須</td>
+              <td><strong>A-</strong><br /><small>2段階目</small></td>
+            </tr>
+            <tr>
+              <td><strong>【比較参考】風景ショート単体</strong><br /><small style="color:var(--muted);">無音・BGMのみ短尺量産</small></td>
+              <td><strong>5〜35円</strong><br /><small>（世界拡散時は底値）</small></td>
+              <td>500〜3,500円（10万）<br />5,000〜3.5万円（100万）</td>
+              <td><strong>月0〜3万円</strong><br /><small>（審査却下のリスク大）</small></td>
+              <td>適性：高いが…<br />リスク：<strong>審査落ち大</strong></td>
+              <td><strong>D</strong><br /><small>非推奨</small></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- インタラクティブ簡易収益シミュレーター -->
+      <div class="sim-box" aria-label="簡易収益シミュレーター">
+        <h3 style="margin-bottom:4px;">簡易収益シミュレーター（月額目安）</h3>
+        <p style="font-size:13px; color:var(--muted); margin-bottom:16px;">路線・月間再生数・英語圏視聴比率を切り替えると、現実的な月間収益目安が計算されます。</p>
+
+        <div class="sim-group">
+          <span class="sim-label">1. チャンネル路線を選ぶ</span>
+          <div class="btn-group" id="simModelBtns">
+            <button type="button" class="choice-btn" data-model="wa_fusion" aria-pressed="true">WORLD ANATOMY × ミニチュア融合（推奨）</button>
+            <button type="button" class="choice-btn" data-model="mini_indep" aria-pressed="false">ミニチュア英語長尺＋教材独立</button>
+            <button type="button" class="choice-btn" data-model="mbh_hook" aria-pressed="false">本業 Mrボディハック応用</button>
+            <button type="button" class="choice-btn" data-model="shorts_only" aria-pressed="false">風景ショート単体（比較用）</button>
+          </div>
+        </div>
+
+        <div class="sim-group">
+          <span class="sim-label">2. 英語圏（米国など）の視聴比率</span>
+          <div class="btn-group" id="simRegionBtns">
+            <button type="button" class="choice-btn" data-region="jp" aria-pressed="false">日本中心（英語10%）</button>
+            <button type="button" class="choice-btn" data-region="mix" aria-pressed="true">日英バランス（英語50%）</button>
+            <button type="button" class="choice-btn" data-region="global" aria-pressed="false">英語圏中心（英語85%）</button>
+          </div>
+        </div>
+
+        <div class="sim-group" style="margin-bottom:8px;">
+          <label class="sim-label" for="simViewsRange">3. 月間合計再生数</label>
+          <div class="range-row">
+            <input type="range" id="simViewsRange" min="5" max="300" step="5" value="50" />
+            <span class="range-readout" id="simViewsLabel">50万再生 / 月</span>
+          </div>
+        </div>
+
+        <div class="sim-results">
+          <div class="sim-stat">
+            <span class="sim-stat-title">広告収益の目安（月）</span>
+            <span class="sim-stat-value" id="simAdRev">-</span>
+            <span class="sim-stat-sub" id="simAdSub">-</span>
+          </div>
+          <div class="sim-stat">
+            <span class="sim-stat-title">副収益（教材・ストック・案件）</span>
+            <span class="sim-stat-value" id="simSubRev">-</span>
+            <span class="sim-stat-sub" id="simSubSub">-</span>
+          </div>
+          <div class="sim-stat is-accent">
+            <span class="sim-stat-title">実質トータル価値（月）</span>
+            <span class="sim-stat-value" id="simTotalRev">-</span>
+            <span class="sim-stat-sub" id="simTotalSub">-</span>
+          </div>
+        </div>
+
+        <div class="sim-advice" id="simAdvice"></div>
+      </div>
+    </section>
+
+    <!-- 4. 第3章：相性診断「既存に混ぜる vs 新チャンネル独立」 -->
+    <section id="sec-channel">
+      <h2>第3章：相性診断「既存に混ぜる vs 新チャンネル独立」</h2>
+      <p class="section-lead">結論は<strong>「いきなり新設はNG、2段階で判断」</strong>です。現在お持ちの2軸との相性を整理しました。</p>
+
+      <div class="stack-list">
+        <div class="card is-sage">
+          <span class="badge badge-sage">相性 ◎（最強）｜既存 WORLD ANATOMY（日本版・英語Global版）</span>
+          <h3>「体の中の極小工場」「巨大インフラの仕組み」がドンピシャ</h3>
+          <p style="font-size:14.5px; margin-bottom:0;">視聴者が求めているのは「普段見えない世界の裏側を覗く知的興奮」です。血管の中や細胞、巨大ダムや空港の裏側をミニチュア模型のように俯瞰で見せれば、ブランドイメージを1ミリも壊さず<strong>視聴維持率と海外シェア</strong>をそのまま引き上げられます。</p>
+        </div>
+        <div class="card is-amber">
+          <span class="badge badge-warn">相性 △〜○（限定投入）｜本業 Mrボディハック</span>
+          <h3>チャンネル全体の路線変更は厳禁。「冒頭3秒の視覚比喩」のみ採用</h3>
+          <p style="font-size:14.5px; margin-bottom:0;">本業アカウントで街や電車の風景を流すと、専門性がぼやけて予約率が落ちます。代わりに<strong>「スマホ首の筋肉を、ミニチュア作業員の綱引きで3秒見せる」</strong>など、体の不調を直感で伝える冒頭フックとして1〜2割だけ組み込むと、保存率が跳ねます。</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-neutral">相性 条件付き○｜新規チャンネル独立（仮称：Tiny Japan / Miniature World）</span>
+          <h3>純粋な街・鉄道・旅行風景を極めるなら「条件突破後」に独立</h3>
+          <p style="font-size:14.5px; margin-bottom:0;">観光地や電車のミニチュア風景は、医学・解剖系のチャンネルに混ぜすぎると視聴者層がズレます。そのためテストで勝てた場合のみ、<strong>英語圏向け・長尺＆物語付き</strong>の専用チャンネルとして独立させます。</p>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="lead-box is-danger" style="margin-bottom:0;">
+          <h3>いきなり新チャンネルを作ってはいけない3つの理由</h3>
+          <ol style="font-size:13.5px; margin-bottom:0;">
+            <li><strong>本業とWORLD ANATOMYが薄まる：</strong>制作時間とアイデアが分散し、収益化目前の既存ラインが失速します。</li>
+            <li><strong>ゼロからの審査やり直し：</strong>登録1,000人・4,000時間（またはショート1,000万再生）を一から登り直す労力が重すぎます。</li>
+            <li><strong>AI審査リスクの検証前：</strong>今の既存枠でテストすれば、追加コストも新設アカウントの育成リスクもゼロで成否がわかります。</li>
+          </ol>
+        </div>
+        <div class="lead-box is-sage" style="margin-bottom:0;">
+          <h3>独立GOを出す「客観的3条件」</h3>
+          <ol style="font-size:13.5px; margin-bottom:0;">
+            <li>テスト3本以上で<strong>「1本5万再生超」</strong>の再現性が出ること。</li>
+            <li>ショート視聴維持率<strong>70%以上</strong>、かつ英語コメントが多数つくこと。</li>
+            <li><strong>単なる風景禁止</strong>（必ずストーリー・仕組み解説・立体音響をつけ、AI 8割＋旅行ついでの実写 2割で自動運営できる設計が固まった後）。</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 第4章：バズる＆稼げる撮影・生成シーン企画 10選 -->
+    <section id="sec-scenes">
+      <h2>第4章：バズる＆稼げる撮影・生成シーン企画 10選</h2>
+      <p class="section-lead">ミニチュアに見せるには、センスよりも<strong>「物理の4法則」</strong>を外さないことがすべてです。</p>
+
+      <div class="law-grid">
+        <div class="law-box">
+          <span class="law-num">法則 1</span>
+          <div class="law-title">俯瞰 30〜60度</div>
+          <p class="law-desc">真上すぎず地上すぎない見下ろし角度が最も「模型感」を生みます。</p>
+        </div>
+        <div class="law-box">
+          <span class="law-num">法則 2</span>
+          <div class="law-title">規則的な動線</div>
+          <p class="law-desc">電車・車・人・血流など、一定方向へ流れる動きがあると目が離れません。</p>
+        </div>
+        <div class="law-box">
+          <span class="law-num">法則 3</span>
+          <div class="law-title">鮮やかな配色</div>
+          <p class="law-desc">彩度を少し上げ、上下を強力にぼかすとプラスチック玩具のような質感が出ます。</p>
+        </div>
+        <div class="law-box">
+          <span class="law-num">法則 4</span>
+          <div class="law-title">8〜20倍速＋微コマ落ち</div>
+          <p class="law-desc">滑らかすぎない少しカクついた早回し（コマ撮り風）が脳に「ミニチュア」と錯覚させます。</p>
+        </div>
+      </div>
+
+      <!-- カテゴリーA -->
+      <div class="scene-cat-title">A. 実写＆お出かけ・旅行ついで枠（5選）</div>
+      <div class="stack-list">
+        <div class="scene-card">
+          <span class="badge badge-neutral">企画 01｜鉄板・海外ウケ最強</span>
+          <h3>新幹線・在来線の立体交差タイムラプス</h3>
+          <p style="font-size:14px; margin-bottom:0;">東京駅周辺や跨線橋など、複数路線が交わる場所を斜め上から撮影。おもちゃのプラレールが高速で走り回るように見え、世界中から保存されます。</p>
+          <div class="scene-meta">
+            <div><span class="meta-k">狙える規模:</span>10万〜100万再生</div>
+            <div><span class="meta-k">収益出口:</span>英語長尺作業用／4Kストック素材</div>
+            <div><span class="meta-k">制作手段:</span>スマホ固定・お出かけついで実写</div>
+            <div><span class="meta-k">注意点:</span>鉄道会社・施設の撮影ルール・三脚禁止厳守</div>
+          </div>
+        </div>
+
+        <div class="scene-card">
+          <span class="badge badge-neutral">企画 02｜色と動きのコントラスト</span>
+          <h3>雨の日の傘の花・交差点「朝〜夜」1日圧縮</h3>
+          <p style="font-size:14px; margin-bottom:0;">色とりどりの傘が信号ごとに一斉に動き出す様子を早回し。晴れの日の風景より色の対比が強く、模型感が際立ちます。</p>
+          <div class="scene-meta">
+            <div><span class="meta-k">狙える規模:</span>5万〜50万再生</div>
+            <div><span class="meta-k">収益出口:</span>4Kストック販売／SNSポートフォリオ</div>
+            <div><span class="meta-k">制作手段:</span>カフェ窓際など合法屋内からの俯瞰</div>
+            <div><span class="meta-k">注意点:</span>個人が特定されない高所・解像度調整</div>
+          </div>
+        </div>
+
+        <div class="scene-card">
+          <span class="badge badge-neutral">企画 03｜男心＆子ども人気</span>
+          <h3>港のコンテナ船・巨大クレーン・工事現場</h3>
+          <p style="font-size:14px; margin-bottom:0;">巨大な船やキリン型クレーンがブロックを積むように動く港湾風景。重機のルールのある動きは視聴維持率が非常に高い鉄板素材です。</p>
+          <div class="scene-meta">
+            <div><span class="meta-k">狙える規模:</span>5万〜40万再生</div>
+            <div><span class="meta-k">収益出口:</span>英語長尺まとめ／ストック動画</div>
+            <div><span class="meta-k">制作手段:</span>展望デッキ等からの実写＋AI補完</div>
+            <div><span class="meta-k">注意点:</span>港湾立入禁止区域外・ドローン規制遵守</div>
+          </div>
+        </div>
+
+        <div class="scene-card">
+          <span class="badge badge-neutral">企画 04｜訪日客・観光PR直結</span>
+          <h3>温泉街の湯気・お祭り屋台・桜や紅葉の夜</h3>
+          <p style="font-size:14px; margin-bottom:0;">旅行先の宿や展望所から、明かりが灯り始める夕方〜夜の街並みを撮影。日本の情緒が凝縮された「動く箱庭」として海外旅行層に刺さります。</p>
+          <div class="scene-meta">
+            <div><span class="meta-k">狙える規模:</span>10万〜80万再生</div>
+            <div><span class="meta-k">収益出口:</span>自治体・宿PR実績／4Kストック</div>
+            <div><span class="meta-k">制作手段:</span>旅行・出張時のついで15分撮影</div>
+            <div><span class="meta-k">注意点:</span>宿の客室・敷地内撮影は事前確認</div>
+          </div>
+        </div>
+
+        <div class="scene-card">
+          <span class="badge badge-neutral">企画 05｜手元マクロの極小世界</span>
+          <h3>ラーメン厨房・職人の手元「ミニチュア劇場」</h3>
+          <p style="font-size:14px; margin-bottom:0;">湯気と寸胴・麺上げのリズムを斜め上から強いボケで撮ると、職人の手が巨人のように見える独特な没入映像になります。</p>
+          <div class="scene-meta">
+            <div><span class="meta-k">狙える規模:</span>5万〜30万再生</div>
+            <div><span class="meta-k">収益出口:</span>店舗PR相談／編集プリセット解説</div>
+            <div><span class="meta-k">制作手段:</span>食事ついでのスマホ接写＋編集ボケ</div>
+            <div><span class="meta-k">注意点:</span>店舗の撮影許可・他客の映り込み配慮</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- カテゴリーB -->
+      <div class="scene-cat-title">B. AI生成 × 仕組み解説枠｜WORLD ANATOMY融合（3選・追加0円即実行）</div>
+      <div class="stack-list">
+        <div class="scene-card is-sage">
+          <span class="badge badge-sage">企画 06｜最優先テスト筆頭</span>
+          <h3>体の中の「24時間眠らないミニチュア工場」</h3>
+          <p style="font-size:14px; margin-bottom:0;">血管の高速道路を走る赤血球トラック、筋肉の繊維を補修する極小クレーン隊など、「人体の中を建築ジオラマ化」して仕組みを解説。WORLD ANATOMYの世界観と100%噛み合います。</p>
+          <div class="scene-meta">
+            <div><span class="meta-k">狙える規模:</span>10万〜200万再生（日英）</div>
+            <div><span class="meta-k">収益出口:</span>YouTube長尺＋英語Global広告</div>
+            <div><span class="meta-k">制作手段:</span>追加0円AI生成＋既存自動化ナレ</div>
+            <div><span class="meta-k">注意点:</span>科学的根拠の一致・過剰な誇張表現回避</div>
+          </div>
+        </div>
+
+        <div class="scene-card is-sage">
+          <span class="badge badge-sage">企画 07｜英語長尺との相性抜群</span>
+          <h3>巨大インフラの舞台裏（運河・空港・ダムの極小俯瞰）</h3>
+          <p style="font-size:14px; margin-bottom:0;">「なぜパナマ運河は船を持ち上げられるのか」「巨大空港が1分に1機着陸できる裏側」を、動く模型のように俯瞰解説する知的好奇心シリーズ。</p>
+          <div class="scene-meta">
+            <div><span class="meta-k">狙える規模:</span>10万〜150万再生（英語圏）</div>
+            <div><span class="meta-k">収益出口:</span>YouTube 16:9長尺（高単価）</div>
+            <div><span class="meta-k">制作手段:</span>AI生成＋図解テロップ</div>
+            <div><span class="meta-k">注意点:</span>構造の事実誤認を事実に照らして検証</div>
+          </div>
+        </div>
+
+        <div class="scene-card">
+          <span class="badge badge-sage">企画 08｜保存・共有されやすい物語</span>
+          <h3>机の上のジオラマで早回しする「100年の歴史」</h3>
+          <p style="font-size:14px; margin-bottom:0;">江戸の街や自然の森が、机の上の木箱ジオラマの中で100年かけて現代都市へ変わっていく物語。単なる風景ではなくストーリーがあるため審査も安全に通過します。</p>
+          <div class="scene-meta">
+            <div><span class="meta-k">狙える規模:</span>10万〜100万再生</div>
+            <div><span class="meta-k">収益出口:</span>独立チャンネル検証用・長尺総集編</div>
+            <div><span class="meta-k">制作手段:</span>AI生成（定位置連続カット）</div>
+            <div><span class="meta-k">注意点:</span>歴史的描写の時代考証をシンプルに保つ</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- カテゴリーC -->
+      <div class="scene-cat-title">C. 本業 Mrボディハック 応用枠（2選・冒頭フック限定）</div>
+      <div class="stack-list">
+        <div class="scene-card is-amber">
+          <span class="badge badge-warn">企画 09｜0.3秒日常比喩フック</span>
+          <h3>スマホ首・腰の痛みを「ミニチュア作業員の綱引き工事」で表現</h3>
+          <p style="font-size:14px; margin-bottom:0;">「お腹側と腰側の綱引き」を机の上の小さな模型人形が引っ張り合う3秒カットで冒頭提示し、すぐ本編のセルフケア＆3D図鑑案内へ繋ぎます。</p>
+          <div class="scene-meta">
+            <div><span class="meta-k">狙える規模:</span>1万〜30万再生（本業基準）</div>
+            <div><span class="meta-k">収益出口:</span>公式HP予約・3D筋膜図鑑への送客</div>
+            <div><span class="meta-k">制作手段:</span>AI生成3秒フック＋通常本編</div>
+            <div><span class="meta-k">注意点:</span>「治る」等の医療法規NG表現を絶対排除</div>
+          </div>
+        </div>
+
+        <div class="scene-card is-amber">
+          <span class="badge badge-warn">企画 10｜感覚を視覚で伝える</span>
+          <h3>筋膜の緊張と脱力を「ミニチュア道路の渋滞 → 一気に開通」で可視化</h3>
+          <p style="font-size:14px; margin-bottom:0;">肩や首の前側が緊張して渋滞している小さな道路が、正しい場所を脱力させると一気に車が流れ出す比喩映像。難しい専門用語なしで一瞬で腑に落ちます。</p>
+          <div class="scene-meta">
+            <div><span class="meta-k">狙える規模:</span>1万〜20万再生</div>
+            <div><span class="meta-k">収益出口:</span>保存率向上 → プロフ経由の来店導線</div>
+            <div><span class="meta-k">制作手段:</span>AI生成3秒フック＋通常本編</div>
+            <div><span class="meta-k">注意点:</span>本業のブランドトーンと上品さを崩さない</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 第5章：指揮体制「冥王レイリー総指揮 × クルー連携布陣」 -->
+    <section id="sec-command">
+      <h2>第5章：指揮体制「冥王レイリー総指揮 × クルー連携」</h2>
+      <p class="section-lead">新規の動画企画だからといって別で手作業を抱えると、本業の成長を阻害します。すでに稼働中の動画統括OSを持つ<strong>冥王レイリー</strong>を総指揮に据えるのが最短です。</p>
+
+      <div class="crew-grid">
+        <div class="card crew-lead">
+          <span class="badge badge-sage">総指揮（全体の司令塔）</span>
+          <h3>冥王レイリー（AI動画・YouTube自律収益総監督）</h3>
+          <p style="font-size:14px; margin-bottom:0;">本業（Mrボディハック）最優先のバランスを守りつつ、既存のAI生成枠（追加課金0円の範囲）・日英チャンネルへの振り分け・日々の再生データ分析（勝ち型を残し負け型を切る自動学習）・完成動画の1秒検品を一元統括します。</p>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-terra">企画・バズ設計</span>
+          <h3>ウソップ</h3>
+          <p style="font-size:13.5px; margin-bottom:0;">スクロールを止める冒頭0.5秒の構図、0.3秒で伝わる日常比喩、保存・コメントが増える展開とCTAを設計します。</p>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-warn">収益・投資防衛</span>
+          <h3>ナミ</h3>
+          <p style="font-size:13.5px; margin-bottom:0;">機材衝動買い・赤字広告を止め、追加0円テストを死守。英語長尺・プリセット販売・PR案件の適正価格を設計します。</p>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-danger">審査・法規監査</span>
+          <h3>ゾロ</h3>
+          <p style="font-size:13.5px; margin-bottom:0;">YouTubeの「反復コンテンツ」却下対策、実写撮影マナー、ドローン規制、医療表現ガイドライン違反を事前・事後で完全検閲します。</p>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-neutral">ついで撮影スポット</span>
+          <h3>サンジ</h3>
+          <p style="font-size:13.5px; margin-bottom:0;">旅行・出張・食べ歩きのルートに「余計な移動時間ゼロで撮れる高所俯瞰・絶景スポット」をピンポイントで組み込みます。</p>
+        </div>
+      </div>
+
+      <div class="lead-box is-danger">
+        <h3>ゾロの事前防衛チェックリスト（この5つを守れば事故ゼロ）</h3>
+        <ul style="font-size:13.5px; margin-bottom:0;">
+          <li><strong>無編集ループ禁止：</strong>必ず独自ナレーション・立体効果音・章見出し・物語のどれかを乗せ、YouTube審査の「人の創意工夫」基準を通す。</li>
+          <li><strong>AI生成の透明性：</strong>AIを使った動画はプラットフォームの「改変・合成コンテンツ」自己申告フラグを必ずONにする。</li>
+          <li><strong>展望台・施設ルール：</strong>三脚・吸盤・長時間占有が禁止されている商業施設や駅では絶対に機材を出さず、手持ち短時間またはAI生成に切り替える。</li>
+          <li><strong>個人情報・モザイク：</strong>実写の俯瞰でも、車のナンバーや歩行者の顔が鮮明に読める至近距離は使わない（遠景俯瞰に徹する）。</li>
+          <li><strong>医療表現の分離：</strong>本業に使う場合も「治る・改善する」などの断定表現は入れず、身体の仕組みの視覚比喩に徹する。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 7. 第6章：失敗ゼロ・追加0円の「2週間・3本テスト」実行ロードマップ -->
+    <section id="sec-roadmap">
+      <h2>第6章：失敗ゼロ・追加0円の「2週間・3本テスト」実行プラン</h2>
+      <p class="section-lead">大きなお金も新チャンネルも作らず、まずは2週間・3本だけで市場の答えを取りにいきます。</p>
+
+      <div class="stack-list">
+        <div class="card is-sage">
+          <span class="badge badge-sage">STEP 1｜今週（追加コスト 0円）</span>
+          <h3>既存の自動動画枠を使って「試作3本」を出す</h3>
+          <ul style="font-size:14px; margin-bottom:0;">
+            <li><strong>テスト①（WORLD ANATOMY融合）：</strong>体の中のミニチュア工場（血流または筋膜の修復）を日英で1本。</li>
+            <li><strong>テスト②（仕組み解説）：</strong>巨大インフラの舞台裏（空港または運河の極小俯瞰）を英語軸で1本。</li>
+            <li><strong>テスト③（物語ミニチュア）：</strong>机の上の箱庭100年変化（または本業3秒比喩フック）を1本。</li>
+            <li><strong>鉄則：</strong>この段階で高価なチルトシフトレンズや新機材は絶対に買いません。</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-warn">STEP 2｜2〜4週目（数字で冷徹に仕分け）</span>
+          <h3>感覚ではなく「3つの数字」で継続か撤退かを決める</h3>
+          <ul style="font-size:14px; margin-bottom:0;">
+            <li><strong>合格ライン（既存融合を継続）：</strong>平均3,000再生以上 ／ 視聴維持率 70%以上 ／ 保存率 2%以上。</li>
+            <li><strong>独立GOライン（新チャンネル検討）：</strong>テストの中で<strong>「1本5万再生超」</strong>かつ<strong>英語コメントが多数</strong>ついた場合。</li>
+            <li><strong>撤退ライン：</strong>3本とも1,000再生未満・維持率55%未満なら深追いせず即終了し、本業と既存の勝ち型へ資源を戻します。</li>
+          </ul>
+        </div>
+
+        <div class="card is-terra">
+          <span class="badge badge-terra">STEP 3｜2ヶ月目〜（収益の複線化）</span>
+          <h3>勝ち型だけを「稼げる形（長尺・教材・ストック・PR）」へ横展開</h3>
+          <ul style="font-size:14px; margin-bottom:0;">
+            <li><strong>YouTube長尺（8〜15分）化：</strong>伸びたテーマを複数繋ぎ、詳細な物語・ナレーション付き16:9動画にして高単価広告を回す。</li>
+            <li><strong>デジタル教材・プリセット販売：</strong>コメントで「どうやって撮ったの？」「アプリは何？」と聞かれ始めたら、1,980〜4,980円の作り方＆設定ファイル販売を導線に置く。</li>
+            <li><strong>お出かけ4Kストック＆PR：</strong>旅行のついでに撮った実写4KクリップはAdobe Stock等へ出品し、実績10本到達後に地域・施設PR案件を任意で受注する。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    ミニチュア風（チルトシフト）動画 マネタイズ＆チャンネル戦略提案書（検索非公開・社内戦略メモ）
+  </footer>
+
+  <script>
+    (function () {
+      // Sticky jump link active highlight
+      const navLinks = Array.from(document.querySelectorAll('.jump-link'));
+      const sections = navLinks
+        .map(link => document.querySelector(link.getAttribute('href')))
+        .filter(Boolean);
+
+      function updateActiveNav() {
+        const scrollPos = window.scrollY + 110;
+        let currentId = sections[0] ? sections[0].id : '';
+        for (const sec of sections) {
+          if (sec.offsetTop <= scrollPos) {
+            currentId = sec.id;
+          }
+        }
+        navLinks.forEach(link => {
+          const isMatch = link.getAttribute('href') === '#' + currentId;
+          link.classList.toggle('is-active', isMatch);
+        });
+      }
+
+      window.addEventListener('scroll', updateActiveNav, { passive: true });
+      navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          navLinks.forEach(l => l.classList.remove('is-active'));
+          link.classList.add('is-active');
+        });
+      });
+
+      // Copy summary memo
+      function showFeedback(el) {
+        el.classList.add('is-visible');
+        setTimeout(() => el.classList.remove('is-visible'), 2200);
+      }
+
+      function fallbackCopy(text, el) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        showFeedback(el);
+      }
+
+      document.getElementById('copySummaryBtn').addEventListener('click', () => {
+        const feedback = document.getElementById('copyFeedback');
+        const msg = [
+          '【ミニチュア風動画 戦略まとめ】',
+          '1. 再生は取れるがショート単体（日18〜23円/1,000再生、IGは基本0円）では薄利。',
+          '2. 稼ぐ本命は「英語長尺16:9化」「既存資産への融合」「プリセット販売」「BtoB PR」「4Kストック」。',
+          '3. 最初は新設せず「WORLD ANATOMY融合」＋追加0円で3本テスト→5万再生超で英語特化独立を判断。',
+          '4. 総指揮：冥王レイリー（ウソップ企画・ナミ収益・ゾロ審査/法規・サンジ撮影スポット連携）。',
+          window.location.href
+        ].join('\n');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(msg).then(() => showFeedback(feedback)).catch(() => fallbackCopy(msg, feedback));
+        } else {
+          fallbackCopy(msg, feedback);
+        }
+      });
+
+      // Revenue Simulator
+      const state = {
+        model: 'wa_fusion',
+        region: 'mix',
+        viewsMan: 50
+      };
+
+      const modelConfig = {
+        wa_fusion: {
+          name: 'WORLD ANATOMY × ミニチュア融合',
+          adLow: { jp: 90, mix: 280, global: 550 },
+          adHigh: { jp: 220, mix: 620, global: 1200 },
+          subRatePer10k: 300,
+          subDesc: '英語長尺総集編＋関連デジタル導線',
+          advice: '【推奨路線】既存の自動制作枠を流用できるため追加コスト0円。日英2言語で出せるため、維持率アップがそのまま広告単価増に直結します。'
+        },
+        mini_indep: {
+          name: 'ミニチュア英語長尺＋教材独立',
+          adLow: { jp: 60, mix: 220, global: 450 },
+          adHigh: { jp: 180, mix: 520, global: 1050 },
+          subRatePer10k: 900,
+          subDesc: 'プリセット/作り方教材(¥2,980〜)＋4Kストック＋PR案件',
+          advice: '【フェーズ2候補】広告だけでなく「どうやって作るの？」需要をプリセット販売へ繋ぐと利益率が跳ねます。単なる風景ループは審査落ちするため必ず物語か解説を乗せてください。'
+        },
+        mbh_hook: {
+          name: '本業 Mrボディハック応用',
+          adLow: { jp: 20, mix: 45, global: 80 },
+          adHigh: { jp: 45, mix: 120, global: 220 },
+          subRatePer10k: 6500,
+          subDesc: '本業予約・3D筋膜図鑑への送客価値換算',
+          advice: '【最強の時給】広告収益より本業の来院・直販資産への送客価値が圧倒的です。ただし「冒頭3秒の視覚比喩」だけに留め、アカウントの専門性を絶対に薄めないのが鉄則です。'
+        },
+        shorts_only: {
+          name: '風景ショート単体（比較用）',
+          adLow: { jp: 10, mix: 18, global: 25 },
+          adHigh: { jp: 23, mix: 38, global: 53 },
+          subRatePer10k: 0,
+          subDesc: '導線・商品・長尺なし（再生報酬のみ）',
+          advice: '【要注意パターン】100万再生取れても月1〜5万円程度になりやすく、さらにAI風景の反復判定で収益化審査に落ちるリスクが高い消耗モデルです。'
+        }
+      };
+
+      const modelBtns = document.querySelectorAll('#simModelBtns .choice-btn');
+      const regionBtns = document.querySelectorAll('#simRegionBtns .choice-btn');
+      const rangeInput = document.getElementById('simViewsRange');
+      const viewsLabel = document.getElementById('simViewsLabel');
+
+      function formatYen(yen) {
+        if (yen >= 10000) {
+          const man = yen / 10000;
+          return man >= 10 ? Math.round(man).toLocaleString('ja-JP') + '万円' : man.toFixed(1).replace(/\.0$/, '') + '万円';
+        }
+        return Math.round(yen).toLocaleString('ja-JP') + '円';
+      }
+
+      function renderSim() {
+        const cfg = modelConfig[state.model];
+        const viewsMan = state.viewsMan;
+        const thousands = viewsMan * 10; // 1万再生 = 10 * 1,000再生
+
+        const adMin = cfg.adLow[state.region] * thousands;
+        const adMax = cfg.adHigh[state.region] * thousands;
+
+        const subMid = cfg.subRatePer10k * viewsMan;
+        const subMin = Math.round(subMid * 0.6);
+        const subMax = Math.round(subMid * 1.4);
+
+        const totalMin = adMin + subMin;
+        const totalMax = adMax + subMax;
+
+        viewsLabel.textContent = viewsMan + '万再生 / 月';
+        document.getElementById('simAdRev').textContent = formatYen(adMin) + ' 〜 ' + formatYen(adMax);
+        document.getElementById('simAdSub').textContent = '1,000再生あたり約' + cfg.adLow[state.region] + '〜' + cfg.adHigh[state.region] + '円想定';
+
+        if (subMid === 0) {
+          document.getElementById('simSubRev').textContent = '0円';
+        } else {
+          document.getElementById('simSubRev').textContent = formatYen(subMin) + ' 〜 ' + formatYen(subMax);
+        }
+        document.getElementById('simSubSub').textContent = cfg.subDesc;
+
+        document.getElementById('simTotalRev').textContent = formatYen(totalMin) + ' 〜 ' + formatYen(totalMax);
+        document.getElementById('simTotalSub').textContent = cfg.name + ' の月間試算レンジ';
+        document.getElementById('simAdvice').textContent = cfg.advice;
+      }
+
+      modelBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.model = btn.dataset.model;
+          modelBtns.forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+          renderSim();
+        });
+      });
+
+      regionBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.region = btn.dataset.region;
+          regionBtns.forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+          renderSim();
+        });
+      });
+
+      rangeInput.addEventListener('input', () => {
+        state.viewsMan = parseInt(rangeInput.value, 10) || 50;
+        renderSim();
+      });
+
+      renderSim();
+    })();
+  </script>
+</body>
+</html>
