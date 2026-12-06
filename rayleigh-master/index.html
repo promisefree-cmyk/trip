@@ -1,0 +1,1160 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>レイリー統合マスター管制室｜全チャンネル投稿頻度・自己学習・一括試写</title>
+  <style>
+    :root {
+      --paper: #F5F2EB;
+      --surface: #FFFFFF;
+      --tint: #FAF8F3;
+      --pine: #132A20;
+      --pine-mid: #1F4535;
+      --ink: #1B211E;
+      --muted: #55615B;
+      --line: #E2DDD2;
+      --gold: #B38838;
+      --gold-bg: #FBF5E8;
+      --teal: #0F6B5D;
+      --teal-bg: #E8F5F2;
+      --coral: #C24136;
+      --coral-bg: #FDF0EE;
+      --radius: 14px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", -apple-system, sans-serif;
+      font-feature-settings: "palt" 1;
+      line-height: 1.6;
+      word-break: break-word;
+    }
+    body { padding-bottom: 56px; }
+    div, section, main, header, nav, article, table { min-width: 0; max-width: 100%; }
+
+    .topbar {
+      background: var(--pine);
+      color: #F8F6F1;
+      padding: 18px 16px 16px;
+      border-bottom: 3px solid var(--gold);
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .kicker {
+      font-size: 12px;
+      color: #DEC184;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    h1 {
+      font-size: clamp(20px, 4.6vw, 28px);
+      line-height: 1.3;
+      margin-top: 3px;
+      font-weight: 800;
+    }
+    .sync-meta {
+      font-size: 12px;
+      color: #C7D4CD;
+      text-align: right;
+    }
+
+    .health-strip {
+      background: var(--pine-mid);
+      color: #EDF3F0;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    .health-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 14px;
+      font-size: 12.5px;
+    }
+    @media (min-width: 760px) {
+      .health-inner { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .h-item span { display: block; font-size: 11px; color: #B9CCC2; }
+    .h-item strong { font-size: 14px; color: #FFFFFF; }
+
+    .tab-bar-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(245, 242, 235, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .tab-bar {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 12px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tab-bar::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex: 0 0 auto;
+      min-height: 44px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 1.5px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .tab-btn.is-active {
+      background: var(--pine);
+      border-color: var(--pine);
+      color: #FFFFFF;
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 14px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .panel[hidden] { display: none !important; }
+
+    .sheet {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+    .sheet + .sheet { margin-top: 16px; }
+    .sheet-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--pine);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .sheet-lead {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+    .pill-gold { background: var(--gold-bg); color: #7C5B1B; border: 1px solid #E5CE9A; }
+    .pill-ok { background: var(--teal-bg); color: var(--teal); border: 1px solid #B6DFD7; }
+    .pill-warn { background: var(--coral-bg); color: var(--coral); border: 1px solid #F0C2BC; }
+    .pill-soft { background: #F1EFEA; color: var(--muted); border: 1px solid var(--line); }
+
+    /* Pace Comparison Highlight */
+    .verdict-banner {
+      background: var(--gold-bg);
+      border: 1px solid #E3CA94;
+      border-left: 5px solid var(--gold);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 14px;
+    }
+    .verdict-banner strong { color: #6B4D14; }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    @media (min-width: 780px) {
+      .compare-grid { grid-template-columns: 1fr 1.15fr; }
+    }
+    .plan-box {
+      border-radius: 12px;
+      padding: 15px;
+      border: 1.5px solid var(--line);
+      background: var(--tint);
+    }
+    .plan-box.is-recommended {
+      background: #FFFFFF;
+      border: 2px solid var(--teal);
+    }
+    .plan-box h3 {
+      font-size: 15.5px;
+      margin: 6px 0 8px;
+      color: var(--pine);
+    }
+    .plan-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 13.5px;
+    }
+    .plan-list li {
+      padding-left: 16px;
+      position: relative;
+    }
+    .plan-list li::before {
+      content: "•";
+      position: absolute;
+      left: 3px;
+      color: var(--gold);
+      font-weight: 800;
+    }
+
+    /* Channel Status Cards */
+    .ch-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 860px) {
+      .ch-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .ch-card {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      background: var(--tint);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ch-card h3 { font-size: 15.5px; color: var(--pine); }
+    .ch-nums {
+      display: flex;
+      gap: 14px;
+      font-size: 12.5px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 8px 0;
+    }
+    .ch-nums strong { display: block; font-size: 16px; color: var(--ink); }
+    .ch-pace { font-size: 13px; color: var(--ink); }
+    .ch-bn { font-size: 12.5px; color: var(--coral); background: var(--coral-bg); padding: 8px 10px; border-radius: 8px; }
+
+    /* Responsive Table */
+    .tbl-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      border-bottom: 1px solid var(--line);
+      padding: 10px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    thead th {
+      background: var(--tint);
+      color: var(--pine);
+      font-weight: 800;
+      font-size: 12.5px;
+    }
+    .day-col {
+      width: 44px;
+      text-align: center;
+      font-weight: 800;
+      color: var(--pine);
+      background: var(--tint);
+    }
+    .mini-list { padding-left: 15px; display: flex; flex-direction: column; gap: 3px; }
+    .nowrap { white-space: nowrap; font-weight: 700; }
+    .muted-cell { color: var(--muted); font-size: 12px; }
+
+    /* Review Cards */
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .flt-btn {
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--tint);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .flt-btn.is-on {
+      background: var(--pine);
+      border-color: var(--pine);
+      color: #fff;
+    }
+    .review-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 780px) {
+      .review-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .rev-card {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .rev-card.state-ok { border-left: 5px solid var(--teal); }
+    .rev-card.state-fix { border-left: 5px solid var(--coral); }
+    .rev-card.state-wait { border-left: 5px solid var(--gold); }
+    .rev-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .rev-title { font-size: 15px; font-weight: 800; color: var(--pine); line-height: 1.4; }
+    .rev-desc { font-size: 13px; color: var(--muted); }
+    .rev-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 2px;
+    }
+    .btn-link, .btn-state {
+      min-height: 44px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-link {
+      background: var(--pine);
+      color: #fff;
+      border: none;
+    }
+    .btn-state {
+      background: var(--tint);
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+    .btn-state.is-ok { background: var(--teal-bg); color: var(--teal); border-color: #9DD3C8; }
+    .btn-state.is-fix { background: var(--coral-bg); color: var(--coral); border-color: #EBACA5; }
+    .rev-note {
+      width: 100%;
+      min-height: 44px;
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      font-size: 16px;
+      font-family: inherit;
+      background: var(--tint);
+      color: var(--ink);
+    }
+    .copy-bar {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--tint);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13px;
+    }
+    .btn-copy {
+      min-height: 44px;
+      padding: 9px 16px;
+      border-radius: 10px;
+      border: none;
+      background: var(--gold);
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Learning & Gaps */
+    .gap-row {
+      border: 1px solid #F0C2BC;
+      background: var(--coral-bg);
+      border-radius: 11px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+    }
+    .gap-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .gap-id { font-size: 11.5px; color: var(--muted); font-weight: 700; }
+    .gap-issue { margin-bottom: 4px; }
+    .gap-action { color: var(--pine); }
+
+    .learn-item {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 13px 14px;
+      margin-bottom: 10px;
+      background: var(--tint);
+    }
+    .learn-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .learn-cat { font-weight: 800; font-size: 14px; color: var(--pine); }
+    .learn-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    @media (min-width: 720px) {
+      .learn-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .learn-box {
+      padding: 9px 11px;
+      border-radius: 8px;
+      font-size: 13px;
+      background: #fff;
+      border: 1px solid var(--line);
+    }
+    .learn-before { border-left: 3px solid var(--coral); }
+    .learn-after { border-left: 3px solid var(--teal); }
+    .micro-lbl { display: block; font-size: 11px; font-weight: 800; color: var(--muted); margin-bottom: 2px; }
+    .learn-gate { font-size: 12.5px; color: var(--pine-mid); }
+
+    .rank-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 780px) {
+      .rank-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .rank-box {
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 12px 14px;
+      background: var(--tint);
+    }
+    .rank-box h3 { font-size: 14px; color: var(--pine); margin-bottom: 8px; }
+    .rank-list { list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 12.5px; }
+    .rank-list li { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px dashed var(--line); padding-bottom: 5px; }
+    .rank-list strong { white-space: nowrap; color: var(--teal); }
+    .txt-bad { color: var(--coral) !important; }
+
+    /* Seasonal Radar */
+    .season-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 780px) { .season-grid { grid-template-columns: 1fr 1fr; } }
+    .season-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .season-list li { background: var(--tint); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+    .s-title { font-size: 14px; font-weight: 800; color: var(--pine); }
+    .s-meta { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+
+    /* External Hubs */
+    .hub-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 720px) { .hub-grid { grid-template-columns: repeat(3, 1fr); } }
+    .hub-link {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--tint);
+      text-decoration: none;
+      color: var(--ink);
+      min-height: 64px;
+    }
+    .hub-link strong { font-size: 14.5px; color: var(--pine); }
+    .hub-link span { font-size: 12.5px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <div class="kicker">レイリー動画総監督｜統合マスター管制室</div>
+        <h1>全チャンネル投稿頻度・自己学習・一括試写</h1>
+      </div>
+      <div class="sync-meta">
+        自動同期：2026-12-06 13:22 JST<br>
+        学習DNA v6（毎日08:30 / 17:15 / 23:10自動更新）
+      </div>
+    </div>
+  </header>
+
+  <div class="health-strip">
+    <div class="health-inner">
+      <div class="h-item"><span>付属クレジット残（追加課金0円）</span><strong>約16,300 / 25,000 cr</strong></div>
+      <div class="h-item"><span>黄金ペースの月間消費目安</span><strong>約13,900 cr（余裕44%）</strong></div>
+      <div class="h-item"><span>WORLD ANATOMY 日本 累計</span><strong>76,628再生（平均2,016）</strong></div>
+      <div class="h-item"><span>Mrボディハック 累計</span><strong>21,308再生（平均789）</strong></div>
+    </div>
+  </div>
+
+  <nav class="tab-bar-wrap" aria-label="表示切替">
+    <div class="tab-bar">
+      <button class="tab-btn is-active" type="button" data-tab="pace">1. 最速収益化＆黄金ペース</button>
+      <button class="tab-btn" type="button" data-tab="review">2. 全作品の一括試写・確認</button>
+      <button class="tab-btn" type="button" data-tab="learning">3. 自己学習・改善ログ</button>
+      <button class="tab-btn" type="button" data-tab="trend">4. トレンド＆予約カレンダー</button>
+      <button class="tab-btn" type="button" data-tab="hubs">5. 運用ルール＆外部ハブ</button>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <!-- TAB 1: PACE & FASTEST YPP -->
+    <section class="panel" id="panel-pace">
+      <div class="sheet">
+        <div class="sheet-title">
+          <span>最速で広告収入を獲る最適ペース比較</span>
+          <span class="pill pill-gold">追加課金 0円・安全枠内</span>
+        </div>
+        <div class="verdict-banner">
+          <strong>結論：</strong>「毎日横動画1本＋新規ショート量産」は月12〜15日でクレジット枯渇＆安全枠超過で止まります。<strong>横動画を週2〜3本に濃く絞り、1本から連動ショートを3本切り出す（追加0クレジット）</strong>ことで、追加課金ゼロのまま<strong>最速2.5〜4ヶ月で広告収益（公開長尺4,000時間＋登録1,000人）</strong>に到達できます。
+        </div>
+
+        <div class="compare-grid">
+          <div class="plan-box">
+            <span class="pill pill-warn">そのまま回すと危険</span>
+            <h3>毎日横1本＋新規ショート量産案</h3>
+            <ul class="plan-list">
+              <li><strong>消費クレジット：</strong>月 約30,000〜49,000cr（月25,000cr枠が12〜15日で枯渇）</li>
+              <li><strong>1日の生成負荷：</strong>42〜86カット/日（安全上限24カットを大幅超過→凍結リスク）</li>
+              <li><strong>広告収益の罠：</strong>薄い1分半横動画の量産は維持率が落ち、4,000時間達成に24万再生も必要</li>
+              <li><strong>品質リスク：</strong>週45本超では全編実聴・実視聴検品が追いつかず編集ミスが再発</li>
+            </ul>
+          </div>
+
+          <div class="plan-box is-recommended">
+            <span class="pill pill-ok">おすすめ｜レイリー＆ナミ黄金ペース</span>
+            <h3>横週2〜3本 × 切り出し連動ショート毎日（追加0円）</h3>
+            <ul class="plan-list">
+              <li><strong>WORLD ANATOMY 日本（最速YPP第1号）：</strong>横動画 週2〜3本（5〜8分）＋ 縦ショート毎日2本（うち6割は横の衝撃ピーク切出・関連動画リンク直送で0cr）＋ TikTok毎日1本</li>
+              <li><strong>WORLD ANATOMY Global（米国高RPM）：</strong>日本版ヒット映像を100%再利用（0cr）で横週2本＋縦毎日1本（朝9時＝米国19時）</li>
+              <li><strong>Mrボディハック（本業Rooton予約×100万人）：</strong>家族アニメ週3回（火・木19:00／土09:00 SP）＋ 単発ショート毎日1本＋家族切出（0cr）で<strong>実質毎日2本・週13本</strong></li>
+              <li><strong>コスト＆安全：</strong>1日約19〜20カット（安全枠内）／月 約10,000〜16,000cr（残クレ40〜65%で完結）</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="ch-grid">
+          <div class="ch-card">
+            <span class="pill pill-gold">最速YPP広告収益 第1号エース</span>
+            <h3>WORLD ANATOMY 日本</h3>
+            <div class="ch-nums">
+              <div>累計再生<strong>76,628</strong></div>
+              <div>平均<strong>2,016</strong></div>
+              <div>公開数<strong>38本</strong></div>
+            </div>
+            <p class="ch-pace"><strong>推奨ペース：</strong>横動画 週2〜3本（5〜8分）＋ 縦ショート 毎日2本（うち6割は横切出・0cr）＋ TikTok毎日1本</p>
+            <p class="ch-pace"><strong>収益化目安：</strong>最速 2.5〜4ヶ月（公開長尺4,000時間＋登録1,000人）</p>
+            <p class="ch-bn">横動画（長尺4,000時間）がまだ未着工。連動ショートから横動画へ流し込めば最短突破。</p>
+          </div>
+
+          <div class="ch-card">
+            <span class="pill pill-ok">本業Rooton高単価予約 × 100万人ブランド旗艦</span>
+            <h3>Mrボディハック</h3>
+            <div class="ch-nums">
+              <div>累計再生<strong>21,308</strong></div>
+              <div>平均<strong>789</strong></div>
+              <div>公開数<strong>27本</strong></div>
+            </div>
+            <p class="ch-pace"><strong>推奨ペース：</strong>家族アニメ 週3回（火・木19:00／土09:00 SP）＋ 縦ショート 毎日1〜2本（家族切出0cr活用で実質毎日2本・週13本）</p>
+            <p class="ch-pace"><strong>収益導線：</strong>本業予約で今日から即キャッシュ化＋段階的に100万人ブランドへ</p>
+            <p class="ch-bn">平均789→5,000再生へ底上げ。低再生だった抽象5秒系を廃止し、家族アニメ・人体名探偵・10秒体感テストに集中。</p>
+          </div>
+
+          <div class="ch-card">
+            <span class="pill pill-soft">米国高RPM 外貨エンジン（JP映像流用・追加0cr）</span>
+            <h3>WORLD ANATOMY Global</h3>
+            <div class="ch-nums">
+              <div>累計再生<strong>0</strong></div>
+              <div>平均<strong>0</strong></div>
+              <div>公開数<strong>5本</strong></div>
+            </div>
+            <p class="ch-pace"><strong>推奨ペース：</strong>横動画 週2本 ＋ 縦ショート 毎日1本（すべてJP版ヒット映像の文字抜き再利用＝追加0cr）</p>
+            <p class="ch-pace"><strong>攻略方針：</strong>JP版の勝ち型（13,000再生系）を英語吹替で再投下→0再生サンドボックス突破</p>
+            <p class="ch-bn">初動5本が0再生。JP版で1万超えした『飛行機の窓』『活火山』を英語1.5秒フックで即再投下。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="sheet">
+        <div class="sheet-title">
+          <span>週間マスター投稿カレンダー（全チャンネル統合・曜日別）</span>
+          <span class="pill pill-soft">家族週3＋ショート日2 / WA横週2＋縦毎日</span>
+        </div>
+        <p class="sheet-lead">横動画と家族アニメの映像を切り出し再利用することで、追加クレジット0円のまま「毎日2〜3本」の高密度配信を維持します。</p>
+        <div class="tbl-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>曜</th>
+                <th>Mrボディハック（本業・5媒体）</th>
+                <th>WORLD ANATOMY 日本（YT＋TikTok）</th>
+                <th>WORLD ANATOMY Global（YT米国）</th>
+              </tr>
+            </thead>
+            <tbody>
+              
+        <tr>
+          <th class="day-col">月</th>
+          <td><ul class="mini-list"><li>19:15 単発ショート【10秒セルフテスト】</li><li>20:00 note図解記事連動</li></ul></td>
+          <td><ul class="mini-list"><li>19:00 縦ショート（横動画から切出・関連リンク直送｜0cr）</li><li>12:30 TikTok同時展開（0cr）</li></ul></td>
+          <td><ul class="mini-list"><li>09:00 英語ショート（JPヒット映像流用｜0cr）</li></ul></td>
+        </tr>
+        <tr>
+          <th class="day-col">火</th>
+          <td><ul class="mini-list"><li>12:15 単発ショート【常識破壊・綱引き比喩】</li><li>19:00 家族アニメ①【学校・通勤回】＋切出準備</li></ul></td>
+          <td><ul class="mini-list"><li>19:00 縦ショート（独立バズ物理検証・新規）</li><li>12:30 TikTok同時展開（0cr）</li></ul></td>
+          <td><ul class="mini-list"><li>09:00 英語ショート（JP流用｜0cr）</li></ul></td>
+        </tr>
+        <tr>
+          <th class="day-col">水</th>
+          <td><ul class="mini-list"><li>12:15 家族①切出ショート（0cr）</li><li>19:15 単発ショート【人体名探偵・旬トレンド解剖】</li></ul></td>
+          <td><ul class="mini-list"><li>19:00 横動画①（16:9・5〜8分 本命YPP稼ぎ頭）</li><li>20:30 連動ショート①（横から切出｜0cr）</li></ul></td>
+          <td><ul class="mini-list"><li>09:00 英語ショート（JP流用｜0cr）</li></ul></td>
+        </tr>
+        <tr>
+          <th class="day-col">木</th>
+          <td><ul class="mini-list"><li>12:15 単発ショート【部位別10秒押さえ脱力】</li><li>19:00 家族アニメ②【茶の間・家事回】</li></ul></td>
+          <td><ul class="mini-list"><li>19:00 連動ショート②（水曜横から別角度切出｜0cr）</li><li>12:30 TikTok同時展開（0cr）</li></ul></td>
+          <td><ul class="mini-list"><li>09:00 英語横動画①（JP水曜横を英語吹替｜0cr）</li></ul></td>
+        </tr>
+        <tr>
+          <th class="day-col">金</th>
+          <td><ul class="mini-list"><li>12:15 家族②切出ショート（0cr）</li><li>19:15 単発ショート【金曜夜・快眠/食いしばり】</li></ul></td>
+          <td><ul class="mini-list"><li>19:00 縦ショート（独立バズ・季節物理検証）</li><li>12:30 TikTok同時展開（0cr）</li></ul></td>
+          <td><ul class="mini-list"><li>09:00 英語ショート（JP流用｜0cr）</li></ul></td>
+        </tr>
+        <tr>
+          <th class="day-col">土</th>
+          <td><ul class="mini-list"><li>09:00 家族アニメSP③【気象×季節・HP/note 3毛作】</li><li>19:15 家族SP凝縮ケアショート（0cr・保存特化）</li></ul></td>
+          <td><ul class="mini-list"><li>19:00 横動画②（16:9・5〜8分 週末ゴールデン）</li><li>20:30 連動ショート③（横から切出｜0cr）</li></ul></td>
+          <td><ul class="mini-list"><li>09:00 英語ショート（JP流用｜0cr）</li></ul></td>
+        </tr>
+        <tr>
+          <th class="day-col">日</th>
+          <td><ul class="mini-list"><li>19:15 単発ショート【視聴者お悩みQ&amp;A】</li><li>22:30 週次PDCA＆予約導線チェック</li></ul></td>
+          <td><ul class="mini-list"><li>19:00 連動ショート④（土曜横から別角度切出｜0cr）</li><li>23:10 週次PDCA自動集計＆勝ち型学習</li></ul></td>
+          <td><ul class="mini-list"><li>09:00 英語横動画②（JP土曜横を英語吹替｜0cr）</li></ul></td>
+        </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: UNIFIED PREVIEW & APPROVAL ROOM -->
+    <section class="panel" id="panel-review" hidden>
+      <div class="sheet">
+        <div class="sheet-title">
+          <span>全シリーズ 一括試写＆確認ボード</span>
+          <span class="pill pill-gold" id="review-counter">集計中</span>
+        </div>
+        <p class="sheet-lead">ボディハック（家族アニメ・人体名探偵・セルフケア）からWORLD ANATOMY・ブランド動画まで1画面で確認できます。「確認OK／修正あり」とメモはスマホ・PCへ自動保存され、まとめてコピーしてそのままチャットへ送れます。</p>
+
+        <div class="filter-row" role="group" aria-label="シリーズ絞り込み">
+          <button class="flt-btn is-on" type="button" data-filter="all">すべて表示</button>
+          <button class="flt-btn" type="button" data-filter="review_needed">確認待ちだけ</button>
+          <button class="flt-btn" type="button" data-filter="mbh_family">家族アニメ</button>
+          <button class="flt-btn" type="button" data-filter="mbh_shorts">ボディハック実写＆探偵</button>
+          <button class="flt-btn" type="button" data-filter="wa_video">WORLD ANATOMY</button>
+        </div>
+
+        <div class="review-grid" id="review-grid"></div>
+
+        <div class="copy-bar">
+          <span>修正メモ・承認状況をまとめてコピーしてチャットに貼るだけで、レイリーが自動で次回台本＆編集へ学習反映します。</span>
+          <button class="btn-copy" type="button" id="copy-feedback-btn">確認結果をまとめてコピー</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SELF-LEARNING & IMPROVEMENT LOG -->
+    <section class="panel" id="panel-learning" hidden>
+      <div class="sheet">
+        <div class="sheet-title">
+          <span>いま出来ていない課題と次の自動対策</span>
+          <span class="pill pill-warn">優先課題 3件</span>
+        </div>
+        <p class="sheet-lead">毎朝8:30・毎晩23:10の自動集計から「何が足りていないか」を抽出し、次の制作へ自動で繋いでいます。</p>
+        
+        <div class="gap-row">
+          <div class="gap-head">
+            <span class="pill pill-warn">WORLD ANATOMY 日本</span>
+            <span class="gap-id">GAP-01</span>
+          </div>
+          <p class="gap-issue"><strong>できていない点：</strong>YPP条件「公開長尺4,000時間」用の16:9横動画がまだ0本（ショートだけでは90日1,000万回が必要で遠回り）</p>
+          <p class="gap-action"><strong>次の自動改善：</strong>新方針デモOK後すぐ、冬の横動画『42℃風呂ヒートショック』等から週2〜3本体制を開始し、ショート関連リンクで横へ直送</p>
+        </div>
+        <div class="gap-row">
+          <div class="gap-head">
+            <span class="pill pill-warn">WORLD ANATOMY Global</span>
+            <span class="gap-id">GAP-02</span>
+          </div>
+          <p class="gap-issue"><strong>できていない点：</strong>英語チャンネル初動5本が0再生のまま停滞</p>
+          <p class="gap-action"><strong>次の自動改善：</strong>新規クレジットを使わず、日本版13,000再生ヒット2本（飛行機の窓・活火山）をネイティブ英語フックで再編し朝9時（米国19時）に投下</p>
+        </div>
+        <div class="gap-row">
+          <div class="gap-head">
+            <span class="pill pill-warn">Mrボディハック</span>
+            <span class="gap-id">GAP-03</span>
+          </div>
+          <p class="gap-issue"><strong>できていない点：</strong>12/21・23・25日の実写3本が口パク未昇格＆家族アニメ第1話が公開承認待ち</p>
+          <p class="gap-action"><strong>次の自動改善：</strong>12/21〜25は12/07朝07:05に自動口パク昇格。家族第1話は本ページの試写リストからOK確認次第すぐ公開へ</p>
+        </div>
+      </div>
+
+      <div class="sheet">
+        <div class="sheet-title">
+          <span>これまでの編集ミス・8大改善と再発防止ゲート</span>
+          <span class="pill pill-ok">全8項目 自動ゲート稼働中</span>
+        </div>
+        <p class="sheet-lead">過去に指摘を受けたミス（口パク崩れ・音切れ・誤読・不要SE・指示語・動作ズレ等）をすべて仕組み化し、二度と同じ失敗を繰り返さないようにしています。</p>
+        
+        <article class="learn-item">
+          <div class="learn-top">
+            <span class="learn-cat">L01 · 口パク・表情</span>
+            <span class="pill pill-ok">定着済（2026-12-05）</span>
+          </div>
+          <div class="learn-grid">
+            <div class="learn-box learn-before"><span class="micro-lbl">過去の失敗・課題</span><p>後付け口パクで顔・顎が崩れる／0クレジット動画では口が声に合わない</p></div>
+            <div class="learn-box learn-after"><span class="micro-lbl">改善したルール</span><p>後付け口パクを永久廃止し、付属残クレジットのOmni 1.2 Flashで日本語ネイティブ口パク生成→100%順再生同期＋ラスト閉じ口笑顔余韻へ統一</p></div>
+          </div>
+          <p class="learn-gate"><strong>自動再発防止：</strong>forward_only_omni_adr_frames()＋完成動画の頭〜末尾実視聴</p>
+        </article>
+        <article class="learn-item">
+          <div class="learn-top">
+            <span class="learn-cat">L02 · 発音・ラスト音切れ</span>
+            <span class="pill pill-ok">定着済（2026-12-05）</span>
+          </div>
+          <div class="learn-grid">
+            <div class="learn-box learn-before"><span class="micro-lbl">過去の失敗・課題</span><p>裸ひらがなで「綱引き→すなひき」「緩みません→いるみません」誤読／ラスト3文を途中ハサミ切りして「もう一度。」が切れた</p></div>
+            <div class="learn-box learn-after"><span class="micro-lbl">改善したルール</span><p>誤読危険語を漢字固定辞書へ登録、ラストは同一話者で2文ネイティブ収録＋0.65秒呼吸＋1.25秒余韻へ刷新（0.14s過激詰め禁止）</p></div>
+          </div>
+          <p class="learn-gate"><strong>自動再発防止：</strong>audio_pronunciation_gate.py＋末尾急断チェック＋全カット個別実聴</p>
+        </article>
+        <article class="learn-item">
+          <div class="learn-top">
+            <span class="learn-cat">L03 · 言い回し・伝わり方</span>
+            <span class="pill pill-ok">定着済（2026-12-05）</span>
+          </div>
+          <div class="learn-grid">
+            <div class="learn-box learn-before"><span class="micro-lbl">過去の失敗・課題</span><p>「ここ・そこ・反対側」など前提の要る言葉や専門用語で視聴者が0.5秒迷う／伏せ字釣り（18再生）や抽象ケア（9再生）で離脱</p></div>
+            <div class="learn-box learn-after"><span class="micro-lbl">改善したルール</span><p>耳だけで0.1秒で部位が浮かぶ具体部位名（お腹側・腕の前側の力こぶ・胸の前側）＋「緊張と脱力」の2語へ全媒体統一</p></div>
+          </div>
+          <p class="learn-gate"><strong>自動再発防止：</strong>指示語・医療広告GL語・抽象表現の事前自動ブロック</p>
+        </article>
+        <article class="learn-item">
+          <div class="learn-top">
+            <span class="learn-cat">L04 · 音響・不要効果音</span>
+            <span class="pill pill-ok">定着済（2026-12-05）</span>
+          </div>
+          <div class="learn-grid">
+            <div class="learn-box learn-before"><span class="micro-lbl">過去の失敗・課題</span><p>AI生成の謎雑音や不要なキラーン音・爆発音乱発が声に被っていた</p></div>
+            <div class="learn-box learn-after"><span class="micro-lbl">改善したルール</span><p>ボディハックは元音声を完全削除し物理動作音（ガラスノック等）のみ発話0.15秒前で消音／WORLD ANATOMYは着弾フレーム0ms一致の極太SEへ統一</p></div>
+          </div>
+          <p class="learn-gate"><strong>自動再発防止：</strong>元音声剥離チェック＋完成版フル実聴監査</p>
+        </article>
+        <article class="learn-item">
+          <div class="learn-top">
+            <span class="learn-cat">L05 · 解剖動作・映像一致</span>
+            <span class="pill pill-ok">定着済（2026-12-05）</span>
+          </div>
+          <div class="learn-grid">
+            <div class="learn-box learn-before"><span class="micro-lbl">過去の失敗・課題</span><p>セルフケアの手の位置・肘の動きが説明とズレる／クロスフェード残像・逆再生ピンポンが出る</p></div>
+            <div class="learn-box learn-after"><span class="micro-lbl">改善したルール</span><p>着工前に解剖学・運動力学を検証し、始点・終点キーフレームを固定生成＋100%順再生＋ハードカット（残像0フレーム）へ統一</p></div>
+          </div>
+          <p class="learn-gate"><strong>自動再発防止：</strong>着工前バイオメカニクス監査＋1秒ごと静止画＆手・指ズーム検品</p>
+        </article>
+        <article class="learn-item">
+          <div class="learn-top">
+            <span class="learn-cat">L06 · 家族アニメ品質</span>
+            <span class="pill pill-ok">定着済（2026-12-05）</span>
+          </div>
+          <div class="learn-grid">
+            <div class="learn-box learn-before"><span class="micro-lbl">過去の失敗・課題</span><p>複数人同時発話で口パク破綻・キャラ服装ブレ・腕衝突が発生</p></div>
+            <div class="learn-box learn-after"><span class="micro-lbl">改善したルール</span><p>1カット1話者・8秒以内・キャラ参照シート固定・Omniネイティブ口パク＋確定2名声（母＋Mrボディハック）の順方向ADR同期で1から再設計</p></div>
+          </div>
+          <p class="learn-gate"><strong>自動再発防止：</strong>ガチガチさんち設定バイブル＋全編実視聴合格ゲート</p>
+        </article>
+        <article class="learn-item">
+          <div class="learn-top">
+            <span class="learn-cat">L07 · WORLD ANATOMY演出</span>
+            <span class="pill pill-ok">定着済（2026-12-05）</span>
+          </div>
+          <div class="learn-grid">
+            <div class="learn-box learn-before"><span class="micro-lbl">過去の失敗・課題</span><p>不自然な3D・薄い破壊で既視感が出て0〜189再生に沈む回があった</p></div>
+            <div class="learn-box learn-after"><span class="micro-lbl">改善したルール</span><p>全カットFlow統一＋導入は100%リアル描写→破壊瞬間だけハリウッド級オーバー演出＋ツッコミ誘発設計（科学事実は100%正確）へ刷新</p></div>
+          </div>
+          <p class="learn-gate"><strong>自動再発防止：</strong>23:10自動PDCA（1,500再生超を勝ち型学習・500未満を自動淘汰）</p>
+        </article>
+        <article class="learn-item">
+          <div class="learn-top">
+            <span class="learn-cat">L08 · 安全枠・アカウント保護</span>
+            <span class="pill pill-ok">定着済（2026-12-06）</span>
+          </div>
+          <div class="learn-grid">
+            <div class="learn-box learn-before"><span class="micro-lbl">過去の失敗・課題</span><p>クレジット・安全枠の計画外消費や拡張機能付きChrome誤動作のリスク</p></div>
+            <div class="learn-box learn-after"><span class="micro-lbl">改善したルール</span><p>1日20カット以内・月25,000cr以内（追加課金0円）・WORLD ANATOMYはX完全隔離・自動Chromeは拡張無効を完全ロック</p></div>
+          </div>
+          <p class="learn-gate"><strong>自動再発防止：</strong>flow_safety_guard.py（12/6h・24/24h）＋チャンネル分離ファイアウォール</p>
+        </article>
+      </div>
+
+      <div class="sheet">
+        <div class="sheet-title">
+          <span>実再生数から自動学習した「勝ち型」＆「廃止パターン」</span>
+          <span class="pill pill-soft">PDCA自動学習 v6</span>
+        </div>
+        <div class="rank-grid">
+          <div class="rank-box">
+            <h3>WORLD ANATOMY 勝ち型TOP</h3>
+            <ul class="rank-list"><li><span>なぜ飛行機の窓に『小さな穴』が空いているのか？【高度1万mの命綱】 #Shorts</span><strong>13,000再生</strong></li><li><span>なぜ世界のゴミを『活火山』に捨ててはいけないのか？【1700倍爆発】 #Shorts</span><strong>13,000再生</strong></li><li><span>なぜ世界のゴミを『活火山』に捨ててはいけないのか？【物理検証】 #Shorts</span><strong>4,301再生</strong></li><li><span>もし地球から『たった5秒』酸素が消えたら？【息を止めても終わる】 #Shorts</span><strong>4,102再生</strong></li></ul>
+          </div>
+          <div class="rank-box">
+            <h3>Mrボディハック 勝ち型TOP</h3>
+            <ul class="rank-list"><li><span>長友佑都選手も悩んだ腰の骨折（第五腰椎分離症）</span><strong>2,611再生</strong></li><li><span>脳にダマされるな！筋トレ・ヨガで痛みも柔軟性も変わらない人の特徴</span><strong>2,335再生</strong></li><li><span>痛い所を揉んでもすぐ戻る本当の理由｜体内の「筋膜の綱引き」を10秒でほどく #sho</span><strong>1,587再生</strong></li><li><span>【10秒テスト】真上を向いてツバを飲み込める？ #shorts #Mrボディハック</span><strong>1,400再生</strong></li></ul>
+          </div>
+          <div class="rank-box">
+            <h3>低再生で自動廃止した型</h3>
+            <ul class="rank-list"><li><span>[WA] 4500年前の大ピラミッドに眠る『長さ30mの謎の空間』の正体とは？ #Shor</span><strong class='txt-bad'>189再生 → 廃止</strong></li><li><span>[WA] 睡眠不足24時間→48時間→72時間で脳に起きる変化【脳科学】 #Shorts</span><strong class='txt-bad'>0再生 → 廃止</strong></li><li><span>[MBH] 腰痛の原因はお◯だった？</span><strong class='txt-bad'>18再生 → 廃止</strong></li><li><span>[MBH] 夕方ふくらはぎがパンパンな人へ｜揉まずに5秒ゆらゆら股関節3割脱力ケア #sho</span><strong class='txt-bad'>12再生 → 廃止</strong></li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: TRENDS, SEASON & SCHEDULE -->
+    <section class="panel" id="panel-trend" hidden>
+      <div class="sheet">
+        <div class="sheet-title">
+          <span>トレンド＆シーズン企画レーダー</span>
+          <span class="pill pill-gold">2026年12月中旬 〜 2027年1月下旬（SNS拡散の2〜4週先取り）</span>
+        </div>
+        <p class="sheet-lead">毎日17:15に最新ニュース・季節行事を自動取得し、SNSで伸びる2〜4週間前から先取り企画を組みます。</p>
+        <div class="season-grid">
+          <div>
+            <h3 style="font-size:15px;color:var(--pine);margin-bottom:8px;">Mrボディハック（12月〜1月シーズン）</h3>
+            <ul class="season-list"><li><div class='s-title'>寒波×低気圧の首すくみ・重だるさ</div><div class='s-meta'>家族SP＋鎖骨下10秒テスト — 寒い日に肩をすくめるほど呼吸が浅くなる本当の理由</div></li><li><div class='s-title'>年末大掃除・重い荷物・雪かきの腰ピキッ</div><div class='s-meta'>人体名探偵＋お腹側ケア — 腰を伸ばしてもすぐ戻る大掃除腰、原因はお腹と前もも</div></li><li><div class='s-title'>忘年会・暴飲暴食・こたつ丸まり姿勢</div><div class='s-meta'>家族アニメ②＋単発ショート — こたつで丸まった翌朝ガチガチになる『お腹の綱引き』</div></li><li><div class='s-title'>箱根駅伝＆冬スポーツの人体解剖</div><div class='s-meta'>人体名探偵（旬トレンド枠） — トップランナーが上り坂で腰を痛めない股関節の秘密</div></li><li><div class='s-title'>寒さの無意識食いしばり・朝のあご重さ</div><div class='s-meta'>体内透視＋耳の上10秒ケア — 朝あごがだるい人がやりがちなNG習慣と耳の上ケア</div></li></ul>
+          </div>
+          <div>
+            <h3 style="font-size:15px;color:var(--pine);margin-bottom:8px;">WORLD ANATOMY（冬・極限物理）</h3>
+            <ul class="season-list"><li><div class='s-title'>42℃の冬の風呂・60秒ヒートショック（H05）</div><div class='s-meta'>16:9横動画＋切出ショート3本 — 寒い脱衣所から42℃の湯船で血管に起きる交通事故3倍の罠</div></li><li><div class='s-title'>車のフロントガラス熱湯・瞬間爆散</div><div class='s-meta'>16:9横動画＋ツッコミショート — 朝の霜に熱湯をかけた3秒後にガラスが粉砕する熱膨張物理</div></li><li><div class='s-title'>冬のドアノブ3万ボルト静電気</div><div class='s-meta'>16:9横動画＋切出ショート — 雷と同じ3万ボルトが指に落ちても人間が即死しない物理</div></li><li><div class='s-title'>過冷却水の瞬間凍結＆雪崩の衝撃圧</div><div class='s-meta'>独立バズショート（JP＋Global） — 振った瞬間に水が一瞬で氷の塊に変わる過冷却の正体</div></li><li><div class='s-title'>冬飛行機の翼の着氷と乱気流（13,000v派生）</div><div class='s-meta'>16:9横動画＋Global英語展開 — 高度1万mで翼が凍ると飛行機に何が起きるのか？</div></li></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="sheet">
+        <div class="sheet-title">
+          <span>直近の自動投稿予約キュー（Mrボディハック）</span>
+          <span class="pill pill-ok">登録済み 14件表示</span>
+        </div>
+        <div class="tbl-scroll">
+          <table>
+            <thead>
+              <tr><th>日時</th><th>種別</th><th>タイトル</th><th>配信媒体</th></tr>
+            </thead>
+            <tbody>
+        <tr>
+          <td class="nowrap">12-06 19:00</td>
+          <td><span class="pill pill-ok">動画</span></td>
+          <td>腰や肩をもんでも戻る原因は『お腹側』｜呼吸だけでは緩まない筋膜×神経の二刀流</td>
+          <td class="muted-cell">instagram / tiktok / x / threads / youtube</td>
+        </tr>
+        <tr>
+          <td class="nowrap">12-07 12:15</td>
+          <td><span class="pill pill-soft">テキスト</span></td>
+          <td>【昼Threads単発】お腹と腰の綱引き1秒チェック</td>
+          <td class="muted-cell">threads</td>
+        </tr>
+        <tr>
+          <td class="nowrap">12-07 19:00</td>
+          <td><span class="pill pill-ok">動画</span></td>
+          <td>【人体名探偵】腰や肩が戻る原因は『お腹側』｜呼吸だけでは緩まない筋膜×神経の二刀流</td>
+          <td class="muted-cell">instagram / tiktok / x / threads / youtube</td>
+        </tr>
+        <tr>
+          <td class="nowrap">12-08 12:15</td>
+          <td><span class="pill pill-soft">テキスト</span></td>
+          <td>【昼Threads単発】朝起きた時の横向き寝チェック</td>
+          <td class="muted-cell">threads</td>
+        </tr>
+        <tr>
+          <td class="nowrap">12-08 19:00</td>
+          <td><span class="pill pill-ok">動画</span></td>
+          <td>【動く解剖図解】横向き寝で朝起きた瞬間から首と肩が重い本当の理由｜低い枕と胸の巻き込み</td>
+          <td class="muted-cell">instagram / tiktok / x / threads / youtube</td>
+        </tr>
+        <tr>
+          <td class="nowrap">12-09 12:15</td>
+          <td><span class="pill pill-soft">テキスト</span></td>
+          <td>【昼Threads単発】スマホ見下ろしあご下チェック</td>
+          <td class="muted-cell">threads</td>
+        </tr>
+        <tr>
+          <td class="nowrap">12-09 19:00</td>
+          <td><span class="pill pill-ok">動画</span></td>
+          <td>【動く解剖図解】スマホを見下ろし続けると首のうしろばかりガチガチになる本当の理由</td>
+          <td class="muted-cell">instagram / tiktok / x / threads / youtube</td>
+        </tr>
+        <tr>
+          <td class="nowrap">12-10 12:15</td>
+          <td><span class="pill pill-soft">テキスト</span></td>
+          <td>【昼Threads単発】PCマウス操作の前腕チェック</td>
+          <td class="muted-cell">threads</td>
+        </tr>
+        <tr>
+          <td class="nowrap">12-10 19:00</td>
+          <td><span class="pill pill-ok">動画</span></td>
+          <td>【動く解剖図解】PC・マウス作業で背中や首うしろがバキバキになる本当の理由</td>
+          <td class="muted-cell">instagram / tiktok / x / threads / youtube</td>
+        </tr>
+        <tr>
+          <td class="nowrap">12-11 12:15</td>
+          <td><span class="pill pill-soft">テキスト</span></td>
+          <td>【昼Threads単発】ダイニングのテレビ向きチェック</td>
+          <td class="muted-cell">threads</td>
+        </tr>
+        <tr>
+          <td class="nowrap">12-11 19:00</td>
+          <td><span class="pill pill-ok">動画</span></td>
+          <td>【動く解剖図解】なぜか毎回同じ側の肩ばかり凝る原因｜ダイニングのテレビの向き</td>
+          <td class="muted-cell">instagram / tiktok / x / threads / youtube</td>
+        </tr>
+        <tr>
+          <td class="nowrap">12-12 12:15</td>
+          <td><span class="pill pill-soft">テキスト</span></td>
+          <td>【昼Threads単発】週末ドライブ前の右脚チェック</td>
+          <td class="muted-cell">threads</td>
+        </tr>
+        <tr>
+          <td class="nowrap">12-12 19:00</td>
+          <td><span class="pill pill-ok">動画</span></td>
+          <td>【動く解剖図解】長距離ドライブ後に腰と首が伸びにくくなる本当の理由｜右足ペダル固定</td>
+          <td class="muted-cell">instagram / tiktok / x / threads / youtube</td>
+        </tr>
+        <tr>
+          <td class="nowrap">12-13 12:15</td>
+          <td><span class="pill pill-soft">テキスト</span></td>
+          <td>【昼Threads単発】日曜ソファの仙骨座りチェック</td>
+          <td class="muted-cell">threads</td>
+        </tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: EXTERNAL HUBS & SAFETY -->
+    <section class="panel" id="panel-hubs" hidden>
+      <div class="sheet">
+        <div class="sheet-title"><span>関連スタジオ・公式ハブ直通リンク</span></div>
+        <div class="hub-grid">
+          <a class="hub-link" href="https://promisefree-cmyk.github.io/trip/sns/?role=work&tab=studio" target="_blank" rel="noopener">
+            <strong>SNS予約管理（仕事・Mrボディハック）</strong>
+            <span>5媒体の予約投稿・ステータス確認</span>
+          </a>
+          <a class="hub-link" href="https://promisefree-cmyk.github.io/trip/sns/?role=world-anatomy&tab=studio" target="_blank" rel="noopener">
+            <strong>SNS予約管理（WORLD ANATOMY）</strong>
+            <span>YouTube＆TikTokの自動配信状況</span>
+          </a>
+          <a class="hub-link" href="https://studio.youtube.com/channel/UCyZG3uT8ZEjBfwCwh7tpB-g" target="_blank" rel="noopener">
+            <strong>YouTube Studio（WA 日本）</strong>
+            <span>4,000時間・登録者数のリアルタイム確認</span>
+          </a>
+          <a class="hub-link" href="https://studio.youtube.com/channel/UCqRAAVd5XreeoRw2bY4IF6g" target="_blank" rel="noopener">
+            <strong>YouTube Studio（WA Global）</strong>
+            <span>米国高RPMチャンネル管理</span>
+          </a>
+          <a class="hub-link" href="https://rootonchiro.com/3d-anatomy/" target="_blank" rel="noopener">
+            <strong>無料3D筋膜図鑑（本番）</strong>
+            <span>Mrボディハック動画からの誘導先</span>
+          </a>
+          <a class="hub-link" href="https://promisefree-cmyk.github.io/trip/jarvis/" target="_blank" rel="noopener">
+            <strong>J.A.R.V.I.S. 総合司令室</strong>
+            <span>全プロジェクト横断ポータル</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const BOARD = {"schema_version": "1.0.0", "updated_at": "2026-12-06 13:22 JST", "dna_version": 6, "credits": {"monthly_budget_cr": 25000, "estimated_remaining_cr": 16300, "reset_date": "12/11 22:27", "golden_pace_monthly_cr": 13900, "user_draft_monthly_cr": 49200, "flow_used_24h": 44, "flow_rem_24h": 4, "flow_safe_daily_target": 20, "tts_daily_free_limit": 10}, "channels": {"wa_jp": {"name": "WORLD ANATOMY 日本", "handle": "@worldanatomy_jp", "role": "最速YPP広告収益 第1号エース", "videos": 38, "total_views": 76628, "avg_views": 2016.5, "top_videos": [{"title": "なぜ飛行機の窓に『小さな穴』が空いているのか？【高度1万mの命綱】 #Shorts", "views": 13000}, {"title": "なぜ世界のゴミを『活火山』に捨ててはいけないのか？【1700倍爆発】 #Shorts", "views": 13000}, {"title": "なぜ世界のゴミを『活火山』に捨ててはいけないのか？【物理検証】 #Shorts", "views": 4301}, {"title": "もし地球から『たった5秒』酸素が消えたら？【息を止めても終わる】 #Shorts", "views": 4102}], "bottom_videos": [{"title": "4500年前の大ピラミッドに眠る『長さ30mの謎の空間』の正体とは？ #Shorts", "views": 189}, {"title": "睡眠不足24時間→48時間→72時間で脳に起きる変化【脳科学】 #Shorts", "views": 0}, {"title": "湖にぽっかり空いた巨大な穴『グローリーホール』地下61m垂直落下【物理検証】 #Shorts", "views": 0}], "recommended_pace": "横動画 週2〜3本（5〜8分）＋ 縦ショート 毎日2本（うち6割は横切出・0cr）＋ TikTok毎日1本", "ypp_eta": "最速 2.5〜4ヶ月（公開長尺4,000時間＋登録1,000人）", "bottleneck": "横動画（長尺4,000時間）がまだ未着工。連動ショートから横動画へ流し込めば最短突破。", "studio_url": "https://studio.youtube.com/channel/UCyZG3uT8ZEjBfwCwh7tpB-g"}, "mrbodyhack": {"name": "Mrボディハック", "handle": "@mrbodyhack", "role": "本業Rooton高単価予約 × 100万人ブランド旗艦", "videos": 27, "total_views": 21308, "avg_views": 789.2, "top_videos": [{"title": "長友佑都選手も悩んだ腰の骨折（第五腰椎分離症）", "views": 2611}, {"title": "脳にダマされるな！筋トレ・ヨガで痛みも柔軟性も変わらない人の特徴", "views": 2335}, {"title": "痛い所を揉んでもすぐ戻る本当の理由｜体内の「筋膜の綱引き」を10秒でほどく #shorts #Mrボディハック", "views": 1587}, {"title": "【10秒テスト】真上を向いてツバを飲み込める？ #shorts #Mrボディハック", "views": 1400}], "bottom_videos": [{"title": "腰痛の原因はお◯だった？", "views": 18}, {"title": "夕方ふくらはぎがパンパンな人へ｜揉まずに5秒ゆらゆら股関節3割脱力ケア #shorts", "views": 12}, {"title": "朝起きた瞬間、腰が重い本当の理由｜揉まずに5秒息を吐くだけ3割脱力 #shorts", "views": 9}], "recommended_pace": "家族アニメ 週3回（火・木19:00／土09:00 SP）＋ 縦ショート 毎日1〜2本（家族切出0cr活用で実質毎日2本・週13本）", "ypp_eta": "本業予約で今日から即キャッシュ化＋段階的に100万人ブランドへ", "bottleneck": "平均789→5,000再生へ底上げ。低再生だった抽象5秒系を廃止し、家族アニメ・人体名探偵・10秒体感テストに集中。", "studio_url": "https://studio.youtube.com/"}, "wa_global": {"name": "WORLD ANATOMY Global", "handle": "@worldanatomy_global", "role": "米国高RPM 外貨エンジン（JP映像流用・追加0cr）", "videos": 5, "total_views": 0, "avg_views": 0.0, "top_videos": [], "bottom_videos": [], "recommended_pace": "横動画 週2本 ＋ 縦ショート 毎日1本（すべてJP版ヒット映像の文字抜き再利用＝追加0cr）", "ypp_eta": "JP版の勝ち型（13,000再生系）を英語吹替で再投下→0再生サンドボックス突破", "bottleneck": "初動5本が0再生。JP版で1万超えした『飛行機の窓』『活火山』を英語1.5秒フックで即再投下。", "studio_url": "https://studio.youtube.com/channel/UCqRAAVd5XreeoRw2bY4IF6g"}}, "open_gaps": [{"id": "GAP-01", "channel": "WORLD ANATOMY 日本", "issue": "YPP条件「公開長尺4,000時間」用の16:9横動画がまだ0本（ショートだけでは90日1,000万回が必要で遠回り）", "action": "新方針デモOK後すぐ、冬の横動画『42℃風呂ヒートショック』等から週2〜3本体制を開始し、ショート関連リンクで横へ直送"}, {"id": "GAP-02", "channel": "WORLD ANATOMY Global", "issue": "英語チャンネル初動5本が0再生のまま停滞", "action": "新規クレジットを使わず、日本版13,000再生ヒット2本（飛行機の窓・活火山）をネイティブ英語フックで再編し朝9時（米国19時）に投下"}, {"id": "GAP-03", "channel": "Mrボディハック", "issue": "12/21・23・25日の実写3本が口パク未昇格＆家族アニメ第1話が公開承認待ち", "action": "12/21〜25は12/07朝07:05に自動口パク昇格。家族第1話は本ページの試写リストからOK確認次第すぐ公開へ"}], "learning_log": [{"id": "L01", "category": "口パク・表情", "before_issue": "後付け口パクで顔・顎が崩れる／0クレジット動画では口が声に合わない", "improvement": "後付け口パクを永久廃止し、付属残クレジットのOmni 1.2 Flashで日本語ネイティブ口パク生成→100%順再生同期＋ラスト閉じ口笑顔余韻へ統一", "auto_gate": "forward_only_omni_adr_frames()＋完成動画の頭〜末尾実視聴", "status": "定着済", "updated": "2026-12-05"}, {"id": "L02", "category": "発音・ラスト音切れ", "before_issue": "裸ひらがなで「綱引き→すなひき」「緩みません→いるみません」誤読／ラスト3文を途中ハサミ切りして「もう一度。」が切れた", "improvement": "誤読危険語を漢字固定辞書へ登録、ラストは同一話者で2文ネイティブ収録＋0.65秒呼吸＋1.25秒余韻へ刷新（0.14s過激詰め禁止）", "auto_gate": "audio_pronunciation_gate.py＋末尾急断チェック＋全カット個別実聴", "status": "定着済", "updated": "2026-12-05"}, {"id": "L03", "category": "言い回し・伝わり方", "before_issue": "「ここ・そこ・反対側」など前提の要る言葉や専門用語で視聴者が0.5秒迷う／伏せ字釣り（18再生）や抽象ケア（9再生）で離脱", "improvement": "耳だけで0.1秒で部位が浮かぶ具体部位名（お腹側・腕の前側の力こぶ・胸の前側）＋「緊張と脱力」の2語へ全媒体統一", "auto_gate": "指示語・医療広告GL語・抽象表現の事前自動ブロック", "status": "定着済", "updated": "2026-12-05"}, {"id": "L04", "category": "音響・不要効果音", "before_issue": "AI生成の謎雑音や不要なキラーン音・爆発音乱発が声に被っていた", "improvement": "ボディハックは元音声を完全削除し物理動作音（ガラスノック等）のみ発話0.15秒前で消音／WORLD ANATOMYは着弾フレーム0ms一致の極太SEへ統一", "auto_gate": "元音声剥離チェック＋完成版フル実聴監査", "status": "定着済", "updated": "2026-12-05"}, {"id": "L05", "category": "解剖動作・映像一致", "before_issue": "セルフケアの手の位置・肘の動きが説明とズレる／クロスフェード残像・逆再生ピンポンが出る", "improvement": "着工前に解剖学・運動力学を検証し、始点・終点キーフレームを固定生成＋100%順再生＋ハードカット（残像0フレーム）へ統一", "auto_gate": "着工前バイオメカニクス監査＋1秒ごと静止画＆手・指ズーム検品", "status": "定着済", "updated": "2026-12-05"}, {"id": "L06", "category": "家族アニメ品質", "before_issue": "複数人同時発話で口パク破綻・キャラ服装ブレ・腕衝突が発生", "improvement": "1カット1話者・8秒以内・キャラ参照シート固定・Omniネイティブ口パク＋確定2名声（母＋Mrボディハック）の順方向ADR同期で1から再設計", "auto_gate": "ガチガチさんち設定バイブル＋全編実視聴合格ゲート", "status": "定着済", "updated": "2026-12-05"}, {"id": "L07", "category": "WORLD ANATOMY演出", "before_issue": "不自然な3D・薄い破壊で既視感が出て0〜189再生に沈む回があった", "improvement": "全カットFlow統一＋導入は100%リアル描写→破壊瞬間だけハリウッド級オーバー演出＋ツッコミ誘発設計（科学事実は100%正確）へ刷新", "auto_gate": "23:10自動PDCA（1,500再生超を勝ち型学習・500未満を自動淘汰）", "status": "定着済", "updated": "2026-12-05"}, {"id": "L08", "category": "安全枠・アカウント保護", "before_issue": "クレジット・安全枠の計画外消費や拡張機能付きChrome誤動作のリスク", "improvement": "1日20カット以内・月25,000cr以内（追加課金0円）・WORLD ANATOMYはX完全隔離・自動Chromeは拡張無効を完全ロック", "auto_gate": "flow_safety_guard.py（12/6h・24/24h）＋チャンネル分離ファイアウォール", "status": "定着済", "updated": "2026-12-06"}], "review_catalog": [{"id": "gg_ep01", "series": "mbh_family", "series_label": "ボディハック｜家族アニメ", "slot": "公開承認待ち（第1話・95秒）", "title": "『ガチガチさんちの1週間』第1話（お母さんの洗濯・肩こり）v2", "summary": "ネイティブアニメ口パク・逆再生ゼロ・腕回し完全一致・確定2名ボイスの作り直し完成版", "url": "https://promisefree-cmyk.github.io/trip/reels/gg-ep01/", "default_state": "review_needed"}, {"id": "mbh_1206", "series": "mbh_shorts", "series_label": "ボディハック｜実写セルフケア", "slot": "12/06 19:00 公開（承認済）", "title": "腰・肩が戻る本当の理由『お腹側』（口パク＆音声修正 v15）", "summary": "冒頭ノック・原因解説・ラストまで自然な日本語口パク同期＋「もう一度。」余韻修正済み", "url": "https://promisefree-cmyk.github.io/trip/reels/ep09-girl/?v=15", "default_state": "approved"}, {"id": "mbh_1207", "series": "mbh_anime", "series_label": "ボディハック｜人体名探偵アニメ", "slot": "12/07 19:00 公開（承認済）", "title": "人体名探偵｜お腹と腰の綱引き＆おへそ押し捻り（全5カット口パク v9）", "summary": "全5カット日本語アニメ口パク＋純ガラスノック＋「綱引き・緩みません・もう一度。」完全修正済み", "url": "https://promisefree-cmyk.github.io/trip/reels/ep09-detective-omni/?v=9", "default_state": "approved"}, {"id": "mbh_1222", "series": "mbh_shorts", "series_label": "ボディハック｜実写セルフケア", "slot": "12/22 19:00 公開（承認済）", "title": "肩・肩甲骨まわりのセルフケア｜腕の前側の力こぶ30秒ケア（v9）", "summary": "承認済みの横向き寝・右ひじ完全屈伸×痛み表情に、自然な口パク＆発音修正を統合済み", "url": "https://promisefree-cmyk.github.io/trip/reels/a1-biceps/?v=9", "default_state": "approved"}, {"id": "mbh_1221", "series": "mbh_shorts", "series_label": "ボディハック｜実写セルフケア", "slot": "12/21 19:00 公開（明朝07:05口パク自動昇格）", "title": "夕方の首肩こり｜原因は『胸の前側』（ラスト修正 v15）", "summary": "発音・ラスト余韻修正済み。12/07朝07:05に付属残クレで口パク版へ自動昇格予定", "url": "https://promisefree-cmyk.github.io/trip/reels/ep10-neck/?v=15", "default_state": "scheduled"}, {"id": "mbh_1223", "series": "mbh_shorts", "series_label": "ボディハック｜実写セルフケア", "slot": "12/23 19:00 公開（明朝07:05口パク自動昇格）", "title": "巻き肩＆浅い呼吸｜原因は『胸の前側』（ラスト修正 v14）", "summary": "発音・ラスト余韻修正済み。12/07朝07:05に付属残クレで口パク版へ自動昇格予定", "url": "https://promisefree-cmyk.github.io/trip/reels/ep11-shoulder/?v=14", "default_state": "scheduled"}, {"id": "mbh_1225", "series": "mbh_shorts", "series_label": "ボディハック｜実写セルフケア", "slot": "12/25 19:00 公開（明朝07:05口パク自動昇格）", "title": "朝の腰ガチガチ｜原因は『お腹と太ももの前』（ラスト修正 v14）", "summary": "発音・ラスト余韻修正済み。12/07朝07:05に付属残クレで口パク版へ自動昇格予定", "url": "https://promisefree-cmyk.github.io/trip/reels/ep12-hip/?v=14", "default_state": "scheduled"}, {"id": "wa_over_demo", "series": "wa_video", "series_label": "WORLD ANATOMY｜新方針デモ", "slot": "方向性確認待ち（8秒・音声ON推奨）", "title": "冬のフロントガラスに熱湯｜リアル薄い霜→オーバー粉砕＆爆音SE", "summary": "100万再生・ツッコミ誘発の新基準デモ。OK後すぐに冬の横動画本編（H05/H06）量産へ", "url": "https://promisefree-cmyk.github.io/trip/wa_over_demo/", "default_state": "review_needed"}, {"id": "wa_wave_a", "series": "wa_video", "series_label": "WORLD ANATOMY｜冬・極限物理Wave A", "slot": "試写確認用（溶岩・低体温）", "title": "活火山溶岩＆雪山低体温 オーバー物理テスト集", "summary": "13,000再生ヒット『活火山』系譜の次弾ビジュアル＆SE検証", "url": "https://promisefree-cmyk.github.io/trip/wa_over_wave_a/", "default_state": "scheduled"}, {"id": "wa_wave_b", "series": "wa_video", "series_label": "WORLD ANATOMY｜冬・身近物理Wave B", "slot": "試写確認用（震え・過熱卵）", "title": "極寒の震え＆電子レンジ過熱爆発 物理テスト集", "summary": "冬の身近な現象×ハリウッド級インパクトの検証クリップ", "url": "https://promisefree-cmyk.github.io/trip/wa_over_wave_b/", "default_state": "scheduled"}, {"id": "brand_storyboard", "series": "mbh_brand", "series_label": "Rooton｜公式ブランド動画", "slot": "絵コンテv5確認待ち（全10シーン）", "title": "Rooton 60秒ブランドムービー 絵コンテv5（AC中目黒表記入り）", "summary": "OK後にPC横型・スマホ縦型の本編60秒を制作", "url": "https://promisefree-cmyk.github.io/trip/brand-pilots/storyboard.html?v=5", "default_state": "review_needed"}], "weekly_calendar": [{"day": "月", "wa_jp": ["19:00 縦ショート（横動画から切出・関連リンク直送｜0cr）", "12:30 TikTok同時展開（0cr）"], "wa_global": ["09:00 英語ショート（JPヒット映像流用｜0cr）"], "mbh": ["19:15 単発ショート【10秒セルフテスト】", "20:00 note図解記事連動"]}, {"day": "火", "wa_jp": ["19:00 縦ショート（独立バズ物理検証・新規）", "12:30 TikTok同時展開（0cr）"], "wa_global": ["09:00 英語ショート（JP流用｜0cr）"], "mbh": ["12:15 単発ショート【常識破壊・綱引き比喩】", "19:00 家族アニメ①【学校・通勤回】＋切出準備"]}, {"day": "水", "wa_jp": ["19:00 横動画①（16:9・5〜8分 本命YPP稼ぎ頭）", "20:30 連動ショート①（横から切出｜0cr）"], "wa_global": ["09:00 英語ショート（JP流用｜0cr）"], "mbh": ["12:15 家族①切出ショート（0cr）", "19:15 単発ショート【人体名探偵・旬トレンド解剖】"]}, {"day": "木", "wa_jp": ["19:00 連動ショート②（水曜横から別角度切出｜0cr）", "12:30 TikTok同時展開（0cr）"], "wa_global": ["09:00 英語横動画①（JP水曜横を英語吹替｜0cr）"], "mbh": ["12:15 単発ショート【部位別10秒押さえ脱力】", "19:00 家族アニメ②【茶の間・家事回】"]}, {"day": "金", "wa_jp": ["19:00 縦ショート（独立バズ・季節物理検証）", "12:30 TikTok同時展開（0cr）"], "wa_global": ["09:00 英語ショート（JP流用｜0cr）"], "mbh": ["12:15 家族②切出ショート（0cr）", "19:15 単発ショート【金曜夜・快眠/食いしばり】"]}, {"day": "土", "wa_jp": ["19:00 横動画②（16:9・5〜8分 週末ゴールデン）", "20:30 連動ショート③（横から切出｜0cr）"], "wa_global": ["09:00 英語ショート（JP流用｜0cr）"], "mbh": ["09:00 家族アニメSP③【気象×季節・HP/note 3毛作】", "19:15 家族SP凝縮ケアショート（0cr・保存特化）"]}, {"day": "日", "wa_jp": ["19:00 連動ショート④（土曜横から別角度切出｜0cr）", "23:10 週次PDCA自動集計＆勝ち型学習"], "wa_global": ["09:00 英語横動画②（JP土曜横を英語吹替｜0cr）"], "mbh": ["19:15 単発ショート【視聴者お悩みQ&A】", "22:30 週次PDCA＆予約導線チェック"]}], "seasonal_radar": {"window": "2026年12月中旬 〜 2027年1月下旬（SNS拡散の2〜4週先取り）", "mbh": [{"theme": "寒波×低気圧の首すくみ・重だるさ", "format": "家族SP＋鎖骨下10秒テスト", "hook": "寒い日に肩をすくめるほど呼吸が浅くなる本当の理由"}, {"theme": "年末大掃除・重い荷物・雪かきの腰ピキッ", "format": "人体名探偵＋お腹側ケア", "hook": "腰を伸ばしてもすぐ戻る大掃除腰、原因はお腹と前もも"}, {"theme": "忘年会・暴飲暴食・こたつ丸まり姿勢", "format": "家族アニメ②＋単発ショート", "hook": "こたつで丸まった翌朝ガチガチになる『お腹の綱引き』"}, {"theme": "箱根駅伝＆冬スポーツの人体解剖", "format": "人体名探偵（旬トレンド枠）", "hook": "トップランナーが上り坂で腰を痛めない股関節の秘密"}, {"theme": "寒さの無意識食いしばり・朝のあご重さ", "format": "体内透視＋耳の上10秒ケア", "hook": "朝あごがだるい人がやりがちなNG習慣と耳の上ケア"}], "wa": [{"theme": "42℃の冬の風呂・60秒ヒートショック（H05）", "format": "16:9横動画＋切出ショート3本", "hook": "寒い脱衣所から42℃の湯船で血管に起きる交通事故3倍の罠"}, {"theme": "車のフロントガラス熱湯・瞬間爆散", "format": "16:9横動画＋ツッコミショート", "hook": "朝の霜に熱湯をかけた3秒後にガラスが粉砕する熱膨張物理"}, {"theme": "冬のドアノブ3万ボルト静電気", "format": "16:9横動画＋切出ショート", "hook": "雷と同じ3万ボルトが指に落ちても人間が即死しない物理"}, {"theme": "過冷却水の瞬間凍結＆雪崩の衝撃圧", "format": "独立バズショート（JP＋Global）", "hook": "振った瞬間に水が一瞬で氷の塊に変わる過冷却の正体"}, {"theme": "冬飛行機の翼の着氷と乱気流（13,000v派生）", "format": "16:9横動画＋Global英語展開", "hook": "高度1万mで翼が凍ると飛行機に何が起きるのか？"}]}, "upcoming_queue": [{"date": "2026-12-06", "time": "19:00", "title": "腰や肩をもんでも戻る原因は『お腹側』｜呼吸だけでは緩まない筋膜×神経の二刀流", "platforms": ["instagram", "tiktok", "x", "threads", "youtube"], "is_video": true, "status": "pending"}, {"date": "2026-12-07", "time": "12:15", "title": "【昼Threads単発】お腹と腰の綱引き1秒チェック", "platforms": ["threads"], "is_video": false, "status": "pending"}, {"date": "2026-12-07", "time": "19:00", "title": "【人体名探偵】腰や肩が戻る原因は『お腹側』｜呼吸だけでは緩まない筋膜×神経の二刀流", "platforms": ["instagram", "tiktok", "x", "threads", "youtube"], "is_video": true, "status": "pending"}, {"date": "2026-12-08", "time": "12:15", "title": "【昼Threads単発】朝起きた時の横向き寝チェック", "platforms": ["threads"], "is_video": false, "status": "pending"}, {"date": "2026-12-08", "time": "19:00", "title": "【動く解剖図解】横向き寝で朝起きた瞬間から首と肩が重い本当の理由｜低い枕と胸の巻き込み", "platforms": ["instagram", "tiktok", "x", "threads", "youtube"], "is_video": true, "status": "pending"}, {"date": "2026-12-09", "time": "12:15", "title": "【昼Threads単発】スマホ見下ろしあご下チェック", "platforms": ["threads"], "is_video": false, "status": "pending"}, {"date": "2026-12-09", "time": "19:00", "title": "【動く解剖図解】スマホを見下ろし続けると首のうしろばかりガチガチになる本当の理由", "platforms": ["instagram", "tiktok", "x", "threads", "youtube"], "is_video": true, "status": "pending"}, {"date": "2026-12-10", "time": "12:15", "title": "【昼Threads単発】PCマウス操作の前腕チェック", "platforms": ["threads"], "is_video": false, "status": "pending"}, {"date": "2026-12-10", "time": "19:00", "title": "【動く解剖図解】PC・マウス作業で背中や首うしろがバキバキになる本当の理由", "platforms": ["instagram", "tiktok", "x", "threads", "youtube"], "is_video": true, "status": "pending"}, {"date": "2026-12-11", "time": "12:15", "title": "【昼Threads単発】ダイニングのテレビ向きチェック", "platforms": ["threads"], "is_video": false, "status": "pending"}, {"date": "2026-12-11", "time": "19:00", "title": "【動く解剖図解】なぜか毎回同じ側の肩ばかり凝る原因｜ダイニングのテレビの向き", "platforms": ["instagram", "tiktok", "x", "threads", "youtube"], "is_video": true, "status": "pending"}, {"date": "2026-12-12", "time": "12:15", "title": "【昼Threads単発】週末ドライブ前の右脚チェック", "platforms": ["threads"], "is_video": false, "status": "pending"}, {"date": "2026-12-12", "time": "19:00", "title": "【動く解剖図解】長距離ドライブ後に腰と首が伸びにくくなる本当の理由｜右足ペダル固定", "platforms": ["instagram", "tiktok", "x", "threads", "youtube"], "is_video": true, "status": "pending"}, {"date": "2026-12-13", "time": "12:15", "title": "【昼Threads単発】日曜ソファの仙骨座りチェック", "platforms": ["threads"], "is_video": false, "status": "pending"}]};
+    const STORAGE_KEY = 'rayleigh_master_review_state_v1';
+
+    function loadSaved() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); }
+      catch (e) { return {}; }
+    }
+    function saveState(st) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(st)); } catch (e) {}
+    }
+
+    // Tab switching
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('.panel');
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        const target = 'panel-' + btn.dataset.tab;
+        panels.forEach(p => { p.hidden = (p.id !== target); });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    // Review cards rendering
+    let currentFilter = 'all';
+    const reviewGrid = document.getElementById('review-grid');
+    const reviewCounter = document.getElementById('review-counter');
+
+    function getItemState(item, saved) {
+      return (saved[item.id] && saved[item.id].state) ? saved[item.id].state : item.default_state;
+    }
+
+    function renderReviews() {
+      const saved = loadSaved();
+      let waitCount = 0;
+      let okCount = 0;
+      BOARD.review_catalog.forEach(item => {
+        const st = getItemState(item, saved);
+        if (st === 'review_needed' || st === 'fix_requested') waitCount++;
+        if (st === 'approved') okCount++;
+      });
+      reviewCounter.textContent = `承認済 ${okCount}件 / 要確認 ${waitCount}件`;
+
+      const filtered = BOARD.review_catalog.filter(item => {
+        const st = getItemState(item, saved);
+        if (currentFilter === 'all') return true;
+        if (currentFilter === 'review_needed') return st === 'review_needed' || st === 'fix_requested';
+        if (currentFilter === 'mbh_shorts') return item.series === 'mbh_shorts' || item.series === 'mbh_anime' || item.series === 'mbh_brand';
+        return item.series === currentFilter;
+      });
+
+      reviewGrid.innerHTML = '';
+      filtered.forEach(item => {
+        const st = getItemState(item, saved);
+        const noteVal = (saved[item.id] && saved[item.id].note) ? saved[item.id].note : '';
+        const card = document.createElement('article');
+        const stClass = st === 'approved' ? 'state-ok' : (st === 'fix_requested' ? 'state-fix' : 'state-wait');
+        const badgeText = st === 'approved' ? '確認OK' : (st === 'fix_requested' ? '修正メモあり' : (st === 'scheduled' ? '自動反映待ち' : '確認待ち'));
+        const badgeClass = st === 'approved' ? 'pill-ok' : (st === 'fix_requested' ? 'pill-warn' : 'pill-gold');
+        card.className = 'rev-card ' + stClass;
+        card.innerHTML = `
+          <div class="rev-head">
+            <span class="pill pill-soft">${item.series_label}</span>
+            <span class="pill ${badgeClass}">${badgeText}</span>
+          </div>
+          <div class="rev-title">${item.title}</div>
+          <div class="rev-desc">${item.slot} — ${item.summary}</div>
+          <div class="rev-actions">
+            <a class="btn-link" href="${item.url}" target="_blank" rel="noopener">試写室を開く</a>
+            <button type="button" class="btn-state ${st === 'approved' ? 'is-ok' : ''}" data-id="${item.id}" data-act="approved">確認OK</button>
+            <button type="button" class="btn-state ${st === 'fix_requested' ? 'is-fix' : ''}" data-id="${item.id}" data-act="fix_requested">修正あり</button>
+          </div>
+          <input class="rev-note" type="text" placeholder="修正メモ（例：冒頭をもう少しテンポよく）" value="${noteVal.replace(/"/g, '&quot;')}" data-note-id="${item.id}">
+        `;
+        reviewGrid.appendChild(card);
+      });
+
+      reviewGrid.querySelectorAll('.btn-state').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const s = loadSaved();
+          const id = btn.dataset.id;
+          s[id] = s[id] || {};
+          s[id].state = btn.dataset.act;
+          saveState(s);
+          renderReviews();
+        });
+      });
+      reviewGrid.querySelectorAll('.rev-note').forEach(inp => {
+        inp.addEventListener('input', () => {
+          const s = loadSaved();
+          const id = inp.dataset.noteId;
+          s[id] = s[id] || {};
+          s[id].note = inp.value;
+          if (inp.value.trim() && s[id].state !== 'approved') s[id].state = 'fix_requested';
+          saveState(s);
+        });
+      });
+    }
+
+    document.querySelectorAll('.flt-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.flt-btn').forEach(b => b.classList.remove('is-on'));
+        btn.classList.add('is-on');
+        currentFilter = btn.dataset.filter;
+        renderReviews();
+      });
+    });
+
+    document.getElementById('copy-feedback-btn').addEventListener('click', async () => {
+      const saved = loadSaved();
+      const lines = ['【レイリー統合マスター確認メモ】'];
+      BOARD.review_catalog.forEach(item => {
+        const st = getItemState(item, saved);
+        const note = (saved[item.id] && saved[item.id].note) ? saved[item.id].note.trim() : '';
+        if (st === 'approved' || st === 'fix_requested' || note) {
+          const tag = st === 'approved' ? 'OK' : (st === 'fix_requested' ? '修正' : '確認中');
+          lines.push(`・[${tag}] ${item.title}${note ? ' → ' + note : ''}`);
+        }
+      });
+      const text = lines.join('\n');
+      try {
+        await navigator.clipboard.writeText(text);
+        const b = document.getElementById('copy-feedback-btn');
+        b.textContent = 'コピーしました！チャットへ貼り付けOK';
+        setTimeout(() => { b.textContent = '確認結果をまとめてコピー'; }, 2600);
+      } catch (e) {
+        alert(text);
+      }
+    });
+
+    renderReviews();
+  </script>
+</body>
+</html>
