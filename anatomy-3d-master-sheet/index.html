@@ -5,17 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#0C1411" />
-  <title>Rooton 3D 図鑑｜全身マスターデザイン確認</title>
+  <title>Rooton 3D 図鑑｜パーツ別高精細＆動きプレビュー・進行設計</title>
   <style>
     :root {
       --bg: #0C1411;
       --surface: #131F1A;
       --surface-2: #1A2A23;
       --ink: #F4EFE6;
-      --ink-soft: #B9B2A5;
+      --ink-soft: #BEB7AA;
       --gold: #E2BE70;
-      --gold-soft: rgba(226, 190, 112, 0.22);
-      --border: rgba(244, 239, 230, 0.12);
+      --gold-dim: rgba(226, 190, 112, 0.24);
+      --gold-bg: rgba(226, 190, 112, 0.09);
+      --border: rgba(244, 239, 230, 0.13);
+      --green-badge: #1D3A2D;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
@@ -28,7 +30,7 @@
     .wrap {
       max-width: 980px;
       margin: 0 auto;
-      padding: 20px 16px 56px;
+      padding: 20px 16px 64px;
     }
     .top {
       text-align: center;
@@ -39,31 +41,33 @@
       font-size: 11px;
       letter-spacing: 0.14em;
       color: var(--gold);
-      border: 1px solid var(--gold-soft);
-      background: rgba(226, 190, 112, 0.08);
-      padding: 4px 12px;
+      border: 1px solid var(--gold-dim);
+      background: var(--gold-bg);
+      padding: 5px 13px;
       border-radius: 999px;
       margin-bottom: 10px;
     }
     h1 {
       font-family: "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
-      font-size: clamp(22px, 5.4vw, 32px);
+      font-size: clamp(21px, 5.2vw, 31px);
       font-weight: 500;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
+      line-height: 1.35;
       margin-bottom: 8px;
     }
     .lead {
       font-size: 13.5px;
-      line-height: 1.7;
+      line-height: 1.72;
       color: var(--ink-soft);
-      max-width: 560px;
+      max-width: 600px;
       margin: 0 auto;
     }
+
     .legend {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 8px;
+      gap: 7px;
       margin: 16px 0 20px;
     }
     .chip {
@@ -77,34 +81,48 @@
       padding: 6px 12px;
       border-radius: 999px;
     }
-    .dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      flex-shrink: 0;
+    .dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+    .dot-fold { background: #F1E8DC; box-shadow: 0 0 6px rgba(241,232,220,0.55); }
+    .dot-stretch { background: #6FA2CC; box-shadow: 0 0 6px rgba(111,162,204,0.55); }
+    .dot-gold { background: #E6C578; box-shadow: 0 0 8px rgba(230,197,120,0.75); }
+
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 26px 0 12px;
     }
-    .dot-fold { background: #F1E8DC; box-shadow: 0 0 6px rgba(241, 232, 220, 0.55); }
-    .dot-stretch { background: #6FA2CC; box-shadow: 0 0 6px rgba(111, 162, 204, 0.55); }
-    .dot-gold { background: #E6C578; box-shadow: 0 0 8px rgba(230, 197, 120, 0.75); }
+    .sec-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--gold);
+    }
+    .sec-sub {
+      font-size: 11.5px;
+      color: var(--ink-soft);
+    }
 
     .tabs {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 6px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .tab {
       appearance: none;
+      min-height: 44px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--ink-soft);
       font-size: 11.5px;
       font-weight: 600;
-      padding: 9px 4px;
+      padding: 8px 4px;
       border-radius: 12px;
       white-space: nowrap;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
     }
     .tab.is-active {
       color: #101A16;
@@ -117,7 +135,7 @@
       border: 1px solid var(--border);
       border-radius: 20px;
       overflow: hidden;
-      margin-bottom: 22px;
+      margin-bottom: 16px;
     }
     .stage-img-wrap {
       position: relative;
@@ -127,107 +145,208 @@
       align-items: center;
       cursor: zoom-in;
     }
-    .stage-img-wrap.is-light {
-      background: #F4EFE7;
-    }
+    .stage-img-wrap.is-light { background: #F4EFE7; }
     .stage-img-wrap img {
       display: block;
       width: 100%;
-      max-height: 76vh;
+      max-height: 75vh;
       object-fit: contain;
     }
     .zoom-hint {
       position: absolute;
       right: 12px;
       bottom: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       font-size: 11px;
       color: #F4EFE6;
-      background: rgba(12, 20, 17, 0.76);
-      border: 1px solid rgba(244, 239, 230, 0.22);
-      padding: 5px 10px;
+      background: rgba(12, 20, 17, 0.80);
+      border: 1px solid rgba(244, 239, 230, 0.24);
+      padding: 5px 11px;
       border-radius: 999px;
       backdrop-filter: blur(8px);
     }
-    .stage-meta {
-      padding: 14px 16px 16px;
-    }
+    .stage-meta { padding: 15px 16px 17px; }
     .stage-meta h2 {
       font-size: 16px;
       font-weight: 600;
-      margin-bottom: 4px;
+      margin-bottom: 5px;
       color: var(--ink);
     }
     .stage-meta p {
       font-size: 13px;
-      line-height: 1.65;
+      line-height: 1.68;
       color: var(--ink-soft);
     }
 
-    .grid-title {
-      font-size: 13px;
-      letter-spacing: 0.08em;
-      color: var(--gold);
-      margin-bottom: 10px;
-    }
     .grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 10px;
-      margin-bottom: 24px;
+      margin-bottom: 10px;
     }
     @media (min-width: 720px) {
       .grid { grid-template-columns: repeat(4, 1fr); gap: 14px; }
     }
     .thumb {
+      appearance: none;
+      text-align: left;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
       overflow: hidden;
       cursor: pointer;
-      transition: transform 0.18s ease, border-color 0.18s ease;
+      transition: border-color 0.16s ease, opacity 0.16s ease;
     }
-    .thumb:hover, .thumb.is-active {
-      border-color: var(--gold);
-      transform: translateY(-2px);
-    }
+    .thumb.is-active { border-color: var(--gold); }
     .thumb img {
       display: block;
       width: 100%;
-      aspect-ratio: 9 / 16;
+      aspect-ratio: 9 / 14;
       object-fit: cover;
+      background: #0A110E;
+    }
+    .thumb.is-wide img {
+      aspect-ratio: 9 / 14;
+      object-fit: contain;
     }
     .thumb-cap {
-      padding: 8px 10px;
-      font-size: 12px;
+      padding: 9px 8px;
+      font-size: 11.5px;
       font-weight: 600;
       color: var(--ink);
       text-align: center;
+      white-space: nowrap;
     }
 
-    .check-box {
+    /* Law's 6-Step Roadmap & Pro Architecture Cards */
+    .panel {
       background: var(--surface);
-      border: 1px solid var(--gold-soft);
-      border-radius: 16px;
-      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 16px;
+      margin-top: 14px;
     }
-    .check-box h3 {
-      font-size: 14px;
+    .panel.is-gold { border-color: var(--gold-dim); }
+    .panel-kicker {
+      font-size: 11px;
+      letter-spacing: 0.1em;
       color: var(--gold);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
-    .check-box ul {
-      list-style: none;
-      display: grid;
-      gap: 6px;
+    .panel h3 {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 10px;
+      line-height: 1.45;
+    }
+    .panel-lead {
       font-size: 13px;
-      line-height: 1.6;
+      line-height: 1.7;
+      color: var(--ink-soft);
+      margin-bottom: 14px;
+    }
+    .step-list {
+      display: grid;
+      gap: 10px;
+    }
+    .step-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px 13px;
+    }
+    .step-item.is-now {
+      border-color: var(--gold);
+      background: rgba(226, 190, 112, 0.08);
+    }
+    .step-item.is-key {
+      border-color: rgba(111, 162, 204, 0.45);
+    }
+    .step-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 5px;
+      flex-wrap: wrap;
+    }
+    .step-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: #101A16;
+      background: var(--gold);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .step-badge {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--gold);
+      background: var(--green-badge);
+      border: 1px solid var(--gold-dim);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .step-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .step-desc {
+      font-size: 12.5px;
+      line-height: 1.65;
       color: var(--ink-soft);
     }
-    .check-box li::before {
-      content: "✓ ";
-      color: var(--gold);
-      font-weight: 700;
+
+    .pro-grid {
+      display: grid;
+      gap: 10px;
     }
+    @media (min-width: 700px) {
+      .pro-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .pro-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 13px;
+    }
+    .pro-card h4 {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 6px;
+      line-height: 1.45;
+    }
+    .pro-card p {
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: var(--ink-soft);
+    }
+
+    .archive-toggle {
+      margin-top: 26px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .archive-toggle summary {
+      list-style: none;
+      padding: 14px 16px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 48px;
+    }
+    .archive-toggle summary::-webkit-details-marker { display: none; }
+    .archive-body { padding: 0 14px 14px; }
 
     .modal {
       position: fixed;
@@ -243,18 +362,19 @@
     .modal.is-open { display: flex; }
     .modal img {
       max-width: 100%;
-      max-height: 88vh;
+      max-height: 86vh;
       object-fit: contain;
       border-radius: 10px;
     }
     .modal-close {
       margin-top: 12px;
       appearance: none;
+      min-height: 44px;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--ink);
       font-size: 13px;
-      padding: 8px 20px;
+      padding: 8px 24px;
       border-radius: 999px;
       cursor: pointer;
     }
@@ -263,46 +383,108 @@
 <body>
   <main class="wrap">
     <header class="top">
-      <div class="kicker">FULL-BODY MASTER DESIGN</div>
-      <h1>全身マスターデザイン確認</h1>
-      <p class="lead">パーツごとの3D作り直し前に、参考画像と同じ質感で仕上げた全身の色味・筋肉の繊維・骨格・ゴールデンラインをご確認ください。</p>
+      <div class="kicker">LAW COMMAND · PART-BY-PART MASTER</div>
+      <h1>パーツ別高精細・引きつれ動き確認</h1>
+      <p class="lead">承認いただいた全身マスターを基準に、5パーツ分割で作り込んだ時の「筋膜の繋がり」「引きつれる動き」「ゴールデンライン」の完成イメージと、安っぽさを根絶する段階確認プランです。</p>
     </header>
 
     <div class="legend" aria-label="表現の見方">
-      <span class="chip"><span class="dot dot-fold"></span>縮む側（筋膜の細かなシワと重なり）</span>
+      <span class="chip"><span class="dot dot-fold"></span>縮む側（細かなシワと重なり）</span>
       <span class="chip"><span class="dot dot-stretch"></span>伸びる側（青み＋自然な伸び）</span>
       <span class="chip"><span class="dot dot-gold"></span>ゴールデンライン（一番固まりやすい線）</span>
     </div>
 
+    <div class="sec-head">
+      <div class="sec-title">パーツ別アップ＆動きの3段階（NEW）</div>
+      <div class="sec-sub">タップで全画面拡大</div>
+    </div>
+
     <div class="tabs" role="tablist">
-      <button type="button" class="tab is-active" data-idx="0">正面・濃色</button>
-      <button type="button" class="tab" data-idx="1">真横・動き</button>
-      <button type="button" class="tab" data-idx="2">後ろ・伸び</button>
-      <button type="button" class="tab" data-idx="3">正面・通常</button>
+      <button type="button" class="tab is-active" data-idx="0">首・胸・肩</button>
+      <button type="button" class="tab" data-idx="1">体幹・骨盤</button>
+      <button type="button" class="tab" data-idx="2">脚・足裏</button>
+      <button type="button" class="tab" data-idx="3">動き3段階</button>
     </div>
 
     <section class="stage-card">
       <div class="stage-img-wrap" id="stage-wrap">
-        <img id="stage-img" src="./img/01_front_dark.jpg?v=20261206m2" alt="全身マスター 正面 濃色版" />
-        <span class="zoom-hint">タップで拡大</span>
+        <img id="stage-img" src="./img/05_part_neck_chest.jpg?v=20261206p1" alt="パーツ別高精細 首・胸・肩の引きつれ" />
+        <span class="zoom-hint">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+          タップで拡大
+        </span>
       </div>
       <div class="stage-meta">
-        <h2 id="stage-title">1. 正面 3/4（濃色ダーク版）</h2>
-        <p id="stage-desc">参考画像と同じ深みのある彫刻調の筋肉質感と美しい頭蓋骨を全身へ展開。胸・首前・股関節の縮むシワと重なり、一番固まりやすい金色のゴールデンラインを全体で確認できます。</p>
+        <h2 id="stage-title">1. 頭・首・鎖骨・胸・肩（引きつれアップ）</h2>
+        <p id="stage-desc">頭蓋骨と鎖骨は硬い骨のまま歪まず、胸から肩前へ筋膜の細かなシワが斜めに寄りながら首・肩を前へ引っぱり込みます。後ろ首は青くすっと伸び、一番固まりやすい場所を金色のゴールデンラインが繋ぎます。</p>
       </div>
     </section>
 
-    <div class="grid-title">全4カット一覧（タップで切替）</div>
-    <section class="grid" id="thumb-grid"></section>
+    <section class="grid" id="part-grid"></section>
 
-    <section class="check-box">
-      <h3>この全身マスターで問題なければ次へ進みます</h3>
-      <ul>
-        <li>筋肉の色味・繊維の細かさ・ツヤの落ち着き（白い筋の違和感ゼロ）</li>
-        <li>頭蓋骨と全身の骨格バランス（姿勢を動かしても骨が歪まない設計）</li>
-        <li>縮むシワ × 自然な伸び × 一番固まりやすい「ゴールデンライン」の見やすさ</li>
-      </ul>
+    <!-- Law's 6-Step Confirmation Roadmap -->
+    <section class="panel is-gold">
+      <div class="panel-kicker">ROADMAP · ステップ別確認ゲート</div>
+      <h3>ロー指揮：安っぽく見せず、手戻りゼロで進める全6ステップ</h3>
+      <p class="panel-lead">全身を一気に作って最後に実機で見ると、重くなったり質感が落ちてやり直しになります。まず「1パーツ目だけスマホ実機で合格」させてから残りへ広げるプロ手順で進めます（公式HPの本番は完成まで完全ロック維持）。</p>
+      <div class="step-list">
+        <div class="step-item is-now">
+          <div class="step-top"><span class="step-num">STEP 1</span><span class="step-badge">今回ご確認</span><span class="step-name">パーツ別アップ＆動き3段階イメージ確定</span></div>
+          <p class="step-desc">上の4枚で「拡大した筋肉の細かさ」「シワと伸びの対比」「ゴールデンラインの品格」にOKをいただきます。</p>
+        </div>
+        <div class="step-item is-key">
+          <div class="step-top"><span class="step-num">STEP 2</span><span class="step-badge">最重要ゲート</span><span class="step-name">1パーツ目（頭・首・胸・肩）だけスマホ実機3Dで合格</span></div>
+          <p class="step-desc">いきなり全身へ進まず、まず1パーツ目だけを実機3D化。静止画と変わらない質感・頭蓋骨の歪みゼロ・スマホ60fpsの軽さを実確認し、勝ち型を確定します。</p>
+        </div>
+        <div class="step-item">
+          <div class="step-top"><span class="step-num">STEP 3</span><span class="step-name">引きつれ動き・呼吸ゆらぎ・継ぎ目ゼロ確認</span></div>
+          <p class="step-desc">バーを動かした時の「シワの寄り方」「後ろ側の自然な伸び」「金色ラインの伝わり方」「パーツ境目の隙間ゼロ」を実機で確認します。</p>
+        </div>
+        <div class="step-item">
+          <div class="step-top"><span class="step-num">STEP 4</span><span class="step-name">全5パーツ合体＆軽量・滑らか動作チェック</span></div>
+          <p class="step-desc">頭・首胸肩・腕・体幹骨盤・脚足裏をすべて合体。全体でも10MB未満の軽量設計で、初回2秒以内に開きスマホでも滑らかに動くかを確認します。</p>
+        </div>
+        <div class="step-item">
+          <div class="step-top"><span class="step-num">STEP 5</span><span class="step-name">操作UI・通常/濃色切替・予約導線の仕上げ</span></div>
+          <p class="step-desc">身体に文字やボタンが一切被らない配置、公式HPに馴染む通常背景⇄濃色の1タップ切替、相談・予約への自然な導線を確認します。</p>
+        </div>
+        <div class="step-item">
+          <div class="step-top"><span class="step-num">STEP 6</span><span class="step-name">最終OK後のみ公式HPへ本番切替</span></div>
+          <p class="step-desc">試写ページで最終承認をいただいて初めてロックを解除し、公式HPの3Dアナトミーを新バージョンへ切り替えます。</p>
+        </div>
+      </div>
     </section>
+
+    <!-- Pro App Designer Extra Checkpoints -->
+    <section class="panel">
+      <div class="panel-kicker">PRO APP DESIGN · 先読み確認ポイント3点</div>
+      <h3>画質と軽さ・使いやすさをプロ水準に引き上げる追加設計</h3>
+      <div class="pro-grid">
+        <div class="pro-card">
+          <h4>1. 部位タップで自動ズーム＆一瞬で開く表示</h4>
+          <p>「首・肩」「腰・骨盤」「足裏」を1タップするだけで、引きつれが一番見やすい角度へ滑らかに拡大。開いた瞬間は軽量画を表示し裏で3Dへ切替えるため、待ち時間ゼロです。</p>
+        </div>
+        <div class="pro-card">
+          <h4>2. 呼吸のゆらぎ＆悩み別ワンタップ再現</h4>
+          <p>静止時もわずかな呼吸のゆらぎで彫刻に生命感を与えつつ、「スマホ首・反り腰・脚の張り」など自分の悩みを1タップで再現して3秒で納得できる動きに整えます。</p>
+        </div>
+        <div class="pro-card">
+          <h4>3. 5パーツ高密度化×軽量10MB未満の両立</h4>
+          <p>全身を1枚に詰め込まず5パーツへ分けて彫り込み情報を焼き込むことで、拡大しても一切ボケない美術館品質のまま、スマホで軽く動く容量へ収めます。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Approved Full-Body Archive -->
+    <details class="archive-toggle">
+      <summary>
+        <span>承認済み・全身マスター（4カット）を見返す</span>
+        <span style="color:var(--gold);font-size:12px;">開く</span>
+      </summary>
+      <div class="archive-body">
+        <div class="grid" id="full-grid"></div>
+      </div>
+    </details>
   </main>
 
   <div class="modal" id="modal" role="dialog" aria-modal="true">
@@ -311,73 +493,91 @@
   </div>
 
   <script>
-    const PLATES = [
+    const PART_PLATES = [
       {
-        src: './img/01_front_dark.jpg?v=20261206m2',
-        short: '正面（濃色）',
-        title: '1. 正面 3/4（濃色ダーク版）',
-        desc: '参考画像と同じ深みのある彫刻調の筋肉質感と美しい頭蓋骨を全身へ展開。胸・首前・股関節の縮むシワと重なり、一番固まりやすい金色のゴールデンラインを全体で確認できます。',
-        light: false,
+        src: './img/05_part_neck_chest.jpg?v=20261206p1',
+        short: '首・胸・肩',
+        title: '1. 頭・首・鎖骨・胸・肩（引きつれアップ）',
+        desc: '頭蓋骨と鎖骨は硬い骨のまま歪まず、胸から肩前へ筋膜の細かなシワが斜めに寄りながら首・肩を前へ引っぱり込みます。後ろ首は青くすっと伸び、一番固まりやすい場所を金色のゴールデンラインが繋ぎます。',
+        wide: false,
       },
       {
-        src: './img/02_side_action_dark.jpg?v=20261206m2',
-        short: '真横（動き）',
-        title: '2. 真横アクション（縮むシワ × 伸びる筋肉 × ゴールデンライン）',
-        desc: '頭蓋骨の形は一切歪ませずそのまま前へずれた横姿。前側の縮んで重なるシワと、後ろ側のすっと伸びる筋肉・筋膜、さらに一番負荷が集まるゴールデンラインを1枚で対比できます。',
-        light: false,
+        src: './img/06_part_core_pelvis.jpg?v=20261206p1',
+        short: '体幹・骨盤',
+        title: '2. 胸郭・お腹・体幹・骨盤（連動ブリッジ）',
+        desc: '胸の縮みがお腹・脇腹を伝って骨盤と股関節の付け根へ斜めに引きつれる様子を高精細に表現。背中側の自然な伸びと対比させ、座り姿勢や猫背で固まりやすい体幹ゴールデンラインを可視化します。',
+        wide: false,
       },
       {
-        src: './img/03_back_dark.jpg?v=20261206m2',
-        short: '後ろ（伸び）',
-        title: '3. 背面 3/4（伸びる筋肉と背面ゴールデンライン）',
-        desc: '後頭部から首の後ろ・背中・もも裏・ふくらはぎ・アキレス腱まで、自然に引き伸ばされた筋肉と薄い筋膜の張り、そして一番張りやすい背面のゴールデンラインを確認できます。',
-        light: false,
+        src: './img/07_part_legs_foot.jpg?v=20261206p1',
+        short: '脚・足裏',
+        title: '3. 骨盤・太もも・膝・ふくらはぎ・足裏（全身連結）',
+        desc: '股関節と膝まわりに寄る引きつれシワ、もも裏からふくらはぎへ続く青く長い伸び、そしてアキレス腱から足裏まで途切れず繋がるゴールデンラインで、上半身と足元の連動を一目で伝えます。',
+        wide: false,
       },
       {
-        src: './img/04_front_light_hp.jpg?v=20261206m2',
-        short: '正面（通常）',
-        title: '4. 正面 3/4（通常ライト版・公式HP調和確認）',
-        desc: '公式ホームページと同じ温かな生成り背景に置いた通常モード。濃色版と並べて切り替えても筋肉の色味や金色のラインがくっきり美しく映えるバランスを確認できます。',
-        light: true,
+        src: './img/08_motion_3stage.jpg?v=20261206p1',
+        short: '動き3段階',
+        title: '4. 動きの3段階（左:0% 楽な姿勢 → 中:50% 引きつれ開始 → 右:100% 固定）',
+        desc: 'スライダーを動かした時の変化イメージです。頭蓋骨の形は一切歪ませずそのまま前へずれ、前側のシワと後ろ側の自然な伸び、一番固まりやすいゴールデンラインが滑らかに立ち上がります。',
+        wide: true,
       },
+    ];
+
+    const FULL_PLATES = [
+      { src: './img/01_front_dark.jpg?v=20261206p1', short: '全身・正面濃色', title: '全身・正面（濃色）' },
+      { src: './img/02_side_action_dark.jpg?v=20261206p1', short: '全身・真横動き', title: '全身・真横（動き）' },
+      { src: './img/03_back_dark.jpg?v=20261206p1', short: '全身・後ろ伸び', title: '全身・後ろ（伸び）' },
+      { src: './img/04_front_light_hp.jpg?v=20261206p1', short: '全身・正面通常', title: '全身・正面（通常）' },
     ];
 
     const stageWrap = document.getElementById('stage-wrap');
     const stageImg = document.getElementById('stage-img');
     const stageTitle = document.getElementById('stage-title');
     const stageDesc = document.getElementById('stage-desc');
-    const grid = document.getElementById('thumb-grid');
+    const partGrid = document.getElementById('part-grid');
+    const fullGrid = document.getElementById('full-grid');
     const tabs = Array.from(document.querySelectorAll('.tab'));
     const modal = document.getElementById('modal');
     const modalImg = document.getElementById('modal-img');
     let cur = 0;
 
-    PLATES.forEach((p, idx) => {
-      const card = document.createElement('button');
-      card.type = 'button';
-      card.className = 'thumb' + (idx === 0 ? ' is-active' : '');
-      card.innerHTML = `<img src="${p.src}" alt="${p.title}" loading="eager" /><div class="thumb-cap">${p.short}</div>`;
-      card.addEventListener('click', () => select(idx));
-      grid.appendChild(card);
+    PART_PLATES.forEach((p, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'thumb' + (idx === 0 ? ' is-active' : '') + (p.wide ? ' is-wide' : '');
+      btn.innerHTML = `<img src="${p.src}" alt="${p.title}" loading="eager" /><div class="thumb-cap">${p.short}</div>`;
+      btn.addEventListener('click', () => select(idx));
+      partGrid.appendChild(btn);
+    });
+
+    FULL_PLATES.forEach((p) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'thumb';
+      btn.innerHTML = `<img src="${p.src}" alt="${p.title}" loading="lazy" /><div class="thumb-cap">${p.short}</div>`;
+      btn.addEventListener('click', () => openModal(p.src));
+      fullGrid.appendChild(btn);
     });
 
     function select(idx) {
       cur = idx;
-      const p = PLATES[idx];
+      const p = PART_PLATES[idx];
       stageImg.src = p.src;
       stageImg.alt = p.title;
       stageTitle.textContent = p.title;
       stageDesc.textContent = p.desc;
-      stageWrap.classList.toggle('is-light', p.light);
       tabs.forEach((t, i) => t.classList.toggle('is-active', i === idx));
-      Array.from(grid.children).forEach((c, i) => c.classList.toggle('is-active', i === idx));
+      Array.from(partGrid.children).forEach((c, i) => c.classList.toggle('is-active', i === idx));
+    }
+
+    function openModal(src) {
+      modalImg.src = src;
+      modal.classList.add('is-open');
     }
 
     tabs.forEach((t) => t.addEventListener('click', () => select(Number(t.dataset.idx))));
-    stageWrap.addEventListener('click', () => {
-      modalImg.src = PLATES[cur].src;
-      modal.classList.add('is-open');
-    });
+    stageWrap.addEventListener('click', () => openModal(PART_PLATES[cur].src));
     document.getElementById('modal-close').addEventListener('click', () => modal.classList.remove('is-open'));
     modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('is-open'); });
   </script>
