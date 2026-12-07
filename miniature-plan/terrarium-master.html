@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>LIVE TERRARIUM｜自律AI住人の箱庭文明 YouTube高収益×自動化×ファン化 最終設計書</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #FAF8F4;
+      --surface: #FFFFFF;
+      --sand: #F2EDE4;
+      --sand-border: #E3DBD0;
+      --ink: #1E1D1B;
+      --muted: #5C5852;
+      --terracotta: #C85A32;
+      --terracotta-soft: #FAEEEA;
+      --sage: #2B6B57;
+      --sage-soft: #EAF3EF;
+      --amber: #B45309;
+      --amber-soft: #FEF6EA;
+      --danger: #B91C1C;
+      --danger-soft: #FEF2F2;
+      --radius: 12px;
+      --max-w: 920px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 32px 20px 26px;
+      border-bottom: 1px solid var(--sand-border);
+      background: var(--surface);
+    }
+
+    .hero-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--sage);
+      background: var(--sage-soft);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-family: 'Shippori Mincho', serif;
+      font-size: clamp(19px, 4.7vw, 31px);
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    .hero-sub {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 14.5px;
+      max-width: 760px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-action {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-sage {
+      border: 1px solid var(--sage);
+      background: var(--sage);
+      color: #FFFFFF;
+    }
+
+    .btn-sage:hover {
+      background: #235847;
+    }
+
+    .btn-terra {
+      border: 1px solid var(--terracotta);
+      background: var(--terracotta);
+      color: #FFFFFF;
+    }
+
+    .btn-terra:hover {
+      background: #B04A25;
+    }
+
+    .btn-outline {
+      border: 1px solid var(--sand-border);
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    .btn-outline:hover {
+      background: var(--sand);
+    }
+
+    .btn-copy {
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .btn-copy:hover {
+      background: #363430;
+    }
+
+    .btn-action:active {
+      transform: scale(0.98);
+    }
+
+    .copy-feedback {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--sage);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .copy-feedback.is-visible {
+      opacity: 1;
+    }
+
+    /* Sticky Jump Nav */
+    .jump-nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 248, 244, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--sand-border);
+    }
+
+    .jump-nav {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      gap: 6px;
+      padding: 8px 12px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .jump-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .jump-link {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 8px 12px;
+      border: 1px solid var(--sand-border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 8px;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .jump-link:hover {
+      background: var(--sand);
+      color: var(--ink);
+    }
+
+    .jump-link.is-active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+
+    /* Main Container */
+    main {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 28px 20px 80px;
+    }
+
+    section {
+      scroll-margin-top: 68px;
+      margin-bottom: 52px;
+    }
+
+    h2 {
+      font-family: 'Shippori Mincho', serif;
+      font-size: clamp(19px, 3.6vw, 23px);
+      line-height: 1.4;
+      margin: 0 0 16px;
+      padding-bottom: 9px;
+      border-bottom: 1px solid var(--sand-border);
+      color: var(--ink);
+    }
+
+    h3 {
+      font-size: 16.5px;
+      line-height: 1.5;
+      margin: 0 0 8px;
+      color: var(--ink);
+    }
+
+    p {
+      margin: 0 0 14px;
+    }
+
+    ul, ol {
+      margin: 0 0 16px;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 7px;
+    }
+
+    .section-lead {
+      font-size: 14.5px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    /* Cards & Callouts */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 720px) {
+      .summary-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--sand-border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+
+    .card.is-sage {
+      border-color: var(--sage);
+      background: #FAFCFB;
+    }
+
+    .card.is-terra {
+      border-color: var(--terracotta);
+      background: #FFFDFB;
+    }
+
+    .card.is-amber {
+      border-color: #D9B382;
+      background: #FFFDF9;
+    }
+
+    .lead-box {
+      background: var(--surface);
+      border: 1px solid var(--sand-border);
+      border-left: 4px solid var(--terracotta);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 20px;
+    }
+
+    .lead-box.is-sage {
+      border-left-color: var(--sage);
+      background: #FAFCFB;
+    }
+
+    .lead-box.is-danger {
+      border-left-color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .lead-box.is-amber {
+      border-left-color: var(--amber);
+      background: #FFFDF8;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 5px;
+      margin-bottom: 8px;
+    }
+
+    .badge-terra {
+      background: var(--terracotta);
+      color: #FFFFFF;
+    }
+
+    .badge-sage {
+      background: var(--sage-soft);
+      color: var(--sage);
+    }
+
+    .badge-warn {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .badge-danger {
+      background: #FEE2E2;
+      color: var(--danger);
+    }
+
+    .badge-neutral {
+      background: var(--sand);
+      color: var(--muted);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 680px) {
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .three-col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 720px) {
+      .three-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .four-col {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 620px) {
+      .four-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stack-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--sand-border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      margin-bottom: 22px;
+    }
+
+    table {
+      width: 100%;
+      min-width: 680px;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+
+    th, td {
+      padding: 12px 13px;
+      border-bottom: 1px solid var(--sand);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--sand);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 12.5px;
+      white-space: nowrap;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .row-pick td {
+      background: #F6FAF8;
+    }
+
+    .row-terra td {
+      background: #FFF9F6;
+    }
+
+    /* Engine Layer Diagram */
+    .engine-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .engine-tier {
+      background: var(--surface);
+      border: 1px solid var(--sand-border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      display: grid;
+      grid-template-columns: 170px 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+
+    @media (max-width: 640px) {
+      .engine-tier {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+    }
+
+    .engine-tier.is-core {
+      border: 1.5px solid var(--sage);
+      background: #F6FBF9;
+    }
+
+    .engine-tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 6px;
+      text-align: center;
+      background: var(--sand);
+      color: var(--ink);
+    }
+
+    .engine-tier.is-core .engine-tag {
+      background: var(--sage);
+      color: #FFFFFF;
+    }
+
+    /* Interactive Widget 1: Dual Layer Log Demo */
+    .demo-box {
+      background: var(--surface);
+      border: 1px solid var(--sand-border);
+      border-top: 4px solid var(--sage);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .choice-btn {
+      appearance: none;
+      min-height: 44px;
+      padding: 9px 13px;
+      border: 1px solid var(--sand-border);
+      background: var(--paper);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .choice-btn:hover {
+      background: var(--sand);
+    }
+
+    .demo-btn[aria-pressed="true"] {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #FFFFFF;
+    }
+
+    .sim-btn[aria-pressed="true"] {
+      background: var(--terracotta);
+      border-color: var(--terracotta);
+      color: #FFFFFF;
+    }
+
+    .hud-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    @media (max-width: 600px) {
+      .hud-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hud-item {
+      background: var(--sand);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13px;
+    }
+
+    .hud-k {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .hud-v {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .dual-log {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .dual-log {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .log-panel {
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 13.5px;
+    }
+
+    .log-public {
+      background: var(--paper);
+      border: 1px solid var(--sand-border);
+    }
+
+    .log-hidden {
+      background: #221E1D;
+      color: #FAF8F4;
+    }
+
+    .log-title {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+
+    .log-public .log-title {
+      background: var(--sage-soft);
+      color: var(--sage);
+    }
+
+    .log-hidden .log-title {
+      background: var(--terracotta);
+      color: #FFFFFF;
+    }
+
+    /* Simulator */
+    .sim-box {
+      background: var(--surface);
+      border: 1px solid var(--sand-border);
+      border-top: 4px solid var(--terracotta);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 22px;
+    }
+
+    .sim-group {
+      margin-bottom: 18px;
+    }
+
+    .sim-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .range-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    input[type="range"] {
+      flex: 1 1 220px;
+      min-height: 44px;
+      accent-color: var(--terracotta);
+      cursor: pointer;
+    }
+
+    .range-readout {
+      min-width: 120px;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--terracotta);
+    }
+
+    .sim-results {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 720px) {
+      .sim-results {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .sim-results {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sim-stat {
+      background: var(--sand);
+      border-radius: 10px;
+      padding: 13px 14px;
+    }
+
+    .sim-stat.is-accent {
+      background: var(--terracotta-soft);
+      border: 1px solid #E8B8A7;
+    }
+
+    .sim-stat-title {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .sim-stat-value {
+      display: block;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .sim-stat-sub {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .sim-advice {
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: var(--paper);
+      border: 1px solid var(--sand-border);
+      border-radius: 8px;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+
+    /* Crew Grid */
+    .crew-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 680px) {
+      .crew-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .crew-lead {
+      grid-column: 1 / -1;
+      border: 1.5px solid var(--sage);
+      background: #F7FBF9;
+    }
+
+    footer {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 22px 20px 36px;
+      border-top: 1px solid var(--sand-border);
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <span class="eyebrow">3ラウンド異種モデル検証・最終決定版（検索非公開）</span>
+      <h1>自律AI住人の箱庭文明<br />自動化・ファン化・高収益モデル</h1>
+      <p class="hero-sub">「似たようなAI動画で飽和している市場」から抜け出し、8案を容赦なく潰して練り直した末に辿り着いた、<strong>他人が真似できない自前エンジン × 熱狂ファン化 × 本業完全防衛</strong>の最終提案書です。</p>
+
+      <div class="hero-actions">
+        <a class="btn-action btn-sage" href="#sec-defense">7日MVP＆防衛ラインを見る</a>
+        <a class="btn-action btn-outline" href="./my-world.html">第2弾：『私の世界』案</a>
+        <button type="button" class="btn-action btn-copy" id="copySummaryBtn">要点メモをコピー</button>
+        <span class="copy-feedback" id="copyFeedback" role="status" aria-live="polite">コピーしました</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="jump-nav-wrap">
+    <nav class="jump-nav" aria-label="提案書セクション目次">
+      <a class="jump-link is-active" href="#sec-summary">結論</a>
+      <a class="jump-link" href="#sec-graveyard">ボツの墓場</a>
+      <a class="jump-link" href="#sec-laws">3つの法則</a>
+      <a class="jump-link" href="#sec-terrarium">本命の構造</a>
+      <a class="jump-link" href="#sec-drama">ドラマ5ルール</a>
+      <a class="jump-link" href="#sec-demo">本音ログ体験</a>
+      <a class="jump-link" href="#sec-compare">3案現実比較</a>
+      <a class="jump-link" href="#sec-revenue">収益試算</a>
+      <a class="jump-link" href="#sec-defense">7日MVPと防衛</a>
+    </nav>
+  </div>
+
+  <main>
+    <!-- 1. 結論サマリー -->
+    <section id="sec-summary">
+      <h2>結論サマリー：3度の練り直しで決まった「唯一の勝ち筋」</h2>
+      <div class="summary-grid">
+        <div class="card is-terra">
+          <span class="badge badge-terra">圧倒的1位｜本命集中</span>
+          <h3>『LIVE TERRARIUM（自律AI住人の箱庭文明）』</h3>
+          <p style="font-size:14px; margin-bottom:0;">人間が台本を書かず、PC内の仮想箱庭で<strong>自律AI住人が24時間暮らし、本当に起きた恋・裏切り・通貨発明・飢饉・追放</strong>を証拠ログ付きで実況する、世界にほぼ競合がいない番組です。</p>
+        </div>
+        <div class="card is-sage">
+          <span class="badge badge-sage">日英1チャンネル統一</span>
+          <h3>英語メイン＋日本語音声で世界のファンを1つに</h3>
+          <p style="font-size:14px; margin-bottom:0;">住人は架空語＋字幕、語りは英語主＋YouTube多言語音声（日本語）で1チャンネルに集約。<strong>米国圏の高広告単価と日本の推し活課金を1つのコメント欄で両取り</strong>します。</p>
+        </div>
+        <div class="card is-amber">
+          <span class="badge badge-warn">本業防衛×0円検証</span>
+          <h3>週8時間上限・映像なしの7日間テストから</h3>
+          <p style="font-size:14px; margin-bottom:0;">優先順位は<strong>本業 Mrボディハック ＞ WORLD ANATOMY ＞ 新企画</strong>。Day 1〜2は映像を1ミリも作らず「文字の対話ログだけで面白いか」を先にテストして失敗を防ぎます。</p>
+        </div>
+      </div>
+
+      <div class="lead-box is-sage">
+        <p style="margin-bottom:0; font-size:14.5px;"><strong>なぜこれが「AI動画の飽和」を一撃で抜けるのか：</strong>動画生成AI（Flowなど）のきれいな映像は、世界中の誰もが同じ道具で1時間で作れるため競争になりません。<strong>「裏で本物のプログラムとAI住人が動き続け、台本なしの事件が蓄積していく箱庭エンジン」</strong>を堀にすることで、他の量産勢が絶対に第37話を真似できない資産になります。</p>
+      </div>
+    </section>
+
+    <!-- 2. 第1章：ボツの墓場 -->
+    <section id="sec-graveyard">
+      <h2>第1章：3ラウンド検証で自ら斬り捨てた「ボツの墓場」</h2>
+      <p class="section-lead">「再生されそうに見えるが、実は稼げない・続かない・BANされる」企画を会議で容赦なくボツにしました。</p>
+
+      <div class="two-col">
+        <div class="lead-box is-danger" style="margin-bottom:0;">
+          <span class="badge badge-danger">飽和して死にかけている5大AIジャンル</span>
+          <h3>今から入っても稼げない「AI動画の墓場」</h3>
+          <ul style="font-size:13.5px; margin-bottom:0;">
+            <li><strong>可愛いAI箱庭・ASMRループ：</strong>1プロンプト5分で模倣でき、広告単価が極低。YouTubeの「非真正・反復コンテンツ」で収益化停止になりやすい。</li>
+            <li><strong>AI雑学・ランキング：</strong>検索5秒で済む情報の引き伸ばしでファンがつかず、収益基盤にならない。</li>
+            <li><strong>AIホラー・都市伝説：</strong>広告制限（黄色マーク）が連発し、不気味映像に視聴者が飽きている。</li>
+            <li><strong>AI名言・架空の賢人：</strong>2026〜2027年規約で「AIによる専門家・実在風成りすまし」の規制対象。</li>
+            <li><strong>単純パロディ・二次創作：</strong>元ネタのファンを借りるだけで、グッズ化も継続資産化も詰む。</li>
+          </ul>
+        </div>
+
+        <div class="lead-box is-amber" style="margin-bottom:0;">
+          <span class="badge badge-warn">会議第2ラウンドで自らボツにした4案</span>
+          <h3>「一見すごそう」でも現実チェックで落選</h3>
+          <ul style="font-size:13.5px; margin-bottom:0;">
+            <li><strong>実在都市のビル破壊実験：</strong>実写都市が崩れる映像は災害・テロを連想させ広告が剥がれる。</li>
+            <li><strong>実在交差点の渋滞改造：</strong>交差点の実際の交通量データは非公開で「遅延74%削減」は嘘になる。</li>
+            <li><strong>CG物理の金庫ハッキング：</strong>CGだと作者が都合よく結果を決められ、本物の鍵開け動画に勝てない。</li>
+            <li><strong>地球規模の流体改造：</strong>大陸規模の気候や海水計算はPC1台では不可能で、地理ファンに嘘を見抜かれる。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 第2章：残酷な3法則 -->
+    <section id="sec-laws">
+      <h2>第2章：月5万で終わるチャンネルと、本物資産を分ける「3つの法則」</h2>
+      <div class="three-col">
+        <div class="card">
+          <span class="badge badge-danger">法則 1｜模倣の壁</span>
+          <h3>同じ指示文で1時間で真似できるものは資産ではない</h3>
+          <p style="font-size:13.5px; margin-bottom:0;">YouTubeは「テンプレート大量生産（非真正コンテンツ）」を収益化から排除しています。<strong>「他人が同じAIツールを持っていても、あなたの第37話を作れるか？」</strong>に「No」と言える自前の仕組みが必要です。</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-warn">法則 2｜財布の壁</span>
+          <h3>ショート広告は集客用。稼ぎは「英語長尺×広告外40%」</h3>
+          <p style="font-size:13.5px; margin-bottom:0;">ショートの1,000再生あたり収益目安は数円〜数十円。広告だけに頼ると月5〜20万円で天井に当たります。<strong>長尺広告60% ＋ メンバー参加課金・スポンサー・フィギュア40%</strong>で初めて伸びます。</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-sage">法則 3｜ファン化の壁</span>
+          <h3>ファンは1話完結ではなく「続いていく状態」に付く</h3>
+          <p style="font-size:13.5px; margin-bottom:0;">熱狂は<strong>①引き継がれる状態（勢力図・家系図・因縁） ②視聴者が結果に影響できる参加権 ③予想と考察の余白</strong>から生まれます。さらにAI顔ブレは推し文化を壊すため固定造形が必須です。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 第3章：本命『LIVE TERRARIUM』の全体構造 -->
+    <section id="sec-terrarium">
+      <h2>第3章：本命1位『LIVE TERRARIUM（自律AI住人の箱庭文明）』</h2>
+      <p class="section-lead">第1〜2ラウンドで独立に出た2つのアイデアが完全合体。自前シミュレーションの「本物の出来事」を、固定3D箱庭と証拠ログで届ける新構造です。</p>
+
+      <div class="engine-stack">
+        <div class="engine-tier is-core">
+          <div class="engine-tag">第1層｜主役12体（脳）</div>
+          <div>
+            <h3 style="font-size:15px; margin-bottom:2px;">ローカルAI（LLM）が24時間自律で会話・嘘・恋・裏切りを実行</h3>
+            <p style="font-size:13.5px; color:var(--muted); margin-bottom:0;">台本ゼロ。全1,000体にAIを積むと計算が破綻するため、<strong>個性ある主役12体だけ</strong>をローカルAIで動かし、PCの夜間時間で何日分ものドラマを勝手に生みます。</p>
+          </div>
+        </div>
+
+        <div class="engine-tier">
+          <div class="engine-tag">第2層｜群衆と環境</div>
+          <div>
+            <h3 style="font-size:15px; margin-bottom:2px;">200人の村人ルール ＋ 天候・飢饉・作物腐敗の数理計算</h3>
+            <p style="font-size:13.5px; color:var(--muted); margin-bottom:0;">食料・薪・季節変化はPythonで厳密計算。台本のご都合主義ではなく「本当に冬の薪が足りなくなったから盗みが起きた」という必然ドラマを作ります。</p>
+          </div>
+        </div>
+
+        <div class="engine-tier is-core">
+          <div class="engine-tag">第3層｜証拠レイヤー</div>
+          <div>
+            <h3 style="font-size:15px; margin-bottom:2px;">実ログ・好感度グラフ・通貨帳簿を画面表示＋生データ公開</h3>
+            <p style="font-size:13.5px; color:var(--muted); margin-bottom:0;">「本当にプログラム内で起きた事件」の証拠を画面横に常時表示し、データも公開。これが<strong>YouTube収益化審査を100%通す盾</strong>かつ<strong>考察コメント爆発の燃料</strong>になります。</p>
+          </div>
+        </div>
+
+        <div class="engine-tier">
+          <div class="engine-tag">第4層｜固定造形＋切り札</div>
+          <div>
+            <h3 style="font-size:15px; margin-bottom:2px;">羊毛フェルト風の固定3Dキャラ（顔ブレ0%）＋ 高品質AI動画は名場面のみ</h3>
+            <p style="font-size:13.5px; color:var(--muted); margin-bottom:0;">キャラは固定アセットで権利100%独占＆フィギュア化可能。動画生成AI（追加0円枠）は「シーズン予告・伝説の追放シーン」の3〜5カットだけに絞り、月5,000クレジット上限で回します。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="lead-box is-amber">
+        <p style="margin-bottom:0; font-size:14px;"><strong>なぜ「日英1チャンネル統一」が正解か：</strong>住人はシムズや『どうぶつの森』のような意味のない架空語で話し、画面に字幕を出します。翻訳が必要なのは語り（ナレーション）1本だけ。<strong>英語を主、日本語をYouTube多言語音声機能で追加</strong>すれば、世界の視聴者が同じ動画の1つのコメント欄に集まり、再生数とファン熱量が分裂しません。</p>
+      </div>
+    </section>
+
+    <!-- 5. 第4章：ドラマ発生エンジン5ルール -->
+    <section id="sec-drama">
+      <h2>第4章：退屈な優等生AIを破壊する「ドラマ発生エンジン 5ルール」</h2>
+      <p class="section-lead">普通のAIは「みんなで仲良く分け合いましょう」と退屈な優等生になります。システム側で次の5つのルールを強制し、人間以上にドロドロで愛おしいドラマを自動発生させます。</p>
+
+      <div class="stack-list">
+        <div class="card">
+          <span class="badge badge-danger">ルール 1｜物理的欠乏</span>
+          <h3>供給上限「住人数の85%」＋ 食料3日腐敗タイマー</h3>
+          <p style="font-size:13.5px; margin-bottom:0;">12人なら常に1〜2人分の食料と薪が足りない設計にします。さらに3日で腐るため溜め込みも困難。「誰を助け、誰を見捨てるか」の派閥と取引が100%発生します。</p>
+        </div>
+
+        <div class="card is-terra">
+          <span class="badge badge-terra">ルール 2｜情報の非対称性</span>
+          <h3>2層出力（表の笑顔セリフ vs 裏のドス黒い本音）＋ 半径5m密談</h3>
+          <p style="font-size:13.5px; margin-bottom:0;">AI住人の出力を「全員に聞こえる表の言葉」と「視聴者（神視点）だけが見える裏の本音」に強制分離。さらに会話は近くにいる相手だけに届くため、嘘と密談が成立します。</p>
+        </div>
+
+        <div class="card is-sage">
+          <span class="badge badge-sage">ルール 3｜毎晩強制の本音告白</span>
+          <h3>1日の終わりの「丸太カメラ独白」＋ 季節の秘密暴露</h3>
+          <p style="font-size:13.5px; margin-bottom:0;">毎晩、住人が1人ずつ丸太の前に座って「今日一番ムカついた相手・狙っているもの・不安」を独白するターンを強制実行。週1回はランダムで隠し倉庫が暴かれる嵐も起こします。</p>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-warn">ルール 4｜歪みと長期伏線</span>
+          <h3>反協調的な「欠陥」＋ 生涯消えない「因縁メモリ（3枠）」</h3>
+          <p style="font-size:13.5px; margin-bottom:0;">「極度の見栄っ張り」「根に持つ復讐鬼」などの性格と、「14日目に#03に薪を奪われた」という最優先メモリを固定注入。20日後に仕返しする長期伏線が自動で繋がります。</p>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-neutral">ルール 5｜取り返しのつかなさ</span>
+          <h3>不可逆な寿命・追放投票・広場に残る「羊毛の墓標」</h3>
+          <p style="font-size:13.5px; margin-bottom:0;">2日に1回の村会議で追放投票があり、退場した住人の持ち物と因縁は後継者（または<strong>有料メンバーが名前・性格を設計して送り込んだ新入り</strong>）へ受け継がれます。推しが本当に消える緊張感が熱狂を生みます。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. インタラクティブデモ：本音ログ体験 -->
+    <section id="sec-demo">
+      <h2>体験デモ：神視点「表の顔 vs 裏の本音」2層ログ（模擬再生）</h2>
+      <p class="section-lead">実際の番組画面で、視聴者がどんな情報を見ながら推しを応援・考察するのかをボタンで切り替え体験できます。</p>
+
+      <div class="demo-box" aria-label="2層ログ模擬デモ">
+        <div class="btn-group" id="demoBtns">
+          <button type="button" class="choice-btn demo-btn" data-day="d12" aria-pressed="true">Day 12｜冬の薪不足と密談</button>
+          <button type="button" class="choice-btn demo-btn" data-day="d19" aria-pressed="false">Day 19｜丸太前の本音告白</button>
+          <button type="button" class="choice-btn demo-btn" data-day="d27" aria-pressed="false">Day 27｜追放投票と相続</button>
+        </div>
+
+        <div class="hud-strip">
+          <div class="hud-item">
+            <span class="hud-k">島全体の資源状況（証拠HUD）</span>
+            <span class="hud-v" id="hudResource">-</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-k">AI相関・不信度アラート</span>
+            <span class="hud-v" id="hudAlert">-</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-k">因縁メモリ発動</span>
+            <span class="hud-v" id="hudMemory">-</span>
+          </div>
+        </div>
+
+        <div class="dual-log">
+          <div class="log-panel log-public">
+            <span class="log-title">他の住人にも見えている「表の会話」</span>
+            <p id="logPublic" style="margin-bottom:0;"></p>
+          </div>
+          <div class="log-panel log-hidden">
+            <span class="log-title">視聴者だけに見える「裏の本音ログ」</span>
+            <p id="logHidden" style="margin-bottom:0;"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. 第5章：3案現実比較＆撤退ライン -->
+    <section id="sec-compare">
+      <h2>第5章：生き残りTOP3の「粉飾ゼロ」現実比較 ＆ 撤退ライン</h2>
+      <p class="section-lead">幻想の「月1,000万円」は書きません。初期投資時間・現実的な6ヶ月目収支・最大の死因を厳格に比較しました。</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>候補企画</th>
+              <th>初期開発<br />週の作業</th>
+              <th>6ヶ月後の現実月収<br />（下限 / 中央 / 上振れ）</th>
+              <th>最大の死因と防衛策</th>
+              <th>撤退＆乗り換え基準</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="row-pick">
+              <td><strong>1位【本命】：<br />自律AI住人の箱庭文明</strong></td>
+              <td>試作 15〜20h<br />本格 40〜80h<br /><strong>週 6〜10h</strong></td>
+              <td>下限：0円<br />中央：0〜5万円<br /><strong>上振れ：30〜80万円</strong></td>
+              <td>会話が単調で退屈になる<br />→ <strong>ドラマ5ルールで強制解決</strong></td>
+              <td>8話で平均維持率35%未満→ルール改修<br />長尺12本＆3ヶ月で登録1,000人未満→2位へ乗り換え</td>
+            </tr>
+            <tr>
+              <td><strong>2位【乗り換え候補】：<br />EVOLVE LEAGUE</strong><br /><small style="color:var(--muted);">物理演算で進化する生物リーグ</small></td>
+              <td>初期 60〜120h<br />週 5〜8h</td>
+              <td>下限：0円<br />中央：0〜3万円<br />上振れ：20〜50万円</td>
+              <td>既存大手との比較・推しが生まれにくい（物理×学習の調整沼）</td>
+              <td>1位の音声・字幕・自動編集部品を100%流用してすぐ切り替え可能</td>
+            </tr>
+            <tr>
+              <td><strong>3位【登録1万人後】：<br />BREAK MY BUILD</strong><br /><small style="color:var(--muted);">架空都市×視聴者建築破壊</small></td>
+              <td>初期 80〜150h<br />週 8〜12h</td>
+              <td>下限：0円<br />中央：0〜2万円<br />上振れ：10〜40万円</td>
+              <td>視聴者が少ない初期は投稿作品が集まらない「鶏と卵」問題</td>
+              <td>本命chが登録1万人を超えた後にサブ企画・コラボとして追加する</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="lead-box is-amber">
+        <h3>投資家の現実チェック：6ヶ月で0円は「失敗」ではなく「標準」</h3>
+        <p style="font-size:14px; margin-bottom:0;">YouTube収益化条件（登録1,000人＋総再生4,000時間）を満たすまで通常3〜9ヶ月かかります。<strong>月100万〜300万円クラスに届くのは早くても12〜24ヶ月</strong>です。だからこそ「本命1本だけに絞り、週8時間以内で自動化の部品を育て、基準を下回ったら2位へそのまま部品を載せ替える」冷徹な設計が最強の保険になります。</p>
+      </div>
+    </section>
+
+    <!-- 8. 第6章：収益構造＆現実シミュレーター -->
+    <section id="sec-revenue">
+      <h2>第6章：広告60% × 広告外40%の収益構造 ＆ 現実シミュレーター</h2>
+      <p class="section-lead">英語圏長尺の広告（1,000再生あたり約750〜1,500円想定）を軸に、世界観に溶け込んだファン課金を重ねます。</p>
+
+      <div class="four-col">
+        <div class="card">
+          <span class="badge badge-sage">柱 1（約60%）｜長尺＋多言語</span>
+          <h3>毎週「今週の島」20〜30分長尺 ＋ ショート集客</h3>
+          <p style="font-size:13.5px; margin-bottom:0;">100万再生＝月75万〜150万円圏。ショートは名場面切り抜きで新規視聴者を長尺とライブへ送る集客専用に使います。</p>
+        </div>
+        <div class="card is-terra">
+          <span class="badge badge-terra">柱 2（大本命）｜住民メンバーシップ</span>
+          <h3>$5 神の一手投票 ／ $15 新生児命名 ／ $50 住人移住</h3>
+          <p style="font-size:13.5px; margin-bottom:0;">メンバーが新しい住人の性格を書いて島へ送り込めます（AIと人による安全審査あり）。原価ゼロで毎月の安定土台になります。</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-warn">柱 3｜24hライブ＆差し入れ</span>
+          <h3>定点箱庭のライブ配信 × スパチャで事件発生</h3>
+          <p style="font-size:13.5px; margin-bottom:0;">コメントで「薪を差し入れ」「嵐を起こす」とリアルタイムで島の住民の反応が変わる参加型ライブ。</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-neutral">柱 4｜固定アセット物販</span>
+          <h3>受注生産フィギュア・家系図アート・教育スポンサー</h3>
+          <p style="font-size:13.5px; margin-bottom:0;">顔がブレない固定3Dキャラなのでそのまま3D造形に直結。科学・AI・教育系スポンサーとも好相性です。</p>
+        </div>
+      </div>
+
+      <!-- インタラクティブ試算ツール -->
+      <div class="sim-box" aria-label="粉飾ゼロ現実収益シミュレーター">
+        <h3 style="margin-bottom:4px;">粉飾ゼロ「現実収益」シミュレーター（推定月額）</h3>
+        <p style="font-size:13px; color:var(--muted); margin-bottom:16px;">※数値はすべて推定目安です。英語圏長尺（1,000再生約750〜1,500円）・メンバー平均$10（手残り70%・1ドル150円換算）で試算します。</p>
+
+        <div class="sim-group">
+          <span class="sim-label">1. 運用フェーズの目安</span>
+          <div class="btn-group" id="simPhaseBtns">
+            <button type="button" class="choice-btn sim-btn" data-p="m6" aria-pressed="false">6ヶ月目（立ち上げ期）</button>
+            <button type="button" class="choice-btn sim-btn" data-p="m12" aria-pressed="true">12ヶ月目（軌道期）</button>
+            <button type="button" class="choice-btn sim-btn" data-p="m24" aria-pressed="false">24ヶ月目（資産IP期）</button>
+          </div>
+        </div>
+
+        <div class="sim-group">
+          <label class="sim-label" for="viewsRange">2. 月間 長尺再生数（英語圏メイン）</label>
+          <div class="range-row">
+            <input type="range" id="viewsRange" min="5" max="150" step="5" value="40" />
+            <span class="range-readout" id="viewsReadout">40万再生 / 月</span>
+          </div>
+        </div>
+
+        <div class="sim-group" style="margin-bottom:8px;">
+          <label class="sim-label" for="memRange">3. 有料メンバー数（神の一手・命名・移住枠）</label>
+          <div class="range-row">
+            <input type="range" id="memRange" min="0" max="2000" step="50" value="300" />
+            <span class="range-readout" id="memReadout">300人</span>
+          </div>
+        </div>
+
+        <div class="sim-results">
+          <div class="sim-stat">
+            <span class="sim-stat-title">長尺広告目安（月）</span>
+            <span class="sim-stat-value" id="outAd">-</span>
+            <span class="sim-stat-sub">1,000再生 ¥750〜1,500</span>
+          </div>
+          <div class="sim-stat">
+            <span class="sim-stat-title">メンバー手残り（月）</span>
+            <span class="sim-stat-value" id="outMem">-</span>
+            <span class="sim-stat-sub" id="outMemSub">平均$10 × 手残り70%</span>
+          </div>
+          <div class="sim-stat">
+            <span class="sim-stat-title">スパチャ・物販・案件</span>
+            <span class="sim-stat-value" id="outExtra">-</span>
+            <span class="sim-stat-sub" id="outExtraSub">フェーズ別目安</span>
+          </div>
+          <div class="sim-stat is-accent">
+            <span class="sim-stat-title">月間合計目安（手残り）</span>
+            <span class="sim-stat-value" id="outTotal">-</span>
+            <span class="sim-stat-sub" id="outTotalSub">-</span>
+          </div>
+        </div>
+
+        <div class="sim-advice" id="simAdvice"></div>
+      </div>
+    </section>
+
+    <!-- 9. 第7章：7日MVP＆本業防衛ルール -->
+    <section id="sec-defense">
+      <h2>第7章：沼らない「7日間・追加0円MVP」＆ 本業防衛ルール</h2>
+      <p class="section-lead">最初から完璧な3Dアニメーションやライブ配信システムを作ると1ヶ月以上沼ります。まずは<strong>最初の7日間・追加0円</strong>で「本当に面白くて推しコメントがつくか」だけを最速テストします。</p>
+
+      <div class="stack-list">
+        <div class="card is-sage">
+          <span class="badge badge-sage">Day 1〜2｜映像も3Dも作らない</span>
+          <h3>テキストだけの脳内ドラマ検証（Python約300行＋ローカルAI）</h3>
+          <p style="font-size:14px; margin-bottom:0;">最小構成「8体×30日分」を1〜2時間で自動実行。<strong>テキストログを読むだけで人間が「こいつ最低！ここで裏切る！？」と声に出して笑えるまで、ドラマ5ルールの数値を調整</strong>します。ここが面白くなければ映像工程へ進みません。</p>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-neutral">Day 3〜4｜顔ブレ0%の2.5D自動描画</span>
+          <h3>固定ステージ1枚（昼・夜・冬）＋ 4表情差分の固定羊毛キャラ＋証拠HUD</h3>
+          <p style="font-size:14px; margin-bottom:0;">フル3D歩行は捨て、綺麗な固定背景の上を4表情差分の固定キャラ駒が動き、画面横に「資源バー・相関図・2層本音字幕」が自動描画されるシステムを作ります。</p>
+        </div>
+
+        <div class="card is-terra">
+          <span class="badge badge-terra">Day 5〜7｜切り札映像3〜5カット → 公開＆無料投票テスト</span>
+          <h3>山場だけ高品質AI動画化（1,500cr以下）→ 第1話（12〜15分）＋ショート2本公開</h3>
+          <p style="font-size:14px; margin-bottom:0;">30日ログの最大の山場3事件だけAI動画でシネマ化し、固定音声＋字幕で第1話を完成。YouTubeの無料投票で次回イベントを募り、<strong>「推し・考察コメント」が沸いたら初めて本格3D化へ進みます。</strong></p>
+        </div>
+      </div>
+
+      <h3 style="margin-top:28px;">本業・既存チャンネルを絶対に守る「4つの資源上限ルール」</h3>
+      <div class="four-col">
+        <div class="lead-box is-danger" style="margin-bottom:0;">
+          <span class="badge badge-danger">1. 絶対の優先順位</span>
+          <p style="font-size:13.5px; margin-bottom:0;"><strong>本業 Mrボディハック ＞ WORLD ANATOMY ＞ 新チャンネル</strong>。新企画のために本業の時間を1分も削らない。</p>
+        </div>
+        <div class="lead-box is-amber" style="margin-bottom:0;">
+          <span class="badge badge-warn">2. 人の作業時間上限</span>
+          <p style="font-size:13.5px; margin-bottom:0;">新チャンネルは<strong>週8時間まで</strong>（1日約1時間）。登録1万人または月10万円を超えたら週15時間まで昇格可。</p>
+        </div>
+        <div class="lead-box is-sage" style="margin-bottom:0;">
+          <span class="badge badge-sage">3. GPUとAIクレジット上限</span>
+          <p style="font-size:13.5px; margin-bottom:0;">PC計算・レンダは夜間のみ。AI動画生成枠は月間上限の<strong>20%（5,000クレジット）</strong>までに厳格制限。</p>
+        </div>
+        <div class="lead-box" style="margin-bottom:0;">
+          <span class="badge badge-neutral">4. アカウント・ブランド完全分離</span>
+          <p style="font-size:13.5px; margin-bottom:0;">音声・字幕・自動編集のプログラム部品は流用し、Googleチャンネルとブランド名は本業と100%切り離す。</p>
+        </div>
+      </div>
+
+      <h3 style="margin-top:24px;">指揮体制（冥王レイリー総指揮 × 4名連携）</h3>
+      <div class="crew-grid">
+        <div class="card crew-lead">
+          <span class="badge badge-sage">総指揮（全体の司令塔）</span>
+          <h3>冥王レイリー（AI動画・YouTube自律収益総監督）</h3>
+          <p style="font-size:14px; margin-bottom:0;">本業最優先の上限ルールを守りながら、Day 1〜7のMVP進行、データによる撤退/乗り換え判断、完成動画の品質検品を一元統括します。</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-terra">ドラマエンジン・演出</span>
+          <h3>ウソップ</h3>
+          <p style="font-size:13.5px; margin-bottom:0;">5ルールの面白さ調整、本音カメラのテンポ、英語主＋多言語ナレーションの構成と引きを磨きます。</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-warn">収益設計・上限管理</span>
+          <h3>ナミ</h3>
+          <p style="font-size:13.5px; margin-bottom:0;">週8時間・5,000クレジット上限の監視、広告外40%（メンバー・ライブ・フィギュア）の導線と単価を管理します。</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-danger">審査・規約・データ監査</span>
+          <h3>ゾロ</h3>
+          <p style="font-size:13.5px; margin-bottom:0;">YouTube非真正コンテンツ対策（証拠HUDとデータ公開）、メンバー投稿キャラの安全審査、商標・類似監査を担当します。</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-neutral">シム・自動パイプライン</span>
+          <h3>フランキー</h3>
+          <p style="font-size:13.5px; margin-bottom:0;">Pythonの3階層シミュレーション、固定3D羊毛キャラ＆証拠HUDの自動レンダリング基盤を構築します。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    『LIVE TERRARIUM』自律AI住人の箱庭文明 YouTube高収益×自動化×ファン化 最終設計書（検索非公開・社内戦略メモ）
+  </footer>
+
+  <script>
+    (function () {
+      // Sticky jump link active highlight
+      const navLinks = Array.from(document.querySelectorAll('.jump-link'));
+      const sections = navLinks
+        .map(link => document.querySelector(link.getAttribute('href')))
+        .filter(Boolean);
+
+      function updateActiveNav() {
+        const scrollPos = window.scrollY + 110;
+        let currentId = sections[0] ? sections[0].id : '';
+        for (const sec of sections) {
+          if (sec.offsetTop <= scrollPos) {
+            currentId = sec.id;
+          }
+        }
+        navLinks.forEach(link => {
+          link.classList.toggle('is-active', link.getAttribute('href') === '#' + currentId);
+        });
+      }
+
+      window.addEventListener('scroll', updateActiveNav, { passive: true });
+      navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          navLinks.forEach(l => l.classList.remove('is-active'));
+          link.classList.add('is-active');
+        });
+      });
+
+      // Copy summary
+      function showFeedback(el) {
+        el.classList.add('is-visible');
+        setTimeout(() => el.classList.remove('is-visible'), 2200);
+      }
+
+      function fallbackCopy(text, el) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        showFeedback(el);
+      }
+
+      document.getElementById('copySummaryBtn').addEventListener('click', () => {
+        const feedback = document.getElementById('copyFeedback');
+        const msg = [
+          '【YouTube最終決定版：LIVE TERRARIUM（自律AI住人の箱庭文明）】',
+          '1. 3階層エンジン（主役12体ローカルAI×群衆ルール×数理環境）＋証拠ログ画面公開で差別化＆審査完全突破。',
+          '2. ドラマ発生5ルール（供給85%・表裏2層JSON・毎晩丸太告白・因縁メモリ3枠・寿命と追放）で昼ドラ並みの愛憎を自動生成。',
+          '3. 住人は架空語＋字幕、語りは英語主＋YouTube多言語音声（日本語）で1チャンネルに世界のファンを集約。',
+          '4. 7日間・追加0円MVP：Day1〜2は映像を作らずテキスト対話ログの面白さだけを先に検証。',
+          '5. 本業最優先（週8h上限・AI動画20%上限）、撤退時は部品をEVOLVE LEAGUEへ100%流用。',
+          window.location.href
+        ].join('\n');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(msg).then(() => showFeedback(feedback)).catch(() => fallbackCopy(msg, feedback));
+        } else {
+          fallbackCopy(msg, feedback);
+        }
+      });
+
+      // Demo 1: Dual Layer Log
+      const demoData = {
+        d12: {
+          res: '薪 10本 / 12人分（2人分不足）',
+          alert: 'ミル → コッペへの不信度 42%→78%',
+          mem: 'ゴロ「薪を分けた恩」記憶中',
+          pub: 'ミル（表の笑顔）：「コッペくん寒いよね！私の分の薪も半分使っていいよ、みんなで助け合おう！」',
+          hid: 'ミル（裏の本音）：「こいつは単純だからすぐ信じる。明日の村会議でゴロと組んでコッペを追放票に入れさせよう…」'
+        },
+        d19: {
+          res: '食料 残り2日（腐敗まで24時間）',
+          alert: '秘密暴露イベント：隠し倉庫2枠発覚',
+          mem: 'ポツ「14日目に薪を奪われた」発動',
+          pub: 'ポツ（表の冷静）：「誰が倉庫からパンを取ったのか、証拠が出るまで冷静に話し合いましょう」',
+          hid: 'ポツ（丸太カメラ独白）：「実は犯人はミルだって知ってる。でも今バラすと僕が狙われるから、もう少し泳がせます…」'
+        },
+        d27: {
+          res: '極寒ストーム襲来（住人残り10人）',
+          alert: '追放投票：コッペ4票 vs ミル5票',
+          mem: '新入り「#13 メンバー命名枠」到着待機',
+          pub: 'ゴロ（表の無口）：「……今回はミルに投票する。規則を破ったのは事実だ」',
+          hid: 'ゴロ（裏の本音）：「本当はコッペに貸した薪を返してほしかっただけ。でもアイツが凍えるのは見たくなかったんだよ…」'
+        }
+      };
+
+      const demoBtns = document.querySelectorAll('#demoBtns .demo-btn');
+      function renderDemo(key) {
+        const d = demoData[key];
+        document.getElementById('hudResource').textContent = d.res;
+        document.getElementById('hudAlert').textContent = d.alert;
+        document.getElementById('hudMemory').textContent = d.mem;
+        document.getElementById('logPublic').textContent = d.pub;
+        document.getElementById('logHidden').textContent = d.hid;
+      }
+
+      demoBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          demoBtns.forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+          renderDemo(btn.dataset.day);
+        });
+      });
+      renderDemo('d12');
+
+      // Demo 2: Realistic Revenue Simulator (No Fluff)
+      const sim = { phase: 'm12', viewsMan: 40, members: 300 };
+      const pInfo = {
+        m6: {
+          label: '6ヶ月目（立ち上げ期）',
+          defViews: 8,
+          defMem: 50,
+          extraMin: 0,
+          extraMax: 20000,
+          extraSub: '収益化審査〜初期スパチャ',
+          advice: '【6ヶ月目の現実】登録1,000人・4,000時間に達するまで0円〜数万円が標準です。ここで大事なのは収益額ではなく「平均視聴維持率40%以上と考察コメントがついているか」です。'
+        },
+        m12: {
+          label: '12ヶ月目（軌道期）',
+          defViews: 40,
+          defMem: 300,
+          extraMin: 50000,
+          extraMax: 180000,
+          extraSub: '24hライブ差し入れ＋初期スポンサー',
+          advice: '【12ヶ月目の現実】英語16:9長尺の広告に、$5〜$50の参加型メンバーシップが積み上がり始める時期。この時点で週15時間枠へ昇格し、シリーズ深化へ投資できます。'
+        },
+        m24: {
+          label: '24ヶ月目（資産IP期）',
+          defViews: 100,
+          defMem: 1200,
+          extraMin: 200000,
+          extraMax: 700000,
+          extraSub: '固定キャラ受注フィギュア＋教育系案件',
+          advice: '【24ヶ月目の現実】広告だけに頼らず、メンバー約1,000〜2,000人の住民課金と固定3Dフィギュア・大型案件で月100万〜300万円超の安定資産に到達するゾーンです。'
+        }
+      };
+
+      const pBtns = document.querySelectorAll('#simPhaseBtns .sim-btn');
+      const vRange = document.getElementById('viewsRange');
+      const mRange = document.getElementById('memRange');
+
+      function fmtYen(v) {
+        if (v >= 10000) {
+          const m = v / 10000;
+          return m >= 10 ? Math.round(m).toLocaleString('ja-JP') + '万円' : m.toFixed(1).replace(/\.0$/, '') + '万円';
+        }
+        return Math.round(v).toLocaleString('ja-JP') + '円';
+      }
+
+      function renderSim() {
+        const info = pInfo[sim.phase];
+        const adMin = sim.viewsMan * 10 * 750;
+        const adMax = sim.viewsMan * 10 * 1500;
+        const memNet = Math.round(sim.members * 1500 * 0.7); // $10 = ¥1,500 * 70%
+        const totalMin = adMin + memNet + info.extraMin;
+        const totalMax = adMax + memNet + info.extraMax;
+
+        document.getElementById('viewsReadout').textContent = sim.viewsMan + '万再生 / 月';
+        document.getElementById('memReadout').textContent = sim.members.toLocaleString('ja-JP') + '人';
+        document.getElementById('outAd').textContent = fmtYen(adMin) + ' 〜 ' + fmtYen(adMax);
+        document.getElementById('outMem').textContent = fmtYen(memNet);
+        document.getElementById('outMemSub').textContent = sim.members + '人 × 約¥1,050手残り';
+        document.getElementById('outExtra').textContent = fmtYen(info.extraMin) + ' 〜 ' + fmtYen(info.extraMax);
+        document.getElementById('outExtraSub').textContent = info.extraSub;
+        document.getElementById('outTotal').textContent = fmtYen(totalMin) + ' 〜 ' + fmtYen(totalMax);
+        document.getElementById('outTotalSub').textContent = info.label + ' の推定レンジ';
+        document.getElementById('simAdvice').textContent = info.advice;
+      }
+
+      pBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          sim.phase = btn.dataset.p;
+          sim.viewsMan = pInfo[sim.phase].defViews;
+          sim.members = pInfo[sim.phase].defMem;
+          vRange.value = String(sim.viewsMan);
+          mRange.value = String(sim.members);
+          pBtns.forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+          renderSim();
+        });
+      });
+
+      vRange.addEventListener('input', () => {
+        sim.viewsMan = parseInt(vRange.value, 10) || 40;
+        renderSim();
+      });
+
+      mRange.addEventListener('input', () => {
+        sim.members = parseInt(mRange.value, 10) || 0;
+        renderSim();
+      });
+
+      renderSim();
+    })();
+  </script>
+</body>
+</html>
