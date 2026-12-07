@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>『私の世界』ミニチュア開拓×推し活キャラIP｜企画・収益化提案書</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #FAF8F4;
+      --surface: #FFFFFF;
+      --sand: #F2EDE4;
+      --sand-border: #E3DBD0;
+      --ink: #1E1D1B;
+      --muted: #5C5852;
+      --terracotta: #C85A32;
+      --terracotta-soft: #FAEEEA;
+      --sage: #2B6B57;
+      --sage-soft: #EAF3EF;
+      --amber: #B45309;
+      --amber-soft: #FEF6EA;
+      --danger: #B91C1C;
+      --danger-soft: #FEF2F2;
+      --radius: 12px;
+      --max-w: 900px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 32px 20px 26px;
+      border-bottom: 1px solid var(--sand-border);
+      background: var(--surface);
+    }
+
+    .hero-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--terracotta);
+      background: var(--terracotta-soft);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-family: 'Shippori Mincho', serif;
+      font-size: clamp(20px, 5vw, 31px);
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    .hero-sub {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 14.5px;
+      max-width: 730px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-action {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-sage {
+      border: 1px solid var(--sage);
+      background: var(--sage);
+      color: #FFFFFF;
+    }
+
+    .btn-sage:hover {
+      background: #235847;
+    }
+
+    .btn-outline {
+      border: 1px solid var(--sand-border);
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    .btn-outline:hover {
+      background: var(--sand);
+    }
+
+    .btn-copy {
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .btn-copy:hover {
+      background: #363430;
+    }
+
+    .btn-action:active {
+      transform: scale(0.98);
+    }
+
+    .copy-feedback {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--sage);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .copy-feedback.is-visible {
+      opacity: 1;
+    }
+
+    /* Sticky Jump Nav */
+    .jump-nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 248, 244, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--sand-border);
+    }
+
+    .jump-nav {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      gap: 6px;
+      padding: 8px 12px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .jump-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .jump-link {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 8px 13px;
+      border: 1px solid var(--sand-border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 8px;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .jump-link:hover {
+      background: var(--sand);
+      color: var(--ink);
+    }
+
+    .jump-link.is-active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+
+    /* Main Container */
+    main {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 28px 20px 80px;
+    }
+
+    section {
+      scroll-margin-top: 68px;
+      margin-bottom: 50px;
+    }
+
+    h2 {
+      font-family: 'Shippori Mincho', serif;
+      font-size: clamp(19px, 3.6vw, 23px);
+      line-height: 1.4;
+      margin: 0 0 16px;
+      padding-bottom: 9px;
+      border-bottom: 1px solid var(--sand-border);
+      color: var(--ink);
+    }
+
+    h3 {
+      font-size: 16.5px;
+      line-height: 1.5;
+      margin: 0 0 8px;
+      color: var(--ink);
+    }
+
+    p {
+      margin: 0 0 14px;
+    }
+
+    ul, ol {
+      margin: 0 0 16px;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 7px;
+    }
+
+    .section-lead {
+      font-size: 14.5px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    /* Cards & Callouts */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 720px) {
+      .summary-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--sand-border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+
+    .card.is-sage {
+      border-color: var(--sage);
+      background: #FAFCFB;
+    }
+
+    .card.is-terra {
+      border-color: var(--terracotta);
+      background: #FFFDFB;
+    }
+
+    .card.is-amber {
+      border-color: #D9B382;
+      background: #FFFDF9;
+    }
+
+    .lead-box {
+      background: var(--surface);
+      border: 1px solid var(--sand-border);
+      border-left: 4px solid var(--terracotta);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 20px;
+    }
+
+    .lead-box.is-sage {
+      border-left-color: var(--sage);
+      background: #FAFCFB;
+    }
+
+    .lead-box.is-danger {
+      border-left-color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .lead-box.is-amber {
+      border-left-color: var(--amber);
+      background: #FFFDF8;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 5px;
+      margin-bottom: 8px;
+    }
+
+    .badge-terra {
+      background: var(--terracotta);
+      color: #FFFFFF;
+    }
+
+    .badge-sage {
+      background: var(--sage-soft);
+      color: var(--sage);
+    }
+
+    .badge-warn {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .badge-danger {
+      background: #FEE2E2;
+      color: var(--danger);
+    }
+
+    .badge-neutral {
+      background: var(--sand);
+      color: var(--muted);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 680px) {
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .three-col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 720px) {
+      .three-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stack-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--sand-border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      margin-bottom: 22px;
+    }
+
+    table {
+      width: 100%;
+      min-width: 660px;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+
+    th, td {
+      padding: 12px 13px;
+      border-bottom: 1px solid var(--sand);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--sand);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 12.5px;
+      white-space: nowrap;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .row-pick td {
+      background: #F6FAF8;
+    }
+
+    .row-terra td {
+      background: #FFF9F6;
+    }
+
+    /* Pyramid Visual */
+    .pyramid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .pyr-tier {
+      border-radius: var(--radius);
+      border: 1px solid var(--sand-border);
+      background: var(--surface);
+      padding: 14px 18px;
+      display: grid;
+      grid-template-columns: 135px 1fr auto;
+      gap: 14px;
+      align-items: center;
+    }
+
+    @media (max-width: 680px) {
+      .pyr-tier {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+    }
+
+    .pyr-tier.is-core {
+      border: 1.5px solid var(--sage);
+      background: #F5FBF8;
+    }
+
+    .pyr-tier.is-top {
+      border: 1.5px solid var(--terracotta);
+      background: #FFF9F6;
+    }
+
+    .pyr-level {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      text-align: center;
+      background: var(--sand);
+      color: var(--ink);
+    }
+
+    .pyr-tier.is-core .pyr-level {
+      background: var(--sage);
+      color: #FFFFFF;
+    }
+
+    .pyr-tier.is-top .pyr-level {
+      background: var(--terracotta);
+      color: #FFFFFF;
+    }
+
+    .pyr-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .pyr-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .pyr-rev {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    /* Simulator */
+    .sim-box {
+      background: var(--surface);
+      border: 1px solid var(--sand-border);
+      border-top: 4px solid var(--terracotta);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 22px;
+    }
+
+    .sim-group {
+      margin-bottom: 18px;
+    }
+
+    .sim-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .choice-btn {
+      appearance: none;
+      min-height: 44px;
+      padding: 9px 13px;
+      border: 1px solid var(--sand-border);
+      background: var(--paper);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .choice-btn:hover {
+      background: var(--sand);
+    }
+
+    .choice-btn[aria-pressed="true"] {
+      background: var(--terracotta);
+      border-color: var(--terracotta);
+      color: #FFFFFF;
+    }
+
+    .range-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    input[type="range"] {
+      flex: 1 1 220px;
+      min-height: 44px;
+      accent-color: var(--terracotta);
+      cursor: pointer;
+    }
+
+    .range-readout {
+      min-width: 110px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--terracotta);
+    }
+
+    .sim-results {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 720px) {
+      .sim-results {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .sim-results {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sim-stat {
+      background: var(--sand);
+      border-radius: 10px;
+      padding: 13px 14px;
+    }
+
+    .sim-stat.is-accent {
+      background: var(--terracotta-soft);
+      border: 1px solid #E8B8A7;
+    }
+
+    .sim-stat-title {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .sim-stat-value {
+      display: block;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .sim-stat-sub {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .sim-advice {
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: var(--paper);
+      border: 1px solid var(--sand-border);
+      border-radius: 8px;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+
+    /* Concept Cards */
+    .concept-meta {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--sand);
+      font-size: 13px;
+    }
+
+    @media (max-width: 580px) {
+      .concept-meta {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .concept-meta div {
+      background: var(--paper);
+      padding: 7px 10px;
+      border-radius: 6px;
+    }
+
+    .meta-k {
+      font-weight: 700;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+
+    /* Timeline 12 episodes */
+    .ep-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 640px) {
+      .ep-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .ep-card {
+      background: var(--surface);
+      border: 1px solid var(--sand-border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .ep-day {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--sage);
+      background: var(--sage-soft);
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 6px;
+    }
+
+    /* Crew Grid */
+    .crew-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 680px) {
+      .crew-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .crew-lead {
+      grid-column: 1 / -1;
+      border: 1.5px solid var(--sage);
+      background: #F7FBF9;
+    }
+
+    footer {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 22px 20px 36px;
+      border-top: 1px solid var(--sand-border);
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <span class="eyebrow">第2弾企画・推し活キャラIP戦略（検索非公開）</span>
+      <h1>ミニチュア開拓『私の世界』<br />推し活キャラクターIP企画提案書</h1>
+      <p class="hero-sub">マインクラフト・どうぶつの森の「開拓のワクワク」と、たまごっちの「見守り成長」、そして二次元の「推し活・ファン消費」を融合させ、前回の風景動画より10倍強い収益資産をつくる設計書です。</p>
+
+      <div class="hero-actions">
+        <a class="btn-action btn-sage" href="#sec-roadmap">追加0円の立ち上げ手順を見る</a>
+        <a class="btn-action btn-outline" href="./index.html">第1弾：ミニチュア全体戦略を見る</a>
+        <button type="button" class="btn-action btn-copy" id="copySummaryBtn">要点メモをコピー</button>
+        <span class="copy-feedback" id="copyFeedback" role="status" aria-live="polite">コピーしました</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="jump-nav-wrap">
+    <nav class="jump-nav" aria-label="企画書セクション目次">
+      <a class="jump-link is-active" href="#sec-summary">結論</a>
+      <a class="jump-link" href="#sec-why">最強の理由</a>
+      <a class="jump-link" href="#sec-traps">4つの地雷対策</a>
+      <a class="jump-link" href="#sec-monetize">5階建て収益</a>
+      <a class="jump-link" href="#sec-concepts">キャラ案3選</a>
+      <a class="jump-link" href="#sec-episodes">最初の12話</a>
+      <a class="jump-link" href="#sec-roadmap">体制と手順</a>
+    </nav>
+  </div>
+
+  <main>
+    <!-- 1. 結論サマリー -->
+    <section id="sec-summary">
+      <h2>結論サマリー：なぜ今この企画をやるべきか</h2>
+      <div class="summary-grid">
+        <div class="card is-terra">
+          <span class="badge badge-terra">判断①｜企画の総合力</span>
+          <h3>前回案より収益・資産性が10倍強い大本命</h3>
+          <p style="font-size:14px; margin-bottom:0;">単なるミニチュア風景の「ショート薄利・審査落ち・実写の手間」という3弱点を完全に解消します。<strong>物語×キャラへの愛着</strong>があるため、広告だけでなくメンバーシップやグッズへ一直線に繋がります。</p>
+        </div>
+        <div class="card is-sage">
+          <span class="badge badge-sage">判断②｜チャンネル方針</span>
+          <h3>本業・既存とは混ぜず「完全独立ブランド」</h3>
+          <p style="font-size:14px; margin-bottom:0;">推し活IPは世界観への没入と将来のグッズ・権利展開が命です。本業の<strong>Mrボディハック</strong>や<strong>WORLD ANATOMY</strong>には混ぜず独立させます（制作は追加0円枠で試作から検証）。</p>
+        </div>
+        <div class="card is-amber">
+          <span class="badge badge-warn">判断③｜成功の3大条件</span>
+          <h3>人間ラフ起点 × 世界マップ固定 × 参加課金</h3>
+          <p style="font-size:14px; margin-bottom:0;">「AI一発出しの著作権ゼロ問題」「第5話での顔ブレ」「無在庫グッズの薄利」を最初から塞ぐため、<strong>手描きラフ・進化する地図・住民票月額課金</strong>の3つを軸に組みます。</p>
+        </div>
+      </div>
+
+      <div class="lead-box is-sage">
+        <p style="margin-bottom:0; font-size:14.5px;"><strong>辛辣な参謀視点の結論：</strong>AIのミニチュア映像はすでに誰でも作れるため、「きれい」だけでは来年には埋もれます。勝つのは<strong>「1人のちいさな主人公を応援して、その世界が少しずつ育っていく連続ドラマ」</strong>を最初に定着させたアカウントです。</p>
+      </div>
+    </section>
+
+    <!-- 2. 第1章：なぜ「ミニチュア開拓 × たまごっち × 推し活」は最強なのか？ -->
+    <section id="sec-why">
+      <h2>第1章：なぜ「開拓 × たまごっち × 推し活」は最強なのか？</h2>
+      <p class="section-lead">前回の「単なるミニチュア風景」と比べ、構造そのものがまったく別次元に進化しています。</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>比較項目</th>
+              <th>前回案：ミニチュア風景のみ</th>
+              <th>今回案：『私の世界』開拓×推し活IP</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="row-terra">
+              <td><strong>1. お金になる出口</strong></td>
+              <td>広告・ストック素材のみ（薄利になりやすい）</td>
+              <td><strong>広告＋長尺総集編＋住民メンバーシップ＋スタンプ＋受注グッズ＋ライセンス</strong></td>
+            </tr>
+            <tr class="row-pick">
+              <td><strong>2. YouTube審査の安全性</strong></td>
+              <td>風景ループ量産とみなされ却下リスク大</td>
+              <td><strong>連続物語・固有キャラ・効果音・世界変化があるため安全に通過</strong></td>
+            </tr>
+            <tr class="row-terra">
+              <td><strong>3. コメントとファンの熱量</strong></td>
+              <td>「すごい」「綺麗」で流れて終わり</td>
+              <td><strong>「次は橋を作って！」「雨に濡れてかわいそう」と親目線の応援消費が発生</strong></td>
+            </tr>
+            <tr class="row-pick">
+              <td><strong>4. 制作の手間と再現性</strong></td>
+              <td>実写は展望台の撮影制限や移動コストが大きい</td>
+              <td><strong>自宅PCだけで完結（手描きラフ＋AI動画生成）。世界中へ同時展開可能</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="three-col">
+        <div class="card">
+          <span class="badge badge-terra">SNS発IPの鉄則 1</span>
+          <h3>完璧ではなく「不憫・健気」</h3>
+          <p style="font-size:13.5px; margin-bottom:0;">『おぱんちゅうさぎ』や『ちいかわ』のように、頑張るけれど少し不器用で失敗する姿に、ファンは「私が応援して報われさせたい」という感情（推し活）を動かされます。</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-sage">SNS発IPの鉄則 2</span>
+          <h3>無国籍・セリフなし設計</h3>
+          <p style="font-size:13.5px; margin-bottom:0;">難しい日本語ナレーションは使わず、『どうぶつの森』のような可愛い音＋吹き出しアイコン（パン・木・ハテナ）だけで表現。日本・北米・アジアを同時にファン化できます。</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-warn">SNS発IPの鉄則 3</span>
+          <h3>「見守り参加」でたまごっち化</h3>
+          <p style="font-size:13.5px; margin-bottom:0;">「Day 1：まだ何もない空き地」から始め、視聴者のコメント投票で次に建つ家や道具が決まる仕組みにすると、ファンが自分の箱庭として毎日見守ります。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 第2章：95%が失敗する「4つの致命的地雷」と完全対策 -->
+    <section id="sec-traps">
+      <h2>第2章：95%のAIキャラ企画が失敗する「4つの地雷」と対策</h2>
+      <p class="section-lead">グッズ化やキャラクター展開を狙うなら、始める前に以下の4つの落とし穴を必ず塞いでおく必要があります。</p>
+
+      <div class="stack-list">
+        <div class="lead-box is-danger" style="margin-bottom:0;">
+          <span class="badge badge-danger">地雷①｜法務の壁（最重要）</span>
+          <h3>AI一発出力のキャラには「著作権」が発生しない</h3>
+          <p style="font-size:14px;">文化庁および各国の考え方では、短い指示文だけでAIが自動生成した絵には人間の創作的寄与が認められず、<strong>誰かにグッズを丸パクリされても法的に止められない</strong>リスクがあります。さらに学習元の既存有名キャラに似ていると、逆に侵害で訴えられる恐れもあります。</p>
+          <p style="font-size:13.5px; margin-bottom:0; color:#1E1D1B;"><strong>完全対策：</strong>①必ず<strong>自分で描いた手描きラフ（簡単な落書きで十分）</strong>を設計の起点にしてAIで清書し、制作履歴を保存する → ②公開前に類似画像検索で既存キャラと被らないか確認 → ③伸び始めた段階でキャラ名とシルエット図形を商標登録する。</p>
+        </div>
+
+        <div class="lead-box is-amber" style="margin-bottom:0;">
+          <span class="badge badge-warn">地雷②｜キャラ造形の壁</span>
+          <h3>ツヤツヤの「AI美人・完璧キャラ」は1ミリも推されない</h3>
+          <p style="font-size:14px;">AIがデフォルトで描く光沢のある綺麗な3Dキャラは「AIっぽい量産品」に見え、推し活の対象になりません。しかも複雑な衣装や装飾が多いと、ぬいぐるみ化・グッズ化の際に原価が跳ね上がります。</p>
+          <p style="font-size:13.5px; margin-bottom:0; color:#1E1D1B;"><strong>完全対策：</strong>質感は<strong>「羊毛フェルト」「手作り粘土」「木彫り」</strong>の温かみある手触りに固定。配色は<strong>3色以内</strong>、小学生が3秒で模写できる単純シルエットに絞り、毎話1回は「転ぶ・焦がす」小さな愛嬌を入れます。</p>
+        </div>
+
+        <div class="lead-box is-sage" style="margin-bottom:0;">
+          <span class="badge badge-sage">地雷③｜連続性の壁</span>
+          <h3>第5話あたりで「主人公の顔が変わり、昨日の家が消える」</h3>
+          <p style="font-size:14px;">AI動画は毎回ゼロから文章だけで生成すると、主人公の目や服が微妙に変わり、昨日建てたはずの橋や焚き火が背景から消えます。たまごっち型の成長動画にとって、これは世界観の即死に繋がります。</p>
+          <p style="font-size:13.5px; margin-bottom:0; color:#1E1D1B;"><strong>完全対策（世界マップSSOT方式）：</strong>①主人公の正面・横・後ろの「三面図参照画像」を固定する ＋ ②<strong>「前日の箱庭俯瞰マップ画像」に今日の1要素だけを描き足した静止画を作ってから動画化</strong>する手順を徹底し、空間の連続性を100%守ります。</p>
+        </div>
+
+        <div class="lead-box" style="margin-bottom:0;">
+          <span class="badge badge-terra">地雷④｜利益率の壁</span>
+          <h3>オンデマンド印刷の「無在庫Tシャツ」だけでは儲からない</h3>
+          <p style="font-size:14px;">最初から小規模で無在庫プリントサービス（Tシャツやマグカップ）だけを出しても、1個売れて利益は300〜800円程度。グッズ物販は在庫や発送の手間も大きく、そこだけをゴールにすると労力の割に残りません。</p>
+          <p style="font-size:13.5px; margin-bottom:0; color:#1E1D1B;"><strong>完全対策：</strong>物販の前に、<strong>原価・在庫が完全にゼロの「世界への参加型デジタル課金（住民票メンバーシップ）」と「16:9長尺まとめ動画」</strong>を先に置き、熱狂が確認できてから受注生産ぬいぐるみや企業ライセンスへ進みます。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 第3章：5階建て推し活マネタイズ＆他コンテンツ比較 -->
+    <section id="sec-monetize">
+      <h2>第3章：5階建て推し活マネタイズ＆他コンテンツ比較</h2>
+      <p class="section-lead">グッズ単体で戦うのではなく、ファンが応援するほど段階的に利益率が跳ね上がる「5階建て構造」で収益を最大化します。</p>
+
+      <div class="pyramid">
+        <div class="pyr-tier is-top">
+          <div class="pyr-level">5階｜青天井</div>
+          <div>
+            <div class="pyr-title">企業コラボ・ガチャ・ライセンシング（版権貸出）</div>
+            <p class="pyr-desc">食品・雑貨メーカーやカプセルトイ会社へキャラの使用権を貸し出す最終形態。自社で在庫や発送を一切持たずに収益化。</p>
+          </div>
+          <div class="pyr-rev">売上の3〜10%<br /><small style="font-weight:400; color:var(--muted);">CM案件 50万〜</small></div>
+        </div>
+
+        <div class="pyr-tier">
+          <div class="pyr-level">4階｜熱狂物販</div>
+          <div>
+            <div class="pyr-title">受注生産ぬいぐるみ・ミニ絵本・クラファン</div>
+            <p class="pyr-desc">「手元に置いて一緒にお出かけしたい（ぬい撮り）」需要に応える受注生産。在庫リスクゼロで熱量が高いファンへ販売。</p>
+          </div>
+          <div class="pyr-rev">粗利 40〜60%<br /><small style="font-weight:400; color:var(--muted);">1個 3,000〜5,500円</small></div>
+        </div>
+
+        <div class="pyr-tier is-core">
+          <div class="pyr-level">3階｜大本命</div>
+          <div>
+            <div class="pyr-title">「住民票＆開拓投票」月額メンバーシップ（原価0円）</div>
+            <p class="pyr-desc"><strong>『あなたの名前入りの看板・小さな家・お店をこの世界に建てる』</strong>参加型サブスク。物販より圧倒的に利益率が高く、毎月自動積み上げ。</p>
+          </div>
+          <div class="pyr-rev">月490〜1,480円<br /><small style="font-weight:400; color:var(--muted);">手残り約70%〜</small></div>
+        </div>
+
+        <div class="pyr-tier">
+          <div class="pyr-level">2階｜安定広告</div>
+          <div>
+            <div class="pyr-title">YouTube 16:9 長尺総集編（Day 1〜30まとめ）</div>
+            <p class="pyr-desc">毎日の開拓ショートを繋いで癒やしの音楽をつけた作業用・就寝用長尺動画。海外勢も一気見するため広告単価が高い。</p>
+          </div>
+          <div class="pyr-rev">1,000再生 400〜1,200円<br /><small style="font-weight:400; color:var(--muted);">長尺滞在で自動収益</small></div>
+        </div>
+
+        <div class="pyr-tier">
+          <div class="pyr-level">1階｜認知＆布教</div>
+          <div>
+            <div class="pyr-title">ショート動画毎日開拓 ＋ LINEスタンプ（120円）</div>
+            <p class="pyr-desc">まずはSNSで世界中からファンを集め、LINEスタンプで日常のトーク画面に入り込む認知拡大の土台。</p>
+          </div>
+          <div class="pyr-rev">集客の入口<br /><small style="font-weight:400; color:var(--muted);">スタンプは純利益大</small></div>
+        </div>
+      </div>
+
+      <h3>既存・過去案との収益ポテンシャル比較</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>モデル</th>
+              <th>収益の柱</th>
+              <th>軌道後（6〜12ヶ月）<br />現実的な月収レンジ</th>
+              <th>資産性・将来性<br />（3年後）</th>
+              <th>本業との役割</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="row-pick">
+              <td><strong>本業：Mrボディハック</strong></td>
+              <td>院の予約・3D図鑑等の直販資産</td>
+              <td><strong>月50万〜200万円+</strong></td>
+              <td>S（地域＆オンライン旗艦）</td>
+              <td><strong>絶対最優先</strong></td>
+            </tr>
+            <tr>
+              <td><strong>既存：WORLD ANATOMY</strong></td>
+              <td>日英YouTube長尺＋TikTok広告</td>
+              <td><strong>月5万〜40万円</strong></td>
+              <td>A（自動収益メディア）</td>
+              <td>第2の柱（自動化）</td>
+            </tr>
+            <tr>
+              <td><strong>前回案：ミニチュア風景単体</strong></td>
+              <td>動画広告＋ストック素材</td>
+              <td><strong>月0〜10万円</strong></td>
+              <td>C（模倣されやすく代替可）</td>
+              <td>非推奨（テストのみ）</td>
+            </tr>
+            <tr class="row-terra">
+              <td><strong>今回案：『私の世界』推し活IP</strong></td>
+              <td>長尺広告＋<strong>住民サブスク</strong>＋受注グッズ＋版権</td>
+              <td><strong>月15万〜150万円+</strong><br /><small>（当たりIP化で青天井）</small></td>
+              <td><strong>S+（ブランドIP資産）</strong><br /><small>独立して事業・売却も可能</small></td>
+              <td><strong>第3の夢ある独立柱</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- インタラクティブ試算ツール -->
+      <div class="sim-box" aria-label="推し活IP 収益ピラミッド試算ツール">
+        <h3 style="margin-bottom:4px;">推し活IP「5階建て収益」試算ツール</h3>
+        <p style="font-size:13px; color:var(--muted); margin-bottom:16px;">成長段階と「住民メンバーシップ（世界に家や看板を建てるファン）」の人数を切り替えて、収益イメージを確認できます。</p>
+
+        <div class="sim-group">
+          <span class="sim-label">1. チャンネルの成長フェーズ</span>
+          <div class="btn-group" id="phaseBtns">
+            <button type="button" class="choice-btn" data-phase="early" aria-pressed="false">立ち上げ期（登録1万人）</button>
+            <button type="button" class="choice-btn" data-phase="mid" aria-pressed="true">軌道期（登録5万人）</button>
+            <button type="button" class="choice-btn" data-phase="break" aria-pressed="false">ブレイク期（登録20万人）</button>
+          </div>
+        </div>
+
+        <div class="sim-group">
+          <span class="sim-label">2. 住民メンバーシップ月額プラン</span>
+          <div class="btn-group" id="priceBtns">
+            <button type="button" class="choice-btn" data-price="490" aria-pressed="false">490円（看板プラン）</button>
+            <button type="button" class="choice-btn" data-price="980" aria-pressed="true">980円（住民・小さな家）</button>
+            <button type="button" class="choice-btn" data-price="1480" aria-pressed="false">1,480円（お店・特等席）</button>
+          </div>
+        </div>
+
+        <div class="sim-group" style="margin-bottom:8px;">
+          <label class="sim-label" for="memberRange">3. コア住民ファン（有料メンバー）数</label>
+          <div class="range-row">
+            <input type="range" id="memberRange" min="50" max="2000" step="50" value="300" />
+            <span class="range-readout" id="memberLabel">300人</span>
+          </div>
+        </div>
+
+        <div class="sim-results">
+          <div class="sim-stat">
+            <span class="sim-stat-title">長尺広告＋スタンプ（月）</span>
+            <span class="sim-stat-value" id="resAds">-</span>
+            <span class="sim-stat-sub" id="resAdsSub">-</span>
+          </div>
+          <div class="sim-stat">
+            <span class="sim-stat-title">住民サブスク手残り（月）</span>
+            <span class="sim-stat-value" id="resSub">-</span>
+            <span class="sim-stat-sub" id="resSubSub">手数料差引 約70%想定</span>
+          </div>
+          <div class="sim-stat">
+            <span class="sim-stat-title">受注グッズ・案件（月平均）</span>
+            <span class="sim-stat-value" id="resGoods">-</span>
+            <span class="sim-stat-sub" id="resGoodsSub">-</span>
+          </div>
+          <div class="sim-stat is-accent">
+            <span class="sim-stat-title">月間トータル手残り目安</span>
+            <span class="sim-stat-value" id="resTotal">-</span>
+            <span class="sim-stat-sub" id="resTotalSub">-</span>
+          </div>
+        </div>
+
+        <div class="sim-advice" id="simAdvice"></div>
+      </div>
+    </section>
+
+    <!-- 5. 第4章：主人公＆世界観コンセプト 3案比較 -->
+    <section id="sec-concepts">
+      <h2>第4章：主人公＆世界観コンセプト 3案（すぐ試作可能）</h2>
+      <p class="section-lead">グッズ化のしやすさ・AIでの顔ブレ耐性・推し活の熱量の観点から、勝ち筋の3コンセプトを設計しました。</p>
+
+      <div class="stack-list">
+        <div class="card is-terra">
+          <span class="badge badge-terra">案A｜王道ぬいぐるみ・絵本系（大人女性の癒やし最強）</span>
+          <h3>『ちいさな箱庭のコッペ（仮）』— 羊毛フェルトの無人島開拓</h3>
+          <p style="font-size:14px; margin-bottom:0;">丸っこいコッペパンのような羊毛フェルトの生き物（クリーム色×焦げ茶の2色、2.5頭身）が、小さな木箱の無人島をコツコツ開拓。枝を拾って転んだり、パンを焦がしてしょんぼりする健気な姿が、20〜40代の癒やし推し活に刺さります。</p>
+          <div class="concept-meta">
+            <div><span class="meta-k">グッズ適性:</span>S（ぬいぐるみ・マスコット・ポーチ）</div>
+            <div><span class="meta-k">AI顔ブレ耐性:</span>A（目・口が点と線の単純構成）</div>
+            <div><span class="meta-k">世界観の強み:</span>木・土・パンの温かみでAI臭ゼロ</div>
+            <div><span class="meta-k">海外展開:</span>セリフなし・擬音のみで世界対応</div>
+          </div>
+        </div>
+
+        <div class="card is-sage">
+          <span class="badge badge-sage">案B｜顔ブレ0%＆海外ウケ最強（技術安定トップ）</span>
+          <h3>『ポケット星のカケラ（仮）』— 小さな探検家の惑星開拓</h3>
+          <p style="font-size:14px; margin-bottom:0;">手のひらサイズの粘土製ヘルメット探検家が、真っ白で荒れた小さな丸い惑星（直径1メートルのジオラマ）を少しずつ緑の街に変えていく物語。顔がヘルメットガラスの記号（<code>^^</code> <code>&gt;&lt;</code> <code>・_・</code>）なので、<strong>AI生成でも表情が絶対に崩れません</strong>。</p>
+          <div class="concept-meta">
+            <div><span class="meta-k">グッズ適性:</span>A+（フィギュア・アクスタ・ガチャ）</div>
+            <div><span class="meta-k">AI顔ブレ耐性:</span><strong>S+（毎回同じ顔と形で量産可能）</strong></div>
+            <div><span class="meta-k">世界観の強み:</span>惑星全体が「たまごっちの画面」になる</div>
+            <div><span class="meta-k">海外展開:</span>欧米・SF好き男子＆女子に強い</div>
+          </div>
+        </div>
+
+        <div class="card is-amber">
+          <span class="badge badge-warn">案C｜箱推し・ガチャコンプ需要（コメント投票最強）</span>
+          <h3>『空き箱マンションの住人たち（仮）』— 木箱の部屋づくり</h3>
+          <p style="font-size:14px; margin-bottom:0;">最初は1つの空っぽの木箱と1人のちいさな住人からスタート。開拓が進むと「パン屋の子」「郵便屋の子」と隣の部屋に仲間が引っ越してきます。キャラクターが増えるため、<strong>「私はこの子が推し」「全種類集めたい」</strong>というガチャ・複数買い需要が生まれます。</p>
+          <div class="concept-meta">
+            <div><span class="meta-k">グッズ適性:</span>S（ミニフィギュア・部屋重ねジオラマ）</div>
+            <div><span class="meta-k">AI顔ブレ耐性:</span>A（1画面1キャラで切り替え）</div>
+            <div><span class="meta-k">世界観の強み:</span>住民票サブスク「〇〇さんの部屋」と相性抜群</div>
+            <div><span class="meta-k">海外展開:</span>ドールハウス＆シルバニア層に直撃</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>コンセプト案</th>
+              <th>AI連続制作のしやすさ</th>
+              <th>グッズ・ぬいぐるみ化</th>
+              <th>推し活の熱量</th>
+              <th>最初の一歩におすすめ度</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="row-terra">
+              <td><strong>案A：箱庭のコッペ</strong></td>
+              <td>A（単純シルエット）</td>
+              <td><strong>S+（ぬいぐるみ王道）</strong></td>
+              <td><strong>S（不憫かわいさ）</strong></td>
+              <td><strong>最有力（日本の推し活王道）</strong></td>
+            </tr>
+            <tr class="row-pick">
+              <td><strong>案B：ポケット星のカケラ</strong></td>
+              <td><strong>S+（顔ブレほぼ0%）</strong></td>
+              <td>A+（フィギュア系）</td>
+              <td>A（育成ゲーム感）</td>
+              <td><strong>最有力（海外＆安定量産）</strong></td>
+            </tr>
+            <tr>
+              <td><strong>案C：空き箱マンション</strong></td>
+              <td>B+（キャラ数分管理）</td>
+              <td><strong>S（箱推し・コンプ）</strong></td>
+              <td><strong>S（住民参加型）</strong></td>
+              <td>軌道後に案A/Bへ合流も可</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6. 第5章：最初の12話（1stシーズン）鉄板構成 -->
+    <section id="sec-episodes">
+      <h2>第5章：最初の12話（1stシーズン）鉄板構成</h2>
+      <p class="section-lead">1話だけ単発で出すのではなく、<strong>最初から12話の成長の筋書きを決めて並べる</strong>ことで、「1話を見た人がプロフィールへ飛んで全話一気見する」アルゴリズムの爆発を起こします。</p>
+
+      <div class="ep-grid">
+        <div class="ep-card">
+          <span class="ep-day">Day 1｜始まりの日</span>
+          <h3 style="font-size:15px;">何もない空き地と木の枝1本</h3>
+          <p style="font-size:13.5px; margin-bottom:0;">主人公がポツンと立ち、最初の焚き火を起こす（1回失敗してススだらけ）。最後に「次に作るのは？ ①屋根 ②ベッド」とコメント投票を投げます。</p>
+        </div>
+
+        <div class="ep-card">
+          <span class="ep-day">Day 2〜3｜初建築と失敗</span>
+          <h3 style="font-size:15px;">投票1位に挑戦 → 雨のハプニング</h3>
+          <p style="font-size:13.5px; margin-bottom:0;">コメントで選ばれたものを作るが、夜に雨が降って震える主人公。「早く屋根を作ってあげて！」と応援コメントが急増します。</p>
+        </div>
+
+        <div class="ep-card">
+          <span class="ep-day">Day 4〜7｜小さな拠点と1週目まとめ</span>
+          <h3 style="font-size:15px;">屋根と温かいランタン ＋ 初の長尺</h3>
+          <p style="font-size:13.5px; margin-bottom:0;">7日目に初めての「ちいさな家」に温かいオレンジの明かりが灯る感動回。Day 1〜7を繋いだ最初の5〜8分長尺動画もここで公開します。</p>
+        </div>
+
+        <div class="ep-card">
+          <span class="ep-day">Day 8〜10｜視聴者が世界に刻まれる</span>
+          <h3 style="font-size:15px;">コメント名入りの看板・ポストが初登場</h3>
+          <p style="font-size:13.5px; margin-bottom:0;">「一番応援コメントをくれた人の名前」や「採用されたアイデア案」の木製看板が箱庭の画面に実際に建ちます。推し活の参加熱が一気に沸騰する回です。</p>
+        </div>
+
+        <div class="ep-card" style="grid-column: 1 / -1; border-color: var(--terracotta); background: #FFFDFB;">
+          <span class="ep-day" style="background: var(--terracotta); color: #FFFFFF;">Day 11〜12｜シーズン1クライマックス</span>
+          <h3 style="font-size:15px;">小さな畑の初収穫 ＋ 遠くに「2人目の影」が現れる</h3>
+          <p style="font-size:13.5px; margin-bottom:0;">開拓した世界が少し賑やかになった夜、画面の奥の森や海から「小さな誰かの足跡（または手紙）」が見つかってシーズン1終了。全員がシーズン2をフォローして待ちます。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. 第6章：指揮体制＆追加0円の立ち上げ3ステップ -->
+    <section id="sec-roadmap">
+      <h2>第6章：指揮体制＆追加0円の立ち上げ3ステップ</h2>
+      <p class="section-lead">本業（Mrボディハック）と既存チャンネルの稼働を1ミリも落とさず、まずは追加費用ゼロで『私の世界』のテストを走らせます。</p>
+
+      <div class="crew-grid">
+        <div class="card crew-lead">
+          <span class="badge badge-sage">総指揮（全体の司令塔）</span>
+          <h3>冥王レイリー（AI動画・YouTube自律収益総監督）</h3>
+          <p style="font-size:14px; margin-bottom:0;">本業の優先順位を守りながら、既存のAI動画制作枠の配分・独立チャンネルへの展開タイミング・再生データの分析と改善・1秒ごとの品質検品をすべて統括します。</p>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-terra">キャラ・連続劇設計</span>
+          <h3>ウソップ</h3>
+          <p style="font-size:13.5px; margin-bottom:0;">愛着が湧く不器用な動き、コメント投票が盛り上がる仕掛け、12話の引きと長尺の気持ちいい構成を設計します。</p>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-warn">5階建て収益・単価設計</span>
+          <h3>ナミ</h3>
+          <p style="font-size:13.5px; margin-bottom:0;">追加0円テストの徹底、住民票メンバーシップの価格帯設計、受注ぬいぐるみやライセンス展開の採算ラインを管理します。</p>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-danger">権利・審査防衛監査</span>
+          <h3>ゾロ</h3>
+          <p style="font-size:13.5px; margin-bottom:0;">手描きラフ起点の記録保全、既存キャラとの類似検索チェック、将来の商標登録準備、YouTube収益化審査の完全クリアを監査します。</p>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-neutral">世界マップ＆住民名簿</span>
+          <h3>フランキー</h3>
+          <p style="font-size:13.5px; margin-bottom:0;">キャラ三面図と「進化する箱庭マスターマップ」の一元管理、および将来の住民名簿・グッズ案内ページの仕組みを構築します。</p>
+        </div>
+      </div>
+
+      <div class="stack-list">
+        <div class="card is-sage">
+          <span class="badge badge-sage">STEP 1｜今週（追加コスト 0円）</span>
+          <h3>コンセプト1案決定 → 手描きラフ1枚 → 三面図＆類似チェック</h3>
+          <ul style="font-size:14px; margin-bottom:0;">
+            <li>案A（コッペ）・案B（ポケット星）・案C（空き箱マンション）から1つを選びます。</li>
+            <li>著作権を守るため、まず紙またはタブレットで<strong>簡単な手描きラフを1枚</strong>描きます（上手である必要はありません）。</li>
+            <li>そのラフを元にAIで質感（羊毛・粘土・木彫り）を整えた「三面図」と「Day 1の箱庭マップ」を作り、類似キャラが世の中にないかチェックします。</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-warn">STEP 2｜2〜3週目（追加コスト 0円）</span>
+          <h3>Day 1〜3の試作3本を作り、顔ブレと反応を実測</h3>
+          <ul style="font-size:14px; margin-bottom:0;">
+            <li>既存のAI動画生成枠を使って、Day 1〜3の短い試作動画を3本作ります。</li>
+            <li>「キャラの見た目と箱庭の建物が3話とも綺麗に繋がっているか」「視聴維持率・コメント率が高いか」を確認します。</li>
+            <li>手応えが取れたら、<strong>12話分を一気に設計・制作して完全独立の新しいYouTube／TikTok／Instagramアカウントを開設</strong>します。</li>
+          </ul>
+        </div>
+
+        <div class="card is-terra">
+          <span class="badge badge-terra">STEP 3｜2ヶ月目〜（IP収益化の本格稼働）</span>
+          <h3>長尺まとめ ＋ LINEスタンプ ＋ 住民票サブスク ＋ 商標登録</h3>
+          <ul style="font-size:14px; margin-bottom:0;">
+            <li>Day 1〜30をまとめた16:9の癒やし長尺動画をYouTubeで公開し、世界中のファンから広告収益を積み上げます。</li>
+            <li>LINEスタンプ第1弾と、名前入り看板・家が建つ「住民票メンバーシップ」を開始します。</li>
+            <li>登録者・保存数が伸びてきた段階でキャラ名とシルエットの商標を出願し、受注生産ぬいぐるみ・企業コラボへ広げていきます。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    『私の世界』ミニチュア開拓×推し活キャラクターIP 企画・収益化提案書（検索非公開・社内戦略メモ）
+  </footer>
+
+  <script>
+    (function () {
+      // Sticky jump link active highlight
+      const navLinks = Array.from(document.querySelectorAll('.jump-link'));
+      const sections = navLinks
+        .map(link => document.querySelector(link.getAttribute('href')))
+        .filter(Boolean);
+
+      function updateActiveNav() {
+        const scrollPos = window.scrollY + 110;
+        let currentId = sections[0] ? sections[0].id : '';
+        for (const sec of sections) {
+          if (sec.offsetTop <= scrollPos) {
+            currentId = sec.id;
+          }
+        }
+        navLinks.forEach(link => {
+          link.classList.toggle('is-active', link.getAttribute('href') === '#' + currentId);
+        });
+      }
+
+      window.addEventListener('scroll', updateActiveNav, { passive: true });
+      navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          navLinks.forEach(l => l.classList.remove('is-active'));
+          link.classList.add('is-active');
+        });
+      });
+
+      // Copy summary memo
+      function showFeedback(el) {
+        el.classList.add('is-visible');
+        setTimeout(() => el.classList.remove('is-visible'), 2200);
+      }
+
+      function fallbackCopy(text, el) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        showFeedback(el);
+      }
+
+      document.getElementById('copySummaryBtn').addEventListener('click', () => {
+        const feedback = document.getElementById('copyFeedback');
+        const msg = [
+          '【『私の世界』ミニチュア開拓×推し活IP 戦略まとめ】',
+          '1. 単なるミニチュア風景の弱点（薄利・審査落ち）を解消する10倍強い本命IP企画。',
+          '2. 世界観とグッズ展開を守るため完全独立チャンネル化（本業・既存chとは混ぜない）。',
+          '3. 4つの地雷対策：手描きラフ起点の権利防衛／不憫で3色以内シルエット／三面図＆進化マップ固定／原価0円住民サブスク先置き。',
+          '4. 5階建て収益：SNS+LINEスタンプ → 16:9英語長尺 → 住民票サブスク → 受注グッズ → ライセンス。',
+          '5. まず追加0円で案A/B/Cから1つ選び、手描きラフ→試作3本で検証。',
+          window.location.href
+        ].join('\n');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(msg).then(() => showFeedback(feedback)).catch(() => fallbackCopy(msg, feedback));
+        } else {
+          fallbackCopy(msg, feedback);
+        }
+      });
+
+      // Pyramid Revenue Simulator
+      const simState = {
+        phase: 'mid',
+        price: 980,
+        members: 300
+      };
+
+      const phaseData = {
+        early: {
+          label: '立ち上げ期（登録1万人前後）',
+          adMin: 20000,
+          adMax: 60000,
+          adDesc: 'ショート中心＋Day1〜14まとめ＋スタンプ初期',
+          goodsMin: 10000,
+          goodsMax: 40000,
+          goodsDesc: 'LINEスタンプ＋少額受注ミニグッズ',
+          defaultMembers: 100,
+          advice: '【立ち上げ期の鉄則】まだグッズ在庫は絶対持たず、12話の連続視聴ループとLINEスタンプ・初回「名前看板」企画で熱量の高い初期住民100人を集める時期です。'
+        },
+        mid: {
+          label: '軌道期（登録5万人前後）',
+          adMin: 80000,
+          adMax: 220000,
+          adDesc: '16:9長尺まとめ（月20〜50万再生）＋スタンプ継続',
+          goodsMin: 50000,
+          goodsMax: 150000,
+          goodsDesc: '受注生産アクリル/ぬいぐるみ小ロット',
+          defaultMembers: 300,
+          advice: '【軌道期の収益核心】住民メンバーシップ（原価0円）が毎月の安定土台になります。この時期にキャラ名とシルエットの商標出願を済ませると、企業コラボの打診を受けやすくなります。'
+        },
+        break: {
+          label: 'ブレイク期（登録20万人超）',
+          adMin: 250000,
+          adMax: 700000,
+          adDesc: '日英16:9長尺総集編＋SNS全方位拡散',
+          goodsMin: 250000,
+          goodsMax: 900000,
+          goodsDesc: '受注ぬいぐるみ・ガチャ/企業コラボ案件月割換算',
+          defaultMembers: 1000,
+          advice: '【ブレイク期の青天井】グッズを自社で抱える段階から、メーカーへのライセンス許諾（売上の3〜10%ロイヤルティ）や企業WebCMへ軸足を移すと手残りと時給が一気に跳ねます。'
+        }
+      };
+
+      const phaseBtns = document.querySelectorAll('#phaseBtns .choice-btn');
+      const priceBtns = document.querySelectorAll('#priceBtns .choice-btn');
+      const memberRange = document.getElementById('memberRange');
+      const memberLabel = document.getElementById('memberLabel');
+
+      function formatYen(yen) {
+        if (yen >= 10000) {
+          const man = yen / 10000;
+          return man >= 10 ? Math.round(man).toLocaleString('ja-JP') + '万円' : man.toFixed(1).replace(/\.0$/, '') + '万円';
+        }
+        return Math.round(yen).toLocaleString('ja-JP') + '円';
+      }
+
+      function renderSim() {
+        const p = phaseData[simState.phase];
+        const subNet = Math.round(simState.members * simState.price * 0.7);
+        const totalMin = p.adMin + subNet + p.goodsMin;
+        const totalMax = p.adMax + subNet + p.goodsMax;
+
+        memberLabel.textContent = simState.members.toLocaleString('ja-JP') + '人';
+        document.getElementById('resAds').textContent = formatYen(p.adMin) + ' 〜 ' + formatYen(p.adMax);
+        document.getElementById('resAdsSub').textContent = p.adDesc;
+
+        document.getElementById('resSub').textContent = formatYen(subNet);
+        document.getElementById('resSubSub').textContent = simState.members + '人 × ' + simState.price + '円 × 手残り70%';
+
+        document.getElementById('resGoods').textContent = formatYen(p.goodsMin) + ' 〜 ' + formatYen(p.goodsMax);
+        document.getElementById('resGoodsSub').textContent = p.goodsDesc;
+
+        document.getElementById('resTotal').textContent = formatYen(totalMin) + ' 〜 ' + formatYen(totalMax);
+        document.getElementById('resTotalSub').textContent = p.label + ' の月収目安';
+        document.getElementById('simAdvice').textContent = p.advice;
+      }
+
+      phaseBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          simState.phase = btn.dataset.phase;
+          simState.members = phaseData[simState.phase].defaultMembers;
+          memberRange.value = String(simState.members);
+          phaseBtns.forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+          renderSim();
+        });
+      });
+
+      priceBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          simState.price = parseInt(btn.dataset.price, 10) || 980;
+          priceBtns.forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+          renderSim();
+        });
+      });
+
+      memberRange.addEventListener('input', () => {
+        simState.members = parseInt(memberRange.value, 10) || 300;
+        renderSim();
+      });
+
+      renderSim();
+    })();
+  </script>
+</body>
+</html>
