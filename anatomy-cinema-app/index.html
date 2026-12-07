@@ -110,23 +110,25 @@
       display: grid;
       grid-template-columns: 44px minmax(0, 1fr) 44px;
       align-items: stretch;
-      height: min(61dvh, 495px);
-      min-height: 360px;
+      height: min(64dvh, 520px);
+      min-height: 380px;
       background: #0C1411;
     }
 
-    /* Slim Vertical Biomechanical Edge Bars (Left = Shortening/Red, Right = Lengthening/Blue) */
+    /* Slim Vertical Biomechanical Edge Bars (auto-aligned with shortening/stretching body sides!) */
     .edge-meter {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 2px 12px;
+      padding: 12px 2px 14px;
       background: linear-gradient(180deg, rgba(18, 29, 25, 0.55) 0%, rgba(12, 20, 17, 0.92) 100%);
       user-select: none;
     }
-    .edge-meter.is-left { border-right: 1px solid rgba(244, 239, 230, 0.06); }
-    .edge-meter.is-right { border-left: 1px solid rgba(244, 239, 230, 0.06); }
+    .edge-meter.is-short { order: 1; border-right: 1px solid rgba(244, 239, 230, 0.06); border-left: none; }
+    .edge-meter.is-long  { order: 3; border-left: 1px solid rgba(244, 239, 230, 0.06); border-right: none; }
+    .stage-row.is-short-right .edge-meter.is-long  { order: 1; border-right: 1px solid rgba(244, 239, 230, 0.06); border-left: none; }
+    .stage-row.is-short-right .edge-meter.is-short { order: 3; border-left: 1px solid rgba(244, 239, 230, 0.06); border-right: none; }
 
     .edge-top {
       text-align: center;
@@ -208,6 +210,7 @@
     }
 
     .stage-viewport {
+      order: 2;
       position: relative;
       width: 100%;
       height: 100%;
@@ -226,46 +229,51 @@
       transition: opacity 0.20s ease, transform 0.22s ease;
     }
     #cinema-video.is-swapping { opacity: 0.22; }
-    #cinema-video.is-mirrored { transform: scaleX(-1); }
 
     .stage-status-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 8px 13px;
-      background: linear-gradient(180deg, #101A16 0%, #121E19 100%);
-      border-top: 1px solid var(--border);
-      gap: 8px;
+      padding: 7px 11px;
+      background: linear-gradient(180deg, #121E19 0%, #0E1714 100%);
+      border-bottom: 1px solid var(--border);
+      gap: 6px;
     }
     .stage-name {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       color: var(--ink);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      min-width: 0;
+    }
+    .stage-top-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
     }
     .stage-pct {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       color: var(--gold);
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
     }
 
-    /* Unified Normal <-> Abnormal Thumb Scrubber + Controls */
+    /* Ultra-Clean Single-Row Scrubber Bar */
     .control-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 10px 12px 11px;
+      border-radius: 16px;
+      padding: 8px 11px;
       margin-bottom: 9px;
     }
     .scrub-row {
       display: flex;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 9px;
+      gap: 8px;
     }
     .scrub-lbl {
       font-size: 11.5px;
@@ -329,18 +337,17 @@
       color: var(--gold);
     }
     .jump-group {
-      margin-left: auto;
       display: inline-flex;
       gap: 4px;
     }
     .jump-btn {
       appearance: none;
       border: 1px solid var(--border);
-      background: rgba(12, 20, 17, 0.65);
+      background: rgba(12, 20, 17, 0.72);
       color: var(--ink-soft);
       border-radius: 999px;
-      min-height: 35px;
-      padding: 5px 10px;
+      min-height: 28px;
+      padding: 3px 9px;
       font-size: 11px;
       font-weight: 700;
       cursor: pointer;
@@ -626,9 +633,20 @@
     <!-- === TAB 1: WIDE CINEMA STAGE WITH VERTICAL EDGE BARS === -->
     <section class="panel-view is-active" id="view-demo">
       <div class="stage-shell">
-        <div class="stage-row">
-          <!-- LEFT VERTICAL EDGE BAR: Shortening Side (Crimson + Gold) -->
-          <aside class="edge-meter is-left" aria-label="縮む側の付着部距離">
+        <div class="stage-status-bar">
+          <span class="stage-name" id="stage-name">首・肩こり</span>
+          <div class="stage-top-right">
+            <span class="stage-pct" id="stage-pct">正常 0%</span>
+            <div class="jump-group">
+              <button type="button" class="jump-btn is-active" data-jump="0">正常</button>
+              <button type="button" class="jump-btn" data-jump="100">異常</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage-row is-short-right" id="stage-row">
+          <!-- SHORTENING VERTICAL EDGE BAR (Crimson + Gold) -->
+          <aside class="edge-meter is-short" aria-label="縮む側の付着部距離">
             <div class="edge-top">
               <span class="edge-lbl is-red">縮む</span>
               <span class="edge-num" id="val-short">100%</span>
@@ -637,7 +655,6 @@
               <div class="edge-rail"></div>
               <div class="edge-span is-red" id="bar-short" style="height: 68%;"></div>
             </div>
-            <div class="edge-foot">濃赤<br />金線</div>
           </aside>
 
           <!-- CENTER UNOBSTRUCTED ANATOMY STAGE -->
@@ -648,14 +665,14 @@
               webkit-playsinline
               muted
               preload="auto"
-              poster="./videos/desk_poster.webp?v=20261207v3"
-              src="./videos/desk.mp4?v=20261207v3"
+              poster="./videos/desk_poster.webp?v=20261207v5"
+              src="./videos/desk.mp4?v=20261207v5"
               aria-label="正常から異常へ付着部が動いて伸縮する多層筋膜アニメーション"
             ></video>
           </div>
 
-          <!-- RIGHT VERTICAL EDGE BAR: Stretching Side (Slate-Blue) -->
-          <aside class="edge-meter is-right" aria-label="伸びる側の付着部距離">
+          <!-- STRETCHING VERTICAL EDGE BAR (Slate-Blue) -->
+          <aside class="edge-meter is-long" aria-label="伸びる側の付着部距離">
             <div class="edge-top">
               <span class="edge-lbl is-blue">伸び</span>
               <span class="edge-num" id="val-long">100%</span>
@@ -664,55 +681,40 @@
               <div class="edge-rail"></div>
               <div class="edge-span is-blue" id="bar-long" style="height: 60%;"></div>
             </div>
-            <div class="edge-foot">青灰<br />伸張</div>
           </aside>
-        </div>
-
-        <div class="stage-status-bar">
-          <span class="stage-name" id="stage-name">首・肩こり（片側表示）</span>
-          <span class="stage-pct" id="stage-pct">正常 0%</span>
         </div>
       </div>
 
-      <!-- Unified Normal <-> Abnormal Scrubber + Compact Controls + 1-Tap Mirror -->
+      <!-- Ultra-Clean Single-Row Play + Normal <-> Abnormal Scrubber -->
       <div class="control-card">
         <div class="scrub-row">
+          <button type="button" class="ctrl-btn is-on" id="btn-play">❚❚ 再生</button>
           <span class="scrub-lbl">正常</span>
           <input type="range" min="0" max="100" value="0" id="scrub-slider" class="scrub-input" aria-label="正常から異常への変化" />
           <span class="scrub-lbl is-abn">異常</span>
         </div>
-        <div class="play-bar">
-          <button type="button" class="ctrl-btn is-on" id="btn-play">❚❚ 再生</button>
-          <button type="button" class="ctrl-btn" id="btn-slow">0.5×</button>
-          <button type="button" class="ctrl-btn" id="btn-mirror" title="左右を切り替えて確認">左右反転</button>
-          <div class="jump-group">
-            <button type="button" class="jump-btn is-active" data-jump="0">正常</button>
-            <button type="button" class="jump-btn" data-jump="100">異常</button>
-          </div>
-        </div>
       </div>
 
-      <!-- 1-Tap Bundled Daily-Life 4-Scenario Switcher (Single Unilateral Representative per Habit!) -->
+      <!-- 1-Tap Bundled Daily-Life 4-Scenario Switcher -->
       <div class="sec-head-row">
-        <span class="sec-kicker">日常の動作で1タップ切替（片側代表）</span>
-        <span class="sec-note">反対側は「左右反転」で確認</span>
+        <span class="sec-kicker">日常の動作で1タップ切替</span>
       </div>
       <div class="scenario-grid" role="group" aria-label="日常動作の切替">
         <button type="button" class="sc-btn is-active" data-sc="desk">
           <span class="sc-title">1. 首・肩こり</span>
-          <span class="sc-tags">PC・スマホ・勉強（片側）</span>
+          <span class="sc-tags">PC・スマホ・勉強</span>
         </button>
         <button type="button" class="sc-btn" data-sc="swayback">
           <span class="sc-title">2. 反り腰・腰</span>
-          <span class="sc-tags">立ち仕事・抱っこ（片側）</span>
+          <span class="sc-tags">立ち仕事・抱っこ</span>
         </button>
         <button type="button" class="sc-btn" data-sc="cramp">
           <span class="sc-title">3. 足がつる</span>
-          <span class="sc-tags">こむら返り・冷え（片側）</span>
+          <span class="sc-tags">こむら返り・冷え</span>
         </button>
         <button type="button" class="sc-btn" data-sc="sitting">
           <span class="sc-title">4. 足組み・骨盤</span>
-          <span class="sc-tags">片側傾きモデル（反転可）</span>
+          <span class="sc-tags">骨盤の傾き・お尻</span>
         </button>
       </div>
 
@@ -832,12 +834,12 @@
   </main>
 
   <script>
-    const ASSET_V = '20261207v4';
+    const ASSET_V = '20261207v5';
 
     const SCENARIOS = {
       desk: {
-        name: '首・肩こり（片側表示）',
-        nameMirrored: '首・肩こり（反対側へ反転）',
+        name: '首・肩こり',
+        shortSide: 'right',
         videoUrl: `./videos/desk.mp4?v=${ASSET_V}`,
         posterUrl: `./videos/desk_poster.webp?v=${ASSET_V}`,
         activeEndSec: 6.8,
@@ -854,8 +856,8 @@
         ],
       },
       swayback: {
-        name: '反り腰・腰（片側表示）',
-        nameMirrored: '反り腰・腰（反対側へ反転）',
+        name: '反り腰・腰',
+        shortSide: 'left',
         videoUrl: `./videos/swayback.mp4?v=${ASSET_V}`,
         posterUrl: `./videos/swayback_poster.webp?v=${ASSET_V}`,
         activeEndSec: 6.8,
@@ -872,8 +874,8 @@
         ],
       },
       cramp: {
-        name: '足がつる仕組み（足裏〜もも裏）',
-        nameMirrored: '足がつる仕組み（反対側へ反転）',
+        name: '足がつる（足裏〜もも裏）',
+        shortSide: 'left',
         videoUrl: `./videos/cramp.mp4?v=${ASSET_V}`,
         posterUrl: `./videos/cramp_poster.webp?v=${ASSET_V}`,
         activeEndSec: 6.8,
@@ -890,15 +892,15 @@
         ],
       },
       sitting: {
-        name: '足組み・骨盤（片側傾きの例）',
-        nameMirrored: '足組み・骨盤（反対側へ反転）',
+        name: '足組み・骨盤',
+        shortSide: 'right',
         videoUrl: `./videos/sitting.mp4?v=${ASSET_V}`,
         posterUrl: `./videos/sitting_poster.webp?v=${ASSET_V}`,
         activeEndSec: 6.8,
         shortDelta: -18,
         longDelta: +20,
         catchText: '正常な骨盤が片側へ傾くと、縮む側のお尻の付着部が近づき、反対側の腰とお尻が離れて伸びる',
-        red: '片側へ傾いた側では骨盤とお尻の付着部が近づき、多層の筋膜が折り重なって赤みが濃く溜まります（反対に組むと左右逆になります）。',
+        red: '片側へ傾いた側では骨盤とお尻の付着部が近づき、多層の筋膜が折り重なって赤みが濃く溜まります。',
         gold: '固まり続ける片側お尻の深層の中に、ロックの芯となる繊細な金色線が浮かび上がります。',
         blue: '反対側では腰とお尻の付着部が斜めに離れ、青灰へ引き伸ばされ続けて重だるさにつながります。',
         careTitle: '足組み・骨盤の30秒リセット',
@@ -910,12 +912,11 @@
     };
 
     const video = document.getElementById('cinema-video');
+    const stageRow = document.getElementById('stage-row');
     const stageNameEl = document.getElementById('stage-name');
     const stagePctEl = document.getElementById('stage-pct');
     const scrubSlider = document.getElementById('scrub-slider');
     const btnPlay = document.getElementById('btn-play');
-    const btnSlow = document.getElementById('btn-slow');
-    const btnMirror = document.getElementById('btn-mirror');
     const jumpBtns = Array.from(document.querySelectorAll('[data-jump]'));
     const valShort = document.getElementById('val-short');
     const valLong = document.getElementById('val-long');
@@ -931,8 +932,6 @@
 
     let currentKey = 'desk';
     let isPlaying = true;
-    let isSlow = false;
-    let isMirrored = false;
     let isScrubbing = false;
     let holdTimer = null;
     const blobCache = {};
@@ -992,7 +991,7 @@
     function startPlaybackLoop() {
       clearHold();
       setPlayingUI(true);
-      video.playbackRate = isSlow ? 0.5 : 1.0;
+      video.playbackRate = 1.0;
       const p = video.play();
       if (p && typeof p.catch === 'function') p.catch(() => {});
     }
@@ -1013,14 +1012,10 @@
       updateTelemetry(pct);
     }
 
-    function updateStageTitle() {
-      const sc = SCENARIOS[currentKey];
-      stageNameEl.textContent = isMirrored ? sc.nameMirrored : sc.name;
-    }
-
     function updateCopy(key) {
       const sc = SCENARIOS[key];
-      updateStageTitle();
+      stageNameEl.textContent = sc.name;
+      stageRow.classList.toggle('is-short-right', sc.shortSide === 'right');
       insCatch.textContent = sc.catchText;
       insRed.textContent = sc.red;
       insGold.textContent = sc.gold;
@@ -1065,7 +1060,7 @@
       if (currentKey !== key) return;
 
       video.currentTime = 0;
-      video.playbackRate = isSlow ? 0.5 : 1.0;
+      video.playbackRate = 1.0;
       video.classList.remove('is-swapping');
       updateTelemetry(0);
       if (autoPlay) {
@@ -1099,7 +1094,7 @@
         updateTelemetry(0);
         holdTimer = setTimeout(() => {
           if (!isPlaying) return;
-          video.playbackRate = isSlow ? 0.5 : 1.0;
+          video.playbackRate = 1.0;
           const p = video.play();
           if (p && typeof p.catch === 'function') p.catch(() => {});
         }, 700);
@@ -1145,20 +1140,6 @@
       }
     });
 
-    btnSlow.addEventListener('click', () => {
-      isSlow = !isSlow;
-      video.playbackRate = isSlow ? 0.5 : 1.0;
-      btnSlow.classList.toggle('is-on', isSlow);
-      btnSlow.textContent = isSlow ? '0.5× 中' : '0.5×';
-    });
-
-    btnMirror.addEventListener('click', () => {
-      isMirrored = !isMirrored;
-      video.classList.toggle('is-mirrored', isMirrored);
-      btnMirror.classList.toggle('is-on', isMirrored);
-      updateStageTitle();
-    });
-
     jumpBtns.forEach((b) => {
       b.addEventListener('click', () => {
         pausePlayback();
@@ -1167,16 +1148,11 @@
     });
 
     window.__cinemaQA = {
-      setState: async (key, pct, mirror = false) => {
+      setState: async (key, pct) => {
         clearHold();
         pausePlayback();
-        isMirrored = !!mirror;
-        video.classList.toggle('is-mirrored', isMirrored);
-        btnMirror.classList.toggle('is-on', isMirrored);
         if (currentKey !== key || !blobCache[key] || video.readyState < 2) {
           await selectScenario(key, false);
-        } else {
-          updateStageTitle();
         }
         const sc = SCENARIOS[key];
         const dur = Math.min(video.duration || 8.0, sc.activeEndSec);
