@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#0C1411" />
   <link rel="icon" href="data:," />
-  <title>Rooton 3D 図鑑｜日常動作×多層筋膜アニメーション試作</title>
+  <title>Rooton 3D 図鑑｜正常⇄異常 多層筋膜アニメーション</title>
   <style>
     :root {
       --bg: #0C1411;
@@ -39,20 +39,20 @@
     .app {
       max-width: 480px;
       margin: 0 auto;
-      padding: calc(10px + env(safe-area-inset-top)) 14px calc(28px + env(safe-area-inset-bottom));
+      padding: calc(8px + env(safe-area-inset-top)) 12px calc(24px + env(safe-area-inset-bottom));
     }
 
-    /* Minimal Top Bar (Zero overlap with anatomy stage) */
+    /* Ultra-Compact Top Bar */
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
+      gap: 8px;
+      margin-bottom: 8px;
     }
     .brand {
       font-family: var(--serif);
-      font-size: 17px;
+      font-size: 16.5px;
       font-weight: 500;
       letter-spacing: 0.04em;
       color: var(--ink);
@@ -62,7 +62,7 @@
       display: block;
       font-family: var(--sans);
       font-size: 9.5px;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       color: var(--gold);
       margin-top: 1px;
     }
@@ -81,7 +81,7 @@
       color: var(--ink-soft);
       font-size: 11.5px;
       font-weight: 600;
-      padding: 6px 12px;
+      padding: 6px 11px;
       border-radius: 999px;
       min-height: 32px;
       cursor: pointer;
@@ -97,7 +97,7 @@
     .panel-view { display: none; }
     .panel-view.is-active { display: block; }
 
-    /* Real Cinema Video Stage (Zero text overlaid on anatomy!) */
+    /* Expanded Cinema Stage with Dedicated Left/Right Vertical Edge Bars (ZERO overlap with 3D model!) */
     .stage-shell {
       background: #0C1411;
       border: 1px solid var(--border);
@@ -106,11 +106,111 @@
       margin-bottom: 9px;
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
     }
+    .stage-row {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr) 44px;
+      align-items: stretch;
+      height: min(61dvh, 495px);
+      min-height: 360px;
+      background: #0C1411;
+    }
+
+    /* Slim Vertical Biomechanical Edge Bars (Left = Shortening/Red, Right = Lengthening/Blue) */
+    .edge-meter {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 2px 12px;
+      background: linear-gradient(180deg, rgba(18, 29, 25, 0.55) 0%, rgba(12, 20, 17, 0.92) 100%);
+      user-select: none;
+    }
+    .edge-meter.is-left { border-right: 1px solid rgba(244, 239, 230, 0.06); }
+    .edge-meter.is-right { border-left: 1px solid rgba(244, 239, 230, 0.06); }
+
+    .edge-top {
+      text-align: center;
+      line-height: 1.25;
+    }
+    .edge-lbl {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-bottom: 2px;
+    }
+    .edge-lbl.is-red { color: var(--red-soft); }
+    .edge-lbl.is-blue { color: var(--blue-soft); }
+    .edge-num {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .edge-track {
+      position: relative;
+      flex: 1;
+      width: 14px;
+      margin: 10px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    /* Faint neutral 100% reference rail behind the living span */
+    .edge-rail {
+      position: absolute;
+      top: 12%;
+      bottom: 12%;
+      width: 2px;
+      border-radius: 99px;
+      background: rgba(244, 239, 230, 0.12);
+    }
+    .edge-span {
+      position: relative;
+      width: 4px;
+      border-radius: 99px;
+      transition: height 0.07s linear;
+    }
+    .edge-span.is-red {
+      background: linear-gradient(180deg, var(--red) 0%, var(--gold) 50%, var(--red) 100%);
+      box-shadow: 0 0 8px rgba(200, 44, 51, 0.45);
+    }
+    .edge-span.is-blue {
+      background: linear-gradient(180deg, #4B6E8E 0%, #98C2E6 50%, #4B6E8E 100%);
+      box-shadow: 0 0 8px rgba(100, 135, 168, 0.42);
+    }
+    /* Ivory bone-attachment endpoints (move closer on shorten, farther apart on stretch!) */
+    .edge-span::before,
+    .edge-span::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      transform: translateX(-50%);
+      background: #F4EFE6;
+      box-shadow: 0 0 0 2px #0C1411;
+    }
+    .edge-span::before { top: -3px; }
+    .edge-span::after { bottom: -3px; }
+
+    .edge-foot {
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--ink-dim);
+      letter-spacing: 0.03em;
+      text-align: center;
+      line-height: 1.2;
+    }
+
     .stage-viewport {
       position: relative;
       width: 100%;
-      aspect-ratio: 4 / 5;
-      max-height: 53dvh;
+      height: 100%;
       background: #0C1411;
       display: flex;
       align-items: center;
@@ -123,9 +223,10 @@
       object-fit: contain;
       background: #0C1411;
       display: block;
-      transition: opacity 0.22s ease;
+      transition: opacity 0.20s ease, transform 0.22s ease;
     }
-    #cinema-video.is-swapping { opacity: 0.25; }
+    #cinema-video.is-swapping { opacity: 0.22; }
+    #cinema-video.is-mirrored { transform: scaleX(-1); }
 
     .stage-status-bar {
       display: flex;
@@ -152,102 +253,27 @@
       white-space: nowrap;
     }
 
-    /* Live Origin-to-Insertion Attachment Distance Meters (Synced 1:1 with real skeletal movement!) */
-    .attach-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 6px;
-      margin-bottom: 9px;
-    }
-    .attach-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 8px 10px 9px;
-    }
-    .attach-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 4px;
-      margin-bottom: 5px;
-    }
-    .attach-label {
-      font-size: 10.5px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-    .attach-label.is-red { color: var(--red-soft); }
-    .attach-label.is-blue { color: var(--blue-soft); }
-    .attach-val {
-      font-size: 10.5px;
-      font-weight: 700;
-      color: var(--ink);
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
-    .attach-track {
-      position: relative;
-      height: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .attach-span {
-      position: relative;
-      height: 3.5px;
-      border-radius: 99px;
-      transition: width 0.06s linear;
-    }
-    .attach-span.is-red {
-      background: linear-gradient(90deg, var(--red) 0%, var(--gold) 50%, var(--red) 100%);
-    }
-    .attach-span.is-blue {
-      background: linear-gradient(90deg, #4B6E8E 0%, #8CB5D8 50%, #4B6E8E 100%);
-    }
-    .attach-span::before,
-    .attach-span::after {
-      content: "";
-      position: absolute;
-      top: 50%;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      transform: translateY(-50%);
-      background: #F4EFE6;
-      box-shadow: 0 0 0 2px #0C1411;
-    }
-    .attach-span::before { left: -3px; }
-    .attach-span::after { right: -3px; }
-    .attach-sub {
-      margin-top: 3px;
-      font-size: 9.8px;
-      color: var(--ink-dim);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    /* Thumb Scrubber + Play/Slow + 0%/100% Instant Jump */
+    /* Unified Normal <-> Abnormal Thumb Scrubber + Controls */
     .control-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 10px 12px 11px;
-      margin-bottom: 10px;
+      margin-bottom: 9px;
     }
     .scrub-row {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 10px;
       margin-bottom: 9px;
     }
     .scrub-lbl {
-      font-size: 11px;
-      font-weight: 600;
+      font-size: 11.5px;
+      font-weight: 700;
       color: var(--ink-soft);
       white-space: nowrap;
     }
+    .scrub-lbl.is-abn { color: var(--gold); }
     .scrub-input {
       -webkit-appearance: none;
       appearance: none;
@@ -278,7 +304,7 @@
     .play-bar {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-wrap: nowrap;
     }
     .ctrl-btn {
@@ -288,7 +314,7 @@
       color: var(--ink);
       border-radius: 999px;
       min-height: 35px;
-      padding: 6px 11px;
+      padding: 6px 10px;
       font-size: 11px;
       font-weight: 600;
       cursor: pointer;
@@ -310,25 +336,40 @@
     .jump-btn {
       appearance: none;
       border: 1px solid var(--border);
-      background: rgba(12, 20, 17, 0.6);
+      background: rgba(12, 20, 17, 0.65);
       color: var(--ink-soft);
       border-radius: 999px;
       min-height: 35px;
-      padding: 5px 9px;
-      font-size: 10.5px;
-      font-weight: 600;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
     }
-    .jump-btn:active { border-color: var(--gold); color: var(--gold); }
+    .jump-btn.is-active {
+      border-color: rgba(229, 200, 130, 0.65);
+      color: var(--gold);
+      background: rgba(229, 200, 130, 0.10);
+    }
 
-    /* 1-Tap Bundled Daily-Life 4-Scenario Switcher */
+    /* 1-Tap Bundled Daily-Life 4-Scenario Switcher (Unilateral Clean = Half the Menu!) */
+    .sec-head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0 2px 6px;
+      gap: 8px;
+    }
     .sec-kicker {
       font-size: 10.5px;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       color: var(--gold);
-      margin: 0 0 7px 2px;
+    }
+    .sec-note {
+      font-size: 10px;
+      color: var(--ink-dim);
+      white-space: nowrap;
     }
     .scenario-grid {
       display: grid;
@@ -342,8 +383,8 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 10px 11px;
-      min-height: 54px;
+      padding: 9px 11px;
+      min-height: 52px;
       cursor: pointer;
       transition: border-color 0.16s ease, background 0.16s ease, transform 0.1s ease;
     }
@@ -371,26 +412,26 @@
       text-overflow: ellipsis;
     }
 
-    /* Insight & 30s Care Card (Plain JLS Japanese) */
+    /* Insight & 30s Care Card */
     .insight-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 14px 14px 15px;
-      margin-bottom: 12px;
+      padding: 13px 14px 14px;
+      margin-bottom: 11px;
     }
     .insight-catch {
       font-family: var(--serif);
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 600;
       line-height: 1.5;
       color: var(--ink);
-      margin-bottom: 10px;
+      margin-bottom: 9px;
     }
     .layer-rows {
       display: grid;
-      gap: 7px;
-      margin-bottom: 12px;
+      gap: 6px;
+      margin-bottom: 10px;
     }
     .layer-row {
       display: flex;
@@ -418,7 +459,7 @@
 
     .care-toggle {
       border-top: 1px solid var(--border);
-      padding-top: 10px;
+      padding-top: 9px;
     }
     .care-toggle summary {
       list-style: none;
@@ -429,11 +470,11 @@
       font-size: 12.5px;
       font-weight: 700;
       color: var(--gold);
-      min-height: 36px;
+      min-height: 34px;
     }
     .care-toggle summary::-webkit-details-marker { display: none; }
     .care-body {
-      padding-top: 8px;
+      padding-top: 7px;
       font-size: 12px;
       line-height: 1.65;
       color: var(--ink-soft);
@@ -564,7 +605,7 @@
       line-height: 1.55;
       color: var(--ink-dim);
       text-align: center;
-      margin-top: 12px;
+      margin-top: 10px;
       padding: 0 6px;
     }
   </style>
@@ -574,7 +615,7 @@
     <header class="topbar">
       <div class="brand">
         Rooton 3D 図鑑
-        <small>まっすぐ0%起点・付着部連動アニメ</small>
+        <small>正常 ⇄ 異常・片側モデル図鑑</small>
       </div>
       <nav class="view-tabs" role="tablist" aria-label="表示切替">
         <button type="button" class="view-tab is-active" data-view="demo">動作アニメ</button>
@@ -582,86 +623,96 @@
       </nav>
     </header>
 
-    <!-- === TAB 1: TRUE START-STRAIGHT -> ATTACHMENT-SHIFT CINEMA ANIMATION === -->
+    <!-- === TAB 1: WIDE CINEMA STAGE WITH VERTICAL EDGE BARS === -->
     <section class="panel-view is-active" id="view-demo">
       <div class="stage-shell">
-        <div class="stage-viewport">
-          <video
-            id="cinema-video"
-            playsinline
-            webkit-playsinline
-            muted
-            preload="auto"
-            poster="./videos/desk_poster.webp?v=20261207v2"
-            src="./videos/desk.mp4?v=20261207v2"
-            aria-label="まっすぐ姿勢から付着部が動いて伸縮する多層筋膜アニメーション"
-          ></video>
+        <div class="stage-row">
+          <!-- LEFT VERTICAL EDGE BAR: Shortening Side (Crimson + Gold) -->
+          <aside class="edge-meter is-left" aria-label="縮む側の付着部距離">
+            <div class="edge-top">
+              <span class="edge-lbl is-red">縮む</span>
+              <span class="edge-num" id="val-short">100%</span>
+            </div>
+            <div class="edge-track">
+              <div class="edge-rail"></div>
+              <div class="edge-span is-red" id="bar-short" style="height: 68%;"></div>
+            </div>
+            <div class="edge-foot">濃赤<br />金線</div>
+          </aside>
+
+          <!-- CENTER UNOBSTRUCTED ANATOMY STAGE -->
+          <div class="stage-viewport">
+            <video
+              id="cinema-video"
+              playsinline
+              webkit-playsinline
+              muted
+              preload="auto"
+              poster="./videos/desk_poster.webp?v=20261207v3"
+              src="./videos/desk.mp4?v=20261207v3"
+              aria-label="正常から異常へ付着部が動いて伸縮する多層筋膜アニメーション"
+            ></video>
+          </div>
+
+          <!-- RIGHT VERTICAL EDGE BAR: Stretching Side (Slate-Blue) -->
+          <aside class="edge-meter is-right" aria-label="伸びる側の付着部距離">
+            <div class="edge-top">
+              <span class="edge-lbl is-blue">伸び</span>
+              <span class="edge-num" id="val-long">100%</span>
+            </div>
+            <div class="edge-track">
+              <div class="edge-rail"></div>
+              <div class="edge-span is-blue" id="bar-long" style="height: 60%;"></div>
+            </div>
+            <div class="edge-foot">青灰<br />伸張</div>
+          </aside>
         </div>
+
         <div class="stage-status-bar">
-          <span class="stage-name" id="stage-name">デスク・スマホ首（PC・勉強・読書）</span>
-          <span class="stage-pct" id="stage-pct">0% まっすぐ</span>
+          <span class="stage-name" id="stage-name">首・肩こり（片側表示）</span>
+          <span class="stage-pct" id="stage-pct">正常 0%</span>
         </div>
       </div>
 
-      <!-- Synchronized Origin-to-Insertion Attachment Distance Meters -->
-      <div class="attach-grid" aria-label="筋肉の付着部どうしの距離変化">
-        <div class="attach-box">
-          <div class="attach-head">
-            <span class="attach-label is-red">縮む側・濃赤</span>
-            <span class="attach-val" id="val-short">距離 100%</span>
-          </div>
-          <div class="attach-track">
-            <div class="attach-span is-red" id="bar-short" style="width: 78%;"></div>
-          </div>
-          <div class="attach-sub" id="sub-short">耳の後ろ ↔ 鎖骨・胸が近づく</div>
-        </div>
-        <div class="attach-box">
-          <div class="attach-head">
-            <span class="attach-label is-blue">伸びる側・青灰</span>
-            <span class="attach-val" id="val-long">距離 100%</span>
-          </div>
-          <div class="attach-track">
-            <div class="attach-span is-blue" id="bar-long" style="width: 62%;"></div>
-          </div>
-          <div class="attach-sub" id="sub-long">後頭部 ↔ 肩・背中が離れる</div>
-        </div>
-      </div>
-
-      <!-- Thumb Scrubber + Play/Slow + 0%/100% Compare Jump -->
+      <!-- Unified Normal <-> Abnormal Scrubber + Compact Controls + 1-Tap Mirror -->
       <div class="control-card">
         <div class="scrub-row">
-          <span class="scrub-lbl">まっすぐ0%</span>
-          <input type="range" min="0" max="100" value="0" id="scrub-slider" class="scrub-input" aria-label="姿勢の進み具合" />
-          <span class="scrub-lbl" id="scrub-end">クセ100%</span>
+          <span class="scrub-lbl">正常</span>
+          <input type="range" min="0" max="100" value="0" id="scrub-slider" class="scrub-input" aria-label="正常から異常への変化" />
+          <span class="scrub-lbl is-abn">異常</span>
         </div>
         <div class="play-bar">
-          <button type="button" class="ctrl-btn is-on" id="btn-play">❚❚ 再生中</button>
+          <button type="button" class="ctrl-btn is-on" id="btn-play">❚❚ 再生</button>
           <button type="button" class="ctrl-btn" id="btn-slow">0.5×</button>
+          <button type="button" class="ctrl-btn" id="btn-mirror" title="左右を切り替えて確認">左右反転</button>
           <div class="jump-group">
-            <button type="button" class="jump-btn" data-jump="0">0%起点</button>
-            <button type="button" class="jump-btn" data-jump="100">100%比較</button>
+            <button type="button" class="jump-btn is-active" data-jump="0">正常</button>
+            <button type="button" class="jump-btn" data-jump="100">異常</button>
           </div>
         </div>
       </div>
 
-      <!-- 1-Tap Bundled Daily-Life 4-Scenario Switcher -->
-      <div class="sec-kicker">日常の動作で1タップ切替（4大まとめ）</div>
+      <!-- 1-Tap Bundled Daily-Life 4-Scenario Switcher (Single Unilateral Representative per Habit!) -->
+      <div class="sec-head-row">
+        <span class="sec-kicker">日常の動作で1タップ切替（片側代表）</span>
+        <span class="sec-note">反対側は「左右反転」で確認</span>
+      </div>
       <div class="scenario-grid" role="group" aria-label="日常動作の切替">
         <button type="button" class="sc-btn is-active" data-sc="desk">
-          <span class="sc-title">1. デスク・スマホ首</span>
-          <span class="sc-tags">PC・スマホ・勉強・読書</span>
+          <span class="sc-title">1. 首・肩こり</span>
+          <span class="sc-tags">PC・スマホ・勉強（片側）</span>
         </button>
         <button type="button" class="sc-btn" data-sc="swayback">
-          <span class="sc-title">2. 反り腰・立ち仕事</span>
-          <span class="sc-tags">立ち仕事・抱っこ・ヒール</span>
+          <span class="sc-title">2. 反り腰・腰</span>
+          <span class="sc-tags">立ち仕事・抱っこ（片側）</span>
         </button>
         <button type="button" class="sc-btn" data-sc="cramp">
-          <span class="sc-title">3. 足がつる仕組み</span>
-          <span class="sc-tags">こむら返り・冷え・立ち疲れ</span>
+          <span class="sc-title">3. 足がつる</span>
+          <span class="sc-tags">こむら返り・冷え（片側）</span>
         </button>
         <button type="button" class="sc-btn" data-sc="sitting">
-          <span class="sc-title">4. 座りっぱなし・足組み</span>
-          <span class="sc-tags">長時間座り・運転・片側重み</span>
+          <span class="sc-title">4. 足組み・骨盤</span>
+          <span class="sc-tags">片側傾きモデル（反転可）</span>
         </button>
       </div>
 
@@ -669,9 +720,9 @@
       <article class="insight-card">
         <h2 class="insight-catch" id="ins-catch"></h2>
         <div class="layer-rows">
-          <div class="layer-row"><span class="layer-badge lb-red">付着部が近づく</span><span id="ins-red"></span></div>
-          <div class="layer-row"><span class="layer-badge lb-gold">内側の金線</span><span id="ins-gold"></span></div>
-          <div class="layer-row"><span class="layer-badge lb-blue">付着部が離れる</span><span id="ins-blue"></span></div>
+          <div class="layer-row"><span class="layer-badge lb-red">縮む（濃赤）</span><span id="ins-red"></span></div>
+          <div class="layer-row"><span class="layer-badge lb-gold">張力芯（金）</span><span id="ins-gold"></span></div>
+          <div class="layer-row"><span class="layer-badge lb-blue">伸び（青灰）</span><span id="ins-blue"></span></div>
         </div>
         <details class="care-toggle" id="care-details">
           <summary>
@@ -692,7 +743,7 @@
         <span class="biz-arrow">→</span>
       </button>
 
-      <p class="disclaimer">※本試作は日常姿勢と体のつながりを学ぶための解説モデルです（医学的な診断・治療を目的としたものではありません）。公開中の公式ホームページは完成承認まで従来の安定版を維持しています。</p>
+      <p class="disclaimer">※本試作は日常姿勢と体の仕組みを学ぶための解説モデルです（医学的な診断・治療を目的としたものではありません）。公開中の公式ホームページは完成承認まで従来の安定版を維持しています。</p>
     </section>
 
     <!-- === TAB 2: APP MONETIZATION & SALES STRATEGY === -->
@@ -781,87 +832,79 @@
   </main>
 
   <script>
-    const ASSET_V = '20261207v2';
+    const ASSET_V = '20261207v4';
 
     const SCENARIOS = {
       desk: {
-        name: 'デスク・スマホ首（PC・勉強・読書）',
-        endLabel: 'うつむき100%',
+        name: '首・肩こり（片側表示）',
+        nameMirrored: '首・肩こり（反対側へ反転）',
         videoUrl: `./videos/desk.mp4?v=${ASSET_V}`,
         posterUrl: `./videos/desk_poster.webp?v=${ASSET_V}`,
         activeEndSec: 6.8,
-        shortSub: '耳の後ろ ↔ 鎖骨・胸が近づく',
-        longSub: '後頭部 ↔ 肩・背中が離れる',
         shortDelta: -22,
         longDelta: +24,
-        catchText: 'まっすぐの頭が前へずれると、前の付着部が近づいて縮み、後ろの付着部が離れて伸びる',
-        red: '耳の後ろと鎖骨・胸の付着部が近づき、重なり合う首前と胸の筋膜がギュッと縮んで赤みが濃くなります。',
+        catchText: '正常から頭が前へずれると、前の付着部が近づいて縮み、後ろの付着部が離れて伸びる',
+        red: '耳の後ろと鎖骨・胸の付着部が近づき、重なる首前と胸の筋膜がギュッと縮んで赤みが濃くなります。',
         gold: '一番縮み続ける首前から鎖骨の奥の中に、引き込みの芯となる繊細な金色の張力線が浮かびます。',
         blue: '反対側の後頭部と肩・背中の付着部は大きく離れ、首裏〜背中の筋膜が青灰へ引き伸ばされ続けます。',
-        careTitle: 'デスク・スマホ首の30秒ゆるめ手順',
+        careTitle: '首・肩こりの30秒ゆるめ手順',
         careSteps: [
           '鎖骨のすぐ下に指の腹を軽く当て、息をゆっくり吐きながら胸の付着部をやさしく広げます（15秒）。',
-          'あごを軽く引いて頭をまっすぐの位置へ戻し、首の前後の距離が整う感覚で深呼吸を2回くり返します。',
+          'あごを軽く引いて頭を正常な位置へ戻し、首の前後の距離が整う感覚で深呼吸を2回くり返します。',
         ],
       },
       swayback: {
-        name: '反り腰・立ち仕事（抱っこ・ヒール）',
-        endLabel: '腰そり100%',
+        name: '反り腰・腰（片側表示）',
+        nameMirrored: '反り腰・腰（反対側へ反転）',
         videoUrl: `./videos/swayback.mp4?v=${ASSET_V}`,
         posterUrl: `./videos/swayback_poster.webp?v=${ASSET_V}`,
         activeEndSec: 6.8,
-        shortSub: '肋骨・骨盤 ↔ 付け根が近づく',
-        longSub: 'みぞおち ↔ 恥骨・お尻が離れる',
         shortDelta: -20,
         longDelta: +22,
-        catchText: '水平な骨盤が前に傾くと、腰と股関節の付着部が近づいて縮み、お腹とお尻が離れて伸びる',
+        catchText: '正常な骨盤が前に傾くと、腰と付け根の付着部が近づいて縮み、お腹とお尻が離れて伸びる',
         red: '骨盤が前へ傾くことで、腰の後ろと股関節の前の付着部どうしが近づき、多層の筋膜が重なって濃い赤に変わります。',
         gold: '縮み続ける腰のくびれと付け根の奥の中に、骨盤を前へ固定する一番強い張力の金色線が通ります。',
         blue: '反対側の下っ腹（肋骨↔恥骨）とお尻（骨盤↔もも裏）は付着部が離れ、青灰へ引き伸ばされ続けます。',
-        careTitle: '反り腰・立ち仕事の30秒ゆるめ手順',
+        careTitle: '反り腰・腰の30秒ゆるめ手順',
         careSteps: [
-          '片脚を後ろへ軽く引き、息を吐きながら恥骨を少しだけ前へ起こして股関節前の付着部を広げます（左右15秒）。',
-          'みぞおちの力を抜き、骨盤が水平に戻る位置でゆっくり息を吐き切ります。',
+          '片脚を後ろへ軽く引き、息を吐きながら恥骨を少しだけ前へ起こして付け根の付着部を広げます（左右15秒）。',
+          'みぞおちの力を抜き、骨盤が正常な水平へ戻る位置でゆっくり息を吐き切ります。',
         ],
       },
       cramp: {
-        name: '足がつる仕組み（冷え・立ち疲れ）',
-        endLabel: '過緊張100%',
+        name: '足がつる仕組み（足裏〜もも裏）',
+        nameMirrored: '足がつる仕組み（反対側へ反転）',
         videoUrl: `./videos/cramp.mp4?v=${ASSET_V}`,
         posterUrl: `./videos/cramp_poster.webp?v=${ASSET_V}`,
         activeEndSec: 6.8,
-        shortSub: '膝裏 ↔ かかと・足裏が近づく',
-        longSub: 'すねの上 ↔ 足の甲が離れる',
         shortDelta: -26,
         longDelta: +28,
-        catchText: '平らな足首からかかとが引き上がると、ふくらはぎと足裏の付着部が一気に近づいて縮み固まる',
-        red: 'かかとが膝裏へ引き寄せられて付着部の距離が一気に縮み、ふくらはぎ多層と足裏が濃い赤へ盛り上がります。',
-        gold: '縮み続けるふくらはぎの中心からアキレス腱・かかとへ、引きつりの芯となる金色線が1本通ります。',
-        blue: '反対のすね前（膝下↔足の甲・指）は付着部が大きく離れ、青灰へピンと引き伸ばされ続けます。',
-        careTitle: '足がつりやすい夜の30秒予防ケア',
+        catchText: '正常からかかとが引き上がると、足の裏からふくらはぎ・ハムストリングスまで1本につながって引き縮む',
+        red: '足の裏・かかと・ふくらはぎ・膝裏・ハムストリングスの付着部どうしが一気に近づき、裏側全体が多層に重なって濃い赤へ縮みます。',
+        gold: '足の裏からアキレス腱・ふくらはぎ・膝裏・ハムストリングスまで、裏側を貫く1本の繊細な金色張力線が張りつめます。',
+        blue: '反対の前もも〜すね前〜足の甲は付着部が大きく離れ、青灰へピンと引き伸ばされ続けます。',
+        careTitle: '足裏〜ハムストリングス30秒予防ケア',
         careSteps: [
-          '座ってかかとを遠くへ押し出し、膝裏とかかとの付着部距離をやさしく15秒広げます。',
-          '足指でグー・パーを5回くり返し、土踏まずとふくらはぎのめぐりを温めてから休みます。',
+          '座ってかかとを遠くへ押し出し、足の裏・ふくらはぎ・ハムストリングスのつながりを15秒やさしく広げます。',
+          '足指でグー・パーを5回くり返し、足裏からもも裏のめぐりを温めてから休みます。',
         ],
       },
       sitting: {
-        name: '座りっぱなし・足組み（運転・片側重み）',
-        endLabel: '片側傾き100%',
+        name: '足組み・骨盤（片側傾きの例）',
+        nameMirrored: '足組み・骨盤（反対側へ反転）',
         videoUrl: `./videos/sitting.mp4?v=${ASSET_V}`,
         posterUrl: `./videos/sitting_poster.webp?v=${ASSET_V}`,
         activeEndSec: 6.8,
-        shortSub: '右の骨盤 ↔ 仙骨・股関節が近づく',
-        longSub: '左の腰 ↔ 左お尻外側が離れる',
         shortDelta: -18,
         longDelta: +20,
-        catchText: '水平な骨盤の片側が引き上がると、右のお尻の付着部が近づいて縮み、左の腰とお尻が離れて伸びる',
-        red: '片側の骨盤が引き上がって付着部が近づき、右側のお尻の奥と股関節まわりが折り重なって濃い赤になります。',
-        gold: '固まり続ける右側のお尻深層の中に、片側ロックの芯となる繊細な金色線が浮かび上がります。',
-        blue: '反対の左側では腰とお尻の付着部が斜めに離れ、青灰へ引き伸ばされ続けて重だるさにつながります。',
-        careTitle: '座りっぱなし・足組みの30秒リセット',
+        catchText: '正常な骨盤が片側へ傾くと、縮む側のお尻の付着部が近づき、反対側の腰とお尻が離れて伸びる',
+        red: '片側へ傾いた側では骨盤とお尻の付着部が近づき、多層の筋膜が折り重なって赤みが濃く溜まります（反対に組むと左右逆になります）。',
+        gold: '固まり続ける片側お尻の深層の中に、ロックの芯となる繊細な金色線が浮かび上がります。',
+        blue: '反対側では腰とお尻の付着部が斜めに離れ、青灰へ引き伸ばされ続けて重だるさにつながります。',
+        careTitle: '足組み・骨盤の30秒リセット',
         careSteps: [
-          '椅子に座り、固まる側の足首を反対の膝へ軽く乗せ、背すじを保って少し前へ倒し付着部を広げます（左右15秒）。',
-          '左右のお尻の骨へ均等に体重が乗る水平位置へ戻し、ゆっくり息を吐きます。',
+          '椅子に座り、縮む側の足首を反対の膝へ軽く乗せ、背すじを保って少し前へ倒し付着部を広げます（15秒）。',
+          '左右のお尻の骨へ均等に体重が乗る正常な水平位置へ戻し、ゆっくり息を吐きます。',
         ],
       },
     };
@@ -870,15 +913,14 @@
     const stageNameEl = document.getElementById('stage-name');
     const stagePctEl = document.getElementById('stage-pct');
     const scrubSlider = document.getElementById('scrub-slider');
-    const scrubEndEl = document.getElementById('scrub-end');
     const btnPlay = document.getElementById('btn-play');
     const btnSlow = document.getElementById('btn-slow');
+    const btnMirror = document.getElementById('btn-mirror');
+    const jumpBtns = Array.from(document.querySelectorAll('[data-jump]'));
     const valShort = document.getElementById('val-short');
     const valLong = document.getElementById('val-long');
     const barShort = document.getElementById('bar-short');
     const barLong = document.getElementById('bar-long');
-    const subShort = document.getElementById('sub-short');
-    const subLong = document.getElementById('sub-long');
     const insCatch = document.getElementById('ins-catch');
     const insRed = document.getElementById('ins-red');
     const insGold = document.getElementById('ins-gold');
@@ -890,6 +932,7 @@
     let currentKey = 'desk';
     let isPlaying = true;
     let isSlow = false;
+    let isMirrored = false;
     let isScrubbing = false;
     let holdTimer = null;
     const blobCache = {};
@@ -910,15 +953,27 @@
       const t = clamped / 100;
       const sc = SCENARIOS[currentKey];
       if (!isScrubbing) scrubSlider.value = String(clamped);
-      stagePctEl.textContent = clamped <= 2 ? '0% まっすぐ' : (clamped >= 98 ? '100% ピーク' : `進行 ${clamped}%`);
 
-      // Live synchronized origin-to-insertion attachment distance display (compact, zero clipping!)
+      // Unified universal labels across EVERY scenario: 正常 <-> 異常
+      if (clamped <= 3) {
+        stagePctEl.textContent = '正常 0%';
+      } else if (clamped >= 97) {
+        stagePctEl.textContent = '異常 100%';
+      } else {
+        stagePctEl.textContent = `変化 ${clamped}%`;
+      }
+      jumpBtns.forEach((b) => {
+        const jv = Number(b.dataset.jump);
+        b.classList.toggle('is-active', (jv === 0 && clamped <= 15) || (jv === 100 && clamped >= 85));
+      });
+
+      // Vertical left/right edge bars: shorten shrinks height (68% -> 34%), stretch expands height (56% -> 92%)!
       const shortPct = Math.round(100 + sc.shortDelta * t);
       const longPct = Math.round(100 + sc.longDelta * t);
-      valShort.textContent = clamped <= 2 ? '100%' : `短縮 ${shortPct}%`;
-      valLong.textContent = clamped <= 2 ? '100%' : `伸張 ${longPct}%`;
-      barShort.style.width = `${Math.round(78 - 34 * t)}%`;
-      barLong.style.width = `${Math.round(62 + 30 * t)}%`;
+      valShort.textContent = `${shortPct}%`;
+      valLong.textContent = `${longPct}%`;
+      barShort.style.height = `${Math.round(68 - 34 * t)}%`;
+      barLong.style.height = `${Math.round(56 + 36 * t)}%`;
     }
 
     function clearHold() {
@@ -930,7 +985,7 @@
 
     function setPlayingUI(playing) {
       isPlaying = playing;
-      btnPlay.textContent = isPlaying ? '❚❚ 再生中' : '▶ 再生';
+      btnPlay.textContent = isPlaying ? '❚❚ 再生' : '▶ 再生';
       btnPlay.classList.toggle('is-on', isPlaying);
     }
 
@@ -958,12 +1013,14 @@
       updateTelemetry(pct);
     }
 
+    function updateStageTitle() {
+      const sc = SCENARIOS[currentKey];
+      stageNameEl.textContent = isMirrored ? sc.nameMirrored : sc.name;
+    }
+
     function updateCopy(key) {
       const sc = SCENARIOS[key];
-      stageNameEl.textContent = sc.name;
-      scrubEndEl.textContent = sc.endLabel;
-      subShort.textContent = sc.shortSub;
-      subLong.textContent = sc.longSub;
+      updateStageTitle();
       insCatch.textContent = sc.catchText;
       insRed.textContent = sc.red;
       insGold.textContent = sc.gold;
@@ -1012,7 +1069,6 @@
       video.classList.remove('is-swapping');
       updateTelemetry(0);
       if (autoPlay) {
-        // Hold 0.65s cleanly on 0% straight-forward posture so user sees upright start unmistakably!
         setPlayingUI(true);
         holdTimer = setTimeout(() => {
           if (isPlaying && currentKey === key) {
@@ -1023,7 +1079,6 @@
       }
     }
 
-    // Sync slider & attachment meters smoothly at 60fps during playback
     function tick() {
       if (isPlaying && !isScrubbing && !video.paused && video.readyState >= 2) {
         const sc = SCENARIOS[currentKey];
@@ -1034,7 +1089,6 @@
       requestAnimationFrame(tick);
     }
 
-    // Hold briefly at 100% peak when clip finishes, then reset cleanly to 0% straight-forward start & repeat!
     video.addEventListener('ended', () => {
       updateTelemetry(100);
       if (!isPlaying) return;
@@ -1098,20 +1152,31 @@
       btnSlow.textContent = isSlow ? '0.5× 中' : '0.5×';
     });
 
-    document.querySelectorAll('[data-jump]').forEach((b) => {
+    btnMirror.addEventListener('click', () => {
+      isMirrored = !isMirrored;
+      video.classList.toggle('is-mirrored', isMirrored);
+      btnMirror.classList.toggle('is-on', isMirrored);
+      updateStageTitle();
+    });
+
+    jumpBtns.forEach((b) => {
       b.addEventListener('click', () => {
         pausePlayback();
         seekToPct(Number(b.dataset.jump));
       });
     });
 
-    // Crisp QA Hook for automated Playwright verification
     window.__cinemaQA = {
-      setState: async (key, pct) => {
+      setState: async (key, pct, mirror = false) => {
         clearHold();
         pausePlayback();
+        isMirrored = !!mirror;
+        video.classList.toggle('is-mirrored', isMirrored);
+        btnMirror.classList.toggle('is-on', isMirrored);
         if (currentKey !== key || !blobCache[key] || video.readyState < 2) {
           await selectScenario(key, false);
+        } else {
+          updateStageTitle();
         }
         const sc = SCENARIOS[key];
         const dur = Math.min(video.duration || 8.0, sc.activeEndSec);
@@ -1133,7 +1198,6 @@
       setTab: (view) => setViewTab(view),
     };
 
-    // Init cleanly at 0% straight-forward neutral posture + background preload remaining 3 blobs for 0ms switching!
     const qsTab = new URLSearchParams(window.location.search).get('tab');
     if (qsTab === 'biz') setViewTab('biz');
     updateCopy('desk');
