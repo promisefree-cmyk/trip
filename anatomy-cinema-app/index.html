@@ -5,7 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#0C1411" />
-  <link rel="icon" href="data:," />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Rooton図鑑" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
   <title>Rooton 3D 図鑑｜正常⇄異常 多層筋膜アニメーション</title>
   <style>
     :root {
@@ -39,10 +44,54 @@
     .app {
       max-width: 480px;
       margin: 0 auto;
-      padding: calc(8px + env(safe-area-inset-top)) 12px calc(24px + env(safe-area-inset-bottom));
+      padding: calc(8px + env(safe-area-inset-top)) 12px calc(28px + env(safe-area-inset-bottom));
     }
 
-    /* Ultra-Compact Top Bar */
+    /* Owner Preview Switcher (hidden automatically when ENABLE_PREVIEW_SWITCHER = false) */
+    .preview-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: rgba(24, 38, 33, 0.72);
+      border: 1px solid rgba(229, 200, 130, 0.22);
+      border-radius: 999px;
+      padding: 3px 6px 3px 10px;
+      margin-bottom: 7px;
+      font-size: 10px;
+      color: var(--ink-dim);
+    }
+    .preview-bar.is-visible { display: flex; }
+    .preview-label {
+      white-space: nowrap;
+      letter-spacing: 0.04em;
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .preview-pills {
+      display: inline-flex;
+      gap: 3px;
+    }
+    .preview-pill {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-soft);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      min-height: 24px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .preview-pill.is-active {
+      background: var(--forest);
+      border-color: rgba(229, 200, 130, 0.48);
+      color: var(--gold);
+    }
+
+    /* Ultra-Compact Top Bar (v5 inherited) */
     .topbar {
       display: flex;
       align-items: center;
@@ -57,6 +106,35 @@
       letter-spacing: 0.04em;
       color: var(--ink);
       white-space: nowrap;
+      min-width: 0;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tier-chip {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--sans);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 1px 6px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--ink-soft);
+      background: var(--surface);
+    }
+    .tier-chip.is-full {
+      border-color: rgba(229, 200, 130, 0.45);
+      color: var(--gold);
+      background: rgba(229, 200, 130, 0.09);
+    }
+    .tier-chip.is-pro {
+      border-color: var(--gold);
+      color: #0C1411;
+      background: var(--gold);
     }
     .brand small {
       display: block;
@@ -73,6 +151,7 @@
       border-radius: 999px;
       padding: 3px;
       gap: 2px;
+      flex-shrink: 0;
     }
     .view-tab {
       appearance: none;
@@ -81,7 +160,7 @@
       color: var(--ink-soft);
       font-size: 11.5px;
       font-weight: 600;
-      padding: 6px 11px;
+      padding: 6px 10px;
       border-radius: 999px;
       min-height: 32px;
       cursor: pointer;
@@ -97,7 +176,7 @@
     .panel-view { display: none; }
     .panel-view.is-active { display: block; }
 
-    /* Expanded Cinema Stage with Dedicated Left/Right Vertical Edge Bars (ZERO overlap with 3D model!) */
+    /* Expanded Cinema Stage with Dedicated Left/Right 44px Vertical Edge Bars (100% v5 UI) */
     .stage-shell {
       background: #0C1411;
       border: 1px solid var(--border);
@@ -115,7 +194,7 @@
       background: #0C1411;
     }
 
-    /* Slim Vertical Biomechanical Edge Bars (auto-aligned with shortening/stretching body sides!) */
+    /* Slim Vertical Edge Bars (auto-aligned with shortening/stretching body sides, NO bottom text!) */
     .edge-meter {
       display: flex;
       flex-direction: column;
@@ -161,7 +240,6 @@
       align-items: center;
       justify-content: center;
     }
-    /* Faint neutral 100% reference rail behind the living span */
     .edge-rail {
       position: absolute;
       top: 12%;
@@ -184,7 +262,6 @@
       background: linear-gradient(180deg, #4B6E8E 0%, #98C2E6 50%, #4B6E8E 100%);
       box-shadow: 0 0 8px rgba(100, 135, 168, 0.42);
     }
-    /* Ivory bone-attachment endpoints (move closer on shorten, farther apart on stretch!) */
     .edge-span::before,
     .edge-span::after {
       content: "";
@@ -199,15 +276,6 @@
     }
     .edge-span::before { top: -3px; }
     .edge-span::after { bottom: -3px; }
-
-    .edge-foot {
-      font-size: 9px;
-      font-weight: 700;
-      color: var(--ink-dim);
-      letter-spacing: 0.03em;
-      text-align: center;
-      line-height: 1.2;
-    }
 
     .stage-viewport {
       order: 2;
@@ -229,6 +297,68 @@
       transition: opacity 0.20s ease, transform 0.22s ease;
     }
     #cinema-video.is-swapping { opacity: 0.22; }
+    #cinema-video.is-hidden { display: none; }
+
+    /* Graceful placeholder only when an upcoming video (5..12) file is not yet placed */
+    .stage-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px 14px;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 50% 45%, rgba(30, 68, 51, 0.34) 0%, #0C1411 72%);
+    }
+    .stage-fallback.is-visible { display: flex; }
+    .fallback-ring {
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      border: 1px solid rgba(229, 200, 130, 0.38);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      margin-bottom: 14px;
+      background: rgba(12, 20, 17, 0.65);
+    }
+    .fallback-ring::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border-radius: 50%;
+      border: 1px dashed rgba(229, 200, 130, 0.22);
+    }
+    .fallback-svg {
+      width: 92px;
+      height: 92px;
+    }
+    .fallback-badge {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid rgba(229, 200, 130, 0.38);
+      background: rgba(229, 200, 130, 0.08);
+      border-radius: 999px;
+      padding: 3px 10px;
+      margin-bottom: 8px;
+    }
+    .fallback-title {
+      font-family: var(--serif);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .fallback-desc {
+      font-size: 11.5px;
+      line-height: 1.6;
+      color: var(--ink-soft);
+      max-width: 240px;
+    }
 
     .stage-status-bar {
       display: flex;
@@ -262,7 +392,7 @@
       white-space: nowrap;
     }
 
-    /* Ultra-Clean Single-Row Scrubber Bar */
+    /* Ultra-Clean Single-Row Scrubber Bar (100% v5 UI - NO speed / flip buttons!) */
     .control-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -309,12 +439,6 @@
       background: radial-gradient(circle at 35% 30%, #FAF0D1 0%, #D4AC5D 62%, #8F6825 100%);
       border: 1.5px solid rgba(255, 250, 238, 0.9);
     }
-    .play-bar {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      flex-wrap: nowrap;
-    }
     .ctrl-btn {
       appearance: none;
       border: 1px solid var(--border);
@@ -359,7 +483,35 @@
       background: rgba(229, 200, 130, 0.10);
     }
 
-    /* 1-Tap Bundled Daily-Life 4-Scenario Switcher (Unilateral Clean = Half the Menu!) */
+    /* PRO Studio Exclusive 2-Weapon Action Row (Visible ONLY on PRO tier!) */
+    .pro-tools {
+      display: none;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+    .pro-tools.is-visible { display: grid; }
+    .pro-tool-btn {
+      appearance: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: 14px;
+      border: 1px solid rgba(229, 200, 130, 0.44);
+      background: linear-gradient(180deg, #1B3128 0%, #13211B 100%);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.1s ease, border-color 0.16s ease;
+    }
+    .pro-tool-btn:active { transform: scale(0.985); }
+
+    /* Slim 1-Row Category Filter Chips */
     .sec-head-row {
       display: flex;
       align-items: center;
@@ -378,6 +530,37 @@
       color: var(--ink-dim);
       white-space: nowrap;
     }
+    .cat-chips {
+      display: flex;
+      gap: 5px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin-bottom: 8px;
+      padding-bottom: 1px;
+    }
+    .cat-chips::-webkit-scrollbar { display: none; }
+    .cat-chip {
+      appearance: none;
+      flex: 0 0 auto;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-soft);
+      border-radius: 999px;
+      min-height: 34px;
+      padding: 4px 11px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .cat-chip.is-active {
+      background: var(--forest);
+      border-color: rgba(229, 200, 130, 0.52);
+      color: var(--gold);
+    }
+
+    /* 12-Scenario Grid */
     .scenario-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -386,12 +569,13 @@
     }
     .sc-btn {
       appearance: none;
+      position: relative;
       text-align: left;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 9px 11px;
-      min-height: 52px;
+      min-height: 54px;
       cursor: pointer;
       transition: border-color 0.16s ease, background 0.16s ease, transform 0.1s ease;
     }
@@ -401,15 +585,39 @@
       border-color: var(--gold);
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
     }
+    .sc-btn.is-locked {
+      background: rgba(18, 29, 25, 0.58);
+      border-style: dashed;
+      border-color: rgba(244, 239, 230, 0.14);
+    }
+    .sc-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      margin-bottom: 2px;
+    }
     .sc-title {
       display: block;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       color: var(--ink);
-      margin-bottom: 2px;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
     }
     .sc-btn.is-active .sc-title { color: var(--gold); }
+    .sc-btn.is-locked .sc-title { color: var(--ink-soft); }
+    .sc-lock {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-size: 11px;
+      opacity: 0.9;
+    }
     .sc-tags {
       display: block;
       font-size: 10.5px;
@@ -418,6 +626,7 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
+    .sc-btn.is-locked .sc-tags { color: var(--ink-dim); }
 
     /* Insight & 30s Care Card */
     .insight-card {
@@ -477,7 +686,7 @@
       font-size: 12.5px;
       font-weight: 700;
       color: var(--gold);
-      min-height: 34px;
+      min-height: 36px;
     }
     .care-toggle summary::-webkit-details-marker { display: none; }
     .care-body {
@@ -497,6 +706,7 @@
       border: 1px solid rgba(229, 200, 130, 0.34);
       border-radius: 16px;
       padding: 12px 13px;
+      min-height: 54px;
       cursor: pointer;
       width: 100%;
       text-align: left;
@@ -506,7 +716,7 @@
     .biz-banner span { display: block; font-size: 11px; color: var(--ink-soft); line-height: 1.45; }
     .biz-arrow { font-size: 16px; color: var(--gold); flex-shrink: 0; }
 
-    /* === TAB 2: APP MONETIZATION & SALES STRATEGY === */
+    /* === TAB 2: PURCHASE, LICENSE & PRO GUIDE === */
     .biz-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -538,99 +748,456 @@
       line-height: 1.68;
       color: var(--ink-soft);
     }
-    .kpi-row {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 7px;
-      margin-top: 12px;
-    }
-    .kpi {
+
+    .status-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
       background: rgba(12, 20, 17, 0.65);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 9px 7px;
-      text-align: center;
+      border: 1px solid rgba(229, 200, 130, 0.34);
+      border-radius: 13px;
+      padding: 10px 12px;
+      margin-top: 10px;
     }
-    .kpi strong { display: block; font-size: 15px; color: var(--gold); margin-bottom: 2px; }
-    .kpi span { display: block; font-size: 10px; color: var(--ink-soft); line-height: 1.35; }
-
-    .tbl-wrap { overflow-x: auto; margin-top: 10px; }
-    table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
-    th, td {
-      text-align: left;
-      padding: 8px 7px;
-      border-bottom: 1px solid var(--border);
-      vertical-align: top;
-      line-height: 1.45;
+    .status-banner strong {
+      display: block;
+      font-size: 13px;
+      color: var(--gold);
+      margin-bottom: 2px;
     }
-    th { color: var(--gold); font-weight: 700; font-size: 10.5px; white-space: nowrap; }
-    td { color: var(--ink-soft); }
-    td strong { color: var(--ink); }
-    .tag-best {
-      display: inline-block;
-      font-size: 9.5px;
-      font-weight: 700;
-      color: #0C1411;
-      background: var(--gold);
-      padding: 1px 6px;
-      border-radius: 999px;
-      margin-bottom: 3px;
+    .status-banner span {
+      display: block;
+      font-size: 11px;
+      color: var(--ink-soft);
     }
 
-    .tier-list { display: grid; gap: 8px; margin-top: 10px; }
+    .tier-list { display: grid; gap: 9px; margin-top: 10px; }
     .tier {
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 11px 12px;
+      border-radius: 14px;
+      padding: 12px 13px;
     }
-    .tier.is-gold { border-color: rgba(229, 200, 130, 0.5); }
+    .tier.is-gold {
+      border-color: rgba(229, 200, 130, 0.58);
+      background: linear-gradient(180deg, rgba(30, 68, 51, 0.35) 0%, var(--surface-2) 100%);
+    }
     .tier-head {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
-    .tier-name { font-size: 13px; font-weight: 700; color: var(--ink); }
-    .tier-price { font-size: 14px; font-weight: 700; color: var(--gold); white-space: nowrap; }
-    .tier-desc { font-size: 11.5px; line-height: 1.55; color: var(--ink-soft); }
-
-    .warn-list {
-      margin-top: 8px;
-      padding-left: 17px;
+    .tier-name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+    .tier-price { font-size: 14.5px; font-weight: 700; color: var(--gold); white-space: nowrap; }
+    .tier-subprice {
+      font-size: 10.5px;
+      color: var(--ink-dim);
+      margin-bottom: 6px;
+    }
+    .tier-desc { font-size: 11.5px; line-height: 1.58; color: var(--ink-soft); margin-bottom: 9px; }
+    .tier-points {
+      list-style: none;
       display: grid;
+      gap: 4px;
+      margin-bottom: 10px;
+      font-size: 11.5px;
+      color: var(--ink);
+    }
+    .tier-points li::before {
+      content: "✓ ";
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .tier-badge {
+      display: inline-block;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #0C1411;
+      background: var(--gold);
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .cta-btn {
+      appearance: none;
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(229, 200, 130, 0.55);
+      background: var(--forest);
+      color: var(--gold);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       gap: 6px;
-      font-size: 12px;
+      text-decoration: none;
+    }
+    .cta-btn.is-gold {
+      background: linear-gradient(180deg, #ECD292 0%, #D2AF5E 100%);
+      color: #0C1411;
+      border-color: #F4E1B0;
+    }
+    .cta-btn.is-subtle {
+      background: rgba(12, 20, 17, 0.72);
+      border-color: var(--border);
+      color: var(--ink);
+    }
+    .cta-stack {
+      display: grid;
+      gap: 7px;
+    }
+
+    /* License Input Form */
+    .license-form {
+      display: grid;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .text-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(244, 239, 230, 0.18);
+      background: #0C1411;
+      color: var(--ink);
+      font-size: 13.5px;
+      font-family: var(--sans);
+      letter-spacing: 0.04em;
+      outline: none;
+    }
+    .text-input:focus {
+      border-color: var(--gold);
+    }
+    .form-msg {
+      font-size: 11.5px;
+      line-height: 1.55;
+      min-height: 18px;
+      color: var(--ink-soft);
+    }
+    .form-msg.is-ok { color: #9CE0B6; }
+    .form-msg.is-err { color: var(--red-soft); }
+
+    .pro-weapon-grid {
+      display: grid;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .pro-weapon {
+      background: rgba(12, 20, 17, 0.65);
+      border: 1px solid rgba(229, 200, 130, 0.25);
+      border-radius: 13px;
+      padding: 11px 12px;
+    }
+    .pro-weapon strong {
+      display: block;
+      font-size: 12.5px;
+      color: var(--gold);
+      margin-bottom: 3px;
+    }
+    .pro-weapon p {
+      font-size: 11.5px;
       line-height: 1.6;
       color: var(--ink-soft);
     }
-    .warn-list strong { color: #F5B4A8; }
 
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .footer-links a {
+      font-size: 11.5px;
+      color: var(--gold);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      padding: 0 4px;
+    }
     .disclaimer {
       font-size: 10.5px;
-      line-height: 1.55;
+      line-height: 1.58;
       color: var(--ink-dim);
       text-align: center;
-      margin-top: 10px;
+      margin-top: 6px;
       padding: 0 6px;
+    }
+
+    /* === MODALS (Upgrade / Stripe Info / QR Sheet) === */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 800;
+      background: rgba(5, 10, 8, 0.84);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow-y: auto;
+    }
+    .modal-backdrop.is-open { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 460px;
+      max-height: 92dvh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid rgba(229, 200, 130, 0.36);
+      border-radius: 20px;
+      padding: 16px 15px 17px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .modal-title {
+      font-family: var(--serif);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .modal-close {
+      appearance: none;
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .field-group {
+      display: grid;
+      gap: 4px;
+      margin-bottom: 9px;
+    }
+    .field-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .qr-preview-wrap {
+      margin: 12px 0;
+      background: #080E0C;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 8px;
+      text-align: center;
+    }
+    .qr-preview-img {
+      width: 100%;
+      height: auto;
+      max-height: 52dvh;
+      object-fit: contain;
+      border-radius: 10px;
+      display: block;
+      margin: 0 auto;
+    }
+    .modal-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    /* === PRO WEAPON 1: FULLSCREEN IPAD / PC CLIENT DRAW MODE (0px overlap on anatomy!) === */
+    .draw-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 950;
+      background: #080E0C;
+      display: none;
+      flex-direction: column;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .draw-overlay.is-open { display: flex; }
+
+    .draw-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .draw-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .draw-badge {
+      font-size: 10px;
+      font-weight: 700;
+      color: #0C1411;
+      background: var(--gold);
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .draw-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .draw-tools {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .pen-swatch {
+      appearance: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      border: 2px solid rgba(244, 239, 230, 0.25);
+      background: var(--surface-2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .pen-swatch span {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: block;
+    }
+    .pen-swatch.is-active {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(229, 200, 130, 0.35);
+    }
+    .draw-btn {
+      appearance: none;
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .draw-btn.is-active {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: var(--forest);
+    }
+    .draw-btn.is-close {
+      border-color: rgba(229, 200, 130, 0.45);
+      color: var(--gold);
+    }
+
+    .draw-stage {
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #080E0C;
+      overflow: hidden;
+    }
+    #draw-video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      pointer-events: none;
+    }
+    #draw-video.is-hidden { display: none; }
+    .draw-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      pointer-events: none;
+    }
+    .draw-fallback.is-visible { display: flex; }
+    #draw-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    .draw-footer {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 14px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+    .draw-pct {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold);
+      min-width: 68px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
   </style>
 </head>
 <body>
   <main class="app">
+    <!-- Subtle Owner Preview Switcher (set ENABLE_PREVIEW_SWITCHER = false for production) -->
+    <div class="preview-bar" id="preview-bar" aria-label="確認用プラン切替">
+      <span class="preview-label">確認切替</span>
+      <div class="preview-pills">
+        <button type="button" class="preview-pill" data-preview-tier="free">無料</button>
+        <button type="button" class="preview-pill" data-preview-tier="full">一般フル</button>
+        <button type="button" class="preview-pill" data-preview-tier="pro">PRO指導</button>
+      </div>
+    </div>
+
     <header class="topbar">
       <div class="brand">
-        Rooton 3D 図鑑
-        <small>正常 ⇄ 異常・片側モデル図鑑</small>
+        <div class="brand-row">
+          <span>Rooton 3D 図鑑</span>
+          <span class="tier-chip" id="tier-chip">無料</span>
+        </div>
+        <small>正常 ⇄ 異常・多層筋膜モデル</small>
       </div>
       <nav class="view-tabs" role="tablist" aria-label="表示切替">
         <button type="button" class="view-tab is-active" data-view="demo">動作アニメ</button>
-        <button type="button" class="view-tab" data-view="biz">アプリ販売案</button>
+        <button type="button" class="view-tab" data-view="buy">購入・PRO案内</button>
       </nav>
     </header>
 
-    <!-- === TAB 1: WIDE CINEMA STAGE WITH VERTICAL EDGE BARS === -->
+    <!-- === TAB 1: WIDE CINEMA STAGE (100% v5 MINIMAL UI) === -->
     <section class="panel-view is-active" id="view-demo">
       <div class="stage-shell">
         <div class="stage-status-bar">
@@ -645,7 +1212,7 @@
         </div>
 
         <div class="stage-row is-short-right" id="stage-row">
-          <!-- SHORTENING VERTICAL EDGE BAR (Crimson + Gold) -->
+          <!-- SHORTENING VERTICAL EDGE BAR (Crimson + Gold, NO bottom text) -->
           <aside class="edge-meter is-short" aria-label="縮む側の付着部距離">
             <div class="edge-top">
               <span class="edge-lbl is-red">縮む</span>
@@ -665,13 +1232,28 @@
               webkit-playsinline
               muted
               preload="auto"
-              poster="./videos/desk_poster.webp?v=20261207v5"
-              src="./videos/desk.mp4?v=20261207v5"
+              poster="./videos/desk_poster.webp?v=20261208pro1"
               aria-label="正常から異常へ付着部が動いて伸縮する多層筋膜アニメーション"
             ></video>
+            <div class="stage-fallback" id="stage-fallback" aria-live="polite">
+              <div class="fallback-ring">
+                <svg class="fallback-svg" viewBox="0 0 100 100" aria-hidden="true">
+                  <line x1="50" y1="12" x2="50" y2="88" stroke="rgba(229,200,130,0.45)" stroke-width="1.5" />
+                  <path d="M46,16 C28,36 28,64 46,84" fill="none" stroke="#6487A8" stroke-width="3.2" stroke-linecap="round" />
+                  <path d="M54,16 C70,36 70,64 54,84" fill="none" stroke="#C82C33" stroke-width="3.8" stroke-linecap="round" />
+                  <path d="M53,18 C64,37 64,63 53,82" fill="none" stroke="#E5C882" stroke-width="1.6" stroke-linecap="round" />
+                  <circle cx="50" cy="24" r="3.2" fill="#F4EFE6" stroke="#E5C882" stroke-width="1.2" />
+                  <circle cx="50" cy="50" r="3.8" fill="#F4EFE6" stroke="#E5C882" stroke-width="1.2" />
+                  <circle cx="50" cy="76" r="3.2" fill="#F4EFE6" stroke="#E5C882" stroke-width="1.2" />
+                </svg>
+              </div>
+              <span class="fallback-badge">3D動画 収録・配信準備中</span>
+              <div class="fallback-title" id="fallback-title">巻き肩・猫背</div>
+              <p class="fallback-desc">下のバーで正常⇄異常の伸縮バランスを確認できます。仕組み解説・30秒セルフケア・PRO説明機能は今すぐ使えます。</p>
+            </div>
           </div>
 
-          <!-- STRETCHING VERTICAL EDGE BAR (Slate-Blue) -->
+          <!-- STRETCHING VERTICAL EDGE BAR (Slate-Blue, NO bottom text) -->
           <aside class="edge-meter is-long" aria-label="伸びる側の付着部距離">
             <div class="edge-top">
               <span class="edge-lbl is-blue">伸び</span>
@@ -679,44 +1261,42 @@
             </div>
             <div class="edge-track">
               <div class="edge-rail"></div>
-              <div class="edge-span is-blue" id="bar-long" style="height: 60%;"></div>
+              <div class="edge-span is-blue" id="bar-long" style="height: 56%;"></div>
             </div>
           </aside>
         </div>
       </div>
 
-      <!-- Ultra-Clean Single-Row Play + Normal <-> Abnormal Scrubber -->
+      <!-- Ultra-Clean Single-Row Play + Normal <-> Abnormal Scrubber (100% v5 UI) -->
       <div class="control-card">
         <div class="scrub-row">
-          <button type="button" class="ctrl-btn is-on" id="btn-play">❚❚ 再生</button>
+          <button type="button" class="ctrl-btn is-on" id="btn-play">❚❚ 停止</button>
           <span class="scrub-lbl">正常</span>
           <input type="range" min="0" max="100" value="0" id="scrub-slider" class="scrub-input" aria-label="正常から異常への変化" />
           <span class="scrub-lbl is-abn">異常</span>
         </div>
       </div>
 
-      <!-- 1-Tap Bundled Daily-Life 4-Scenario Switcher -->
+      <!-- PRO Exclusive 2-Weapon Bar (shown cleanly ONLY when PRO tier is active) -->
+      <div class="pro-tools" id="pro-tools" aria-label="PRO指導ツール">
+        <button type="button" class="pro-tool-btn" id="btn-pro-draw">✎ 大画面・手描き説明</button>
+        <button type="button" class="pro-tool-btn" id="btn-pro-qr">▦ 自院QRシート発行</button>
+      </div>
+
+      <!-- Slim 1-Row Category Filter + 12-Scenario Grid -->
       <div class="sec-head-row">
         <span class="sec-kicker">日常の動作で1タップ切替</span>
+        <span class="sec-note" id="unlock-count">無料 4 / 全12動作</span>
       </div>
-      <div class="scenario-grid" role="group" aria-label="日常動作の切替">
-        <button type="button" class="sc-btn is-active" data-sc="desk">
-          <span class="sc-title">1. 首・肩こり</span>
-          <span class="sc-tags">PC・スマホ・勉強</span>
-        </button>
-        <button type="button" class="sc-btn" data-sc="swayback">
-          <span class="sc-title">2. 反り腰・腰</span>
-          <span class="sc-tags">立ち仕事・抱っこ</span>
-        </button>
-        <button type="button" class="sc-btn" data-sc="cramp">
-          <span class="sc-title">3. 足がつる</span>
-          <span class="sc-tags">こむら返り・冷え</span>
-        </button>
-        <button type="button" class="sc-btn" data-sc="sitting">
-          <span class="sc-title">4. 足組み・骨盤</span>
-          <span class="sc-tags">骨盤の傾き・お尻</span>
-        </button>
+
+      <div class="cat-chips" role="tablist" aria-label="部位カテゴリ">
+        <button type="button" class="cat-chip is-active" data-cat="all">すべて (12)</button>
+        <button type="button" class="cat-chip" data-cat="upper">首・肩・呼吸</button>
+        <button type="button" class="cat-chip" data-cat="core">腰・骨盤</button>
+        <button type="button" class="cat-chip" data-cat="lower">脚・足</button>
       </div>
+
+      <div class="scenario-grid" id="scenario-grid" role="group" aria-label="日常動作の切替"></div>
 
       <!-- Plain-Japanese Biomechanical Insight & 30s Care -->
       <article class="insight-card">
@@ -729,7 +1309,7 @@
         <details class="care-toggle" id="care-details">
           <summary>
             <span id="care-title">連動する30秒セルフケアを見る</span>
-            <span>開く</span>
+            <span id="care-toggle-lbl">開く</span>
           </summary>
           <div class="care-body">
             <ol id="care-steps"></ol>
@@ -737,114 +1317,312 @@
         </details>
       </article>
 
-      <button type="button" class="biz-banner" id="go-biz">
+      <button type="button" class="biz-banner" id="go-buy">
         <div>
-          <strong>アプリ販売＆最高単価戦略を見る（ナミ×ロー）</strong>
-          <span>どこで一番高く売れるか・手残り96%の売り方・MrボディハックSNS販売計画</span>
+          <strong id="banner-title">全12動作の解放 ＆ PRO指導版を見る</strong>
+          <span id="banner-sub">買い切り¥4,980で全12動作解放／施術家・指導者向け手描き説明＆自院QRシート発行</span>
         </div>
         <span class="biz-arrow">→</span>
       </button>
 
-      <p class="disclaimer">※本試作は日常姿勢と体の仕組みを学ぶための解説モデルです（医学的な診断・治療を目的としたものではありません）。公開中の公式ホームページは完成承認まで従来の安定版を維持しています。</p>
+      <div class="footer-links">
+        <a href="./legal.html#tokushoho">特定商取引法に基づく表記</a>
+        <a href="./legal.html#terms">利用規約</a>
+        <a href="./legal.html#privacy">プライバシーポリシー</a>
+      </div>
+      <p class="disclaimer">※本アプリは姿勢と動作の仕組みを学ぶための視覚ガイド・指導支援ツールです（医学的な判定や医療行為の代わりを目的としたものではありません）。監修：Mrボディハック（WHO基準カイロプラクター）</p>
     </section>
 
-    <!-- === TAB 2: APP MONETIZATION & SALES STRATEGY === -->
-    <section class="panel-view" id="view-biz">
+    <!-- === TAB 2: PURCHASE, LICENSE & PRO GUIDE === -->
+    <section class="panel-view" id="view-buy">
       <article class="biz-card is-hero">
-        <div class="biz-kicker">NAMI CFO × LAW STRATEGY · 最短＆最高手残りプラン</div>
-        <h2 class="biz-h2">アプリ販売は大正解。<br />ただし最初は「Webアプリ直販」一択</h2>
-        <p class="biz-p">いきなりApp Storeで一般向け月額980円を出すと、審査の壁・手数料15〜26%・アプリDL離脱・早期解約で消耗します。<strong>スマホのホーム画面に置ける自社Webアプリ＋Stripe直販（手残り96%）</strong>で即発売し、<strong>治療家・トレーナー向けPRO版</strong>を利益の柱にするのが最短ルートです。</p>
-        <div class="kpi-row">
-          <div class="kpi"><strong>96.0%</strong><span>Stripe直販の<br />手残り率</span></div>
-          <div class="kpi"><strong>¥4,980</strong><span>一般フル版<br />買い切り主力</span></div>
-          <div class="kpi"><strong>¥49,800</strong><span>プロ年間パス<br />利益の主軸</span></div>
+        <div class="biz-kicker">ROOTON 3D ATLAS · WEBアプリ直販（ホーム画面追加対応）</div>
+        <h2 class="biz-h2">体のつながりを1タップで可視化。<br />自分用から顧客説明の現場まで</h2>
+        <p class="biz-p">アプリストアの登録待ちは不要。スマホやiPadのホーム画面へ追加して1タップで起動できます。決済完了後はライセンスキーを入力するだけで、そのまま全機能が開きます。</p>
+        <div class="status-banner">
+          <div>
+            <strong id="current-plan-label">現在：無料体験版（4動作）</strong>
+            <span id="current-plan-detail">1〜4の動作を無料体験中。キー入力で即アップグレードできます。</span>
+          </div>
         </div>
       </article>
 
-      <article class="biz-card">
-        <div class="biz-kicker">1. どこで売るのが一番高く・手残りが残るか</div>
-        <h2 class="biz-h2">販売チャネル別の手残り＆成約率比較</h2>
-        <div class="tbl-wrap">
-          <table>
-            <thead>
-              <tr><th>販売場所</th><th>手残り率</th><th>単価上限</th><th>SNS相性</th></tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><span class="tag-best">最優先</span><br /><strong>自社Webアプリ＋Stripe</strong></td>
-                <td><strong>96.0%</strong><br />審査なし</td>
-                <td><strong>上限なし</strong><br />~¥29.8万</td>
-                <td><strong>◎ 最高</strong><br />1タップ起動</td>
-              </tr>
-              <tr>
-                <td><strong>note（記事＋案内）</strong></td>
-                <td>76〜85%</td>
-                <td>~¥4,980</td>
-                <td>○ 集客向き</td>
-              </tr>
-              <tr>
-                <td><strong>App Store / Google Play</strong></td>
-                <td>74〜85%<br />審査あり</td>
-                <td>¥980〜<br />2,980</td>
-                <td>× DL待ちで<br />7〜8割離脱</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+      <!-- License Key Activation Form -->
+      <article class="biz-card" id="license-card">
+        <div class="biz-kicker">LICENSE ACTIVATION</div>
+        <h2 class="biz-h2">購入済みライセンスキーを入力</h2>
+        <p class="biz-p">決済完了メールに届いたライセンスキー（例：<code>RBH-FULL-...</code> / <code>RBH-PRO-...</code>）を入力すると、この端末で即座に解放されます。</p>
+        <form class="license-form" id="license-form" novalidate>
+          <input
+            type="text"
+            id="license-input"
+            class="text-input"
+            placeholder="例：RBH-PRO-XXXXXXXX-XXXXXXXX"
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="ライセンスキー入力"
+          />
+          <button type="submit" class="cta-btn is-gold" id="btn-activate">ライセンスを解放する</button>
+          <div class="form-msg" id="license-msg" aria-live="polite"></div>
+        </form>
       </article>
 
+      <!-- Pricing Plans (Nami Matsutake-Ume Structure) -->
       <article class="biz-card">
-        <div class="biz-kicker">2. Mrボディハック SNS販売の価格設計（松・竹・梅）</div>
-        <h2 class="biz-h2">一般層は買い切り＋店舗送客、プロ層で高単価回収</h2>
+        <div class="biz-kicker">PLANS · 選べる4つのプラン</div>
+        <h2 class="biz-h2">目的に合わせたプラン選択</h2>
         <div class="tier-list">
           <div class="tier">
-            <div class="tier-head"><span class="tier-name">無料HP版（集客＆中目黒予約）</span><span class="tier-price">¥0</span></div>
-            <p class="tier-desc">今回の厳選4動作を登録不要で体験。予約導線を最優先に置き、全国SNSファンを有料版へ自然案内。</p>
+            <div class="tier-head">
+              <span class="tier-name">無料HP版（体験）</span>
+              <span class="tier-price">¥0</span>
+            </div>
+            <p class="tier-desc">首・肩こり／反り腰・腰／足がつる／足組み・骨盤の厳選4動作を登録不要で体験できます。</p>
+            <button type="button" class="cta-btn is-subtle" id="btn-use-free">無料体験の4動作を見る</button>
           </div>
+
           <div class="tier">
-            <div class="tier-head"><span class="tier-name">一般フル版（買い切り・SNS主力）</span><span class="tier-price">¥4,980</span></div>
-            <p class="tier-desc">全20動作以上＋角度・速度切替＋Mrボディハック解説＆セルフケア連動。月額980円の約2.3倍の手残りを初日回収。</p>
+            <div class="tier-head">
+              <span class="tier-name">一般フル版（買い切り・自動更新なし）</span>
+              <span class="tier-price">¥4,980<small style="font-size:10px;font-weight:500;"> 税込</small></span>
+            </div>
+            <p class="tier-desc">1回のお支払いで追加費用なし（自動更新なし）。日常の悩み12動作と30秒セルフケアをすべて自分の手元に残せます。</p>
+            <ul class="tier-points">
+              <li>全12動作の正常⇄異常アニメ＆伸縮ガイド</li>
+              <li>全12動作のわかりやすい解説＆30秒セルフケア</li>
+              <li>ホーム画面へ追加・オフライン起動</li>
+            </ul>
+            <button type="button" class="cta-btn" data-stripe-plan="full">一般フル版を購入する（¥4,980）</button>
           </div>
+
           <div class="tier is-gold">
-            <div class="tier-head"><span class="tier-name">PRO臨床版（施術家・指導者）</span><span class="tier-price">先行 ¥29,800</span></div>
-            <p class="tier-desc">iPad大画面での顧客説明モード＋自院名入りQRケアシート発行＋商用説明許諾。本公開後は年額¥49,800（院内法人ライセンス¥148,000〜）。先行30名だけで約86万円を即回収。</p>
+            <span class="tier-badge">施術家・トレーナー・指導者におすすめ</span>
+            <div class="tier-head">
+              <span class="tier-name">PRO指導版</span>
+              <span class="tier-price">先行 ¥29,800<small style="font-size:10px;font-weight:500;"> 税込</small></span>
+            </div>
+            <div class="tier-subprice">※先行モニター枠＝初年度年額パス特別価格（2年目以降は年額 ¥49,800・税込）。年額更新時は更新日の前日までにマイページまたはメールでいつでも停止可能（次回課金停止）です。</div>
+            <p class="tier-desc">説明の説得力とリピート導線を一気に引き上げる、現場特化の2大ツール＆商用説明許諾つき。</p>
+            <ul class="tier-points">
+              <li>一般フル版の全12動作・解説・セルフケアすべて</li>
+              <li>【武器①】iPad/PC大画面「顧客説明・手描きペンモード」</li>
+              <li>【武器②】自院名入り「QRセルフケアシート」PNG自動発行</li>
+              <li>施術・指導現場での顧客説明および配布の商用利用許諾</li>
+            </ul>
+            <div class="cta-stack">
+              <button type="button" class="cta-btn is-gold" data-stripe-plan="proEarly">PRO指導版・先行枠で申し込む（初年度 ¥29,800）</button>
+              <button type="button" class="cta-btn is-subtle" data-stripe-plan="proAnnual">PRO指導版・通常年額パス（¥49,800 / 年）</button>
+            </div>
+          </div>
+
+          <div class="tier">
+            <div class="tier-head">
+              <span class="tier-name">法人・院内ライセンス</span>
+              <span class="tier-price">¥148,000〜<small style="font-size:10px;font-weight:500;"> 税込</small></span>
+            </div>
+            <p class="tier-desc">複数スタッフ・複数店舗での端末共有、研修・教育導入向けの院内包括ライセンスです。</p>
+            <button type="button" class="cta-btn is-subtle" data-stripe-plan="clinic">法人・院内導入のお問い合わせ</button>
           </div>
         </div>
       </article>
 
+      <!-- PRO Studio Weapons Overview -->
       <article class="biz-card">
-        <div class="biz-kicker">3. SNS発信 → 現金化 ＆ 踏んではいけない地雷</div>
-        <h2 class="biz-h2">月間手残り100万円への最短3ステップ</h2>
-        <ul class="warn-list">
-          <li><strong>Step 1（SNSでアニメ自体をバズらせる）</strong>：今回の写真級アニメーションをショート動画で発信し「自分で動かせる無料版はプロフへ」で自然流入。</li>
-          <li><strong>Step 2（プロ先着30名で開発費を先回収）</strong>：治療家・トレーナーへ先行モニター枠（¥29,800）を直販し、現場の声を取り込んで完成度を引き上げる。</li>
-          <li><strong>Step 3（一般フル版＋本番HP公開）</strong>：完成版を公式HPへ載せ替え。一般60本＋プロ12本＋法人1社の計73件/月で手残り100万円超。</li>
-          <li><strong>絶対ルール（法規・決済防衛）</strong>：「診断する・治る・治療」の文言は禁止し、「姿勢と動作の仕組みを学ぶ解説・指導ツール」として販売（決済凍結と審査落ちを完全回避）。</li>
-        </ul>
+        <div class="biz-kicker">PRO STUDIO WEAPONS</div>
+        <h2 class="biz-h2">PRO指導版で解放される2つの現場ツール</h2>
+        <div class="pro-weapon-grid">
+          <div class="pro-weapon">
+            <strong>武器①：iPad / PC大画面「顧客説明・手描きペンモード」</strong>
+            <p>任意の位置で映像を一時停止し、指やApple Pencilで赤・金・青の線を直接描きながら「縮む側」と「伸びる側」のつながりをその場で伝えられます。</p>
+          </div>
+          <div class="pro-weapon">
+            <strong>武器②：自院名入り「QRセルフケアシート」PNG自動発行</strong>
+            <p>院名・担当者名・予約URLを1回保存するだけ。今の動作の解説・30秒セルフケア・本物のQRコード入りスマホ保存用カード（1080×1440）をオフラインで即時発行し、LINE送付や印刷に使えます。</p>
+          </div>
+        </div>
+        <div class="cta-stack" id="buy-pro-launch" style="margin-top:10px; display:none;">
+          <button type="button" class="cta-btn" id="btn-buy-open-draw">✎ 手描きペンモードを今すぐ開く</button>
+          <button type="button" class="cta-btn is-subtle" id="btn-buy-open-qr">▦ 自院QRセルフケアシートを発行する</button>
+        </div>
       </article>
 
       <button type="button" class="biz-banner" id="back-demo">
         <div>
-          <strong>← 4大動作アニメーション試作へ戻る</strong>
-          <span>4大動作を1タップで切り替えて確認</span>
+          <strong>← 動作アニメーションへ戻る</strong>
+          <span>正常 ⇄ 異常を1タップで切り替えて確認</span>
         </div>
         <span class="biz-arrow">↺</span>
       </button>
+
+      <div class="footer-links">
+        <a href="./legal.html#tokushoho">特定商取引法に基づく表記</a>
+        <a href="./legal.html#terms">利用規約</a>
+        <a href="./legal.html#privacy">プライバシーポリシー</a>
+      </div>
+      <p class="disclaimer">※デジタル商品の性質上、決済完了後の返品・キャンセルはお受けできません。ご購入前に無料体験版（4動作）で動作をご確認ください。本アプリは姿勢と動作の仕組みを学ぶ視覚ガイド・指導支援ツールです。</p>
     </section>
   </main>
 
+  <!-- === MODAL 1: LOCKED SCENARIO UPGRADE PROMPT === -->
+  <div class="modal-backdrop" id="modal-upgrade" role="dialog" aria-modal="true" aria-labelledby="upg-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 class="modal-title" id="upg-title">この動作は有料プランで解放されます</h3>
+        <button type="button" class="modal-close" data-close-modal aria-label="閉じる">✕</button>
+      </div>
+      <p class="biz-p" id="upg-preview" style="margin-bottom:10px;"></p>
+      <div class="pro-weapon" style="margin-bottom:12px;">
+        <strong>解放するとすぐ使える内容</strong>
+        <p>・正常 ⇄ 異常の伸縮ガイドと3層の仕組み解説<br />・自宅でできる30秒セルフケア手順<br />・全12動作すべての制限解除（買い切り ¥4,980〜）</p>
+      </div>
+      <div class="cta-stack">
+        <button type="button" class="cta-btn is-gold" id="upg-go-buy">プランを見る・解放する（¥4,980〜）</button>
+        <button type="button" class="cta-btn is-subtle" id="upg-go-key">購入済みライセンスキーを入力する</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- === MODAL 2: STRIPE LINK PENDING / PRE-LAUNCH NOTICE === -->
+  <div class="modal-backdrop" id="modal-stripe" role="dialog" aria-modal="true" aria-labelledby="stripe-modal-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 class="modal-title" id="stripe-modal-title">決済リンク開通準備中</h3>
+        <button type="button" class="modal-close" data-close-modal aria-label="閉じる">✕</button>
+      </div>
+      <p class="biz-p" id="stripe-modal-body" style="margin-bottom:12px;"></p>
+      <div class="cta-stack">
+        <a class="cta-btn is-gold" id="stripe-inquiry-link" href="https://rootonchiro.com/" target="_blank" rel="noopener noreferrer">先行案内・お問い合わせページへ</a>
+        <button type="button" class="cta-btn is-subtle" id="stripe-try-preview">この画面で体験プランを試す</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- === MODAL 3: PRO WEAPON 2 — CLINIC BRANDED QR SELF-CARE SHEET PNG GENERATOR === -->
+  <div class="modal-backdrop" id="modal-qr" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 class="modal-title" id="qr-modal-title">自院名入り QRセルフケアシート発行</h3>
+        <button type="button" class="modal-close" data-close-modal aria-label="閉じる">✕</button>
+      </div>
+      <p class="biz-p" style="margin-bottom:10px;">院名と予約URLは一度入力すると端末に保存されます。現在表示中の動作（<strong id="qr-sc-name" style="color:var(--gold);"></strong>）でスマホ保存・印刷用PNG（1080×1440）をオフライン生成します。</p>
+
+      <div class="field-group">
+        <label class="field-label" for="qr-clinic">院名・屋号</label>
+        <input type="text" id="qr-clinic" class="text-input" placeholder="例：Rooton カイロプラクティック" />
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="qr-staff">担当者名・肩書（任意）</label>
+        <input type="text" id="qr-staff" class="text-input" placeholder="例：担当：杉山（WHO基準カイロプラクター）" />
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="qr-url">予約・案内URL（QRコードになります）</label>
+        <input type="url" id="qr-url" class="text-input" placeholder="https://rootonchiro.com/" />
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="qr-memo">お客様へのひとこと（任意・1行）</label>
+        <input type="text" id="qr-memo" class="text-input" placeholder="例：お風呂あがりに1日1回、呼吸を止めずに試してみてください" />
+      </div>
+
+      <button type="button" class="cta-btn" id="btn-qr-refresh">設定を保存してカードを最新化</button>
+
+      <div class="qr-preview-wrap">
+        <img id="qr-preview-img" class="qr-preview-img" alt="自院名入りQRセルフケアシートのプレビュー" />
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="cta-btn is-gold" id="btn-qr-download">PNG画像を保存</button>
+        <button type="button" class="cta-btn is-subtle" id="btn-qr-print">印刷する</button>
+      </div>
+      <div class="form-msg" id="qr-action-msg" aria-live="polite" style="margin-top:6px;"></div>
+    </div>
+  </div>
+
+  <!-- === PRO WEAPON 1: FULLSCREEN IPAD / PC CLIENT DRAW MODE === -->
+  <div class="draw-overlay" id="draw-overlay" role="dialog" aria-modal="true" aria-label="顧客説明・手描きペンモード">
+    <div class="draw-toolbar">
+      <div class="draw-info">
+        <span class="draw-badge">PRO 説明モード</span>
+        <span class="draw-title" id="draw-title">首・肩こり</span>
+      </div>
+      <div class="draw-tools">
+        <button type="button" class="pen-swatch is-active" data-pen-color="#E03A42" aria-label="赤ペン"><span style="background:#E03A42;"></span></button>
+        <button type="button" class="pen-swatch" data-pen-color="#E5C882" aria-label="金ペン"><span style="background:#E5C882;"></span></button>
+        <button type="button" class="pen-swatch" data-pen-color="#78B2E6" aria-label="青ペン"><span style="background:#78B2E6;"></span></button>
+        <button type="button" class="draw-btn" id="btn-draw-size">太さ：中</button>
+        <button type="button" class="draw-btn" id="btn-draw-undo">↶ 戻す</button>
+        <button type="button" class="draw-btn" id="btn-draw-clear">全消去</button>
+        <button type="button" class="draw-btn is-close" id="btn-draw-close">✕ 閉じる</button>
+      </div>
+    </div>
+
+    <div class="draw-stage" id="draw-stage">
+      <video id="draw-video" playsinline webkit-playsinline muted preload="auto"></video>
+      <div class="draw-fallback" id="draw-fallback">
+        <span class="fallback-badge">3D動画 収録準備中（手描き説明キャンバス）</span>
+        <div class="fallback-title" id="draw-fallback-title"></div>
+        <p class="fallback-desc" id="draw-fallback-catch"></p>
+      </div>
+      <canvas id="draw-canvas" aria-label="手描き説明キャンバス"></canvas>
+    </div>
+
+    <div class="draw-footer">
+      <button type="button" class="draw-btn" id="btn-draw-play">▶ 再生</button>
+      <span class="scrub-lbl">正常</span>
+      <input type="range" min="0" max="100" value="0" id="draw-slider" class="scrub-input" aria-label="説明画面の正常から異常への変化" />
+      <span class="scrub-lbl is-abn">異常</span>
+      <span class="draw-pct" id="draw-pct">正常 0%</span>
+    </div>
+  </div>
+
   <script>
-    const ASSET_V = '20261207v5';
+    /* =========================================================================
+       1. APP CONFIGURATION (Production-Ready Settings)
+       ========================================================================= */
+    const ENABLE_PREVIEW_SWITCHER = true; // Set false on public launch to hide owner switcher bar
+
+    const APP_CONFIG = {
+      assetVersion: '20261208pro1',
+      enablePreviewSwitcher: ENABLE_PREVIEW_SWITCHER,
+      // Set PHP verify-license.php URL when php-backend is uploaded to your server
+      verifyApiUrl: '',
+      stripeLinks: {
+        full: '',      // Stripe Payment Link: 一般フル版 ¥4,980
+        proEarly: '',  // Stripe Payment Link: PRO指導版 先行 ¥29,800
+        proAnnual: '', // Stripe Payment Link: PRO指導版 年額 ¥49,800
+        clinic: '',    // 法人・院内ライセンス案内または決済URL
+      },
+      inquiryUrl: 'https://rootonchiro.com/',
+      brandName: 'Rooton 3D 図鑑',
+      supervisor: 'Mrボディハック（WHO基準カイロプラクター）監修',
+    };
+
+    const ASSET_V = APP_CONFIG.assetVersion;
+    const STORAGE_KEYS = {
+      tier: 'rbh_atlas_tier_v1',
+      licenseKey: 'rbh_atlas_license_key_v1',
+      clinicProfile: 'rbh_atlas_clinic_profile_v1',
+    };
+
+    /* =========================================================================
+       2. ALL 12 SCENARIOS (4 Free + 8 Paid Unlock)
+       ========================================================================= */
+    const SCENARIO_ORDER = [
+      'desk', 'swayback', 'cramp', 'sitting',
+      'rounded_shoulder', 'frozen_shoulder', 'forward_bend', 'sciatica',
+      'knee_in', 'hip_pinch', 'flat_foot', 'jaw_breath',
+    ];
 
     const SCENARIOS = {
       desk: {
+        num: 1,
         name: '首・肩こり',
+        tags: 'PC・スマホ・勉強',
+        cat: 'upper',
+        tier: 'free',
         shortSide: 'right',
-        videoUrl: `./videos/desk.mp4?v=${ASSET_V}`,
-        posterUrl: `./videos/desk_poster.webp?v=${ASSET_V}`,
-        activeEndSec: 6.8,
         shortDelta: -22,
         longDelta: +24,
+        activeEndSec: 6.8,
         catchText: '正常から頭が前へずれると、前の付着部が近づいて縮み、後ろの付着部が離れて伸びる',
         red: '耳の後ろと鎖骨・胸の付着部が近づき、重なる首前と胸の筋膜がギュッと縮んで赤みが濃くなります。',
         gold: '一番縮み続ける首前から鎖骨の奥の中に、引き込みの芯となる繊細な金色の張力線が浮かびます。',
@@ -856,13 +1634,15 @@
         ],
       },
       swayback: {
+        num: 2,
         name: '反り腰・腰',
+        tags: '立ち仕事・抱っこ',
+        cat: 'core',
+        tier: 'free',
         shortSide: 'left',
-        videoUrl: `./videos/swayback.mp4?v=${ASSET_V}`,
-        posterUrl: `./videos/swayback_poster.webp?v=${ASSET_V}`,
-        activeEndSec: 6.8,
         shortDelta: -20,
         longDelta: +22,
+        activeEndSec: 6.8,
         catchText: '正常な骨盤が前に傾くと、腰と付け根の付着部が近づいて縮み、お腹とお尻が離れて伸びる',
         red: '骨盤が前へ傾くことで、腰の後ろと股関節の前の付着部どうしが近づき、多層の筋膜が重なって濃い赤に変わります。',
         gold: '縮み続ける腰のくびれと付け根の奥の中に、骨盤を前へ固定する一番強い張力の金色線が通ります。',
@@ -874,34 +1654,38 @@
         ],
       },
       cramp: {
-        name: '足がつる（足裏〜もも裏）',
+        num: 3,
+        name: '足がつる',
+        tags: '足裏〜もも裏',
+        cat: 'lower',
+        tier: 'free',
         shortSide: 'left',
-        videoUrl: `./videos/cramp.mp4?v=${ASSET_V}`,
-        posterUrl: `./videos/cramp_poster.webp?v=${ASSET_V}`,
-        activeEndSec: 6.8,
         shortDelta: -26,
         longDelta: +28,
-        catchText: '正常からかかとが引き上がると、足の裏からふくらはぎ・ハムストリングスまで1本につながって引き縮む',
-        red: '足の裏・かかと・ふくらはぎ・膝裏・ハムストリングスの付着部どうしが一気に近づき、裏側全体が多層に重なって濃い赤へ縮みます。',
-        gold: '足の裏からアキレス腱・ふくらはぎ・膝裏・ハムストリングスまで、裏側を貫く1本の繊細な金色張力線が張りつめます。',
+        activeEndSec: 6.8,
+        catchText: '正常からかかとが引き上がると、足の裏からふくらはぎ・もも裏まで1本につながって引き縮む',
+        red: '足の裏・かかと・ふくらはぎ・膝裏・もも裏の付着部どうしが一気に近づき、裏側全体が多層に重なって濃い赤へ縮みます。',
+        gold: '足の裏からアキレス腱・ふくらはぎ・膝裏・もも裏まで、裏側を貫く1本の繊細な金色張力線が張りつめます。',
         blue: '反対の前もも〜すね前〜足の甲は付着部が大きく離れ、青灰へピンと引き伸ばされ続けます。',
-        careTitle: '足裏〜ハムストリングス30秒予防ケア',
+        careTitle: '足裏〜もも裏の30秒セルフケア',
         careSteps: [
-          '座ってかかとを遠くへ押し出し、足の裏・ふくらはぎ・ハムストリングスのつながりを15秒やさしく広げます。',
+          '座ってかかとを遠くへ押し出し、足の裏・ふくらはぎ・もも裏のつながりを15秒やさしく広げます。',
           '足指でグー・パーを5回くり返し、足裏からもも裏のめぐりを温めてから休みます。',
         ],
       },
       sitting: {
+        num: 4,
         name: '足組み・骨盤',
+        tags: '骨盤の傾き・お尻',
+        cat: 'core',
+        tier: 'free',
         shortSide: 'right',
-        videoUrl: `./videos/sitting.mp4?v=${ASSET_V}`,
-        posterUrl: `./videos/sitting_poster.webp?v=${ASSET_V}`,
-        activeEndSec: 6.8,
         shortDelta: -18,
         longDelta: +20,
+        activeEndSec: 6.8,
         catchText: '正常な骨盤が片側へ傾くと、縮む側のお尻の付着部が近づき、反対側の腰とお尻が離れて伸びる',
         red: '片側へ傾いた側では骨盤とお尻の付着部が近づき、多層の筋膜が折り重なって赤みが濃く溜まります。',
-        gold: '固まり続ける片側お尻の深層の中に、ロックの芯となる繊細な金色線が浮かび上がります。',
+        gold: '固まり続ける片側お尻の深層の中に、引っ張りの芯となる繊細な金色線が浮かび上がります。',
         blue: '反対側では腰とお尻の付着部が斜めに離れ、青灰へ引き伸ばされ続けて重だるさにつながります。',
         careTitle: '足組み・骨盤の30秒リセット',
         careSteps: [
@@ -909,12 +1693,524 @@
           '左右のお尻の骨へ均等に体重が乗る正常な水平位置へ戻し、ゆっくり息を吐きます。',
         ],
       },
+      rounded_shoulder: {
+        num: 5,
+        name: '巻き肩・猫背',
+        tags: '胸の縮み・背中丸み',
+        cat: 'upper',
+        tier: 'full',
+        shortSide: 'right',
+        shortDelta: -24,
+        longDelta: +25,
+        activeEndSec: 5.0,
+        catchText: '肩が前へ巻き込むと、胸と肩前の付着部が近づいて縮み、肩甲骨どうしが離れて背中が丸く伸びる',
+        red: '肋骨の前面と肩先の付着部が近づき、大胸筋や小胸筋まわりの筋膜が折り重なって濃い赤へ縮みます。',
+        gold: '鎖骨の下から肩の付け根へ向かう奥の中に、肩を前へ引き込み続ける金色の張力芯が走ります。',
+        blue: '反対側の背骨と肩甲骨のあいだは付着部が大きく離れ、背中の広い筋膜が青灰へ引き伸ばされ続けます。',
+        careTitle: '巻き肩・猫背の30秒胸ひらき',
+        careSteps: [
+          '壁や柱に手のひらを肩の高さで当て、体を反対側へ軽くねじって胸前の付着部を15秒やさしく広げます。',
+          '両手のひらを外向きにして息を吸い、肩甲骨を背中の中央へ軽く寄せてから力を抜きます。',
+        ],
+      },
+      frozen_shoulder: {
+        num: 6,
+        name: '腕が上がりにくい・肩',
+        tags: 'わき縮み・肩づまり',
+        cat: 'upper',
+        tier: 'full',
+        shortSide: 'left',
+        shortDelta: -25,
+        longDelta: +22,
+        activeEndSec: 5.5,
+        catchText: 'わき下と胸横の付着部が縮んだまま腕を上げようとすると、肩の上側で動きが詰まって引っ張られる',
+        red: '肋骨の横からわき下・二の腕の付け根にかけて付着部が近づき、わきの下の多層筋膜が濃い赤へ硬く縮みます。',
+        gold: 'わきの奥から肩甲骨の外縁へ向かう深層に、腕の引き上げを止める強い金色の張力線が通ります。',
+        blue: '反対側の首横から肩の上面はかばう動きで引っ張られ、青灰へ引き伸ばされてだるさが溜まります。',
+        careTitle: 'わき下ゆるめ30秒やさしいケア',
+        careSteps: [
+          '反対の手でわきの後ろ側（肩甲骨のフチ）をやさしくつまみ、痛みのない範囲で小さく円を描くように15秒ゆらします。',
+          'テーブルへ肘を乗せて肩の力を抜き、息を吐きながらわきの下がふわっと広がる感覚を15秒保ちます。',
+        ],
+      },
+      forward_bend: {
+        num: 7,
+        name: '前かがみ腰・重だるさ',
+        tags: '朝の洗顔・物拾い',
+        cat: 'core',
+        tier: 'full',
+        shortSide: 'right',
+        shortDelta: -21,
+        longDelta: +27,
+        activeEndSec: 5.5,
+        catchText: '股関節を曲げずに腰だけ前へ折ると、お腹と付け根が縮み、腰背中の筋膜が急激に引き伸ばされる',
+        red: 'みぞおちと骨盤の前の付着部がギュッと近づき、お腹の奥と付け根まわりの筋膜が濃い赤に縮み込みます。',
+        gold: '股関節の付け根の奥に、上半身の重みを一点で受け止めてしまう繊細な金色の張力芯が集中します。',
+        blue: '反対側の腰から背中にかけては付着部が一気に引き離され、背面の筋膜が青灰へ強く張りつめます。',
+        careTitle: '前かがみ負担を減らす30秒リセット',
+        careSteps: [
+          '洗顔や物を拾うときは膝を軽くゆるめ、お尻を後ろへ引く形で股関節から折る動きを5回ゆっくり練習します。',
+          '立ち上がったら両手を腰に当て、息を吐きながらお腹と付け根の前側を無理なく15秒伸ばします。',
+        ],
+      },
+      sciatica: {
+        num: 8,
+        name: 'お尻の張り・坐骨まわり',
+        tags: '長時間デスク・運転',
+        cat: 'core',
+        tier: 'full',
+        shortSide: 'left',
+        shortDelta: -23,
+        longDelta: +24,
+        activeEndSec: 5.5,
+        catchText: '座り続けでお尻の奥が縮み固まると、骨盤と太ももの付着部が詰まり、もも裏〜すね外が引っ張られる',
+        red: '仙骨と太ももの付け根（大転子）の付着部が近づき、お尻の奥の深い筋膜が濃い赤へ押し縮められます。',
+        gold: 'お尻のえくぼの奥を通る深層ラインに、骨盤と脚のあいだを硬く締める金色の張力芯が浮かびます。',
+        blue: '連動するもも裏からすねの外側にかけては付着部が引き離され、青灰へピンと張った状態が続きます。',
+        careTitle: 'お尻の奥をゆるめる30秒ケア',
+        careSteps: [
+          '仰向けまたは椅子に座り、気になる側の足首を反対の膝へ乗せて、息を吐きながらお尻の奥を15秒やさしく広げます。',
+          '座り直すときは坐骨（お尻の下の硬い骨）で座面を感じ、30分に一度立ち上がって足踏みします。',
+        ],
+      },
+      knee_in: {
+        num: 9,
+        name: '膝の内側・階段',
+        tags: '膝の内入り・ねじれ',
+        cat: 'lower',
+        tier: 'full',
+        shortSide: 'right',
+        shortDelta: -20,
+        longDelta: +23,
+        activeEndSec: 6.8,
+        catchText: '膝が内へねじれ込むと、内ももと股関節前が縮み、外ももから膝のお皿まわりの筋膜が引き伸ばされる',
+        red: '骨盤の内側と膝の内下の付着部が近づき、内ももの筋膜が重なり合って濃い赤へ縮み込みます。',
+        gold: '太もも内側から膝の内下へ斜めに走る深層に、膝を内へ引き込む金色の張力芯が現れます。',
+        blue: '反対側の外尻〜外もも〜膝外側の付着部は離れ、青灰へ斜めにねじれながら引き伸ばされます。',
+        careTitle: '膝のねじれを整える30秒ケア',
+        careSteps: [
+          '椅子から立つ・階段を昇るときに、膝のお皿と足の人差し指が同じ正面を向く動きをゆっくり5回確認します。',
+          '座ったまま内ももを手のひらで15秒やさしくさすり、お尻の外側に軽く力を入れて脚の軸を整えます。',
+        ],
+      },
+      hip_pinch: {
+        num: 10,
+        name: '股関節の詰まり・あぐら',
+        tags: '付け根の挟み込み',
+        cat: 'lower',
+        tier: 'full',
+        shortSide: 'right',
+        shortDelta: -24,
+        longDelta: +24,
+        activeEndSec: 5.5,
+        catchText: '股関節の前側が縮み続けると、脚を曲げるたびに付け根の付着部が挟まり、お尻側が強く引き伸ばされる',
+        red: '骨盤の前縁と太もも前の付着部が近づき、付け根（そけい部）まわりの多層筋膜が濃い赤へギュッと縮みます。',
+        gold: 'そけい部の奥から太もも内側へ走る芯に、脚の開閉を妨げる金色の張力線が張りつめます。',
+        blue: '反対側のお尻の後ろから太もも裏の付着部は大きく離れ、青灰へ引き伸ばされ続けます。',
+        careTitle: '付け根の余白をつくる30秒ケア',
+        careSteps: [
+          '仰向けで両膝を立て、息を吐きながら膝を左右へ小さくパタパタと15秒ゆらして付け根の力みを抜きます。',
+          '片膝を立てた姿勢で骨盤をそっと前へ押し出し、後ろ脚の付け根の前側を15秒やさしく広げます。',
+        ],
+      },
+      flat_foot: {
+        num: 11,
+        name: '土踏まず崩れ・足首',
+        tags: '立ち仕事・歩き疲れ',
+        cat: 'lower',
+        tier: 'full',
+        shortSide: 'left',
+        shortDelta: -22,
+        longDelta: +26,
+        activeEndSec: 6.0,
+        videoReady: false,
+        catchText: '土踏まずが内へつぶれると、すねの外側と足首外が縮み、足裏の内側と親指の付け根が引き伸ばされる',
+        red: '足首が内へ倒れ込むことで、すねの外側から外くるぶし下の付着部が近づき、外側の筋膜が濃い赤へ縮みます。',
+        gold: '外くるぶしの後ろから足底へ回り込む奥に、足首を内へ倒し続ける金色の張力芯が通ります。',
+        blue: '反対側の内くるぶし下〜土踏まず〜親指付け根の付着部は広がり、青灰へ引き伸ばされ続けます。',
+        careTitle: '足裏のアーチをやさしく起こす30秒ケア',
+        careSteps: [
+          '椅子に座って足の裏を床へつけ、足指を丸めずに土踏まずだけをそっと持ち上げる動きを15秒（3秒×5回）行います。',
+          '手の指を足の指のあいだへ入れ、足首を大きくゆっくり5回まわして足底のめぐりを整えます。',
+        ],
+      },
+      jaw_breath: {
+        num: 12,
+        name: '呼吸浅い・食いしばり',
+        tags: 'あご・首横のすくみ',
+        cat: 'upper',
+        tier: 'full',
+        shortSide: 'right',
+        shortDelta: -19,
+        longDelta: +21,
+        activeEndSec: 6.0,
+        videoReady: false,
+        catchText: '歯を食いしばり肩がすくむと、あご〜首横の付着部が縮み、肋骨の下と背中側が広がりにくくなる',
+        red: 'こめかみ・あごの角・首横から鎖骨の付着部が近づき、あごと首横の筋膜が濃い赤へ緊張し続けます。',
+        gold: 'あごの付け根から首横・鎖骨の奥へつながる芯に、呼吸を浅くする繊細な金色の張力線が走ります。',
+        blue: '反対側の肋骨の下や背中の下部はうまく動かず、引き伸ばされたまま青灰で固まりやすくなります。',
+        careTitle: 'あごと呼吸をゆるめる30秒ケア',
+        careSteps: [
+          '上下の歯を2ミリ離し、ほお骨の下（咬筋）へ指の腹を軽く当てて、息を吐きながら15秒やさしく円を描きます。',
+          '鼻から4秒吸って口から8秒ゆっくり吐き切り、肋骨がふんわり下がる感覚を2回くり返します。',
+        ],
+      },
     };
 
+    SCENARIO_ORDER.forEach((k) => {
+      SCENARIOS[k].videoUrl = `./videos/${k}.mp4?v=${ASSET_V}`;
+      SCENARIOS[k].posterUrl = `./videos/${k}_poster.webp?v=${ASSET_V}`;
+    });
+
+    /* =========================================================================
+       3. PURE-JS OFFLINE ISO/IEC 18004 QR CODE ENCODER (Byte Mode, EC Level M, V1..V10)
+          Zero external CDN — 100% real scannable QR code on Canvas!
+       ========================================================================= */
+    const OfflineQR = (() => {
+      // [totalDataCw, ecCwPerBlock, g1Blocks, g1DataCw, g2Blocks, g2DataCw] for EC Level M
+      const VER_TABLE = [
+        null,
+        [16, 10, 1, 16, 0, 0],
+        [28, 16, 1, 28, 0, 0],
+        [44, 26, 1, 44, 0, 0],
+        [64, 18, 2, 32, 0, 0],
+        [86, 24, 2, 43, 0, 0],
+        [108, 16, 4, 27, 0, 0],
+        [124, 18, 4, 31, 0, 0],
+        [154, 22, 2, 38, 2, 39],
+        [182, 22, 3, 36, 2, 37],
+        [216, 26, 4, 43, 1, 44],
+      ];
+      const ALIGN_COORDS = [
+        [], [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34],
+        [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50],
+      ];
+
+      // GF(256) with primitive polynomial 0x11D
+      const EXP = new Uint8Array(512);
+      const LOG = new Uint8Array(256);
+      let v = 1;
+      for (let i = 0; i < 255; i++) {
+        EXP[i] = v;
+        LOG[v] = i;
+        v <<= 1;
+        if (v & 0x100) v ^= 0x11D;
+      }
+      for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+
+      function gfMul(a, b) {
+        return (a === 0 || b === 0) ? 0 : EXP[LOG[a] + LOG[b]];
+      }
+
+      function rsGenerator(degree) {
+        let poly = [1];
+        for (let i = 0; i < degree; i++) {
+          const next = new Array(poly.length + 1).fill(0);
+          const root = EXP[i];
+          for (let j = 0; j < poly.length; j++) {
+            next[j] ^= poly[j];
+            next[j + 1] ^= gfMul(poly[j], root);
+          }
+          poly = next;
+        }
+        return poly;
+      }
+
+      function rsRemainder(data, ecLen) {
+        const gen = rsGenerator(ecLen);
+        const rem = new Uint8Array(ecLen);
+        for (let i = 0; i < data.length; i++) {
+          const factor = data[i] ^ rem[0];
+          for (let j = 0; j < ecLen - 1; j++) rem[j] = rem[j + 1];
+          rem[ecLen - 1] = 0;
+          if (factor !== 0) {
+            for (let j = 0; j < ecLen; j++) {
+              rem[j] ^= gfMul(gen[j + 1], factor);
+            }
+          }
+        }
+        return rem;
+      }
+
+      function bchFormat(ecBits, mask) {
+        const data = (ecBits << 3) | mask;
+        let d = data << 10;
+        for (let i = 4; i >= 0; i--) {
+          if (d & (1 << (i + 10))) d ^= 0x537 << i;
+        }
+        return ((data << 10) | d) ^ 0x5412;
+      }
+
+      function bchVersion(ver) {
+        let d = ver << 12;
+        for (let i = 5; i >= 0; i--) {
+          if (d & (1 << (i + 12))) d ^= 0x1F25 << i;
+        }
+        return (ver << 12) | d;
+      }
+
+      function encodeUtf8Safe(str, maxBytes) {
+        const enc = (typeof TextEncoder !== 'undefined') ? new TextEncoder() : null;
+        const out = [];
+        for (const ch of Array.from(String(str || ''))) {
+          let chunk;
+          if (enc) {
+            chunk = Array.from(enc.encode(ch));
+          } else {
+            const cp = ch.codePointAt(0);
+            if (cp < 0x80) chunk = [cp];
+            else if (cp < 0x800) chunk = [0xC0 | (cp >> 6), 0x80 | (cp & 0x3F)];
+            else if (cp < 0x10000) chunk = [0xE0 | (cp >> 12), 0x80 | ((cp >> 6) & 0x3F), 0x80 | (cp & 0x3F)];
+            else chunk = [0xF0 | (cp >> 18), 0x80 | ((cp >> 12) & 0x3F), 0x80 | ((cp >> 6) & 0x3F), 0x80 | (cp & 0x3F)];
+          }
+          if (out.length + chunk.length > maxBytes) break;
+          for (let i = 0; i < chunk.length; i++) out.push(chunk[i]);
+        }
+        return out;
+      }
+
+      function maskBit(mask, r, c) {
+        switch (mask) {
+          case 0: return ((r + c) & 1) === 0;
+          case 1: return (r & 1) === 0;
+          case 2: return (c % 3) === 0;
+          case 3: return ((r + c) % 3) === 0;
+          case 4: return (((r >> 1) + Math.floor(c / 3)) & 1) === 0;
+          case 5: return ((r * c) % 2) + ((r * c) % 3) === 0;
+          case 6: return ((((r * c) % 2) + ((r * c) % 3)) & 1) === 0;
+          default: return ((((r + c) % 2) + ((r * c) % 3)) & 1) === 0;
+        }
+      }
+
+      function penaltyScore(mat, size) {
+        let score = 0;
+        for (let r = 0; r < size; r++) {
+          let run = 1;
+          for (let c = 1; c < size; c++) {
+            if (mat[r][c] === mat[r][c - 1]) {
+              run++;
+              if (run === 5) score += 3;
+              else if (run > 5) score += 1;
+            } else run = 1;
+          }
+        }
+        for (let c = 0; c < size; c++) {
+          let run = 1;
+          for (let r = 1; r < size; r++) {
+            if (mat[r][c] === mat[r - 1][c]) {
+              run++;
+              if (run === 5) score += 3;
+              else if (run > 5) score += 1;
+            } else run = 1;
+          }
+        }
+        for (let r = 0; r < size - 1; r++) {
+          for (let c = 0; c < size - 1; c++) {
+            const v0 = mat[r][c];
+            if (v0 === mat[r][c + 1] && v0 === mat[r + 1][c] && v0 === mat[r + 1][c + 1]) score += 3;
+          }
+        }
+        return score;
+      }
+
+      function generate(text) {
+        const bytes = encodeUtf8Safe(String(text || 'https://rootonchiro.com/'), 213);
+        let ver = 1;
+        while (ver <= 10) {
+          const countBits = ver <= 9 ? 8 : 16;
+          const capBytes = VER_TABLE[ver][0] - Math.ceil((4 + countBits) / 8);
+          if (bytes.length <= capBytes) break;
+          ver++;
+        }
+        if (ver > 10) ver = 10;
+
+        const [totalDataCw, ecLen, g1B, g1Cw, g2B, g2Cw] = VER_TABLE[ver];
+        const bits = [];
+        const pushBits = (val, n) => {
+          for (let i = n - 1; i >= 0; i--) bits.push((val >> i) & 1);
+        };
+        pushBits(0b0100, 4); // Byte mode
+        pushBits(bytes.length, ver <= 9 ? 8 : 16);
+        bytes.forEach((b) => pushBits(b, 8));
+        const maxBits = totalDataCw * 8;
+        pushBits(0, Math.min(4, maxBits - bits.length));
+        while (bits.length % 8 !== 0) bits.push(0);
+
+        const dataCw = [];
+        for (let i = 0; i < bits.length; i += 8) {
+          let byte = 0;
+          for (let b = 0; b < 8; b++) byte = (byte << 1) | bits[i + b];
+          dataCw.push(byte);
+        }
+        const pads = [0xEC, 0x11];
+        for (let p = 0; dataCw.length < totalDataCw; p++) dataCw.push(pads[p & 1]);
+
+        const blocks = [];
+        const ecs = [];
+        let idx = 0;
+        for (let i = 0; i < g1B; i++) {
+          const blk = dataCw.slice(idx, idx + g1Cw);
+          idx += g1Cw;
+          blocks.push(blk);
+          ecs.push(rsRemainder(blk, ecLen));
+        }
+        for (let i = 0; i < g2B; i++) {
+          const blk = dataCw.slice(idx, idx + g2Cw);
+          idx += g2Cw;
+          blocks.push(blk);
+          ecs.push(rsRemainder(blk, ecLen));
+        }
+
+        const codewords = [];
+        const maxBlkLen = Math.max(g1Cw, g2Cw);
+        for (let i = 0; i < maxBlkLen; i++) {
+          for (let b = 0; b < blocks.length; b++) {
+            if (i < blocks[b].length) codewords.push(blocks[b][i]);
+          }
+        }
+        for (let i = 0; i < ecLen; i++) {
+          for (let b = 0; b < ecs.length; b++) codewords.push(ecs[b][i]);
+        }
+
+        const size = 17 + 4 * ver;
+        const isFunc = Array.from({ length: size }, () => new Uint8Array(size));
+        const base = Array.from({ length: size }, () => new Uint8Array(size));
+
+        const setFunc = (r, c, dark) => {
+          if (r < 0 || r >= size || c < 0 || c >= size) return;
+          base[r][c] = dark ? 1 : 0;
+          isFunc[r][c] = 1;
+        };
+
+        const placeFinder = (tr, tc) => {
+          for (let dr = -1; dr <= 7; dr++) {
+            for (let dc = -1; dc <= 7; dc++) {
+              const r = tr + dr;
+              const c = tc + dc;
+              if (r < 0 || r >= size || c < 0 || c >= size) continue;
+              const inSquare = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+              const dark = inSquare && (
+                dr === 0 || dr === 6 || dc === 0 || dc === 6 ||
+                (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4)
+              );
+              setFunc(r, c, dark);
+            }
+          }
+        };
+        placeFinder(0, 0);
+        placeFinder(0, size - 7);
+        placeFinder(size - 7, 0);
+
+        for (let i = 8; i < size - 8; i++) {
+          setFunc(6, i, (i & 1) === 0);
+          setFunc(i, 6, (i & 1) === 0);
+        }
+
+        const coords = ALIGN_COORDS[ver];
+        for (let i = 0; i < coords.length; i++) {
+          for (let j = 0; j < coords.length; j++) {
+            if (
+              (i === 0 && j === 0) ||
+              (i === 0 && j === coords.length - 1) ||
+              (i === coords.length - 1 && j === 0)
+            ) continue;
+            const cr = coords[i], cc = coords[j];
+            for (let dr = -2; dr <= 2; dr++) {
+              for (let dc = -2; dc <= 2; dc++) {
+                const dist = Math.max(Math.abs(dr), Math.abs(dc));
+                setFunc(cr + dr, cc + dc, dist !== 1);
+              }
+            }
+          }
+        }
+
+        // Reserve format info cells + dark module
+        for (let i = 0; i <= 8; i++) {
+          if (!isFunc[8][i]) setFunc(8, i, false);
+          if (!isFunc[i][8]) setFunc(i, 8, false);
+        }
+        for (let i = size - 8; i < size; i++) {
+          if (!isFunc[8][i]) setFunc(8, i, false);
+          if (!isFunc[i][8]) setFunc(i, 8, false);
+        }
+        setFunc(size - 8, 8, true);
+
+        // Version info (ver >= 7)
+        if (ver >= 7) {
+          const vbits = bchVersion(ver);
+          for (let i = 0; i < 18; i++) {
+            const dark = ((vbits >> i) & 1) === 1;
+            const r = Math.floor(i / 3);
+            const c = size - 11 + (i % 3);
+            setFunc(r, c, dark);
+            setFunc(c, r, dark);
+          }
+        }
+
+        // Place interleaved data bits in zigzag
+        const bitStream = [];
+        codewords.forEach((cw) => {
+          for (let b = 7; b >= 0; b--) bitStream.push((cw >> b) & 1);
+        });
+        let bitIdx = 0;
+        let upward = true;
+        for (let right = size - 1; right >= 1; right -= 2) {
+          if (right === 6) right = 5;
+          for (let step = 0; step < size; step++) {
+            const r = upward ? (size - 1 - step) : step;
+            for (let dx = 0; dx < 2; dx++) {
+              const c = right - dx;
+              if (!isFunc[r][c]) {
+                base[r][c] = bitIdx < bitStream.length ? bitStream[bitIdx++] : 0;
+              }
+            }
+          }
+          upward = !upward;
+        }
+
+        const writeFormat = (mat, mask) => {
+          const fmt = bchFormat(0b00, mask); // EC Level M = 00
+          const bit = (i) => (fmt >> i) & 1;
+          for (let i = 0; i <= 5; i++) mat[8][i] = bit(14 - i);
+          mat[8][7] = bit(8);
+          mat[8][8] = bit(7);
+          mat[7][8] = bit(6);
+          for (let i = 9; i <= 14; i++) mat[14 - i][8] = bit(14 - i);
+          for (let i = 0; i <= 6; i++) mat[size - 1 - i][8] = bit(14 - i); // Preserve ISO Dark Module at (size - 8, 8)!
+          for (let i = 0; i <= 7; i++) mat[8][size - 8 + i] = bit(7 - i);
+        };
+
+        let bestMat = null;
+        let bestScore = Infinity;
+        for (let mask = 0; mask < 8; mask++) {
+          const mat = base.map((row) => Uint8Array.from(row));
+          for (let r = 0; r < size; r++) {
+            for (let c = 0; c < size; c++) {
+              if (!isFunc[r][c] && maskBit(mask, r, c)) mat[r][c] ^= 1;
+            }
+          }
+          writeFormat(mat, mask);
+          const sc = penaltyScore(mat, size);
+          if (sc < bestScore) {
+            bestScore = sc;
+            bestMat = mat;
+          }
+        }
+        return { size, modules: bestMat };
+      }
+
+      return { generate };
+    })();
+
+    /* =========================================================================
+       4. APP STATE & ACCESS CONTROL (free / full / pro)
+       ========================================================================= */
     const video = document.getElementById('cinema-video');
     const stageRow = document.getElementById('stage-row');
     const stageNameEl = document.getElementById('stage-name');
     const stagePctEl = document.getElementById('stage-pct');
+    const stageFallback = document.getElementById('stage-fallback');
+    const fallbackTitle = document.getElementById('fallback-title');
     const scrubSlider = document.getElementById('scrub-slider');
     const btnPlay = document.getElementById('btn-play');
     const jumpBtns = Array.from(document.querySelectorAll('[data-jump]'));
@@ -929,31 +2225,204 @@
     const careTitle = document.getElementById('care-title');
     const careSteps = document.getElementById('care-steps');
     const careDetails = document.getElementById('care-details');
+    const careToggleLbl = document.getElementById('care-toggle-lbl');
+    const scenarioGrid = document.getElementById('scenario-grid');
+    const proToolsEl = document.getElementById('pro-tools');
+    const tierChipEl = document.getElementById('tier-chip');
+    const unlockCountEl = document.getElementById('unlock-count');
+    const previewBarEl = document.getElementById('preview-bar');
 
+    let currentTier = 'free';
+    let currentCat = 'all';
     let currentKey = 'desk';
+    let currentPct = 0;
     let isPlaying = true;
     let isScrubbing = false;
+    let hasLoadedVideo = false;
     let holdTimer = null;
+    let pendingStripePlan = 'full';
+
+    const MAX_BLOB_CACHE = 6;
     const blobCache = {};
     const blobPromises = {};
+    const blobLruOrder = [];
+    const missingVideos = {};
+
+    function canAccessScenario(key) {
+      const sc = SCENARIOS[key];
+      if (!sc) return false;
+      if (sc.tier === 'free') return true;
+      return currentTier === 'full' || currentTier === 'pro';
+    }
+
+    function loadSavedTier() {
+      // Strictly gate ?preview= query parameter behind enablePreviewSwitcher (disabled in production)
+      if (APP_CONFIG.enablePreviewSwitcher) {
+        const params = new URLSearchParams(window.location.search);
+        const preview = (params.get('preview') || '').toLowerCase();
+        if (preview === 'free' || preview === 'full' || preview === 'pro') {
+          try { localStorage.setItem(STORAGE_KEYS.tier, preview); } catch (_) {}
+          return preview;
+        }
+      }
+      try {
+        const saved = localStorage.getItem(STORAGE_KEYS.tier);
+        const savedKey = localStorage.getItem(STORAGE_KEYS.licenseKey);
+        if (!APP_CONFIG.enablePreviewSwitcher && !savedKey) {
+          return 'free';
+        }
+        if (saved === 'free' || saved === 'full' || saved === 'pro') return saved;
+      } catch (_) {}
+      return 'free';
+    }
+
+    function setTier(tier, save = true) {
+      if (tier !== 'free' && tier !== 'full' && tier !== 'pro') return;
+      currentTier = tier;
+      if (save) {
+        try { localStorage.setItem(STORAGE_KEYS.tier, tier); } catch (_) {}
+      }
+
+      // Header badge
+      tierChipEl.className = 'tier-chip';
+      if (tier === 'pro') {
+        tierChipEl.textContent = 'PRO';
+        tierChipEl.classList.add('is-pro');
+      } else if (tier === 'full') {
+        tierChipEl.textContent = 'FULL';
+        tierChipEl.classList.add('is-full');
+      } else {
+        tierChipEl.textContent = '無料';
+      }
+
+      // Preview switcher highlight
+      document.querySelectorAll('[data-preview-tier]').forEach((b) => {
+        b.classList.toggle('is-active', b.dataset.previewTier === tier);
+      });
+
+      // PRO studio 2-weapon bar
+      const isPro = tier === 'pro';
+      proToolsEl.classList.toggle('is-visible', isPro);
+      document.getElementById('buy-pro-launch').style.display = isPro ? 'grid' : 'none';
+
+      // Scenario count & bottom banner
+      const bannerTitle = document.getElementById('banner-title');
+      const bannerSub = document.getElementById('banner-sub');
+      const curLabel = document.getElementById('current-plan-label');
+      const curDetail = document.getElementById('current-plan-detail');
+
+      if (tier === 'pro') {
+        unlockCountEl.textContent = 'PRO指導版｜全12動作＋2大ツール有効';
+        bannerTitle.textContent = 'PRO指導版 有効中｜ライセンス管理・法人案内';
+        bannerSub.textContent = '全12動作・大画面手描き説明・自院QRセルフケアシートがすべて利用できます';
+        curLabel.textContent = '現在：PRO指導版（全機能有効）';
+        curDetail.textContent = '全12動作＋大画面手描き説明＋自院QRシート発行が解放されています。';
+      } else if (tier === 'full') {
+        unlockCountEl.textContent = '一般フル版｜全12動作解放済み';
+        bannerTitle.textContent = '施術家・指導者向け PRO指導版を見る';
+        bannerSub.textContent = 'iPad大画面での手描き説明モード＋自院名入りQRセルフケアシート自動発行';
+        curLabel.textContent = '現在：一般フル版（全12動作解放済み）';
+        curDetail.textContent = '12動作すべてと30秒セルフケアが利用可能。PRO版で現場説明ツールも追加できます。';
+      } else {
+        unlockCountEl.textContent = '無料 4 / 全12動作';
+        bannerTitle.textContent = '全12動作の解放 ＆ PRO指導版を見る';
+        bannerSub.textContent = '買い切り¥4,980で全12動作解放／施術家・指導者向け手描き説明＆自院QRシート発行';
+        curLabel.textContent = '現在：無料体験版（厳選4動作）';
+        curDetail.textContent = '1〜4の動作を無料体験中。購入・キー入力で残り8動作とPRO機能が開きます。';
+      }
+
+      // If user switches down to free while viewing a locked scenario, return safely to desk
+      if (!canAccessScenario(currentKey)) {
+        selectScenario('desk', false);
+      }
+      renderScenarioGrid();
+    }
+
+    function renderScenarioGrid() {
+      const keys = SCENARIO_ORDER.filter((k) => currentCat === 'all' || SCENARIOS[k].cat === currentCat);
+      scenarioGrid.innerHTML = keys.map((k) => {
+        const sc = SCENARIOS[k];
+        const unlocked = canAccessScenario(k);
+        const active = k === currentKey;
+        const lockHtml = unlocked ? '' : '<span class="sc-lock" aria-label="有料プランで解放">🔒</span>';
+        return `
+          <button type="button" class="sc-btn${active ? ' is-active' : ''}${unlocked ? '' : ' is-locked'}" data-sc="${k}">
+            <span class="sc-head">
+              <span class="sc-title">${sc.num}. ${sc.name}</span>
+              ${lockHtml}
+            </span>
+            <span class="sc-tags">${sc.tags}</span>
+          </button>
+        `;
+      }).join('');
+
+      scenarioGrid.querySelectorAll('.sc-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.sc;
+          if (!canAccessScenario(key)) {
+            openUpgradeModal(key);
+            return;
+          }
+          selectScenario(key, true);
+        });
+      });
+    }
+
+    /* =========================================================================
+       5. VIDEO PLAYBACK & VERTICAL EDGE BAR TELEMETRY (100% v5 Logic + LRU Blob Cache)
+       ========================================================================= */
+    function touchBlobLru(key) {
+      const idx = blobLruOrder.indexOf(key);
+      if (idx !== -1) blobLruOrder.splice(idx, 1);
+      blobLruOrder.push(key);
+      while (blobLruOrder.length > MAX_BLOB_CACHE) {
+        const evictIdx = blobLruOrder.findIndex((k) => k !== currentKey);
+        if (evictIdx === -1) break;
+        const oldKey = blobLruOrder.splice(evictIdx, 1)[0];
+        if (blobCache[oldKey]) {
+          try { URL.revokeObjectURL(blobCache[oldKey]); } catch (_) {}
+          delete blobCache[oldKey];
+        }
+        delete blobPromises[oldKey];
+      }
+    }
 
     async function getVideoBlobUrl(key) {
-      if (blobCache[key]) return blobCache[key];
+      if (blobCache[key]) {
+        touchBlobLru(key);
+        return blobCache[key];
+      }
+      if (missingVideos[key]) throw new Error('missing_video');
       if (!blobPromises[key]) {
         blobPromises[key] = fetch(SCENARIOS[key].videoUrl)
-          .then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.blob(); })
-          .then((b) => { const u = URL.createObjectURL(b); blobCache[key] = u; return u; });
+          .then((r) => {
+            if (!r.ok) {
+              missingVideos[key] = true;
+              throw new Error(`HTTP ${r.status}`);
+            }
+            return r.blob();
+          })
+          .then((b) => {
+            const u = URL.createObjectURL(b);
+            blobCache[key] = u;
+            touchBlobLru(key);
+            return u;
+          })
+          .catch((err) => {
+            delete blobPromises[key];
+            throw err;
+          });
       }
       return blobPromises[key];
     }
 
     function updateTelemetry(pct) {
       const clamped = Math.max(0, Math.min(100, Math.round(pct)));
+      currentPct = clamped;
       const t = clamped / 100;
       const sc = SCENARIOS[currentKey];
       if (!isScrubbing) scrubSlider.value = String(clamped);
 
-      // Unified universal labels across EVERY scenario: 正常 <-> 異常
       if (clamped <= 3) {
         stagePctEl.textContent = '正常 0%';
       } else if (clamped >= 97) {
@@ -966,7 +2435,6 @@
         b.classList.toggle('is-active', (jv === 0 && clamped <= 15) || (jv === 100 && clamped >= 85));
       });
 
-      // Vertical left/right edge bars: shorten shrinks height (68% -> 34%), stretch expands height (56% -> 92%)!
       const shortPct = Math.round(100 + sc.shortDelta * t);
       const longPct = Math.round(100 + sc.longDelta * t);
       valShort.textContent = `${shortPct}%`;
@@ -984,13 +2452,14 @@
 
     function setPlayingUI(playing) {
       isPlaying = playing;
-      btnPlay.textContent = isPlaying ? '❚❚ 再生' : '▶ 再生';
+      btnPlay.textContent = isPlaying ? '❚❚ 停止' : '▶ 再生';
       btnPlay.classList.toggle('is-on', isPlaying);
     }
 
     function startPlaybackLoop() {
       clearHold();
       setPlayingUI(true);
+      if (!hasLoadedVideo) return;
       video.playbackRate = 1.0;
       const p = video.play();
       if (p && typeof p.catch === 'function') p.catch(() => {});
@@ -1004,17 +2473,18 @@
 
     function seekToPct(pct) {
       const sc = SCENARIOS[currentKey];
-      const dur = Math.min(video.duration || 8.0, sc.activeEndSec);
-      const targetTime = (Math.max(0, Math.min(100, pct)) / 100) * dur;
-      if (video.readyState >= 1) {
-        video.currentTime = targetTime;
+      const clamped = Math.max(0, Math.min(100, pct));
+      if (hasLoadedVideo && video.readyState >= 1) {
+        const dur = Math.min(video.duration || 8.0, sc.activeEndSec);
+        video.currentTime = (clamped / 100) * dur;
       }
-      updateTelemetry(pct);
+      updateTelemetry(clamped);
     }
 
     function updateCopy(key) {
       const sc = SCENARIOS[key];
       stageNameEl.textContent = sc.name;
+      fallbackTitle.textContent = `${sc.num}. ${sc.name}`;
       stageRow.classList.toggle('is-short-right', sc.shortSide === 'right');
       insCatch.textContent = sc.catchText;
       insRed.textContent = sc.red;
@@ -1023,9 +2493,19 @@
       careTitle.textContent = sc.careTitle;
       careSteps.innerHTML = sc.careSteps.map((s) => `<li>${s}</li>`).join('');
       careDetails.open = false;
-      document.querySelectorAll('.sc-btn').forEach((b) => {
+      if (careToggleLbl) careToggleLbl.textContent = '開く';
+      scenarioGrid.querySelectorAll('.sc-btn').forEach((b) => {
         b.classList.toggle('is-active', b.dataset.sc === key);
       });
+    }
+
+    careDetails.addEventListener('toggle', () => {
+      if (careToggleLbl) careToggleLbl.textContent = careDetails.open ? '閉じる' : '開く';
+    });
+
+    function showStageFallback(show) {
+      video.classList.toggle('is-hidden', show);
+      stageFallback.classList.toggle('is-visible', show);
     }
 
     async function selectScenario(key, autoPlay = true) {
@@ -1039,43 +2519,73 @@
       video.classList.add('is-swapping');
       video.pause();
       video.poster = sc.posterUrl;
+      hasLoadedVideo = false;
 
-      let blobUrl;
-      try {
-        blobUrl = await getVideoBlobUrl(key);
-      } catch (_) {
-        blobUrl = sc.videoUrl;
+      let blobUrl = null;
+      if (sc.videoReady !== false) {
+        try {
+          blobUrl = await getVideoBlobUrl(key);
+        } catch (_) {
+          blobUrl = null;
+        }
       }
       if (currentKey !== key) return;
 
-      await new Promise((resolve) => {
-        const onReady = () => {
+      if (!blobUrl) {
+        // Upcoming scenario video not yet uploaded: show graceful synchronized fallback stage
+        video.classList.remove('is-swapping');
+        showStageFallback(true);
+        setPlayingUI(false);
+        return;
+      }
+
+      showStageFallback(false);
+      const loadedOk = await new Promise((resolve) => {
+        let settled = false;
+        const finish = (ok) => {
+          if (settled) return;
+          settled = true;
           video.removeEventListener('loadeddata', onReady);
-          resolve();
+          video.removeEventListener('error', onErr);
+          resolve(ok);
         };
+        const onReady = () => finish(true);
+        const onErr = () => finish(false);
         video.addEventListener('loadeddata', onReady);
+        video.addEventListener('error', onErr);
         video.src = blobUrl;
         video.load();
       });
       if (currentKey !== key) return;
 
+      if (!loadedOk) {
+        video.classList.remove('is-swapping');
+        showStageFallback(true);
+        setPlayingUI(false);
+        return;
+      }
+
+      hasLoadedVideo = true;
       video.currentTime = 0;
       video.playbackRate = 1.0;
       video.classList.remove('is-swapping');
       updateTelemetry(0);
+
       if (autoPlay) {
         setPlayingUI(true);
         holdTimer = setTimeout(() => {
-          if (isPlaying && currentKey === key) {
+          if (isPlaying && currentKey === key && hasLoadedVideo) {
             const p = video.play();
             if (p && typeof p.catch === 'function') p.catch(() => {});
           }
         }, 650);
+      } else {
+        setPlayingUI(false);
       }
     }
 
     function tick() {
-      if (isPlaying && !isScrubbing && !video.paused && video.readyState >= 2) {
+      if (hasLoadedVideo && isPlaying && !isScrubbing && !video.paused && video.readyState >= 2) {
         const sc = SCENARIOS[currentKey];
         const dur = Math.min(video.duration || 8.0, sc.activeEndSec);
         const pct = Math.min(100, (video.currentTime / Math.max(dur, 0.1)) * 100);
@@ -1086,14 +2596,14 @@
 
     video.addEventListener('ended', () => {
       updateTelemetry(100);
-      if (!isPlaying) return;
+      if (!isPlaying || !hasLoadedVideo) return;
       clearHold();
       holdTimer = setTimeout(() => {
-        if (!isPlaying) return;
+        if (!isPlaying || !hasLoadedVideo) return;
         video.currentTime = 0;
         updateTelemetry(0);
         holdTimer = setTimeout(() => {
-          if (!isPlaying) return;
+          if (!isPlaying || !hasLoadedVideo) return;
           video.playbackRate = 1.0;
           const p = video.play();
           if (p && typeof p.catch === 'function') p.catch(() => {});
@@ -1101,26 +2611,827 @@
       }, 900);
     });
 
-    function setViewTab(view) {
-      document.querySelectorAll('.view-tab').forEach((b) => {
-        b.classList.toggle('is-active', b.dataset.view === view);
+    /* =========================================================================
+       6. LICENSE KEY ACTIVATION (Strict Server HMAC API + Revocation Sync)
+       ========================================================================= */
+    function normalizeKeyInput(raw) {
+      return String(raw || '')
+        .trim()
+        .replace(/[Ａ-Ｚａ-ｚ０-９]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0))
+        .replace(/[ー―‐−–—\s]+/g, '-')
+        .replace(/-+/g, '-')
+        .replace(/^-+|-+$/g, '')
+        .toUpperCase();
+    }
+
+    function verifyKeyOfflineFormat(normalized) {
+      // Test-mode-only helper (NEVER reachable when enablePreviewSwitcher === false)
+      const m = normalized.match(/^RBH-(FULL|PRO)-([A-Z0-9]{4,8})(?:-([A-Z0-9]{4,8}))?$/);
+      if (!m) return { valid: false, tier: null };
+      return { valid: true, tier: m[1].toLowerCase() };
+    }
+
+    async function activateLicenseKey(rawKey) {
+      const msgEl = document.getElementById('license-msg');
+      const key = normalizeKeyInput(rawKey);
+      if (!key) {
+        msgEl.className = 'form-msg is-err';
+        msgEl.textContent = 'ライセンスキーを入力してください。';
+        return false;
+      }
+
+      // If PHP backend verifyApiUrl is configured, verify strictly with server HMAC (POST only)
+      if (APP_CONFIG.verifyApiUrl) {
+        msgEl.className = 'form-msg';
+        msgEl.textContent = 'ライセンスを確認しています…';
+        try {
+          const res = await fetch(APP_CONFIG.verifyApiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({ key }),
+          });
+          const data = await res.json();
+          if (data && data.valid && (data.tier === 'full' || data.tier === 'pro')) {
+            try { localStorage.setItem(STORAGE_KEYS.licenseKey, data.key || key); } catch (_) {}
+            setTier(data.tier, true);
+            msgEl.className = 'form-msg is-ok';
+            msgEl.textContent = `✓ ${data.planLabel || (data.tier === 'pro' ? 'PRO指導版' : '一般フル版')}を解放しました！`;
+            return true;
+          }
+          msgEl.className = 'form-msg is-err';
+          msgEl.textContent = (data && data.msg) || 'ライセンスキーを確認できませんでした。入力内容をご確認ください。';
+          return false;
+        } catch (_) {
+          msgEl.className = 'form-msg is-err';
+          msgEl.textContent = '認証サーバーへ接続できませんでした。通信環境を確認して再度お試しください。';
+          return false;
+        }
+      }
+
+      // Production safety gate: refuse unverified keys if verifyApiUrl is not configured
+      if (!APP_CONFIG.enablePreviewSwitcher) {
+        msgEl.className = 'form-msg is-err';
+        msgEl.textContent = '現在ライセンス認証サーバーの接続設定を準備中です。しばらくしてからお試しいただくか、お問い合わせ窓口よりご連絡ください。';
+        return false;
+      }
+
+      // Preview/test-only offline verification mode
+      const off = verifyKeyOfflineFormat(key);
+      if (!off.valid) {
+        msgEl.className = 'form-msg is-err';
+        msgEl.textContent = 'キー形式が正しくありません（例：RBH-FULL-XXXX-XXXX / RBH-PRO-XXXX-XXXX）。';
+        return false;
+      }
+      try { localStorage.setItem(STORAGE_KEYS.licenseKey, key); } catch (_) {}
+      setTier(off.tier, true);
+      msgEl.className = 'form-msg is-ok';
+      msgEl.textContent = `✓ ${off.tier === 'pro' ? 'PRO指導版' : '一般フル版'}をテスト解放しました！`;
+      return true;
+    }
+
+    // Background revocation sync on online startup (only downgrades on explicit valid === false)
+    async function reverifySavedLicenseInBackground() {
+      if (!APP_CONFIG.verifyApiUrl) return;
+      let savedKey = '';
+      try { savedKey = localStorage.getItem(STORAGE_KEYS.licenseKey) || ''; } catch (_) {}
+      if (!savedKey) return;
+      try {
+        const res = await fetch(APP_CONFIG.verifyApiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({ key: savedKey }),
+        });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && data.valid === false) {
+          try { localStorage.removeItem(STORAGE_KEYS.licenseKey); } catch (_) {}
+          setTier('free', true);
+        } else if (data && data.valid === true && (data.tier === 'full' || data.tier === 'pro')) {
+          if (data.tier !== currentTier) setTier(data.tier, true);
+        }
+      } catch (_) {
+        // Offline or network error: preserve cached offline license state
+      }
+    }
+
+    /* =========================================================================
+       7. PRO WEAPON 1: FULLSCREEN IPAD / PC CLIENT DRAW MODE
+       ========================================================================= */
+    const drawOverlay = document.getElementById('draw-overlay');
+    const drawVideo = document.getElementById('draw-video');
+    const drawCanvas = document.getElementById('draw-canvas');
+    const drawStage = document.getElementById('draw-stage');
+    const drawSlider = document.getElementById('draw-slider');
+    const drawPctEl = document.getElementById('draw-pct');
+    const btnDrawPlay = document.getElementById('btn-draw-play');
+    const drawFallback = document.getElementById('draw-fallback');
+    const drawCtx = drawCanvas.getContext('2d');
+
+    let drawOpen = false;
+    let drawPenColor = '#E03A42';
+    const DRAW_SIZES = [
+      { label: '太さ：細', width: 3.5 },
+      { label: '太さ：中', width: 6.5 },
+      { label: '太さ：太', width: 11 },
+    ];
+    let drawSizeIdx = 1;
+    let drawStrokes = [];
+    let activeStroke = null;
+    let activePointerId = null;
+    let drawRafId = null;
+
+    // Compute actual displayed video rect (object-fit: contain) so strokes stay locked across iPad rotation
+    function getDrawContentBox() {
+      const rect = drawStage.getBoundingClientRect();
+      const sw = Math.max(rect.width, 1);
+      const sh = Math.max(rect.height, 1);
+      if (!drawVideo.classList.contains('is-hidden') && drawVideo.videoWidth > 0 && drawVideo.videoHeight > 0) {
+        const vr = drawVideo.videoWidth / drawVideo.videoHeight;
+        const sr = sw / sh;
+        let w = sw, h = sh, x = 0, y = 0;
+        if (vr > sr) {
+          h = sw / vr;
+          y = (sh - h) / 2;
+        } else {
+          w = sh * vr;
+          x = (sw - w) / 2;
+        }
+        return { rect, x, y, w: Math.max(w, 1), h: Math.max(h, 1) };
+      }
+      return { rect, x: 0, y: 0, w: sw, h: sh };
+    }
+
+    function resizeDrawCanvas() {
+      const rect = drawStage.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+      drawCanvas.width = Math.max(1, Math.round(rect.width * dpr));
+      drawCanvas.height = Math.max(1, Math.round(rect.height * dpr));
+      drawCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      redrawAllStrokes();
+    }
+
+    function redrawAllStrokes() {
+      const box = getDrawContentBox();
+      drawCtx.clearRect(0, 0, box.rect.width, box.rect.height);
+      const toX = (nx) => box.x + nx * box.w;
+      const toY = (ny) => box.y + ny * box.h;
+      const drawOne = (stroke) => {
+        if (!stroke || stroke.pts.length === 0) return;
+        drawCtx.save();
+        drawCtx.strokeStyle = stroke.color;
+        drawCtx.fillStyle = stroke.color;
+        drawCtx.lineCap = 'round';
+        drawCtx.lineJoin = 'round';
+        drawCtx.lineWidth = stroke.width;
+        drawCtx.shadowColor = 'rgba(0, 0, 0, 0.45)';
+        drawCtx.shadowBlur = 4;
+        const pts = stroke.pts;
+        if (pts.length === 1) {
+          drawCtx.beginPath();
+          drawCtx.arc(toX(pts[0].x), toY(pts[0].y), stroke.width * 0.5, 0, Math.PI * 2);
+          drawCtx.fill();
+        } else {
+          drawCtx.beginPath();
+          drawCtx.moveTo(toX(pts[0].x), toY(pts[0].y));
+          for (let i = 1; i < pts.length - 1; i++) {
+            const x1 = toX(pts[i].x);
+            const y1 = toY(pts[i].y);
+            const mx = (x1 + toX(pts[i + 1].x)) * 0.5;
+            const my = (y1 + toY(pts[i + 1].y)) * 0.5;
+            drawCtx.quadraticCurveTo(x1, y1, mx, my);
+          }
+          const last = pts[pts.length - 1];
+          drawCtx.lineTo(toX(last.x), toY(last.y));
+          drawCtx.stroke();
+        }
+        drawCtx.restore();
+      };
+      drawStrokes.forEach(drawOne);
+      if (activeStroke) drawOne(activeStroke);
+    }
+
+    function updateDrawPctLabel(pct) {
+      const p = Math.max(0, Math.min(100, Math.round(pct)));
+      drawSlider.value = String(p);
+      drawPctEl.textContent = p <= 3 ? '正常 0%' : (p >= 97 ? '異常 100%' : `変化 ${p}%`);
+    }
+
+    function drawLoop() {
+      if (!drawOpen) return;
+      if (!drawVideo.paused && drawVideo.readyState >= 2) {
+        const sc = SCENARIOS[currentKey];
+        const dur = Math.min(drawVideo.duration || 8.0, sc.activeEndSec);
+        const pct = Math.min(100, (drawVideo.currentTime / Math.max(dur, 0.1)) * 100);
+        updateDrawPctLabel(pct);
+      }
+      drawRafId = requestAnimationFrame(drawLoop);
+    }
+
+    function openProDraw() {
+      if (currentTier !== 'pro') {
+        openUpgradeModal(currentKey);
+        return;
+      }
+      pausePlayback();
+      const sc = SCENARIOS[currentKey];
+      document.getElementById('draw-title').textContent = `${sc.num}. ${sc.name}`;
+      document.getElementById('draw-fallback-title').textContent = `${sc.num}. ${sc.name}`;
+      document.getElementById('draw-fallback-catch').textContent = sc.catchText;
+
+      drawStrokes = [];
+      activeStroke = null;
+      activePointerId = null;
+      drawOpen = true;
+      drawOverlay.classList.add('is-open');
+
+      if (hasLoadedVideo && (blobCache[currentKey] || video.src)) {
+        drawVideo.classList.remove('is-hidden');
+        drawFallback.classList.remove('is-visible');
+        drawVideo.src = blobCache[currentKey] || video.src;
+        drawVideo.poster = sc.posterUrl;
+        const targetPct = currentPct;
+        const syncTime = () => {
+          const dur = Math.min(drawVideo.duration || 8.0, sc.activeEndSec);
+          drawVideo.currentTime = (targetPct / 100) * dur;
+          drawVideo.pause();
+          updateDrawPctLabel(targetPct);
+          redrawAllStrokes();
+        };
+        if (drawVideo.readyState >= 1) {
+          syncTime();
+        } else {
+          drawVideo.addEventListener('loadedmetadata', syncTime, { once: true });
+          drawVideo.load();
+        }
+      } else {
+        drawVideo.classList.add('is-hidden');
+        drawFallback.classList.add('is-visible');
+        updateDrawPctLabel(currentPct);
+      }
+      btnDrawPlay.textContent = '▶ 再生';
+      btnDrawPlay.classList.remove('is-active');
+
+      requestAnimationFrame(() => {
+        resizeDrawCanvas();
+        if (drawRafId) cancelAnimationFrame(drawRafId);
+        drawRafId = requestAnimationFrame(drawLoop);
       });
-      document.getElementById('view-demo').classList.toggle('is-active', view === 'demo');
-      document.getElementById('view-biz').classList.toggle('is-active', view === 'biz');
+    }
+
+    function closeProDraw() {
+      drawOpen = false;
+      activePointerId = null;
+      activeStroke = null;
+      drawVideo.pause();
+      if (drawRafId) cancelAnimationFrame(drawRafId);
+      drawOverlay.classList.remove('is-open');
+    }
+
+    drawVideo.addEventListener('ended', () => {
+      btnDrawPlay.textContent = '▶ 再生';
+      btnDrawPlay.classList.remove('is-active');
+      updateDrawPctLabel(100);
+    });
+
+    drawCanvas.addEventListener('pointerdown', (e) => {
+      if (!drawOpen || activePointerId !== null) return;
+      e.preventDefault();
+      activePointerId = e.pointerId;
+      try { drawCanvas.setPointerCapture(e.pointerId); } catch (_) {}
+      const box = getDrawContentBox();
+      const nx = (e.clientX - box.rect.left - box.x) / box.w;
+      const ny = (e.clientY - box.rect.top - box.y) / box.h;
+      const pressureBoost = (e.pointerType === 'pen' && e.pressure > 0) ? (0.65 + e.pressure * 0.75) : 1.0;
+      activeStroke = {
+        color: drawPenColor,
+        width: DRAW_SIZES[drawSizeIdx].width * pressureBoost,
+        pts: [{ x: nx, y: ny }],
+      };
+      redrawAllStrokes();
+    });
+
+    drawCanvas.addEventListener('pointermove', (e) => {
+      if (!activeStroke || e.pointerId !== activePointerId) return;
+      e.preventDefault();
+      const box = getDrawContentBox();
+      const nx = (e.clientX - box.rect.left - box.x) / box.w;
+      const ny = (e.clientY - box.rect.top - box.y) / box.h;
+      activeStroke.pts.push({ x: nx, y: ny });
+      redrawAllStrokes();
+    });
+
+    const endDrawStroke = (e) => {
+      if (!activeStroke || (e && e.pointerId !== activePointerId)) return;
+      drawStrokes.push(activeStroke);
+      activeStroke = null;
+      activePointerId = null;
+      redrawAllStrokes();
+    };
+    drawCanvas.addEventListener('pointerup', endDrawStroke);
+    drawCanvas.addEventListener('pointercancel', endDrawStroke);
+
+    window.addEventListener('resize', () => {
+      if (drawOpen) resizeDrawCanvas();
+    });
+
+    document.querySelectorAll('[data-pen-color]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        drawPenColor = btn.dataset.penColor;
+        document.querySelectorAll('[data-pen-color]').forEach((b) => {
+          b.classList.toggle('is-active', b === btn);
+        });
+      });
+    });
+
+    document.getElementById('btn-draw-size').addEventListener('click', (e) => {
+      drawSizeIdx = (drawSizeIdx + 1) % DRAW_SIZES.length;
+      e.currentTarget.textContent = DRAW_SIZES[drawSizeIdx].label;
+    });
+    document.getElementById('btn-draw-undo').addEventListener('click', () => {
+      drawStrokes.pop();
+      redrawAllStrokes();
+    });
+    document.getElementById('btn-draw-clear').addEventListener('click', () => {
+      drawStrokes = [];
+      redrawAllStrokes();
+    });
+    document.getElementById('btn-draw-close').addEventListener('click', closeProDraw);
+
+    btnDrawPlay.addEventListener('click', () => {
+      if (drawVideo.classList.contains('is-hidden')) return;
+      if (drawVideo.paused) {
+        if (drawVideo.ended || drawVideo.currentTime >= SCENARIOS[currentKey].activeEndSec - 0.15) {
+          drawVideo.currentTime = 0;
+        }
+        drawVideo.play().catch(() => {});
+        btnDrawPlay.textContent = '❚❚ 停止';
+        btnDrawPlay.classList.add('is-active');
+      } else {
+        drawVideo.pause();
+        btnDrawPlay.textContent = '▶ 再生';
+        btnDrawPlay.classList.remove('is-active');
+      }
+    });
+
+    drawSlider.addEventListener('input', () => {
+      drawVideo.pause();
+      btnDrawPlay.textContent = '▶ 再生';
+      btnDrawPlay.classList.remove('is-active');
+      const pct = Number(drawSlider.value);
+      if (!drawVideo.classList.contains('is-hidden') && drawVideo.readyState >= 1) {
+        const dur = Math.min(drawVideo.duration || 8.0, SCENARIOS[currentKey].activeEndSec);
+        drawVideo.currentTime = (pct / 100) * dur;
+      }
+      updateDrawPctLabel(pct);
+    });
+
+    /* =========================================================================
+       8. PRO WEAPON 2: CLINIC-BRANDED QR SELF-CARE SHEET PNG GENERATOR (1080x1440)
+       ========================================================================= */
+    const qrClinicInput = document.getElementById('qr-clinic');
+    const qrStaffInput = document.getElementById('qr-staff');
+    const qrUrlInput = document.getElementById('qr-url');
+    const qrMemoInput = document.getElementById('qr-memo');
+    const qrPreviewImg = document.getElementById('qr-preview-img');
+    let latestQrDataUrl = '';
+
+    function loadClinicProfile() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.clinicProfile);
+        if (raw) return JSON.parse(raw);
+      } catch (_) {}
+      return {
+        clinic: 'Rooton カイロプラクティック',
+        staff: 'Mrボディハック（WHO基準カイロプラクター）',
+        url: 'https://rootonchiro.com/',
+        memo: 'お風呂あがりに1日1回、呼吸を止めずにやさしくお試しください。',
+      };
+    }
+
+    function saveClinicProfile() {
+      const profile = {
+        clinic: qrClinicInput.value.trim() || 'Rooton 3D 図鑑',
+        staff: qrStaffInput.value.trim(),
+        url: qrUrlInput.value.trim() || 'https://rootonchiro.com/',
+        memo: qrMemoInput.value.trim(),
+      };
+      try { localStorage.setItem(STORAGE_KEYS.clinicProfile, JSON.stringify(profile)); } catch (_) {}
+      return profile;
+    }
+
+    function wrapJapaneseLines(ctx, text, maxWidth, maxLines) {
+      const chars = Array.from(String(text || ''));
+      const lines = [];
+      let line = '';
+      let truncated = false;
+      for (let i = 0; i < chars.length; i++) {
+        const ch = chars[i];
+        if (ch === '\n') {
+          lines.push(line);
+          line = '';
+          if (lines.length >= maxLines) {
+            if (i < chars.length - 1) truncated = true;
+            break;
+          }
+          continue;
+        }
+        const test = line + ch;
+        if (ctx.measureText(test).width > maxWidth && line.length > 0) {
+          lines.push(line);
+          line = ch;
+          if (lines.length >= maxLines) {
+            truncated = true;
+            break;
+          }
+        } else {
+          line = test;
+        }
+      }
+      if (line && lines.length < maxLines) lines.push(line);
+      if (truncated && lines.length > 0) {
+        let last = lines[lines.length - 1];
+        while (last.length > 1 && ctx.measureText(last + '…').width > maxWidth) {
+          last = last.slice(0, -1);
+        }
+        lines[lines.length - 1] = last + '…';
+      }
+      return lines;
+    }
+
+    function roundRectPath(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    function generateQrCareSheetPng() {
+      const profile = saveClinicProfile();
+      const sc = SCENARIOS[currentKey];
+      const W = 1080;
+      const H = 1440;
+      const canvas = document.createElement('canvas');
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext('2d');
+
+      // Deep emerald gallery background
+      const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+      bgGrad.addColorStop(0, '#10201A');
+      bgGrad.addColorStop(0.45, '#0C1411');
+      bgGrad.addColorStop(1, '#080E0C');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle champagne gold outer frame
+      ctx.strokeStyle = 'rgba(229, 200, 130, 0.34)';
+      ctx.lineWidth = 2;
+      roundRectPath(ctx, 32, 32, W - 64, H - 64, 28);
+      ctx.stroke();
+
+      // Header: Clinic Name + Staff + Scenario Title
+      ctx.fillStyle = '#E5C882';
+      ctx.font = '700 24px -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif';
+      ctx.fillText('SELF-CARE VISUAL SHEET', 68, 92);
+
+      ctx.fillStyle = '#F4EFE6';
+      ctx.font = '700 36px "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif';
+      ctx.fillText(profile.clinic.slice(0, 26), 68, 142);
+
+      if (profile.staff) {
+        ctx.fillStyle = '#B8B2A6';
+        ctx.font = '500 22px -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif';
+        ctx.fillText(profile.staff.slice(0, 36), 68, 178);
+      }
+
+      // Gold divider
+      ctx.strokeStyle = 'rgba(229, 200, 130, 0.24)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(68, 202);
+      ctx.lineTo(W - 68, 202);
+      ctx.stroke();
+
+      // Scenario Title Banner
+      ctx.fillStyle = '#E5C882';
+      ctx.font = '700 22px -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif';
+      ctx.fillText(`テーマ #${sc.num}`, 68, 246);
+
+      ctx.fillStyle = '#F4EFE6';
+      ctx.font = '700 48px "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif';
+      ctx.fillText(sc.name, 68, 304);
+
+      ctx.fillStyle = '#B8B2A6';
+      ctx.font = '500 24px -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif';
+      ctx.fillText(sc.tags, 68, 342);
+
+      // Visual Snapshot Box (Left: current video frame or vector diagram, Right: 3-layer explanation)
+      const boxY = 370;
+      const boxH = 380;
+      ctx.fillStyle = '#121D19';
+      ctx.strokeStyle = 'rgba(244, 239, 230, 0.14)';
+      ctx.lineWidth = 1.5;
+      roundRectPath(ctx, 68, boxY, W - 136, boxH, 22);
+      ctx.fill();
+      ctx.stroke();
+
+      // Left frame preview (300 x 340)
+      const thumbX = 90;
+      const thumbY = boxY + 20;
+      const thumbW = 290;
+      const thumbH = 340;
+      ctx.save();
+      roundRectPath(ctx, thumbX, thumbY, thumbW, thumbH, 16);
+      ctx.clip();
+      ctx.fillStyle = '#080E0C';
+      ctx.fillRect(thumbX, thumbY, thumbW, thumbH);
+      let drewFrame = false;
+      if (hasLoadedVideo && video.readyState >= 2 && video.videoWidth > 0) {
+        try {
+          const vr = video.videoWidth / video.videoHeight;
+          const tr = thumbW / thumbH;
+          let dw = thumbW, dh = thumbH, dx = thumbX, dy = thumbY;
+          if (vr > tr) {
+            dh = thumbW / vr;
+            dy = thumbY + (thumbH - dh) / 2;
+          } else {
+            dw = thumbH * vr;
+            dx = thumbX + (thumbW - dw) / 2;
+          }
+          ctx.drawImage(video, dx, dy, dw, dh);
+          drewFrame = true;
+        } catch (_) {}
+      }
+      if (!drewFrame) {
+        // Minimal artistic biomechanical balance graphic
+        const cx = thumbX + thumbW / 2;
+        const cy = thumbY + thumbH / 2;
+        ctx.strokeStyle = 'rgba(229, 200, 130, 0.35)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 108, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.strokeStyle = '#6487A8';
+        ctx.lineWidth = 8;
+        ctx.beginPath();
+        ctx.moveTo(cx - 8, cy - 88);
+        ctx.quadraticCurveTo(cx - 72, cy, cx - 8, cy + 88);
+        ctx.stroke();
+        ctx.strokeStyle = '#C82C33';
+        ctx.lineWidth = 10;
+        ctx.beginPath();
+        ctx.moveTo(cx + 8, cy - 88);
+        ctx.quadraticCurveTo(cx + 66, cy, cx + 8, cy + 88);
+        ctx.stroke();
+        ctx.strokeStyle = '#E5C882';
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.moveTo(cx + 6, cy - 84);
+        ctx.quadraticCurveTo(cx + 46, cy, cx + 6, cy + 84);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Right explanation summary (guaranteed >= 20px margin inside box bottom y=750 for all 12 scenarios)
+      const tx = thumbX + thumbW + 30;
+      const tw = (W - 90) - tx;
+      ctx.fillStyle = '#F4EFE6';
+      ctx.font = '700 22px "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif';
+      const catchLines = wrapJapaneseLines(ctx, sc.catchText, tw, 2);
+      let cyText = boxY + 42;
+      catchLines.forEach((ln) => {
+        ctx.fillText(ln, tx, cyText);
+        cyText += 29;
+      });
+
+      const layers = [
+        { tag: '縮む（濃赤）', col: '#F59DA1', text: sc.red },
+        { tag: '張力芯（金）', col: '#F2DB9F', text: sc.gold },
+        { tag: '伸び（青灰）', col: '#AED0EE', text: sc.blue },
+      ];
+      cyText += 10;
+      layers.forEach((ly) => {
+        ctx.fillStyle = ly.col;
+        ctx.font = '700 18px -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif';
+        ctx.fillText(`● ${ly.tag}`, tx, cyText);
+        cyText += 23;
+        ctx.fillStyle = '#B8B2A6';
+        ctx.font = '400 17px -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif';
+        const lns = wrapJapaneseLines(ctx, ly.text, tw, 2);
+        lns.forEach((ln) => {
+          ctx.fillText(ln, tx, cyText);
+          cyText += 22;
+        });
+        cyText += 12;
+      });
+
+      // 30s Self-Care Card
+      const careY = 776;
+      const careH = profile.memo ? 305 : 265;
+      ctx.fillStyle = '#15241E';
+      ctx.strokeStyle = 'rgba(229, 200, 130, 0.34)';
+      ctx.lineWidth = 1.5;
+      roundRectPath(ctx, 68, careY, W - 136, careH, 22);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#E5C882';
+      ctx.font = '700 26px -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif';
+      ctx.fillText(`自宅でできる ${sc.careTitle}`, 98, careY + 52);
+
+      let stepY = careY + 98;
+      sc.careSteps.forEach((step, idx) => {
+        ctx.fillStyle = '#E5C882';
+        ctx.font = '700 24px -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif';
+        ctx.fillText(`${idx + 1}.`, 98, stepY);
+        ctx.fillStyle = '#F4EFE6';
+        ctx.font = '500 23px -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif';
+        const lns = wrapJapaneseLines(ctx, step, W - 235, 3);
+        lns.forEach((ln, li) => {
+          ctx.fillText(ln, 136, stepY + li * 33);
+        });
+        stepY += lns.length * 33 + 18;
+      });
+
+      if (profile.memo) {
+        ctx.fillStyle = '#E5C882';
+        ctx.font = '700 20px -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif';
+        ctx.fillText('担当メモ：', 98, careY + careH - 28);
+        ctx.fillStyle = '#F4EFE6';
+        ctx.font = '500 20px -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif';
+        const memoLn = wrapJapaneseLines(ctx, profile.memo, W - 290, 1)[0] || '';
+        ctx.fillText(memoLn, 204, careY + careH - 28);
+      }
+
+      // Bottom QR Footer Card (Real Scannable Offline QR Code!)
+      const footY = 1110;
+      const footH = 248;
+      ctx.fillStyle = '#121D19';
+      ctx.strokeStyle = 'rgba(229, 200, 130, 0.36)';
+      ctx.lineWidth = 1.5;
+      roundRectPath(ctx, 68, footY, W - 136, footH, 22);
+      ctx.fill();
+      ctx.stroke();
+
+      // Render ISO/IEC 18004 QR Code with 4-module quiet zone on crisp ivory/white square
+      const qrBoxSize = 204;
+      const qrX = 94;
+      const qrY = footY + 22;
+      ctx.fillStyle = '#FFFFFF';
+      roundRectPath(ctx, qrX, qrY, qrBoxSize, qrBoxSize, 14);
+      ctx.fill();
+
+      const qr = OfflineQR.generate(profile.url);
+      const quiet = 4;
+      const totalMods = qr.size + quiet * 2;
+      const modPx = Math.max(1, Math.floor(qrBoxSize / totalMods));
+      const drawnSize = totalMods * modPx;
+      const qrOriginX = qrX + Math.floor((qrBoxSize - drawnSize) / 2);
+      const qrOriginY = qrY + Math.floor((qrBoxSize - drawnSize) / 2);
+      ctx.fillStyle = '#0C1411';
+      for (let r = 0; r < qr.size; r++) {
+        for (let c = 0; c < qr.size; c++) {
+          if (qr.modules[r][c]) {
+            ctx.fillRect(
+              qrOriginX + (c + quiet) * modPx,
+              qrOriginY + (r + quiet) * modPx,
+              modPx,
+              modPx
+            );
+          }
+        }
+      }
+
+      const qrTextX = qrX + qrBoxSize + 34;
+      const qrTextW = (W - 96) - qrTextX;
+      ctx.fillStyle = '#E5C882';
+      ctx.font = '700 22px -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif';
+      ctx.fillText('ご予約・次回のご案内', qrTextX, footY + 64);
+
+      ctx.fillStyle = '#F4EFE6';
+      ctx.font = '700 29px "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif';
+      ctx.fillText('スマホカメラで読み取り', qrTextX, footY + 108);
+
+      ctx.fillStyle = '#B8B2A6';
+      ctx.font = '400 20px -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif';
+      const urlLines = wrapJapaneseLines(ctx, profile.url, qrTextW, 2);
+      urlLines.forEach((ln, i) => {
+        ctx.fillText(ln, qrTextX, footY + 148 + i * 28);
+      });
+
+      ctx.fillStyle = '#8D887E';
+      ctx.font = '400 17px -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif';
+      ctx.fillText('Powered by Rooton 3D 図鑑（Mrボディハック監修）', qrTextX, footY + 216);
+
+      // Tiny legal notice at bottom edge
+      ctx.fillStyle = '#8D887E';
+      ctx.font = '400 16px -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('※本シートは姿勢と動作の仕組みを学ぶ視覚ガイドです。強い痛みがある場合は無理をせずお休みください。', W / 2, H - 48);
+
+      latestQrDataUrl = canvas.toDataURL('image/png');
+      qrPreviewImg.src = latestQrDataUrl;
+      return latestQrDataUrl;
+    }
+
+    function openQrModal() {
+      if (currentTier !== 'pro') {
+        openUpgradeModal(currentKey);
+        return;
+      }
+      pausePlayback();
+      const profile = loadClinicProfile();
+      qrClinicInput.value = profile.clinic || '';
+      qrStaffInput.value = profile.staff || '';
+      qrUrlInput.value = profile.url || '';
+      qrMemoInput.value = profile.memo || '';
+      document.getElementById('qr-sc-name').textContent = `${SCENARIOS[currentKey].num}. ${SCENARIOS[currentKey].name}`;
+      generateQrCareSheetPng();
+      document.getElementById('modal-qr').classList.add('is-open');
+    }
+
+    /* =========================================================================
+       9. MODALS, TABS & EVENT WIRING
+       ========================================================================= */
+    function closeAllModals() {
+      document.querySelectorAll('.modal-backdrop').forEach((m) => m.classList.remove('is-open'));
+    }
+
+    function openUpgradeModal(lockedKey) {
+      const sc = SCENARIOS[lockedKey];
+      document.getElementById('upg-title').textContent = sc
+        ? `🔒 ${sc.num}. ${sc.name}（有料プラン限定）`
+        : '有料プランで全機能が解放されます';
+      document.getElementById('upg-preview').textContent = sc
+        ? `【この動作でわかること】${sc.catchText}`
+        : '全12動作のアニメーション・30秒セルフケア・PRO指導ツールを解放できます。';
+      document.getElementById('modal-upgrade').classList.add('is-open');
+    }
+
+    function handleStripeClick(plan) {
+      pendingStripePlan = plan;
+      const url = APP_CONFIG.stripeLinks[plan];
+      if (url && /^https?:\/\//i.test(url)) {
+        window.open(url, '_blank', 'noopener,noreferrer');
+        return;
+      }
+      const planNames = {
+        full: '一般フル版（買い切り ¥4,980）',
+        proEarly: 'PRO指導版・先行枠（初年度 ¥29,800）',
+        proAnnual: 'PRO指導版・通常年額パス（¥49,800 / 年）',
+        clinic: '法人・院内ライセンス（¥148,000〜）',
+      };
+      document.getElementById('stripe-modal-title').textContent = `${planNames[plan] || 'プラン'} のご案内`;
+      document.getElementById('stripe-modal-body').textContent =
+        '現在、Stripe直販決済リンクの最終開通準備中です。先行案内ページよりお問い合わせいただくか、公開後の決済リンクよりお申し込みください。';
+      document.getElementById('stripe-inquiry-link').href = APP_CONFIG.inquiryUrl || 'https://rootonchiro.com/';
+      document.getElementById('stripe-try-preview').style.display = APP_CONFIG.enablePreviewSwitcher ? 'inline-flex' : 'none';
+      document.getElementById('modal-stripe').classList.add('is-open');
+    }
+
+    function setViewTab(view) {
+      const normalized = (view === 'biz' || view === 'buy') ? 'buy' : 'demo';
+      document.querySelectorAll('.view-tab').forEach((b) => {
+        b.classList.toggle('is-active', b.dataset.view === normalized);
+      });
+      document.getElementById('view-demo').classList.toggle('is-active', normalized === 'demo');
+      document.getElementById('view-buy').classList.toggle('is-active', normalized === 'buy');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // Wire UI
+    // Wire preview bar (strictly disabled when enablePreviewSwitcher === false)
+    if (APP_CONFIG.enablePreviewSwitcher) {
+      previewBarEl.classList.add('is-visible');
+      document.querySelectorAll('[data-preview-tier]').forEach((b) => {
+        b.addEventListener('click', () => setTier(b.dataset.previewTier, true));
+      });
+    }
+
+    // Wire tabs & banners
     document.querySelectorAll('.view-tab').forEach((b) => {
       b.addEventListener('click', () => setViewTab(b.dataset.view));
     });
-    document.getElementById('go-biz').addEventListener('click', () => setViewTab('biz'));
+    document.getElementById('go-buy').addEventListener('click', () => setViewTab('buy'));
     document.getElementById('back-demo').addEventListener('click', () => setViewTab('demo'));
+    document.getElementById('btn-use-free').addEventListener('click', () => setViewTab('demo'));
 
-    document.querySelectorAll('.sc-btn').forEach((b) => {
-      b.addEventListener('click', () => selectScenario(b.dataset.sc, true));
+    // Wire category chips
+    document.querySelectorAll('.cat-chip').forEach((b) => {
+      b.addEventListener('click', () => {
+        currentCat = b.dataset.cat;
+        document.querySelectorAll('.cat-chip').forEach((c) => c.classList.toggle('is-active', c === b));
+        renderScenarioGrid();
+      });
     });
 
+    // Wire single-row scrubber & play button (100% v5 behavior)
     scrubSlider.addEventListener('pointerdown', () => { isScrubbing = true; pausePlayback(); });
     scrubSlider.addEventListener('pointerup', () => { isScrubbing = false; });
     scrubSlider.addEventListener('input', () => {
@@ -1132,7 +3443,7 @@
       if (isPlaying) {
         pausePlayback();
       } else {
-        if (video.ended || video.currentTime >= SCENARIOS[currentKey].activeEndSec - 0.15) {
+        if (hasLoadedVideo && (video.ended || video.currentTime >= SCENARIOS[currentKey].activeEndSec - 0.15)) {
           video.currentTime = 0;
           updateTelemetry(0);
         }
@@ -1147,41 +3458,155 @@
       });
     });
 
-    window.__cinemaQA = {
-      setState: async (key, pct) => {
-        clearHold();
-        pausePlayback();
-        if (currentKey !== key || !blobCache[key] || video.readyState < 2) {
-          await selectScenario(key, false);
-        }
-        const sc = SCENARIOS[key];
-        const dur = Math.min(video.duration || 8.0, sc.activeEndSec);
-        const target = (pct / 100) * dur;
-        await new Promise((resolve) => {
-          if (Math.abs(video.currentTime - target) < 0.03) {
-            resolve();
-            return;
-          }
-          const done = () => {
-            video.removeEventListener('seeked', done);
-            resolve();
-          };
-          video.addEventListener('seeked', done);
-          video.currentTime = target;
-        });
-        updateTelemetry(pct);
-      },
-      setTab: (view) => setViewTab(view),
-    };
+    // Wire PRO weapons
+    document.getElementById('btn-pro-draw').addEventListener('click', openProDraw);
+    document.getElementById('btn-pro-qr').addEventListener('click', openQrModal);
+    document.getElementById('btn-buy-open-draw').addEventListener('click', openProDraw);
+    document.getElementById('btn-buy-open-qr').addEventListener('click', openQrModal);
 
-    const qsTab = new URLSearchParams(window.location.search).get('tab');
-    if (qsTab === 'biz') setViewTab('biz');
+    // Wire QR sheet actions
+    const qrActionMsg = document.getElementById('qr-action-msg');
+    document.getElementById('btn-qr-refresh').addEventListener('click', () => {
+      generateQrCareSheetPng();
+      if (qrActionMsg) {
+        qrActionMsg.className = 'form-msg is-ok';
+        qrActionMsg.textContent = '✓ 設定を保存し、最新のカードを反映しました。';
+      }
+    });
+    document.getElementById('btn-qr-download').addEventListener('click', () => {
+      const url = latestQrDataUrl || generateQrCareSheetPng();
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `rooton-care-${currentKey}.png`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      if (qrActionMsg) {
+        qrActionMsg.className = 'form-msg is-ok';
+        qrActionMsg.textContent = '✓ PNG画像の保存を開始しました。';
+      }
+    });
+    document.getElementById('btn-qr-print').addEventListener('click', () => {
+      const url = latestQrDataUrl || generateQrCareSheetPng();
+      const w = window.open('', '_blank', 'width=800,height=1000');
+      if (!w) {
+        if (qrActionMsg) {
+          qrActionMsg.className = 'form-msg is-err';
+          qrActionMsg.textContent = 'ポップアップがブロックされました。左の「PNG画像を保存」から保存して印刷してください。';
+        }
+        return;
+      }
+      if (qrActionMsg) qrActionMsg.textContent = '';
+      w.document.write(`<!DOCTYPE html><html lang="ja"><head><title>セルフケアシート印刷</title><style>body{margin:0;background:#fff;display:flex;justify-content:center;align-items:center;min-height:100vh;}img{max-width:100%;max-height:100vh;display:block;}@media print{body{margin:0;}img{width:100%;height:auto;}}</style></head><body><img src="${url}" onload="window.print()" /></body></html>`);
+      w.document.close();
+    });
+
+    // Wire Stripe buttons & license activation
+    document.querySelectorAll('[data-stripe-plan]').forEach((b) => {
+      b.addEventListener('click', () => handleStripeClick(b.dataset.stripePlan));
+    });
+    document.getElementById('license-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      activateLicenseKey(document.getElementById('license-input').value);
+    });
+
+    // Wire modals
+    document.querySelectorAll('[data-close-modal]').forEach((b) => {
+      b.addEventListener('click', closeAllModals);
+    });
+    document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) closeAllModals();
+      });
+    });
+    document.getElementById('upg-go-buy').addEventListener('click', () => {
+      closeAllModals();
+      setViewTab('buy');
+    });
+    document.getElementById('upg-go-key').addEventListener('click', () => {
+      closeAllModals();
+      setViewTab('buy');
+      setTimeout(() => document.getElementById('license-input').focus(), 200);
+    });
+    document.getElementById('stripe-try-preview').addEventListener('click', () => {
+      if (!APP_CONFIG.enablePreviewSwitcher) return;
+      closeAllModals();
+      setTier(pendingStripePlan === 'full' ? 'full' : 'pro', true);
+      setViewTab('demo');
+    });
+
+    /* =========================================================================
+       10. AUTOMATED QA INTERFACE (Exposed ONLY when enablePreviewSwitcher === true)
+       ========================================================================= */
+    if (APP_CONFIG.enablePreviewSwitcher) {
+      window.__cinemaQA = {
+        setState: async (key, pct) => {
+          clearHold();
+          pausePlayback();
+          if (SCENARIOS[key] && !canAccessScenario(key)) {
+            setTier('full', false);
+          }
+          if (currentKey !== key || (!missingVideos[key] && (!blobCache[key] || video.readyState < 2))) {
+            await selectScenario(key, false);
+          }
+          if (hasLoadedVideo) {
+            const sc = SCENARIOS[key];
+            const dur = Math.min(video.duration || 8.0, sc.activeEndSec);
+            const target = (pct / 100) * dur;
+            await new Promise((resolve) => {
+              if (Math.abs(video.currentTime - target) < 0.03) {
+                resolve();
+                return;
+              }
+              const done = () => {
+                video.removeEventListener('seeked', done);
+                resolve();
+              };
+              video.addEventListener('seeked', done);
+              video.currentTime = target;
+            });
+          }
+          updateTelemetry(pct);
+        },
+        setTier: (tier) => setTier(tier, true),
+        setTab: (tab) => setViewTab(tab),
+        openProDraw: () => {
+          if (currentTier !== 'pro') setTier('pro', false);
+          openProDraw();
+        },
+        openQrModal: () => {
+          if (currentTier !== 'pro') setTier('pro', false);
+          openQrModal();
+        },
+        closeModals: () => {
+          closeAllModals();
+          closeProDraw();
+        },
+        generateQR: (text) => OfflineQR.generate(text),
+      };
+    }
+
+    /* =========================================================================
+       11. BOOTSTRAP & SERVICE WORKER REGISTRATION
+       ========================================================================= */
+    const qs = new URLSearchParams(window.location.search);
+    setTier(loadSavedTier(), false);
+    const qsTab = qs.get('tab');
+    if (qsTab === 'buy' || qsTab === 'biz') setViewTab('buy');
+
     updateCopy('desk');
     updateTelemetry(0);
     requestAnimationFrame(tick);
     selectScenario('desk', true).then(() => {
       ['swayback', 'cramp', 'sitting'].forEach((k) => getVideoBlobUrl(k).catch(() => {}));
     });
+    reverifySavedLicenseInBackground();
+
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>
