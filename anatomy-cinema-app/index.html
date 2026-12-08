@@ -1232,7 +1232,7 @@
               webkit-playsinline
               muted
               preload="auto"
-              poster="./videos/desk_poster.webp?v=20261208pro1"
+              poster="./videos/desk_poster.webp?v=20261208v7seamless"
               aria-label="正常から異常へ付着部が動いて伸縮する多層筋膜アニメーション"
             ></video>
             <div class="stage-fallback" id="stage-fallback" aria-live="polite">
@@ -1581,7 +1581,7 @@
     const ENABLE_PREVIEW_SWITCHER = true; // Set false on public launch to hide owner switcher bar
 
     const APP_CONFIG = {
-      assetVersion: '20261208pro1',
+      assetVersion: '20261208v7seamless',
       enablePreviewSwitcher: ENABLE_PREVIEW_SWITCHER,
       // Set PHP verify-license.php URL when php-backend is uploaded to your server
       verifyApiUrl: '',
@@ -1608,8 +1608,8 @@
        ========================================================================= */
     const SCENARIO_ORDER = [
       'desk', 'swayback', 'cramp', 'sitting',
-      'rounded_shoulder', 'frozen_shoulder', 'forward_bend', 'sciatica',
-      'knee_in', 'hip_pinch', 'flat_foot', 'jaw_breath',
+      'rounded_shoulder', 'frozen_shoulder', 'sciatica', 'hip_pinch', 'flat_foot',
+      'knee_in', 'forward_bend', 'jaw_breath',
     ];
 
     const SCENARIOS = {
@@ -1676,21 +1676,21 @@
       sitting: {
         num: 4,
         name: '足組み・骨盤',
-        tags: '骨盤の傾き・お尻',
+        tags: '座り姿勢・脚組み',
         cat: 'core',
         tier: 'free',
         shortSide: 'right',
         shortDelta: -18,
         longDelta: +20,
-        activeEndSec: 6.8,
-        catchText: '正常な骨盤が片側へ傾くと、縮む側のお尻の付着部が近づき、反対側の腰とお尻が離れて伸びる',
-        red: '片側へ傾いた側では骨盤とお尻の付着部が近づき、多層の筋膜が折り重なって赤みが濃く溜まります。',
-        gold: '固まり続ける片側お尻の深層の中に、引っ張りの芯となる繊細な金色線が浮かび上がります。',
-        blue: '反対側では腰とお尻の付着部が斜めに離れ、青灰へ引き伸ばされ続けて重だるさにつながります。',
+        activeEndSec: 5.2,
+        catchText: '座って脚を組むと、上に乗せた脚の付け根〜前ももが縮み、支えるお尻・腰の外側が引き伸ばされる',
+        red: '脚を組んで上に乗せた側では、股関節の付け根から太もも・すねの付着部が近づき、重なる筋膜が濃い赤へ縮みます。',
+        gold: '組んだ脚の付け根から膝外側へ向かう芯の中に、骨盤をねじって固める繊細な金色の張力線が浮かびます。',
+        blue: '支え続ける反対側のお尻・腰の外側〜下の脚は付着部が斜めに離れ、青灰へ引き伸ばされ続けます。',
         careTitle: '足組み・骨盤の30秒リセット',
         careSteps: [
-          '椅子に座り、縮む側の足首を反対の膝へ軽く乗せ、背すじを保って少し前へ倒し付着部を広げます（15秒）。',
-          '左右のお尻の骨へ均等に体重が乗る正常な水平位置へ戻し、ゆっくり息を吐きます。',
+          '椅子に座り、組むことが多い側の足首を反対の膝へ軽く乗せ、背すじを保って少し前へ倒し付着部を広げます（15秒）。',
+          '両足の裏を床へ平らに置き、左右のお尻の骨へ均等に体重が乗る正常な姿勢でゆっくり息を吐きます。',
         ],
       },
       rounded_shoulder: {
@@ -1702,11 +1702,11 @@
         shortSide: 'right',
         shortDelta: -24,
         longDelta: +25,
-        activeEndSec: 5.0,
-        catchText: '肩が前へ巻き込むと、胸と肩前の付着部が近づいて縮み、肩甲骨どうしが離れて背中が丸く伸びる',
-        red: '肋骨の前面と肩先の付着部が近づき、大胸筋や小胸筋まわりの筋膜が折り重なって濃い赤へ縮みます。',
-        gold: '鎖骨の下から肩の付け根へ向かう奥の中に、肩を前へ引き込み続ける金色の張力芯が走ります。',
-        blue: '反対側の背骨と肩甲骨のあいだは付着部が大きく離れ、背中の広い筋膜が青灰へ引き伸ばされ続けます。',
+        activeEndSec: 5.2,
+        catchText: '肩が前へ巻き込むと、胸と肩前の付着部が近づいて縮み、首の後ろから背中側が丸く引き伸ばされる',
+        red: '肋骨の前面と肩先の付着部が近づき、胸前〜鎖骨まわりの筋膜が折り重なって濃い赤へ縮みます。',
+        gold: '胸の中央から鎖骨・肩前へ向かう奥の中に、肩を前へ引き込み続ける金色の張力芯が走ります。',
+        blue: '反対側の首裏から肩の後ろ・背中にかけては付着部が大きく離れ、青灰へ引き伸ばされ続けます。',
         careTitle: '巻き肩・猫背の30秒胸ひらき',
         careSteps: [
           '壁や柱に手のひらを肩の高さで当て、体を反対側へ軽くねじって胸前の付着部を15秒やさしく広げます。',
@@ -1722,7 +1722,7 @@
         shortSide: 'left',
         shortDelta: -25,
         longDelta: +22,
-        activeEndSec: 5.5,
+        activeEndSec: 5.4,
         catchText: 'わき下と胸横の付着部が縮んだまま腕を上げようとすると、肩の上側で動きが詰まって引っ張られる',
         red: '肋骨の横からわき下・二の腕の付け根にかけて付着部が近づき、わきの下の多層筋膜が濃い赤へ硬く縮みます。',
         gold: 'わきの奥から肩甲骨の外縁へ向かう深層に、腕の引き上げを止める強い金色の張力線が通ります。',
@@ -1733,79 +1733,39 @@
           'テーブルへ肘を乗せて肩の力を抜き、息を吐きながらわきの下がふわっと広がる感覚を15秒保ちます。',
         ],
       },
-      forward_bend: {
-        num: 7,
-        name: '前かがみ腰・重だるさ',
-        tags: '朝の洗顔・物拾い',
-        cat: 'core',
-        tier: 'full',
-        shortSide: 'right',
-        shortDelta: -21,
-        longDelta: +27,
-        activeEndSec: 5.5,
-        catchText: '股関節を曲げずに腰だけ前へ折ると、お腹と付け根が縮み、腰背中の筋膜が急激に引き伸ばされる',
-        red: 'みぞおちと骨盤の前の付着部がギュッと近づき、お腹の奥と付け根まわりの筋膜が濃い赤に縮み込みます。',
-        gold: '股関節の付け根の奥に、上半身の重みを一点で受け止めてしまう繊細な金色の張力芯が集中します。',
-        blue: '反対側の腰から背中にかけては付着部が一気に引き離され、背面の筋膜が青灰へ強く張りつめます。',
-        careTitle: '前かがみ負担を減らす30秒リセット',
-        careSteps: [
-          '洗顔や物を拾うときは膝を軽くゆるめ、お尻を後ろへ引く形で股関節から折る動きを5回ゆっくり練習します。',
-          '立ち上がったら両手を腰に当て、息を吐きながらお腹と付け根の前側を無理なく15秒伸ばします。',
-        ],
-      },
       sciatica: {
-        num: 8,
-        name: 'お尻の張り・坐骨まわり',
-        tags: '長時間デスク・運転',
+        num: 7,
+        name: '片足重心・お尻の張り',
+        tags: '立ち疲れ・坐骨まわり',
         cat: 'core',
         tier: 'full',
         shortSide: 'left',
         shortDelta: -23,
         longDelta: +24,
-        activeEndSec: 5.5,
-        catchText: '座り続けでお尻の奥が縮み固まると、骨盤と太ももの付着部が詰まり、もも裏〜すね外が引っ張られる',
-        red: '仙骨と太ももの付け根（大転子）の付着部が近づき、お尻の奥の深い筋膜が濃い赤へ押し縮められます。',
+        activeEndSec: 5.2,
+        catchText: '片側へ体重を預け続けると、支えるお尻の奥が縮み固まり、反対側の骨盤〜もも裏が引き伸ばされる',
+        red: '仙骨と太ももの付け根の付着部が近づき、片側のお尻の奥と上もも裏の筋膜が濃い赤へ押し縮められます。',
         gold: 'お尻のえくぼの奥を通る深層ラインに、骨盤と脚のあいだを硬く締める金色の張力芯が浮かびます。',
-        blue: '連動するもも裏からすねの外側にかけては付着部が引き離され、青灰へピンと張った状態が続きます。',
+        blue: '反対側のお尻と腰の横は付着部が引き離され、青灰へピンと引き伸ばされた状態が続きます。',
         careTitle: 'お尻の奥をゆるめる30秒ケア',
         careSteps: [
           '仰向けまたは椅子に座り、気になる側の足首を反対の膝へ乗せて、息を吐きながらお尻の奥を15秒やさしく広げます。',
-          '座り直すときは坐骨（お尻の下の硬い骨）で座面を感じ、30分に一度立ち上がって足踏みします。',
-        ],
-      },
-      knee_in: {
-        num: 9,
-        name: '膝の内側・階段',
-        tags: '膝の内入り・ねじれ',
-        cat: 'lower',
-        tier: 'full',
-        shortSide: 'right',
-        shortDelta: -20,
-        longDelta: +23,
-        activeEndSec: 6.8,
-        catchText: '膝が内へねじれ込むと、内ももと股関節前が縮み、外ももから膝のお皿まわりの筋膜が引き伸ばされる',
-        red: '骨盤の内側と膝の内下の付着部が近づき、内ももの筋膜が重なり合って濃い赤へ縮み込みます。',
-        gold: '太もも内側から膝の内下へ斜めに走る深層に、膝を内へ引き込む金色の張力芯が現れます。',
-        blue: '反対側の外尻〜外もも〜膝外側の付着部は離れ、青灰へ斜めにねじれながら引き伸ばされます。',
-        careTitle: '膝のねじれを整える30秒ケア',
-        careSteps: [
-          '椅子から立つ・階段を昇るときに、膝のお皿と足の人差し指が同じ正面を向く動きをゆっくり5回確認します。',
-          '座ったまま内ももを手のひらで15秒やさしくさすり、お尻の外側に軽く力を入れて脚の軸を整えます。',
+          '立つときは両足のかかと・親指付け根・小指付け根の3点へ均等に体重を乗せ、片足重心をリセットします。',
         ],
       },
       hip_pinch: {
-        num: 10,
-        name: '股関節の詰まり・あぐら',
+        num: 8,
+        name: '股関節の詰まり・もも上げ',
         tags: '付け根の挟み込み',
         cat: 'lower',
         tier: 'full',
         shortSide: 'right',
         shortDelta: -24,
         longDelta: +24,
-        activeEndSec: 5.5,
-        catchText: '股関節の前側が縮み続けると、脚を曲げるたびに付け根の付着部が挟まり、お尻側が強く引き伸ばされる',
+        activeEndSec: 5.9,
+        catchText: 'ももを上げるたびに付け根の前側が縮み詰まると、後ろのお尻〜もも裏が大きく引き伸ばされる',
         red: '骨盤の前縁と太もも前の付着部が近づき、付け根（そけい部）まわりの多層筋膜が濃い赤へギュッと縮みます。',
-        gold: 'そけい部の奥から太もも内側へ走る芯に、脚の開閉を妨げる金色の張力線が張りつめます。',
+        gold: 'そけい部の奥から太もも前へ走る芯に、脚の曲げ伸ばしを詰まらせる金色の張力線が張りつめます。',
         blue: '反対側のお尻の後ろから太もも裏の付着部は大きく離れ、青灰へ引き伸ばされ続けます。',
         careTitle: '付け根の余白をつくる30秒ケア',
         careSteps: [
@@ -1814,24 +1774,65 @@
         ],
       },
       flat_foot: {
-        num: 11,
-        name: '土踏まず崩れ・足首',
+        num: 9,
+        name: '足首のねじれ・すね疲れ',
         tags: '立ち仕事・歩き疲れ',
         cat: 'lower',
         tier: 'full',
         shortSide: 'left',
         shortDelta: -22,
         longDelta: +26,
-        activeEndSec: 6.0,
-        videoReady: false,
-        catchText: '土踏まずが内へつぶれると、すねの外側と足首外が縮み、足裏の内側と親指の付け根が引き伸ばされる',
-        red: '足首が内へ倒れ込むことで、すねの外側から外くるぶし下の付着部が近づき、外側の筋膜が濃い赤へ縮みます。',
-        gold: '外くるぶしの後ろから足底へ回り込む奥に、足首を内へ倒し続ける金色の張力芯が通ります。',
-        blue: '反対側の内くるぶし下〜土踏まず〜親指付け根の付着部は広がり、青灰へ引き伸ばされ続けます。',
-        careTitle: '足裏のアーチをやさしく起こす30秒ケア',
+        activeEndSec: 5.4,
+        catchText: '足首がねじれてかかと側へ力が入ると、すね外〜ふくらはぎが縮み、足首前〜甲の筋膜が引き伸ばされる',
+        red: '足首が傾いて力むことで、すねの外側からふくらはぎの付着部が近づき、外・裏側の筋膜が濃い赤へ縮みます。',
+        gold: 'すねの外側からアキレス腱側へ抜ける奥に、足首を硬く固定し続ける金色の張力芯が通ります。',
+        blue: '反対側のすね前〜足首の前面〜足の甲の付着部は広がり、青灰へ引き伸ばされ続けます。',
+        careTitle: '足首と足裏をゆるめる30秒ケア',
         careSteps: [
-          '椅子に座って足の裏を床へつけ、足指を丸めずに土踏まずだけをそっと持ち上げる動きを15秒（3秒×5回）行います。',
-          '手の指を足の指のあいだへ入れ、足首を大きくゆっくり5回まわして足底のめぐりを整えます。',
+          '椅子に座って足の指のあいだへ手の指を入れ、足首を大きくゆっくり左右5回ずつまわします。',
+          '足の裏を床へ平らにつけ、足指を丸めずに土踏まずだけをそっと持ち上げる動きを15秒行います。',
+        ],
+      },
+      knee_in: {
+        num: 10,
+        name: '膝の内側・階段',
+        tags: '階段の昇り降り・膝内入り',
+        cat: 'lower',
+        tier: 'full',
+        shortSide: 'right',
+        shortDelta: -20,
+        longDelta: +23,
+        activeEndSec: 5.4,
+        videoReady: false,
+        catchText: '階段で膝を曲げるときに内へねじれ込むと、内ももが縮み、外ももから膝外側の筋膜が引き伸ばされる',
+        red: '骨盤の内側と膝の内下の付着部が近づき、内ももの筋膜が重なり合って濃い赤へ縮み込みます。',
+        gold: '太もも内側から膝の内下へ斜めに走る深層に、膝を内へ引き込む金色の張力芯が現れます。',
+        blue: '反対側の外尻〜外もも〜膝外側の付着部は離れ、青灰へ斜めにねじれながら引き伸ばされます。',
+        careTitle: '階段の膝ねじれを整える30秒ケア',
+        careSteps: [
+          '椅子から立つ・階段を昇るときに、膝のお皿と足の人差し指が同じ正面を向く動きをゆっくり5回確認します。',
+          '座ったまま内ももを手のひらで15秒やさしくさすり、お尻の外側に軽く力を入れて脚の軸を整えます。',
+        ],
+      },
+      forward_bend: {
+        num: 11,
+        name: '前かがみ腰・重だるさ',
+        tags: '朝の洗顔・物拾い',
+        cat: 'core',
+        tier: 'full',
+        shortSide: 'right',
+        shortDelta: -21,
+        longDelta: +27,
+        activeEndSec: 5.4,
+        videoReady: false,
+        catchText: '股関節を曲げずに腰だけ前へ折ると、お腹と付け根が縮み、腰背中の筋膜が急激に引き伸ばされる',
+        red: 'みぞおちと骨盤の前の付着部がギュッと近づき、お腹の奥と付け根まわりの筋膜が濃い赤に縮み込みます。',
+        gold: '股関節の付け根の奥に、上半身の重みを一点で受け止めてしまう繊細な金色の張力芯が集中します。',
+        blue: '反対側の腰から背中にかけては付着部が一気に引き離され、背面の筋膜が青灰へ強く張りつめます。',
+        careTitle: '前かがみ負担を減らす30秒リセット',
+        careSteps: [
+          '洗顔や物を拾うときは膝を軽くゆるめ、お尻を後ろへ引く形で股関節から折る動きを5回ゆっくり練習します。',
+          '立ち上がったら両手を腰に当て、息を吐きながらお腹と付け根の前側を無理なく15秒伸ばします。',
         ],
       },
       jaw_breath: {
@@ -1843,7 +1844,7 @@
         shortSide: 'right',
         shortDelta: -19,
         longDelta: +21,
-        activeEndSec: 6.0,
+        activeEndSec: 5.4,
         videoReady: false,
         catchText: '歯を食いしばり肩がすくむと、あご〜首横の付着部が縮み、肋骨の下と背中側が広がりにくくなる',
         red: 'こめかみ・あごの角・首横から鎖骨の付着部が近づき、あごと首横の筋膜が濃い赤へ緊張し続けます。',
@@ -2443,7 +2444,12 @@
       barLong.style.height = `${Math.round(56 + 36 * t)}%`;
     }
 
+    let isReversing = false;
+    let lastReverseTs = 0;
+
     function clearHold() {
+      isReversing = false;
+      lastReverseTs = 0;
       if (holdTimer) {
         clearTimeout(holdTimer);
         holdTimer = null;
@@ -2460,6 +2466,14 @@
       clearHold();
       setPlayingUI(true);
       if (!hasLoadedVideo) return;
+      const sc = SCENARIOS[currentKey];
+      const dur = Math.min(video.duration || 8.0, sc.activeEndSec);
+      if (video.currentTime >= dur - 0.08) {
+        isReversing = true;
+        lastReverseTs = performance.now();
+        video.pause();
+        return;
+      }
       video.playbackRate = 1.0;
       const p = video.play();
       if (p && typeof p.catch === 'function') p.catch(() => {});
@@ -2472,6 +2486,7 @@
     }
 
     function seekToPct(pct) {
+      isReversing = false;
       const sc = SCENARIOS[currentKey];
       const clamped = Math.max(0, Math.min(100, pct));
       if (hasLoadedVideo && video.readyState >= 1) {
@@ -2584,31 +2599,54 @@
       }
     }
 
-    function tick() {
-      if (hasLoadedVideo && isPlaying && !isScrubbing && !video.paused && video.readyState >= 2) {
+    function triggerSeamlessReverse() {
+      if (!isPlaying || !hasLoadedVideo || isReversing) return;
+      clearHold();
+      video.pause();
+      updateTelemetry(100);
+      holdTimer = setTimeout(() => {
+        if (!isPlaying || !hasLoadedVideo) return;
+        isReversing = true;
+        lastReverseTs = performance.now();
+      }, 650);
+    }
+
+    function tick(nowTs) {
+      if (hasLoadedVideo && isPlaying && !isScrubbing && video.readyState >= 2) {
         const sc = SCENARIOS[currentKey];
         const dur = Math.min(video.duration || 8.0, sc.activeEndSec);
-        const pct = Math.min(100, (video.currentTime / Math.max(dur, 0.1)) * 100);
-        updateTelemetry(pct);
+        if (isReversing) {
+          const dt = Math.min(0.08, Math.max(0, ((nowTs || performance.now()) - lastReverseTs) / 1000));
+          lastReverseTs = nowTs || performance.now();
+          const nextT = Math.max(0, video.currentTime - dt * 1.25);
+          video.currentTime = nextT;
+          updateTelemetry((nextT / Math.max(dur, 0.1)) * 100);
+          if (nextT <= 0.02) {
+            isReversing = false;
+            video.currentTime = 0;
+            updateTelemetry(0);
+            holdTimer = setTimeout(() => {
+              if (!isPlaying || !hasLoadedVideo) return;
+              video.playbackRate = 1.0;
+              const p = video.play();
+              if (p && typeof p.catch === 'function') p.catch(() => {});
+            }, 520);
+          }
+        } else if (!video.paused) {
+          if (video.currentTime >= dur - 0.04) {
+            video.currentTime = dur;
+            triggerSeamlessReverse();
+          } else {
+            const pct = Math.min(100, (video.currentTime / Math.max(dur, 0.1)) * 100);
+            updateTelemetry(pct);
+          }
+        }
       }
       requestAnimationFrame(tick);
     }
 
     video.addEventListener('ended', () => {
-      updateTelemetry(100);
-      if (!isPlaying || !hasLoadedVideo) return;
-      clearHold();
-      holdTimer = setTimeout(() => {
-        if (!isPlaying || !hasLoadedVideo) return;
-        video.currentTime = 0;
-        updateTelemetry(0);
-        holdTimer = setTimeout(() => {
-          if (!isPlaying || !hasLoadedVideo) return;
-          video.playbackRate = 1.0;
-          const p = video.play();
-          if (p && typeof p.catch === 'function') p.catch(() => {});
-        }, 700);
-      }, 900);
+      triggerSeamlessReverse();
     });
 
     /* =========================================================================
