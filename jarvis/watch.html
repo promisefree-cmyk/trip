@@ -18,13 +18,9 @@
   --txt: #F8FAFC;
   --sub: #A3B3C6;
   --green: #10B981;
-  --green-bg: #063829;
   --gold: #F59E0B;
-  --gold-bg: #3B2305;
   --cyan: #38BDF8;
-  --cyan-bg: #082A42;
   --red: #EF4444;
-  --red-bg: #3E0B0B;
   --reader-size: 16px;
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -32,7 +28,7 @@ html, body {
   margin: 0; padding: 0; width: 100%; height: 100%;
   background: var(--bg); color: var(--txt);
   font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
-  font-size: 14px; line-height: 1.5; overflow-x: hidden;
+  font-size: 14px; line-height: 1.45; overflow-x: hidden;
 }
 button, input, textarea { font-family: inherit; color: inherit; }
 [hidden] { display: none !important; }
@@ -63,26 +59,21 @@ button, input, textarea { font-family: inherit; color: inherit; }
 .ring-spin { transform-origin: 200px 200px; animation: spinArc 2.4s linear infinite; }
 @keyframes spinArc { to { transform: rotate(360deg); } }
 
-/* PC mode toggles */
-body.view-phone .watch-bezel {
-  width: 390px; height: 680px; border-radius: 36px; padding: 10px;
-}
+/* PC view switch */
+body.view-phone .watch-bezel { width: 390px; height: 680px; border-radius: 36px; padding: 10px; }
 body.view-phone .watch-screen { border-radius: 28px; clip-path: none; -webkit-clip-path: none; }
 body.view-phone .outer-ring { display: none; }
 body.view-phone .pane, body.view-phone .modal-scroll { padding-left: 16px; padding-right: 16px; padding-bottom: 48px; }
 body.view-phone .top-chrome { padding-top: 12px; max-width: 100%; }
 body.view-phone .tabs-pill { width: calc(100% - 32px); max-width: 320px; }
 
-body.view-wide .watch-bezel {
-  width: 680px; height: 680px; border-radius: 24px; padding: 8px;
-}
+body.view-wide .watch-bezel { width: 680px; height: 680px; border-radius: 24px; padding: 8px; }
 body.view-wide .watch-screen { border-radius: 18px; clip-path: none; -webkit-clip-path: none; }
 body.view-wide .outer-ring { display: none; }
 body.view-wide .pane, body.view-wide .modal-scroll { padding-left: 24px; padding-right: 24px; padding-bottom: 48px; }
 body.view-wide .top-chrome { padding-top: 12px; max-width: 100%; }
 body.view-wide .tabs-pill { width: 300px; max-width: 300px; }
 
-/* Real device auto layouts */
 @media (max-width: 540px) {
   .stage { padding: 0; display: block; background: #000000; }
   .side-guide { display: none !important; }
@@ -92,7 +83,6 @@ body.view-wide .tabs-pill { width: 300px; max-width: 300px; }
   }
   .watch-screen { border-radius: 0; border: none; }
 }
-/* Real vertical smartphone: drop circular margins */
 @media (max-width: 540px) and (max-aspect-ratio: 4/5) {
   .watch-screen { clip-path: none !important; -webkit-clip-path: none !important; }
   .outer-ring { display: none; }
@@ -101,20 +91,17 @@ body.view-wide .tabs-pill { width: 300px; max-width: 300px; }
   .pane, .modal-scroll { padding-left: 16px !important; padding-right: 16px !important; padding-bottom: 56px !important; }
 }
 
-/* Circular Safe Top Header + 3-Tab Pill */
 .top-chrome {
   flex-shrink: 0; z-index: 10;
   max-width: 168px; margin: 0 auto; padding: 18px 4px 2px;
   display: flex; align-items: center; justify-content: center; gap: 6px;
-  text-align: center;
 }
 .clock-txt { font-size: 12px; font-weight: 700; color: var(--sub); font-variant-numeric: tabular-nums; }
-.live-dot {
-  width: 8px; height: 8px; border-radius: 50%; background: var(--green);
-  box-shadow: 0 0 8px var(--green); flex-shrink: 0;
-}
-.live-dot.busy { background: var(--gold); box-shadow: 0 0 8px var(--gold); animation: pulse 1.1s infinite; }
-.live-dot.off { background: var(--red); box-shadow: none; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
+.dot.ok { background: var(--green); box-shadow: 0 0 6px var(--green); }
+.dot.busy { background: var(--gold); box-shadow: 0 0 6px var(--gold); animation: pulse 1.1s infinite; }
+.dot.warn { background: var(--gold); }
+.dot.err, .dot.off { background: var(--red); }
 @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.35;} }
 .hdr-label { font-size: 12px; font-weight: 800; color: var(--txt); white-space: nowrap; }
 
@@ -130,45 +117,58 @@ body.view-wide .tabs-pill { width: 300px; max-width: 300px; }
 }
 .tab-btn.on { background: #1D2B3E; color: #FFFFFF; box-shadow: 0 0 0 1px #334A66; }
 
-/* 3-Pane Pager */
 .pager {
   flex: 1; display: flex; width: 300%; min-height: 0;
   transform: translateX(-33.3333%); transition: transform 0.24s ease-out;
 }
 .pane {
   width: 33.3333%; height: 100%; overflow-y: auto;
-  padding: 10px 46px 124px; scrollbar-width: none;
+  padding: 8px 46px 124px; scrollbar-width: none;
 }
 .pane::-webkit-scrollbar { display: none; }
 
-/* Cards & Controls */
-.sec-row {
-  display: flex; align-items: center; justify-content: space-between;
-  margin: 10px 2px 6px; font-size: 11.5px; font-weight: 800; color: var(--sub);
+.mini-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  margin: 4px 2px 8px; font-size: 11.5px; font-weight: 800; color: var(--sub);
 }
+.mini-pill {
+  min-height: 30px; padding: 2px 11px; border-radius: 999px;
+  border: 1px solid var(--line); background: #0E141D; color: var(--txt);
+  font-size: 11.5px; font-weight: 700; cursor: pointer;
+}
+
+/* 1-line Open / Close Accordion Pills */
+.acc-btn {
+  width: 100%; min-height: 48px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--surf); color: var(--txt);
+  padding: 8px 13px; font-size: 13px; font-weight: 800; cursor: pointer;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin-bottom: 8px; text-align: left;
+}
+.acc-btn:active { transform: scale(0.98); }
+.acc-btn.is-open { border-color: var(--cyan); background: #132030; }
+.acc-btn.warn-row { border-color: #B45309; background: #171106; }
+.acc-left { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
+.acc-lbl { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.acc-tag {
+  flex-shrink: 0; font-size: 11px; font-weight: 800;
+  padding: 3px 9px; border-radius: 999px; background: #1B2738; color: var(--cyan);
+}
+.acc-btn.is-open .acc-tag { background: #0C3452; color: #FFFFFF; }
+.acc-body { margin: 0 0 10px; display: flex; flex-direction: column; gap: 6px; }
+
 .card {
-  background: var(--surf); border: 1px solid var(--line); border-radius: 22px;
-  padding: 13px 14px; margin-bottom: 10px;
+  background: var(--surf); border: 1px solid var(--line); border-radius: 20px;
+  padding: 12px 13px; margin-bottom: 4px;
 }
 .card.warn { border-color: #B45309; background: #161106; }
-.card.ok { border-color: #14532D; }
-.card.err { border-color: #7F1D1D; background: #180A0A; }
-
-.badge {
-  display: inline-flex; align-items: center; gap: 5px;
-  font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; margin-bottom: 6px;
-}
-.badge.ok { background: var(--green-bg); color: #6EE7B7; }
-.badge.warn { background: var(--gold-bg); color: #FCD34D; }
-.badge.err { background: var(--red-bg); color: #FCA5A5; }
-.badge.info { background: var(--cyan-bg); color: #7DD3FC; }
-
-.card-title { font-size: 15px; font-weight: 800; margin: 0 0 6px; word-break: break-word; line-height: 1.35; }
-.sum-list { margin: 0 0 6px; padding-left: 16px; font-size: 13px; color: #E2E8F0; }
-.sum-list li { margin: 2px 0; }
-.qual-txt { font-size: 11.5px; color: #86EFAC; margin: 4px 0 2px; }
-.next-txt { font-size: 11.5px; color: var(--cyan); margin: 2px 0 8px; }
+.card-title { font-size: 14.5px; font-weight: 800; margin: 0 0 5px; word-break: break-word; line-height: 1.35; }
 .muted { font-size: 12.5px; color: #CBD5E1; margin: 0 0 8px; word-break: break-word; }
+.target-pill {
+  background: #0D1522; border: 1px solid #1E2E44; border-radius: 999px;
+  padding: 8px 13px; margin-bottom: 8px; font-size: 12.5px; font-weight: 800;
+  color: var(--cyan); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center;
+}
 
 .btn {
   width: 100%; min-height: 48px; border-radius: 999px;
@@ -181,11 +181,11 @@ body.view-wide .tabs-pill { width: 300px; max-width: 300px; }
 .btn.gold { background: #B45309; border-color: #FBBF24; color: #FFFFFF; }
 .btn.cyan { background: #0369A1; border-color: #38BDF8; color: #FFFFFF; }
 .btn.red { background: #991B1B; border-color: #F87171; color: #FFFFFF; }
-.btn.sm { min-height: 40px; font-size: 12px; padding: 6px 12px; }
-.btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
-.stack { display: flex; flex-direction: column; gap: 8px; }
+.btn.sm { min-height: 42px; font-size: 12.5px; padding: 6px 12px; }
+.btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
+.stack { display: flex; flex-direction: column; gap: 8px; margin-bottom: 8px; }
 
-.chip-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; justify-content: center; }
+.chip-wrap { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 6px; }
 .chip {
   min-height: 38px; padding: 6px 12px; border-radius: 999px;
   border: 1px solid #2A384D; background: #0E141D; color: var(--sub);
@@ -194,12 +194,11 @@ body.view-wide .tabs-pill { width: 300px; max-width: 300px; }
 .chip.active { background: #0C2E49; border-color: var(--cyan); color: #FFFFFF; }
 
 .txt-input {
-  width: 100%; min-height: 74px; border-radius: 16px;
+  width: 100%; min-height: 68px; border-radius: 16px;
   border: 1px solid #334155; background: #0A0F16; color: var(--txt);
   padding: 10px 12px; font-size: 16px; line-height: 1.45; resize: vertical;
 }
 
-/* Modals with strict circular safe top bar */
 .modal {
   position: absolute; inset: 0; background: #000000; z-index: 20;
   display: flex; flex-direction: column;
@@ -214,9 +213,7 @@ body.view-wide .tabs-pill { width: 300px; max-width: 300px; }
   font-size: 12.5px; font-weight: 800; cursor: pointer;
   display: flex; align-items: center; justify-content: center; gap: 6px;
 }
-.modal-scroll {
-  flex: 1; overflow-y: auto; padding: 14px 48px 124px; scrollbar-width: none;
-}
+.modal-scroll { flex: 1; overflow-y: auto; padding: 12px 48px 124px; scrollbar-width: none; }
 .modal-scroll::-webkit-scrollbar { display: none; }
 
 .reader-tools {
@@ -236,19 +233,15 @@ body.view-wide .tabs-pill { width: 300px; max-width: 300px; }
   white-space: pre-wrap; word-break: break-word;
   font-size: var(--reader-size); line-height: 1.65; color: #F1F5F9;
   background: #0D131C; border: 1px solid #1E293B; border-radius: 18px;
-  padding: 13px 14px; margin-bottom: 12px;
+  padding: 13px 14px; margin-bottom: 10px;
 }
 .thread-box {
   background: #0A0F17; border: 1px solid #1E293B; border-radius: 16px;
-  padding: 10px 12px; margin-bottom: 10px;
+  padding: 9px 11px;
 }
-.thread-q { font-size: 12px; color: var(--cyan); font-weight: 700; margin-bottom: 4px; }
+.thread-q { font-size: 12px; color: var(--cyan); font-weight: 700; margin-bottom: 3px; }
 .thread-a { font-size: 13px; color: #CBD5E1; white-space: pre-wrap; word-break: break-word; }
 
-details summary {
-  cursor: pointer; font-size: 12.5px; color: var(--sub); font-weight: 700;
-  padding: 8px 4px; list-style: none; text-align: center;
-}
 .toast {
   position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%);
   max-width: 72%; background: #064E3B; border: 1px solid var(--green);
@@ -258,12 +251,12 @@ details summary {
 .toast.err { background: #7F1D1D; border-color: var(--red); }
 
 .side-guide {
-  max-width: 330px; background: #0C121B; border: 1px solid #1E293B;
+  max-width: 320px; background: #0C121B; border: 1px solid #1E293B;
   border-radius: 18px; padding: 18px; font-size: 13px;
 }
 .side-guide h2 { margin: 0 0 8px; font-size: 15px; color: var(--cyan); }
 .side-guide p { margin: 6px 0; color: var(--sub); }
-.view-switch { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin: 10px 0 12px; }
+.view-switch { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin: 10px 0; }
 .ico { width: 15px; height: 15px; flex-shrink: 0; }
 </style>
 </head>
@@ -279,7 +272,7 @@ details summary {
 
       <header class="top-chrome">
         <span class="clock-txt" id="watch-clock">--:--</span>
-        <span class="live-dot" id="live-dot"></span>
+        <span class="dot ok" id="live-dot"></span>
         <span class="hdr-label" id="pane-title">確認</span>
       </header>
 
@@ -290,65 +283,77 @@ details summary {
       </nav>
 
       <section class="pager" id="pager">
-        <!-- 左(0): 新しいお願い -->
+        <!-- 左(0): 新しいお願い（初期4行のみ） -->
         <div class="pane" id="pane-new">
-          <div class="sec-row"><span>どの作業にお願いする？</span></div>
-          <div class="chip-wrap" id="lane-chips"></div>
+          <button type="button" class="acc-btn" id="acc-lane-picker">
+            <span class="acc-left"><span class="acc-lbl" id="acc-lane-lbl">対象：全体</span></span>
+            <span class="acc-tag">開く</span>
+          </button>
+          <div class="acc-body" id="body-lane-picker" hidden>
+            <div class="chip-wrap" id="lane-chips"></div>
+          </div>
+
           <div class="stack">
             <button type="button" class="btn cyan" id="btn-voice-new">
               <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></svg>
-              <span>声でお願いする</span>
+              <span>声でお願い</span>
             </button>
-            <textarea class="txt-input" id="new-prompt-input" placeholder="文字で入力して確認へ"></textarea>
-            <button type="button" class="btn green" id="btn-confirm-new">内容を確認して送る</button>
           </div>
-          <div class="sec-row"><span>よく使うお願い</span></div>
-          <div class="stack">
-            <button type="button" class="btn js-preset" data-prompt="いまの状況と今日まずやるべき1点を3行で整理して">今日の優先1点を整理</button>
-            <button type="button" class="btn js-preset" data-prompt="この案件で次に作る発信ネタや改善案を2つ提案して">次の改善案を2つ出す</button>
-            <button type="button" class="btn js-preset" data-prompt="直近の仕上がりや安全面に抜け漏れがないか点検して">抜け漏れを点検する</button>
+
+          <button type="button" class="acc-btn" id="acc-text-input">
+            <span class="acc-left"><span class="acc-lbl">文字で入力</span></span>
+            <span class="acc-tag">開く</span>
+          </button>
+          <div class="acc-body" id="body-text-input" hidden>
+            <textarea class="txt-input" id="new-prompt-input" placeholder="お願いを入力"></textarea>
+            <button type="button" class="btn green sm" id="btn-confirm-new">確認へ進む</button>
+          </div>
+
+          <button type="button" class="acc-btn" id="acc-presets">
+            <span class="acc-left"><span class="acc-lbl">よく使うお願い</span></span>
+            <span class="acc-tag">開く</span>
+          </button>
+          <div class="acc-body" id="body-presets" hidden>
+            <button type="button" class="btn sm js-preset" data-prompt="いまの状況と今日まずやるべき1点を3行で整理して">今日の優先1点を整理</button>
+            <button type="button" class="btn sm js-preset" data-prompt="この案件で次に作る発信ネタや改善案を2つ提案して">次の改善案を2つ出す</button>
+            <button type="button" class="btn sm js-preset" data-prompt="直近の仕上がりや安全面に抜け漏れがないか点検して">抜け漏れを点検する</button>
           </div>
         </div>
 
-        <!-- 中央(1): 確認・できた内容 -->
+        <!-- 中央(1): 確認（初期3行の開く／閉じるピル） -->
         <div class="pane" id="pane-feed">
-          <div class="sec-row">
+          <div class="mini-bar">
             <span id="pc-mini-status">接続を確認中...</span>
-            <button type="button" class="chip" id="btn-refresh" style="min-height:32px;padding:2px 11px;">更新</button>
+            <button type="button" class="mini-pill" id="btn-refresh">更新</button>
           </div>
           <div id="approvals-wrap"></div>
           <div id="jobs-wrap"></div>
           <div id="lanes-wrap"></div>
         </div>
 
-        <!-- 右(2): 声なし継続・直し -->
+        <!-- 右(2): 続ける（初期4行のみ） -->
         <div class="pane" id="pane-continue">
-          <div class="card info">
-            <span class="badge info">選択中の作業</span>
-            <div class="card-title" id="active-target-title">まだ作業が選ばれていません</div>
-            <div class="next-txt" id="active-target-sub">確認画面から選ぶか下で指示できます</div>
-          </div>
-          <div class="sec-row"><span>入力なしで続ける・直す</span></div>
+          <div class="target-pill" id="active-target-title">対象：全体</div>
           <div class="stack">
             <button type="button" class="btn green js-cont-chip" data-text="そのまま進めて、次の仕上げ案をまとめて">そのまま進めて</button>
-            <button type="button" class="btn js-cont-chip" data-text="もっと短く・やさしい日本語に直して">もっと短く・わかりやすく</button>
-            <button type="button" class="btn js-cont-chip" data-text="方向性を変えた別の案を2つ出して">別の案を2つ出して</button>
-            <button type="button" class="btn cyan js-cont-chip" data-text="確認しやすい最終形に整えて、スマホでも見られるようにまとめて">仕上げてスマホへ送って</button>
-            <button type="button" class="btn gold" id="btn-hold-phone">あとでスマホで見る</button>
+            <button type="button" class="btn js-cont-chip" data-text="もっと短く・やさしい日本語に直して">短く直す</button>
           </div>
-          <div class="sec-row"><span>ひとこと声で直す</span></div>
-          <div class="stack">
-            <button type="button" class="btn cyan" id="btn-voice-fix">
-              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></svg>
-              <span>声で直しを伝える</span>
-            </button>
-            <textarea class="txt-input" id="fix-prompt-input" placeholder="直しの一言を入力"></textarea>
-            <button type="button" class="btn green" id="btn-confirm-fix">この直しで確認する</button>
+          <button type="button" class="acc-btn" id="acc-more-cont">
+            <span class="acc-left"><span class="acc-lbl">ほかの直し・送信</span></span>
+            <span class="acc-tag">開く</span>
+          </button>
+          <div class="acc-body" id="body-more-cont" hidden>
+            <button type="button" class="btn sm js-cont-chip" data-text="方向性を変えた別の案を2つ出して">別案を2つ出す</button>
+            <button type="button" class="btn cyan sm js-cont-chip" data-text="確認しやすい最終形に整えて、スマホでも見られるようにまとめて">仕上げてスマホへ</button>
+            <button type="button" class="btn gold sm" id="btn-hold-phone">あとでスマホで見る</button>
+            <button type="button" class="btn cyan sm" id="btn-voice-fix">声で直す</button>
+            <textarea class="txt-input" id="fix-prompt-input" placeholder="直しの一言"></textarea>
+            <button type="button" class="btn green sm" id="btn-confirm-fix">確認へ進む</button>
           </div>
         </div>
       </section>
 
-      <!-- 文字確認リーダー（1本縦スクロールで本文圧迫ゼロ） -->
+      <!-- 文字確認リーダー -->
       <div class="modal" id="detail-modal" hidden>
         <div class="modal-top">
           <button type="button" class="close-pill" id="btn-detail-close">
@@ -357,9 +362,7 @@ details summary {
           </button>
         </div>
         <div class="modal-scroll" id="detail-scroll">
-          <span class="badge info" id="detail-badge">できた内容の確認</span>
-          <h3 class="card-title" id="detail-title"></h3>
-          <div class="qual-txt" id="detail-qual" style="margin-bottom:8px;"></div>
+          <div class="card-title" id="detail-title"></div>
           <div class="reader-tools">
             <div class="size-group" aria-label="文字サイズ">
               <button type="button" class="size-btn" data-sz="14">小</button>
@@ -367,18 +370,18 @@ details summary {
               <button type="button" class="size-btn" data-sz="18">大</button>
             </div>
             <button type="button" class="chip" id="btn-speak" style="min-height:36px;">
-              <span id="speak-label">音声で聞く</span>
+              <span id="speak-label">聞く</span>
             </button>
           </div>
           <div class="full-text" id="detail-full"></div>
           <div id="detail-thread-wrap"></div>
-          <div class="stack" style="margin-top:10px;">
-            <button type="button" class="btn green" id="btn-detail-continue">この続きを進めさせる</button>
+          <div class="stack" style="margin-top:8px;">
+            <button type="button" class="btn green" id="btn-detail-continue">続ける</button>
             <div class="btn-row">
-              <button type="button" class="btn" id="btn-detail-fix">直し画面へ</button>
-              <button type="button" class="btn cyan" id="btn-detail-phone">スマホへ送る</button>
+              <button type="button" class="btn cyan sm" id="btn-detail-phone">スマホへ</button>
+              <button type="button" class="btn sm" id="btn-detail-close-btm">閉じる</button>
             </div>
-            <button type="button" class="btn red" id="btn-detail-cancel" hidden>いまの作業を止める</button>
+            <button type="button" class="btn red sm" id="btn-detail-cancel" hidden>作業を止める</button>
           </div>
         </div>
       </div>
@@ -388,43 +391,39 @@ details summary {
         <div class="modal-top">
           <button type="button" class="close-pill" id="btn-confirm-back">
             <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
-            <span>戻る</span>
+            <span>閉じる</span>
           </button>
         </div>
         <div class="modal-scroll">
-          <span class="badge info" id="confirm-lane-badge">対象：全体</span>
-          <h3 class="card-title">この内容で送りますか？</h3>
-          <p class="muted">間違いがあればここで直してから送れます。</p>
-          <textarea class="txt-input" id="confirm-text" style="min-height:110px;margin-bottom:10px;"></textarea>
+          <div class="target-pill" id="confirm-lane-badge">対象：全体</div>
+          <div class="card-title">この内容で送る？</div>
+          <textarea class="txt-input" id="confirm-text" style="min-height:104px;margin-bottom:10px;"></textarea>
           <div class="stack">
-            <button type="button" class="btn green" id="btn-confirm-send">送信して開始する</button>
-            <button type="button" class="btn" id="btn-confirm-cancel">やり直す</button>
+            <button type="button" class="btn green" id="btn-confirm-send">送信する</button>
+            <button type="button" class="btn sm" id="btn-confirm-cancel">閉じる</button>
           </div>
         </div>
       </div>
 
-      <!-- 初回ペアリングモーダル（迷わない2ステップ＋手動入力折りたたみ） -->
+      <!-- 初回ペアリングモーダル（超短文＋開閉） -->
       <div class="modal" id="pair-modal" hidden>
         <div class="modal-top">
-          <span class="hdr-label">初回の時計設定</span>
+          <span class="hdr-label">時計をつなぐ</span>
         </div>
         <div class="modal-scroll">
           <div class="card warn">
-            <span class="badge warn">未接続</span>
-            <div class="card-title" id="pair-msg">専用リンクから開くと自動で繋がります</div>
-            <p class="muted">
-              1. 下のボタンからPC・スマホ司令室を開き「ペアリング設定」を押します。<br />
-              2. 表示された「Watch用リンク」を1回開けば、次回から自動で繋がります。
-            </p>
-            <a class="btn cyan" href="./" target="_blank" rel="noopener noreferrer">司令室を開いてリンクを取る</a>
+            <div class="card-title" id="pair-msg">リンクを1回開くだけ</div>
+            <p class="muted">司令室のWatch用リンクを開くと自動で繋がります。</p>
+            <a class="btn cyan sm" href="./" target="_blank" rel="noopener noreferrer">司令室を開く</a>
           </div>
-          <details>
-            <summary>手動で鍵を入れる</summary>
-            <div class="stack" style="margin-top:6px;">
-              <textarea class="txt-input" id="pair-key-input" placeholder="64文字の鍵を貼り付け"></textarea>
-              <button type="button" class="btn green" id="btn-pair-save">鍵を保存して接続</button>
-            </div>
-          </details>
+          <button type="button" class="acc-btn" id="acc-manual-key">
+            <span class="acc-left"><span class="acc-lbl">手動で入れる</span></span>
+            <span class="acc-tag">開く</span>
+          </button>
+          <div class="acc-body" id="body-manual-key" hidden>
+            <textarea class="txt-input" id="pair-key-input" placeholder="64文字の鍵を貼り付け"></textarea>
+            <button type="button" class="btn green sm" id="btn-pair-save">接続する</button>
+          </div>
         </div>
       </div>
 
@@ -434,15 +433,12 @@ details summary {
 
   <aside class="side-guide">
     <h2>Galaxy Watch 8 司令室</h2>
-    <p>手首の丸画面で見切れないよう中央安全配置で作っています。</p>
     <div class="view-switch">
       <button type="button" class="btn sm cyan js-view" data-v="watch">丸時計</button>
       <button type="button" class="btn sm js-view" data-v="phone">スマホ幅</button>
       <button type="button" class="btn sm js-view" data-v="wide">広め</button>
     </div>
-    <p>・<b>確認</b>：確認待ち整理・結果の文字確認・音声読み上げ</p>
-    <p>・<b>お願い</b>：声やよく使う指示で新規依頼</p>
-    <p>・<b>続ける</b>：入力なしの1タップ継続・スマホ送信</p>
+    <p>必要な項目だけ「開く／閉じる」で操作できます。</p>
   </aside>
 </div>
 
@@ -465,7 +461,13 @@ details summary {
   const st = {
     pane: 1, laneId: "brain", masterKey: "", apiBase: "",
     feed: null, selectedJob: null, selectedLane: null, pendingConfirm: null,
-    pollTimer: null, elapsedTimer: null, showAllApprovals: false, speaking: false
+    pollTimer: null, elapsedTimer: null, speaking: false,
+    openSections: {
+      approvals: false, jobs: false, lanes: false,
+      lanePicker: false, textInput: false, presets: false,
+      moreCont: false, manualKey: false, thread: false
+    },
+    openApprovalIds: {}
   };
   const $ = (id) => document.getElementById(id);
 
@@ -483,50 +485,70 @@ details summary {
     el.className = isErr ? "toast err" : "toast";
     el.hidden = false;
     clearTimeout(showToast._t);
-    showToast._t = setTimeout(() => { el.hidden = true; }, 2800);
+    showToast._t = setTimeout(() => { el.hidden = true; }, 2600);
   }
 
   function updateClock() {
     const d = new Date();
-    const hh = String(d.getHours()).padStart(2, "0");
-    const mm = String(d.getMinutes()).padStart(2, "0");
-    $("watch-clock").textContent = `${hh}:${mm}`;
+    $("watch-clock").textContent = `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+  }
+
+  function setAccState(btnEl, bodyEl, isOpen) {
+    if (!btnEl || !bodyEl) return;
+    btnEl.classList.toggle("is-open", isOpen);
+    const tag = btnEl.querySelector(".acc-tag");
+    if (tag) tag.textContent = isOpen ? "閉じる" : "開く";
+    bodyEl.hidden = !isOpen;
+  }
+
+  function createAccPill(label, isOpen, dotClass, onToggle, extraCls = "") {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = `acc-btn${isOpen ? " is-open" : ""}${extraCls ? " " + extraCls : ""}`;
+    const left = document.createElement("span");
+    left.className = "acc-left";
+    if (dotClass) {
+      const d = document.createElement("span");
+      d.className = `dot ${dotClass}`;
+      left.appendChild(d);
+    }
+    const lbl = document.createElement("span");
+    lbl.className = "acc-lbl";
+    lbl.textContent = label;
+    left.appendChild(lbl);
+    const tag = document.createElement("span");
+    tag.className = "acc-tag";
+    tag.textContent = isOpen ? "閉じる" : "開く";
+    b.append(left, tag);
+    b.addEventListener("click", () => { haptic(10); onToggle(); });
+    return b;
   }
 
   function applyReaderSize(sz) {
     const val = ["14", "16", "18"].includes(String(sz)) ? String(sz) : "16";
     document.documentElement.style.setProperty("--reader-size", `${val}px`);
     try { localStorage.setItem(SIZE_KEY, val); } catch (_) {}
-    document.querySelectorAll(".size-btn").forEach((b) => {
-      b.classList.toggle("on", b.dataset.sz === val);
-    });
+    document.querySelectorAll(".size-btn").forEach((b) => b.classList.toggle("on", b.dataset.sz === val));
   }
 
   function stopSpeaking() {
     st.speaking = false;
-    $("speak-label").textContent = "音声で聞く";
+    $("speak-label").textContent = "聞く";
     try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (_) {}
   }
 
   function toggleSpeak() {
-    if (!window.speechSynthesis) {
-      showToast("この画面では音声読み上げが使えません", true);
-      return;
-    }
-    if (st.speaking) {
-      stopSpeaking();
-      return;
-    }
+    if (!window.speechSynthesis) { showToast("読み上げ非対応の画面です", true); return; }
+    if (st.speaking) { stopSpeaking(); return; }
     const text = ($("detail-title").textContent + "。" + $("detail-full").textContent).slice(0, 1400);
     if (!text.trim()) return;
     stopSpeaking();
     const utt = new SpeechSynthesisUtterance(text);
-    utt.lang = "ja-JP";
-    utt.rate = 1.05;
-    utt.onend = () => { st.speaking = false; $("speak-label").textContent = "音声で聞く"; };
-    utt.onerror = () => { st.speaking = false; $("speak-label").textContent = "音声で聞く"; };
+    utt.lang = "ja-JP"; utt.rate = 1.05;
+    utt.onend = () => { st.speaking = false; $("speak-label").textContent = "聞く"; };
+    utt.onerror = () => { st.speaking = false; $("speak-label").textContent = "聞く"; };
     st.speaking = true;
-    $("speak-label").textContent = "読み上げ停止";
+    $("speak-label").textContent = "止める";
     window.speechSynthesis.speak(utt);
   }
 
@@ -565,17 +587,17 @@ details summary {
     if (!st.masterKey) { $("pair-modal").hidden = false; return false; }
     try {
       const res = await fetch(`./beacon.json?t=${Date.now()}`, { cache: "no-store" });
-      if (!res.ok) throw new Error("案内ファイルが見つかりません");
+      if (!res.ok) throw new Error();
       const b = await res.json();
       const keyObj = await crypto.subtle.importKey("raw", hexToBytes(st.masterKey), { name: "AES-GCM" }, false, ["decrypt"]);
       const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64ToBytes(b.iv) }, keyObj, b64ToBytes(b.ct));
       const payload = JSON.parse(new TextDecoder().decode(pt));
-      if (!payload.jarvis_url) throw new Error("接続先が空です");
+      if (!payload.jarvis_url) throw new Error();
       st.apiBase = String(payload.jarvis_url).replace(/\/+$/, "");
       $("pair-modal").hidden = true;
       return true;
     } catch (_) {
-      $("pair-msg").textContent = "自宅PCが起動中か確認してください（またはリンクを再登録）";
+      $("pair-msg").textContent = "PC接続を確認してください";
       $("pair-modal").hidden = false;
       return false;
     }
@@ -595,14 +617,14 @@ details summary {
     });
     if (res.status === 401 || res.status === 429) {
       if (res.status === 401 && !isLocalHost()) {
-        $("pair-msg").textContent = "鍵が一致しません。司令室から開き直してください。";
+        $("pair-msg").textContent = "リンクを開き直してください";
         $("pair-modal").hidden = false;
       }
       const errData = await res.json().catch(() => ({}));
-      throw new Error(errData.detail || `接続制限 (${res.status})`);
+      throw new Error(errData.detail || `制限 (${res.status})`);
     }
     const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data.detail || "通信に失敗しました");
+    if (!res.ok) throw new Error(data.detail || "通信失敗");
     return data;
   }
 
@@ -616,6 +638,8 @@ details summary {
   }
 
   function renderLaneChips() {
+    const lnCur = LANE_LIST.find((x) => x.id === st.laneId) || LANE_LIST[0];
+    $("acc-lane-lbl").textContent = `対象：${lnCur.label}`;
     const wrap = $("lane-chips");
     wrap.innerHTML = "";
     LANE_LIST.forEach((ln) => {
@@ -624,7 +648,10 @@ details summary {
       b.className = "chip" + (st.laneId === ln.id ? " active" : "");
       b.textContent = ln.label;
       b.addEventListener("click", () => {
-        st.laneId = ln.id; renderLaneChips(); updateActiveTargetCard(); haptic(10);
+        st.laneId = ln.id;
+        st.openSections.lanePicker = false;
+        setAccState($("acc-lane-picker"), $("body-lane-picker"), false);
+        renderLaneChips(); updateActiveTargetCard(); haptic(10);
       });
       wrap.appendChild(b);
     });
@@ -634,10 +661,8 @@ details summary {
     const ln = LANE_LIST.find((x) => x.id === st.laneId) || LANE_LIST[0];
     if (st.selectedJob) {
       $("active-target-title").textContent = st.selectedJob.headline || st.selectedJob.prompt;
-      $("active-target-sub").textContent = `${st.selectedJob.lane_name || ""} の続きから指示できます`;
     } else {
-      $("active-target-title").textContent = `${ln.label} への指示`;
-      $("active-target-sub").textContent = "ボタンを押すと確認画面を出してから送ります";
+      $("active-target-title").textContent = `対象：${ln.label}`;
     }
   }
 
@@ -661,163 +686,143 @@ details summary {
       try { localStorage.setItem(CACHE_KEY, JSON.stringify(data)); } catch (_) {}
     }
     const running = Number(data.running_jobs || 0) > 0;
-    $("live-dot").className = fromCache ? "live-dot off" : (running ? "live-dot busy" : "live-dot");
+    if (running) st.openSections.jobs = true;
+
+    $("live-dot").className = fromCache ? "dot off" : (running ? "dot busy" : "dot ok");
     $("ring-active").hidden = !running || fromCache;
     $("ring-active").classList.toggle("ring-spin", running && !fromCache);
 
     if (fromCache) {
-      $("pc-mini-status").textContent = "再接続待ち（前回の表示）";
+      $("pc-mini-status").textContent = "再接続待ち";
       clearInterval(st.elapsedTimer);
     } else if (running) {
       updateElapsedTicker(data.jobs);
     } else {
       clearInterval(st.elapsedTimer);
-      const pc = data.pc_status || {};
-      $("pc-mini-status").textContent = `接続OK・負荷 ${pc.cpu_percent ?? "-"}%`;
+      $("pc-mini-status").textContent = "接続OK";
     }
 
-    // 1. 確認待ち（先頭1件スッキリ表示＋残り折りたたみ＋お知らせ一括整理）
+    // 1. 確認待ち（0件なら非表示・既定閉・1行ピル群）
     const apWrap = $("approvals-wrap");
     apWrap.innerHTML = "";
     const approvals = data.approvals || [];
     if (approvals.length > 0) {
-      const h = document.createElement("div");
-      h.className = "sec-row";
-      h.innerHTML = `<span>確認待ち（${approvals.length}件）</span>`;
-      apWrap.appendChild(h);
-
-      const visibleAps = st.showAllApprovals ? approvals : approvals.slice(0, 1);
-      visibleAps.forEach((ap) => {
-        const card = document.createElement("article");
-        card.className = "card warn";
-        const badge = document.createElement("span");
-        badge.className = "badge warn";
-        badge.textContent = ap.executable ? "実行つき承認" : "お知らせ（自動実行なし）";
-        const title = document.createElement("div");
-        title.className = "card-title";
-        title.textContent = ap.watch_title || ap.title || "確認事項";
-        const sum = document.createElement("p");
-        sum.className = "muted";
-        sum.textContent = ap.watch_summary || (ap.summary || "").slice(0, 72);
-
-        const row = document.createElement("div");
-        row.className = "btn-row";
-        const okBtn = document.createElement("button");
-        okBtn.type = "button"; okBtn.className = "btn green sm";
-        okBtn.textContent = ap.executable ? "承認して実行" : "確認済みにする";
-        okBtn.addEventListener("click", () => decideApproval(ap.id, "approve", okBtn));
-        const skipBtn = document.createElement("button");
-        skipBtn.type = "button"; skipBtn.className = "btn sm";
-        skipBtn.textContent = "見送る";
-        skipBtn.addEventListener("click", () => decideApproval(ap.id, "skip", skipBtn));
-        row.append(okBtn, skipBtn);
-        card.append(badge, title, sum, row);
-        apWrap.appendChild(card);
-      });
-
-      if (approvals.length > 1) {
-        const moreBtn = document.createElement("button");
-        moreBtn.type = "button"; moreBtn.className = "btn sm";
-        moreBtn.style.marginBottom = "8px";
-        moreBtn.textContent = st.showAllApprovals ? "1件だけに戻す" : `ほか ${approvals.length - 1}件を見る`;
-        moreBtn.addEventListener("click", () => { st.showAllApprovals = !st.showAllApprovals; renderFeed(st.feed, fromCache); });
-        apWrap.appendChild(moreBtn);
-      }
-      const recordedCount = approvals.filter((a) => !a.executable).length;
-      if (recordedCount >= 2 && !fromCache) {
-        const archBtn = document.createElement("button");
-        archBtn.type = "button"; archBtn.className = "btn sm";
-        archBtn.style.marginBottom = "10px";
-        archBtn.textContent = `お知らせ ${recordedCount}件をまとめて整理`;
-        archBtn.addEventListener("click", () => archiveRecordedApprovals(archBtn));
-        apWrap.appendChild(archBtn);
+      const isOpen = !!st.openSections.approvals;
+      apWrap.appendChild(
+        createAccPill(`確認待ち（${approvals.length}件）`, isOpen, "warn", () => {
+          st.openSections.approvals = !st.openSections.approvals;
+          renderFeed(st.feed, fromCache);
+        }, "warn-row")
+      );
+      if (isOpen) {
+        const body = document.createElement("div");
+        body.className = "acc-body";
+        const recordedCount = approvals.filter((a) => !a.executable).length;
+        if (recordedCount >= 2 && !fromCache) {
+          const archBtn = document.createElement("button");
+          archBtn.type = "button"; archBtn.className = "btn sm";
+          archBtn.textContent = `まとめて整理（${recordedCount}件）`;
+          archBtn.addEventListener("click", () => archiveRecordedApprovals(archBtn));
+          body.appendChild(archBtn);
+        }
+        approvals.forEach((ap) => {
+          const itemOpen = !!st.openApprovalIds[ap.id];
+          const label = ap.watch_title || ap.title || "確認";
+          body.appendChild(
+            createAccPill(label, itemOpen, ap.executable ? "ok" : "warn", () => {
+              st.openApprovalIds[ap.id] = !st.openApprovalIds[ap.id];
+              renderFeed(st.feed, fromCache);
+            })
+          );
+          if (itemOpen) {
+            const card = document.createElement("div");
+            card.className = "card warn";
+            const sum = document.createElement("p");
+            sum.className = "muted";
+            sum.textContent = ap.watch_summary || (ap.summary || "").slice(0, 80);
+            const row = document.createElement("div");
+            row.className = "btn-row";
+            const okBtn = document.createElement("button");
+            okBtn.type = "button"; okBtn.className = "btn green sm";
+            okBtn.textContent = ap.executable ? "承認実行" : "確認済";
+            okBtn.addEventListener("click", () => decideApproval(ap.id, "approve", okBtn));
+            const skipBtn = document.createElement("button");
+            skipBtn.type = "button"; skipBtn.className = "btn sm";
+            skipBtn.textContent = "見送る";
+            skipBtn.addEventListener("click", () => decideApproval(ap.id, "skip", skipBtn));
+            row.append(okBtn, skipBtn);
+            card.append(sum, row);
+            body.appendChild(card);
+          }
+        });
+        apWrap.appendChild(body);
       }
     }
 
-    // 2. 指示とできた内容
+    // 2. AIの作業（1行ピル・タップで文字確認モーダル）
     const jWrap = $("jobs-wrap");
     jWrap.innerHTML = "";
     const jobs = data.jobs || [];
-    const jHead = document.createElement("div");
-    jHead.className = "sec-row";
-    jHead.innerHTML = `<span>指示とできた内容（${jobs.length}）</span>`;
-    jWrap.appendChild(jHead);
-
     if (jobs.length === 0) {
-      const empty = document.createElement("div");
-      empty.className = "card";
-      empty.innerHTML = `<div class="card-title">まだ指示はありません</div><div class="next-txt">上の「お願い」から声やボタンで指示を出せます</div>`;
-      jWrap.appendChild(empty);
+      const emptyBtn = document.createElement("button");
+      emptyBtn.type = "button"; emptyBtn.className = "acc-btn";
+      emptyBtn.innerHTML = `<span class="acc-left"><span class="acc-lbl">AIの作業（まだなし）</span></span><span class="acc-tag">お願いへ</span>`;
+      emptyBtn.addEventListener("click", () => setPane(0));
+      jWrap.appendChild(emptyBtn);
     } else {
-      jobs.slice(0, 6).forEach((job, idx) => {
-        if (idx === 0 && !st.selectedJob) {
-          st.selectedJob = job; st.laneId = job.lane_id || st.laneId; updateActiveTargetCard();
-        }
-        const card = document.createElement("article");
-        const stCls = job.status === "failed" || job.audit_status === "error"
-          ? "err" : (job.audit_status === "warn" || job.status === "queued" || job.status === "running" ? "warn" : "ok");
-        card.className = `card ${stCls}`;
-
-        const badge = document.createElement("span");
-        badge.className = `badge ${stCls}`;
-        badge.textContent = `${job.lane_name || "司令室"}・${job.audit_badge || job.status}`;
-        const title = document.createElement("div");
-        title.className = "card-title";
-        title.textContent = job.headline || job.prompt || "作業";
-
-        const ul = document.createElement("ul");
-        ul.className = "sum-list";
-        (job.summary_lines || []).slice(0, 3).forEach((line) => {
-          const li = document.createElement("li"); li.textContent = line; ul.appendChild(li);
+      const firstJob = jobs[0];
+      if (!st.selectedJob) {
+        st.selectedJob = firstJob; st.laneId = firstJob.lane_id || st.laneId; updateActiveTargetCard();
+      }
+      const jOpen = !!st.openSections.jobs;
+      jWrap.appendChild(
+        createAccPill(`AIの作業（${jobs.length}件）`, jOpen, running ? "busy" : "ok", () => {
+          st.openSections.jobs = !st.openSections.jobs;
+          renderFeed(st.feed, fromCache);
+        })
+      );
+      if (jOpen) {
+        const body = document.createElement("div");
+        body.className = "acc-body";
+        jobs.slice(0, 8).forEach((job) => {
+          const dc = job.status === "failed" || job.audit_status === "error"
+            ? "err" : (job.status === "queued" || job.status === "running" ? "busy" : (job.audit_status === "warn" ? "warn" : "ok"));
+          const b = document.createElement("button");
+          b.type = "button"; b.className = "acc-btn";
+          b.innerHTML = `<span class="acc-left"><span class="dot ${dc}"></span><span class="acc-lbl"></span></span><span class="acc-tag">開く</span>`;
+          b.querySelector(".acc-lbl").textContent = job.headline || job.prompt || "作業";
+          b.addEventListener("click", () => openJobDetail(job.id));
+          body.appendChild(b);
         });
-        const qual = document.createElement("div"); qual.className = "qual-txt"; qual.textContent = job.quality_note || "";
-        const next = document.createElement("div"); next.className = "next-txt"; next.textContent = job.next_hint || "";
-
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = job.status === "running" || job.status === "queued" ? "btn gold sm" : "btn cyan sm";
-        btn.textContent = job.status === "running" || job.status === "queued" ? "進行中・中身を見る" : "文字で詳しく確認・続ける";
-        btn.addEventListener("click", () => openJobDetail(job.id));
-
-        card.append(badge, title, ul, qual, next, btn);
-        jWrap.appendChild(card);
-      });
+        jWrap.appendChild(body);
+      }
     }
 
-    // 3. 11領域の最新状況
+    // 3. 各案件（11件・既定閉・開くと1行ピル群）
     const lWrap = $("lanes-wrap");
     lWrap.innerHTML = "";
     const lanes = data.lanes || [];
     if (lanes.length > 0) {
-      const lHead = document.createElement("div");
-      lHead.className = "sec-row";
-      lHead.innerHTML = `<span>各領域のいま（${lanes.length}）</span>`;
-      lWrap.appendChild(lHead);
-
-      lanes.forEach((lane) => {
-        const card = document.createElement("article");
-        card.className = "card";
-        const badge = document.createElement("span");
-        badge.className = "badge info";
-        badge.textContent = lane.name || "領域";
-        const title = document.createElement("div");
-        title.className = "card-title";
-        title.textContent = lane.headline || "";
-        const ul = document.createElement("ul");
-        ul.className = "sum-list";
-        (lane.summary_lines || []).slice(0, 3).forEach((t) => {
-          const li = document.createElement("li"); li.textContent = t; ul.appendChild(li);
+      const lOpen = !!st.openSections.lanes;
+      lWrap.appendChild(
+        createAccPill(`各案件（${lanes.length}件）`, lOpen, "", () => {
+          st.openSections.lanes = !st.openSections.lanes;
+          renderFeed(st.feed, fromCache);
+        })
+      );
+      if (lOpen) {
+        const body = document.createElement("div");
+        body.className = "acc-body";
+        lanes.forEach((lane) => {
+          const b = document.createElement("button");
+          b.type = "button"; b.className = "acc-btn";
+          b.innerHTML = `<span class="acc-left"><span class="dot ok"></span><span class="acc-lbl"></span></span><span class="acc-tag">開く</span>`;
+          b.querySelector(".acc-lbl").textContent = lane.name || "案件";
+          b.addEventListener("click", () => openLaneDetail(lane));
+          body.appendChild(b);
         });
-        const next = document.createElement("div");
-        next.className = "next-txt";
-        next.textContent = `次：${lane.next_action || "確認"}`;
-        const openBtn = document.createElement("button");
-        openBtn.type = "button"; openBtn.className = "btn sm";
-        openBtn.textContent = "文字で確認・指示する";
-        openBtn.addEventListener("click", () => openLaneDetail(lane));
-        card.append(badge, title, ul, next, openBtn);
-        lWrap.appendChild(card);
-      });
+        lWrap.appendChild(body);
+      }
     }
 
     scheduleNextPoll(running);
@@ -834,7 +839,7 @@ details summary {
       const data = await apiFetch("/api/watch/feed");
       renderFeed(data, false);
     } catch (e) {
-      $("live-dot").className = "live-dot off";
+      $("live-dot").className = "dot off";
       try {
         const cached = localStorage.getItem(CACHE_KEY);
         if (cached && !st.feed) {
@@ -842,7 +847,7 @@ details summary {
           return;
         }
       } catch (_) {}
-      $("pc-mini-status").textContent = `再接続待ち（${e.message}）`;
+      $("pc-mini-status").textContent = "再接続待ち";
       if (!silent) showToast(e.message, true);
       scheduleNextPoll(false);
     }
@@ -879,31 +884,41 @@ details summary {
       st.laneId = job.lane_id || st.laneId;
       renderLaneChips(); updateActiveTargetCard();
 
-      $("detail-badge").textContent = `${job.lane_name || "司令室"}・${job.audit_badge || job.status}`;
       $("detail-title").textContent = job.headline || job.prompt;
-      $("detail-qual").textContent = job.quality_note || "";
-      $("detail-full").textContent = job.deliverable_text || (job.summary_lines || []).join("\n") || "現在作成中です…";
+      $("detail-full").textContent = job.deliverable_text || (job.summary_lines || []).join("\n") || "作成中です…";
 
       const tWrap = $("detail-thread-wrap");
       tWrap.innerHTML = "";
       const thread = res.thread || [];
       if (thread.length > 1) {
-        const thLabel = document.createElement("div");
-        thLabel.className = "sec-row";
-        thLabel.innerHTML = `<span>これまでのやりとり（${thread.length}回）</span>`;
-        tWrap.appendChild(thLabel);
-        thread.forEach((turn, idx) => {
-          const box = document.createElement("div");
-          box.className = "thread-box";
-          const q = document.createElement("div");
-          q.className = "thread-q";
-          q.textContent = `${idx + 1}. 指示：${turn.prompt}`;
-          const a = document.createElement("div");
-          a.className = "thread-a";
-          a.textContent = turn.headline || (turn.summary_lines || []).join(" / ");
-          box.append(q, a);
-          tWrap.appendChild(box);
-        });
+        st.openSections.thread = false;
+        const renderThread = () => {
+          tWrap.innerHTML = "";
+          tWrap.appendChild(
+            createAccPill(`過去のやりとり（${thread.length}回）`, st.openSections.thread, "", () => {
+              st.openSections.thread = !st.openSections.thread;
+              renderThread();
+            })
+          );
+          if (st.openSections.thread) {
+            const boxWrap = document.createElement("div");
+            boxWrap.className = "acc-body";
+            thread.forEach((turn, idx) => {
+              const box = document.createElement("div");
+              box.className = "thread-box";
+              const q = document.createElement("div");
+              q.className = "thread-q";
+              q.textContent = `${idx + 1}. ${turn.prompt}`;
+              const a = document.createElement("div");
+              a.className = "thread-a";
+              a.textContent = turn.headline || (turn.summary_lines || []).join(" / ");
+              box.append(q, a);
+              boxWrap.appendChild(box);
+            });
+            tWrap.appendChild(boxWrap);
+          }
+        };
+        renderThread();
       }
 
       const isBusy = job.status === "queued" || job.status === "running";
@@ -920,9 +935,7 @@ details summary {
     st.laneId = LANE_LIST.some((x) => x.id === lane.lane_id) ? lane.lane_id : "brain";
     renderLaneChips(); updateActiveTargetCard();
 
-    $("detail-badge").textContent = lane.name || "領域";
-    $("detail-title").textContent = lane.headline || lane.name;
-    $("detail-qual").textContent = `次の一手：${lane.next_action || ""}`;
+    $("detail-title").textContent = lane.name || "案件";
     $("detail-full").textContent = lane.full_text || (lane.summary_lines || []).join("\n");
     $("detail-thread-wrap").innerHTML = "";
     $("btn-detail-continue").hidden = false;
@@ -933,10 +946,10 @@ details summary {
 
   function openConfirmOverlay(promptText, conversationId = "") {
     const txt = (promptText || "").trim();
-    if (!txt) { showToast("指示内容を入力してください", true); return; }
+    if (!txt) { showToast("内容を入力してください", true); return; }
     const ln = LANE_LIST.find((x) => x.id === st.laneId) || LANE_LIST[0];
     st.pendingConfirm = { laneId: st.laneId, conversationId };
-    $("confirm-lane-badge").textContent = conversationId ? `続きから指示（${ln.label}）` : `新規お願い（${ln.label}）`;
+    $("confirm-lane-badge").textContent = conversationId ? `続き（${ln.label}）` : `対象：${ln.label}`;
     $("confirm-text").value = txt;
     $("confirm-modal").hidden = false;
   }
@@ -958,8 +971,9 @@ details summary {
       stopSpeaking();
       $("new-prompt-input").value = ""; $("fix-prompt-input").value = "";
       if (res.full_job) st.selectedJob = res.full_job;
+      st.openSections.jobs = true;
       setPane(1);
-      showToast("AIが作業を始めました");
+      showToast("開始しました");
       await refreshFeed(true);
     } catch (e) { showToast(e.message, true); }
     finally { $("btn-confirm-send").disabled = false; }
@@ -968,8 +982,15 @@ details summary {
   function startVoiceInput(targetInputEl) {
     const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!Rec) {
+      if (targetInputEl === $("new-prompt-input")) {
+        st.openSections.textInput = true;
+        setAccState($("acc-text-input"), $("body-text-input"), true);
+      } else {
+        st.openSections.moreCont = true;
+        setAccState($("acc-more-cont"), $("body-more-cont"), true);
+      }
       targetInputEl.focus();
-      showToast("入力欄のマイクボタンで音声入力できます");
+      showToast("入力欄のマイクで話せます");
       return;
     }
     try {
@@ -986,34 +1007,10 @@ details summary {
       };
       rec.onerror = () => {
         targetInputEl.focus();
-        showToast("声を取れませんでした。キーボード入力も使えます", true);
+        showToast("文字入力も使えます", true);
       };
       rec.start();
     } catch (_) { targetInputEl.focus(); }
-  }
-
-  function bindSwipeAndBezel() {
-    let sx = 0, sy = 0;
-    const pager = $("pager");
-    pager.addEventListener("touchstart", (e) => {
-      if (!e.touches || !e.touches[0]) return;
-      sx = e.touches[0].clientX; sy = e.touches[0].clientY;
-    }, { passive: true });
-    pager.addEventListener("touchend", (e) => {
-      if (!e.changedTouches || !e.changedTouches[0]) return;
-      const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
-      if (Math.abs(dx) > 54 && Math.abs(dx) > Math.abs(dy) * 1.4) {
-        setPane(dx < 0 ? st.pane + 1 : st.pane - 1);
-      }
-    }, { passive: true });
-
-    // Watch rotating bezel support (rotarydetent / wheel)
-    document.addEventListener("rotarydetent", (ev) => {
-      const dir = ev && ev.detail && ev.detail.direction === "CW" ? 1 : -1;
-      const openModal = !$("detail-modal").hidden ? $("detail-scroll") : null;
-      const target = openModal || [$("pane-new"), $("pane-feed"), $("pane-continue")][st.pane];
-      if (target) target.scrollBy({ top: dir * 90, behavior: "smooth" });
-    });
   }
 
   function bindEvents() {
@@ -1021,6 +1018,22 @@ details summary {
     $("tab-1").addEventListener("click", () => setPane(1));
     $("tab-2").addEventListener("click", () => setPane(2));
     $("btn-refresh").addEventListener("click", () => { haptic(14); refreshFeed(false); });
+
+    // Accordion binds
+    const accPairs = [
+      ["lanePicker", "acc-lane-picker", "body-lane-picker"],
+      ["textInput", "acc-text-input", "body-text-input"],
+      ["presets", "acc-presets", "body-presets"],
+      ["moreCont", "acc-more-cont", "body-more-cont"],
+      ["manualKey", "acc-manual-key", "body-manual-key"]
+    ];
+    accPairs.forEach(([key, bId, bodyId]) => {
+      $(bId).addEventListener("click", () => {
+        st.openSections[key] = !st.openSections[key];
+        setAccState($(bId), $(bodyId), st.openSections[key]);
+        haptic(10);
+      });
+    });
 
     $("btn-voice-new").addEventListener("click", () => startVoiceInput($("new-prompt-input")));
     $("btn-confirm-new").addEventListener("click", () => openConfirmOverlay($("new-prompt-input").value, ""));
@@ -1042,16 +1055,18 @@ details summary {
     });
 
     $("btn-hold-phone").addEventListener("click", async () => {
-      const title = st.selectedJob ? (st.selectedJob.headline || "あとで見る作業") : "いまの作業をあとで確認";
-      const summary = st.selectedJob ? (st.selectedJob.summary_lines || []).join("\n") : "時間ができた時にスマホで確認します。";
+      const title = st.selectedJob ? (st.selectedJob.headline || "あとで見る") : "あとで確認";
+      const summary = st.selectedJob ? (st.selectedJob.summary_lines || []).join("\n") : "後ほどスマホで確認します。";
       try {
         await apiFetch("/api/watch/send-to-phone", { method: "POST", body: { title, summary, url: "" } });
-        showToast("あとで見るようにスマホへ送りました");
+        showToast("スマホへ送りました");
         setPane(1);
       } catch (e) { showToast(e.message, true); }
     });
 
-    $("btn-detail-close").addEventListener("click", () => { stopSpeaking(); $("detail-modal").hidden = true; });
+    const closeDetail = () => { stopSpeaking(); $("detail-modal").hidden = true; };
+    $("btn-detail-close").addEventListener("click", closeDetail);
+    $("btn-detail-close-btm").addEventListener("click", closeDetail);
     $("btn-speak").addEventListener("click", toggleSpeak);
     document.querySelectorAll(".size-btn").forEach((b) => {
       b.addEventListener("click", () => applyReaderSize(b.dataset.sz));
@@ -1063,9 +1078,8 @@ details summary {
         openConfirmOverlay(`「${st.selectedLane.name}」の次の一手（${st.selectedLane.next_action}）について具体案を出して`, "");
       }
     });
-    $("btn-detail-fix").addEventListener("click", () => { stopSpeaking(); $("detail-modal").hidden = true; setPane(2); });
     $("btn-detail-phone").addEventListener("click", async () => {
-      const title = $("detail-title").textContent || "成果の確認";
+      const title = $("detail-title").textContent || "確認";
       const summary = ($("detail-full").textContent || "").slice(0, 350);
       const url = st.selectedLane ? (st.selectedLane.preview_url || "") : "";
       try {
@@ -1077,8 +1091,7 @@ details summary {
       if (!st.selectedJob) return;
       try {
         await apiFetch(`/api/watch/jobs/${encodeURIComponent(st.selectedJob.id)}/cancel`, { method: "POST" });
-        stopSpeaking(); $("detail-modal").hidden = true;
-        showToast("作業を止めました");
+        closeDetail(); showToast("止めました");
         await refreshFeed(true);
       } catch (e) { showToast(e.message, true); }
     });
@@ -1089,7 +1102,7 @@ details summary {
 
     $("btn-pair-save").addEventListener("click", async () => {
       const k = ($("pair-key-input").value || "").trim().toLowerCase();
-      if (!/^[0-9a-f]{64}$/.test(k)) { showToast("64文字の鍵を正しく入力してください", true); return; }
+      if (!/^[0-9a-f]{64}$/.test(k)) { showToast("64文字の鍵を入れてください", true); return; }
       st.masterKey = k;
       try { localStorage.setItem(STORAGE_KEY, k); } catch (_) {}
       const ok = await resolveApiBase();
@@ -1106,17 +1119,32 @@ details summary {
       });
     });
 
-    document.addEventListener("visibilitychange", () => {
-      if (!document.hidden) refreshFeed(true);
+    // Touch swipe & bezel rotation
+    let sx = 0, sy = 0;
+    const pager = $("pager");
+    pager.addEventListener("touchstart", (e) => {
+      if (e.touches && e.touches[0]) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }
+    }, { passive: true });
+    pager.addEventListener("touchend", (e) => {
+      if (!e.changedTouches || !e.changedTouches[0]) return;
+      const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) > 54 && Math.abs(dx) > Math.abs(dy) * 1.4) setPane(dx < 0 ? st.pane + 1 : st.pane - 1);
+    }, { passive: true });
+
+    document.addEventListener("rotarydetent", (ev) => {
+      const dir = ev && ev.detail && ev.detail.direction === "CW" ? 1 : -1;
+      const modal = !$("detail-modal").hidden ? $("detail-scroll") : null;
+      const target = modal || [$("pane-new"), $("pane-feed"), $("pane-continue")][st.pane];
+      if (target) target.scrollBy({ top: dir * 90, behavior: "smooth" });
     });
-    bindSwipeAndBezel();
+
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshFeed(true); });
   }
 
   async function init() {
     if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
     try { applyReaderSize(localStorage.getItem(SIZE_KEY) || "16"); } catch (_) { applyReaderSize("16"); }
-    updateClock();
-    setInterval(updateClock, 15000);
+    updateClock(); setInterval(updateClock, 15000);
     st.masterKey = extractKey();
     renderLaneChips(); updateActiveTargetCard(); bindEvents(); setPane(1, true);
     const ok = await resolveApiBase();
