@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>365日シーズン自動更新｜最先端紹介 × 損回避モデル 設計書</title>
+  <title>365日シーズン自動更新 v2｜全地雷先回り・リンク貼るだけ収益設計書</title>
   <style>
     :root {
       --bg: #FAF8F4;
@@ -200,13 +200,6 @@
       box-shadow: var(--shadow);
     }
 
-    .card-alt {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-    }
-
     .card-kicker {
       display: inline-block;
       font-size: 12px;
@@ -216,25 +209,10 @@
       margin-bottom: 10px;
     }
 
-    .kicker-accent {
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    .kicker-warm {
-      background: var(--warm-soft);
-      color: var(--warm);
-    }
-
-    .kicker-amber {
-      background: var(--amber-soft);
-      color: var(--amber);
-    }
-
-    .kicker-danger {
-      background: var(--danger-soft);
-      color: var(--danger);
-    }
+    .kicker-accent { background: var(--accent-soft); color: var(--accent); }
+    .kicker-warm { background: var(--warm-soft); color: var(--warm); }
+    .kicker-amber { background: var(--amber-soft); color: var(--amber); }
+    .kicker-danger { background: var(--danger-soft); color: var(--danger); }
 
     .card h3 {
       margin: 0 0 8px;
@@ -243,8 +221,7 @@
       font-weight: 700;
     }
 
-    .card p,
-    .card-alt p {
+    .card p {
       margin: 0;
       font-size: 14.5px;
       color: var(--ink-muted);
@@ -281,6 +258,103 @@
       color: var(--ink-muted);
     }
 
+    /* 7 Landmines List */
+    .landmine-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .landmine-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .lm-problem {
+      padding-right: 12px;
+      border-right: 1px dashed var(--border);
+    }
+
+    .lm-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    .lm-badge-bad {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .lm-badge-fix {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .landmine-card h3 {
+      margin: 0 0 6px;
+      font-size: 16.5px;
+      line-height: 1.4;
+      font-weight: 800;
+    }
+
+    .landmine-card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    .lm-solution p strong {
+      color: var(--ink);
+    }
+
+    /* Stage & Role Cards */
+    .stage-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .stage-card.is-highlight {
+      border: 2px solid var(--accent);
+    }
+
+    .meta-list {
+      margin: 4px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 14px;
+    }
+
+    .meta-list li {
+      padding: 10px 12px;
+      background: var(--surface-alt);
+      border-radius: 10px;
+    }
+
+    .meta-list strong {
+      display: block;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin-bottom: 2px;
+    }
+
     /* Comparison Table */
     .table-wrap {
       overflow-x: auto;
@@ -288,7 +362,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
-      margin-top: 16px;
+      margin-top: 18px;
     }
 
     table {
@@ -334,76 +408,6 @@
       color: var(--warm);
       font-size: 12px;
       font-weight: 700;
-    }
-
-    /* Rank cards */
-    .rank-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .rank-card.primary {
-      border-color: var(--accent);
-      border-width: 2px;
-    }
-
-    .rank-header {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .rank-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 44px;
-      height: 28px;
-      padding: 0 10px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 800;
-      color: #FFFFFF;
-    }
-
-    .rank-1 { background: var(--accent); }
-    .rank-2 { background: var(--warm); }
-    .rank-3 { background: var(--amber); }
-
-    .rank-title {
-      margin: 0;
-      font-size: 18px;
-      font-weight: 800;
-      line-height: 1.35;
-    }
-
-    .meta-list {
-      margin: 4px 0 0;
-      padding: 0;
-      list-style: none;
-      display: grid;
-      gap: 8px;
-      font-size: 14px;
-    }
-
-    .meta-list li {
-      padding: 9px 12px;
-      background: var(--surface-alt);
-      border-radius: 10px;
-    }
-
-    .meta-list strong {
-      display: block;
-      font-size: 12.5px;
-      color: var(--ink-muted);
-      margin-bottom: 2px;
     }
 
     /* Filter Bar & Calendar */
@@ -565,6 +569,8 @@
       color: var(--accent);
       font-size: 16px;
       font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     input[type="range"] {
@@ -624,7 +630,7 @@
     }
 
     .kpi-value {
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 800;
       color: var(--ink);
       line-height: 1.3;
@@ -650,33 +656,7 @@
       color: var(--ink-muted);
     }
 
-    /* Safety & Roadmap */
-    .guard-list {
-      display: grid;
-      gap: 12px;
-    }
-
-    .guard-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--danger);
-      border-radius: 12px;
-      padding: 16px 18px;
-      box-shadow: var(--shadow);
-    }
-
-    .guard-item h3 {
-      margin: 0 0 4px;
-      font-size: 16px;
-      font-weight: 800;
-    }
-
-    .guard-item p {
-      margin: 0;
-      font-size: 14px;
-      color: var(--ink-muted);
-    }
-
+    /* Roadmap & Gate */
     .roadmap-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -684,6 +664,10 @@
       border-radius: var(--radius);
       padding: 20px;
       box-shadow: var(--shadow);
+    }
+
+    .roadmap-card.is-gate {
+      border-top-color: var(--danger);
     }
 
     .roadmap-card h3 {
@@ -725,6 +709,17 @@
 
     /* Responsive */
     @media (max-width: 860px) {
+      .landmine-card {
+        grid-template-columns: 1fr;
+      }
+
+      .lm-problem {
+        padding-right: 0;
+        padding-bottom: 12px;
+        border-right: none;
+        border-bottom: 1px dashed var(--border);
+      }
+
       .grid-3,
       .grid-4,
       .cal-grid,
@@ -751,9 +746,9 @@
       }
 
       .card,
-      .card-alt,
-      .rank-card,
-      .sim-box {
+      .stage-card,
+      .sim-box,
+      .landmine-card {
         padding: 16px;
       }
     }
@@ -764,191 +759,235 @@
   <nav class="top-nav" aria-label="ページ内目次">
     <div class="top-nav-inner">
       <a class="nav-pill" href="#top-summary">結論</a>
-      <a class="nav-pill" href="#why-fastest">なぜ最速か</a>
-      <a class="nav-pill" href="#top-models">最強3モデル</a>
-      <a class="nav-pill" href="#calendar">12ヶ月カレンダー</a>
-      <a class="nav-pill" href="#auto-rebuild">自動作り替え</a>
-      <a class="nav-pill" href="#simulator">収益試算</a>
-      <a class="nav-pill" href="#safety-roadmap">法務と開始順</a>
+      <a class="nav-pill" href="#landmines">先読み7大敗因</a>
+      <a class="nav-pill" href="#two-stage">2段階導線</a>
+      <a class="nav-pill" href="#calendar">12ヶ月実在案件</a>
+      <a class="nav-pill" href="#ops-safety">自動更新と規約</a>
+      <a class="nav-pill" href="#simulator">現実試算</a>
+      <a class="nav-pill" href="#roadmap-30d">30日検証順</a>
     </div>
   </nav>
 
   <main class="wrap">
     <header class="hero" id="top-summary">
       <div class="eyebrow-row">
-        <span class="eyebrow">収益設計ブループリント｜2026年12月改訂</span>
+        <span class="eyebrow">実戦ブループリント v2｜2026年12月全面改訂</span>
         <button type="button" class="copy-btn" id="copySummaryBtn">計画の要点をコピー</button>
       </div>
 
       <h1>
-        <span class="h1-line">365日シーズン自動更新</span>
-        <span class="h1-line">最先端紹介 × 損回避モデル</span>
+        <span class="h1-line">全地雷を先回りして潰した</span>
+        <span class="h1-line">リンク1本×季節自動収益設計</span>
       </h1>
 
       <p class="hero-lead">
-        YouTubeの広告収益条件（登録1,000人・4,000時間）を3〜9ヶ月待つのではなく、
-        <strong>初月から「損したくない」「調べるのが面倒」な人が3タップで決められる導線</strong>を先に作ります。
-        さらに<strong>季節の悩み枠 × 毎年の最新AI・最新道具</strong>を年1回自動で入れ替え、ネタ切れなし・高継続率で積み上げる全体設計です。
+        前回の設計で見落としていた<strong>「あとで検索されて報酬0円になる罠」「ショート動画はURLが押せない仕様」「DM直貼りの規約違反」「自作ページの手間」「実物なしAIレビューの禁止ルール」</strong>を先にすべて潰した改訂版です。
+        診断ページの自作は完全廃止し、<strong>5分で作れる1枚の無料リンクまとめに公式リンクを貼るだけ</strong>で、毎年季節に合わせて作り替えながら初月から回収する設計へ組み直しました。
       </p>
 
       <div class="grid-3">
         <article class="card">
-          <span class="card-kicker kicker-accent">最速で利益が出る形</span>
-          <h3>広告待ち0日・初月から回収</h3>
-          <p>動画は「知らないと起きる損」の気づきに絞り、3問無料診断と継続型の便利ツール紹介へ直結。再生数10万でも成約を作れます。</p>
+          <span class="card-kicker kicker-accent">自作ゼロ・1枚まとめだけ</span>
+          <h3>既存の公式リンクを貼るだけ</h3>
+          <p>専用の診断サイトや記事は不要。無料のまとめページを1枚だけ作り、季節ごとに公式の割引・無料査定リンクを差し替えます。</p>
         </article>
         <article class="card">
-          <span class="card-kicker kicker-warm">ネタが永遠に尽きない仕組み</span>
-          <h3>悩みの枠は固定・中身だけ毎年最新化</h3>
-          <p>3月の花粉や新生活、7月の電気代、12月の年末作業は毎年同じ。使う道具・価格・新機能だけをAIが毎年自動で差し替えます。</p>
+          <span class="card-kicker kicker-warm">検索素通りゼロの出口設計</span>
+          <h3>リンク経由が得な案件だけ選ぶ</h3>
+          <p>PCツール紹介は再生稼ぎに回し、収益の出口は「リンク限定の初回割」や「スマホ30秒無料査定」だけにして検索漏れを止めます。</p>
         </article>
         <article class="card">
-          <span class="card-kicker kicker-amber">本業・科学動画との相乗</span>
-          <h3>3つの役割を分けて安全に連動</h3>
-          <p>紹介テスト媒体で最速マネタイズを回しつつ、本業「Mrボディハック」と「WORLD ANATOMY」は季節テーマだけを同期して安全に伸ばします。</p>
+          <span class="card-kicker kicker-amber">実物不要で毎年自動更新</span>
+          <h3>無形代行＋2段階ショップ解放</h3>
+          <p>前半はエアコン掃除・宅配買取・宅食など実物不要サービスだけで安全に稼ぎ、1,000人到達後は画面内ワンタップ購入へ繋ぎます。</p>
         </article>
       </div>
     </header>
 
-    <!-- Chapter 1 -->
-    <section id="why-fastest">
+    <!-- Chapter 1: Pre-Mortem 7 Landmines -->
+    <section id="landmines">
       <div class="sec-head">
-        <span class="sec-tag">第1章｜仕組みの核心</span>
-        <h2>なぜ「心配性 × 面倒くさがり × 季節×最先端」が最速で利益になるのか</h2>
-        <p class="sec-sub">伸ばすことだけを目的にせず、最初から「見たら損を防ぎたくてすぐ試す設計」を組み込みます。</p>
+        <span class="sec-tag">第1章｜展開前の失敗先読み</span>
+        <h2>途中で二度手間になる「7大敗因」と先回り対策</h2>
+        <p class="sec-sub">実際に手を動かしたあとに「規約で貼れない」「クリックされない」と詰まるポイントを着工前にすべて塞ぎます。</p>
+      </div>
+
+      <div class="landmine-grid">
+        <article class="landmine-card">
+          <div class="lm-problem">
+            <span class="lm-badge lm-badge-bad">敗因 1｜検索されて報酬ゼロ</span>
+            <h3>AIツールをスマホで紹介しても踏まれない</h3>
+            <p>海外やPC前提のツールは、スマホ視聴者がその場で登録せず「あとで検索しよう」と閉じてしまい、紹介報酬がほぼ入りません。</p>
+          </div>
+          <div class="lm-solution">
+            <span class="lm-badge lm-badge-fix">先回り対策｜役割を完全に分離</span>
+            <h3>最先端話題は集客役・お金はスマホ完結型へ</h3>
+            <p><strong>AI・最新家電ネタは「フォロー増・再生稼ぎ」</strong>に割り切り、リンク先の出口は<strong>「通常検索だと割引が消えるリンク限定サービス」「スマホ30秒の無料宅配査定」</strong>だけに限定します。</p>
+          </div>
+        </article>
+
+        <article class="landmine-card">
+          <div class="lm-problem">
+            <span class="lm-badge lm-badge-bad">敗因 2｜リンクがそもそも押せない</span>
+            <h3>YouTubeショートの概要欄・コメント欄はリンク無効</h3>
+            <p>現在のYouTubeショートは、説明欄やコメント欄にURLを貼っても青くならず、指で押して飛ぶことができません。</p>
+          </div>
+          <div class="lm-solution">
+            <span class="lm-badge lm-badge-fix">先回り対策｜関連動画ブリッジ</span>
+            <h3>ショート画面内の「関連動画」→ 横動画1行目</h3>
+            <p>YouTubeではショート編集画面で<strong>30〜60秒の簡単な比較横動画を「関連動画」に紐づけ</strong>、横動画の概要欄1行目とチャンネルのプロフィール欄の両方からリンクまとめへ誘導します。</p>
+          </div>
+        </article>
+
+        <article class="landmine-card">
+          <div class="lm-problem">
+            <span class="lm-badge lm-badge-bad">敗因 3｜DM自動返信でアカウント凍結</span>
+            <h3>「コメントしたらDMで送る」はASP規約違反</h3>
+            <p>楽天・Amazon・多くのASPはDMやLINEなど非公開の場所へアフィリエイトURLを直接送る行為を禁止しており、報酬没収の対象になります。</p>
+          </div>
+          <div class="lm-solution">
+            <span class="lm-badge lm-badge-fix">先回り対策｜公開導線のみ使う</span>
+            <h3>ストーリーズのリンク枠とプロフ1枚まとめ</h3>
+            <p>DMで直接紹介URLは絶対に送らず、Instagramでは<strong>ストーリーズの公式リンク機能</strong>と<strong>プロフィールの無料まとめページ</strong>だけで誘導します。</p>
+          </div>
+        </article>
+
+        <article class="landmine-card">
+          <div class="lm-problem">
+            <span class="lm-badge lm-badge-bad">敗因 4｜AI動画の商品紹介がBAN対象</span>
+            <h3>実物なしで「使った風」のAI動画は規約NG</h3>
+            <p>TikTok等では手元に商品がないままAIで作った紹介や、実物と形が違う映像・AIGC表示漏れが「誤解を招く非オリジナル動画」として停止対象になります。</p>
+          </div>
+          <div class="lm-solution">
+            <span class="lm-badge lm-badge-fix">先回り対策｜無形サービス×公式比較</span>
+            <h3>前半は実物不要の代行・査定＋データ比較</h3>
+            <p>エアコン掃除・宅配クリーニング・冷凍宅食・宅配買取の無料査定など、<strong>商品在庫や嘘レビュー不要の無形サービス</strong>をデータと暮らし手順で解説します（AI使用時は必ずAIGCラベルON）。</p>
+          </div>
+        </article>
+
+        <article class="landmine-card">
+          <div class="lm-problem">
+            <span class="lm-badge lm-badge-bad">敗因 5｜ショップ機能は最初から使えない</span>
+            <h3>画面内ショッピングボタンにはフォロワー条件がある</h3>
+            <p>TikTok Shopはフォロワー1,000人以上（＋本人確認）、YouTubeショッピングは登録500人＋条件クリアまで動画内ボタンを付けられません。</p>
+          </div>
+          <div class="lm-solution">
+            <span class="lm-badge lm-badge-fix">先回り対策｜2段階ロケット設計</span>
+            <h3>0人から公開リンクで稼ぎつつ1,000人を狙う</h3>
+            <p><strong>第1段階（初月〜）</strong>はIGストーリーズ＋YT関連動画で即収益化しながら、同じ縦動画をTikTokへ同時投稿。<strong>1,000人超え（第2段階）</strong>で動画内ワンタップ購入（報酬目安5〜20%）を解放します。</p>
+          </div>
+        </article>
+
+        <article class="landmine-card">
+          <div class="lm-problem">
+            <span class="lm-badge lm-badge-bad">敗因 6｜過去の動画のリンクが死ぬ</span>
+            <h3>動画ごとにASP直URLを貼ると終了時に全滅</h3>
+            <p>広告案件が終了したり報酬が下がったりした時、過去100本の動画リンクを手動で全部差し替えるのは現実的ではありません。</p>
+          </div>
+          <div class="lm-solution">
+            <span class="lm-badge lm-badge-fix">先回り対策｜1リンク差し替え構造</span>
+            <h3>すべての出口を「1つの無料まとめURL」に集約</h3>
+            <p>動画の誘導先を<strong>無料の1枚まとめ（lit.link等）</strong>1つに固定。季節が変わったり案件が終了しても、まとめページの1行を書き換えるだけで過去動画すべてが生き返ります。</p>
+          </div>
+        </article>
+
+        <article class="landmine-card">
+          <div class="lm-problem">
+            <span class="lm-badge lm-badge-bad">敗因 7｜0投稿だとASP審査に通らない</span>
+            <h3>中身が空のSNSは高単価案件に落ちる</h3>
+            <p>アカウントを作った初日に季節の優良案件へ申し込んでも、投稿実績ゼロだと提携審査で見送られるケースが多発します。</p>
+          </div>
+          <div class="lm-solution">
+            <span class="lm-badge lm-badge-fix">先回り対策｜即時提携で先に5本出す</span>
+            <h3>1週目は即時OK案件＋実績5本作りに集中</h3>
+            <p>最初の7日間は「審査なしの即時提携案件」と集客ネタでまず5〜7本投稿してアカウントの形を整えてから、2週目に季節の高単価案件へ一括申請します。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Chapter 2: Role A/B & 2-Phase Funnel -->
+    <section id="two-stage">
+      <div class="sec-head">
+        <span class="sec-tag">第2章｜役割分担と2段階解放</span>
+        <h2>「最先端ネタ（集客）」×「リンク1本の出口（収益）」2段階導線</h2>
+        <p class="sec-sub">AIの面白さで再生を集め、面倒くさがり層が検索せずそのまま申し込める出口へ流します。</p>
       </div>
 
       <div class="grid-2">
-        <article class="card">
-          <span class="card-kicker kicker-warm">心理スイッチ 1｜心配性・損回避</span>
-          <h3>「得する話」より「毎年○万円の損を止める話」が動く</h3>
-          <p>人は「5万円稼げる」よりも「設定を放置すると毎年3万円余分に払う」の方が2倍以上強く反応し、保存・クリックへ直結します。季節の切り替わり（契約更新・電気代・確定作業・乾燥トラブル）は誰もが当事者になるため、再生数に対する行動率が高く保てます。</p>
+        <article class="stage-card">
+          <span class="card-kicker kicker-amber">集客エンジン｜役割 A</span>
+          <h3>最新AI・季節の損回避トピック（毎回新作が出る）</h3>
+          <p>動画自体は「知らないと時間や電気代を毎年損する落とし穴」「今年登場した時短の考え方」に徹し、広い層へ届けて保存数・フォロワーを伸ばします。</p>
+          <ul class="meta-list">
+            <li>
+              <strong>なぜ最先端を混ぜるか</strong>
+              「今年の最新ルール・今年の省エネ基準・今年の新機能」は毎年新しくなるため、季節と掛け合わせればネタが二度と枯れません。
+            </li>
+            <li>
+              <strong>既存チャンネルとの相乗</strong>
+              同じ季節テーマで「Mrボディハック（朝のこわばり10秒ケア）」と「WORLD ANATOMY（寒さと神経の科学）」も連動させます（※収益テスト媒体とはアカウント完全分離）。
+            </li>
+          </ul>
         </article>
-        <article class="card">
-          <span class="card-kicker kicker-accent">心理スイッチ 2｜面倒くさがり救済</span>
-          <h3>比較表を読ませず「3問タップで1択」を出す</h3>
-          <p>面倒くさがりな人ほど、正しい情報を見ても「どれを選べばいいか調べる」瞬間に離脱します。だからこそ解説リンク先に長い比較記事を置かず、<strong>「用途・手間の上限・予算」の3問に答えるだけで今の1番合う解決策だけが出る診断</strong>を置くと迷いが消えます。</p>
+
+        <article class="stage-card is-highlight">
+          <span class="card-kicker kicker-accent">収益出口｜役割 B（自作ゼロ・貼るだけ）</span>
+          <h3>スマホ30秒完了 × リンク限定特典サービス</h3>
+          <p>視聴者がGoogleで検索し直すと損をするか手間が増える案件だけを、1枚の無料リンクまとめの上段に2〜3個並べて置きます。</p>
+          <ul class="meta-list">
+            <li>
+              <strong>フェーズ1（0〜1,000人・初月から）</strong>
+              Instagramストーリーズ・YouTube関連動画・プロフィールまとめ経由で、公式の「初回割（宅食/掃除）」や「箱詰め宅配買取の無料査定」へ直結。
+            </li>
+            <li>
+              <strong>フェーズ2（1,000人達成後）</strong>
+              TikTok Shop（手数料率5〜20%目安・実物手配できる愛用品のみ）やYouTubeショッピングの画面内ワンタップ購入を解放し、検索漏れを物理的にゼロ化。
+            </li>
+          </ul>
         </article>
       </div>
 
-      <div class="table-wrap" role="region" aria-label="従来型と本モデルの比較表">
+      <div class="table-wrap" role="region" aria-label="媒体ごとの正しいリンク導線表">
         <table>
           <thead>
             <tr>
-              <th>比較項目</th>
-              <th>従来の再生数・広告待ちモデル</th>
-              <th>本モデル（季節固定 × 最先端 × 損回避診断）</th>
+              <th>プラットフォーム</th>
+              <th>フェーズ1（初月〜1,000人未満）の正規ルート</th>
+              <th>フェーズ2（条件達成後）の追加ルート</th>
+              <th>禁止事項（即アカウント保護）</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>初収益までの期間</strong></td>
-              <td>審査通過まで3〜9ヶ月無収益</td>
-              <td><span class="badge-good">初週〜初月</span> リンク先の診断＆ツール紹介で即開始</td>
+              <td><strong>Instagram リール</strong></td>
+              <td>投稿で「プロフのまとめ1番目」案内 ＋ ストーリーズでリンク枠を貼る</td>
+              <td>同様にまとめ導線とストーリーズを継続（タイアップ表記徹底）</td>
+              <td><span class="badge-warn">厳禁</span> DMやコメント欄へASP URLを自動送信</td>
             </tr>
             <tr>
-              <td><strong>ネタ切れの起きやすさ</strong></td>
-              <td>毎回ゼロから企画し半年で枯渇</td>
-              <td><span class="badge-good">実質ゼロ</span> 12ヶ月の悩み枠に毎年最新ツールをはめる</td>
+              <td><strong>YouTube ショート</strong></td>
+              <td>画面下「関連動画」で比較横動画(30秒)へ繋ぎ、概要欄1行目にまとめリンク</td>
+              <td><span class="badge-good">公式機能</span> 登録500人等の条件達成後に楽天タグ等を動画内へ直接表示</td>
+              <td><span class="badge-warn">無効</span> ショート概要欄・コメントへのURL直貼り</td>
             </tr>
             <tr>
-              <td><strong>収益の安定性</strong></td>
-              <td>再生単価の上下に振り回される</td>
-              <td><span class="badge-good">ストック型</span> 継続紹介報酬＋季節ごとの再投稿で底上げ</td>
-            </tr>
-            <tr>
-              <td><strong>必要な制作時間</strong></td>
-              <td>毎日手作業で企画・編集に20時間以上</td>
-              <td><span class="badge-warn">週5時間目安</span> 自動収集と差分更新を週1チェック</td>
+              <td><strong>TikTok</strong></td>
+              <td>縦動画を同時投稿し、1,000人達成とトレンド検索流入の土台を作る</td>
+              <td><span class="badge-good">画面内1タップ</span> 本人確認後にTikTok Shopボタン解禁（検索離脱ゼロ）</td>
+              <td><span class="badge-warn">厳禁</span> 実物なし・他者転載・AIGCラベル未設定</td>
             </tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <!-- Chapter 2 -->
-    <section id="top-models">
-      <div class="sec-head">
-        <span class="sec-tag">第2章｜収益3本柱</span>
-        <h2>迷わず勝てる最強3モデル（本業・科学動画と干渉しない役割分担）</h2>
-        <p class="sec-sub">収益スピード・継続性・本業ブランド保護のすべてを満たす優先順位で並べています。</p>
-      </div>
-
-      <div class="grid-3">
-        <article class="rank-card primary">
-          <div class="rank-header">
-            <span class="rank-badge rank-1">1位</span>
-            <h3 class="rank-title">AI時短・自動化ツール「ほったらかし効率化」紹介</h3>
-          </div>
-          <p>毎月新しいAI機能が出る領域を、専門用語ゼロで「設定3分・やらなくていい作業」として見せる最速の継続収益エンジンです。</p>
-          <ul class="meta-list">
-            <li>
-              <strong>刺さる悩み</strong>
-              「領収書整理や議事録が面倒」「新機能に乗り遅れて時間を損したくない」
-            </li>
-            <li>
-              <strong>収益の形</strong>
-              継続紹介報酬（利用料の30〜45%が毎月入る月額ツール中心・英語圏展開も可）
-            </li>
-            <li>
-              <strong>毎年作り替え方</strong>
-              型は「面倒な手作業 → 最新AIの1ボタン処理」固定で、毎年の最新モデル名だけ差替
-            </li>
-          </ul>
-        </article>
-
-        <article class="rank-card">
-          <div class="rank-header">
-            <span class="rank-badge rank-2">2位</span>
-            <h3 class="rank-title">365日季節別「固定費・暮らし防衛」3問診断</h3>
-          </div>
-          <p>通信・電力・節税準備・引っ越し・防災など、季節ごとに必ず発生する「知らないと大損する出費」の回避ナビです。</p>
-          <ul class="meta-list">
-            <li>
-              <strong>刺さる悩み</strong>
-              「契約見直しは面倒だが、年間数万円の損は絶対に嫌」
-            </li>
-            <li>
-              <strong>収益の形</strong>
-              無料3問診断からの公式比較・申込紹介（1成約あたり 5,000〜25,000円目安）
-            </li>
-            <li>
-              <strong>毎年作り替え方</strong>
-              各月の法改正・新料金・新省エネ基準だけを年1回入れ替えてそのまま再投稿
-            </li>
-          </ul>
-        </article>
-
-        <article class="rank-card">
-          <div class="rank-header">
-            <span class="rank-badge rank-3">3位</span>
-            <h3 class="rank-title">Mrボディハック &amp; WORLD ANATOMY 季節同期</h3>
-          </div>
-          <p>収益テストとはアカウントを分け、同じ季節テーマの「身体の違和感」「科学の不思議」を本業と趣味チャンネルに供給します。</p>
-          <ul class="meta-list">
-            <li>
-              <strong>Mrボディハック（本業）</strong>
-              忘年会後の重だるさ・冬の朝の腰のこわばり → 10秒セルフケア＋無料3D筋膜体験
-            </li>
-            <li>
-              <strong>WORLD ANATOMY（科学）</strong>
-              同じ季節の物理・神経現象（寒さと反応速度・睡眠の脳回路など）で100万再生狙い
-            </li>
-            <li>
-              <strong>守り方</strong>
-              本業では誇大表現・医療語を完全排除し、外部ツールの紹介テストは別アカウントで隔離
-            </li>
-          </ul>
-        </article>
-      </div>
-    </section>
-
-    <!-- Chapter 3 -->
+    <!-- Chapter 3: 12-Month Calendar with REAL existing smartphone-completable offers -->
     <section id="calendar">
       <div class="sec-head">
-        <span class="sec-tag">第3章｜年間自動コンテンツ地図</span>
-        <h2>365日・12ヶ月「悩み固定 × 最先端自動更新」カレンダー</h2>
-        <p class="sec-sub">季節ボタンを押すと該当月だけに絞り込めます。毎年の悩みにその年の最新手段をはめ込む一覧です。</p>
+        <span class="sec-tag">第3章｜実在案件だけの年間カレンダー</span>
+        <h2>365日・12ヶ月「悩み固定 × 公式リンク差し替え」実戦地図</h2>
+        <p class="sec-sub">すべて大手ASPや公式プログラムに実在する「スマホ完結・実物不要・検索されにくい出口」だけで組んでいます。</p>
       </div>
 
       <div class="filter-row">
@@ -968,9 +1007,9 @@
             <span class="month-num">1月</span>
             <span class="season-pill s-winter">冬</span>
           </div>
-          <p class="cal-pain">レシート放置・確定書類の先送りによる期限ギリギリの損</p>
-          <p class="cal-detail"><strong>差替する最先端：</strong>最新AI領収書自動読取・自動仕分けアプリ、正月太り対策の最新活動量計</p>
-          <div class="cal-sync">出口：時短ツール継続紹介 ／ 本業同期：正月明けの腰リセット</div>
+          <p class="cal-pain">正月明けに自炊が回らない悩み ＆ 冬物の押し入れ圧迫</p>
+          <p class="cal-detail"><strong>貼るだけ出口（実在）：</strong>冷凍宅配弁当のリンク限定初回割引 ／ 箱に詰めて送るだけの不用品・家電の無料宅配買取</p>
+          <div class="cal-sync">集客ネタ：新年最新時短家電 ／ 本業同期：正月明け腰リセット</div>
         </article>
 
         <article class="cal-card" data-season="winter">
@@ -978,9 +1017,9 @@
             <span class="month-num">2月</span>
             <span class="season-pill s-winter">冬</span>
           </div>
-          <p class="cal-pain">冬の電気代請求ショックと花粉・乾燥による集中力低下</p>
-          <p class="cal-detail"><strong>差替する最先端：</strong>スマート電力監視プラグ、最新省エネ加湿器・自動空気清浄システム</p>
-          <div class="cal-sync">出口：電力3問診断・家電紹介 ／ WA同期：寒さと神経反応速度</div>
+          <p class="cal-pain">花粉前に布団・コートを洗うのが面倒 ／ 春の引っ越し処分</p>
+          <p class="cal-detail"><strong>貼るだけ出口（実在）：</strong>玄関先で渡すだけの宅配クリーニング ／ 旧スマホ・PCの30秒宅配買取事前査定</p>
+          <div class="cal-sync">集客ネタ：今年の花粉・電気代検証 ／ WA同期：寒さと神経伝達</div>
         </article>
 
         <article class="cal-card" data-season="spring">
@@ -988,9 +1027,9 @@
             <span class="month-num">3月</span>
             <span class="season-pill s-spring">春</span>
           </div>
-          <p class="cal-pain">引っ越し・通信・光回線・保険の更新忘れによる固定費の損</p>
-          <p class="cal-detail"><strong>差替する最先端：</strong>最新eSIM・ネット回線一括チェック、初期費用を抑える自動見積もり導線</p>
-          <div class="cal-sync">出口：固定費見直し3問診断 ／ 本業同期：花粉時期の首・胸まわり解放</div>
+          <p class="cal-pain">引っ越し業者選びとネット回線の手続きが面倒で損する悩み</p>
+          <p class="cal-detail"><strong>貼るだけ出口（実在）：</strong>引っ越し一括見積もり比較 ／ 退去前に箱で出せる書籍・ガジェット宅配買取 ／ 通信契約のWeb特典</p>
+          <div class="cal-sync">集客ネタ：新生活ムダ出費ワースト3 ／ 本業同期：花粉期首肩ケア</div>
         </article>
 
         <article class="cal-card" data-season="spring">
@@ -998,9 +1037,9 @@
             <span class="month-num">4月</span>
             <span class="season-pill s-spring">春</span>
           </div>
-          <p class="cal-pain">新環境の会議・連絡・タスク増で手が回らず残業が増える悩み</p>
-          <p class="cal-detail"><strong>差替する最先端：</strong>最新AI音声文字起こし・自動議事録要約、スケジュール自動整理ツール</p>
-          <div class="cal-sync">出口：AI時短ツール継続紹介 ／ WA同期：緊張と呼吸リズムの科学</div>
+          <p class="cal-pain">新年度で残業や環境変化が増え、平日の家事・食事が破綻</p>
+          <p class="cal-detail"><strong>貼るだけ出口（実在）：</strong>管理栄養士監修などの冷凍宅配弁当初回割 ／ 水回り家事代行サービスの初回お試しプラン</p>
+          <div class="cal-sync">集客ネタ：最新文字起こし＆自動整理 ／ WA同期：緊張と呼吸科学</div>
         </article>
 
         <article class="cal-card" data-season="spring">
@@ -1008,9 +1047,9 @@
             <span class="month-num">5月</span>
             <span class="season-pill s-spring">春</span>
           </div>
-          <p class="cal-pain">連休明けのだるさと、梅雨前に放置すると悪化する湿気・ダニ</p>
-          <p class="cal-detail"><strong>差替する最先端：</strong>最新睡眠トラッカー・寝室環境センサー、自動お掃除・乾燥ケア機器</p>
-          <div class="cal-sync">出口：寝室・時短ギア3問診断 ／ 本業同期：連休明けの座り姿勢リセット</div>
+          <p class="cal-pain">冬コートを店に運ぶのが重くて無理 ＆ 夏前にエアコンが臭い</p>
+          <p class="cal-detail"><strong>貼るだけ出口（実在）：</strong>最大半年以上の長期保管つき宅配クリーニング ／ 夏混雑前のエアコン掃除早割予約</p>
+          <div class="cal-sync">集客ネタ：夏前電気代テスト比較 ／ 本業同期：連休明け姿勢ほぐし</div>
         </article>
 
         <article class="cal-card" data-season="summer">
@@ -1018,9 +1057,9 @@
             <span class="month-num">6月</span>
             <span class="season-pill s-summer">夏</span>
           </div>
-          <p class="cal-pain">ジメジメ寝苦しさと冷房つけ始めの無駄な電気代・カビ臭</p>
-          <p class="cal-detail"><strong>差替する最先端：</strong>最新エアコン自動節電スマートリモコン、衣類乾燥の省エネ機種</p>
-          <div class="cal-sync">出口：節電ギア・電力診断 ／ WA同期：湿気と睡眠深度のメカニズム</div>
+          <p class="cal-pain">冷房つけた瞬間のカビ臭と、湿気・浴室汚れの放置リスク</p>
+          <p class="cal-detail"><strong>貼るだけ出口（実在）：</strong>プロによるエアコン・浴室防カビクリーニング（Web予約特典） ／ 布団丸洗い宅配パック</p>
+          <div class="cal-sync">集客ネタ：最新除湿・節電ワット比較 ／ WA同期：湿気と睡眠深度</div>
         </article>
 
         <article class="cal-card" data-season="summer">
@@ -1028,9 +1067,9 @@
             <span class="month-num">7月</span>
             <span class="season-pill s-summer">夏</span>
           </div>
-          <p class="cal-pain">夏の旅行計画が面倒＆冷房による昼間の急な眠気とだるさ</p>
-          <p class="cal-detail"><strong>差替する最先端：</strong>AIルート自動作成アプリ、最新UV・暑熱対策ウェアラブル冷却グッズ</p>
-          <div class="cal-sync">出口：AI便利アプリ紹介 ／ 本業同期：冷房冷えの足首・ふくらはぎケア</div>
+          <p class="cal-pain">夏のキッチンが暑すぎて料理したくない ＆ 旅行手配が面倒</p>
+          <p class="cal-detail"><strong>貼るだけ出口（実在）：</strong>レンジで完結する冷凍宅配弁当 ／ 帰省・旅行向けレンタカー＆宿泊早期比較予約</p>
+          <div class="cal-sync">集客ネタ：猛暑対策最新ギア一覧 ／ 本業同期：冷房冷え足ケア</div>
         </article>
 
         <article class="cal-card" data-season="summer">
@@ -1038,9 +1077,9 @@
             <span class="month-num">8月</span>
             <span class="season-pill s-summer">夏</span>
           </div>
-          <p class="cal-pain">停電・台風前に「用意していなかった」と後悔する防災の抜け漏れ</p>
-          <p class="cal-detail"><strong>差替する最先端：</strong>最新リン酸鉄ポータブル電源、衛星・オフライン対応の防災通知アプリ</p>
-          <div class="cal-sync">出口：防災3ステップ診断 ／ WA同期：台風・雷の極限物理現象</div>
+          <p class="cal-pain">台風・停電に「何も備えていない」と気づいた瞬間の焦り</p>
+          <p class="cal-detail"><strong>貼るだけ出口（実在）：</strong>ポータブル電源や防災セット公式ストア特典（※実物紹介時・またはお盆後の宅配買取査定）</p>
+          <div class="cal-sync">集客ネタ：台風停電の防災見落とし ／ WA同期：雷・嵐の物理現象</div>
         </article>
 
         <article class="cal-card" data-season="autumn">
@@ -1048,9 +1087,9 @@
             <span class="month-num">9月</span>
             <span class="season-pill s-autumn">秋</span>
           </div>
-          <p class="cal-pain">スマホ・PC買い替え時の下取り損と秋口の気温差による体調の揺らぎ</p>
-          <p class="cal-detail"><strong>差替する最先端：</strong>最新端末比較の損得チェック、クラウド容量の自動圧縮・整理ツール</p>
-          <div class="cal-sync">出口：機種変・データ整理ツール ／ 本業同期：季節の変わり目の肩甲骨ケア</div>
+          <p class="cal-pain">新型スマホ発表時に旧機種を放置して下取り価値が急落する損</p>
+          <p class="cal-detail"><strong>貼るだけ出口（実在）：</strong>データ消去・送料無料のスマホ・PC宅配買取（無料30秒見積） ／ 夏布団の保管クリーニング</p>
+          <div class="cal-sync">集客ネタ：今年の最新スマホ比較 ／ 本業同期：秋口肩甲骨ケア</div>
         </article>
 
         <article class="cal-card" data-season="autumn">
@@ -1058,9 +1097,9 @@
             <span class="month-num">10月</span>
             <span class="season-pill s-autumn">秋</span>
           </div>
-          <p class="cal-pain">年末制度・ポイント改定前の駆け込みで「選ぶのが面倒」な損</p>
-          <p class="cal-detail"><strong>差替する最先端：</strong>上限額ワンタップ試算＆返礼品自動絞り込みツール、最新サブスク棚卸しアプリ</p>
-          <div class="cal-sync">出口：制度・固定費3問診断 ／ WA同期：秋の日照時間と体内時計</div>
+          <p class="cal-pain">冬の暖房をつける前にホコリ・油汚れを落とさないと光熱費増</p>
+          <p class="cal-detail"><strong>貼るだけ出口（実在）：</strong>暖房シーズン前エアコン＋換気扇セット清掃 ／ 衣替え期のブランド・衣類宅配買取</p>
+          <div class="cal-sync">集客ネタ：最新暖房の電気代比較 ／ WA同期：日照と体内時計</div>
         </article>
 
         <article class="cal-card" data-season="autumn">
@@ -1068,9 +1107,9 @@
             <span class="month-num">11月</span>
             <span class="season-pill s-autumn">秋</span>
           </div>
-          <p class="cal-pain">大型セールで「安いと思ったのに失敗買い物」をする罠</p>
-          <p class="cal-detail"><strong>差替する最先端：</strong>最新価格履歴自動チェック拡張、本当に時短になる最新ロボット掃除・時短機</p>
-          <div class="cal-sync">出口：失敗買い回避ツール紹介 ／ 本業同期：冷え込み前の背中ほぐし</div>
+          <p class="cal-pain">大掃除を12月に回して予約が埋まり高値になる失敗パターン</p>
+          <p class="cal-detail"><strong>貼るだけ出口（実在）：</strong>11月早割ハウスクリーニング ／ 冬の大型買い替え前に古い家電を売る宅配買取</p>
+          <div class="cal-sync">集客ネタ：型落ちvs最新家電の損得 ／ 本業同期：寒さ前背中ケア</div>
         </article>
 
         <article class="cal-card" data-season="winter">
@@ -1078,176 +1117,151 @@
             <span class="month-num">12月</span>
             <span class="season-pill s-winter">冬</span>
           </div>
-          <p class="cal-pain">年末調整・大掃除・忘年会の疲れが重なって毎年パンクする</p>
-          <p class="cal-detail"><strong>差替する最先端：</strong>最新写真・メール一括片付けAI、大掃除を半減させる最新クリーナー</p>
-          <div class="cal-sync">出口：AI時短ツール継続紹介 ／ 本業同期：朝のぎっくり予防10秒ケア</div>
+          <p class="cal-pain">師走の片付け・大掃除・食事づくりが全部重なって詰む悩み</p>
+          <p class="cal-detail"><strong>貼るだけ出口（実在）：</strong>年末年始お助け冷凍宅配弁当＆おせち早割 ／ 大掃除ついでに箱詰め完結する宅配買取</p>
+          <div class="cal-sync">集客ネタ：今年のAI時短総決算 ／ 本業同期：朝の腰こわばり予防</div>
         </article>
       </div>
     </section>
 
-    <!-- Chapter 4 -->
-    <section id="auto-rebuild">
+    <!-- Chapter 4: Annual Automation & Strict Rules -->
+    <section id="ops-safety">
       <div class="sec-head">
-        <span class="sec-tag">第4章｜自動化の仕組み</span>
-        <h2>毎年ゼロから考えない「年1回・自動作り替え」4工程パイプライン</h2>
-        <p class="sec-sub">企画と下調べを自動化し、人は「週5時間の最終チェックと品質確認」だけに集中します。</p>
+        <span class="sec-tag">第4章｜毎年自動更新と安全基準</span>
+        <h2>再投稿ペナルティを避けて毎年作り替える4工程</h2>
+        <p class="sec-sub">同じ動画をそのまま再投稿すると「使い回し」と判定されるため、年1回「中身だけ刷新して新規書き出し」します。</p>
       </div>
 
       <div class="grid-4">
         <article class="card">
           <span class="step-num">工程 1｜毎月1日</span>
-          <h3>30日前の先取り検知</h3>
-          <p>翌月の季節ピークに向けて、制度変更・新製品・料金改定を自動収集。昨年の台本で古くなった箇所だけに目印を付けます。</p>
+          <h3>45日先の季節枠を自動点検</h3>
+          <p>カレンダーの来月・再来月枠から「今年の料金・終了した案件・新登場の便利仕組み」だけをAIが自動で拾い出します。</p>
         </article>
         <article class="card">
-          <span class="step-num">工程 2｜AI差分更新</span>
-          <h3>骨格そのまま中身だけ刷新</h3>
-          <p>冒頭2秒の「損回避フック」と最後の「3問診断への流れ」は残し、ツール名・数字・画面手順だけを今年版に書き換えます。</p>
+          <span class="step-num">工程 2｜AI作り替え</span>
+          <h3>冒頭2秒を残し今年版へ再構成</h3>
+          <p>伸びた「損回避フック」の骨格だけ流用し、音声・最新数字・映像カットを新しく生成して重複判定を完全に回避します。</p>
         </article>
         <article class="card">
-          <span class="step-num">工程 3｜週5時間確認</span>
-          <h3>人間が品質と正確性を点検</h3>
-          <p>実在の操作画面・日付の正確さ・言い過ぎ表現の有無を週1回だけ確認。雑な量産を防ぎ、信頼される見せ方を保ちます。</p>
+          <span class="step-num">工程 3｜1リンク更新</span>
+          <h3>まとめページの1番上を入れ替え</h3>
+          <p>動画側のURLはいじらず、無料リンクまとめ（lit.link等）の「今月の1番目」だけを新季節の公式リンクへ差し替えます。</p>
         </article>
         <article class="card">
-          <span class="step-num">工程 4｜毎年進化</span>
-          <h3>勝ち型の保存と再投資</h3>
-          <p>「どの悩みで何％が診断を押したか」を年間台帳に保存。2年目は伸びた上位30％の骨格だけを倍速で再稼働させます。</p>
+          <span class="step-num">工程 4｜週3時間監査</span>
+          <h3>PR表記・AIラベル・誇大ゼロ確認</h3>
+          <p>投稿前の確認事項は「冒頭#PR」「AI生成スイッチON」「DMリンク不使用」「確認日付入り」「医療/投資/断定表現ゼロ」の5点だけです。</p>
         </article>
       </div>
     </section>
 
-    <!-- Chapter 5 -->
+    <!-- Chapter 5: Grounded 2-Phase Revenue Simulator -->
     <section id="simulator">
       <div class="sec-head">
-        <span class="sec-tag">第5章｜現実ベース収支試算</span>
-        <h2>インタラクティブ収益シミュレーター</h2>
-        <p class="sec-sub">広告単価に頼らず、月間ショート再生数・選んだモデル・継続月数から現実的なレンジを試算します。</p>
+        <span class="sec-tag">第5章｜地雷修正後の現実試算</span>
+        <h2>2段階フェーズ別・控えめ収益シミュレーター</h2>
+        <p class="sec-sub">スマホ遷移の現実的な低下（フェーズ1は0.12〜0.25%）を最初から織り込んだ、嘘のない見込みレンジです。</p>
       </div>
 
       <div class="sim-box">
         <div class="sim-controls">
           <div>
             <div class="control-label">
-              <span>収益モデルを選ぶ</span>
+              <span>現在のフェーズ（リンクの押しやすさ）</span>
             </div>
-            <div class="seg-group" id="simModelGroup" role="group" aria-label="収益モデル選択">
-              <button type="button" class="seg-btn" data-model="recurring" aria-pressed="false">1位：AIツール継続型（30〜45%報酬）</button>
-              <button type="button" class="seg-btn" data-model="diagnostic" aria-pressed="false">2位：季節3問診断（単発高単価）</button>
-              <button type="button" class="seg-btn is-active" data-model="hybrid" aria-pressed="true">両方：2階建てハイブリッド（推奨）</button>
+            <div class="seg-group" id="simPhaseGroup" role="group" aria-label="フェーズ選択">
+              <button type="button" class="seg-btn is-active" data-phase="phase1" aria-pressed="true">フェーズ1（0〜1,000人：通常誘導）</button>
+              <button type="button" class="seg-btn" data-phase="phase2" aria-pressed="false">フェーズ2（1,000人後：画面内購入解禁）</button>
             </div>
           </div>
 
           <div>
             <div class="control-label">
-              <span>月間ショート総再生数（目安）</span>
-              <span class="control-val" id="viewsVal">50万回 / 月</span>
+              <span>出口にする実在案件の型</span>
             </div>
-            <input type="range" id="viewsRange" min="10" max="200" step="10" value="50" aria-label="月間ショート総再生数（万回）" />
+            <div class="seg-group" id="simOfferGroup" role="group" aria-label="案件タイプ選択">
+              <button type="button" class="seg-btn" data-offer="service" aria-pressed="false">暮らし代行・宅食（3,500〜6,500円）</button>
+              <button type="button" class="seg-btn" data-offer="buyout" aria-pressed="false">宅配買取査定（1,800〜3,500円）</button>
+              <button type="button" class="seg-btn is-active" data-offer="balanced" aria-pressed="true">両方バランス（季節切替・推奨）</button>
+            </div>
           </div>
 
           <div>
             <div class="control-label">
-              <span>運用経過月数（継続報酬の積み上がりを見る）</span>
+              <span>月間ショート再生数（3媒体計）</span>
+              <span class="control-val" id="viewsVal">30万回 / 月</span>
             </div>
-            <div class="seg-group" id="simMonthGroup" role="group" aria-label="経過月数選択">
-              <button type="button" class="seg-btn" data-months="1" aria-pressed="false">1ヶ月目</button>
-              <button type="button" class="seg-btn" data-months="3" aria-pressed="false">3ヶ月目</button>
-              <button type="button" class="seg-btn is-active" data-months="6" aria-pressed="true">6ヶ月目</button>
-              <button type="button" class="seg-btn" data-months="12" aria-pressed="false">12ヶ月目</button>
-            </div>
+            <input type="range" id="viewsRange" min="10" max="200" step="10" value="30" aria-label="月間ショート総再生数（万回）" />
           </div>
         </div>
 
         <div class="sim-results" aria-live="polite">
           <div class="kpi-card">
-            <div class="kpi-label">想定クリック・診断数</div>
-            <div class="kpi-value" id="kpiLeads">1,250〜2,250件</div>
+            <div class="kpi-label">想定リンク遷移・ボタン押下</div>
+            <div class="kpi-value" id="kpiClicks">360〜750回</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-label">当月の新規・単発収益</div>
-            <div class="kpi-value" id="kpiOneOff">¥45,000〜¥203,000</div>
+            <div class="kpi-label">想定成約・無料査定件数</div>
+            <div class="kpi-value" id="kpiConvs">9〜30件</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-label">積み上げ継続報酬（ストック）</div>
-            <div class="kpi-value" id="kpiStock">¥58,000〜¥243,000</div>
+            <div class="kpi-label">検索で逃すリスク</div>
+            <div class="kpi-value" id="kpiLeak">中（関連動画経由）</div>
           </div>
           <div class="kpi-card highlight">
             <div class="kpi-label">合計月収レンジ目安</div>
-            <div class="kpi-value" id="kpiTotal">¥103,000〜¥446,000</div>
+            <div class="kpi-value" id="kpiTotal">¥21,000〜¥133,000</div>
           </div>
         </div>
 
         <div class="sim-note" id="simAdvice">
-          6ヶ月目アドバイス：継続報酬が毎月¥58,000以上の下支えになり、季節の大型案件がそのまま利益の上乗せになります。
+          フェーズ1目安：スマホ経由は遷移率が下がるため、検索すると損をする「初回限定割」とハードルが低い「無料査定」の両輪で初月から回収しつつ1,000人到達を狙うのが堅実です。
         </div>
         <p class="sim-disclaimer">
-          ※前提条件：ショート再生からの遷移率0.25〜0.45%、遷移後の成約率1.2〜2.8%、AIツール継続報酬は月次解約率6%を差し引いた複利試算（YouTube広告報酬は含まない控えめ見積もり・成果保証ではありません）。
+          ※前提条件：フェーズ1遷移率0.12〜0.25%（フェーズ2は画面内ボタン解放により0.45〜0.85%想定）、代行/宅食成約率1.5〜2.5%、宅配買取無料査定3.5〜5.5%。広告収益や保証数値を含まない控えめ試算です。
         </p>
       </div>
     </section>
 
-    <!-- Chapter 6 -->
-    <section id="safety-roadmap">
+    <!-- Chapter 6: 30-Day Validation & Kill Switch -->
+    <section id="roadmap-30d">
       <div class="sec-head">
-        <span class="sec-tag">第6章｜信用を守る法務と実行順</span>
-        <h2>広告停止・炎上をゼロにする5大ガード ＆ 今日からの3ステップ</h2>
-        <p class="sec-sub">心配性な視聴者ほど「嘘・隠し事」に敏感です。誠実な透明化こそが成約率とアカウント寿命を伸ばします。</p>
+        <span class="sec-tag">第6章｜30日テストと撤退基準</span>
+        <h2>無駄打ちしない最初の30日間スケジュール ＆ 撤退ライン</h2>
+        <p class="sec-sub">うまくいかない領域をダラダラ続けず、4週間・12本の数字で継続か切り替えかを即判断します。</p>
       </div>
 
-      <div class="guard-list">
-        <div class="guard-item">
-          <h3>1. PR表示とAI生成の明記を必ず冒頭に置く</h3>
-          <p>景品表示法（ステマ規制）に合わせ、全投稿と診断ページの上部に「PR｜広告・紹介リンクを含みます」とAI活用の注記を入れます。</p>
-        </div>
-        <div class="guard-item">
-          <h3>2. 「絶対損しない」「業界No.1」の断定表現を禁止し確認日を書く</h3>
-          <p>料金・仕様・制度は変わります。「2026年12月時点・公式情報に基づく確認」のように調査日と条件を明記し、自動更新で古情報を潰します。</p>
-        </div>
-        <div class="guard-item">
-          <h3>3. 医療・投資・個別の税務判断には踏み込まない</h3>
-          <p>睡眠・集中力・税務・お金のテーマは「生活環境の整え方・公式ツールでの作業効率化」の紹介に留め、診察・医療判断・個別助言の言葉を使いません。</p>
-        </div>
-        <div class="guard-item">
-          <h3>4. 解約方法と無料期限の条件を隠さず先に伝える</h3>
-          <p>「ここを押せば30秒で解約できる」と先に伝える方が、心配性な人の心理的ハードルが下がり、結果として登録率も信頼も上がります。</p>
-        </div>
-        <div class="guard-item">
-          <h3>5. 本業アカウントと紹介テスト媒体を明確に分離する</h3>
-          <p>Mrボディハックは本業の誠実なセルフケアと信頼構築に集中し、新規のアフィリエイト実験や季節診断導線は専用メディア側で運用します。</p>
-        </div>
-      </div>
-
-      <div class="grid-3" style="margin-top: 22px;">
+      <div class="grid-3">
         <article class="roadmap-card">
-          <h3>Step 1｜Day 1〜2（3本固定）</h3>
+          <h3>Week 1｜土台と最初の5本</h3>
           <ul>
-            <li>12月枠：領収書・年末整理のAI時短1本</li>
-            <li>1〜2月枠：冬の電気代・乾燥の損回避1本</li>
-            <li>本業連動：朝のこわばり10秒リセット1本</li>
+            <li>無料リンクまとめ（lit.link等）を5分で1枚作成・先頭にPR表記</li>
+            <li>A8.net / もしも等で審査不要の「即時提携」案件を2〜3個だけ仮設定</li>
+            <li>12月〜1月ネタ（宅配買取＋冷凍宅食初回割）を5〜7本公開しアカウント実績を作る</li>
           </ul>
         </article>
         <article class="roadmap-card">
-          <h3>Step 2｜Day 3〜5（3問診断）</h3>
+          <h3>Week 2｜本命提携と3媒体連動</h3>
           <ul>
-            <li>長い記事ではなく3質問の軽いページを1枚作成</li>
-            <li>答えに応じて公式ツールか確認手順を1つだけ表示</li>
-            <li>冒頭にPR表記と確認日をテンプレート化</li>
+            <li>投稿実績を見せた状態で、季節の高単価案件（掃除・クリーニング等）へ一括申請</li>
+            <li>ショート各本に対応する30〜60秒比較横動画をYouTubeで紐づけ</li>
+            <li>週3本ペースでInstagram・YouTube・TikTokへ展開</li>
           </ul>
         </article>
-        <article class="roadmap-card">
-          <h3>Step 3｜Day 6〜14（計測と選別）</h3>
+        <article class="roadmap-card is-gate">
+          <h3>Week 3〜4｜継続・撤退の判定線</h3>
           <ul>
-            <li>初回6本を出し「保存率」と「診断押し率」を見る</li>
-            <li>反応1位の導入フックだけを翌週の台本骨格へ採用</li>
-            <li>12ヶ月カレンダーへ勝ちパターンを記録</li>
+            <li>合計12本公開時点で「まとめページのクリック数」と「成約数」を監査</li>
+            <li><strong>撤退・切替ライン：</strong>30日でまとめクリック100回未満、または成約0件が続く型は即終了</li>
+            <li>反応が出た上位1パターンだけを翌月の季節テーマへ差し替えて継続</li>
           </ul>
         </article>
       </div>
     </section>
 
     <footer class="doc-footer">
-      <span>365日シーズン自動更新 × 最先端紹介 戦略ブループリント</span>
+      <span>365日シーズン自動更新 v2｜全地雷先回り・実戦ブループリント</span>
       <div class="footer-links">
         <a href="./terrarium-master.html">箱庭YouTube戦略最終版</a>
         <a href="./my-world.html?v=2">育成ワールド構想</a>
@@ -1258,15 +1272,15 @@
 
   <script>
     (function () {
-      // 1. Summary Copy Button
+      // 1. Copy Summary Button
       var copyBtn = document.getElementById("copySummaryBtn");
       if (copyBtn) {
         copyBtn.addEventListener("click", function () {
           var summaryText = [
-            "【365日シーズン自動更新 × 最先端紹介モデル 要点】",
-            "1. 広告待ち0日：損回避×3問無料診断×継続報酬(30〜45%)で初月から収益化",
-            "2. 12ヶ月の悩み枠は固定し、中身の最先端ツール・価格だけを毎年自動更新",
-            "3. 本業(Mrボディハック)と科学(WORLD ANATOMY)は別アカウントで季節テーマのみ同期"
+            "【365日シーズン自動更新 v2（地雷全潰し版）要点】",
+            "1. 自作ページ廃止：5分で作れる1枚の無料リンクまとめに公式URLを貼るだけ",
+            "2. 役割分離：最新AIは再生稼ぎ／出口はリンク限定割＆スマホ30秒無料買取査定のみ",
+            "3. 規約安全：DM直貼り禁止・AI実物嘘レビュー禁止・1,000人後TikTok Shop等へ2段階接続"
           ].join("\n");
 
           if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1316,35 +1330,26 @@
         });
       });
 
-      // 3. Interactive Revenue Simulator
+      // 3. Grounded 2-Phase Simulator
       var state = {
-        model: "hybrid",
-        viewsTenK: 50,
-        months: 6
+        phase: "phase1",
+        offer: "balanced",
+        viewsTenK: 30
       };
 
-      var modelButtons = document.querySelectorAll("#simModelGroup .seg-btn");
-      var monthButtons = document.querySelectorAll("#simMonthGroup .seg-btn");
+      var phaseButtons = document.querySelectorAll("#simPhaseGroup .seg-btn");
+      var offerButtons = document.querySelectorAll("#simOfferGroup .seg-btn");
       var viewsRange = document.getElementById("viewsRange");
       var viewsVal = document.getElementById("viewsVal");
-      var kpiLeads = document.getElementById("kpiLeads");
-      var kpiOneOff = document.getElementById("kpiOneOff");
-      var kpiStock = document.getElementById("kpiStock");
+      var kpiClicks = document.getElementById("kpiClicks");
+      var kpiConvs = document.getElementById("kpiConvs");
+      var kpiLeak = document.getElementById("kpiLeak");
       var kpiTotal = document.getElementById("kpiTotal");
       var simAdvice = document.getElementById("simAdvice");
 
       function fmtYen(n) {
         var rounded = Math.round(n / 1000) * 1000;
-        return rounded >= 1000 ? "¥" + rounded.toLocaleString("ja-JP") : "¥0";
-      }
-
-      function compoundFactor(months, monthlyChurn) {
-        var retain = 1 - monthlyChurn;
-        var sum = 0;
-        for (var i = 0; i < months; i++) {
-          sum += Math.pow(retain, i);
-        }
-        return sum;
+        return rounded >= 1000 ? "¥" + rounded.toLocaleString("ja-JP") : "¥1,000未満";
       }
 
       function updateSimulator() {
@@ -1353,72 +1358,73 @@
           viewsVal.textContent = state.viewsTenK + "万回 / 月";
         }
 
-        // Conservative click-through & diagnostic start range from Shorts/Reels (0.25% - 0.45%)
-        var leadsLow = Math.round(totalViews * 0.0025);
-        var leadsHigh = Math.round(totalViews * 0.0045);
+        // Conservative click/tap rates
+        var ctrLow = state.phase === "phase1" ? 0.0012 : 0.0045;
+        var ctrHigh = state.phase === "phase1" ? 0.0025 : 0.0085;
+        var clicksLow = Math.max(10, Math.round(totalViews * ctrLow));
+        var clicksHigh = Math.max(20, Math.round(totalViews * ctrHigh));
 
-        var oneOffLow = 0;
-        var oneOffHigh = 0;
-        var newSubLow = 0;
-        var newSubHigh = 0;
+        var convLow = 0;
+        var convHigh = 0;
+        var revLow = 0;
+        var revHigh = 0;
 
-        if (state.model === "recurring") {
-          // Focus on AI/SaaS recurring affiliate (1.8% - 2.8% paid CVR, monthly payout ¥1,000 - ¥1,500)
-          newSubLow = (leadsLow * 0.018) * 1000;
-          newSubHigh = (leadsHigh * 0.028) * 1500;
-          oneOffLow = leadsLow * 2;
-          oneOffHigh = leadsHigh * 4;
-        } else if (state.model === "diagnostic") {
-          // Focus on 3-question seasonal diagnostic one-off CPA (1.2% - 1.8% CVR, ¥6,000 - ¥10,000)
-          oneOffLow = leadsLow * 0.012 * 6000;
-          oneOffHigh = leadsHigh * 0.018 * 10000;
-          newSubLow = 0;
-          newSubHigh = 0;
+        if (state.offer === "service") {
+          // 1.5% - 2.5% CVR, ¥3,500 - ¥6,500 CPA
+          convLow = clicksLow * 0.015;
+          convHigh = clicksHigh * 0.025;
+          revLow = convLow * 3500;
+          revHigh = convHigh * 6500;
+        } else if (state.offer === "buyout") {
+          // 3.5% - 5.5% free-appraisal CVR, ¥1,800 - ¥3,500 CPA
+          convLow = clicksLow * 0.035;
+          convHigh = clicksHigh * 0.055;
+          revLow = convLow * 1800;
+          revHigh = convHigh * 3500;
         } else {
-          // Hybrid: 50% seasonal diagnostic + 50% AI recurring tools
-          oneOffLow = leadsLow * 0.006 * 6000;
-          oneOffHigh = leadsHigh * 0.009 * 10000;
-          newSubLow = (leadsLow * 0.009) * 1000;
-          newSubHigh = (leadsHigh * 0.014) * 1500;
+          // Balanced 50/50 split across seasonal service + mobile buyout appraisal
+          var sLow = (clicksLow * 0.5) * 0.015;
+          var sHigh = (clicksHigh * 0.5) * 0.025;
+          var bLow = (clicksLow * 0.5) * 0.035;
+          var bHigh = (clicksHigh * 0.5) * 0.055;
+          convLow = sLow + bLow;
+          convHigh = sHigh + bHigh;
+          revLow = sLow * 3500 + bLow * 1800;
+          revHigh = sHigh * 6500 + bHigh * 3500;
         }
 
-        var retentionMultiplier = compoundFactor(state.months, 0.06);
-        var stockLow = newSubLow * retentionMultiplier;
-        var stockHigh = newSubHigh * retentionMultiplier;
-
-        var totalLow = oneOffLow + stockLow;
-        var totalHigh = oneOffHigh + stockHigh;
-
-        if (kpiLeads) {
-          kpiLeads.textContent = leadsLow.toLocaleString("ja-JP") + "〜" + leadsHigh.toLocaleString("ja-JP") + "件";
+        if (state.phase === "phase2") {
+          // Phase 2 adds slight in-video checkout uplift even within conservative band
+          revLow *= 1.05;
+          revHigh *= 1.1;
         }
-        if (kpiOneOff) {
-          kpiOneOff.textContent = fmtYen(oneOffLow) + "〜" + fmtYen(oneOffHigh);
+
+        if (kpiClicks) {
+          kpiClicks.textContent = clicksLow.toLocaleString("ja-JP") + "〜" + clicksHigh.toLocaleString("ja-JP") + "回";
         }
-        if (kpiStock) {
-          kpiStock.textContent = stockHigh > 0 ? (fmtYen(stockLow) + "〜" + fmtYen(stockHigh)) : "¥0（単発特化）";
+        if (kpiConvs) {
+          kpiConvs.textContent = Math.max(1, Math.round(convLow)).toLocaleString("ja-JP") + "〜" + Math.max(2, Math.round(convHigh)).toLocaleString("ja-JP") + "件";
+        }
+        if (kpiLeak) {
+          kpiLeak.textContent = state.phase === "phase1" ? "中（関連動画経由）" : "極小（画面内直結）";
         }
         if (kpiTotal) {
-          kpiTotal.textContent = fmtYen(totalLow) + "〜" + fmtYen(totalHigh);
+          kpiTotal.textContent = fmtYen(revLow) + "〜" + fmtYen(revHigh);
         }
 
         if (simAdvice) {
-          if (state.months === 1) {
-            simAdvice.textContent = state.months + "ヶ月目アドバイス：まずは「損回避の冒頭2秒」と「3問診断への遷移率0.4%以上」を作る立ち上げ期です。";
-          } else if (state.model === "diagnostic") {
-            simAdvice.textContent = state.months + "ヶ月目アドバイス：単発高単価で初速は最速ですが季節の波を受けやすいため、毎月当たり企画を再利用するのが鍵です。";
-          } else if (state.months >= 6) {
-            simAdvice.textContent = state.months + "ヶ月目アドバイス：継続報酬が毎月" + fmtYen(stockLow) + "以上の下支えになり、季節の大型案件がそのまま利益の上乗せになります。";
+          if (state.phase === "phase1") {
+            simAdvice.textContent = "フェーズ1目安：スマホ経由は遷移率が下がるため、検索すると損をする「初回限定割」とハードルが低い「無料査定」で初月から回収しつつ1,000人到達を狙います。";
           } else {
-            simAdvice.textContent = state.months + "ヶ月目アドバイス：継続ユーザーが積み上がり始めた時期です。保存率上位30%の企画だけを翌月テーマに当てはめましょう。";
+            simAdvice.textContent = "フェーズ2目安：1,000人突破で動画内の購入・申込ボタンを解放でき、同じ再生数でも検索離脱が減るため遷移率が一気に跳ね上がります。";
           }
         }
       }
 
-      modelButtons.forEach(function (btn) {
+      phaseButtons.forEach(function (btn) {
         btn.addEventListener("click", function () {
-          state.model = btn.getAttribute("data-model") || "hybrid";
-          modelButtons.forEach(function (b) {
+          state.phase = btn.getAttribute("data-phase") || "phase1";
+          phaseButtons.forEach(function (b) {
             var active = b === btn;
             b.classList.toggle("is-active", active);
             b.setAttribute("aria-pressed", active ? "true" : "false");
@@ -1427,10 +1433,10 @@
         });
       });
 
-      monthButtons.forEach(function (btn) {
+      offerButtons.forEach(function (btn) {
         btn.addEventListener("click", function () {
-          state.months = parseInt(btn.getAttribute("data-months") || "6", 10);
-          monthButtons.forEach(function (b) {
+          state.offer = btn.getAttribute("data-offer") || "balanced";
+          offerButtons.forEach(function (b) {
             var active = b === btn;
             b.classList.toggle("is-active", active);
             b.setAttribute("aria-pressed", active ? "true" : "false");
@@ -1441,7 +1447,7 @@
 
       if (viewsRange) {
         viewsRange.addEventListener("input", function () {
-          state.viewsTenK = parseInt(viewsRange.value || "50", 10);
+          state.viewsTenK = parseInt(viewsRange.value || "30", 10);
           updateSimulator();
         });
       }
