@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>トクダネ家 × AIスーパーリス『チップ』｜4名チーム会議・最終統合設計書</title>
+  <style>
+    :root {
+      --bg: #FAF8F4;
+      --surface: #FFFFFF;
+      --surface-alt: #F2EDE4;
+      --border: #E3DBD0;
+      --ink: #1E1D1B;
+      --ink-muted: #5C5852;
+      --accent: #2B6B57;
+      --accent-soft: #EBF4F0;
+      --warm: #C85A32;
+      --warm-soft: #FDF1EC;
+      --amber: #B45309;
+      --amber-soft: #FEF3C7;
+      --danger: #B91C1C;
+      --danger-soft: #FEE2E2;
+      --shadow: 0 2px 10px rgba(30, 29, 27, 0.04);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", "Noto Sans JP", sans-serif;
+      font-size: 16px;
+      line-height: 1.72;
+      overflow-x: hidden;
+      font-variant-numeric: tabular-nums;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .wrap {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 20px 72px;
+    }
+
+    /* Sticky Jump Nav */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 248, 244, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .top-nav-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .top-nav-inner::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-pill {
+      flex: 0 0 auto;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .nav-pill:hover,
+    .nav-pill:focus-visible {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 40px 0 28px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .palette-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(19px, 4.7vw, 31px);
+      line-height: 1.35;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .h1-line {
+      display: block;
+    }
+
+    .hero-lead {
+      margin: 0 0 24px;
+      font-size: 16px;
+      color: var(--ink-muted);
+      max-width: 78ch;
+    }
+
+    .hero-lead strong {
+      color: var(--ink);
+    }
+
+    /* Grids & Cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-kicker {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .kicker-accent { background: var(--accent-soft); color: var(--accent); }
+    .kicker-warm { background: var(--warm-soft); color: var(--warm); }
+    .kicker-amber { background: var(--amber-soft); color: var(--amber); }
+    .kicker-danger { background: var(--danger-soft); color: var(--danger); }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      line-height: 1.4;
+      font-weight: 700;
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Sections */
+    section {
+      padding-top: 48px;
+    }
+
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .sec-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--warm);
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+
+    h2 {
+      margin: 0 0 8px;
+      font-size: clamp(20px, 3.4vw, 25px);
+      line-height: 1.38;
+      font-weight: 800;
+    }
+
+    .sec-sub {
+      margin: 0;
+      font-size: 15px;
+      color: var(--ink-muted);
+    }
+
+    .action-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .action-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Clash Resolution Cards */
+    .clash-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .clash-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .clash-bad {
+      padding-right: 12px;
+      border-right: 1px dashed var(--border);
+    }
+
+    .badge-box {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    .badge-reject { background: var(--danger-soft); color: var(--danger); }
+    .badge-lock { background: var(--accent-soft); color: var(--accent); }
+    .badge-go { background: var(--accent-soft); color: var(--accent); }
+    .badge-fix { background: var(--amber-soft); color: var(--amber); }
+    .badge-stop { background: var(--danger-soft); color: var(--danger); }
+
+    .clash-card h3 {
+      margin: 0 0 6px;
+      font-size: 16.5px;
+      line-height: 1.4;
+      font-weight: 800;
+    }
+
+    .clash-card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    /* Skill Tabs Panel */
+    .skill-panel {
+      margin-top: 20px;
+      background: var(--surface);
+      border: 2px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .seg-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .seg-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .seg-btn.is-active {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+    }
+
+    .skill-detail-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .skill-cell {
+      background: var(--surface-alt);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 14px;
+    }
+
+    .skill-cell strong {
+      display: block;
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-bottom: 3px;
+    }
+
+    .skill-line {
+      margin: 14px 0 0;
+      padding: 12px 14px;
+      background: var(--warm-soft);
+      border-radius: 10px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-top: 16px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+      font-size: 14.5px;
+    }
+
+    th, td {
+      padding: 13px 15px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      color: var(--ink);
+      font-size: 13.5px;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Compliance Cards */
+    .rule-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--danger);
+      border-radius: 12px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .rule-card h3 {
+      margin: 0 0 5px;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .rule-card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    /* Script Cuts */
+    .script-banner {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .script-banner h3 {
+      margin: 0;
+      font-size: 17.5px;
+      font-weight: 800;
+    }
+
+    .script-banner p {
+      margin: 4px 0 0;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+
+    .cut-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .cut-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 118px 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .cut-time {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .cut-phase {
+      margin-top: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--warm);
+      text-align: center;
+    }
+
+    .cut-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .cut-box {
+      background: var(--surface-alt);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
+    }
+
+    .cut-box strong {
+      display: block;
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-bottom: 3px;
+    }
+
+    .cut-telop {
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    /* Footer */
+    .doc-footer {
+      margin-top: 52px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    @media (max-width: 860px) {
+      .clash-card {
+        grid-template-columns: 1fr;
+      }
+
+      .clash-bad {
+        padding-right: 0;
+        padding-bottom: 12px;
+        border-right: none;
+        border-bottom: 1px dashed var(--border);
+      }
+
+      .grid-3,
+      .grid-4,
+      .skill-detail-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .cut-row {
+        grid-template-columns: 1fr;
+      }
+
+      .cut-time-wrap {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .cut-phase {
+        margin-top: 0;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .wrap {
+        padding: 0 16px 56px;
+      }
+
+      .hero {
+        padding: 26px 0 22px;
+      }
+
+      .grid-3,
+      .grid-2,
+      .grid-4,
+      .skill-detail-grid,
+      .cut-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .card,
+      .clash-card,
+      .skill-panel,
+      .rule-card,
+      .cut-row {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="top-nav" aria-label="ページ内目次">
+    <div class="top-nav-inner">
+      <a class="nav-pill" href="#top-summary">最終結論</a>
+      <a class="nav-pill" href="#debates">4名衝突と修正</a>
+      <a class="nav-pill" href="#chip-bible">チップ完全設定</a>
+      <a class="nav-pill" href="#finance">収益と30日基準</a>
+      <a class="nav-pill" href="#legal">法務5箇条</a>
+      <a class="nav-pill" href="#pilot-script">進化版第1話台本</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <header class="hero" id="top-summary">
+      <div class="eyebrow-row">
+        <span class="eyebrow">4名チーム徹底討論・最終統合版｜2026年12月</span>
+        <span class="palette-chip">
+          <span class="swatch" style="background:#2B6B57;"></span>
+          <span class="swatch" style="background:#D4AF37;"></span>
+          <span>独自配色：深緑 × 金 × クリーム</span>
+        </span>
+      </div>
+
+      <h1>
+        <span class="h1-line">AIスーパーリス『チップ』誕生</span>
+        <span class="h1-line">4名会議・最終統合設計書</span>
+      </h1>
+
+      <p class="hero-lead">
+        企画・財務・動画演出・法務監査の4名が本音でぶつかり合い、著作権や景品表示法、時間単価倒れの危険をすべて先回りで潰しました。
+        白戸家の犬・ドラえもん・本業側のマスコットと1ミリも被らない完全オリジナル主役<strong>『AIスーパーリス・チップ』</strong>を立て、週4時間以内・追加費用ほぼゼロで「保存・転送・高単価紹介」へ直結させる最終設計です。
+      </p>
+
+      <div class="grid-3">
+        <article class="card">
+          <span class="card-kicker kicker-accent">0.5秒で指を止める仕掛け</span>
+          <h3>可愛さ × 渋ダンディ低音の予測誤差</h3>
+          <p>2.5頭身のもちもちシマリスが、見た目に反して重厚で渋い50代バリトン声で「そのうっかり払い、俺が斬る」と乱入します。</p>
+        </article>
+        <article class="card">
+          <span class="card-kicker kicker-warm">1体主役で制作工数70%減</span>
+          <h3>固定パーツ量産 × 高単価直結</h3>
+          <p>動画内は「家族1人＋チップ」の2ショット中心で回転させ、宿1%は集客のエサにして初回割宅食・無料宅配買取・体験5%コードへ流します。</p>
+        </article>
+        <article class="card">
+          <span class="card-kicker kicker-danger">5重防衛と30日撤退基準</span>
+          <h3>商標・景表法・本業完全隔離</h3>
+          <p>商標事前確認・冒頭PR・総額先出し・AIラベルON・別アカウント分離・30日撤退基準を最初からルール化し、事故を防ぎます。</p>
+        </article>
+      </div>
+    </header>
+
+    <!-- Chapter 1: 4-Crew Debate Clashes Resolved -->
+    <section id="debates">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag">第1章｜4名衝突と修正の記録</span>
+          <h2>チーム会議で潰した「5つの危険なボツ案」</h2>
+          <p class="sec-sub">表面上のノリだけで突っ込むと途中で必ず止まるポイントを、専門担当4名が洗い出して修正しました。</p>
+        </div>
+      </div>
+
+      <div class="clash-list">
+        <article class="clash-card">
+          <div class="clash-bad">
+            <span class="badge-box badge-reject">ボツ｜著作権＆既存犬キャラ被り</span>
+            <h3>「白い犬＋四次元ポケット＋赤いマント」</h3>
+            <p>白戸家やドラえもんを想起させる種族・青い配色・お腹ポケット・決め音は不正競争・著作権リスクが高く、委託先の犬キャラとも被ります。</p>
+          </div>
+          <div class="clash-bad" style="border-right:none; padding-right:0;">
+            <span class="badge-box badge-lock">採用｜AIスーパーリス『チップ』</span>
+            <h3>2.5頭身シマリス × 緑と金 × 空中パネル</h3>
+            <p>犬・猫・丸ロボを完全回避し、<strong>「AIチップ × シマリス × 小銭/Tips」</strong>を掛けた『チップ』を起用。片目ゴールドレンズから空中に比較パネルを展開します。</p>
+          </div>
+        </article>
+
+        <article class="clash-card">
+          <div class="clash-bad">
+            <span class="badge-box badge-reject">ボツ｜4人家族＋マスコット全員発声</span>
+            <h3>毎回5人をアニメで動かして喋らせる</h3>
+            <p>30秒に5人が喋ると1人数秒で記憶に残らず、スマホ縦画面で文字と顔が衝突。制作時間も1本3〜5時間かかり時給割れします。</p>
+          </div>
+          <div class="clash-bad" style="border-right:none; padding-right:0;">
+            <span class="badge-box badge-lock">採用｜1話2ショット主役ローテ</span>
+            <h3>基本は「家族1人＋チップ」（最大3話者）</h3>
+            <p>画面に出すのは「その回の家族1人＋チップ」だけ。固定立ち絵＋口パク3枚切替の新聞4コマ紙芝居風で、速報10分・動画45分で量産します。</p>
+          </div>
+        </article>
+
+        <article class="clash-card">
+          <div class="clash-bad">
+            <span class="badge-box badge-reject">ボツ｜宿1%メイン＆グッズ先走り</span>
+            <h3>宿泊紹介とLINEスタンプで稼ごうとする</h3>
+            <p>宿1%は3万円予約で報酬300円・入金2〜4ヶ月後。スタンプも120円で手残り約35円のため、初期ファンが少ないと完全に赤字労働になります。</p>
+          </div>
+          <div class="clash-bad" style="border-right:none; padding-right:0;">
+            <span class="badge-box badge-lock">採用｜3大高単価ワザ＋グッズ凍結</span>
+            <h3>宿は集客役、稼ぎ頭は宅食・買取・体験コード</h3>
+            <p>宿は保存稼ぎと割り切り、現金化は<strong>宅食初回割・無料宅配買取・体験5%専用コード</strong>へ誘導。LINEスタンプ・グッズは登録1万人＆月5万円達成まで凍結します。</p>
+          </div>
+        </article>
+
+        <article class="clash-card">
+          <div class="clash-bad">
+            <span class="badge-box badge-reject">ボツ｜根拠なき割安断定＆実質煽り</span>
+            <h3>「通常価格の半額！実質タダ！」と叫ぶ</h3>
+            <p>根拠のない二重価格や、一部しか満たせない最大ポイントを足した「実質無料」は景品表示法（有利誤認）の摘発対象になり信用も壊れます。</p>
+          </div>
+          <div class="clash-bad" style="border-right:none; padding-right:0;">
+            <span class="badge-box badge-lock">採用｜支払総額先出し＆弱点先バレ</span>
+            <h3>確認日付つき事実表現＋解約手順の先見せ</h3>
+            <p>最初に支払総額を示し、「2回目から通常料金に戻る」「無料キャンセル期限に注意」など視聴者の不利益をヒーローが先にバラして信頼を取ります。</p>
+          </div>
+        </article>
+
+        <article class="clash-card">
+          <div class="clash-bad">
+            <span class="badge-box badge-reject">ボツ｜ニュース風ロゴ＆同一PCでX自動連投</span>
+            <h3>『とくダネ！』風の番組演出や同一IP運用</h3>
+            <p>テレビ番組風の演出は誤認リスクが高く、仕事用と同じPC・回線からX自動ツールへ繋ぐと既存事業アカウントまで連鎖リスクを負います。</p>
+          </div>
+          <div class="clash-bad" style="border-right:none; padding-right:0;">
+            <span class="badge-box badge-lock">採用｜商標事前確認＆完全分離運用</span>
+            <h3>家庭4コマ世界観＋J-PlatPat確認＋別端末</h3>
+            <p>開始前にJ-PlatPat（第35/41類）で商標確認を行い、予備名『チップと家計防衛隊』も確保。絵柄・声・URL・X操作端末まで既存事業と完全分離します。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Chapter 2: Locked Character Bible & Interactive Skills -->
+    <section id="chip-bible">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag">第2章｜決定キャラクター設定</span>
+          <h2>主役『AIスーパーリス・チップ』とバズ装置</h2>
+          <p class="sec-sub">可愛さと渋い低音のギャップに、思わず友達へ送りたくなる「保存用レシート＋背徳リターン宣言」を組み合わせます。</p>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <article class="card">
+          <span class="card-kicker kicker-accent">造形・完全オリジナル</span>
+          <h3>緑×金の2.5頭身リス</h3>
+          <p>深いエメラルドのベスト＆スカーフに、片目のゴールド値札スカウター。胸や腹にポケットは付けず、空中へ比較パネルを映します。</p>
+        </article>
+        <article class="card">
+          <span class="card-kicker kicker-warm">音・声のギャップ</span>
+          <h3>50代ダンディ低音＋チリン！</h3>
+          <p>可愛い姿から渋く掠れたバリトン低音が飛び出し、登場音は独自のレジ音「チリン！」。他アニメと全く別の一軍専用ボイスで隔離します。</p>
+        </article>
+        <article class="card">
+          <span class="card-kicker kicker-amber">1話2ショットローテ</span>
+          <h3>家族は毎回1人が相談役</h3>
+          <p>母は日用品・宅食、父は旅行・固定費、娘は体験・スマホ査定、祖父は無料・早割とテーマを分け、視聴者が自分事化しやすくします。</p>
+        </article>
+        <article class="card">
+          <span class="card-kicker kicker-accent">シェア＆コメント装置</span>
+          <h3>レシート＋背徳リターン1行</h3>
+          <p>最後2.5秒に保存用3行レシートをピタ止めし、最下段に「浮いたお金のダメな使い道（深夜スイーツ等）」を置いて大喜利コメントを誘います。</p>
+        </article>
+      </div>
+
+      <div class="skill-panel">
+        <div class="sec-head" style="margin-bottom: 12px;">
+          <div>
+            <h3 style="margin:0 0 4px; font-size:18px; font-weight:800;">チップの「4大必殺技 × 収益導線」切替プレビュー</h3>
+            <p class="sec-sub" style="font-size:13.5px;">ボタンを押すと、必殺技ごとに「狙う案件」「正直に先出しする注意点」「決め台詞」を確認できます。</p>
+          </div>
+        </div>
+
+        <div class="seg-group" id="skillTabs" role="group" aria-label="必殺技選択">
+          <button type="button" class="seg-btn is-active" data-skill="shield" aria-pressed="true">初回割シールド（宅食）</button>
+          <button type="button" class="seg-btn" data-skill="scan" aria-pressed="false">押し入れ現金化スキャン（買取）</button>
+          <button type="button" class="seg-btn" data-skill="code" aria-pressed="false">シークレットコード展開（体験5%）</button>
+          <button type="button" class="seg-btn" data-skill="coupon" aria-pressed="false">3枚重ねクーポン召喚（宿集客）</button>
+        </div>
+
+        <h4 id="skillDetailTitle" style="margin: 0 0 12px; font-size: 17px; font-weight: 800; color: var(--accent);">必殺技 1：初回割シールド（最速・即現金化）</h4>
+        <div class="skill-detail-grid">
+          <div class="skill-cell">
+            <strong>結びつける実在案件・単価目安</strong>
+            <span id="skillDetailOffer">冷凍宅配弁当のリンク限定初回割（1件 1,500〜4,000円目安／成約率3〜6%狙い）</span>
+          </div>
+          <div class="skill-cell">
+            <strong>信頼爆上げ：先にバラす弱点</strong>
+            <span id="skillDetailCaveat">「2回目から通常料金に戻る。合わなければ初回到着後に1分で停止する画面もそのまま見せるぞ」</span>
+          </div>
+          <div class="skill-cell">
+            <strong>導線・役割</strong>
+            <span id="skillDetailRole">プロフまとめ1番目・X返信欄PRリンクへ直結し、初月から収益を作る柱</span>
+          </div>
+        </div>
+        <p class="skill-line" id="skillDetailLine">決め台詞：「疲れて4,000円の出前を押す前に待てい！今夜は洗い物ゼロで乗り切る初回割シールド発動だ！」</p>
+      </div>
+    </section>
+
+    <!-- Chapter 3: Finance & 30-Day Gate -->
+    <section id="finance">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag">第3章｜CFO財務防衛と撤退ライン</span>
+          <h2>初期費用ほぼ0円・週4時間以内・30日撤退ルール</h2>
+          <p class="sec-sub">既存の本業リソースを1ミリも削らず、数字で明確に「続ける・直す・やめる」を判定します。</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <span class="card-kicker kicker-accent">初期現金上限</span>
+          <h3>0円〜最大3,000円</h3>
+          <p>立ち絵外注や有料動画生成、有料広告は全面禁止。無料生成範囲と手持ちツールのみ（検証用の実費テスト時のみ上限3,000円）。</p>
+        </article>
+        <article class="card">
+          <span class="card-kicker kicker-warm">週間作業上限</span>
+          <h3>週4時間以内を死守</h3>
+          <p>X速報（週5本×10分）＋動画（週2本×50分）＋数字確認（週30〜60分）に収め、本業の時間を絶対に圧迫しません。</p>
+        </article>
+        <article class="card">
+          <span class="card-kicker kicker-danger">長期グッズ方針</span>
+          <h3>1万人＆月5万円まで凍結</h3>
+          <p>LINEスタンプは1個売れ手残り約35円。まずはX速報と高単価紹介で月5〜10万円が安定してからグッズ展開へ進みます。</p>
+        </article>
+      </div>
+
+      <div class="table-wrap" role="region" aria-label="30日テスト判定基準">
+        <table>
+          <thead>
+            <tr>
+              <th>30日後の判定</th>
+              <th>実績ライン（約20時間・速報20本＋動画8本時点）</th>
+              <th>次の行動ルール</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="badge-go">続行・拡大（GO）</span></td>
+              <td>成約 <strong>3件以上</strong>（または発生報酬 5,000円以上）／クリック 300回以上／1万表示超え 2本以上</td>
+              <td>当たった必殺技と高単価案件へ集中し、体験専用コード取得や月5万円突破を狙います。</td>
+            </tr>
+            <tr>
+              <td><span class="badge-fix">1回だけ修正（+15日）</span></td>
+              <td>再生は伸びたが成約 0〜2件、またはクリック 100〜299回で導線不足</td>
+              <td>キャラは変えず「導線・注意点の見せ方」だけ修正。45日で成約5件・1万円未満なら撤退。</td>
+            </tr>
+            <tr>
+              <td><span class="badge-stop">即撤退（STOP）</span></td>
+              <td>報酬 <strong>0円（成約0件）</strong>、クリック 100回未満、または週6時間超で本業を圧迫</td>
+              <td>未練なく凍結し、浮いた週4時間を本業・既存事業へ全戻しします。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Chapter 4: 5 Ironclad Legal Rules -->
+    <section id="legal">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag">第4章｜法務・商標・規約ガード</span>
+          <h2>炎上とアカウント停止をゼロにする「鉄壁5箇条」</h2>
+          <p class="sec-sub">投稿前チェックで1つでも欠けていたら世に出さない強制ルールです。</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <article class="rule-card">
+          <h3>第1条：J-PlatPat商標事前確認＆番組意匠禁止</h3>
+          <p>着手前に第35類（広告）・第41類（動画）の先行商標を確認。ニュース番組風ロゴは使わず、予備ネーム『チップと家計防衛隊』も用意します。</p>
+        </article>
+        <article class="rule-card">
+          <h3>第2条：冒頭0〜3秒＆本文1行目に「#PR」明記</h3>
+          <p>動画の安全圏内バッジと投稿1行目（「もっと見る」の前）に必ずPR・広告表記を入れ、隠蔽やスパム誤認を防ぎます。</p>
+        </article>
+        <article class="rule-card">
+          <h3>第3条：支払総額先出し＆根拠なし比較表現ゼロ</h3>
+          <p>根拠不明の「通常より半額」「実質無料」を禁止。必ず税込支払総額・確認年月日・最低利用額などの前提条件を同一画面に明記します。</p>
+        </article>
+        <article class="rule-card">
+          <h3>第4条：実在ホテル・商品のAI写実捏造を永久禁止</h3>
+          <p>実在施設の内装や料理をAIで盛り上げて映さず、公式提供素材（規約範囲内）または「※イメージ図解」のイラスト漫画表現のみを使用します。</p>
+        </article>
+        <article class="rule-card" style="grid-column: 1 / -1;">
+          <h3>第5条：全SNSでAI生成ラベル手動ON ＋ 本業との100%完全隔離</h3>
+          <p>Instagram・TikTok・YouTube・Xそれぞれの公式AI開示設定を必ず手動でONにし、X運用は既存事業と別端末・別回線・別メールで行い、書き出し動画から内部メタデータも自動削除します。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Chapter 5: Evolved Episode 1 Pilot Script -->
+    <section id="pilot-script">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag">第5章｜進化版 第1話 32秒パイロット台本</span>
+          <h2>『うっかり通常予約した父を、チップが10秒で救った結果』</h2>
+          <p class="sec-sub">法務ルール（支払総額先出し・無料キャンセル確認・PR明記）とバズ構造（声ギャップ・3.5秒テンポ・保存レシート＋背徳1行）を統合した完成台本です。</p>
+        </div>
+        <button type="button" class="action-btn" id="copyHeroScriptBtn">進化版 第1話台本をコピー</button>
+      </div>
+
+      <div class="script-banner">
+        <div>
+          <h3>話者構成：父・正価 ＋ 母・ワリビキ ＋ AIスーパーリス『チップ』（2ショット基本・32秒）</h3>
+          <p>背景・演出：新聞4コマ風紙目レイアウト＋温泉街イメージイラスト（実在宿名・AI捏造客室ゼロ）／冒頭「PR」固定表示</p>
+        </div>
+        <span class="card-kicker kicker-accent" style="margin:0;">生成負荷：小（固定パーツ駆動）</span>
+      </div>
+
+      <div class="cut-list">
+        <article class="cut-row">
+          <div class="cut-time-wrap">
+            <div class="cut-time">0.0〜1.5s</div>
+            <div class="cut-phase">惨事即フック</div>
+          </div>
+          <div class="cut-grid">
+            <div class="cut-box">
+              <strong>映像・テロップ</strong>
+              <span class="cut-telop">「温泉宿 50,000円 そのまま予約完了！」</span><br />
+              スマホ画面を見つめ得意げな父・正価のアップ（画面隅にPR表示・イメージ注記）。
+            </div>
+            <div class="cut-box">
+              <strong>音声（父・高揚感ある声）</strong>
+              父「家族四人の温泉宿、ごまんえんで予約完了！」
+            </div>
+          </div>
+        </article>
+
+        <article class="cut-row">
+          <div class="cut-time-wrap">
+            <div class="cut-time">1.5〜2.8s</div>
+            <div class="cut-phase">声ギャップ乱入</div>
+          </div>
+          <div class="cut-grid">
+            <div class="cut-box">
+              <strong>映像・テロップ</strong>
+              <span class="cut-telop">「待てい！そのうっかり払い、俺が斬る」</span><br />
+              コマ枠を破り、緑ベスト×金片目レンズの超可愛いシマリスが集中線とともに登場。
+            </div>
+            <div class="cut-box">
+              <strong>音声（チップ・渋い50代低音）</strong>
+              チップ「待てい。そのうっかり払い、俺が斬る！」
+            </div>
+          </div>
+        </article>
+
+        <article class="cut-row">
+          <div class="cut-time-wrap">
+            <div class="cut-time">2.8〜4.8s</div>
+            <div class="cut-phase">共通バンク2秒</div>
+          </div>
+          <div class="cut-grid">
+            <div class="cut-box">
+              <strong>映像・テロップ</strong>
+              <span class="cut-telop">「家計防衛 チップ参上！」</span><br />
+              全話使い回しの2秒アイキャッチ（チリン！の効果音＋タイトルロゴ着弾）。
+            </div>
+            <div class="cut-box">
+              <strong>音声（キャッシュ音声流用）</strong>
+              チップ「家計防衛、チップ参上！」
+            </div>
+          </div>
+        </article>
+
+        <article class="cut-row">
+          <div class="cut-time-wrap">
+            <div class="cut-time">4.8〜9.8s</div>
+            <div class="cut-phase">ツッコミ＆安心</div>
+          </div>
+          <div class="cut-grid">
+            <div class="cut-box">
+              <strong>映像・テロップ</strong>
+              <span class="cut-telop">「クーポン未確認!? でもまだ無料キャンセル期間」</span><br />
+              母の鋭いツッコミ→チップが金レンズを光らせ安心の一言（直後0.3秒の無音タメ）。
+            </div>
+            <div class="cut-box">
+              <strong>音声（母 → チップ）</strong>
+              母「ちょっとパパ、クーポンも確認せず押したの？」<br />
+              チップ「落ち着け、まだ無料キャンセル期限内だ」
+            </div>
+          </div>
+        </article>
+
+        <article class="cut-row">
+          <div class="cut-time-wrap">
+            <div class="cut-time">9.8〜22.5s</div>
+            <div class="cut-phase">必殺ワザ3手順</div>
+          </div>
+          <div class="cut-grid">
+            <div class="cut-box">
+              <strong>映像・テロップ</strong>
+              <span class="cut-telop">「必殺！3枚重ねクーポン召喚（3.5秒×3手）」</span><br />
+              チップが空中に半透明パネルを展開し、①5と0のつく日×宿クーポン重ね ②体験専用コード確認 ③公式プラン見比べ、を図解表示。
+            </div>
+            <div class="cut-box">
+              <strong>音声（チップ・明快な解説）</strong>
+              チップ「ひとつ、5と0のつく日と宿クーポンを併用確認。ふたつ、現地体験は専用コードも確認。みっつ、同じプランの税込総額を見比べろ」
+            </div>
+          </div>
+        </article>
+
+        <article class="cut-row">
+          <div class="cut-time-wrap">
+            <div class="cut-time">22.5〜25.5s</div>
+            <div class="cut-phase">総額着弾</div>
+          </div>
+          <div class="cut-grid">
+            <div class="cut-box">
+              <strong>映像・テロップ</strong>
+              <span class="cut-telop">「支払例：¥50,000 → ¥40,000（条件・時期により変動）」</span><br />
+              税込支払総額の比較例を分かりやすく大きく表示し、父が驚きと喜びで飛び上がる。
+            </div>
+            <div class="cut-box">
+              <strong>音声（父）</strong>
+              父「えっ、確認しただけで条件が合って合計一万円も軽くなったぞ！」
+            </div>
+          </div>
+        </article>
+
+        <article class="cut-row">
+          <div class="cut-time-wrap">
+            <div class="cut-time">25.5〜29.5s</div>
+            <div class="cut-phase">渋い決めオチ</div>
+          </div>
+          <div class="cut-grid">
+            <div class="cut-box">
+              <strong>映像・テロップ</strong>
+              <span class="cut-telop">「知らずに払ううっかり税が一番の浪費だ」</span><br />
+              湯呑みを傾けて達観する小さなチップと、背後でひれ伏す父のシュールな対比。
+            </div>
+            <div class="cut-box">
+              <strong>音声（チップ・余韻を残す低音）</strong>
+              チップ「ふん。知らずに払う『うっかり税』が一番の浪費だ。確認は返信欄へ」
+            </div>
+          </div>
+        </article>
+
+        <article class="cut-row">
+          <div class="cut-time-wrap">
+            <div class="cut-time">29.5〜32.0s</div>
+            <div class="cut-phase">保存レシート＋背徳</div>
+          </div>
+          <div class="cut-grid">
+            <div class="cut-box">
+              <strong>映像・テロップ（2.5秒静止）</strong>
+              <span class="cut-telop">「【保存版】旅行前チェック3か条」</span><br />
+              スクショ用レシート画面最下段に赤文字で：<strong>『本日の背徳宣言：浮いた分で深夜のアイス全額投資（うまいから実質0円）あなたなら何食う？』</strong>
+            </div>
+            <div class="cut-box">
+              <strong>音声（無音余韻＋1.25秒）</strong>
+              *(29.5sで声完全終了・無音ホールドでスクショとコメント記入を自然に誘導)*
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="doc-footer">
+      <span>トクダネ家 × AIスーパーリス『チップ』｜4名会議・最終統合設計書</span>
+      <div class="footer-links">
+        <a href="./dokechi-family.html">ネーム5案＆第1話ベース案</a>
+        <a href="./seasonal-auto-biz.html?v=2">365日季節自動収益設計 v2</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var skillsData = {
+        shield: {
+          title: "必殺技 1：初回割シールド（最速・即現金化）",
+          offer: "冷凍宅配弁当のリンク限定初回割（1件 1,500〜4,000円目安／成約率3〜6%狙い）",
+          caveat: "「2回目から通常料金に戻る。合わなければ初回到着後に1分で停止する画面もそのまま見せるぞ」",
+          role: "プロフまとめ1番目・X返信欄PRリンクへ直結し、初月から収益を作る柱",
+          line: "決め台詞：「疲れて4,000円の出前を押す前に待てい！今夜は洗い物ゼロで乗り切る初回割シールド発動だ！」"
+        },
+        scan: {
+          title: "必殺技 2：押し入れ現金化スキャン（心理壁ゼロ）",
+          offer: "箱に詰めて送るだけのスマホ・服・ゲーム無料宅配買取（1件 1,500〜5,000円目安）",
+          caveat: "「査定額を見て納得できなければキャンセル返送無料。本人確認書類だけは準備しろよ」",
+          role: "視聴者の持ち出し0円で申し込みやすく、軍資金を作って次の体験や宅食へ回す加速役",
+          line: "決め台詞：「今月ピンチだと嘆く前に、その眠っている箱をスキャンせよ！押し入れ現金化ビーム！」"
+        },
+        code: {
+          title: "必殺技 3：シークレットコード展開（中期ストック本命）",
+          offer: "観光チケット・現地体験の専用クーポンコード型（例：報酬5%目安・決済で開いても報酬消滅ゼロ）",
+          caveat: "「対象外施設と割引上限（例：1,000円まで等）と有効期限だけは決済前に目視確認しろ」",
+          role: "1,000フォロワー以降の主力。Safari等で開き直されても成果が消えない最強導線",
+          line: "決め台詞：「窓口でそのまま買うな！スマホ画面にこの合言葉を打ち込め、シークレットコード展開！」"
+        },
+        coupon: {
+          title: "必殺技 4：3枚重ねクーポン召喚（保存・拡散集客専用）",
+          offer: "5と0のつく日・大型セール時の宿クーポン併用（報酬1%・確定は宿泊2〜4ヶ月後のため集客枠）",
+          caveat: "「予約完了後のクーポン後付けは不可。さらに無料キャンセル期限の日時は必ずスクショしておけ」",
+          role: "稼ぐ本命ではなく『このアカウントをフォローしないと損』と思わせてフォロワーを増やす集客エンジン",
+          line: "決め台詞：「まだ無料キャンセル期間だ！共通・宿・自治体の3種併用ルールを今すぐ確認しろ！」"
+        }
+      };
+
+      var skillBtns = document.querySelectorAll("#skillTabs .seg-btn");
+      var dTitle = document.getElementById("skillDetailTitle");
+      var dOffer = document.getElementById("skillDetailOffer");
+      var dCaveat = document.getElementById("skillDetailCaveat");
+      var dRole = document.getElementById("skillDetailRole");
+      var dLine = document.getElementById("skillDetailLine");
+
+      skillBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var key = btn.getAttribute("data-skill") || "shield";
+          var item = skillsData[key] || skillsData.shield;
+          if (dTitle) dTitle.textContent = item.title;
+          if (dOffer) dOffer.textContent = item.offer;
+          if (dCaveat) dCaveat.textContent = item.caveat;
+          if (dRole) dRole.textContent = item.role;
+          if (dLine) dLine.textContent = item.line;
+
+          skillBtns.forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle("is-active", active);
+            b.setAttribute("aria-pressed", active ? "true" : "false");
+          });
+        });
+      });
+
+      var copyHeroBtn = document.getElementById("copyHeroScriptBtn");
+      if (copyHeroBtn) {
+        copyHeroBtn.addEventListener("click", function () {
+          var scriptTxt = [
+            "【トクダネ家 × AIスーパーリス『チップ』 第1話 32秒台本（景表法準拠）】",
+            "0.0-1.5s 父「家族四人の温泉宿、ごまんえんで予約完了！」",
+            "1.5-2.8s チップ（渋低音）「待てい。そのうっかり払い、俺が斬る！」",
+            "2.8-4.8s 共通バンク「家計防衛、チップ参上！」",
+            "4.8-9.8s 母「クーポンも確認せず押したの？」／チップ「落ち着け、まだ無料キャンセル期限内だ」",
+            "9.8-22.5s チップ「ひとつ、5と0のつく日と宿クーポンを併用確認。ふたつ、現地体験は専用コードも確認。みっつ、同じプランの税込総額を見比べろ」",
+            "22.5-25.5s 父「えっ、確認しただけで条件が合って合計一万円も軽くなったぞ！（※条件・時期により変動）」",
+            "25.5-29.5s チップ「ふん。知らずに払う『うっかり税』が一番の浪費だ。確認は返信欄へ」",
+            "29.5-32.0s [保存版レシート静止] 旅行前チェック3か条 + 本日の背徳宣言：浮いた分で深夜のアイス全額投資（あなたなら何食う？）"
+          ].join("\n");
+
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(scriptTxt).then(function () {
+              copyHeroBtn.textContent = "コピーしました";
+              setTimeout(function () {
+                copyHeroBtn.textContent = "進化版 第1話台本をコピー";
+              }, 1800);
+            }).catch(function () {
+              copyHeroBtn.textContent = "手動コピーしてください";
+            });
+          } else {
+            copyHeroBtn.textContent = "コピー完了（PC推奨）";
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
