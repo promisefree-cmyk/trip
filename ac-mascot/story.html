@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ACストーリー">
-<title>ACカイロ 毎朝ストーリー自動更新室｜えーしーろー空き枠動画</title>
+<title>ACカイロ 毎朝ストーリー更新室｜今日のおすすめ空き枠動画</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -16,7 +16,6 @@
     --surface: #FFFFFF;
     --ink: #022441;
     --scrub: #304C6E;
-    --peach: #E79F77;
     --mint: #0E8A6D;
     --border: #DCE4EE;
     --muted: #526377;
@@ -27,42 +26,37 @@
     background: var(--bg);
     color: var(--ink);
     font-family: "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
-    line-height: 1.7;
+    line-height: 1.65;
   }
   header {
     background: var(--ink);
     color: #FFFFFF;
-    padding: 22px 18px;
+    padding: 18px 16px;
     border-bottom: 4px solid var(--mint);
   }
-  .wrap { max-width: 920px; margin: 0 auto; padding: 0 16px; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 14px; }
   .live-pill {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    font-size: 12px;
+    gap: 7px;
+    font-size: 11.5px;
     font-weight: 800;
     color: #A7F3D0;
     background: rgba(14,138,109,0.22);
     border: 1px solid rgba(167,243,208,0.4);
-    padding: 4px 12px;
+    padding: 3px 11px;
     border-radius: 999px;
-    margin-bottom: 8px;
+    margin-bottom: 7px;
   }
-  .live-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #34D399;
-  }
-  h1 { margin: 0 0 6px; font-size: clamp(20px, 4.4vw, 27px); font-weight: 800; line-height: 1.3; }
-  .lead { margin: 0; font-size: 13.5px; color: #D7E3F0; }
+  .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #34D399; flex: 0 0 7px; }
+  h1 { margin: 0 0 4px; font-size: clamp(19px, 4.4vw, 25px); font-weight: 800; line-height: 1.3; }
+  .lead { margin: 0; font-size: 13px; color: #D7E3F0; }
 
-  main { padding: 20px 0 56px; }
+  main { padding: 16px 0 44px; }
   .grid {
     display: grid;
-    grid-template-columns: minmax(290px, 396px) 1fr;
-    gap: 22px;
+    grid-template-columns: minmax(300px, 420px) 1fr;
+    gap: 18px;
     align-items: start;
   }
   @media (max-width: 780px) {
@@ -72,45 +66,131 @@
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 20px;
-    padding: 18px;
-    box-shadow: 0 8px 26px rgba(2, 36, 65, 0.05);
+    padding: 16px;
+    box-shadow: 0 8px 24px rgba(2, 36, 65, 0.05);
   }
-  .tabs {
+  .sec-k {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--muted);
+    margin: 0 0 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  /* Voice 2-way segmented toggle */
+  .voice-seg {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    padding: 4px;
+    background: #EFF4F9;
+    border-radius: 13px;
+    margin-bottom: 12px;
+  }
+  .voice-btn {
+    min-width: 0;
+    min-height: 40px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.14s;
+  }
+  .voice-btn.active {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 2px 8px rgba(2,36,65,0.10);
+  }
+
+  /* Ranked Today's Picks (Optimal Order #1 -> #4) */
+  .pick-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
     margin-bottom: 14px;
   }
-  .v-tab {
+  .pick-row {
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 11px;
+    border-radius: 13px;
+    border: 2px solid var(--border);
+    background: #F7FAFD;
+    color: var(--ink);
+    text-align: left;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.14s;
+  }
+  .pick-row:hover { border-color: #9FB5CE; }
+  .pick-row.active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #FFFFFF;
+  }
+  .rank-pill {
+    flex: 0 0 38px;
+    text-align: center;
+    padding: 3px 0;
+    border-radius: 8px;
+    font-size: 11.5px;
+    font-weight: 800;
+  }
+  .rank-pill.r1 { background: #FDE047; color: #022441; }
+  .rank-pill.r2 { background: #E2E8F0; color: #022441; }
+  .rank-pill.r3 { background: #FED7AA; color: #7C2D12; }
+  .rank-pill.r4 { background: #DBEAFE; color: #1E3A8A; }
+  .pick-main {
+    flex: 1;
     min-width: 0;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 2px;
-    min-height: 54px;
-    padding: 7px 6px;
-    border-radius: 13px;
-    border: 2px solid var(--border);
-    background: #F4F7FB;
-    color: var(--ink);
-    font-family: inherit;
-    font-size: 12.5px;
+    gap: 1px;
+  }
+  .pick-title {
+    font-size: 13.5px;
     font-weight: 800;
     line-height: 1.25;
     white-space: nowrap;
-    cursor: pointer;
-    transition: all 0.15s;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
-  .v-tab .sub { font-size: 10.5px; font-weight: 700; opacity: 0.78; }
-  .v-tab.active { background: var(--ink); color: #FDE047; border-color: var(--ink); }
-  .v-tab.active .sub { color: #FFFFFF; opacity: 0.92; }
+  .pick-sub {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    line-height: 1.2;
+  }
+  .pick-row.active .pick-sub { color: #CBD5E1; }
+  .reason-tag {
+    flex: 0 0 auto;
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: #ECFDF5;
+    color: #065F46;
+    white-space: nowrap;
+  }
+  .pick-row.active .reason-tag {
+    background: rgba(52,211,153,0.20);
+    color: #A7F3D0;
+  }
 
   .phone-frame {
     width: 100%;
-    max-width: 340px;
+    max-width: 326px;
     margin: 0 auto;
-    border-radius: 24px;
+    border-radius: 22px;
     overflow: hidden;
     border: 4px solid var(--ink);
     background: #0B1929;
@@ -118,19 +198,19 @@
   }
   video { display: block; width: 100%; height: 100%; object-fit: cover; }
 
-  .btn-stack { display: flex; flex-direction: column; gap: 10px; margin-top: 15px; }
+  .btn-stack { display: flex; flex-direction: column; gap: 9px; margin-top: 13px; }
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     min-height: 48px;
-    padding: 0 16px;
+    padding: 0 14px;
     border-radius: 12px;
     background: var(--mint);
     color: #FFFFFF;
     text-decoration: none;
     font-family: inherit;
-    font-size: 15px;
+    font-size: 14.5px;
     font-weight: 800;
     border: none;
     cursor: pointer;
@@ -140,61 +220,33 @@
   .btn.navy:hover { background: var(--ink); }
   .btn.sub { background: #F3F6FA; color: var(--ink); border: 1.5px solid var(--border); }
   .btn.sub:hover { background: #E6EEF6; }
-  .note { margin: 2px 0 0; font-size: 12px; color: var(--muted); text-align: center; line-height: 1.6; }
+  .note { margin: 2px 0 0; font-size: 11.5px; color: var(--muted); text-align: center; line-height: 1.55; }
 
-  h2 { margin: 0 0 12px; font-size: 18px; font-weight: 800; }
-  .slot-summary {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-bottom: 18px;
-  }
+  h2 { margin: 0 0 10px; font-size: 16.5px; font-weight: 800; }
+  .slot-summary { display: flex; flex-direction: column; gap: 9px; margin-bottom: 14px; }
   .slot-row {
     background: #F4F7FB;
     border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 12px 14px;
+    border-radius: 13px;
+    padding: 10px 13px;
   }
-  .slot-k { font-size: 12px; font-weight: 800; color: var(--muted); display: block; }
-  .slot-v { font-size: 15px; font-weight: 800; color: var(--ink); margin-top: 2px; display: block; }
+  .slot-k { font-size: 11.5px; font-weight: 800; color: var(--muted); display: block; }
+  .slot-v { font-size: 14.5px; font-weight: 800; color: var(--ink); margin-top: 2px; display: block; }
 
-  .steps-box {
-    background: #ECFDF5;
-    border: 1.5px solid rgba(14,138,109,0.28);
-    border-radius: 14px;
-    padding: 14px 16px;
-    font-size: 13.5px;
-    color: #064E3B;
-  }
-  .steps-box ol { margin: 6px 0 0; padding-left: 20px; }
-  .steps-box li { margin-bottom: 4px; }
   .link-box {
-    margin-top: 18px;
     background: #F4F7FB;
     border: 1.5px solid var(--border);
-    border-radius: 16px;
-    padding: 14px;
+    border-radius: 15px;
+    padding: 13px;
   }
-  .link-box h3 {
-    margin: 0 0 10px;
-    font-size: 15px;
-    font-weight: 800;
-    color: var(--ink);
-  }
+  .link-box h3 { margin: 0 0 8px; font-size: 14px; font-weight: 800; color: var(--ink); }
   .url-card {
     background: #FFFFFF;
     border: 1px solid var(--border);
     border-radius: 12px;
     padding: 10px 12px;
-    margin-bottom: 8px;
   }
-  .url-card:last-child { margin-bottom: 0; }
-  .url-title {
-    font-size: 12.5px;
-    font-weight: 800;
-    color: var(--ink);
-    margin-bottom: 4px;
-  }
+  .url-title { font-size: 12.5px; font-weight: 800; color: var(--ink); margin-bottom: 4px; }
   .url-text {
     display: block;
     font-size: 12px;
@@ -203,10 +255,7 @@
     text-decoration: underline;
     margin-bottom: 8px;
   }
-  .url-actions {
-    display: flex;
-    gap: 8px;
-  }
+  .url-actions { display: flex; gap: 8px; }
   .mini-btn {
     flex: 1;
     min-height: 38px;
@@ -230,17 +279,66 @@
     border-color: var(--border);
     background: #F8FAFC;
     color: var(--ink);
-    flex: 0 0 88px;
+    flex: 0 0 84px;
   }
-  .mini-btn.open:hover { background: #E6EEF6; }
-  .ev-section {
-    margin-top: 22px;
+
+  /* Collapsed Storage Drawers (closed by default -> ZERO clutter!) */
+  .drawers {
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
   }
+  details.drawer {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  details.drawer > summary {
+    list-style: none;
+    padding: 13px 16px;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--scrub);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  details.drawer > summary::-webkit-details-marker { display: none; }
+  details.drawer > summary::after {
+    content: "開く ▾";
+    flex: 0 0 auto;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--muted);
+    background: #F1F5F9;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  details.drawer[open] > summary::after { content: "閉じる ▴"; }
+  .drawer-body {
+    padding: 0 16px 16px;
+    border-top: 1px solid #EEF2F7;
+  }
+  .steps-box {
+    margin-top: 12px;
+    background: #ECFDF5;
+    border: 1px solid rgba(14,138,109,0.26);
+    border-radius: 13px;
+    padding: 12px 14px;
+    font-size: 13px;
+    color: #064E3B;
+  }
+  .steps-box ol { margin: 6px 0 0; padding-left: 18px; }
+  .steps-box li { margin-bottom: 3px; }
+  .sub-h { margin: 16px 0 8px; font-size: 14px; font-weight: 800; color: var(--ink); }
   .ev-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
-    margin-top: 12px;
+    gap: 10px;
   }
   @media (max-width: 720px) {
     .ev-grid { grid-template-columns: repeat(2, 1fr); }
@@ -248,26 +346,24 @@
   .ev-card {
     background: #F8FAFC;
     border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 8px;
+    border-radius: 13px;
+    padding: 7px;
     text-align: center;
   }
   .ev-card img {
     width: 100%;
     aspect-ratio: 9 / 16;
     object-fit: cover;
-    border-radius: 10px;
+    border-radius: 9px;
     border: 1px solid rgba(2,36,65,0.10);
     display: block;
   }
-  .ev-name { font-size: 13px; font-weight: 800; color: var(--ink); margin-top: 7px; }
-  .ev-per { font-size: 11px; font-weight: 700; color: var(--muted); }
-  .ev-note { margin: 10px 0 0; font-size: 12px; color: var(--muted); line-height: 1.6; }
-  .cal-head { margin: 18px 0 10px; font-size: 14px; font-weight: 800; color: var(--ink); }
+  .ev-name { font-size: 12.5px; font-weight: 800; color: var(--ink); margin-top: 6px; }
+  .ev-per { font-size: 10.5px; font-weight: 700; color: var(--muted); }
   .cal-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
+    gap: 7px;
   }
   @media (max-width: 720px) {
     .cal-grid { grid-template-columns: repeat(2, 1fr); }
@@ -277,62 +373,77 @@
     display: flex;
     flex-direction: column;
     gap: 2px;
-    padding: 8px 10px;
-    border-radius: 11px;
+    padding: 7px 9px;
+    border-radius: 10px;
     background: #F4F7FB;
     border: 1px solid var(--border);
   }
-  .cal-pill.active {
-    background: #ECFDF5;
-    border-color: var(--mint);
-  }
-  .cal-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    display: inline-block;
-    margin-bottom: 2px;
-  }
-  .cal-name { font-size: 12px; font-weight: 800; color: var(--ink); line-height: 1.3; }
-  .cal-per { font-size: 10.5px; font-weight: 700; color: var(--muted); line-height: 1.3; }
-  footer { text-align: center; font-size: 12px; color: var(--muted); padding: 0 16px 36px; }
+  .cal-pill.active { background: #ECFDF5; border-color: var(--mint); }
+  .cal-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; margin-bottom: 2px; }
+  .cal-name { font-size: 11.5px; font-weight: 800; color: var(--ink); line-height: 1.3; }
+  .cal-per { font-size: 10px; font-weight: 700; color: var(--muted); line-height: 1.3; }
+  footer { text-align: center; font-size: 11.5px; color: var(--muted); padding: 0 16px 32px; }
 </style>
 </head>
 <body>
 <header>
   <div class="wrap">
-    <div class="live-pill"><span class="live-dot"></span><span>自動取得：12/8(火) 15:52 時点</span></div>
+    <div class="live-pill"><span class="live-dot"></span><span>自動取得：12/8(火) 15:52 時点 · 中目黒 雨予報</span></div>
     <h1>ACカイロ 毎朝ストーリー更新室</h1>
-    <p class="lead">公式予約ページから庭野院長・杉山先生の最新空き枠を自動取得し、えーしーろーのストーリー動画を作成しました。保存してリンクスタンプを貼るだけで投稿できます。</p>
+    <p class="lead">12/9(水)にそのまま使える動画だけを、今日のおすすめ順に表示しています。</p>
   </div>
 </header>
 
 <main class="wrap">
   <div class="grid">
     <div class="card">
-      <div class="tabs">
-        <button id="tab-day_wanko" class="v-tab active" type="button" onclick="switchVar('day_wanko')">
-          <span>① 12/9(水) わんこ</span>
-          <span class="sub">1日ピックアップ・京都弁</span>
+      <div class="sec-k"><span>① 声を選ぶ</span><span>京都弁・2タイプ</span></div>
+      <div class="voice-seg">
+        <button id="voice-wanko" class="voice-btn active" type="button" onclick="selectVoice('wanko')">わんこ声（京都弁）</button>
+        <button id="voice-dandy" class="voice-btn" type="button" onclick="selectVoice('dandy')">ダンディー声（京都弁）</button>
+      </div>
+
+      <div class="sec-k"><span>② 今日使える動画を選ぶ</span><span>おすすめ順</span></div>
+      <div class="pick-list">
+        
+        <button id="slot-day" class="pick-row active" type="button" onclick="selectSlot('day')">
+          <span class="rank-pill r1">1位</span>
+          <span class="pick-main">
+            <span class="pick-title">雨の日・低気圧ケア</span>
+            <span class="pick-sub">12/9(水) 1日枠</span>
+          </span>
+          <span class="reason-tag">中目黒が雨予報</span>
         </button>
-        <button id="tab-day_dandy" class="v-tab" type="button" onclick="switchVar('day_dandy')">
-          <span>② 12/9(水) ダンディー</span>
-          <span class="sub">1日ピックアップ・京都弁</span>
+        <button id="slot-p2" class="pick-row" type="button" onclick="selectSlot('p2')">
+          <span class="rank-pill r2">2位</span>
+          <span class="pick-main">
+            <span class="pick-title">冬（雪デザイン）</span>
+            <span class="pick-sub">12/9(水) 1日枠</span>
+          </span>
+          <span class="reason-tag">今の季節に最適</span>
         </button>
-        <button id="tab-3days_wanko" class="v-tab" type="button" onclick="switchVar('3days_wanko')">
-          <span>③ 3日間・わんこ</span>
-          <span class="sub">12/9(水)〜12/11(金)</span>
+        <button id="slot-p3" class="pick-row" type="button" onclick="selectSlot('p3')">
+          <span class="rank-pill r3">3位</span>
+          <span class="pick-main">
+            <span class="pick-title">カイロ＆姿勢リセット</span>
+            <span class="pick-sub">12/9(水) 1日枠</span>
+          </span>
+          <span class="reason-tag">水曜の週なかケア</span>
         </button>
-        <button id="tab-3days_dandy" class="v-tab" type="button" onclick="switchVar('3days_dandy')">
-          <span>④ 3日間・ダンディー</span>
-          <span class="sub">12/9(水)〜12/11(金)</span>
+        <button id="slot-3days" class="pick-row" type="button" onclick="selectSlot('3days')">
+          <span class="rank-pill r4">4位</span>
+          <span class="pick-main">
+            <span class="pick-title">3日間まとめ</span>
+            <span class="pick-sub">12/9(水)〜12/11(金)</span>
+          </span>
+          <span class="reason-tag">まとめて案内</span>
         </button>
       </div>
 
       <div class="phone-frame">
         <video id="story-video" controls playsinline loop preload="metadata"
-               poster="ac_story_day_poster.jpg?v=202612081846"
-               src="ac_story_day_wanko.mp4?v=202612081846">
+               poster="ac_story_day_poster.jpg?v=202612081924"
+               src="ac_story_day_wanko.mp4?v=202612081924">
           お使いのブラウザでは動画を再生できません。
         </video>
       </div>
@@ -340,13 +451,12 @@
       <div class="btn-stack">
         <button id="save-btn" class="btn" type="button" onclick="saveVideoSmart()">この動画を保存（スマホ写真・PC）</button>
         <button id="copy-link-btn" class="btn navy" type="button" onclick="copyReserveLink(this)">公式予約フォームURLをコピー</button>
-        <button id="dl-btn" class="btn sub" type="button" onclick="downloadDirect()">ファイルとして直接保存</button>
-        <p id="status-note" class="note">iPhoneは緑ボタン→「ビデオを保存」で写真アプリに入ります。動画下部の点線枠にインスタの「リンク」スタンプを貼るとぴったり収まります。</p>
+        <p id="status-note" class="note">iPhoneは緑ボタン→「ビデオを保存」で写真アプリに入ります。動画下部の点線枠にリンクスタンプを貼るだけです。</p>
       </div>
     </div>
 
     <div class="card">
-      <h2>取得済みの最新空き枠（12/9(水)）</h2>
+      <h2>本日の空き枠（12/9(水)）</h2>
       <div class="slot-summary">
         <div class="slot-row">
           <span class="slot-k">庭野 祥 院長</span>
@@ -356,28 +466,10 @@
           <span class="slot-k">杉山 慶彦 先生</span>
           <span class="slot-v">12:30（初診OK） ／ 13:15 ／ 15:30（初診OK） ／ 16:15</span>
         </div>
-        <div class="slot-row">
-          <span class="slot-k">現在のデザイン仕様</span>
-          <span class="slot-v">冬（雪デザイン）（時期で自動切替）</span>
-        </div>
-        <div class="slot-row">
-          <span class="slot-k">データ取得元</span>
-          <span class="slot-v">ACカイロ公式予約カレンダー（12/8(火) 15:52 時点）</span>
-        </div>
-      </div>
-
-      <div class="steps-box">
-        <strong>毎朝10秒・ストーリー投稿のしかた</strong>
-        <ol>
-          <li>上の緑ボタンで動画をスマホの写真アプリへ保存します。</li>
-          <li>下の「予約フォームのリンク」を1タップでコピーします。</li>
-          <li>インスタのストーリーズで動画を選び、下部枠に「リンク」スタンプを貼り付けて投稿するだけ！</li>
-        </ol>
       </div>
 
       <div class="link-box">
-        <h3>ストーリーに貼る予約フォームのリンク</h3>
-        
+        <h3>ストーリーに貼る予約フォーム</h3>
         <div class="url-card">
           <div class="url-title">ACカイロ 公式予約フォーム<span style="display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#0E8A6D;color:#fff;font-size:10.5px;">スタンプ用</span></div>
           <a class="url-text" href="https://www.ac-chiro.com/reserve" target="_blank" rel="noopener">https://www.ac-chiro.com/reserve</a>
@@ -387,110 +479,123 @@
           </div>
         </div>
       </div>
-
-      <div class="btn-stack" style="margin-top:14px;">
-        <a class="btn sub" href="reel.html?v=17">えーしーろー紹介リール試写室へ</a>
-      </div>
     </div>
   </div>
 
-  <div id="nonseasonal" class="card ev-section">
-    <h2>季節以外のパターン見本（8種）</h2>
-    <p class="ev-note" style="margin-top:0;">天気・残り枠数・院ならではの記念日・曜日のお悩みに合わせた非季節デザイン8種です。ご希望のパターンを自動切替へ組み込めます。</p>
-    <div class="ev-grid">
-      
+  <!-- Non-essential guides & other archived designs are strictly collapsed by default -->
+  <div class="drawers">
+    <details class="drawer">
+      <summary>投稿手順・直接保存・紹介リールを見る</summary>
+      <div class="drawer-body">
+        <div class="steps-box">
+          <strong>毎朝10秒・ストーリー投稿のしかた</strong>
+          <ol>
+            <li>おすすめ順から今日の動画を選び、緑ボタンで写真アプリへ保存します。</li>
+            <li>「公式予約フォームURLをコピー」を1タップします。</li>
+            <li>インスタのストーリーズで動画を選び、下部枠に「リンク」スタンプを貼って投稿します。</li>
+          </ol>
+        </div>
+        <div class="btn-stack">
+          <button id="dl-btn" class="btn sub" type="button" onclick="downloadDirect()">現在選択中の動画をファイル保存（PC・予備用）</button>
+          <a class="btn sub" href="reel.html?v=17">えーしーろー紹介リール試写室へ</a>
+        </div>
+      </div>
+    </details>
+
+    <details id="archive-drawer" class="drawer">
+      <summary>他のデザイン見本・年間カレンダーを見る（全30パターン）</summary>
+      <div class="drawer-body">
+        <div class="sub-h">季節以外のパターン見本（8種）</div>
+        <div class="ev-grid">
+          
         <div class="ev-card">
-          <img src="ac_story_prev_ns_rainy.jpg?v=202612081846" alt="雨の日・低気圧ケア仕様見本" loading="lazy">
+          <img src="ac_story_prev_ns_rainy.jpg?v=202612081924" alt="雨の日・低気圧ケア仕様見本" loading="lazy">
           <div class="ev-name">雨の日・低気圧ケア</div>
           <div class="ev-per">雨天連動（黄色レイン帽）</div>
         </div>
         <div class="ev-card">
-          <img src="ac_story_prev_ns_sunny.jpg?v=202612081846" alt="ぽかぽか快晴ケア仕様見本" loading="lazy">
+          <img src="ac_story_prev_ns_sunny.jpg?v=202612081924" alt="ぽかぽか快晴ケア仕様見本" loading="lazy">
           <div class="ev-name">ぽかぽか快晴ケア</div>
           <div class="ev-per">快晴連動（サングラス）</div>
         </div>
         <div class="ev-card">
-          <img src="ac_story_prev_ns_urgent.jpg?v=202612081846" alt="残りわずか速報仕様見本" loading="lazy">
+          <img src="ac_story_prev_ns_urgent.jpg?v=202612081924" alt="残りわずか速報仕様見本" loading="lazy">
           <div class="ev-name">残りわずか速報</div>
           <div class="ev-per">空き3枠以下で緊急切替</div>
         </div>
         <div class="ev-card">
-          <img src="ac_story_prev_ns_wanwan.jpg?v=202612081846" alt="ワンワンの日・犬の日仕様見本" loading="lazy">
+          <img src="ac_story_prev_ns_wanwan.jpg?v=202612081924" alt="ワンワンの日・犬の日仕様見本" loading="lazy">
           <div class="ev-name">ワンワンの日・犬の日</div>
           <div class="ev-per">毎月11日・11/1（王冠）</div>
         </div>
         <div class="ev-card">
-          <img src="ac_story_prev_ns_posture.jpg?v=202612081846" alt="カイロ＆姿勢リセット仕様見本" loading="lazy">
+          <img src="ac_story_prev_ns_posture.jpg?v=202612081924" alt="カイロ＆姿勢リセット仕様見本" loading="lazy">
           <div class="ev-name">カイロ＆姿勢リセット</div>
           <div class="ev-per">9/18・11/4・週なかケア</div>
         </div>
         <div class="ev-card">
-          <img src="ac_story_prev_ns_sleep.jpg?v=202612081846" alt="ぐっすり睡眠ケア仕様見本" loading="lazy">
+          <img src="ac_story_prev_ns_sleep.jpg?v=202612081924" alt="ぐっすり睡眠ケア仕様見本" loading="lazy">
           <div class="ev-name">ぐっすり睡眠ケア</div>
           <div class="ev-per">睡眠の日・お疲れケア</div>
         </div>
         <div class="ev-card">
-          <img src="ac_story_prev_ns_desk.jpg?v=202612081846" alt="デスクワーク首肩ケア仕様見本" loading="lazy">
+          <img src="ac_story_prev_ns_desk.jpg?v=202612081924" alt="デスクワーク首肩ケア仕様見本" loading="lazy">
           <div class="ev-name">デスクワーク首肩ケア</div>
           <div class="ev-per">平日疲れ（蒸しタオル）</div>
         </div>
         <div class="ev-card">
-          <img src="ac_story_prev_ns_weekend.jpg?v=202612081846" alt="週末ご褒美ケア仕様見本" loading="lazy">
+          <img src="ac_story_prev_ns_weekend.jpg?v=202612081924" alt="週末ご褒美ケア仕様見本" loading="lazy">
           <div class="ev-name">週末ご褒美ケア</div>
           <div class="ev-per">土日向け（ベレー帽）</div>
         </div>
-    </div>
-  </div>
-
-  <div class="card ev-section">
-    <h2>年間18イベント＋四季 自動切替</h2>
-    <p class="ev-note" style="margin-top:0;">毎年の祝日や行事（全22パターン）に合わせて、えーしーろーの衣装・背景・吹き出しが自動で切り替わります。</p>
-    <div class="ev-grid">
-      
+        </div>
+        <div class="sub-h">季節イベントのパターン見本（8種）</div>
+        <div class="ev-grid">
+          
         <div class="ev-card">
-          <img src="ac_story_prev_christmas.jpg?v=202612081846" alt="クリスマス仕様見本" loading="lazy">
+          <img src="ac_story_prev_christmas.jpg?v=202612081924" alt="クリスマス仕様見本" loading="lazy">
           <div class="ev-name">クリスマス</div>
           <div class="ev-per">12/15〜12/25</div>
         </div>
         <div class="ev-card">
-          <img src="ac_story_prev_newyear.jpg?v=202612081846" alt="お正月（謹賀新年）仕様見本" loading="lazy">
+          <img src="ac_story_prev_newyear.jpg?v=202612081924" alt="お正月（謹賀新年）仕様見本" loading="lazy">
           <div class="ev-name">お正月（謹賀新年）</div>
           <div class="ev-per">1/1〜1/7</div>
         </div>
         <div class="ev-card">
-          <img src="ac_story_prev_setsubun.jpg?v=202612081846" alt="節分仕様見本" loading="lazy">
+          <img src="ac_story_prev_setsubun.jpg?v=202612081924" alt="節分仕様見本" loading="lazy">
           <div class="ev-name">節分</div>
           <div class="ev-per">2/1〜2/3</div>
         </div>
         <div class="ev-card">
-          <img src="ac_story_prev_sakura.jpg?v=202612081846" alt="目黒川 桜まつり仕様見本" loading="lazy">
+          <img src="ac_story_prev_sakura.jpg?v=202612081924" alt="目黒川 桜まつり仕様見本" loading="lazy">
           <div class="ev-name">目黒川 桜まつり</div>
           <div class="ev-per">3/15〜4/12</div>
         </div>
         <div class="ev-card">
-          <img src="ac_story_prev_kodomonohi.jpg?v=202612081846" alt="こどもの日（GW）仕様見本" loading="lazy">
+          <img src="ac_story_prev_kodomonohi.jpg?v=202612081924" alt="こどもの日（GW）仕様見本" loading="lazy">
           <div class="ev-name">こどもの日（GW）</div>
           <div class="ev-per">4/29〜5/5</div>
         </div>
         <div class="ev-card">
-          <img src="ac_story_prev_summer.jpg?v=202612081846" alt="海の日・夏休み仕様見本" loading="lazy">
+          <img src="ac_story_prev_summer.jpg?v=202612081924" alt="海の日・夏休み仕様見本" loading="lazy">
           <div class="ev-name">海の日・夏休み</div>
           <div class="ev-per">海の日週・お盆</div>
         </div>
         <div class="ev-card">
-          <img src="ac_story_prev_sports.jpg?v=202612081846" alt="スポーツ・体育の日仕様見本" loading="lazy">
+          <img src="ac_story_prev_sports.jpg?v=202612081924" alt="スポーツ・体育の日仕様見本" loading="lazy">
           <div class="ev-name">スポーツ・体育の日</div>
           <div class="ev-per">10月第2月曜の週</div>
         </div>
         <div class="ev-card">
-          <img src="ac_story_prev_halloween.jpg?v=202612081846" alt="ハロウィン仕様見本" loading="lazy">
+          <img src="ac_story_prev_halloween.jpg?v=202612081924" alt="ハロウィン仕様見本" loading="lazy">
           <div class="ev-name">ハロウィン</div>
           <div class="ev-per">10/18〜10/31</div>
         </div>
-    </div>
-    <div class="cal-head">自動対応している年間18イベント一覧（通常時は春夏秋冬の4季節デザイン）</div>
-    <div class="cal-grid">
-      
+        </div>
+        <div class="sub-h">自動対応する年間18イベント一覧（通常時は四季デザイン）</div>
+        <div class="cal-grid">
+          
         <div class="cal-pill">
           <span class="cal-dot" style="background:#D9383A;"></span>
           <span class="cal-name">お正月（謹賀新年）</span>
@@ -581,7 +686,9 @@
           <span class="cal-name">年末ケア</span>
           <span class="cal-per">12/26〜12/31</span>
         </div>
-    </div>
+        </div>
+      </div>
+    </details>
   </div>
 </main>
 
@@ -589,56 +696,48 @@
 
 <script>
 const RESERVE_URL = "https://www.ac-chiro.com/reserve";
-const VARS = {
-  day_wanko: {
-    url: "ac_story_day_wanko.mp4?v=202612081846",
-    poster: "ac_story_day_poster.jpg?v=202612081846",
-    filename: "ac_story_12_9_wanko.mp4",
-    title: "ACカイロ 空き枠ストーリー（12/9(水)・わんこ声）"
-  },
-  day_dandy: {
-    url: "ac_story_day_dandy.mp4?v=202612081846",
-    poster: "ac_story_day_poster.jpg?v=202612081846",
-    filename: "ac_story_12_9_dandy.mp4",
-    title: "ACカイロ 空き枠ストーリー（12/9(水)・ダンディー声）"
-  },
-  "3days_wanko": {
-    url: "ac_story_3days_wanko.mp4?v=202612081846",
-    poster: "ac_story_3days_poster.jpg?v=202612081846",
-    filename: "ac_story_3days_12_9_wanko.mp4",
-    title: "ACカイロ 3日間空き枠ストーリー（わんこ声）"
-  },
-  "3days_dandy": {
-    url: "ac_story_3days_dandy.mp4?v=202612081846",
-    poster: "ac_story_3days_poster.jpg?v=202612081846",
-    filename: "ac_story_3days_12_9_dandy.mp4",
-    title: "ACカイロ 3日間空き枠ストーリー（ダンディー声）"
-  }
-};
+const VARS = {"day_wanko": {"url": "ac_story_day_wanko.mp4?v=202612081924", "poster": "ac_story_day_poster.jpg?v=202612081924", "filename": "ac_story_12_9_day_wanko.mp4", "title": "ACカイロ 空き枠ストーリー（1位・雨の日・低気圧ケア・わんこ声）"}, "day_dandy": {"url": "ac_story_day_dandy.mp4?v=202612081924", "poster": "ac_story_day_poster.jpg?v=202612081924", "filename": "ac_story_12_9_day_dandy.mp4", "title": "ACカイロ 空き枠ストーリー（1位・雨の日・低気圧ケア・ダンディー声）"}, "p2_wanko": {"url": "ac_story_p2_wanko.mp4?v=202612081924", "poster": "ac_story_p2_poster.jpg?v=202612081924", "filename": "ac_story_12_9_p2_wanko.mp4", "title": "ACカイロ 空き枠ストーリー（2位・冬（雪デザイン）・わんこ声）"}, "p2_dandy": {"url": "ac_story_p2_dandy.mp4?v=202612081924", "poster": "ac_story_p2_poster.jpg?v=202612081924", "filename": "ac_story_12_9_p2_dandy.mp4", "title": "ACカイロ 空き枠ストーリー（2位・冬（雪デザイン）・ダンディー声）"}, "p3_wanko": {"url": "ac_story_p3_wanko.mp4?v=202612081924", "poster": "ac_story_p3_poster.jpg?v=202612081924", "filename": "ac_story_12_9_p3_wanko.mp4", "title": "ACカイロ 空き枠ストーリー（3位・カイロ＆姿勢リセット・わんこ声）"}, "p3_dandy": {"url": "ac_story_p3_dandy.mp4?v=202612081924", "poster": "ac_story_p3_poster.jpg?v=202612081924", "filename": "ac_story_12_9_p3_dandy.mp4", "title": "ACカイロ 空き枠ストーリー（3位・カイロ＆姿勢リセット・ダンディー声）"}, "3days_wanko": {"url": "ac_story_3days_wanko.mp4?v=202612081924", "poster": "ac_story_3days_poster.jpg?v=202612081924", "filename": "ac_story_12_9_3days_wanko.mp4", "title": "ACカイロ 空き枠ストーリー（4位・3日間まとめ・わんこ声）"}, "3days_dandy": {"url": "ac_story_3days_dandy.mp4?v=202612081924", "poster": "ac_story_3days_poster.jpg?v=202612081924", "filename": "ac_story_12_9_3days_dandy.mp4", "title": "ACカイロ 空き枠ストーリー（4位・3日間まとめ・ダンディー声）"}};
 
-let activeKey = "day_wanko";
+let activeSlot = "day";
+let activeVoice = "wanko";
 const blobCache = {};
 const fileCache = {};
 let fetching = false;
 
-function switchVar(key) {
-  if (key === activeKey) return;
-  activeKey = key;
-  Object.keys(VARS).forEach(k => {
-    const el = document.getElementById("tab-" + k);
-    if (el) el.classList.toggle("active", k === key);
+function currentKey() { return activeSlot + "_" + activeVoice; }
+
+function applySelection() {
+  ["day", "p2", "p3", "3days"].forEach(s => {
+    const el = document.getElementById("slot-" + s);
+    if (el) el.classList.toggle("active", s === activeSlot);
   });
-  const cfg = VARS[key];
-  const v = document.getElementById("story-video");
-  v.pause();
-  v.poster = cfg.poster;
-  v.src = cfg.url;
-  v.load();
-  document.getElementById("status-note").textContent = "「" + cfg.title + "」に切り替えました。";
+  ["wanko", "dandy"].forEach(v => {
+    const el = document.getElementById("voice-" + v);
+    if (el) el.classList.toggle("active", v === activeVoice);
+  });
+  const cfg = VARS[currentKey()];
+  const vid = document.getElementById("story-video");
+  vid.pause();
+  vid.poster = cfg.poster;
+  vid.src = cfg.url;
+  vid.load();
+  document.getElementById("status-note").textContent = "「" + cfg.title + "」を表示中です。";
+}
+
+function selectSlot(slotKey) {
+  if (slotKey === activeSlot) return;
+  activeSlot = slotKey;
+  applySelection();
+}
+
+function selectVoice(voiceKey) {
+  if (voiceKey === activeVoice) return;
+  activeVoice = voiceKey;
+  applySelection();
 }
 
 async function ensureBlob(btn, statusEl) {
-  const key = activeKey;
+  const key = currentKey();
   const cfg = VARS[key];
   if (blobCache[key]) return blobCache[key];
   if (fetching) return null;
@@ -675,7 +774,7 @@ function triggerDownload(blob, filename) {
 }
 
 async function saveVideoSmart() {
-  const key = activeKey;
+  const key = currentKey();
   const cfg = VARS[key];
   const btn = document.getElementById("save-btn");
   const st = document.getElementById("status-note");
@@ -710,7 +809,7 @@ async function saveVideoSmart() {
 }
 
 async function downloadDirect() {
-  const key = activeKey;
+  const key = currentKey();
   const cfg = VARS[key];
   const btn = document.getElementById("dl-btn");
   const st = document.getElementById("status-note");
@@ -718,7 +817,7 @@ async function downloadDirect() {
   if (!b) return;
   triggerDownload(b, cfg.filename);
   btn.textContent = "保存を開始しました";
-  setTimeout(() => { btn.textContent = "ファイルとして直接保存"; }, 2200);
+  setTimeout(() => { btn.textContent = "現在選択中の動画をファイル保存（PC・予備用）"; }, 2200);
 }
 
 function copyText(text, btn) {
