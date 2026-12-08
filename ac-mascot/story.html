@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ACストーリー">
+<title>ACカイロ 毎朝ストーリー自動更新室｜えーしーろー空き枠動画</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FAF8F5;
+    --surface: #FFFFFF;
+    --ink: #022441;
+    --scrub: #304C6E;
+    --peach: #E79F77;
+    --mint: #0E8A6D;
+    --border: #DCE4EE;
+    --muted: #526377;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.7;
+  }
+  header {
+    background: var(--ink);
+    color: #FFFFFF;
+    padding: 22px 18px;
+    border-bottom: 4px solid var(--mint);
+  }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 16px; }
+  .live-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #A7F3D0;
+    background: rgba(14,138,109,0.22);
+    border: 1px solid rgba(167,243,208,0.4);
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #34D399;
+  }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 4.4vw, 27px); font-weight: 800; line-height: 1.3; }
+  .lead { margin: 0; font-size: 13.5px; color: #D7E3F0; }
+
+  main { padding: 20px 0 56px; }
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(290px, 396px) 1fr;
+    gap: 22px;
+    align-items: start;
+  }
+  @media (max-width: 780px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 18px;
+    box-shadow: 0 8px 26px rgba(2, 36, 65, 0.05);
+  }
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .v-tab {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-height: 54px;
+    padding: 7px 6px;
+    border-radius: 13px;
+    border: 2px solid var(--border);
+    background: #F4F7FB;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 800;
+    line-height: 1.25;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .v-tab .sub { font-size: 10.5px; font-weight: 700; opacity: 0.78; }
+  .v-tab.active { background: var(--ink); color: #FDE047; border-color: var(--ink); }
+  .v-tab.active .sub { color: #FFFFFF; opacity: 0.92; }
+
+  .phone-frame {
+    width: 100%;
+    max-width: 340px;
+    margin: 0 auto;
+    border-radius: 24px;
+    overflow: hidden;
+    border: 4px solid var(--ink);
+    background: #0B1929;
+    aspect-ratio: 9 / 16;
+  }
+  video { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+  .btn-stack { display: flex; flex-direction: column; gap: 10px; margin-top: 15px; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 16px;
+    border-radius: 12px;
+    background: var(--mint);
+    color: #FFFFFF;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 800;
+    border: none;
+    cursor: pointer;
+  }
+  .btn:hover { background: #0B7058; }
+  .btn.navy { background: var(--scrub); }
+  .btn.navy:hover { background: var(--ink); }
+  .btn.sub { background: #F3F6FA; color: var(--ink); border: 1.5px solid var(--border); }
+  .btn.sub:hover { background: #E6EEF6; }
+  .note { margin: 2px 0 0; font-size: 12px; color: var(--muted); text-align: center; line-height: 1.6; }
+
+  h2 { margin: 0 0 12px; font-size: 18px; font-weight: 800; }
+  .slot-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .slot-row {
+    background: #F4F7FB;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 14px;
+  }
+  .slot-k { font-size: 12px; font-weight: 800; color: var(--muted); display: block; }
+  .slot-v { font-size: 15px; font-weight: 800; color: var(--ink); margin-top: 2px; display: block; }
+
+  .steps-box {
+    background: #ECFDF5;
+    border: 1.5px solid rgba(14,138,109,0.28);
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-size: 13.5px;
+    color: #064E3B;
+  }
+  .steps-box ol { margin: 6px 0 0; padding-left: 20px; }
+  .steps-box li { margin-bottom: 4px; }
+  footer { text-align: center; font-size: 12px; color: var(--muted); padding: 0 16px 36px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="live-pill"><span class="live-dot"></span><span>自動取得：12/8(火) 12:50 時点</span></div>
+    <h1>ACカイロ 毎朝ストーリー更新室</h1>
+    <p class="lead">公式予約ページから庭野院長・杉山先生の最新空き枠を自動取得し、えーしーろーのストーリー動画を作成しました。保存してリンクスタンプを貼るだけで投稿できます。</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="grid">
+    <div class="card">
+      <div class="tabs">
+        <button id="tab-day_wanko" class="v-tab active" type="button" onclick="switchVar('day_wanko')">
+          <span>① 12/9(水) わんこ</span>
+          <span class="sub">1日ピックアップ・京都弁</span>
+        </button>
+        <button id="tab-day_dandy" class="v-tab" type="button" onclick="switchVar('day_dandy')">
+          <span>② 12/9(水) ダンディー</span>
+          <span class="sub">1日ピックアップ・京都弁</span>
+        </button>
+        <button id="tab-3days_wanko" class="v-tab" type="button" onclick="switchVar('3days_wanko')">
+          <span>③ 3日間・わんこ</span>
+          <span class="sub">12/9(水)〜12/11(金)</span>
+        </button>
+        <button id="tab-3days_dandy" class="v-tab" type="button" onclick="switchVar('3days_dandy')">
+          <span>④ 3日間・ダンディー</span>
+          <span class="sub">12/9(水)〜12/11(金)</span>
+        </button>
+      </div>
+
+      <div class="phone-frame">
+        <video id="story-video" controls playsinline loop preload="metadata"
+               poster="ac_story_day_poster.jpg?v=202612081258"
+               src="ac_story_day_wanko.mp4?v=202612081258">
+          お使いのブラウザでは動画を再生できません。
+        </video>
+      </div>
+
+      <div class="btn-stack">
+        <button id="save-btn" class="btn" type="button" onclick="saveVideoSmart()">このストーリー動画を保存（iPhone写真・PC）</button>
+        <button id="copy-link-btn" class="btn navy" type="button" onclick="copyReserveLink(this)">予約リンクをコピー（スタンプ貼り付け用）</button>
+        <button id="dl-btn" class="btn sub" type="button" onclick="downloadDirect()">ファイルとして直接保存</button>
+        <p id="status-note" class="note">iPhoneは緑ボタン→「ビデオを保存」で写真アプリに入ります。動画下部の点線枠にインスタの「リンク」スタンプを貼るとぴったり収まります。</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>取得済みの最新空き枠（12/9(水)）</h2>
+      <div class="slot-summary">
+        <div class="slot-row">
+          <span class="slot-k">庭野 祥 院長</span>
+          <span class="slot-v">11:45 ／ 18:30</span>
+        </div>
+        <div class="slot-row">
+          <span class="slot-k">杉山 慶彦 先生</span>
+          <span class="slot-v">12:30（初診OK） ／ 13:15 ／ 15:30（初診OK） ／ 16:15</span>
+        </div>
+        <div class="slot-row">
+          <span class="slot-k">データ取得元</span>
+          <span class="slot-v">ACカイロ公式予約カレンダー（12/8(火) 12:50 時点）</span>
+        </div>
+      </div>
+
+      <div class="steps-box">
+        <strong>毎朝10秒・ストーリー投稿のしかた</strong>
+        <ol>
+          <li>上の緑ボタンで動画をスマホの写真アプリへ保存します。</li>
+          <li>青いボタンで公式予約リンクをコピーします。</li>
+          <li>インスタのストーリーズで動画を選び、下部枠に「リンク」スタンプを貼り付けて投稿するだけ！</li>
+        </ol>
+      </div>
+
+      <div class="btn-stack" style="margin-top:16px;">
+        <a class="btn sub" href="https://www.ac-chiro.com/reserve" target="_blank" rel="noopener">公式予約カレンダーを確認する ↗</a>
+        <a class="btn sub" href="reel.html?v=17">えーしーろー紹介リール試写室へ</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>AC Chiropractic Nakameguro — Daily Story Auto-Update Room (noindex)</footer>
+
+<script>
+const RESERVE_URL = "https://www.ac-chiro.com/reserve";
+const VARS = {
+  day_wanko: {
+    url: "ac_story_day_wanko.mp4?v=202612081258",
+    poster: "ac_story_day_poster.jpg?v=202612081258",
+    filename: "ac_story_12_9_wanko.mp4",
+    title: "ACカイロ 空き枠ストーリー（12/9(水)・わんこ声）"
+  },
+  day_dandy: {
+    url: "ac_story_day_dandy.mp4?v=202612081258",
+    poster: "ac_story_day_poster.jpg?v=202612081258",
+    filename: "ac_story_12_9_dandy.mp4",
+    title: "ACカイロ 空き枠ストーリー（12/9(水)・ダンディー声）"
+  },
+  "3days_wanko": {
+    url: "ac_story_3days_wanko.mp4?v=202612081258",
+    poster: "ac_story_3days_poster.jpg?v=202612081258",
+    filename: "ac_story_3days_12_9_wanko.mp4",
+    title: "ACカイロ 3日間空き枠ストーリー（わんこ声）"
+  },
+  "3days_dandy": {
+    url: "ac_story_3days_dandy.mp4?v=202612081258",
+    poster: "ac_story_3days_poster.jpg?v=202612081258",
+    filename: "ac_story_3days_12_9_dandy.mp4",
+    title: "ACカイロ 3日間空き枠ストーリー（ダンディー声）"
+  }
+};
+
+let activeKey = "day_wanko";
+const blobCache = {};
+const fileCache = {};
+let fetching = false;
+
+function switchVar(key) {
+  if (key === activeKey) return;
+  activeKey = key;
+  Object.keys(VARS).forEach(k => {
+    const el = document.getElementById("tab-" + k);
+    if (el) el.classList.toggle("active", k === key);
+  });
+  const cfg = VARS[key];
+  const v = document.getElementById("story-video");
+  v.pause();
+  v.poster = cfg.poster;
+  v.src = cfg.url;
+  v.load();
+  document.getElementById("status-note").textContent = "「" + cfg.title + "」に切り替えました。";
+}
+
+async function ensureBlob(btn, statusEl) {
+  const key = activeKey;
+  const cfg = VARS[key];
+  if (blobCache[key]) return blobCache[key];
+  if (fetching) return null;
+  fetching = true;
+  const orig = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = "動画を読み込み中…";
+  try {
+    const res = await fetch(cfg.url, { cache: "force-cache" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const blob = await res.blob();
+    blobCache[key] = blob;
+    fileCache[key] = new File([blob], cfg.filename, { type: "video/mp4" });
+    return blob;
+  } catch (e) {
+    statusEl.textContent = "読み込みに失敗しました。通信環境をご確認のうえ再度お試しください。";
+    return null;
+  } finally {
+    fetching = false;
+    btn.disabled = false;
+    if (!blobCache[key]) btn.textContent = orig;
+  }
+}
+
+function triggerDownload(blob, filename) {
+  const u = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = u;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(u), 60000);
+}
+
+async function saveVideoSmart() {
+  const key = activeKey;
+  const cfg = VARS[key];
+  const btn = document.getElementById("save-btn");
+  const st = document.getElementById("status-note");
+  const wasCached = Boolean(fileCache[key]);
+  if (!fileCache[key]) {
+    const b = await ensureBlob(btn, st);
+    if (!b) return;
+  }
+  const file = fileCache[key];
+  if (typeof navigator.canShare === "function" && navigator.canShare({ files: [file] })) {
+    try {
+      await navigator.share({ files: [file], title: cfg.title });
+      btn.textContent = "このストーリー動画を保存（iPhone写真・PC）";
+      st.textContent = "共有メニューを開きました。「ビデオを保存」を選ぶと写真アプリに入ります。";
+      return;
+    } catch (err) {
+      if (err && err.name === "AbortError") {
+        btn.textContent = "このストーリー動画を保存（iPhone写真・PC）";
+        return;
+      }
+      if (!wasCached) {
+        btn.textContent = "準備完了！もう一度タップして写真へ保存";
+        st.textContent = "準備ができました。緑ボタンをもう一度タップしてください。";
+        return;
+      }
+    }
+  }
+  triggerDownload(blobCache[key], cfg.filename);
+  btn.textContent = "保存を開始しました";
+  st.textContent = "動画のダウンロードを開始しました。";
+  setTimeout(() => { btn.textContent = "このストーリー動画を保存（iPhone写真・PC）"; }, 2200);
+}
+
+async function downloadDirect() {
+  const key = activeKey;
+  const cfg = VARS[key];
+  const btn = document.getElementById("dl-btn");
+  const st = document.getElementById("status-note");
+  const b = await ensureBlob(btn, st);
+  if (!b) return;
+  triggerDownload(b, cfg.filename);
+  btn.textContent = "保存を開始しました";
+  setTimeout(() => { btn.textContent = "ファイルとして直接保存"; }, 2200);
+}
+
+function copyReserveLink(btn) {
+  navigator.clipboard.writeText(RESERVE_URL).then(() => {
+    btn.textContent = "予約リンクをコピーしました！";
+    setTimeout(() => { btn.textContent = "予約リンクをコピー（スタンプ貼り付け用）"; }, 2000);
+  });
+}
+</script>
+</body>
+</html>
