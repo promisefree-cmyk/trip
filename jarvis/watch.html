@@ -51,6 +51,8 @@ button, input, textarea { font-family: inherit; color: inherit; }
 }
 .watch-screen {
   position: relative; width: 100%; height: 100%; border-radius: 50%;
+  -webkit-clip-path: circle(50% at 50% 50%); clip-path: circle(50% at 50% 50%);
+  isolation: isolate;
   background: #000000; overflow: hidden; display: flex; flex-direction: column;
   border: 1px solid #1C2534;
 }
@@ -65,7 +67,7 @@ button, input, textarea { font-family: inherit; color: inherit; }
 body.view-phone .watch-bezel {
   width: 390px; height: 680px; border-radius: 36px; padding: 10px;
 }
-body.view-phone .watch-screen { border-radius: 28px; }
+body.view-phone .watch-screen { border-radius: 28px; clip-path: none; -webkit-clip-path: none; }
 body.view-phone .outer-ring { display: none; }
 body.view-phone .pane, body.view-phone .modal-scroll { padding-left: 16px; padding-right: 16px; padding-bottom: 48px; }
 body.view-phone .top-chrome { padding-top: 12px; max-width: 100%; }
@@ -74,7 +76,7 @@ body.view-phone .tabs-pill { width: calc(100% - 32px); max-width: 320px; }
 body.view-wide .watch-bezel {
   width: 680px; height: 680px; border-radius: 24px; padding: 8px;
 }
-body.view-wide .watch-screen { border-radius: 18px; }
+body.view-wide .watch-screen { border-radius: 18px; clip-path: none; -webkit-clip-path: none; }
 body.view-wide .outer-ring { display: none; }
 body.view-wide .pane, body.view-wide .modal-scroll { padding-left: 24px; padding-right: 24px; padding-bottom: 48px; }
 body.view-wide .top-chrome { padding-top: 12px; max-width: 100%; }
@@ -92,6 +94,7 @@ body.view-wide .tabs-pill { width: 300px; max-width: 300px; }
 }
 /* Real vertical smartphone: drop circular margins */
 @media (max-width: 540px) and (max-aspect-ratio: 4/5) {
+  .watch-screen { clip-path: none !important; -webkit-clip-path: none !important; }
   .outer-ring { display: none; }
   .top-chrome { padding-top: 12px !important; max-width: 100% !important; }
   .tabs-pill { width: calc(100% - 32px) !important; max-width: 340px !important; }
@@ -134,7 +137,7 @@ body.view-wide .tabs-pill { width: 300px; max-width: 300px; }
 }
 .pane {
   width: 33.3333%; height: 100%; overflow-y: auto;
-  padding: 8px 13% 120px; scrollbar-width: none;
+  padding: 10px 46px 124px; scrollbar-width: none;
 }
 .pane::-webkit-scrollbar { display: none; }
 
@@ -202,7 +205,7 @@ body.view-wide .tabs-pill { width: 300px; max-width: 300px; }
   display: flex; flex-direction: column;
 }
 .modal-top {
-  flex-shrink: 0; padding: 18px 4px 6px; max-width: 156px; width: 156px; margin: 0 auto;
+  flex-shrink: 0; padding: 24px 4px 10px; max-width: 156px; width: 156px; margin: 0 auto;
   display: flex; flex-direction: column; align-items: center; gap: 6px;
 }
 .close-pill {
@@ -212,7 +215,7 @@ body.view-wide .tabs-pill { width: 300px; max-width: 300px; }
   display: flex; align-items: center; justify-content: center; gap: 6px;
 }
 .modal-scroll {
-  flex: 1; overflow-y: auto; padding: 10px 13% 124px; scrollbar-width: none;
+  flex: 1; overflow-y: auto; padding: 14px 48px 124px; scrollbar-width: none;
 }
 .modal-scroll::-webkit-scrollbar { display: none; }
 
@@ -467,7 +470,11 @@ details summary {
   const $ = (id) => document.getElementById(id);
 
   function haptic(ms = 18) {
-    try { if (navigator.vibrate) navigator.vibrate(ms); } catch (_) {}
+    try {
+      if (!navigator.vibrate) return;
+      if (navigator.userActivation && !navigator.userActivation.hasBeenActive) return;
+      navigator.vibrate(ms);
+    } catch (_) {}
   }
 
   function showToast(msg, isErr = false) {
@@ -599,13 +606,13 @@ details summary {
     return data;
   }
 
-  function setPane(idx) {
+  function setPane(idx, silent = false) {
     st.pane = Math.max(0, Math.min(2, idx));
     const offset = st.pane === 0 ? "0%" : st.pane === 1 ? "-33.3333%" : "-66.6666%";
     $("pager").style.transform = `translateX(${offset})`;
     $("pane-title").textContent = ["お願い", "確認", "続ける"][st.pane];
     [0, 1, 2].forEach((i) => $("tab-" + i).classList.toggle("on", i === st.pane));
-    haptic(12);
+    if (!silent) haptic(12);
   }
 
   function renderLaneChips() {
@@ -1111,7 +1118,7 @@ details summary {
     updateClock();
     setInterval(updateClock, 15000);
     st.masterKey = extractKey();
-    renderLaneChips(); updateActiveTargetCard(); bindEvents(); setPane(1);
+    renderLaneChips(); updateActiveTargetCard(); bindEvents(); setPane(1, true);
     const ok = await resolveApiBase();
     if (ok) await refreshFeed(true);
   }
