@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>365日シーズン自動更新｜最先端紹介 × 損回避モデル 設計書</title>
+  <style>
+    :root {
+      --bg: #FAF8F4;
+      --surface: #FFFFFF;
+      --surface-alt: #F2EDE4;
+      --border: #E3DBD0;
+      --ink: #1E1D1B;
+      --ink-muted: #5C5852;
+      --accent: #2B6B57;
+      --accent-soft: #EBF4F0;
+      --warm: #C85A32;
+      --warm-soft: #FDF1EC;
+      --amber: #B45309;
+      --amber-soft: #FEF3C7;
+      --danger: #B91C1C;
+      --danger-soft: #FEE2E2;
+      --shadow: 0 2px 10px rgba(30, 29, 27, 0.04);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", "Noto Sans JP", sans-serif;
+      font-size: 16px;
+      line-height: 1.72;
+      overflow-x: hidden;
+      font-variant-numeric: tabular-nums;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .wrap {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 20px 72px;
+    }
+
+    /* Sticky Jump Nav */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 248, 244, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .top-nav-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .top-nav-inner::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-pill {
+      flex: 0 0 auto;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-pill:hover,
+    .nav-pill:focus-visible {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 40px 0 28px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .copy-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .copy-btn:hover {
+      background: var(--surface-alt);
+      border-color: var(--ink-muted);
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(19px, 4.7vw, 31px);
+      line-height: 1.35;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .h1-line {
+      display: block;
+    }
+
+    .hero-lead {
+      margin: 0 0 24px;
+      font-size: 16px;
+      color: var(--ink-muted);
+      max-width: 78ch;
+    }
+
+    .hero-lead strong {
+      color: var(--ink);
+    }
+
+    /* Grids & Cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-alt {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .card-kicker {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .kicker-accent {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .kicker-warm {
+      background: var(--warm-soft);
+      color: var(--warm);
+    }
+
+    .kicker-amber {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .kicker-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      line-height: 1.4;
+      font-weight: 700;
+    }
+
+    .card p,
+    .card-alt p {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Sections */
+    section {
+      padding-top: 48px;
+    }
+
+    .sec-head {
+      margin-bottom: 20px;
+    }
+
+    .sec-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--warm);
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+
+    h2 {
+      margin: 0 0 8px;
+      font-size: clamp(20px, 3.4vw, 25px);
+      line-height: 1.38;
+      font-weight: 800;
+    }
+
+    .sec-sub {
+      margin: 0;
+      font-size: 15px;
+      color: var(--ink-muted);
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-top: 16px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+      font-size: 14.5px;
+    }
+
+    th, td {
+      padding: 13px 15px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      color: var(--ink);
+      font-size: 13.5px;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .badge-good {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .badge-warn {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--warm-soft);
+      color: var(--warm);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* Rank cards */
+    .rank-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .rank-card.primary {
+      border-color: var(--accent);
+      border-width: 2px;
+    }
+
+    .rank-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .rank-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    .rank-1 { background: var(--accent); }
+    .rank-2 { background: var(--warm); }
+    .rank-3 { background: var(--amber); }
+
+    .rank-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .meta-list {
+      margin: 4px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 14px;
+    }
+
+    .meta-list li {
+      padding: 9px 12px;
+      background: var(--surface-alt);
+      border-radius: 10px;
+    }
+
+    .meta-list strong {
+      display: block;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin-bottom: 2px;
+    }
+
+    /* Filter Bar & Calendar */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .filter-btn.is-active {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+    }
+
+    .count-chip {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      background: var(--surface-alt);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .cal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cal-card.is-hidden {
+      display: none;
+    }
+
+    .cal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .month-num {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .season-pill {
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .s-spring { background: #EBF4F0; color: #2B6B57; }
+    .s-summer { background: #FDF1EC; color: #C85A32; }
+    .s-autumn { background: #FEF3C7; color: #B45309; }
+    .s-winter { background: #E9ECEF; color: #343A40; }
+
+    .cal-pain {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+
+    .cal-detail {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+
+    .cal-sync {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 12.5px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Pipeline Steps */
+    .step-num {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      color: #FFFFFF;
+      background: var(--ink);
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    /* Simulator */
+    .sim-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .sim-controls {
+      display: grid;
+      gap: 18px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      gap: 10px;
+    }
+
+    .control-val {
+      color: var(--accent);
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .seg-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .seg-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .seg-btn.is-active {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+    }
+
+    .sim-results {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .kpi-card {
+      background: var(--surface-alt);
+      border-radius: 12px;
+      padding: 15px;
+    }
+
+    .kpi-card.highlight {
+      background: var(--accent-soft);
+      border: 1px solid #C5DFD5;
+    }
+
+    .kpi-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .kpi-value {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .kpi-card.highlight .kpi-value {
+      color: var(--accent);
+    }
+
+    .sim-note {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: var(--warm-soft);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .sim-disclaimer {
+      margin: 10px 0 0;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Safety & Roadmap */
+    .guard-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .guard-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--danger);
+      border-radius: 12px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .guard-item h3 {
+      margin: 0 0 4px;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .guard-item p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    .roadmap-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .roadmap-card h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .roadmap-card ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    .roadmap-card li + li {
+      margin-top: 6px;
+    }
+
+    /* Footer */
+    .doc-footer {
+      margin-top: 52px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .grid-3,
+      .grid-4,
+      .cal-grid,
+      .sim-results {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .wrap {
+        padding: 0 16px 56px;
+      }
+
+      .hero {
+        padding: 26px 0 22px;
+      }
+
+      .grid-3,
+      .grid-2,
+      .grid-4,
+      .cal-grid,
+      .sim-results {
+        grid-template-columns: 1fr;
+      }
+
+      .card,
+      .card-alt,
+      .rank-card,
+      .sim-box {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="top-nav" aria-label="ページ内目次">
+    <div class="top-nav-inner">
+      <a class="nav-pill" href="#top-summary">結論</a>
+      <a class="nav-pill" href="#why-fastest">なぜ最速か</a>
+      <a class="nav-pill" href="#top-models">最強3モデル</a>
+      <a class="nav-pill" href="#calendar">12ヶ月カレンダー</a>
+      <a class="nav-pill" href="#auto-rebuild">自動作り替え</a>
+      <a class="nav-pill" href="#simulator">収益試算</a>
+      <a class="nav-pill" href="#safety-roadmap">法務と開始順</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <header class="hero" id="top-summary">
+      <div class="eyebrow-row">
+        <span class="eyebrow">収益設計ブループリント｜2026年12月改訂</span>
+        <button type="button" class="copy-btn" id="copySummaryBtn">計画の要点をコピー</button>
+      </div>
+
+      <h1>
+        <span class="h1-line">365日シーズン自動更新</span>
+        <span class="h1-line">最先端紹介 × 損回避モデル</span>
+      </h1>
+
+      <p class="hero-lead">
+        YouTubeの広告収益条件（登録1,000人・4,000時間）を3〜9ヶ月待つのではなく、
+        <strong>初月から「損したくない」「調べるのが面倒」な人が3タップで決められる導線</strong>を先に作ります。
+        さらに<strong>季節の悩み枠 × 毎年の最新AI・最新道具</strong>を年1回自動で入れ替え、ネタ切れなし・高継続率で積み上げる全体設計です。
+      </p>
+
+      <div class="grid-3">
+        <article class="card">
+          <span class="card-kicker kicker-accent">最速で利益が出る形</span>
+          <h3>広告待ち0日・初月から回収</h3>
+          <p>動画は「知らないと起きる損」の気づきに絞り、3問無料診断と継続型の便利ツール紹介へ直結。再生数10万でも成約を作れます。</p>
+        </article>
+        <article class="card">
+          <span class="card-kicker kicker-warm">ネタが永遠に尽きない仕組み</span>
+          <h3>悩みの枠は固定・中身だけ毎年最新化</h3>
+          <p>3月の花粉や新生活、7月の電気代、12月の年末作業は毎年同じ。使う道具・価格・新機能だけをAIが毎年自動で差し替えます。</p>
+        </article>
+        <article class="card">
+          <span class="card-kicker kicker-amber">本業・科学動画との相乗</span>
+          <h3>3つの役割を分けて安全に連動</h3>
+          <p>紹介テスト媒体で最速マネタイズを回しつつ、本業「Mrボディハック」と「WORLD ANATOMY」は季節テーマだけを同期して安全に伸ばします。</p>
+        </article>
+      </div>
+    </header>
+
+    <!-- Chapter 1 -->
+    <section id="why-fastest">
+      <div class="sec-head">
+        <span class="sec-tag">第1章｜仕組みの核心</span>
+        <h2>なぜ「心配性 × 面倒くさがり × 季節×最先端」が最速で利益になるのか</h2>
+        <p class="sec-sub">伸ばすことだけを目的にせず、最初から「見たら損を防ぎたくてすぐ試す設計」を組み込みます。</p>
+      </div>
+
+      <div class="grid-2">
+        <article class="card">
+          <span class="card-kicker kicker-warm">心理スイッチ 1｜心配性・損回避</span>
+          <h3>「得する話」より「毎年○万円の損を止める話」が動く</h3>
+          <p>人は「5万円稼げる」よりも「設定を放置すると毎年3万円余分に払う」の方が2倍以上強く反応し、保存・クリックへ直結します。季節の切り替わり（契約更新・電気代・確定作業・乾燥トラブル）は誰もが当事者になるため、再生数に対する行動率が高く保てます。</p>
+        </article>
+        <article class="card">
+          <span class="card-kicker kicker-accent">心理スイッチ 2｜面倒くさがり救済</span>
+          <h3>比較表を読ませず「3問タップで1択」を出す</h3>
+          <p>面倒くさがりな人ほど、正しい情報を見ても「どれを選べばいいか調べる」瞬間に離脱します。だからこそ解説リンク先に長い比較記事を置かず、<strong>「用途・手間の上限・予算」の3問に答えるだけで今の1番合う解決策だけが出る診断</strong>を置くと迷いが消えます。</p>
+        </article>
+      </div>
+
+      <div class="table-wrap" role="region" aria-label="従来型と本モデルの比較表">
+        <table>
+          <thead>
+            <tr>
+              <th>比較項目</th>
+              <th>従来の再生数・広告待ちモデル</th>
+              <th>本モデル（季節固定 × 最先端 × 損回避診断）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>初収益までの期間</strong></td>
+              <td>審査通過まで3〜9ヶ月無収益</td>
+              <td><span class="badge-good">初週〜初月</span> リンク先の診断＆ツール紹介で即開始</td>
+            </tr>
+            <tr>
+              <td><strong>ネタ切れの起きやすさ</strong></td>
+              <td>毎回ゼロから企画し半年で枯渇</td>
+              <td><span class="badge-good">実質ゼロ</span> 12ヶ月の悩み枠に毎年最新ツールをはめる</td>
+            </tr>
+            <tr>
+              <td><strong>収益の安定性</strong></td>
+              <td>再生単価の上下に振り回される</td>
+              <td><span class="badge-good">ストック型</span> 継続紹介報酬＋季節ごとの再投稿で底上げ</td>
+            </tr>
+            <tr>
+              <td><strong>必要な制作時間</strong></td>
+              <td>毎日手作業で企画・編集に20時間以上</td>
+              <td><span class="badge-warn">週5時間目安</span> 自動収集と差分更新を週1チェック</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Chapter 2 -->
+    <section id="top-models">
+      <div class="sec-head">
+        <span class="sec-tag">第2章｜収益3本柱</span>
+        <h2>迷わず勝てる最強3モデル（本業・科学動画と干渉しない役割分担）</h2>
+        <p class="sec-sub">収益スピード・継続性・本業ブランド保護のすべてを満たす優先順位で並べています。</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="rank-card primary">
+          <div class="rank-header">
+            <span class="rank-badge rank-1">1位</span>
+            <h3 class="rank-title">AI時短・自動化ツール「ほったらかし効率化」紹介</h3>
+          </div>
+          <p>毎月新しいAI機能が出る領域を、専門用語ゼロで「設定3分・やらなくていい作業」として見せる最速の継続収益エンジンです。</p>
+          <ul class="meta-list">
+            <li>
+              <strong>刺さる悩み</strong>
+              「領収書整理や議事録が面倒」「新機能に乗り遅れて時間を損したくない」
+            </li>
+            <li>
+              <strong>収益の形</strong>
+              継続紹介報酬（利用料の30〜45%が毎月入る月額ツール中心・英語圏展開も可）
+            </li>
+            <li>
+              <strong>毎年作り替え方</strong>
+              型は「面倒な手作業 → 最新AIの1ボタン処理」固定で、毎年の最新モデル名だけ差替
+            </li>
+          </ul>
+        </article>
+
+        <article class="rank-card">
+          <div class="rank-header">
+            <span class="rank-badge rank-2">2位</span>
+            <h3 class="rank-title">365日季節別「固定費・暮らし防衛」3問診断</h3>
+          </div>
+          <p>通信・電力・節税準備・引っ越し・防災など、季節ごとに必ず発生する「知らないと大損する出費」の回避ナビです。</p>
+          <ul class="meta-list">
+            <li>
+              <strong>刺さる悩み</strong>
+              「契約見直しは面倒だが、年間数万円の損は絶対に嫌」
+            </li>
+            <li>
+              <strong>収益の形</strong>
+              無料3問診断からの公式比較・申込紹介（1成約あたり 5,000〜25,000円目安）
+            </li>
+            <li>
+              <strong>毎年作り替え方</strong>
+              各月の法改正・新料金・新省エネ基準だけを年1回入れ替えてそのまま再投稿
+            </li>
+          </ul>
+        </article>
+
+        <article class="rank-card">
+          <div class="rank-header">
+            <span class="rank-badge rank-3">3位</span>
+            <h3 class="rank-title">Mrボディハック &amp; WORLD ANATOMY 季節同期</h3>
+          </div>
+          <p>収益テストとはアカウントを分け、同じ季節テーマの「身体の違和感」「科学の不思議」を本業と趣味チャンネルに供給します。</p>
+          <ul class="meta-list">
+            <li>
+              <strong>Mrボディハック（本業）</strong>
+              忘年会後の重だるさ・冬の朝の腰のこわばり → 10秒セルフケア＋無料3D筋膜体験
+            </li>
+            <li>
+              <strong>WORLD ANATOMY（科学）</strong>
+              同じ季節の物理・神経現象（寒さと反応速度・睡眠の脳回路など）で100万再生狙い
+            </li>
+            <li>
+              <strong>守り方</strong>
+              本業では誇大表現・医療語を完全排除し、外部ツールの紹介テストは別アカウントで隔離
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Chapter 3 -->
+    <section id="calendar">
+      <div class="sec-head">
+        <span class="sec-tag">第3章｜年間自動コンテンツ地図</span>
+        <h2>365日・12ヶ月「悩み固定 × 最先端自動更新」カレンダー</h2>
+        <p class="sec-sub">季節ボタンを押すと該当月だけに絞り込めます。毎年の悩みにその年の最新手段をはめ込む一覧です。</p>
+      </div>
+
+      <div class="filter-row">
+        <div class="filter-pills" role="group" aria-label="季節で絞り込む">
+          <button type="button" class="filter-btn is-active" data-season="all" aria-pressed="true">すべて</button>
+          <button type="button" class="filter-btn" data-season="spring" aria-pressed="false">春（3〜5月）</button>
+          <button type="button" class="filter-btn" data-season="summer" aria-pressed="false">夏（6〜8月）</button>
+          <button type="button" class="filter-btn" data-season="autumn" aria-pressed="false">秋（9〜11月）</button>
+          <button type="button" class="filter-btn" data-season="winter" aria-pressed="false">冬（12〜2月）</button>
+        </div>
+        <span class="count-chip" id="calendarCount">表示中：12ヶ月</span>
+      </div>
+
+      <div class="cal-grid" id="calendarGrid">
+        <article class="cal-card" data-season="winter">
+          <div class="cal-top">
+            <span class="month-num">1月</span>
+            <span class="season-pill s-winter">冬</span>
+          </div>
+          <p class="cal-pain">レシート放置・確定書類の先送りによる期限ギリギリの損</p>
+          <p class="cal-detail"><strong>差替する最先端：</strong>最新AI領収書自動読取・自動仕分けアプリ、正月太り対策の最新活動量計</p>
+          <div class="cal-sync">出口：時短ツール継続紹介 ／ 本業同期：正月明けの腰リセット</div>
+        </article>
+
+        <article class="cal-card" data-season="winter">
+          <div class="cal-top">
+            <span class="month-num">2月</span>
+            <span class="season-pill s-winter">冬</span>
+          </div>
+          <p class="cal-pain">冬の電気代請求ショックと花粉・乾燥による集中力低下</p>
+          <p class="cal-detail"><strong>差替する最先端：</strong>スマート電力監視プラグ、最新省エネ加湿器・自動空気清浄システム</p>
+          <div class="cal-sync">出口：電力3問診断・家電紹介 ／ WA同期：寒さと神経反応速度</div>
+        </article>
+
+        <article class="cal-card" data-season="spring">
+          <div class="cal-top">
+            <span class="month-num">3月</span>
+            <span class="season-pill s-spring">春</span>
+          </div>
+          <p class="cal-pain">引っ越し・通信・光回線・保険の更新忘れによる固定費の損</p>
+          <p class="cal-detail"><strong>差替する最先端：</strong>最新eSIM・ネット回線一括チェック、初期費用を抑える自動見積もり導線</p>
+          <div class="cal-sync">出口：固定費見直し3問診断 ／ 本業同期：花粉時期の首・胸まわり解放</div>
+        </article>
+
+        <article class="cal-card" data-season="spring">
+          <div class="cal-top">
+            <span class="month-num">4月</span>
+            <span class="season-pill s-spring">春</span>
+          </div>
+          <p class="cal-pain">新環境の会議・連絡・タスク増で手が回らず残業が増える悩み</p>
+          <p class="cal-detail"><strong>差替する最先端：</strong>最新AI音声文字起こし・自動議事録要約、スケジュール自動整理ツール</p>
+          <div class="cal-sync">出口：AI時短ツール継続紹介 ／ WA同期：緊張と呼吸リズムの科学</div>
+        </article>
+
+        <article class="cal-card" data-season="spring">
+          <div class="cal-top">
+            <span class="month-num">5月</span>
+            <span class="season-pill s-spring">春</span>
+          </div>
+          <p class="cal-pain">連休明けのだるさと、梅雨前に放置すると悪化する湿気・ダニ</p>
+          <p class="cal-detail"><strong>差替する最先端：</strong>最新睡眠トラッカー・寝室環境センサー、自動お掃除・乾燥ケア機器</p>
+          <div class="cal-sync">出口：寝室・時短ギア3問診断 ／ 本業同期：連休明けの座り姿勢リセット</div>
+        </article>
+
+        <article class="cal-card" data-season="summer">
+          <div class="cal-top">
+            <span class="month-num">6月</span>
+            <span class="season-pill s-summer">夏</span>
+          </div>
+          <p class="cal-pain">ジメジメ寝苦しさと冷房つけ始めの無駄な電気代・カビ臭</p>
+          <p class="cal-detail"><strong>差替する最先端：</strong>最新エアコン自動節電スマートリモコン、衣類乾燥の省エネ機種</p>
+          <div class="cal-sync">出口：節電ギア・電力診断 ／ WA同期：湿気と睡眠深度のメカニズム</div>
+        </article>
+
+        <article class="cal-card" data-season="summer">
+          <div class="cal-top">
+            <span class="month-num">7月</span>
+            <span class="season-pill s-summer">夏</span>
+          </div>
+          <p class="cal-pain">夏の旅行計画が面倒＆冷房による昼間の急な眠気とだるさ</p>
+          <p class="cal-detail"><strong>差替する最先端：</strong>AIルート自動作成アプリ、最新UV・暑熱対策ウェアラブル冷却グッズ</p>
+          <div class="cal-sync">出口：AI便利アプリ紹介 ／ 本業同期：冷房冷えの足首・ふくらはぎケア</div>
+        </article>
+
+        <article class="cal-card" data-season="summer">
+          <div class="cal-top">
+            <span class="month-num">8月</span>
+            <span class="season-pill s-summer">夏</span>
+          </div>
+          <p class="cal-pain">停電・台風前に「用意していなかった」と後悔する防災の抜け漏れ</p>
+          <p class="cal-detail"><strong>差替する最先端：</strong>最新リン酸鉄ポータブル電源、衛星・オフライン対応の防災通知アプリ</p>
+          <div class="cal-sync">出口：防災3ステップ診断 ／ WA同期：台風・雷の極限物理現象</div>
+        </article>
+
+        <article class="cal-card" data-season="autumn">
+          <div class="cal-top">
+            <span class="month-num">9月</span>
+            <span class="season-pill s-autumn">秋</span>
+          </div>
+          <p class="cal-pain">スマホ・PC買い替え時の下取り損と秋口の気温差による体調の揺らぎ</p>
+          <p class="cal-detail"><strong>差替する最先端：</strong>最新端末比較の損得チェック、クラウド容量の自動圧縮・整理ツール</p>
+          <div class="cal-sync">出口：機種変・データ整理ツール ／ 本業同期：季節の変わり目の肩甲骨ケア</div>
+        </article>
+
+        <article class="cal-card" data-season="autumn">
+          <div class="cal-top">
+            <span class="month-num">10月</span>
+            <span class="season-pill s-autumn">秋</span>
+          </div>
+          <p class="cal-pain">年末制度・ポイント改定前の駆け込みで「選ぶのが面倒」な損</p>
+          <p class="cal-detail"><strong>差替する最先端：</strong>上限額ワンタップ試算＆返礼品自動絞り込みツール、最新サブスク棚卸しアプリ</p>
+          <div class="cal-sync">出口：制度・固定費3問診断 ／ WA同期：秋の日照時間と体内時計</div>
+        </article>
+
+        <article class="cal-card" data-season="autumn">
+          <div class="cal-top">
+            <span class="month-num">11月</span>
+            <span class="season-pill s-autumn">秋</span>
+          </div>
+          <p class="cal-pain">大型セールで「安いと思ったのに失敗買い物」をする罠</p>
+          <p class="cal-detail"><strong>差替する最先端：</strong>最新価格履歴自動チェック拡張、本当に時短になる最新ロボット掃除・時短機</p>
+          <div class="cal-sync">出口：失敗買い回避ツール紹介 ／ 本業同期：冷え込み前の背中ほぐし</div>
+        </article>
+
+        <article class="cal-card" data-season="winter">
+          <div class="cal-top">
+            <span class="month-num">12月</span>
+            <span class="season-pill s-winter">冬</span>
+          </div>
+          <p class="cal-pain">年末調整・大掃除・忘年会の疲れが重なって毎年パンクする</p>
+          <p class="cal-detail"><strong>差替する最先端：</strong>最新写真・メール一括片付けAI、大掃除を半減させる最新クリーナー</p>
+          <div class="cal-sync">出口：AI時短ツール継続紹介 ／ 本業同期：朝のぎっくり予防10秒ケア</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Chapter 4 -->
+    <section id="auto-rebuild">
+      <div class="sec-head">
+        <span class="sec-tag">第4章｜自動化の仕組み</span>
+        <h2>毎年ゼロから考えない「年1回・自動作り替え」4工程パイプライン</h2>
+        <p class="sec-sub">企画と下調べを自動化し、人は「週5時間の最終チェックと品質確認」だけに集中します。</p>
+      </div>
+
+      <div class="grid-4">
+        <article class="card">
+          <span class="step-num">工程 1｜毎月1日</span>
+          <h3>30日前の先取り検知</h3>
+          <p>翌月の季節ピークに向けて、制度変更・新製品・料金改定を自動収集。昨年の台本で古くなった箇所だけに目印を付けます。</p>
+        </article>
+        <article class="card">
+          <span class="step-num">工程 2｜AI差分更新</span>
+          <h3>骨格そのまま中身だけ刷新</h3>
+          <p>冒頭2秒の「損回避フック」と最後の「3問診断への流れ」は残し、ツール名・数字・画面手順だけを今年版に書き換えます。</p>
+        </article>
+        <article class="card">
+          <span class="step-num">工程 3｜週5時間確認</span>
+          <h3>人間が品質と正確性を点検</h3>
+          <p>実在の操作画面・日付の正確さ・言い過ぎ表現の有無を週1回だけ確認。雑な量産を防ぎ、信頼される見せ方を保ちます。</p>
+        </article>
+        <article class="card">
+          <span class="step-num">工程 4｜毎年進化</span>
+          <h3>勝ち型の保存と再投資</h3>
+          <p>「どの悩みで何％が診断を押したか」を年間台帳に保存。2年目は伸びた上位30％の骨格だけを倍速で再稼働させます。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Chapter 5 -->
+    <section id="simulator">
+      <div class="sec-head">
+        <span class="sec-tag">第5章｜現実ベース収支試算</span>
+        <h2>インタラクティブ収益シミュレーター</h2>
+        <p class="sec-sub">広告単価に頼らず、月間ショート再生数・選んだモデル・継続月数から現実的なレンジを試算します。</p>
+      </div>
+
+      <div class="sim-box">
+        <div class="sim-controls">
+          <div>
+            <div class="control-label">
+              <span>収益モデルを選ぶ</span>
+            </div>
+            <div class="seg-group" id="simModelGroup" role="group" aria-label="収益モデル選択">
+              <button type="button" class="seg-btn" data-model="recurring" aria-pressed="false">1位：AIツール継続型（30〜45%報酬）</button>
+              <button type="button" class="seg-btn" data-model="diagnostic" aria-pressed="false">2位：季節3問診断（単発高単価）</button>
+              <button type="button" class="seg-btn is-active" data-model="hybrid" aria-pressed="true">両方：2階建てハイブリッド（推奨）</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="control-label">
+              <span>月間ショート総再生数（目安）</span>
+              <span class="control-val" id="viewsVal">50万回 / 月</span>
+            </div>
+            <input type="range" id="viewsRange" min="10" max="200" step="10" value="50" aria-label="月間ショート総再生数（万回）" />
+          </div>
+
+          <div>
+            <div class="control-label">
+              <span>運用経過月数（継続報酬の積み上がりを見る）</span>
+            </div>
+            <div class="seg-group" id="simMonthGroup" role="group" aria-label="経過月数選択">
+              <button type="button" class="seg-btn" data-months="1" aria-pressed="false">1ヶ月目</button>
+              <button type="button" class="seg-btn" data-months="3" aria-pressed="false">3ヶ月目</button>
+              <button type="button" class="seg-btn is-active" data-months="6" aria-pressed="true">6ヶ月目</button>
+              <button type="button" class="seg-btn" data-months="12" aria-pressed="false">12ヶ月目</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="sim-results" aria-live="polite">
+          <div class="kpi-card">
+            <div class="kpi-label">想定クリック・診断数</div>
+            <div class="kpi-value" id="kpiLeads">1,250〜2,250件</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">当月の新規・単発収益</div>
+            <div class="kpi-value" id="kpiOneOff">¥45,000〜¥203,000</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">積み上げ継続報酬（ストック）</div>
+            <div class="kpi-value" id="kpiStock">¥58,000〜¥243,000</div>
+          </div>
+          <div class="kpi-card highlight">
+            <div class="kpi-label">合計月収レンジ目安</div>
+            <div class="kpi-value" id="kpiTotal">¥103,000〜¥446,000</div>
+          </div>
+        </div>
+
+        <div class="sim-note" id="simAdvice">
+          6ヶ月目アドバイス：継続報酬が毎月¥58,000以上の下支えになり、季節の大型案件がそのまま利益の上乗せになります。
+        </div>
+        <p class="sim-disclaimer">
+          ※前提条件：ショート再生からの遷移率0.25〜0.45%、遷移後の成約率1.2〜2.8%、AIツール継続報酬は月次解約率6%を差し引いた複利試算（YouTube広告報酬は含まない控えめ見積もり・成果保証ではありません）。
+        </p>
+      </div>
+    </section>
+
+    <!-- Chapter 6 -->
+    <section id="safety-roadmap">
+      <div class="sec-head">
+        <span class="sec-tag">第6章｜信用を守る法務と実行順</span>
+        <h2>広告停止・炎上をゼロにする5大ガード ＆ 今日からの3ステップ</h2>
+        <p class="sec-sub">心配性な視聴者ほど「嘘・隠し事」に敏感です。誠実な透明化こそが成約率とアカウント寿命を伸ばします。</p>
+      </div>
+
+      <div class="guard-list">
+        <div class="guard-item">
+          <h3>1. PR表示とAI生成の明記を必ず冒頭に置く</h3>
+          <p>景品表示法（ステマ規制）に合わせ、全投稿と診断ページの上部に「PR｜広告・紹介リンクを含みます」とAI活用の注記を入れます。</p>
+        </div>
+        <div class="guard-item">
+          <h3>2. 「絶対損しない」「業界No.1」の断定表現を禁止し確認日を書く</h3>
+          <p>料金・仕様・制度は変わります。「2026年12月時点・公式情報に基づく確認」のように調査日と条件を明記し、自動更新で古情報を潰します。</p>
+        </div>
+        <div class="guard-item">
+          <h3>3. 医療・投資・個別の税務判断には踏み込まない</h3>
+          <p>睡眠・集中力・税務・お金のテーマは「生活環境の整え方・公式ツールでの作業効率化」の紹介に留め、診察・医療判断・個別助言の言葉を使いません。</p>
+        </div>
+        <div class="guard-item">
+          <h3>4. 解約方法と無料期限の条件を隠さず先に伝える</h3>
+          <p>「ここを押せば30秒で解約できる」と先に伝える方が、心配性な人の心理的ハードルが下がり、結果として登録率も信頼も上がります。</p>
+        </div>
+        <div class="guard-item">
+          <h3>5. 本業アカウントと紹介テスト媒体を明確に分離する</h3>
+          <p>Mrボディハックは本業の誠実なセルフケアと信頼構築に集中し、新規のアフィリエイト実験や季節診断導線は専用メディア側で運用します。</p>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-top: 22px;">
+        <article class="roadmap-card">
+          <h3>Step 1｜Day 1〜2（3本固定）</h3>
+          <ul>
+            <li>12月枠：領収書・年末整理のAI時短1本</li>
+            <li>1〜2月枠：冬の電気代・乾燥の損回避1本</li>
+            <li>本業連動：朝のこわばり10秒リセット1本</li>
+          </ul>
+        </article>
+        <article class="roadmap-card">
+          <h3>Step 2｜Day 3〜5（3問診断）</h3>
+          <ul>
+            <li>長い記事ではなく3質問の軽いページを1枚作成</li>
+            <li>答えに応じて公式ツールか確認手順を1つだけ表示</li>
+            <li>冒頭にPR表記と確認日をテンプレート化</li>
+          </ul>
+        </article>
+        <article class="roadmap-card">
+          <h3>Step 3｜Day 6〜14（計測と選別）</h3>
+          <ul>
+            <li>初回6本を出し「保存率」と「診断押し率」を見る</li>
+            <li>反応1位の導入フックだけを翌週の台本骨格へ採用</li>
+            <li>12ヶ月カレンダーへ勝ちパターンを記録</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <footer class="doc-footer">
+      <span>365日シーズン自動更新 × 最先端紹介 戦略ブループリント</span>
+      <div class="footer-links">
+        <a href="./terrarium-master.html">箱庭YouTube戦略最終版</a>
+        <a href="./my-world.html?v=2">育成ワールド構想</a>
+        <a href="./index.html">第1弾比較案</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      // 1. Summary Copy Button
+      var copyBtn = document.getElementById("copySummaryBtn");
+      if (copyBtn) {
+        copyBtn.addEventListener("click", function () {
+          var summaryText = [
+            "【365日シーズン自動更新 × 最先端紹介モデル 要点】",
+            "1. 広告待ち0日：損回避×3問無料診断×継続報酬(30〜45%)で初月から収益化",
+            "2. 12ヶ月の悩み枠は固定し、中身の最先端ツール・価格だけを毎年自動更新",
+            "3. 本業(Mrボディハック)と科学(WORLD ANATOMY)は別アカウントで季節テーマのみ同期"
+          ].join("\n");
+
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(summaryText).then(function () {
+              copyBtn.textContent = "コピーしました";
+              setTimeout(function () {
+                copyBtn.textContent = "計画の要点をコピー";
+              }, 2000);
+            }).catch(function () {
+              copyBtn.textContent = "選択してコピーしてください";
+            });
+          } else {
+            copyBtn.textContent = "コピー対応済（PC/最新ブラウザ）";
+          }
+        });
+      }
+
+      // 2. 12-Month Calendar Season Filter
+      var filterBtns = document.querySelectorAll("#calendar .filter-btn");
+      var calCards = document.querySelectorAll("#calendarGrid .cal-card");
+      var calCount = document.getElementById("calendarCount");
+
+      function applySeasonFilter(season) {
+        var visible = 0;
+        calCards.forEach(function (card) {
+          var match = season === "all" || card.getAttribute("data-season") === season;
+          if (match) {
+            card.classList.remove("is-hidden");
+            visible += 1;
+          } else {
+            card.classList.add("is-hidden");
+          }
+        });
+        if (calCount) {
+          calCount.textContent = "表示中：" + visible + "ヶ月";
+        }
+        filterBtns.forEach(function (btn) {
+          var active = btn.getAttribute("data-season") === season;
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+      }
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          applySeasonFilter(btn.getAttribute("data-season") || "all");
+        });
+      });
+
+      // 3. Interactive Revenue Simulator
+      var state = {
+        model: "hybrid",
+        viewsTenK: 50,
+        months: 6
+      };
+
+      var modelButtons = document.querySelectorAll("#simModelGroup .seg-btn");
+      var monthButtons = document.querySelectorAll("#simMonthGroup .seg-btn");
+      var viewsRange = document.getElementById("viewsRange");
+      var viewsVal = document.getElementById("viewsVal");
+      var kpiLeads = document.getElementById("kpiLeads");
+      var kpiOneOff = document.getElementById("kpiOneOff");
+      var kpiStock = document.getElementById("kpiStock");
+      var kpiTotal = document.getElementById("kpiTotal");
+      var simAdvice = document.getElementById("simAdvice");
+
+      function fmtYen(n) {
+        var rounded = Math.round(n / 1000) * 1000;
+        return rounded >= 1000 ? "¥" + rounded.toLocaleString("ja-JP") : "¥0";
+      }
+
+      function compoundFactor(months, monthlyChurn) {
+        var retain = 1 - monthlyChurn;
+        var sum = 0;
+        for (var i = 0; i < months; i++) {
+          sum += Math.pow(retain, i);
+        }
+        return sum;
+      }
+
+      function updateSimulator() {
+        var totalViews = state.viewsTenK * 10000;
+        if (viewsVal) {
+          viewsVal.textContent = state.viewsTenK + "万回 / 月";
+        }
+
+        // Conservative click-through & diagnostic start range from Shorts/Reels (0.25% - 0.45%)
+        var leadsLow = Math.round(totalViews * 0.0025);
+        var leadsHigh = Math.round(totalViews * 0.0045);
+
+        var oneOffLow = 0;
+        var oneOffHigh = 0;
+        var newSubLow = 0;
+        var newSubHigh = 0;
+
+        if (state.model === "recurring") {
+          // Focus on AI/SaaS recurring affiliate (1.8% - 2.8% paid CVR, monthly payout ¥1,000 - ¥1,500)
+          newSubLow = (leadsLow * 0.018) * 1000;
+          newSubHigh = (leadsHigh * 0.028) * 1500;
+          oneOffLow = leadsLow * 2;
+          oneOffHigh = leadsHigh * 4;
+        } else if (state.model === "diagnostic") {
+          // Focus on 3-question seasonal diagnostic one-off CPA (1.2% - 1.8% CVR, ¥6,000 - ¥10,000)
+          oneOffLow = leadsLow * 0.012 * 6000;
+          oneOffHigh = leadsHigh * 0.018 * 10000;
+          newSubLow = 0;
+          newSubHigh = 0;
+        } else {
+          // Hybrid: 50% seasonal diagnostic + 50% AI recurring tools
+          oneOffLow = leadsLow * 0.006 * 6000;
+          oneOffHigh = leadsHigh * 0.009 * 10000;
+          newSubLow = (leadsLow * 0.009) * 1000;
+          newSubHigh = (leadsHigh * 0.014) * 1500;
+        }
+
+        var retentionMultiplier = compoundFactor(state.months, 0.06);
+        var stockLow = newSubLow * retentionMultiplier;
+        var stockHigh = newSubHigh * retentionMultiplier;
+
+        var totalLow = oneOffLow + stockLow;
+        var totalHigh = oneOffHigh + stockHigh;
+
+        if (kpiLeads) {
+          kpiLeads.textContent = leadsLow.toLocaleString("ja-JP") + "〜" + leadsHigh.toLocaleString("ja-JP") + "件";
+        }
+        if (kpiOneOff) {
+          kpiOneOff.textContent = fmtYen(oneOffLow) + "〜" + fmtYen(oneOffHigh);
+        }
+        if (kpiStock) {
+          kpiStock.textContent = stockHigh > 0 ? (fmtYen(stockLow) + "〜" + fmtYen(stockHigh)) : "¥0（単発特化）";
+        }
+        if (kpiTotal) {
+          kpiTotal.textContent = fmtYen(totalLow) + "〜" + fmtYen(totalHigh);
+        }
+
+        if (simAdvice) {
+          if (state.months === 1) {
+            simAdvice.textContent = state.months + "ヶ月目アドバイス：まずは「損回避の冒頭2秒」と「3問診断への遷移率0.4%以上」を作る立ち上げ期です。";
+          } else if (state.model === "diagnostic") {
+            simAdvice.textContent = state.months + "ヶ月目アドバイス：単発高単価で初速は最速ですが季節の波を受けやすいため、毎月当たり企画を再利用するのが鍵です。";
+          } else if (state.months >= 6) {
+            simAdvice.textContent = state.months + "ヶ月目アドバイス：継続報酬が毎月" + fmtYen(stockLow) + "以上の下支えになり、季節の大型案件がそのまま利益の上乗せになります。";
+          } else {
+            simAdvice.textContent = state.months + "ヶ月目アドバイス：継続ユーザーが積み上がり始めた時期です。保存率上位30%の企画だけを翌月テーマに当てはめましょう。";
+          }
+        }
+      }
+
+      modelButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          state.model = btn.getAttribute("data-model") || "hybrid";
+          modelButtons.forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle("is-active", active);
+            b.setAttribute("aria-pressed", active ? "true" : "false");
+          });
+          updateSimulator();
+        });
+      });
+
+      monthButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          state.months = parseInt(btn.getAttribute("data-months") || "6", 10);
+          monthButtons.forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle("is-active", active);
+            b.setAttribute("aria-pressed", active ? "true" : "false");
+          });
+          updateSimulator();
+        });
+      });
+
+      if (viewsRange) {
+        viewsRange.addEventListener("input", function () {
+          state.viewsTenK = parseInt(viewsRange.value || "50", 10);
+          updateSimulator();
+        });
+      }
+
+      updateSimulator();
+    })();
+  </script>
+</body>
+</html>
