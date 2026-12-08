@@ -1581,7 +1581,7 @@
     const ENABLE_PREVIEW_SWITCHER = true; // Set false on public launch to hide owner switcher bar
 
     const APP_CONFIG = {
-      assetVersion: '20261208v7seamless',
+      assetVersion: '20261208v8audit',
       enablePreviewSwitcher: ENABLE_PREVIEW_SWITCHER,
       // Set PHP verify-license.php URL when php-backend is uploaded to your server
       verifyApiUrl: '',
@@ -2859,11 +2859,21 @@
       if (!drawVideo.paused && drawVideo.readyState >= 2) {
         const sc = SCENARIOS[currentKey];
         const dur = Math.min(drawVideo.duration || 8.0, sc.activeEndSec);
-        const pct = Math.min(100, (drawVideo.currentTime / Math.max(dur, 0.1)) * 100);
-        updateDrawPctLabel(pct);
+        if (drawVideo.currentTime >= dur - 0.04) {
+          drawVideo.currentTime = dur;
+          drawVideo.pause();
+          btnDrawPlay.textContent = '▶ 再生';
+          btnDrawPlay.classList.remove('is-active');
+          updateDrawPctLabel(100);
+        } else {
+          const pct = Math.min(100, (drawVideo.currentTime / Math.max(dur, 0.1)) * 100);
+          updateDrawPctLabel(pct);
+        }
       }
       drawRafId = requestAnimationFrame(drawLoop);
     }
+
+    let drawLoadedSrc = '';
 
     function openProDraw() {
       if (currentTier !== 'pro') {
@@ -2885,7 +2895,7 @@
       if (hasLoadedVideo && (blobCache[currentKey] || video.src)) {
         drawVideo.classList.remove('is-hidden');
         drawFallback.classList.remove('is-visible');
-        drawVideo.src = blobCache[currentKey] || video.src;
+        const nextSrc = blobCache[currentKey] || video.src;
         drawVideo.poster = sc.posterUrl;
         const targetPct = currentPct;
         const syncTime = () => {
@@ -2895,9 +2905,11 @@
           updateDrawPctLabel(targetPct);
           redrawAllStrokes();
         };
-        if (drawVideo.readyState >= 1) {
+        if (drawLoadedSrc === nextSrc && drawVideo.readyState >= 1) {
           syncTime();
         } else {
+          drawLoadedSrc = nextSrc;
+          drawVideo.src = nextSrc;
           drawVideo.addEventListener('loadedmetadata', syncTime, { once: true });
           drawVideo.load();
         }
@@ -3481,10 +3493,6 @@
       if (isPlaying) {
         pausePlayback();
       } else {
-        if (hasLoadedVideo && (video.ended || video.currentTime >= SCENARIOS[currentKey].activeEndSec - 0.15)) {
-          video.currentTime = 0;
-          updateTelemetry(0);
-        }
         startPlaybackLoop();
       }
     });
