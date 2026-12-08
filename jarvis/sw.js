@@ -1,4 +1,4 @@
-const CACHE_NAME = "jarvis-shell-v13";
+const CACHE_NAME = "jarvis-shell-v14";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
@@ -30,8 +30,15 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
 
   const url = new URL(req.url);
-  // Never cache dynamic API responses, proxied app routes, or encrypted beacon.json
-  if (url.pathname.includes("/api/") || url.pathname.startsWith("/apps/") || url.pathname.endsWith("beacon.json")) {
+  // Never cache dynamic API responses, proxied app routes, or encrypted beacon/pair JSON
+  if (
+    url.origin !== self.location.origin ||
+    url.pathname.includes("/api/") ||
+    url.pathname.startsWith("/apps/") ||
+    url.pathname.endsWith("beacon.json") ||
+    url.pathname.endsWith("watch_beacon.json") ||
+    url.pathname.endsWith("pair.json")
+  ) {
     return;
   }
 
