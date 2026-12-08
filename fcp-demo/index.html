@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow, noarchive">
-  <title>🎬 同じテーマ「巻き肩」3方式の純粋な表現比較 ＆ WORLD ANATOMYの正体</title>
+  <title>🎬 シネマエンジン完成試写室『巻き肩の正体』＆ 3方式比較</title>
   <style>
     :root {
       --bg: #0c110f;
@@ -23,25 +23,80 @@
       font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic UI", sans-serif;
       line-height: 1.65;
     }
-    .wrap { max-width: 1240px; margin: 0 auto; }
+    .wrap { max-width: 1180px; margin: 0 auto; }
     .hdr {
       text-align: center;
       margin-bottom: 20px;
       padding: 20px;
-      background: var(--card);
-      border: 1px solid rgba(229,200,130,0.35);
+      background: linear-gradient(135deg, #1b2822 0%, #111815 100%);
+      border: 1px solid rgba(229,200,130,0.4);
       border-radius: 16px;
     }
-    .hdr h1 { margin: 0 0 6px; font-size: 21px; color: var(--gold); }
-    .hdr p { margin: 0; font-size: 13.5px; color: var(--muted); }
+    .hdr h1 { margin: 0 0 6px; font-size: 22px; color: var(--gold); }
+    .hdr p { margin: 0; font-size: 14px; color: var(--muted); }
     .panel {
       background: var(--card);
-      border: 1px solid rgba(229,200,130,0.25);
+      border: 1px solid rgba(229,200,130,0.28);
       border-radius: 16px;
-      padding: 18px;
-      margin-bottom: 20px;
+      padding: 20px;
+      margin-bottom: 22px;
     }
-    .panel h2 { margin: 0 0 12px; font-size: 17px; color: var(--gold); }
+    .panel.hero {
+      border: 2px solid var(--amber);
+      box-shadow: 0 16px 42px rgba(0,0,0,0.55);
+    }
+    .panel h2 { margin: 0 0 12px; font-size: 18px; color: var(--gold); text-align: center; }
+    .v-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 380px));
+      gap: 24px;
+      justify-content: center;
+      margin-top: 12px;
+    }
+    .v-card {
+      background: #0f1613;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+    }
+    .v-card.best { border: 2px solid var(--amber); }
+    .v-label {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      background: rgba(245,158,11,0.18);
+      color: #fde047;
+      border: 1px solid var(--amber);
+    }
+    .v-label.old {
+      background: rgba(148,163,184,0.15);
+      color: #cbd5e1;
+      border-color: #64748b;
+    }
+    video {
+      width: 100%;
+      border-radius: 12px;
+      background: #000;
+      display: block;
+      aspect-ratio: 9 / 16;
+    }
+    .play-btn {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 12px 20px;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #0c110f;
+      font-weight: 800;
+      font-size: 14.5px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      text-decoration: none;
+    }
     .comp-img {
       width: 100%;
       height: auto;
@@ -49,45 +104,35 @@
       border: 1px solid rgba(255,255,255,0.14);
       display: block;
     }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13.5px;
-      margin-top: 8px;
-    }
-    th, td {
-      border: 1px solid rgba(255,255,255,0.12);
-      padding: 10px 12px;
-      text-align: left;
-      vertical-align: top;
-    }
-    th { background: rgba(229,200,130,0.12); color: var(--gold); }
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="hdr">
-      <h1>🎬 同じテーマ「巻き肩・首の重さ」3方式それぞれの単体表現比較</h1>
-      <p>①制作中のRooton 3D図鑑 v6 ／ ②WORLD ANATOMY最新方式（Rayleigh OS v6.1） ／ ③Mac Motion＋Final Cut方式</p>
+      <h1>🎬 シネマエンジン（Rayleigh OS v6.1 方式）完成試写室</h1>
+      <p>映画フィルム色調（Kodak 2383）× 四角い字幕箱ゼロの4層キネティック文字 × Gemini実音声ナレーション（-14 LUFS）</p>
+    </div>
+
+    <div class="panel hero">
+      <h2>▶️ 動画で見比べる：「シネマエンジン版（音あり）」vs「Final Cut 角丸箱字幕版」</h2>
+      <div class="v-grid">
+        <div class="v-card best">
+          <span class="v-label">★ NEW：シネマエンジン完成版（25.8秒・音あり）</span>
+          <video id="vidCinema" controls playsinline preload="auto" src="./cinema_makigata.mp4"></video>
+          <button class="play-btn" onclick="const v=document.getElementById('vidCinema');v.currentTime=0;v.muted=false;v.play();">🔊 音ありで最初から再生</button>
+        </div>
+        <div class="v-card">
+          <span class="v-label old">比較用：Final Cut 角丸ボックス字幕版（9.5秒）</span>
+          <video id="vidFcp" controls playsinline muted preload="metadata" src="./demo.mp4"></video>
+        </div>
+      </div>
     </div>
 
     <div class="panel">
-      <h2>📊 1. 純粋な単体表現の違い（画像をタップすると高画質で拡大できます）</h2>
+      <h2>📊 同じテーマ「巻き肩・首の重さ」3方式の単体表現比較（タップで拡大）</h2>
       <a href="./comparison.png?v=2" target="_blank" rel="noopener">
-        <img class="comp-img" src="./comparison.png?v=2" alt="同じテーマ巻き肩を3方式それぞれ単体で表現した比較">
+        <img class="comp-img" src="./comparison.png?v=2" alt="3方式の単体表現比較">
       </a>
-    </div>
-
-    <div class="panel">
-      <h2>🔬 2. WORLD ANATOMY の最高プロ映像を作っている「5層の正体（Rayleigh OS v6.1）」</h2>
-      <table>
-        <tr><th>層</th><th>使われている技術</th><th>プロ映像になる理由</th></tr>
-        <tr><td><strong>① 映像生成</strong></td><td>Google Flow ULTRA（<code>Omni 1.2 Flash</code> / <code>Veo 3.1 高品質枠</code>）＋ 自作PC GPU 3D物理シェーダー</td><td>無料0クレジット枠を廃止し高品質モデルのみを使うため、光・質感・物理の動きが映画級</td></tr>
-        <tr><td><strong>② 映画の色味</strong></td><td>ハリウッド映画 <code>Kodak 2383</code> フィルム色調 ＋ 35mmフィルム粒子 ＋ 0.2秒光学クロスディゾルブ</td><td>AI特有のツルツルした安っぽさを消し、映画・ナショジオのような重厚な色味に自動変換</td></tr>
-        <tr><td><strong>③ 字幕エンジン</strong></td><td>OpenCV 4層フチ文字（<strong>四角い背景箱ゼロ</strong>・金縦グラデ＋白内縁＋濃茶輪郭＋発光下線）</td><td>黒い四角箱で映像を隠さず、テレビ番組のように文字だけが立体的に浮き上がる</td></tr>
-        <tr><td><strong>④ 声・音響</strong></td><td><code>gemini-3.8-flash-tts</code>（発音辞書＋番組演出）＋ 映画技法「Jカット」＋ <code>-14 LUFS</code> 音圧統一</td><td>ピコピコ効果音0%・前のカットから声が少し先に入る映画編集で耳ざわりが完全にプロ番組</td></tr>
-        <tr><td><strong>⑤ 自動検品</strong></td><td>1秒ごとの全コマ静止画切り出しAI検品</td><td>黒画面・文字被り0px・語尾切れを全秒検査してから出力</td></tr>
-      </table>
     </div>
   </div>
 </body>
