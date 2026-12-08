@@ -263,6 +263,38 @@
   .ev-name { font-size: 13px; font-weight: 800; color: var(--ink); margin-top: 7px; }
   .ev-per { font-size: 11px; font-weight: 700; color: var(--muted); }
   .ev-note { margin: 10px 0 0; font-size: 12px; color: var(--muted); line-height: 1.6; }
+  .cal-head { margin: 18px 0 10px; font-size: 14px; font-weight: 800; color: var(--ink); }
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  @media (max-width: 720px) {
+    .cal-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  .cal-pill {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 8px 10px;
+    border-radius: 11px;
+    background: #F4F7FB;
+    border: 1px solid var(--border);
+  }
+  .cal-pill.active {
+    background: #ECFDF5;
+    border-color: var(--mint);
+  }
+  .cal-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-bottom: 2px;
+  }
+  .cal-name { font-size: 12px; font-weight: 800; color: var(--ink); line-height: 1.3; }
+  .cal-per { font-size: 10.5px; font-weight: 700; color: var(--muted); line-height: 1.3; }
   footer { text-align: center; font-size: 12px; color: var(--muted); padding: 0 16px 36px; }
 </style>
 </head>
@@ -299,8 +331,8 @@
 
       <div class="phone-frame">
         <video id="story-video" controls playsinline loop preload="metadata"
-               poster="ac_story_day_poster.jpg?v=202612081712"
-               src="ac_story_day_wanko.mp4?v=202612081712">
+               poster="ac_story_day_poster.jpg?v=202612081759"
+               src="ac_story_day_wanko.mp4?v=202612081759">
           お使いのブラウザでは動画を再生できません。
         </video>
       </div>
@@ -326,7 +358,7 @@
         </div>
         <div class="slot-row">
           <span class="slot-k">現在のデザイン仕様</span>
-          <span class="slot-v">冬（雪デザイン）（期間に合わせて自動切替）</span>
+          <span class="slot-v">冬（雪デザイン）（時期で自動切替）</span>
         </div>
         <div class="slot-row">
           <span class="slot-k">データ取得元</span>
@@ -363,29 +395,143 @@
   </div>
 
   <div class="card ev-section">
-    <h2>年間イベント自動切替（期間中は自動でイベント仕様に）</h2>
-    <p class="ev-note" style="margin-top:0;">カレンダーの時期に合わせて、えーしーろーの衣装・背景・吹き出しが自動で切り替わります（年末ケア・節分・バレンタイン・GW・七夕も自動対応）。</p>
+    <h2>年間18イベント＋四季 自動切替</h2>
+    <p class="ev-note" style="margin-top:0;">毎年の祝日や行事（全22パターン）に合わせて、えーしーろーの衣装・背景・吹き出しが自動で切り替わります。</p>
     <div class="ev-grid">
       
         <div class="ev-card">
-          <img src="ac_story_prev_christmas.jpg?v=202612081712" alt="クリスマス仕様見本" loading="lazy">
+          <img src="ac_story_prev_christmas.jpg?v=202612081759" alt="クリスマス仕様見本" loading="lazy">
           <div class="ev-name">クリスマス</div>
           <div class="ev-per">12/15〜12/25</div>
         </div>
         <div class="ev-card">
-          <img src="ac_story_prev_newyear.jpg?v=202612081712" alt="お正月（謹賀新年）仕様見本" loading="lazy">
+          <img src="ac_story_prev_newyear.jpg?v=202612081759" alt="お正月（謹賀新年）仕様見本" loading="lazy">
           <div class="ev-name">お正月（謹賀新年）</div>
-          <div class="ev-per">1/1〜1/15</div>
+          <div class="ev-per">1/1〜1/7</div>
         </div>
         <div class="ev-card">
-          <img src="ac_story_prev_sakura.jpg?v=202612081712" alt="目黒川 桜まつり仕様見本" loading="lazy">
+          <img src="ac_story_prev_setsubun.jpg?v=202612081759" alt="節分仕様見本" loading="lazy">
+          <div class="ev-name">節分</div>
+          <div class="ev-per">2/1〜2/3</div>
+        </div>
+        <div class="ev-card">
+          <img src="ac_story_prev_sakura.jpg?v=202612081759" alt="目黒川 桜まつり仕様見本" loading="lazy">
           <div class="ev-name">目黒川 桜まつり</div>
           <div class="ev-per">3/15〜4/12</div>
         </div>
         <div class="ev-card">
-          <img src="ac_story_prev_halloween.jpg?v=202612081712" alt="ハロウィン仕様見本" loading="lazy">
+          <img src="ac_story_prev_kodomonohi.jpg?v=202612081759" alt="こどもの日（GW）仕様見本" loading="lazy">
+          <div class="ev-name">こどもの日（GW）</div>
+          <div class="ev-per">4/29〜5/5</div>
+        </div>
+        <div class="ev-card">
+          <img src="ac_story_prev_summer.jpg?v=202612081759" alt="海の日・夏休み仕様見本" loading="lazy">
+          <div class="ev-name">海の日・夏休み</div>
+          <div class="ev-per">海の日週・お盆</div>
+        </div>
+        <div class="ev-card">
+          <img src="ac_story_prev_sports.jpg?v=202612081759" alt="スポーツ・体育の日仕様見本" loading="lazy">
+          <div class="ev-name">スポーツ・体育の日</div>
+          <div class="ev-per">10月第2月曜の週</div>
+        </div>
+        <div class="ev-card">
+          <img src="ac_story_prev_halloween.jpg?v=202612081759" alt="ハロウィン仕様見本" loading="lazy">
           <div class="ev-name">ハロウィン</div>
-          <div class="ev-per">10/15〜10/31</div>
+          <div class="ev-per">10/18〜10/31</div>
+        </div>
+    </div>
+    <div class="cal-head">自動対応している年間18イベント一覧（通常時は春夏秋冬の4季節デザイン）</div>
+    <div class="cal-grid">
+      
+        <div class="cal-pill">
+          <span class="cal-dot" style="background:#D9383A;"></span>
+          <span class="cal-name">お正月（謹賀新年）</span>
+          <span class="cal-per">1/1〜1/7</span>
+        </div>
+        <div class="cal-pill">
+          <span class="cal-dot" style="background:#D9383A;"></span>
+          <span class="cal-name">成人の日ウィーク</span>
+          <span class="cal-per">1月第2月曜の週末</span>
+        </div>
+        <div class="cal-pill">
+          <span class="cal-dot" style="background:#D97742;"></span>
+          <span class="cal-name">節分</span>
+          <span class="cal-per">2/1〜2/3</span>
+        </div>
+        <div class="cal-pill">
+          <span class="cal-dot" style="background:#E11D48;"></span>
+          <span class="cal-name">バレンタイン</span>
+          <span class="cal-per">2/4〜2/14</span>
+        </div>
+        <div class="cal-pill">
+          <span class="cal-dot" style="background:#EC4899;"></span>
+          <span class="cal-name">ひな祭り</span>
+          <span class="cal-per">2/27〜3/3</span>
+        </div>
+        <div class="cal-pill">
+          <span class="cal-dot" style="background:#EC4899;"></span>
+          <span class="cal-name">目黒川 桜まつり</span>
+          <span class="cal-per">3/15〜4/12</span>
+        </div>
+        <div class="cal-pill">
+          <span class="cal-dot" style="background:#0E8A6D;"></span>
+          <span class="cal-name">こどもの日（GW）</span>
+          <span class="cal-per">4/29〜5/5</span>
+        </div>
+        <div class="cal-pill">
+          <span class="cal-dot" style="background:#E11D48;"></span>
+          <span class="cal-name">母の日ウィーク</span>
+          <span class="cal-per">5月第2日曜の週</span>
+        </div>
+        <div class="cal-pill">
+          <span class="cal-dot" style="background:#3B82F6;"></span>
+          <span class="cal-name">梅雨・紫陽花ケア</span>
+          <span class="cal-per">6/1〜6/28</span>
+        </div>
+        <div class="cal-pill">
+          <span class="cal-dot" style="background:#2563EB;"></span>
+          <span class="cal-name">父の日ウィーク</span>
+          <span class="cal-per">6月第3日曜の週</span>
+        </div>
+        <div class="cal-pill">
+          <span class="cal-dot" style="background:#2563EB;"></span>
+          <span class="cal-name">七夕</span>
+          <span class="cal-per">7/1〜7/7</span>
+        </div>
+        <div class="cal-pill">
+          <span class="cal-dot" style="background:#0284C7;"></span>
+          <span class="cal-name">海の日・夏休み</span>
+          <span class="cal-per">海の日週・お盆(8/10〜16)</span>
+        </div>
+        <div class="cal-pill">
+          <span class="cal-dot" style="background:#C89B3C;"></span>
+          <span class="cal-name">お月見・敬老の日</span>
+          <span class="cal-per">9月第3月曜の週</span>
+        </div>
+        <div class="cal-pill">
+          <span class="cal-dot" style="background:#0E8A6D;"></span>
+          <span class="cal-name">スポーツ・体育の日</span>
+          <span class="cal-per">10月第2月曜の週</span>
+        </div>
+        <div class="cal-pill">
+          <span class="cal-dot" style="background:#D97742;"></span>
+          <span class="cal-name">ハロウィン</span>
+          <span class="cal-per">10/18〜10/31</span>
+        </div>
+        <div class="cal-pill">
+          <span class="cal-dot" style="background:#EA580C;"></span>
+          <span class="cal-name">紅葉・勤労感謝の日</span>
+          <span class="cal-per">11/15〜11/25</span>
+        </div>
+        <div class="cal-pill">
+          <span class="cal-dot" style="background:#D9383A;"></span>
+          <span class="cal-name">クリスマス</span>
+          <span class="cal-per">12/15〜12/25</span>
+        </div>
+        <div class="cal-pill">
+          <span class="cal-dot" style="background:#C89B3C;"></span>
+          <span class="cal-name">年末ケア</span>
+          <span class="cal-per">12/26〜12/31</span>
         </div>
     </div>
   </div>
@@ -397,26 +543,26 @@
 const RESERVE_URL = "https://www.ac-chiro.com/reserve";
 const VARS = {
   day_wanko: {
-    url: "ac_story_day_wanko.mp4?v=202612081712",
-    poster: "ac_story_day_poster.jpg?v=202612081712",
+    url: "ac_story_day_wanko.mp4?v=202612081759",
+    poster: "ac_story_day_poster.jpg?v=202612081759",
     filename: "ac_story_12_9_wanko.mp4",
     title: "ACカイロ 空き枠ストーリー（12/9(水)・わんこ声）"
   },
   day_dandy: {
-    url: "ac_story_day_dandy.mp4?v=202612081712",
-    poster: "ac_story_day_poster.jpg?v=202612081712",
+    url: "ac_story_day_dandy.mp4?v=202612081759",
+    poster: "ac_story_day_poster.jpg?v=202612081759",
     filename: "ac_story_12_9_dandy.mp4",
     title: "ACカイロ 空き枠ストーリー（12/9(水)・ダンディー声）"
   },
   "3days_wanko": {
-    url: "ac_story_3days_wanko.mp4?v=202612081712",
-    poster: "ac_story_3days_poster.jpg?v=202612081712",
+    url: "ac_story_3days_wanko.mp4?v=202612081759",
+    poster: "ac_story_3days_poster.jpg?v=202612081759",
     filename: "ac_story_3days_12_9_wanko.mp4",
     title: "ACカイロ 3日間空き枠ストーリー（わんこ声）"
   },
   "3days_dandy": {
-    url: "ac_story_3days_dandy.mp4?v=202612081712",
-    poster: "ac_story_3days_poster.jpg?v=202612081712",
+    url: "ac_story_3days_dandy.mp4?v=202612081759",
+    poster: "ac_story_3days_poster.jpg?v=202612081759",
     filename: "ac_story_3days_12_9_dandy.mp4",
     title: "ACカイロ 3日間空き枠ストーリー（ダンディー声）"
   }
