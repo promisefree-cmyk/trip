@@ -233,6 +233,36 @@
     flex: 0 0 88px;
   }
   .mini-btn.open:hover { background: #E6EEF6; }
+  .ev-section {
+    margin-top: 22px;
+  }
+  .ev-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 12px;
+  }
+  @media (max-width: 720px) {
+    .ev-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  .ev-card {
+    background: #F8FAFC;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 8px;
+    text-align: center;
+  }
+  .ev-card img {
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid rgba(2,36,65,0.10);
+    display: block;
+  }
+  .ev-name { font-size: 13px; font-weight: 800; color: var(--ink); margin-top: 7px; }
+  .ev-per { font-size: 11px; font-weight: 700; color: var(--muted); }
+  .ev-note { margin: 10px 0 0; font-size: 12px; color: var(--muted); line-height: 1.6; }
   footer { text-align: center; font-size: 12px; color: var(--muted); padding: 0 16px 36px; }
 </style>
 </head>
@@ -269,15 +299,15 @@
 
       <div class="phone-frame">
         <video id="story-video" controls playsinline loop preload="metadata"
-               poster="ac_story_day_poster.jpg?v=202612081554"
-               src="ac_story_day_wanko.mp4?v=202612081554">
+               poster="ac_story_day_poster.jpg?v=202612081712"
+               src="ac_story_day_wanko.mp4?v=202612081712">
           お使いのブラウザでは動画を再生できません。
         </video>
       </div>
 
       <div class="btn-stack">
-        <button id="save-btn" class="btn" type="button" onclick="saveVideoSmart()">このストーリー動画を保存（iPhone写真・PC）</button>
-        <button id="copy-link-btn" class="btn navy" type="button" onclick="copyReserveLink(this)">予約リンクをコピー（スタンプ貼り付け用）</button>
+        <button id="save-btn" class="btn" type="button" onclick="saveVideoSmart()">この動画を保存（スマホ写真・PC）</button>
+        <button id="copy-link-btn" class="btn navy" type="button" onclick="copyReserveLink(this)">公式予約フォームURLをコピー</button>
         <button id="dl-btn" class="btn sub" type="button" onclick="downloadDirect()">ファイルとして直接保存</button>
         <p id="status-note" class="note">iPhoneは緑ボタン→「ビデオを保存」で写真アプリに入ります。動画下部の点線枠にインスタの「リンク」スタンプを貼るとぴったり収まります。</p>
       </div>
@@ -293,6 +323,10 @@
         <div class="slot-row">
           <span class="slot-k">杉山 慶彦 先生</span>
           <span class="slot-v">12:30（初診OK） ／ 13:15 ／ 15:30（初診OK） ／ 16:15</span>
+        </div>
+        <div class="slot-row">
+          <span class="slot-k">現在のデザイン仕様</span>
+          <span class="slot-v">冬（雪デザイン）（期間に合わせて自動切替）</span>
         </div>
         <div class="slot-row">
           <span class="slot-k">データ取得元</span>
@@ -313,43 +347,11 @@
         <h3>ストーリーに貼る予約フォームのリンク</h3>
         
         <div class="url-card">
-          <div class="url-title">公式予約フォーム（全員・初診/再診）<span style="display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#0E8A6D;color:#fff;font-size:10.5px;">おすすめ</span></div>
+          <div class="url-title">ACカイロ 公式予約フォーム<span style="display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#0E8A6D;color:#fff;font-size:10.5px;">スタンプ用</span></div>
           <a class="url-text" href="https://www.ac-chiro.com/reserve" target="_blank" rel="noopener">https://www.ac-chiro.com/reserve</a>
           <div class="url-actions">
             <button class="mini-btn" type="button" onclick="copyText("https://www.ac-chiro.com/reserve", this)">リンクをコピー</button>
             <a class="mini-btn open" href="https://www.ac-chiro.com/reserve" target="_blank" rel="noopener">開く ↗</a>
-          </div>
-        </div>
-        <div class="url-card">
-          <div class="url-title">庭野院長・再診予約カレンダー</div>
-          <a class="url-text" href="https://www.ac-chiro.com/booking-calendar/%E5%BA%AD%E9%87%8E%E9%99%A2%E9%95%B7%E3%81%AE%E5%86%8D%E8%A8%BA-return-visit-director-niwano" target="_blank" rel="noopener">https://www.ac-chiro.com/booking-calendar/庭野院長の再診-return-visit-director-niwano</a>
-          <div class="url-actions">
-            <button class="mini-btn" type="button" onclick="copyText("https://www.ac-chiro.com/booking-calendar/%E5%BA%AD%E9%87%8E%E9%99%A2%E9%95%B7%E3%81%AE%E5%86%8D%E8%A8%BA-return-visit-director-niwano", this)">リンクをコピー</button>
-            <a class="mini-btn open" href="https://www.ac-chiro.com/booking-calendar/%E5%BA%AD%E9%87%8E%E9%99%A2%E9%95%B7%E3%81%AE%E5%86%8D%E8%A8%BA-return-visit-director-niwano" target="_blank" rel="noopener">開く ↗</a>
-          </div>
-        </div>
-        <div class="url-card">
-          <div class="url-title">庭野院長・初診予約カレンダー</div>
-          <a class="url-text" href="https://www.ac-chiro.com/booking-calendar/%E5%BA%AD%E9%87%8E%E9%99%A2%E9%95%B7%E3%81%AE%E5%88%9D%E8%A8%BA%E3%82%AB%E3%82%A4%E3%83%AD-first-visit-director-niwano" target="_blank" rel="noopener">https://www.ac-chiro.com/booking-calendar/庭野院長の初診カイロ-first-visit-director-niwano</a>
-          <div class="url-actions">
-            <button class="mini-btn" type="button" onclick="copyText("https://www.ac-chiro.com/booking-calendar/%E5%BA%AD%E9%87%8E%E9%99%A2%E9%95%B7%E3%81%AE%E5%88%9D%E8%A8%BA%E3%82%AB%E3%82%A4%E3%83%AD-first-visit-director-niwano", this)">リンクをコピー</button>
-            <a class="mini-btn open" href="https://www.ac-chiro.com/booking-calendar/%E5%BA%AD%E9%87%8E%E9%99%A2%E9%95%B7%E3%81%AE%E5%88%9D%E8%A8%BA%E3%82%AB%E3%82%A4%E3%83%AD-first-visit-director-niwano" target="_blank" rel="noopener">開く ↗</a>
-          </div>
-        </div>
-        <div class="url-card">
-          <div class="url-title">杉山先生・再診予約カレンダー</div>
-          <a class="url-text" href="https://www.ac-chiro.com/booking-calendar/%E6%9D%89%E5%B1%B1%E5%85%88%E5%85%88%E3%81%AE%E5%86%8D%E8%A8%BA-return-visit-mr-sugiyama" target="_blank" rel="noopener">https://www.ac-chiro.com/booking-calendar/杉山先先の再診-return-visit-mr-sugiyama</a>
-          <div class="url-actions">
-            <button class="mini-btn" type="button" onclick="copyText("https://www.ac-chiro.com/booking-calendar/%E6%9D%89%E5%B1%B1%E5%85%88%E5%85%88%E3%81%AE%E5%86%8D%E8%A8%BA-return-visit-mr-sugiyama", this)">リンクをコピー</button>
-            <a class="mini-btn open" href="https://www.ac-chiro.com/booking-calendar/%E6%9D%89%E5%B1%B1%E5%85%88%E5%85%88%E3%81%AE%E5%86%8D%E8%A8%BA-return-visit-mr-sugiyama" target="_blank" rel="noopener">開く ↗</a>
-          </div>
-        </div>
-        <div class="url-card">
-          <div class="url-title">杉山先生・初診予約カレンダー</div>
-          <a class="url-text" href="https://www.ac-chiro.com/booking-calendar/%E6%9D%89%E5%B1%B1%E5%85%88%E7%94%9F%E3%81%AE%E5%88%9D%E8%A8%BA%E3%82%AB%E3%82%A4%E3%83%AD-first-visit-mr-sugiyama" target="_blank" rel="noopener">https://www.ac-chiro.com/booking-calendar/杉山先生の初診カイロ-first-visit-mr-sugiyama</a>
-          <div class="url-actions">
-            <button class="mini-btn" type="button" onclick="copyText("https://www.ac-chiro.com/booking-calendar/%E6%9D%89%E5%B1%B1%E5%85%88%E7%94%9F%E3%81%AE%E5%88%9D%E8%A8%BA%E3%82%AB%E3%82%A4%E3%83%AD-first-visit-mr-sugiyama", this)">リンクをコピー</button>
-            <a class="mini-btn open" href="https://www.ac-chiro.com/booking-calendar/%E6%9D%89%E5%B1%B1%E5%85%88%E7%94%9F%E3%81%AE%E5%88%9D%E8%A8%BA%E3%82%AB%E3%82%A4%E3%83%AD-first-visit-mr-sugiyama" target="_blank" rel="noopener">開く ↗</a>
           </div>
         </div>
       </div>
@@ -357,6 +359,34 @@
       <div class="btn-stack" style="margin-top:14px;">
         <a class="btn sub" href="reel.html?v=17">えーしーろー紹介リール試写室へ</a>
       </div>
+    </div>
+  </div>
+
+  <div class="card ev-section">
+    <h2>年間イベント自動切替（期間中は自動でイベント仕様に）</h2>
+    <p class="ev-note" style="margin-top:0;">カレンダーの時期に合わせて、えーしーろーの衣装・背景・吹き出しが自動で切り替わります（年末ケア・節分・バレンタイン・GW・七夕も自動対応）。</p>
+    <div class="ev-grid">
+      
+        <div class="ev-card">
+          <img src="ac_story_prev_christmas.jpg?v=202612081712" alt="クリスマス仕様見本" loading="lazy">
+          <div class="ev-name">クリスマス</div>
+          <div class="ev-per">12/15〜12/25</div>
+        </div>
+        <div class="ev-card">
+          <img src="ac_story_prev_newyear.jpg?v=202612081712" alt="お正月（謹賀新年）仕様見本" loading="lazy">
+          <div class="ev-name">お正月（謹賀新年）</div>
+          <div class="ev-per">1/1〜1/15</div>
+        </div>
+        <div class="ev-card">
+          <img src="ac_story_prev_sakura.jpg?v=202612081712" alt="目黒川 桜まつり仕様見本" loading="lazy">
+          <div class="ev-name">目黒川 桜まつり</div>
+          <div class="ev-per">3/15〜4/12</div>
+        </div>
+        <div class="ev-card">
+          <img src="ac_story_prev_halloween.jpg?v=202612081712" alt="ハロウィン仕様見本" loading="lazy">
+          <div class="ev-name">ハロウィン</div>
+          <div class="ev-per">10/15〜10/31</div>
+        </div>
     </div>
   </div>
 </main>
@@ -367,26 +397,26 @@
 const RESERVE_URL = "https://www.ac-chiro.com/reserve";
 const VARS = {
   day_wanko: {
-    url: "ac_story_day_wanko.mp4?v=202612081554",
-    poster: "ac_story_day_poster.jpg?v=202612081554",
+    url: "ac_story_day_wanko.mp4?v=202612081712",
+    poster: "ac_story_day_poster.jpg?v=202612081712",
     filename: "ac_story_12_9_wanko.mp4",
     title: "ACカイロ 空き枠ストーリー（12/9(水)・わんこ声）"
   },
   day_dandy: {
-    url: "ac_story_day_dandy.mp4?v=202612081554",
-    poster: "ac_story_day_poster.jpg?v=202612081554",
+    url: "ac_story_day_dandy.mp4?v=202612081712",
+    poster: "ac_story_day_poster.jpg?v=202612081712",
     filename: "ac_story_12_9_dandy.mp4",
     title: "ACカイロ 空き枠ストーリー（12/9(水)・ダンディー声）"
   },
   "3days_wanko": {
-    url: "ac_story_3days_wanko.mp4?v=202612081554",
-    poster: "ac_story_3days_poster.jpg?v=202612081554",
+    url: "ac_story_3days_wanko.mp4?v=202612081712",
+    poster: "ac_story_3days_poster.jpg?v=202612081712",
     filename: "ac_story_3days_12_9_wanko.mp4",
     title: "ACカイロ 3日間空き枠ストーリー（わんこ声）"
   },
   "3days_dandy": {
-    url: "ac_story_3days_dandy.mp4?v=202612081554",
-    poster: "ac_story_3days_poster.jpg?v=202612081554",
+    url: "ac_story_3days_dandy.mp4?v=202612081712",
+    poster: "ac_story_3days_poster.jpg?v=202612081712",
     filename: "ac_story_3days_12_9_dandy.mp4",
     title: "ACカイロ 3日間空き枠ストーリー（ダンディー声）"
   }
@@ -464,16 +494,16 @@ async function saveVideoSmart() {
   if (typeof navigator.canShare === "function" && navigator.canShare({ files: [file] })) {
     try {
       await navigator.share({ files: [file], title: cfg.title });
-      btn.textContent = "このストーリー動画を保存（iPhone写真・PC）";
+      btn.textContent = "この動画を保存（スマホ写真・PC）";
       st.textContent = "共有メニューを開きました。「ビデオを保存」を選ぶと写真アプリに入ります。";
       return;
     } catch (err) {
       if (err && err.name === "AbortError") {
-        btn.textContent = "このストーリー動画を保存（iPhone写真・PC）";
+        btn.textContent = "この動画を保存（スマホ写真・PC）";
         return;
       }
       if (!wasCached) {
-        btn.textContent = "準備完了！もう一度タップして写真へ保存";
+        btn.textContent = "準備完了！もう一度タップして保存";
         st.textContent = "準備ができました。緑ボタンをもう一度タップしてください。";
         return;
       }
@@ -482,7 +512,7 @@ async function saveVideoSmart() {
   triggerDownload(blobCache[key], cfg.filename);
   btn.textContent = "保存を開始しました";
   st.textContent = "動画のダウンロードを開始しました。";
-  setTimeout(() => { btn.textContent = "このストーリー動画を保存（iPhone写真・PC）"; }, 2200);
+  setTimeout(() => { btn.textContent = "この動画を保存（スマホ写真・PC）"; }, 2200);
 }
 
 async function downloadDirect() {
