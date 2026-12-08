@@ -412,9 +412,12 @@
         return 'work';
       }
 
-      let selectedRole = queryRole
-        ? normalizeRole(queryRole)
-        : normalizeRole(localStorage.getItem(STORAGE_ROLE_KEY) || 'work');
+      let selectedRole =
+        queryTab === 'blog'
+          ? 'work'
+          : queryRole
+            ? normalizeRole(queryRole)
+            : normalizeRole(localStorage.getItem(STORAGE_ROLE_KEY) || 'work');
 
       let selectedTab =
         queryTab === 'media'
