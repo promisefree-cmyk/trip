@@ -400,9 +400,10 @@
       margin-bottom: 20px;
     }
 
-    .tab-btn {
+    .tab-btn,
+    .phase-btn {
       min-height: 48px;
-      padding: 10px 16px;
+      padding: 10px 14px;
       border: 1px solid var(--border-strong);
       background: var(--surface);
       color: var(--ink);
@@ -415,7 +416,8 @@
       flex: 1 1 200px;
     }
 
-    .tab-btn[aria-selected="true"] {
+    .tab-btn[aria-selected="true"],
+    .phase-btn[aria-selected="true"] {
       background: var(--blue);
       border-color: var(--blue);
       color: #FFFFFF;
@@ -1078,7 +1080,7 @@
       <div class="section-header">
         <div>
           <span class="section-num">STEP 04</span>
-          <h2>参加型推し活アニメ × 二階建て月収500万円モデル</h2>
+          <h2>参加型推し活アニメ：まず1人手残り50万円 → 段階値上げロードマップ</h2>
         </div>
       </div>
 
@@ -1102,68 +1104,103 @@
 
       <div class="panel">
         <div class="callout-amber" style="margin-top:0; margin-bottom:22px;" role="note">
-          <h3>目標の目線合わせ ＆ 手数料を守る絶対条件</h3>
+          <h3>目標の目線合わせ ＆ 値上げで失敗しない絶対ルール</h3>
           <p style="margin:0; font-size:15px;">
-            第1目標は<strong>事業売上500万円／月（営業利益 約400万円・折半＆税引後の1人手残り目安 約130万円）</strong>です。もし「1人あたりの手取り月500万円」を狙う場合は、折半と税金から逆算して<strong>事業売上 約1,800〜2,000万円／月</strong>が必要になります。<br>
-            また、月額ファンクラブをアプリ内課金にすると手数料約30%（月約60万円）が消えるため、必ず<strong>手数料5〜10%以下の自社Web決済</strong>を使います。
+            <strong>第1ゴール：</strong>2人それぞれ税引後の<strong>手残り50万円／月</strong>を残すには、折半と税金（約35%）＋経費（約20%）から逆算して<strong>事業売上 月200万円（営業利益 約160万円）</strong>が最初の到達ラインです。<br>
+            <strong>嫌われない値上げの鉄則：</strong>同じ中身のまま一律値上げすると炎上や大量退会が起きます。初期の月額500円会員は「初期メンバー価格のまま永久据え置き（古参バッジつき）」にして熱狂ファン化し、<strong>①新規申込の価格引き上げ（500円→980円→1,480円）②上位VIPプラン新設（2,980円〜3,980円）③実績をもとに紹介単価を特別交渉（1.2万→1.8万→2.5万円）</strong>の3つで段階的に単価を上げます。<br>
+            <strong>手残りを守る2条件：</strong>①月額課金はアプリ内課金（手数料30%）を避け必ず<strong>自社Web決済（手数料5〜10%以下）</strong>にすること、②月商100万円が2ヶ月連続した段階で<strong>共同法人設立</strong>へ移行して税負担を抑えることです。
           </p>
         </div>
 
-        <h3>リアルな月売上504万円 ＆ 手残りシミュレーター</h3>
+        <div class="genre-tabs" id="oshiPhaseTabs" role="tablist" aria-label="段階値上げロードマップ">
+          <button type="button" class="phase-btn" role="tab" aria-selected="true" data-phase="p1">
+            Phase 1：手残り50万円（初期・月500円）
+          </button>
+          <button type="button" class="phase-btn" role="tab" aria-selected="false" data-phase="p2">
+            Phase 2：手残り130万円（値上げ＆VIP）
+          </button>
+          <button type="button" class="phase-btn" role="tab" aria-selected="false" data-phase="p3">
+            Phase 3：手残り310万円超（高単価＆コラボ）
+          </button>
+        </div>
+
         <div class="genre-grid">
-          <div>
-            <p style="margin:0; color:var(--ink-muted); font-size:15px;">
-              再生数だけの広告収入（月10〜30万円）はAI利用料の回収枠と割り切り、以下の三層モデルで事業売上500万円超を組み立てます。
+          <div id="oshiPhaseDetail">
+            <span class="genre-badge" id="oshiPhaseBadge">第1目標・最速で月商200万円</span>
+            <h3 id="oshiPhaseTitle">Phase 1：まず1人手残り 約52万円（事業売上 200万円）</h3>
+            <p id="oshiPhaseSummary" style="margin:0; color:var(--ink-muted); font-size:15px;">
+              月額500円の入りやすい応援プランで初期ファン1,200人を集めつつ、高単価紹介100件（1.2万円/件）＋プチプラ200件（1,000円/件）で最速で1人手残り50万円超を達成します。
             </p>
-            <ul class="detail-points">
-              <li><strong>入口（信頼づくり・プチプラ紹介）：</strong>月500件 × 報酬1,000円 ＝ <strong>月50万円</strong>（推しの紹介で小さな成功体験を作る）</li>
-              <li><strong>1階（安定収益・月額Webファンクラブ）：</strong>有料会員2,000人 × 月額980円 ＝ <strong>月196万円</strong>（投票10倍・裏ルート・設定会議）</li>
-              <li><strong>2階（爆発収益・高単価美容／セルフケア）：</strong>月215件 × 特別単価12,000円 ＝ <strong>月258万円</strong>（月200万再生→LINE経由で案内）</li>
-              <li><strong>概算コスト（約20%）：</strong>Web決済手数料・AI生成ツール・法規確認と安全予備費を差し引いて営業利益率約80%を見込みます。</li>
+            <ul class="detail-points" id="oshiPhasePoints">
+              <li><strong>1階（初期応援会員）：</strong>月額500円 × 1,200人 ＝ <strong>月60万円</strong>（入りやすい価格で参加熱量を最大化）</li>
+              <li><strong>2階（高単価紹介）：</strong>報酬12,000円 × 月100件 ＝ <strong>月120万円</strong>（1日約3件の無料相談・予約ペース）</li>
+              <li><strong>入口（プチプラ紹介）：</strong>報酬1,000円 × 月200件 ＝ <strong>月20万円</strong>（推しの紹介への信頼づくり）</li>
+              <li><strong>次の値上げへの仕込み：</strong>この時点で「初期500円会員は永久据え置き」と明言し、値上げ時に応援してもらえる土台を作ります。</li>
             </ul>
+            <div class="model-box" id="oshiPhaseNote">
+              <strong>到達時の手残りイメージ：</strong><br>
+              事業売上 200万円 − コスト約20% ＝ 営業利益 約160万円 → 折半＆税金引当（35%）後の1人手残り <strong>約52万円／月</strong>
+            </div>
           </div>
 
-          <div class="calc-box" id="oshiCalcBox" aria-label="推し活アニメ 月収500万円シミュレーター">
+          <div class="calc-box" id="oshiCalcBox" aria-label="1人手残り50万円〜段階値上げシミュレーター">
             <div class="calc-result">
-              <span class="calc-label">事業売上合計（月間）</span>
-              <div class="calc-total is-goal" id="oshiTotal">504万円</div>
+              <span class="calc-label">1人あたり手残り目安（折半・税引後）</span>
+              <div class="calc-total is-goal" id="oshiTakeHome">約52万円</div>
+              <div class="calc-sub" id="oshiGoalLabel">現在の目標ライン：1人手残り 50万円</div>
               <div class="goal-bar-track" aria-hidden="true">
                 <div class="goal-bar-fill is-goal" id="oshiGoalBar"></div>
               </div>
               <div class="sub-metrics">
                 <div class="sub-metric-box">
-                  <span class="sub-metric-label">概算営業利益（約80%）</span>
-                  <span class="sub-metric-val" id="oshiProfit">約403万円</span>
+                  <span class="sub-metric-label">事業売上合計（月間）</span>
+                  <span class="sub-metric-val" id="oshiTotal">200万円</span>
                 </div>
                 <div class="sub-metric-box">
-                  <span class="sub-metric-label">1人手残り目安（折半・税引後）</span>
-                  <span class="sub-metric-val" id="oshiTakeHome">約131万円</span>
+                  <span class="sub-metric-label">概算営業利益（約80%）</span>
+                  <span class="sub-metric-val" id="oshiProfit">約160万円</span>
                 </div>
               </div>
             </div>
 
             <div class="slider-group">
               <div class="slider-head">
-                <label for="oshiPetitCount">プチプラ紹介（1,000円/件）</label>
-                <span class="slider-val" id="oshiPetitVal">500件</span>
+                <label for="oshiMemberPrice">月額会員の平均単価</label>
+                <span class="slider-val" id="oshiMemberPriceVal">500円</span>
               </div>
-              <input id="oshiPetitCount" type="range" min="0" max="1500" step="50" value="500">
+              <input id="oshiMemberPrice" type="range" min="500" max="3500" step="50" value="500">
             </div>
 
             <div class="slider-group">
               <div class="slider-head">
-                <label for="oshiMemberCount">月額Web会員（980円/月）</label>
-                <span class="slider-val" id="oshiMemberVal">2,000人</span>
+                <label for="oshiMemberCount">月額Web会員数</label>
+                <span class="slider-val" id="oshiMemberVal">1,200人</span>
               </div>
-              <input id="oshiMemberCount" type="range" min="100" max="5000" step="50" value="2000">
+              <input id="oshiMemberCount" type="range" min="100" max="6000" step="50" value="1200">
             </div>
 
             <div class="slider-group">
               <div class="slider-head">
-                <label for="oshiHighCount">高単価紹介（12,000円/件）</label>
-                <span class="slider-val" id="oshiHighVal">215件</span>
+                <label for="oshiHighPrice">高単価紹介の1件報酬</label>
+                <span class="slider-val" id="oshiHighPriceVal">12,000円</span>
               </div>
-              <input id="oshiHighCount" type="range" min="10" max="500" step="5" value="215">
+              <input id="oshiHighPrice" type="range" min="5000" max="35000" step="1000" value="12000">
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-head">
+                <label for="oshiHighCount">高単価紹介の月間件数</label>
+                <span class="slider-val" id="oshiHighVal">100件</span>
+              </div>
+              <input id="oshiHighCount" type="range" min="10" max="500" step="5" value="100">
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-head">
+                <label for="oshiPetitCount">プチプラ入口紹介（1,000円/件）</label>
+                <span class="slider-val" id="oshiPetitVal">200件</span>
+              </div>
+              <input id="oshiPetitCount" type="range" min="0" max="1500" step="50" value="200">
             </div>
           </div>
         </div>
@@ -1182,7 +1219,7 @@
         <div class="panel" style="margin-top:0;">
           <h3>炎上・凍結・仲間割れを防ぐ絶対防衛ライン（3鉄則）</h3>
           <ul class="clean-list">
-            <li><strong>未成年保護とクリーンな課金設計：</strong>有料ファンクラブは<strong>18歳以上限定（または保護者同意・月間課金上限つき）</strong>＋特商法表記を必須化します。ガチャ要素や「払わないと推しが不幸になる」煽りを禁止し、無料視聴だけでも十分楽しめる設計を守ります。</li>
+            <li><strong>未成年保護とクリーンな課金・値上げ設計：</strong>有料ファンクラブは<strong>18歳以上限定（または保護者同意・月間課金上限つき）</strong>＋特商法表記を必須化します。価格改定時は「新規申込から適用」または「既存会員へ30日以上前に明示＋ワンタップ解約導線」を守り、景品表示法・特商法トラブルを防ぎます。</li>
             <li><strong>美容・セルフケア紹介の法律厳守：</strong>アニメキャラの発言でも動画冒頭と説明欄の先頭に「PR」「広告」を必ず明記します。「ニキビが治る」「シミが消える」などの効果断言と、解約しづらい定期縛り商材は高単価でも扱いません。</li>
             <li><strong>初投稿前の「共同事業契約書（覚書）」3点セット：</strong>売上ゼロの今、①キャラ権利・SNSアカウント・会員名簿の共同管理、②専用口座へ売上と経費を集約し税金引当（35%）控除後の純利益のみを分配する式、③3ヶ月未稼働や解散時の引き継ぎ条件を書面で合意します。</li>
           </ul>
@@ -1421,46 +1458,135 @@
 
       updateCalc();
 
-      // 4. Oshikatsu Anime Revenue Simulator
+      // 4. Oshikatsu Anime Phased Pricing Roadmap & Simulator
+      var PHASES = {
+        p1: {
+          badge: '第1目標・最速で月商200万円',
+          title: 'Phase 1：まず1人手残り 約52万円（事業売上 200万円）',
+          summary: '月額500円の入りやすい応援プランで初期ファン1,200人を集めつつ、高単価紹介100件（1.2万円/件）＋プチプラ200件（1,000円/件）で最速で1人手残り50万円超を達成します。',
+          points: [
+            '<strong>1階（初期応援会員）：</strong>月額500円 × 1,200人 ＝ <strong>月60万円</strong>（入りやすい価格で参加熱量を最大化）',
+            '<strong>2階（高単価紹介）：</strong>報酬12,000円 × 月100件 ＝ <strong>月120万円</strong>（1日約3件の無料相談・予約ペース）',
+            '<strong>入口（プチプラ紹介）：</strong>報酬1,000円 × 月200件 ＝ <strong>月20万円</strong>（推しの紹介への信頼づくり）',
+            '<strong>次の値上げへの仕込み：</strong>この時点で「初期500円会員は永久据え置き」と明言し、値上げ時に応援してもらえる土台を作ります。'
+          ],
+          note: '<strong>到達時の手残りイメージ：</strong><br>事業売上 200万円 − コスト約20% ＝ 営業利益 約160万円 → 折半＆税金引当（35%）後の1人手残り <strong>約52万円／月</strong>',
+          goalMan: 50,
+          preset: { memberPrice: 500, memberCount: 1200, highPrice: 12000, highCount: 100, petitCount: 200 }
+        },
+        p2: {
+          badge: '第2段階・値上げ＆VIP新設（月商502万円）',
+          title: 'Phase 2：1人手残り 約131万円（事業売上 502万円）',
+          summary: '新規通常会員を980円へ引き上げ、投票10倍＆裏ルート＆設定会議のVIP会員（2,980円）を新設して平均月額1,250円へ。さらに実績をもとに企業・ASPと特別単価交渉し紹介単価を18,000円へ上げます。',
+          points: [
+            '<strong>1階（980円値上げ＋VIP新設）：</strong>平均月額1,250円 × 1,600人 ＝ <strong>月200万円</strong>（初期500円組は据え置き優遇で離脱防止）',
+            '<strong>2階（特別単価交渉で1.8万円）：</strong>報酬18,000円 × 月140件 ＝ <strong>月252万円</strong>（成約実績を武器に単価50%アップ）',
+            '<strong>入口（プチプラ紹介）：</strong>報酬1,000円 × 月500件 ＝ <strong>月50万円</strong>（キャラ人気拡大で自然な購入増）',
+            '<strong>法人化ライン：</strong>月商100万円が2ヶ月連続した時点で共同法人へ移行し、税負担と権利管理を最適化します。'
+          ],
+          note: '<strong>到達時の手残りイメージ：</strong><br>事業売上 502万円 − コスト約20% ＝ 営業利益 約402万円 → 折半＆税金引当（35%）後の1人手残り <strong>約131万円／月</strong>',
+          goalMan: 130,
+          preset: { memberPrice: 1250, memberCount: 1600, highPrice: 18000, highCount: 140, petitCount: 500 }
+        },
+        p3: {
+          badge: '第3段階・高単価＆コラボ展開（月商1,210万円〜）',
+          title: 'Phase 3：1人手残り 約315万円〜500万円（事業売上 1,210万円〜）',
+          summary: '新規通常1,480円＋上位VIP3,980円で平均月額2,000円へ引き上げ、高単価紹介に自社コラボ商品＆企業タイアップを加えて平均報酬25,000円を達成。スライダーを上げれば1人手残り500万円（月商約1,930万円）まで試算できます。',
+          points: [
+            '<strong>1階（上位VIP拡大）：</strong>平均月額2,000円 × 2,400人 ＝ <strong>月480万円</strong>（共同創作＆限定イベント権で高単価化）',
+            '<strong>2階（コラボ＆企業案件）：</strong>平均25,000円 × 月260件 ＝ <strong>月650万円</strong>（単発紹介から自社商品・高単価企画へ）',
+            '<strong>入口（プチプラ＆グッズ）：</strong>報酬1,000円 × 月800件 ＝ <strong>月80万円</strong>（日常グッズでお揃い体験を拡大）'
+          ],
+          note: '<strong>到達時の手残りイメージ：</strong><br>事業売上 1,210万円 − コスト約20% ＝ 営業利益 約968万円 → 折半＆税金引当（35%）後の1人手残り <strong>約315万円／月</strong>',
+          goalMan: 300,
+          preset: { memberPrice: 2000, memberCount: 2400, highPrice: 25000, highCount: 260, petitCount: 800 }
+        }
+      };
+
+      var currentOshiGoalMan = PHASES.p1.goalMan;
+
+      var oshiMemberPriceEl = document.getElementById('oshiMemberPrice');
+      var oshiMemberCountEl = document.getElementById('oshiMemberCount');
+      var oshiHighPriceEl = document.getElementById('oshiHighPrice');
+      var oshiHighCountEl = document.getElementById('oshiHighCount');
       var oshiPetitEl = document.getElementById('oshiPetitCount');
-      var oshiMemberEl = document.getElementById('oshiMemberCount');
-      var oshiHighEl = document.getElementById('oshiHighCount');
 
-      var oshiPetitVal = document.getElementById('oshiPetitVal');
+      var oshiMemberPriceVal = document.getElementById('oshiMemberPriceVal');
       var oshiMemberVal = document.getElementById('oshiMemberVal');
+      var oshiHighPriceVal = document.getElementById('oshiHighPriceVal');
       var oshiHighVal = document.getElementById('oshiHighVal');
+      var oshiPetitVal = document.getElementById('oshiPetitVal');
 
+      var oshiTakeHomeEl = document.getElementById('oshiTakeHome');
+      var oshiGoalLabelEl = document.getElementById('oshiGoalLabel');
       var oshiTotalEl = document.getElementById('oshiTotal');
       var oshiProfitEl = document.getElementById('oshiProfit');
-      var oshiTakeHomeEl = document.getElementById('oshiTakeHome');
       var oshiGoalBarEl = document.getElementById('oshiGoalBar');
 
       function updateOshiCalc() {
+        var memberPrice = parseInt(oshiMemberPriceEl.value, 10);
+        var memberCount = parseInt(oshiMemberCountEl.value, 10);
+        var highPrice = parseInt(oshiHighPriceEl.value, 10);
+        var highCount = parseInt(oshiHighCountEl.value, 10);
         var petit = parseInt(oshiPetitEl.value, 10);
-        var member = parseInt(oshiMemberEl.value, 10);
-        var high = parseInt(oshiHighEl.value, 10);
 
+        oshiMemberPriceVal.textContent = memberPrice.toLocaleString('ja-JP') + '円';
+        oshiMemberVal.textContent = memberCount.toLocaleString('ja-JP') + '人';
+        oshiHighPriceVal.textContent = highPrice.toLocaleString('ja-JP') + '円';
+        oshiHighVal.textContent = highCount.toLocaleString('ja-JP') + '件';
         oshiPetitVal.textContent = petit.toLocaleString('ja-JP') + '件';
-        oshiMemberVal.textContent = member.toLocaleString('ja-JP') + '人';
-        oshiHighVal.textContent = high.toLocaleString('ja-JP') + '件';
 
-        var totalExact = (petit * 1000 + member * 980 + high * 12000) / 10000;
+        var totalExact = (petit * 1000 + memberCount * memberPrice + highCount * highPrice) / 10000;
         var totalMan = Math.round(totalExact);
         var profitMan = Math.round(totalExact * 0.8);
         var takeHomeMan = Math.round(totalExact * 0.8 * 0.5 * 0.65);
 
+        oshiTakeHomeEl.textContent = '約' + takeHomeMan.toLocaleString('ja-JP') + '万円';
         oshiTotalEl.textContent = totalMan.toLocaleString('ja-JP') + '万円';
         oshiProfitEl.textContent = '約' + profitMan.toLocaleString('ja-JP') + '万円';
-        oshiTakeHomeEl.textContent = '約' + takeHomeMan.toLocaleString('ja-JP') + '万円';
+        oshiGoalLabelEl.textContent = '現在の目標ライン：1人手残り ' + currentOshiGoalMan + '万円';
 
-        var isGoal = totalMan >= 500;
-        oshiTotalEl.classList.toggle('is-goal', isGoal);
+        var isGoal = takeHomeMan >= currentOshiGoalMan;
+        oshiTakeHomeEl.classList.toggle('is-goal', isGoal);
         oshiGoalBarEl.classList.toggle('is-goal', isGoal);
-        oshiGoalBarEl.style.width = Math.min(100, Math.round((totalMan / 500) * 100)) + '%';
+        oshiGoalBarEl.style.width = Math.min(100, Math.round((takeHomeMan / currentOshiGoalMan) * 100)) + '%';
       }
 
-      [oshiPetitEl, oshiMemberEl, oshiHighEl].forEach(function (el) {
+      [oshiMemberPriceEl, oshiMemberCountEl, oshiHighPriceEl, oshiHighCountEl, oshiPetitEl].forEach(function (el) {
         el.addEventListener('input', updateOshiCalc);
+      });
+
+      var phaseBtns = Array.prototype.slice.call(document.querySelectorAll('.phase-btn'));
+      var oshiBadgeEl = document.getElementById('oshiPhaseBadge');
+      var oshiTitleEl = document.getElementById('oshiPhaseTitle');
+      var oshiSummaryEl = document.getElementById('oshiPhaseSummary');
+      var oshiPointsEl = document.getElementById('oshiPhasePoints');
+      var oshiNoteEl = document.getElementById('oshiPhaseNote');
+
+      phaseBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-phase');
+          var p = PHASES[key];
+          if (!p) return;
+
+          phaseBtns.forEach(function (b) {
+            b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+          });
+
+          oshiBadgeEl.textContent = p.badge;
+          oshiTitleEl.textContent = p.title;
+          oshiSummaryEl.textContent = p.summary;
+          oshiPointsEl.innerHTML = p.points.map(function (pt) { return '<li>' + pt + '</li>'; }).join('');
+          oshiNoteEl.innerHTML = p.note;
+
+          currentOshiGoalMan = p.goalMan;
+          oshiMemberPriceEl.value = p.preset.memberPrice;
+          oshiMemberCountEl.value = p.preset.memberCount;
+          oshiHighPriceEl.value = p.preset.highPrice;
+          oshiHighCountEl.value = p.preset.highCount;
+          oshiPetitEl.value = p.preset.petitCount;
+          updateOshiCalc();
+        });
       });
 
       updateOshiCalc();
