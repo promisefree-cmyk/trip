@@ -456,7 +456,7 @@
 
       function resolveNextPath(role, tab) {
         const rawHash = String(window.location.hash || '').trim();
-        const safeHash = /^#(?:item|published|edit|asset)=[a-zA-Z0-9_:-]{1,80}$/.test(rawHash) ? rawHash : '';
+        const safeHash = /^#(?:remade|(?:item|published|edit|asset)=[a-zA-Z0-9_:-]{1,80})$/.test(rawHash) ? rawHash : '';
         if (tab === 'media') {
           if (role === 'personal') return '/personal/media' + safeHash;
           if (role === 'world-anatomy') return '/world-anatomy/media' + safeHash;
