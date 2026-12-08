@@ -162,8 +162,8 @@ body.view-phone .pin-grid,body.view-wide .pin-grid{max-width:256px;gap:10px}
 <div class="modal" id="pair-modal" hidden>
 <div class="pair-top"><span class="hdr-label">時計をつなぐ</span></div>
 <div class="pair-body">
-<div class="pair-sub" id="pair-msg">PCの6桁番号を入力</div>
-<div class="pin-dots" id="pin-dots" aria-label="6桁番号"><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span></div>
+<div class="pair-sub" id="pair-msg">PCの4桁番号を入力</div>
+<div class="pin-dots" id="pin-dots" aria-label="4桁番号"><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span></div>
 <div class="pin-grid" id="pin-grid">
 <button type="button" class="pin-btn" data-k="1">1</button><button type="button" class="pin-btn" data-k="2">2</button><button type="button" class="pin-btn" data-k="3">3</button>
 <button type="button" class="pin-btn" data-k="4">4</button><button type="button" class="pin-btn" data-k="5">5</button><button type="button" class="pin-btn" data-k="6">6</button>
@@ -279,14 +279,14 @@ async function probeUrlHealth(baseUrl) {
 function renderPinDots() {
   const dots = $("pin-dots").children;
   for (let i = 0; i < dots.length; i++) dots[i].classList.toggle("on", i < st.pin.length);
-  $("btn-pin-go").disabled = st.pairingBusy || st.pin.length !== 6;
+  $("btn-pin-go").disabled = st.pairingBusy || st.pin.length !== 4;
 }
 function setPinPadBusy(busy) { st.pairingBusy = busy; document.querySelectorAll(".pin-btn").forEach((b) => { b.disabled = busy; }); if (!busy) renderPinDots(); }
-function openPairModal(msg = "PCの6桁番号を入力") {
+function openPairModal(msg = "PCの4桁番号を入力") {
   st.pin = ""; $("pair-msg").textContent = msg; setPinPadBusy(false); renderPinDots(); $("pair-modal").hidden = false;
 }
 async function submitPairPin() {
-  if (st.pairingBusy || st.pin.length !== 6) return;
+  if (st.pairingBusy || st.pin.length !== 4) return;
   const pin = st.pin; setPinPadBusy(true); $("pair-msg").textContent = "接続しています...";
   try {
     const pairObj = await fetchPublicJsonInstant("pair.json");
@@ -306,7 +306,7 @@ async function submitPairPin() {
 }
 async function resolveApiBase() {
   if (isLocalHost()) { st.apiBase = ""; $("pair-modal").hidden = true; return true; }
-  if (!st.authToken) { openPairModal("PCの6桁番号を入力"); return false; }
+  if (!st.authToken) { openPairModal("PCの4桁番号を入力"); return false; }
   const cached = lsGet(K_URL).trim().replace(/\/+$/, "");
   if (cached && cached.startsWith("https://") && await probeUrlHealth(cached)) { st.apiBase = cached; $("pair-modal").hidden = true; return true; }
   try {
@@ -603,7 +603,7 @@ function bindEvents() {
     const k = btn.dataset.k; haptic(12);
     if (k === "del") { st.pin = st.pin.slice(0, -1); renderPinDots(); }
     else if (k === "go") submitPairPin();
-    else if (/^\d$/.test(k) && st.pin.length < 6) { st.pin += k; renderPinDots(); if (st.pin.length === 6) submitPairPin(); }
+    else if (/^\d$/.test(k) && st.pin.length < 4) { st.pin += k; renderPinDots(); if (st.pin.length === 4) submitPairPin(); }
   });
   document.querySelectorAll(".js-view").forEach((b) => b.addEventListener("click", () => {
     document.body.classList.remove("view-phone", "view-wide");
