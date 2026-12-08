@@ -168,13 +168,78 @@
   }
   .steps-box ol { margin: 6px 0 0; padding-left: 20px; }
   .steps-box li { margin-bottom: 4px; }
+  .link-box {
+    margin-top: 18px;
+    background: #F4F7FB;
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 14px;
+  }
+  .link-box h3 {
+    margin: 0 0 10px;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .url-card {
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+  }
+  .url-card:last-child { margin-bottom: 0; }
+  .url-title {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .url-text {
+    display: block;
+    font-size: 12px;
+    color: var(--scrub);
+    word-break: break-all;
+    text-decoration: underline;
+    margin-bottom: 8px;
+  }
+  .url-actions {
+    display: flex;
+    gap: 8px;
+  }
+  .mini-btn {
+    flex: 1;
+    min-height: 38px;
+    padding: 0 10px;
+    border-radius: 9px;
+    border: 1.5px solid var(--mint);
+    background: #ECFDF5;
+    color: #065F46;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 800;
+    text-align: center;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .mini-btn:hover { background: var(--mint); color: #FFFFFF; }
+  .mini-btn.open {
+    border-color: var(--border);
+    background: #F8FAFC;
+    color: var(--ink);
+    flex: 0 0 88px;
+  }
+  .mini-btn.open:hover { background: #E6EEF6; }
   footer { text-align: center; font-size: 12px; color: var(--muted); padding: 0 16px 36px; }
 </style>
 </head>
 <body>
 <header>
   <div class="wrap">
-    <div class="live-pill"><span class="live-dot"></span><span>自動取得：12/8(火) 13:30 時点</span></div>
+    <div class="live-pill"><span class="live-dot"></span><span>自動取得：12/8(火) 15:52 時点</span></div>
     <h1>ACカイロ 毎朝ストーリー更新室</h1>
     <p class="lead">公式予約ページから庭野院長・杉山先生の最新空き枠を自動取得し、えーしーろーのストーリー動画を作成しました。保存してリンクスタンプを貼るだけで投稿できます。</p>
   </div>
@@ -204,8 +269,8 @@
 
       <div class="phone-frame">
         <video id="story-video" controls playsinline loop preload="metadata"
-               poster="ac_story_day_poster.jpg?v=202612081331"
-               src="ac_story_day_wanko.mp4?v=202612081331">
+               poster="ac_story_day_poster.jpg?v=202612081554"
+               src="ac_story_day_wanko.mp4?v=202612081554">
           お使いのブラウザでは動画を再生できません。
         </video>
       </div>
@@ -223,7 +288,7 @@
       <div class="slot-summary">
         <div class="slot-row">
           <span class="slot-k">庭野 祥 院長</span>
-          <span class="slot-v">11:45 ／ 18:30</span>
+          <span class="slot-v">18:30</span>
         </div>
         <div class="slot-row">
           <span class="slot-k">杉山 慶彦 先生</span>
@@ -231,7 +296,7 @@
         </div>
         <div class="slot-row">
           <span class="slot-k">データ取得元</span>
-          <span class="slot-v">ACカイロ公式予約カレンダー（12/8(火) 13:30 時点）</span>
+          <span class="slot-v">ACカイロ公式予約カレンダー（12/8(火) 15:52 時点）</span>
         </div>
       </div>
 
@@ -239,13 +304,57 @@
         <strong>毎朝10秒・ストーリー投稿のしかた</strong>
         <ol>
           <li>上の緑ボタンで動画をスマホの写真アプリへ保存します。</li>
-          <li>青いボタンで公式予約リンクをコピーします。</li>
+          <li>下の「予約フォームのリンク」を1タップでコピーします。</li>
           <li>インスタのストーリーズで動画を選び、下部枠に「リンク」スタンプを貼り付けて投稿するだけ！</li>
         </ol>
       </div>
 
-      <div class="btn-stack" style="margin-top:16px;">
-        <a class="btn sub" href="https://www.ac-chiro.com/reserve" target="_blank" rel="noopener">公式予約カレンダーを確認する ↗</a>
+      <div class="link-box">
+        <h3>ストーリーに貼る予約フォームのリンク</h3>
+        
+        <div class="url-card">
+          <div class="url-title">公式予約フォーム（全員・初診/再診）<span style="display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#0E8A6D;color:#fff;font-size:10.5px;">おすすめ</span></div>
+          <a class="url-text" href="https://www.ac-chiro.com/reserve" target="_blank" rel="noopener">https://www.ac-chiro.com/reserve</a>
+          <div class="url-actions">
+            <button class="mini-btn" type="button" onclick="copyText("https://www.ac-chiro.com/reserve", this)">リンクをコピー</button>
+            <a class="mini-btn open" href="https://www.ac-chiro.com/reserve" target="_blank" rel="noopener">開く ↗</a>
+          </div>
+        </div>
+        <div class="url-card">
+          <div class="url-title">庭野院長・再診予約カレンダー</div>
+          <a class="url-text" href="https://www.ac-chiro.com/booking-calendar/%E5%BA%AD%E9%87%8E%E9%99%A2%E9%95%B7%E3%81%AE%E5%86%8D%E8%A8%BA-return-visit-director-niwano" target="_blank" rel="noopener">https://www.ac-chiro.com/booking-calendar/庭野院長の再診-return-visit-director-niwano</a>
+          <div class="url-actions">
+            <button class="mini-btn" type="button" onclick="copyText("https://www.ac-chiro.com/booking-calendar/%E5%BA%AD%E9%87%8E%E9%99%A2%E9%95%B7%E3%81%AE%E5%86%8D%E8%A8%BA-return-visit-director-niwano", this)">リンクをコピー</button>
+            <a class="mini-btn open" href="https://www.ac-chiro.com/booking-calendar/%E5%BA%AD%E9%87%8E%E9%99%A2%E9%95%B7%E3%81%AE%E5%86%8D%E8%A8%BA-return-visit-director-niwano" target="_blank" rel="noopener">開く ↗</a>
+          </div>
+        </div>
+        <div class="url-card">
+          <div class="url-title">庭野院長・初診予約カレンダー</div>
+          <a class="url-text" href="https://www.ac-chiro.com/booking-calendar/%E5%BA%AD%E9%87%8E%E9%99%A2%E9%95%B7%E3%81%AE%E5%88%9D%E8%A8%BA%E3%82%AB%E3%82%A4%E3%83%AD-first-visit-director-niwano" target="_blank" rel="noopener">https://www.ac-chiro.com/booking-calendar/庭野院長の初診カイロ-first-visit-director-niwano</a>
+          <div class="url-actions">
+            <button class="mini-btn" type="button" onclick="copyText("https://www.ac-chiro.com/booking-calendar/%E5%BA%AD%E9%87%8E%E9%99%A2%E9%95%B7%E3%81%AE%E5%88%9D%E8%A8%BA%E3%82%AB%E3%82%A4%E3%83%AD-first-visit-director-niwano", this)">リンクをコピー</button>
+            <a class="mini-btn open" href="https://www.ac-chiro.com/booking-calendar/%E5%BA%AD%E9%87%8E%E9%99%A2%E9%95%B7%E3%81%AE%E5%88%9D%E8%A8%BA%E3%82%AB%E3%82%A4%E3%83%AD-first-visit-director-niwano" target="_blank" rel="noopener">開く ↗</a>
+          </div>
+        </div>
+        <div class="url-card">
+          <div class="url-title">杉山先生・再診予約カレンダー</div>
+          <a class="url-text" href="https://www.ac-chiro.com/booking-calendar/%E6%9D%89%E5%B1%B1%E5%85%88%E5%85%88%E3%81%AE%E5%86%8D%E8%A8%BA-return-visit-mr-sugiyama" target="_blank" rel="noopener">https://www.ac-chiro.com/booking-calendar/杉山先先の再診-return-visit-mr-sugiyama</a>
+          <div class="url-actions">
+            <button class="mini-btn" type="button" onclick="copyText("https://www.ac-chiro.com/booking-calendar/%E6%9D%89%E5%B1%B1%E5%85%88%E5%85%88%E3%81%AE%E5%86%8D%E8%A8%BA-return-visit-mr-sugiyama", this)">リンクをコピー</button>
+            <a class="mini-btn open" href="https://www.ac-chiro.com/booking-calendar/%E6%9D%89%E5%B1%B1%E5%85%88%E5%85%88%E3%81%AE%E5%86%8D%E8%A8%BA-return-visit-mr-sugiyama" target="_blank" rel="noopener">開く ↗</a>
+          </div>
+        </div>
+        <div class="url-card">
+          <div class="url-title">杉山先生・初診予約カレンダー</div>
+          <a class="url-text" href="https://www.ac-chiro.com/booking-calendar/%E6%9D%89%E5%B1%B1%E5%85%88%E7%94%9F%E3%81%AE%E5%88%9D%E8%A8%BA%E3%82%AB%E3%82%A4%E3%83%AD-first-visit-mr-sugiyama" target="_blank" rel="noopener">https://www.ac-chiro.com/booking-calendar/杉山先生の初診カイロ-first-visit-mr-sugiyama</a>
+          <div class="url-actions">
+            <button class="mini-btn" type="button" onclick="copyText("https://www.ac-chiro.com/booking-calendar/%E6%9D%89%E5%B1%B1%E5%85%88%E7%94%9F%E3%81%AE%E5%88%9D%E8%A8%BA%E3%82%AB%E3%82%A4%E3%83%AD-first-visit-mr-sugiyama", this)">リンクをコピー</button>
+            <a class="mini-btn open" href="https://www.ac-chiro.com/booking-calendar/%E6%9D%89%E5%B1%B1%E5%85%88%E7%94%9F%E3%81%AE%E5%88%9D%E8%A8%BA%E3%82%AB%E3%82%A4%E3%83%AD-first-visit-mr-sugiyama" target="_blank" rel="noopener">開く ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-stack" style="margin-top:14px;">
         <a class="btn sub" href="reel.html?v=17">えーしーろー紹介リール試写室へ</a>
       </div>
     </div>
@@ -258,26 +367,26 @@
 const RESERVE_URL = "https://www.ac-chiro.com/reserve";
 const VARS = {
   day_wanko: {
-    url: "ac_story_day_wanko.mp4?v=202612081331",
-    poster: "ac_story_day_poster.jpg?v=202612081331",
+    url: "ac_story_day_wanko.mp4?v=202612081554",
+    poster: "ac_story_day_poster.jpg?v=202612081554",
     filename: "ac_story_12_9_wanko.mp4",
     title: "ACカイロ 空き枠ストーリー（12/9(水)・わんこ声）"
   },
   day_dandy: {
-    url: "ac_story_day_dandy.mp4?v=202612081331",
-    poster: "ac_story_day_poster.jpg?v=202612081331",
+    url: "ac_story_day_dandy.mp4?v=202612081554",
+    poster: "ac_story_day_poster.jpg?v=202612081554",
     filename: "ac_story_12_9_dandy.mp4",
     title: "ACカイロ 空き枠ストーリー（12/9(水)・ダンディー声）"
   },
   "3days_wanko": {
-    url: "ac_story_3days_wanko.mp4?v=202612081331",
-    poster: "ac_story_3days_poster.jpg?v=202612081331",
+    url: "ac_story_3days_wanko.mp4?v=202612081554",
+    poster: "ac_story_3days_poster.jpg?v=202612081554",
     filename: "ac_story_3days_12_9_wanko.mp4",
     title: "ACカイロ 3日間空き枠ストーリー（わんこ声）"
   },
   "3days_dandy": {
-    url: "ac_story_3days_dandy.mp4?v=202612081331",
-    poster: "ac_story_3days_poster.jpg?v=202612081331",
+    url: "ac_story_3days_dandy.mp4?v=202612081554",
+    poster: "ac_story_3days_poster.jpg?v=202612081554",
     filename: "ac_story_3days_12_9_dandy.mp4",
     title: "ACカイロ 3日間空き枠ストーリー（ダンディー声）"
   }
@@ -388,11 +497,34 @@ async function downloadDirect() {
   setTimeout(() => { btn.textContent = "ファイルとして直接保存"; }, 2200);
 }
 
+function copyText(text, btn) {
+  const orig = btn.textContent;
+  const done = () => {
+    btn.textContent = "コピーしました！";
+    setTimeout(() => { btn.textContent = orig; }, 2000);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+  } else {
+    fallbackCopy(text, done);
+  }
+}
+
+function fallbackCopy(text, done) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  try { document.execCommand("copy"); } catch (e) {}
+  ta.remove();
+  done();
+}
+
 function copyReserveLink(btn) {
-  navigator.clipboard.writeText(RESERVE_URL).then(() => {
-    btn.textContent = "予約リンクをコピーしました！";
-    setTimeout(() => { btn.textContent = "予約リンクをコピー（スタンプ貼り付け用）"; }, 2000);
-  });
+  copyText(RESERVE_URL, btn);
 }
 </script>
 </body>
