@@ -2597,7 +2597,7 @@
           <div class="preset-grid" role="group" aria-label="試算プリセット切替">
             <button type="button" class="preset-btn" data-preset="extend">
               <span class="preset-name">① いまの延長（時間の天井）</span>
-              <span class="preset-hint num">月約66万円・年約793万円</span>
+              <span class="preset-hint num">月約88万円・年約1,054万円</span>
             </button>
             <button type="button" class="preset-btn is-active" data-preset="ignite">
               <span class="preset-name">② 3段ロケット点火（おすすめ半年像）</span>
@@ -2609,9 +2609,9 @@
             </button>
           </div>
 
-          <!-- 160回超 やさしい黄色注意バッジ -->
+          <!-- 220回超 やさしい黄色注意バッジ -->
           <div class="stamina-warning" id="staminaWarning" hidden>
-            <strong>ゆとり注意ライン（月160回超）：</strong>月の施術回数が160回を超えています。体力の消耗を防ぐため、施術回数は130回前後に抑え、第2段（筋膜3Dアプリ直販）と単価アップで伸ばす設計がおすすめです。
+            <strong>ゆとり注意ライン（月220回超）：</strong>月の施術回数が物理上限目安（250回）に近づいています。体力の消耗と「時間の天井」を防ぐため、施術枠にゆとりを残しつつ、単価改定と第2段（筋膜3Dアプリ直販）で伸ばす設計がおすすめです。
           </div>
 
           <!-- 試算結果ダッシュボード＆比率アニメバーSVG -->
@@ -2666,10 +2666,10 @@
 
               <div class="control-field">
                 <div class="control-label-row">
-                  <label for="inSessions">月の施術回数（上限目安160回）</label>
+                  <label for="inSessions">月の施術回数（物理上限目安250回）</label>
                   <span class="control-readout num"><span id="valSessions">130</span> 回</span>
                 </div>
-                <input type="range" id="inSessions" min="60" max="180" step="10" value="130">
+                <input type="range" id="inSessions" min="60" max="250" step="10" value="130">
               </div>
 
               <div class="control-field">
@@ -2677,7 +2677,7 @@
                   <label for="inPrice">1回あたり平均単価</label>
                   <span class="control-readout num"><span id="valPrice">10,500</span> 円</span>
                 </div>
-                <input type="range" id="inPrice" min="6500" max="18000" step="500" value="10500">
+                <input type="range" id="inPrice" min="5000" max="18000" step="100" value="10500">
               </div>
 
               <div class="control-field">
@@ -3313,10 +3313,10 @@
       -------------------------------------------------- */
       var presets = {
         extend: {
-          sessions: 160, price: 8000, margin: 50,
+          sessions: 240, price: 6500, margin: 55,
           fullQty: 0, proQty: 0, proPrice: 29800, corpAnnual: 0,
           shortsMan: 60, longMan: 1, affMan: 0,
-          msg: '頑張るほど体がきつくなり、休むと売上も止まる「時間の天井」ケースです。ここから上へ抜ける鍵が第2段・第3段の開通です。'
+          msg: '月240回まで枠を詰めても、休むと売上が止まる「時間の天井」にぶつかるケースです。ここから上へ抜ける鍵が、単価改定と第2段・第3段の資産化です。'
         },
         ignite: {
           sessions: 130, price: 10500, margin: 60,
@@ -3410,10 +3410,10 @@
             'カスタム試算中：手残りのうち ' + s2s3Share + '%（月 ' + fmtManDetail(s2 + s3) + '）が、施術時間に縛られない第2段・第3段の資産収益から生まれています。';
         }
 
-        // 160回超 やさしい黄色注意バッジ
+        // 220回超 やさしい黄色注意バッジ
         var warningEl = document.getElementById('staminaWarning');
         if (warningEl) {
-          warningEl.hidden = !(sessions > 160);
+          warningEl.hidden = !(sessions > 220);
         }
 
         // 比率アニメバーSVGリアルタイム更新 (総幅 600)
