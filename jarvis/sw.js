@@ -1,10 +1,12 @@
-const CACHE_NAME = "jarvis-shell-v12";
+const CACHE_NAME = "jarvis-shell-v13";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
+  "./watch.html",
   "./styles.css",
   "./app.js",
   "./manifest.json",
+  "./watch_manifest.json",
   "./icon.svg",
   "./boot_voice.mp3?v=jp-dandy-3"
 ];
