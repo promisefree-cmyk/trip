@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="robots" content="noindex, nofollow, noarchive" />
+<meta name="theme-color" content="#000000" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<title>⌚ Watch 8 司令室</title>
+<link rel="manifest" href="./watch_manifest.json" />
+<link rel="icon" type="image/svg+xml" href="./icon.svg" />
+<style>
+:root {
+--bg: #000000;
+--card: #10151d;
+--card-hi: #161f2b;
+--line: #233042;
+--txt: #f8fafc;
+--sub: #a8b7ca;
+--green: #10b981;
+--green-dk: #064e3b;
+--gold: #f59e0b;
+--gold-dk: #452704;
+--cyan: #38bdf8;
+--red: #ef4444;
+--red-dk: #450a0a;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+margin: 0;
+padding: 0;
+width: 100%;
+height: 100%;
+background: var(--bg);
+color: var(--txt);
+font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+font-size: 14px;
+line-height: 1.45;
+overflow-x: hidden;
+}
+button, input, textarea { font-family: inherit; color: inherit; }
+[hidden] { display: none !important; }
+.stage {
+min-height: 100vh;
+width: 100%;
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 28px;
+padding: 18px;
+background: radial-gradient(circle at 30% 20%, #0d1624 0%, #000000 70%);
+}
+.watch-bezel {
+position: relative;
+width: 410px;
+height: 410px;
+border-radius: 50%;
+padding: 12px;
+background: linear-gradient(145deg, #27313f, #0a0d12);
+box-shadow: 0 0 0 2px #334155, 0 22px 60px rgba(0,0,0,0.85), inset 0 0 18px rgba(56,189,248,0.16);
+flex-shrink: 0;
+}
+.watch-screen {
+position: relative;
+width: 100%;
+height: 100%;
+border-radius: 50%;
+background: #000000;
+overflow: hidden;
+display: flex;
+flex-direction: column;
+border: 1px solid #1e293b;
+}
+.side-guide {
+max-width: 320px;
+background: #0b111a;
+border: 1px solid #1e293b;
+border-radius: 16px;
+padding: 16px;
+font-size: 13px;
+}
+.side-guide h2 { margin: 0 0 8px; font-size: 15px; color: var(--cyan); }
+.side-guide p { margin: 6px 0; color: var(--sub); }
+@media (max-width: 540px) {
+.stage { padding: 0; display: block; background: #000000; }
+.side-guide { display: none !important; }
+.watch-bezel {
+width: 100vw;
+height: 100dvh;
+border-radius: 0;
+padding: 0;
+background: #000000;
+box-shadow: none;
+}
+.watch-screen {
+border-radius: 0;
+border: none;
+}
+}
+.top-bar {
+flex-shrink: 0;
+padding: 14px 36px 8px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 6px;
+background: rgba(0, 0, 0, 0.96);
+border-bottom: 1px solid #17202c;
+z-index: 4;
+}
+.nav-arrow {
+min-width: 52px;
+min-height: 36px;
+border-radius: 999px;
+border: 1px solid var(--line);
+background: #121a24;
+color: var(--txt);
+font-size: 12px;
+font-weight: 700;
+padding: 4px 10px;
+cursor: pointer;
+}
+.nav-center {
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 2px;
+min-width: 0;
+}
+.nav-title-row {
+display: flex;
+align-items: center;
+gap: 5px;
+font-size: 13px;
+font-weight: 800;
+white-space: nowrap;
+}
+.live-dot {
+width: 8px;
+height: 8px;
+border-radius: 50%;
+background: var(--green);
+box-shadow: 0 0 8px var(--green);
+}
+.live-dot.off { background: var(--red); box-shadow: none; }
+.live-dot.busy { background: var(--gold); animation: pulse 1.1s infinite; }
+@keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.35;} }
+.dots { display: flex; gap: 6px; }
+.dot-ind {
+width: 6px;
+height: 6px;
+border-radius: 50%;
+background: #334155;
+}
+.dot-ind.on { width: 16px; border-radius: 999px; background: var(--cyan); }
+.pager {
+flex: 1;
+display: flex;
+width: 300%;
+height: calc(100% - 59px);
+transform: translateX(-33.3333%);
+transition: transform 0.24s ease-out;
+}
+.pane {
+width: 33.3333%;
+height: 100%;
+overflow-y: auto;
+padding: 10px 24px 56px;
+scrollbar-width: none;
+}
+.pane::-webkit-scrollbar { display: none; }
+.sec-label {
+font-size: 11px;
+font-weight: 800;
+color: var(--sub);
+letter-spacing: 0.04em;
+margin: 10px 4px 6px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+}
+.card {
+background: var(--card);
+border: 1px solid var(--line);
+border-radius: 16px;
+padding: 12px 13px;
+margin-bottom: 10px;
+}
+.card.warn { border-color: var(--gold); background: #181307; }
+.card.ok { border-color: #14532d; }
+.card.err { border-color: #7f1d1d; background: #190b0b; }
+.badge {
+display: inline-flex;
+align-items: center;
+gap: 4px;
+font-size: 11px;
+font-weight: 800;
+padding: 3px 8px;
+border-radius: 999px;
+margin-bottom: 5px;
+}
+.badge.ok { background: var(--green-dk); color: #6ee7b7; }
+.badge.warn { background: var(--gold-dk); color: #fcd34d; }
+.badge.err { background: var(--red-dk); color: #fca5a5; }
+.badge.info { background: #0c2740; color: #7dd3fc; }
+.card-head {
+font-size: 15px;
+font-weight: 800;
+margin: 0 0 5px;
+word-break: break-word;
+}
+.sum-list {
+margin: 0 0 6px;
+padding-left: 16px;
+font-size: 13px;
+color: #e2e8f0;
+}
+.sum-list li { margin: 2px 0; }
+.qual-note {
+font-size: 11.5px;
+color: #86efac;
+margin: 4px 0 2px;
+}
+.next-hint {
+font-size: 11.5px;
+color: var(--cyan);
+margin: 2px 0 8px;
+}
+.btn {
+width: 100%;
+min-height: 48px;
+border-radius: 14px;
+border: 1px solid #334155;
+background: #17202b;
+color: var(--txt);
+font-size: 14px;
+font-weight: 800;
+padding: 10px 12px;
+cursor: pointer;
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 6px;
+text-align: center;
+}
+.btn:active { transform: scale(0.97); }
+.btn.green { background: #059669; border-color: #34d399; color: #ffffff; }
+.btn.gold { background: #b45309; border-color: #fbbf24; color: #ffffff; }
+.btn.cyan { background: #0369a1; border-color: #38bdf8; color: #ffffff; }
+.btn.red { background: #991b1b; border-color: #f87171; color: #ffffff; }
+.btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+.stack { display: flex; flex-direction: column; gap: 8px; }
+.chip-wrap {
+display: flex;
+flex-wrap: wrap;
+gap: 6px;
+margin-bottom: 10px;
+}
+.chip {
+min-height: 40px;
+padding: 6px 11px;
+border-radius: 999px;
+border: 1px solid #2b394d;
+background: #0f1620;
+color: var(--sub);
+font-size: 12.5px;
+font-weight: 700;
+cursor: pointer;
+}
+.chip.active {
+background: #0c2b45;
+border-color: var(--cyan);
+color: #ffffff;
+}
+.txt-input {
+width: 100%;
+min-height: 68px;
+border-radius: 14px;
+border: 1px solid #334155;
+background: #0b1017;
+color: var(--txt);
+padding: 10px 12px;
+font-size: 14px;
+resize: vertical;
+}
+.modal {
+position: absolute;
+inset: 0;
+background: #000000;
+z-index: 20;
+display: flex;
+flex-direction: column;
+padding: 16px 24px 28px;
+}
+.modal-body {
+flex: 1;
+overflow-y: auto;
+padding: 6px 0 12px;
+scrollbar-width: none;
+}
+.modal-body::-webkit-scrollbar { display: none; }
+.full-text {
+white-space: pre-wrap;
+word-break: break-word;
+font-size: 13.5px;
+line-height: 1.55;
+color: #e2e8f0;
+background: #0d131b;
+border: 1px solid #1e293b;
+border-radius: 14px;
+padding: 12px;
+}
+.toast {
+position: absolute;
+left: 50%;
+bottom: 16px;
+transform: translateX(-50%);
+max-width: 84%;
+background: #064e3b;
+border: 1px solid var(--green);
+color: #ecfdf5;
+border-radius: 999px;
+padding: 7px 14px;
+font-size: 12px;
+font-weight: 700;
+z-index: 40;
+text-align: center;
+box-shadow: 0 8px 24px rgba(0,0,0,0.8);
+}
+.toast.err { background: #7f1d1d; border-color: var(--red); }
+</style>
+</head>
+<body>
+<div class="stage">
+<div class="watch-bezel">
+<main class="watch-screen" id="watch-root" aria-label="Galaxy Watch 8 司令室">
+<header class="top-bar">
+<button type="button" class="nav-arrow" id="btn-prev" aria-label="左の画面へ">◀ 新規</button>
+<div class="nav-center">
+<div class="nav-title-row">
+<span class="live-dot" id="live-dot"></span>
+<span id="pane-title">確認・進捗</span>
+</div>
+<div class="dots" aria-hidden="true">
+<span class="dot-ind" id="dot-0"></span>
+<span class="dot-ind on" id="dot-1"></span>
+<span class="dot-ind" id="dot-2"></span>
+</div>
+</div>
+<button type="button" class="nav-arrow" id="btn-next" aria-label="右の画面へ">直し ▶</button>
+</header>
+<section class="pager" id="pager">
+<div class="pane" id="pane-new" aria-label="新しいお願い">
+<div class="sec-label"><span>1. どの作業をお願いする？</span></div>
+<div class="chip-wrap" id="lane-chips"></div>
+<div class="stack">
+<button type="button" class="btn cyan" id="btn-voice-new">🎙️ 声でお願いする</button>
+<textarea class="txt-input" id="new-prompt-input" placeholder="文字で入力（または声で入れて直す）"></textarea>
+<button type="button" class="btn green" id="btn-confirm-new">📨 内容を確認して送る</button>
+</div>
+<div class="sec-label"><span>⚡ 早押しお願い</span></div>
+<div class="stack">
+<button type="button" class="btn js-preset" data-prompt="いまの状況と今日まずやるべき1点を3行で整理して">📋 今日の優先1点を整理</button>
+<button type="button" class="btn js-preset" data-prompt="この案件で次に作る発信ネタや改善案を2つ提案して">💡 次の改善案を2つ出して</button>
+<button type="button" class="btn js-preset" data-prompt="直近の仕上がりや安全面に抜け漏れがないか点検して">🛡️ 抜け漏れを点検して</button>
+</div>
+</div>
+<div class="pane" id="pane-feed" aria-label="確認とできた内容">
+<div id="feed-status-bar" class="sec-label">
+<span id="pc-mini-status">接続を確認中...</span>
+<button type="button" class="chip" id="btn-refresh" style="min-height:30px;padding:2px 10px;font-size:11px;">🔄 更新</button>
+</div>
+<div id="approvals-wrap"></div>
+<div id="jobs-wrap"></div>
+<div id="lanes-wrap"></div>
+</div>
+<div class="pane" id="pane-continue" aria-label="声なしで続ける・直す">
+<div class="card info" id="active-target-card">
+<div class="badge info">いま選んでいる作業</div>
+<div class="card-head" id="active-target-title">まだ作業が選ばれていません</div>
+<div class="next-hint" id="active-target-sub">中央画面から作業を選ぶか、すぐ下で指示を出せます</div>
+</div>
+<div class="sec-label"><span>入力なしで続ける・直す</span></div>
+<div class="stack">
+<button type="button" class="btn green js-cont-chip" data-text="そのまま進めて、次の仕上げ案をまとめて">✅ そのまま進めて</button>
+<button type="button" class="btn js-cont-chip" data-text="もっと短く・やさしい日本語に直して">✂️ もっと短く・わかりやすく</button>
+<button type="button" class="btn js-cont-chip" data-text="方向性を変えた別の案を2つ出して">🔀 別の案を2つ出して</button>
+<button type="button" class="btn cyan js-cont-chip" data-text="確認しやすい最終形に整えて、スマホでも見られるようにまとめて">📱 仕上げてスマホへ送って</button>
+<button type="button" class="btn gold" id="btn-hold-phone">⏸️ あとでスマホで見る</button>
+</div>
+<div class="sec-label"><span>ひとこと声で直す</span></div>
+<div class="stack">
+<button type="button" class="btn cyan" id="btn-voice-fix">🎙️ 声で直しを伝える</button>
+<textarea class="txt-input" id="fix-prompt-input" placeholder="直しの一言を入力"></textarea>
+<button type="button" class="btn green" id="btn-confirm-fix">📨 この直しで確認する</button>
+</div>
+</div>
+</section>
+<div class="modal" id="detail-modal" hidden>
+<div class="sec-label" style="margin-top:0;">
+<span id="detail-badge">できた内容の確認</span>
+<button type="button" class="chip" id="btn-detail-close" style="min-height:34px;padding:2px 12px;">✕ 閉じる</button>
+</div>
+<div class="modal-body">
+<h3 class="card-head" id="detail-title"></h3>
+<div class="qual-note" id="detail-qual"></div>
+<div class="full-text" id="detail-full"></div>
+</div>
+<div class="stack" id="detail-actions">
+<button type="button" class="btn green" id="btn-detail-continue">✅ この続きを進めさせる</button>
+<div class="btn-row">
+<button type="button" class="btn" id="btn-detail-fix">✏️ 直し画面へ</button>
+<button type="button" class="btn cyan" id="btn-detail-phone">📱 スマホへ送る</button>
+</div>
+<button type="button" class="btn red" id="btn-detail-cancel" hidden>⏹️ いまの作業を止める</button>
+</div>
+</div>
+<div class="modal" id="confirm-modal" hidden>
+<div class="sec-label" style="margin-top:0;">
+<span>🛡️ この内容で送りますか？</span>
+<button type="button" class="chip" id="btn-confirm-back" style="min-height:34px;padding:2px 12px;">↩ 戻る</button>
+</div>
+<div class="modal-body">
+<div class="badge info" id="confirm-lane-badge">対象：全体</div>
+<p style="font-size:12px;color:var(--sub);margin:6px 0;">間違いがあればここで直してから送信できます。</p>
+<textarea class="txt-input" id="confirm-text" style="min-height:110px;"></textarea>
+</div>
+<div class="stack">
+<button type="button" class="btn green" id="btn-confirm-send">🚀 送信して開始する</button>
+<button type="button" class="btn" id="btn-confirm-cancel">やり直す</button>
+</div>
+</div>
+<div class="modal" id="pair-modal" hidden>
+<div class="sec-label" style="margin-top:0;"><span>🔐 初回の時計つなぎ込み</span></div>
+<div class="modal-body">
+<div class="card warn">
+<div class="card-head" id="pair-msg">専用リンクから開くと自動登録されます</div>
+<p style="font-size:12.5px;color:var(--sub);margin:4px 0;">
+PCの司令室にある「Galaxy Watch 用つなぎ込みリンク」をスマホまたは時計で1回開くと、鍵が安全に保存され次回から自動で繋がります。
+</p>
+</div>
+<textarea class="txt-input" id="pair-key-input" placeholder="鍵文字列（64文字）を貼り付け"></textarea>
+</div>
+<div class="stack">
+<button type="button" class="btn green" id="btn-pair-save">🔑 鍵を保存して接続する</button>
+</div>
+</div>
+<div class="toast" id="toast" hidden></div>
+</main>
+</div>
+<aside class="side-guide">
+<h2>⌚ Galaxy Watch 8 司令室</h2>
+<p>左の丸画面は Galaxy Watch 8 実機と同じ大きさ・操作で動きます。</p>
+<p>・<b>中央</b>：確認待ち・できた内容の文字確認</p>
+<p>・<b>左へ</b>：声または早押しで新しいお願い</p>
+<p>・<b>右へ</b>：声なしで1タップ継続・直し</p>
+<p>※動画や完成ページの見た目は「📱 スマホへ送る」で手元のスマホに送れます。</p>
+</aside>
+</div>
+<script>
+(() => {
+"use strict";
+const STORAGE_KEY = "jarvis_master_key_v1";
+const LANE_LIST = [
+{ id: "brain", label: "🧠 全体" },
+{ id: "hp", label: "🏥 公式HP" },
+{ id: "douga", label: "🎬 動画" },
+{ id: "sns", label: "📱 SNS" },
+{ id: "fascia", label: "🦴 筋膜3D" },
+{ id: "science", label: "🌍 科学動画" },
+{ id: "jarvis", label: "⌚ 司令室" }
+];
+const st = {
+pane: 1, // 0=new, 1=feed, 2=continue
+laneId: "brain",
+masterKey: "",
+apiBase: "",
+feed: null,
+selectedJob: null,
+selectedLane: null,
+pendingConfirm: null,
+pollTimer: null
+};
+const $ = (id) => document.getElementById(id);
+function showToast(msg, isErr = false) {
+const el = $("toast");
+el.textContent = msg;
+el.className = isErr ? "toast err" : "toast";
+el.hidden = false;
+clearTimeout(showToast._t);
+showToast._t = setTimeout(() => { el.hidden = true; }, 2800);
+}
+function isLocalHost() {
+const h = (location.hostname || "").toLowerCase();
+return h === "localhost" || h === "127.0.0.1" || h === "[::1]";
+}
+function extractAndStoreFragmentKey() {
+const hash = location.hash || "";
+const m = hash.match(/key=([0-9a-fA-F]{64})/);
+if (m) {
+try { localStorage.setItem(STORAGE_KEY, m[1].toLowerCase()); } catch (_) {}
+try { history.replaceState(null, "", location.pathname + location.search); } catch (_) {}
+return m[1].toLowerCase();
+}
+try {
+const saved = (localStorage.getItem(STORAGE_KEY) || "").trim().toLowerCase();
+return /^[0-9a-f]{64}$/.test(saved) ? saved : "";
+} catch (_) {
+return "";
+}
+}
+function b64ToBytes(b64) {
+const bin = atob(b64);
+const arr = new Uint8Array(bin.length);
+for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+return arr;
+}
+function hexToBytes(hex) {
+const out = new Uint8Array(hex.length / 2);
+for (let i = 0; i < out.length; i++) {
+out[i] = parseInt(hex.slice(i * 2, i * 2 + 2), 16);
+}
+return out;
+}
+async function resolveApiBase() {
+if (isLocalHost()) {
+st.apiBase = "";
+return true;
+}
+if (!st.masterKey) {
+$("pair-modal").hidden = false;
+return false;
+}
+try {
+const res = await fetch(`./beacon.json?t=${Date.now()}`, { cache: "no-store" });
+if (!res.ok) throw new Error("接続案内ファイルが見つかりません");
+const b = await res.json();
+const iv = b64ToBytes(b.iv);
+const ct = b64ToBytes(b.ct);
+const cryptoKey = await crypto.subtle.importKey(
+"raw", hexToBytes(st.masterKey), { name: "AES-GCM" }, false, ["decrypt"]
+);
+const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, cryptoKey, ct);
+const payload = JSON.parse(new TextDecoder().decode(pt));
+if (!payload.jarvis_url) throw new Error("接続先が空です");
+st.apiBase = String(payload.jarvis_url).replace(/\/+$/, "");
+$("pair-modal").hidden = true;
+return true;
+} catch (e) {
+$("pair-msg").textContent = "自宅PCが起動中か確認してください（または鍵を再登録）";
+$("pair-modal").hidden = false;
+return false;
+}
+}
+async function apiFetch(path, opts = {}) {
+if (!isLocalHost() && !st.apiBase) {
+const ok = await resolveApiBase();
+if (!ok) throw new Error("接続準備中です");
+}
+const headers = Object.assign({ "Content-Type": "application/json" }, opts.headers || {});
+if (st.masterKey) headers["X-Jarvis-Key"] = st.masterKey;
+const res = await fetch(`${st.apiBase}${path}`, {
+method: opts.method || "GET",
+headers,
+body: opts.body ? JSON.stringify(opts.body) : undefined,
+});
+if (res.status === 401 || res.status === 429) {
+if (res.status === 401 && !isLocalHost()) {
+$("pair-msg").textContent = "鍵が一致しません。司令室のWatch用リンクから開き直してください。";
+$("pair-modal").hidden = false;
+}
+const errData = await res.json().catch(() => ({}));
+throw new Error(errData.detail || `接続制限 (${res.status})`);
+}
+const data = await res.json().catch(() => ({}));
+if (!res.ok) throw new Error(data.detail || "通信に失敗しました");
+return data;
+}
+function setPane(idx) {
+st.pane = Math.max(0, Math.min(2, idx));
+const offset = st.pane === 0 ? "0%" : st.pane === 1 ? "-33.3333%" : "-66.6666%";
+$("pager").style.transform = `translateX(${offset})`;
+const titles = ["新しいお願い", "確認・進捗", "続ける・直す"];
+$("pane-title").textContent = titles[st.pane];
+$("btn-prev").textContent = st.pane === 0 ? "・" : st.pane === 1 ? "◀ 新規" : "◀ 確認";
+$("btn-next").textContent = st.pane === 2 ? "・" : st.pane === 1 ? "直し ▶" : "確認 ▶";
+[0, 1, 2].forEach((i) => $("dot-" + i).classList.toggle("on", i === st.pane));
+}
+function renderLaneChips() {
+const wrap = $("lane-chips");
+wrap.innerHTML = "";
+LANE_LIST.forEach((ln) => {
+const b = document.createElement("button");
+b.type = "button";
+b.className = "chip" + (st.laneId === ln.id ? " active" : "");
+b.textContent = ln.label;
+b.addEventListener("click", () => {
+st.laneId = ln.id;
+renderLaneChips();
+updateActiveTargetCard();
+});
+wrap.appendChild(b);
+});
+}
+function updateActiveTargetCard() {
+const ln = LANE_LIST.find((x) => x.id === st.laneId) || LANE_LIST[0];
+if (st.selectedJob) {
+$("active-target-title").textContent = st.selectedJob.headline || st.selectedJob.prompt;
+$("active-target-sub").textContent = `${st.selectedJob.lane_icon || "⌚"} ${st.selectedJob.lane_name || ""} の続き`;
+} else {
+$("active-target-title").textContent = `${ln.label} への指示`;
+$("active-target-sub").textContent = "ボタンを押すと確認画面を出してから送ります";
+}
+}
+function renderFeed(data) {
+st.feed = data;
+const dot = $("live-dot");
+const running = Number(data.running_jobs || 0) > 0;
+dot.className = running ? "live-dot busy" : "live-dot";
+const pc = data.pc_status || {};
+$("pc-mini-status").textContent = running
+? `⚡ AI作業中（${data.running_jobs}件）`
+: `🟢 接続OK・CPU ${pc.cpu_percent ?? "-"}%`;
+const apWrap = $("approvals-wrap");
+apWrap.innerHTML = "";
+const approvals = data.approvals || [];
+if (approvals.length > 0) {
+const h = document.createElement("div");
+h.className = "sec-label";
+h.innerHTML = `<span>🔔 確認待ち (${approvals.length}件)</span>`;
+apWrap.appendChild(h);
+approvals.slice(0, 4).forEach((ap) => {
+const card = document.createElement("article");
+card.className = "card warn";
+const modeTxt = ap.executable ? "実行つき承認" : "確認記録のみ（自動実行なし）";
+const badge = document.createElement("div");
+badge.className = "badge warn";
+badge.textContent = modeTxt;
+const head = document.createElement("div");
+head.className = "card-head";
+head.textContent = ap.title || "確認事項";
+const p = document.createElement("div");
+p.style.cssText = "font-size:12.5px;color:#cbd5e1;margin-bottom:8px;";
+p.textContent = (ap.summary || "").slice(0, 88);
+const row = document.createElement("div");
+row.className = "btn-row";
+const okBtn = document.createElement("button");
+okBtn.type = "button";
+okBtn.className = "btn green";
+okBtn.textContent = ap.executable ? "✅ 承認して実行" : "✅ 確認済みにする";
+okBtn.addEventListener("click", () => decideApproval(ap.id, "approve", okBtn));
+const skipBtn = document.createElement("button");
+skipBtn.type = "button";
+skipBtn.className = "btn";
+skipBtn.textContent = "✕ 見送る";
+skipBtn.addEventListener("click", () => decideApproval(ap.id, "skip", skipBtn));
+row.appendChild(okBtn);
+row.appendChild(skipBtn);
+card.append(badge, head, p, row);
+apWrap.appendChild(card);
+});
+}
+const jWrap = $("jobs-wrap");
+jWrap.innerHTML = "";
+const jobs = data.jobs || [];
+const jHead = document.createElement("div");
+jHead.className = "sec-label";
+jHead.innerHTML = `<span>📋 指示とできた内容 (${jobs.length})</span>`;
+jWrap.appendChild(jHead);
+if (jobs.length === 0) {
+const empty = document.createElement("div");
+empty.className = "card";
+empty.innerHTML = `<div class="card-head">まだ指示はありません</div><div class="next-hint">左へめくって「声でお願い」を試せます</div>`;
+jWrap.appendChild(empty);
+} else {
+jobs.slice(0, 6).forEach((job, idx) => {
+if (idx === 0 && !st.selectedJob) {
+st.selectedJob = job;
+st.laneId = job.lane_id || st.laneId;
+updateActiveTargetCard();
+}
+const card = document.createElement("article");
+const stCls = job.status === "failed" || job.audit_status === "error"
+? "err" : (job.audit_status === "warn" || job.status === "queued" || job.status === "running" ? "warn" : "ok");
+card.className = `card ${stCls}`;
+const badge = document.createElement("div");
+badge.className = `badge ${stCls}`;
+badge.textContent = `${job.lane_icon || "⌚"} ${job.audit_badge || job.status}`;
+const head = document.createElement("div");
+head.className = "card-head";
+head.textContent = job.headline || job.prompt || "作業";
+const ul = document.createElement("ul");
+ul.className = "sum-list";
+(job.summary_lines || []).slice(0, 3).forEach((line) => {
+const li = document.createElement("li");
+li.textContent = line;
+ul.appendChild(li);
+});
+const qual = document.createElement("div");
+qual.className = "qual-note";
+qual.textContent = job.quality_note || "";
+const next = document.createElement("div");
+next.className = "next-hint";
+next.textContent = job.next_hint || "";
+const btn = document.createElement("button");
+btn.type = "button";
+btn.className = job.status === "running" || job.status === "queued" ? "btn gold" : "btn cyan";
+btn.textContent = job.status === "running" || job.status === "queued" ? "⏳ 進行中・中身を見る" : "📄 文字で詳しく確認・続ける";
+btn.addEventListener("click", () => openJobDetail(job.id));
+card.append(badge, head, ul, qual, next, btn);
+jWrap.appendChild(card);
+});
+}
+const lWrap = $("lanes-wrap");
+lWrap.innerHTML = "";
+const lanes = data.lanes || [];
+if (lanes.length > 0) {
+const lHead = document.createElement("div");
+lHead.className = "sec-label";
+lHead.innerHTML = `<span>🧭 各領域のいま (${lanes.length})</span>`;
+lWrap.appendChild(lHead);
+lanes.forEach((lane) => {
+const card = document.createElement("article");
+card.className = "card";
+const badge = document.createElement("div");
+badge.className = "badge info";
+badge.textContent = `${lane.icon || "📌"} ${lane.name}`;
+const head = document.createElement("div");
+head.className = "card-head";
+head.textContent = lane.headline || "";
+const ul = document.createElement("ul");
+ul.className = "sum-list";
+(lane.summary_lines || []).slice(0, 3).forEach((lnTxt) => {
+const li = document.createElement("li");
+li.textContent = lnTxt;
+ul.appendChild(li);
+});
+const next = document.createElement("div");
+next.className = "next-hint";
+next.textContent = `次：${lane.next_action || "確認"}`;
+const openBtn = document.createElement("button");
+openBtn.type = "button";
+openBtn.className = "btn";
+openBtn.textContent = "📖 文字で確認・指示する";
+openBtn.addEventListener("click", () => openLaneDetail(lane));
+card.append(badge, head, ul, next, openBtn);
+lWrap.appendChild(card);
+});
+}
+scheduleNextPoll(running);
+}
+function scheduleNextPoll(running) {
+clearTimeout(st.pollTimer);
+if (document.hidden) return;
+st.pollTimer = setTimeout(() => { refreshFeed(true); }, running ? 4000 : 30000);
+}
+async function refreshFeed(silent = false) {
+try {
+const data = await apiFetch("/api/watch/feed");
+renderFeed(data);
+} catch (e) {
+$("live-dot").className = "live-dot off";
+$("pc-mini-status").textContent = `⚠️ ${e.message}`;
+if (!silent) showToast(e.message, true);
+scheduleNextPoll(false);
+}
+}
+async function decideApproval(id, decision, btnEl) {
+btnEl.disabled = true;
+try {
+const res = await apiFetch(`/api/approvals/${encodeURIComponent(id)}/decide`, {
+method: "POST",
+body: { decision }
+});
+showToast(res.message || "更新しました");
+await refreshFeed(true);
+} catch (e) {
+showToast(e.message, true);
+} finally {
+btnEl.disabled = false;
+}
+}
+async function openJobDetail(jobId) {
+try {
+const res = await apiFetch(`/api/watch/jobs/${encodeURIComponent(jobId)}`);
+const job = res.job;
+st.selectedJob = job;
+st.selectedLane = null;
+st.laneId = job.lane_id || st.laneId;
+renderLaneChips();
+updateActiveTargetCard();
+$("detail-badge").textContent = `${job.lane_icon || "⌚"} ${job.audit_badge || job.status}`;
+$("detail-title").textContent = job.headline || job.prompt;
+$("detail-qual").textContent = job.quality_note || "";
+$("detail-full").textContent = job.deliverable_text || (job.summary_lines || []).join("\n") || "現在作成中です…";
+const isBusy = job.status === "queued" || job.status === "running";
+$("btn-detail-continue").hidden = isBusy;
+$("btn-detail-cancel").hidden = !isBusy;
+$("detail-modal").hidden = false;
+} catch (e) {
+showToast(e.message, true);
+}
+}
+function openLaneDetail(lane) {
+st.selectedLane = lane;
+st.selectedJob = null;
+st.laneId = LANE_LIST.some((x) => x.id === lane.lane_id) ? lane.lane_id : "brain";
+renderLaneChips();
+updateActiveTargetCard();
+$("detail-badge").textContent = `${lane.icon || "📌"} ${lane.name}`;
+$("detail-title").textContent = lane.headline || lane.name;
+$("detail-qual").textContent = `次の一手：${lane.next_action || ""}`;
+$("detail-full").textContent = lane.full_text || (lane.summary_lines || []).join("\n");
+$("btn-detail-continue").hidden = false;
+$("btn-detail-cancel").hidden = true;
+$("detail-modal").hidden = false;
+}
+function openConfirmOverlay(promptText, conversationId = "") {
+const txt = (promptText || "").trim();
+if (!txt) {
+showToast("指示内容を入力してください", true);
+return;
+}
+const ln = LANE_LIST.find((x) => x.id === st.laneId) || LANE_LIST[0];
+st.pendingConfirm = { laneId: st.laneId, conversationId };
+$("confirm-lane-badge").textContent = conversationId ? `続きから指示（${ln.label}）` : `新規お願い（${ln.label}）`;
+$("confirm-text").value = txt;
+$("confirm-modal").hidden = false;
+}
+async function submitConfirmedJob() {
+const promptTxt = $("confirm-text").value.trim();
+if (!promptTxt) {
+showToast("内容が空です", true);
+return;
+}
+const meta = st.pendingConfirm || { laneId: st.laneId, conversationId: "" };
+$("btn-confirm-send").disabled = true;
+try {
+const res = await apiFetch("/api/watch/jobs", {
+method: "POST",
+body: {
+prompt: promptTxt,
+lane_id: meta.laneId,
+conversation_id: meta.conversationId || "",
+mode: "plan",
+source: "watch"
+}
+});
+$("confirm-modal").hidden = true;
+$("detail-modal").hidden = true;
+$("new-prompt-input").value = "";
+$("fix-prompt-input").value = "";
+if (res.full_job) st.selectedJob = res.full_job;
+setPane(1);
+showToast("AIが作業を始めました！");
+await refreshFeed(true);
+} catch (e) {
+showToast(e.message, true);
+} finally {
+$("btn-confirm-send").disabled = false;
+}
+}
+function startVoiceInput(targetInputEl) {
+const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (!Rec) {
+targetInputEl.focus();
+showToast("キーボードのマイクボタンで音声入力できます");
+return;
+}
+try {
+const rec = new Rec();
+rec.lang = "ja-JP";
+rec.interimResults = false;
+rec.maxAlternatives = 1;
+showToast("🎙️ お話しください…");
+rec.onresult = (ev) => {
+const text = ev.results && ev.results[0] && ev.results[0][0] ? ev.results[0][0].transcript : "";
+if (text) {
+targetInputEl.value = text;
+openConfirmOverlay(text, targetInputEl === $("fix-prompt-input") && st.selectedJob ? (st.selectedJob.conversation_id || "") : "");
+}
+};
+rec.onerror = () => {
+targetInputEl.focus();
+showToast("声を取れませんでした。キーボード入力も使えます", true);
+};
+rec.start();
+} catch (_) {
+targetInputEl.focus();
+}
+}
+function bindSwipe() {
+let sx = 0, sy = 0;
+const pager = $("pager");
+pager.addEventListener("touchstart", (e) => {
+if (!e.touches || !e.touches[0]) return;
+sx = e.touches[0].clientX;
+sy = e.touches[0].clientY;
+}, { passive: true });
+pager.addEventListener("touchend", (e) => {
+if (!e.changedTouches || !e.changedTouches[0]) return;
+const dx = e.changedTouches[0].clientX - sx;
+const dy = e.changedTouches[0].clientY - sy;
+if (Math.abs(dx) > 54 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+if (dx < 0) setPane(st.pane + 1);
+else setPane(st.pane - 1);
+}
+}, { passive: true });
+}
+function bindEvents() {
+$("btn-prev").addEventListener("click", () => setPane(st.pane - 1));
+$("btn-next").addEventListener("click", () => setPane(st.pane + 1));
+$("btn-refresh").addEventListener("click", () => refreshFeed(false));
+$("btn-voice-new").addEventListener("click", () => startVoiceInput($("new-prompt-input")));
+$("btn-confirm-new").addEventListener("click", () => openConfirmOverlay($("new-prompt-input").value, ""));
+document.querySelectorAll(".js-preset").forEach((b) => {
+b.addEventListener("click", () => openConfirmOverlay(b.dataset.prompt || "", ""));
+});
+document.querySelectorAll(".js-cont-chip").forEach((b) => {
+b.addEventListener("click", () => {
+const cid = st.selectedJob ? (st.selectedJob.conversation_id || "") : "";
+openConfirmOverlay(b.dataset.text || "", cid);
+});
+});
+$("btn-voice-fix").addEventListener("click", () => startVoiceInput($("fix-prompt-input")));
+$("btn-confirm-fix").addEventListener("click", () => {
+const cid = st.selectedJob ? (st.selectedJob.conversation_id || "") : "";
+openConfirmOverlay($("fix-prompt-input").value, cid);
+});
+$("btn-hold-phone").addEventListener("click", async () => {
+const title = st.selectedJob ? (st.selectedJob.headline || "あとで見る作業") : "いまの作業をあとで確認";
+const summary = st.selectedJob ? (st.selectedJob.summary_lines || []).join("\n") : "時間ができた時にスマホで確認します。";
+try {
+await apiFetch("/api/watch/send-to-phone", { method: "POST", body: { title, summary, url: "" } });
+showToast("📱 あとで見るようにスマホへ送りました");
+setPane(1);
+} catch (e) {
+showToast(e.message, true);
+}
+});
+$("btn-detail-close").addEventListener("click", () => { $("detail-modal").hidden = true; });
+$("btn-detail-continue").addEventListener("click", () => {
+if (st.selectedJob) {
+openConfirmOverlay("この続きを安全に進めて、次の要点をまとめて", st.selectedJob.conversation_id || "");
+} else if (st.selectedLane) {
+openConfirmOverlay(`「${st.selectedLane.name}」の次の一手（${st.selectedLane.next_action}）について具体案を出して`, "");
+}
+});
+$("btn-detail-fix").addEventListener("click", () => {
+$("detail-modal").hidden = true;
+setPane(2);
+});
+$("btn-detail-phone").addEventListener("click", async () => {
+const title = $("detail-title").textContent || "成果の確認";
+const summary = ($("detail-full").textContent || "").slice(0, 350);
+const url = st.selectedLane ? (st.selectedLane.preview_url || "") : "";
+try {
+await apiFetch("/api/watch/send-to-phone", { method: "POST", body: { title, summary, url } });
+showToast("📱 スマホへ送りました！");
+} catch (e) {
+showToast(e.message, true);
+}
+});
+$("btn-detail-cancel").addEventListener("click", async () => {
+if (!st.selectedJob) return;
+try {
+await apiFetch(`/api/watch/jobs/${encodeURIComponent(st.selectedJob.id)}/cancel`, { method: "POST" });
+$("detail-modal").hidden = true;
+showToast("作業を止めました");
+await refreshFeed(true);
+} catch (e) {
+showToast(e.message, true);
+}
+});
+$("btn-confirm-back").addEventListener("click", () => { $("confirm-modal").hidden = true; });
+$("btn-confirm-cancel").addEventListener("click", () => { $("confirm-modal").hidden = true; });
+$("btn-confirm-send").addEventListener("click", submitConfirmedJob);
+$("btn-pair-save").addEventListener("click", async () => {
+const k = ($("pair-key-input").value || "").trim().toLowerCase();
+if (!/^[0-9a-f]{64}$/.test(k)) {
+showToast("64文字の鍵を正しく入力してください", true);
+return;
+}
+st.masterKey = k;
+try { localStorage.setItem(STORAGE_KEY, k); } catch (_) {}
+const ok = await resolveApiBase();
+if (ok) {
+showToast("接続しました！");
+refreshFeed(true);
+}
+});
+document.addEventListener("visibilitychange", () => {
+if (!document.hidden) refreshFeed(true);
+});
+bindSwipe();
+}
+async function init() {
+if ("serviceWorker" in navigator) {
+navigator.serviceWorker.register("./sw.js").catch(() => {});
+}
+st.masterKey = extractAndStoreFragmentKey();
+renderLaneChips();
+updateActiveTargetCard();
+bindEvents();
+setPane(1);
+const ok = await resolveApiBase();
+if (ok) await refreshFeed(true);
+}
+init();
+})();
+</script>
+</body>
+</html>
