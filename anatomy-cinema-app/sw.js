@@ -1,4 +1,4 @@
-const CACHE_NAME = 'rooton-cinema-pro-v3-seamless';
+const CACHE_NAME = 'rooton-cinema-pro-v4-all12';
 const APP_SHELL = [
   './',
   './index.html',
