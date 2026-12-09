@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>中目黒の整体・カイロプラクティック｜Rooton Chiropractic（トップビュー試験プレビュー）</title>
+<title>画像に写らない原因を、筋膜から整える｜Rooton Chiropractic（トップビュー試験プレビュー）</title>
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" media="(min-width: 768px)" href="assets/poster_origin_pv_v9_16x9.avif?v=9">
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" media="(max-width: 767px)" href="assets/poster_origin_pv_v9_4x5.avif?v=9">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
@@ -16,10 +18,11 @@
   --forest-deep: #11261B;
   --gold: #C5A059;
   --gold-deep: #8C6423;
-  --gold-hi: #E6CB8E;
+  --gold-hi: #EAD194;
   --ink: #18221D;
   --muted: #526058;
   --hairline: rgba(27, 59, 43, 0.12);
+  --hdr-h: 60px;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; background: var(--linen); }
@@ -35,23 +38,27 @@ body {
 .keep { display: inline-block; }
 .sp-br { display: none; }
 
-/* ─── FLOATING TRANSLUCENT ROOTON HEADER (SEAMLESS LIKE ORIGINAL HP) ─── */
+/* ─── FIXED WARM LINEN HEADER (0px OVERLAP WITH HERO VIDEO!) ─── */
 .rt-header {
   position: fixed;
   top: 0; left: 0; right: 0;
+  height: var(--hdr-h);
   z-index: 60;
-  background: rgba(250, 248, 244, 0.84);
+  background: rgba(250, 248, 244, 0.94);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(27, 59, 43, 0.08);
-  padding: 10px 24px;
+  border-bottom: 1px solid rgba(27, 59, 43, 0.09);
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
   transition: background 0.25s ease, box-shadow 0.25s ease;
 }
 .rt-header.is-scrolled {
-  background: rgba(250, 248, 244, 0.96);
-  box-shadow: 0 4px 20px rgba(24, 34, 29, 0.06);
+  background: rgba(250, 248, 244, 0.98);
+  box-shadow: 0 4px 18px rgba(24, 34, 29, 0.06);
 }
 .rt-header-inner {
+  width: 100%;
   max-width: 1200px; margin: 0 auto;
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
 }
@@ -84,10 +91,11 @@ body {
 }
 .rt-hdr-cta:hover { background: var(--forest-deep); }
 
-/* ─── SEAMLESS EDGE-TO-EDGE FULL-BLEED HERO (LAW ROOM ARCHITECTURE) ─── */
+/* ─── ZERO-CROP FULL-BLEED HERO STAGE (STARTS CLEANLY BELOW HEADER!) ─── */
 .v2-hero {
   position: relative;
   background: var(--linen);
+  padding-top: var(--hdr-h);
   overflow: hidden;
 }
 .v2-hero__media {
@@ -95,42 +103,56 @@ body {
   width: 100%;
   max-width: 1600px;
   margin: 0 auto;
-  height: min(56.25vw, 76svh);
-  background: var(--linen);
+  height: min(56.25vw, calc(80svh - var(--hdr-h)));
+  min-height: 400px;
+  background: #0C1411;
   overflow: hidden;
   line-height: 0;
 }
-/* Beyond 1600px ultrawide monitors: feather left/right edges softly into Warm Linen */
 @media (min-width: 1601px) {
   .v2-hero__media {
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
-    mask-image: linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 3.5%, #000 96.5%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 3.5%, #000 96.5%, transparent 100%);
   }
 }
+.v2-hero__poster,
 .v2-hero__video {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 50% 50%;
   display: block;
 }
-/* Seamless bottom melt ONLY in the bottom 8% margin (zero video-text overlap!) */
+.v2-hero__poster {
+  z-index: 1;
+  transition: opacity 0.35s ease;
+}
+.v2-hero__video {
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.v2-hero__media.is-playing .v2-hero__video { opacity: 1; }
+.v2-hero__media.is-playing .v2-hero__poster { opacity: 0; pointer-events: none; }
+
+/* Subtle 4% seamless bottom kiss into Warm Linen (zero content clip!) */
 .v2-hero__media::after {
   content: "";
   position: absolute;
   left: 0; right: 0; bottom: 0;
-  height: 8.5%;
-  z-index: 2;
+  height: 4.5%;
+  z-index: 3;
   pointer-events: none;
-  background: linear-gradient(180deg, rgba(250, 248, 244, 0) 0%, rgba(250, 248, 244, 0.72) 64%, var(--linen) 100%);
+  background: linear-gradient(180deg, rgba(250, 248, 244, 0) 0%, rgba(250, 248, 244, 0.55) 68%, var(--linen) 100%);
 }
 
-/* Top-right unobtrusive 44px tap-target audio pill (zero overlap across all 10 scenes) */
+/* Unobtrusive 44px audio pill in empty upper-right corner (below header, 0px overlap!) */
 .rt-sound-pill {
   position: absolute;
-  top: 72px;
-  right: 20px;
+  top: 14px;
+  right: 16px;
   z-index: 12;
   min-height: 44px;
   display: inline-flex;
@@ -138,8 +160,8 @@ body {
   gap: 7px;
   padding: 0 16px;
   border-radius: 999px;
-  border: 1px solid rgba(197, 160, 89, 0.75);
-  background: rgba(27, 59, 43, 0.76);
+  border: 1px solid rgba(234, 209, 148, 0.72);
+  background: rgba(17, 38, 27, 0.78);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   color: #FAF8F4;
@@ -148,16 +170,16 @@ body {
   letter-spacing: 0.03em;
   cursor: pointer;
   font-family: inherit;
-  box-shadow: 0 6px 20px rgba(14, 23, 20, 0.22);
+  box-shadow: 0 6px 20px rgba(12, 20, 17, 0.28);
   transition: all 0.18s ease;
 }
 .rt-sound-pill:hover {
-  background: rgba(27, 59, 43, 0.94);
+  background: rgba(17, 38, 27, 0.94);
   border-color: var(--gold-hi);
   transform: translateY(-1px);
 }
 .rt-sound-pill.is-on {
-  background: linear-gradient(135deg, #E2C47F, #BE9546);
+  background: linear-gradient(135deg, #EAD194, #BE9546);
   color: #10241A;
   border-color: transparent;
 }
@@ -174,12 +196,12 @@ body {
   50% { transform: scale(1.45); opacity: 0.55; }
 }
 
-/* ─── CONTINUOUS WARM-LINEN CRO BAND RIGHT BELOW VIDEO (0px SEAM, 0px OVERLAP) ─── */
+/* ─── WARM-LINEN CRO BAND RIGHT BELOW VIDEO (ZERO DUPLICATION WITH VIDEO HOOK!) ─── */
 .v2-hero__band {
   position: relative;
   z-index: 4;
   background: var(--linen);
-  padding: 20px 24px 44px;
+  padding: 18px 24px 36px;
 }
 .v2-hero__band-inner {
   max-width: 1160px;
@@ -189,11 +211,11 @@ body {
   display: grid;
   grid-template-columns: 1.25fr auto;
   align-items: center;
-  gap: 18px 32px;
+  gap: 16px 30px;
 }
 .v2-hero__title {
-  font-size: clamp(23px, 2.35vw, 32px);
-  line-height: 1.42;
+  font-size: clamp(22px, 2.3vw, 31px);
+  line-height: 1.38;
   color: var(--forest);
   font-weight: 600;
   letter-spacing: 0.025em;
@@ -204,9 +226,16 @@ body {
   background-image: linear-gradient(transparent 72%, rgba(197, 160, 89, 0.34) 72%);
   padding: 0 2px;
 }
+.v2-hero__sub {
+  margin-top: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
 .v2-hero__lead {
-  margin-top: 6px;
-  font-size: 13.5px;
+  margin-top: 5px;
+  font-size: 13px;
+  line-height: 1.68;
   color: var(--muted);
 }
 .v2-hero__actions {
@@ -219,7 +248,8 @@ body {
 .v2-btn-primary {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   background: var(--forest); color: #FAF8F4; text-decoration: none;
-  padding: 14px 26px; border-radius: 999px; font-size: 14px; font-weight: 700;
+  min-height: 48px;
+  padding: 12px 24px; border-radius: 999px; font-size: 14px; font-weight: 700;
   box-shadow: 0 10px 24px rgba(27, 59, 43, 0.20);
   transition: transform 0.15s, background 0.15s;
   white-space: nowrap;
@@ -227,24 +257,24 @@ body {
 .v2-btn-primary:hover { background: var(--forest-deep); transform: translateY(-1px); }
 .v2-btn-atlas {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  background: transparent; color: var(--forest); text-decoration: none;
+  background: #FFFFFF; color: var(--forest); text-decoration: none;
   border: 1.5px solid var(--gold);
-  padding: 13px 20px; border-radius: 999px; font-size: 13.5px; font-weight: 700;
+  min-height: 48px;
+  padding: 11px 18px; border-radius: 999px; font-size: 13.5px; font-weight: 700;
   white-space: nowrap;
   transition: background 0.15s;
 }
 .v2-btn-atlas:hover { background: rgba(197, 160, 89, 0.10); }
 
-/* Law's 5 Trust Points with crisp thin vertical dividers */
 .v2-trust-bar {
-  margin-top: 20px;
-  padding-top: 15px;
+  margin-top: 16px;
+  padding-top: 13px;
   border-top: 1px solid var(--hairline);
   list-style: none;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 0;
+  gap: 6px 0;
   font-size: 12px;
   color: var(--muted);
   font-weight: 600;
@@ -259,14 +289,12 @@ body {
 }
 .v2-trust-bar li:last-child { border-right: none; margin-right: 0; padding-right: 0; }
 
-/* ─── CONTINUATION INTO ORIGINAL SECTION 01 (ZERO VISUAL SEAM) ─── */
+/* ─── CONTINUATION INTO SECTION 01 ─── */
 .sec-empathy {
   background: linear-gradient(180deg, var(--linen) 0%, var(--linen-soft) 100%);
-  padding: 40px 24px 72px;
+  padding: 36px 24px 68px;
 }
-.sec-empathy-inner {
-  max-width: 1160px; margin: 0 auto;
-}
+.sec-empathy-inner { max-width: 1160px; margin: 0 auto; }
 .sec-ch {
   display: inline-flex; align-items: center; gap: 10px;
   font-size: 12px; letter-spacing: 0.16em; color: var(--gold-deep); font-weight: 700;
@@ -277,15 +305,13 @@ body {
   width: 26px; height: 26px; border-radius: 50%;
   border: 1px solid rgba(197, 160, 89, 0.65); font-size: 11px;
 }
-.sec-h2 { font-size: clamp(23px, 2.8vw, 32px); color: var(--forest); font-weight: 600; margin-bottom: 22px; }
-.empathy-grid {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
-}
+.sec-h2 { font-size: clamp(22px, 2.8vw, 31px); color: var(--forest); font-weight: 600; margin-bottom: 20px; }
+.empathy-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .emp-card {
-  background: rgba(255, 255, 255, 0.88);
+  background: rgba(255, 255, 255, 0.90);
   border: 1px solid var(--hairline);
   border-radius: 14px;
-  padding: 22px 20px;
+  padding: 20px 18px;
 }
 .emp-tag { font-size: 11px; color: var(--gold-deep); font-weight: 700; letter-spacing: 0.1em; margin-bottom: 6px; }
 .emp-h { font-size: 15.5px; font-weight: 700; color: var(--forest); margin-bottom: 8px; }
@@ -293,73 +319,88 @@ body {
 
 .preview-foot {
   background: var(--linen-soft);
-  padding: 0 24px 48px;
+  padding: 0 24px 44px;
 }
 .preview-foot-inner {
   max-width: 1160px; margin: 0 auto;
   border-top: 1px solid var(--hairline);
-  padding-top: 18px;
+  padding-top: 16px;
   font-size: 12px;
   color: var(--muted);
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px;
 }
 
-/* ─── MOBILE (390px GALAXY S26 ULTRA): 100vw FULL-BLEED 9:16, 0px SIDE BORDERS! ─── */
+/* ─── MOBILE (390px / 412px GALAXY S26 ULTRA): EXACT 4:5 = 0.00% CROP & 0px SIDE BORDERS! ─── */
 @media (max-width: 900px) {
   .rt-nav { display: none; }
-  .v2-hero__row { grid-template-columns: 1fr; gap: 14px; }
+  .v2-hero__row { grid-template-columns: 1fr; gap: 12px; }
   .v2-hero__actions { justify-content: stretch; }
   .v2-hero__actions a { flex: 1 1 100%; }
   .empathy-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 767px) {
+  :root { --hdr-h: 52px; }
   .sp-br { display: inline; }
-  .rt-header { padding: 8px 14px; }
-  .rt-brand img { width: 34px; height: 34px; }
-  .rt-brand-tagline { font-size: 10px; }
-  .rt-hdr-cta { padding: 7px 15px; font-size: 12px; }
-  /* 100vw pure full-bleed 9:16 (0px side borders, full unclipped booking CTA in first screen!) */
+  .rt-header { padding: 0 14px; }
+  .rt-brand img { width: 32px; height: 32px; }
+  .rt-brand-tagline { font-size: 9.5px; }
+  .rt-hdr-cta { padding: 6px 14px; font-size: 12px; }
+
+  /* Exact 4:5 portrait hero match: 0.00% top/bottom clip, 0px side borders, CTA inside 1st screen! */
   .v2-hero__media {
     width: 100vw;
     max-width: 100vw;
-    height: min(177.78vw, 73svh);
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 4 / 5;
+  }
+  .v2-hero__poster,
+  .v2-hero__video {
+    object-fit: contain;
   }
   .v2-hero__media::after {
-    height: 8%;
+    height: 3%;
   }
   .rt-sound-pill {
-    top: 62px;
-    right: 12px;
+    top: 8px;
+    right: 8px;
     min-height: 44px;
-    padding: 0 13px;
+    padding: 0 12px;
     font-size: 11.5px;
   }
   .v2-hero__band {
-    padding: 8px 16px 32px;
+    padding: 12px 16px 26px;
   }
   .v2-hero__title {
     font-size: 20px;
-    line-height: 1.42;
+    line-height: 1.36;
+  }
+  .v2-hero__sub {
+    font-size: 11.5px;
+    line-height: 1.48;
+    margin-top: 3px;
   }
   .v2-hero__lead {
-    font-size: 12.5px;
-    line-height: 1.65;
-    margin-top: 6px;
+    font-size: 12px;
+    line-height: 1.58;
+    margin-top: 4px;
   }
-  .v2-btn-primary { padding: 13px 20px; font-size: 14px; }
-  .v2-btn-atlas { padding: 12px 18px; font-size: 13px; }
+  .v2-hero__actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .v2-btn-primary { min-height: 46px; padding: 11px 18px; font-size: 14px; }
+  .v2-btn-atlas { min-height: 44px; padding: 10px 16px; font-size: 13px; }
   .v2-trust-bar {
-    margin-top: 16px;
-    padding-top: 12px;
-    gap: 6px 0;
-    font-size: 11.5px;
+    margin-top: 12px;
+    padding-top: 10px;
+    gap: 4px 0;
+    font-size: 11px;
   }
-  .v2-trust-bar li {
-    padding-right: 10px;
-    margin-right: 10px;
-  }
-  .sec-empathy { padding: 28px 16px 52px; }
-  .preview-foot { padding: 0 16px 40px; }
+  .v2-trust-bar li { padding-right: 10px; margin-right: 10px; }
+  .sec-empathy { padding: 26px 16px 48px; }
+  .preview-foot { padding: 0 16px 36px; }
 }
 </style>
 </head>
@@ -368,7 +409,7 @@ body {
 <header id="rt-hdr" class="rt-header">
   <div class="rt-header-inner">
     <a class="rt-brand" href="#top">
-      <img src="assets/logo_rooton_hd.png" alt="Rooton Chiropractic">
+      <img src="assets/logo_rooton_hd.png" alt="Rooton Chiropractic" width="38" height="38">
       <span class="rt-brand-tagline">
         <span>東京・中目黒の</span>
         <span>カイロプラクティック</span>
@@ -390,26 +431,38 @@ body {
 </header>
 
 <main id="top">
-  <!-- 🩺 ロー指揮：横枠0px・黒帯0px・文字被り0pxの完全シームレストップビュー -->
+  <!-- 🩺 ロー × 🏴‍☠️ レイリー × 🤖 フランキー合同設計：見切れ0px・高画質1080p・軽量先読みトップビュー -->
   <section id="hero" class="v2-hero" aria-labelledby="v2-hero-title">
-    <div class="v2-hero__media">
+    <div id="hero-media" class="v2-hero__media">
       <button id="snd-btn" class="rt-sound-pill" type="button" onclick="toggleSound()" aria-pressed="false">
         <span class="rt-sound-dot" aria-hidden="true"></span>
-        <span id="snd-label">音声ON（案内ナレーション）</span>
+        <span id="snd-label">音声ON</span>
       </button>
-      <video id="hero-vid" class="v2-hero__video" autoplay loop muted playsinline webkit-playsinline preload="auto"></video>
+
+      <!-- 0.00s Ultra-Light AVIF/WebP LCP Poster (Zero wait, zero CLS!) -->
+      <picture>
+        <source media="(max-width: 767px)" srcset="assets/poster_origin_pv_v9_4x5.avif?v=9" type="image/avif">
+        <source media="(max-width: 767px)" srcset="assets/poster_origin_pv_v9_4x5.webp?v=9" type="image/webp">
+        <source media="(min-width: 768px)" srcset="assets/poster_origin_pv_v9_16x9.avif?v=9" type="image/avif">
+        <source media="(min-width: 768px)" srcset="assets/poster_origin_pv_v9_16x9.webp?v=9" type="image/webp">
+        <img id="hero-poster" class="v2-hero__poster" src="assets/poster_origin_pv_v9_16x9.jpg?v=9" alt="Rooton Chiropractic ブランド紹介映像" fetchpriority="high" decoding="sync">
+      </picture>
+
+      <!-- Single-Variant JS-Bound Full-HD Video (Zero double download!) -->
+      <video id="hero-vid" class="v2-hero__video" autoplay loop muted playsinline webkit-playsinline preload="none"></video>
     </div>
 
     <div class="v2-hero__band">
       <div class="v2-hero__band-inner">
         <div class="v2-hero__row">
           <div>
-            <h1 id="v2-hero-title" class="v2-hero__title serif"><span class="keep">「異常なし」なのに、痛い。</span><br class="sp-br"><span class="keep">その原因、<em>筋膜</em>かもしれません。</span></h1>
-            <p class="v2-hero__lead">画像に写らない筋膜のねじれを探し、根本から整えます。東京・中目黒の静かな5階空間でお迎えします。</p>
+            <h1 id="v2-hero-title" class="v2-hero__title serif"><span class="keep">画像に写らない原因を、</span><br class="sp-br"><span class="keep"><em>筋膜</em>から整える。</span></h1>
+            <p class="v2-hero__sub"><span class="keep">神経・筋肉・骨格を確かめる、</span><span class="keep">WHO基準のカイロプラクティック。</span></p>
+            <p class="v2-hero__lead">くり返す腰痛・首肩こりの背景にある筋膜の緊張を、3D解剖図でわかりやすく説明。中目黒駅徒歩5分の静かな5階空間で、杉山慶彦が一貫担当します。</p>
           </div>
           <div class="v2-hero__actions">
             <a class="v2-btn-primary" href="https://www.ac-chiro.com/booking-calendar/%E6%9D%89%E5%B1%B1%E5%85%88%E7%94%9F%E3%81%AE%E5%88%9D%E8%A8%BA%E3%82%AB%E3%82%A4%E3%83%AD-first-visit-mr-sugiyama?referral=service_list_widget" target="_blank">空き状況を見る・Web予約 →</a>
-            <a class="v2-btn-atlas" href="https://rootonchiro.com/3d-anatomy/" target="_blank">無料3D筋膜図鑑</a>
+            <a class="v2-btn-atlas" href="https://rootonchiro.com/3d-anatomy/" target="_blank">無料3D図鑑で原因を見る</a>
           </div>
         </div>
 
@@ -451,75 +504,97 @@ body {
 
   <footer class="preview-foot">
     <div class="preview-foot-inner">
-      <span>※ 公式HPトップビュー試験プレビュー（本番サイト未変更｜女性アナウンサー音声＋通しBGM＋シームレス統合版）</span>
-      <span>PC横型・スマホ縦型を自動切替・スクロール時は自動で無音化</span>
+      <span>※ 公式HPトップビュー試験プレビュー v9（本番サイト未変更｜見切れ0px・1080p高画質・軽量配信）</span>
+      <span>PC 16:9・スマホ 4:5 を1本のみ自動切替｜画面外で自動停止＆無音化</span>
     </div>
   </footer>
 </main>
 
 <script>
 const isMobile = () => window.innerWidth <= 767;
-const SRC_WIDE = 'videos/master_origin_pv_16x9.mp4?v=8#t=1.25';
-const SRC_VERT = 'videos/master_origin_pv_9x16.mp4?v=8#t=1.25';
-const POSTER_WIDE = 'assets/poster_origin_pv_16x9.jpg?v=8';
-const POSTER_VERT = 'assets/poster_origin_pv_9x16.jpg?v=8';
-
+const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const mediaWrap = document.getElementById('hero-media');
 const vid = document.getElementById('hero-vid');
 const sndBtn = document.getElementById('snd-btn');
 const sndLbl = document.getElementById('snd-label');
 const hdr = document.getElementById('rt-hdr');
 
 let soundOn = false;
-let lastMob = null;
+let hasUnmutedOnce = false;
+let lastKey = null;
+
+function pickBestSrc(mob) {
+  const canVp9 = !isIOS && typeof vid.canPlayType === 'function' && vid.canPlayType('video/webm; codecs="vp9, opus"') !== '';
+  const fmt = mob ? '4x5' : '16x9';
+  const ext = canVp9 ? 'webm' : 'mp4';
+  return `videos/master_origin_pv_${fmt}.${ext}?v=9`;
+}
 
 function bindVideo(force) {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (navigator.connection && navigator.connection.saveData) return;
   const mob = isMobile();
-  if (!force && mob === lastMob) return;
-  lastMob = mob;
-  const src = mob ? SRC_VERT : SRC_WIDE;
-  vid.poster = mob ? POSTER_VERT : POSTER_WIDE;
-  if (vid.getAttribute('src') !== src) {
-    vid.setAttribute('src', src);
-    vid.load();
-  }
+  const src = pickBestSrc(mob);
+  if (!force && src === lastKey) return;
+  lastKey = src;
+  mediaWrap.classList.remove('is-playing');
+  vid.setAttribute('preload', 'metadata');
+  vid.setAttribute('src', src);
   vid.muted = !soundOn;
+  vid.load();
   vid.play().catch(() => {});
 }
+
+vid.addEventListener('playing', () => {
+  mediaWrap.classList.add('is-playing');
+});
 
 function renderSoundUI() {
   sndBtn.classList.toggle('is-on', soundOn);
   sndBtn.setAttribute('aria-pressed', String(soundOn));
-  sndLbl.textContent = soundOn ? '音声あり再生中（タップで無音）' : '音声ON（案内ナレーション）';
+  if (isMobile()) {
+    sndLbl.textContent = soundOn ? '音声あり（OFF）' : '音声ON';
+  } else {
+    sndLbl.textContent = soundOn ? '音声あり再生中（クリックで無音）' : '音声ON（最初から聴く）';
+  }
 }
 
 function toggleSound() {
   soundOn = !soundOn;
   vid.muted = !soundOn;
-  // When user turns sound ON for the first time, if very near start or mid-sentence, let it keep flowing smoothly
+  if (soundOn && !hasUnmutedOnce) {
+    hasUnmutedOnce = true;
+    try { vid.currentTime = 0; } catch (e) {}
+  }
   vid.play().catch(() => {});
   renderSoundUI();
 }
 
-// Auto-mute cleanly when hero scrolls out of view (Law UX spec)
 if ('IntersectionObserver' in window) {
   const io = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
-      if (!entry.isIntersecting && soundOn) {
-        soundOn = false;
-        vid.muted = true;
-        renderSoundUI();
+      if (!entry.isIntersecting) {
+        if (soundOn) {
+          soundOn = false;
+          vid.muted = true;
+          renderSoundUI();
+        }
+        if (!vid.paused) vid.pause();
+      } else if (lastKey) {
+        vid.play().catch(() => {});
       }
     });
-  }, { threshold: 0.15 });
+  }, { threshold: 0.08 });
   io.observe(document.getElementById('hero'));
 }
 
 window.addEventListener('scroll', () => {
-  hdr.classList.toggle('is-scrolled', window.scrollY > 24);
+  hdr.classList.toggle('is-scrolled', window.scrollY > 20);
 }, { passive: true });
 window.addEventListener('resize', () => bindVideo(false));
 
-bindVideo(true);
+// Defer video fetch 1 frame so AVIF LCP poster paints at 0ms without bandwidth contention!
+requestAnimationFrame(() => requestAnimationFrame(() => bindVideo(true)));
 renderSoundUI();
 </script>
 </body>
