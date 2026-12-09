@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>実写VFXシネマ試作・マネタイズ検証ラボ｜トクダネ企画室</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF8F4;
+      --surface: #FFFFFF;
+      --surface-soft: #F3F0EA;
+      --emerald: #2B6B57;
+      --emerald-deep: #1E4E3F;
+      --emerald-tint: #EAF3EF;
+      --gold: #B68A1E;
+      --gold-bright: #D4AF37;
+      --crimson: #C85A32;
+      --crimson-tint: #FDF1EC;
+      --ink: #1C2420;
+      --ink-sub: #4F5954;
+      --border: #E4DFD5;
+      --shadow: 0 12px 34px rgba(28, 36, 32, 0.07);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Noto Sans JP", sans-serif;
+      line-height: 1.75;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif;
+      letter-spacing: 0.01em;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 248, 244, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 18px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      color: var(--emerald-deep);
+      font-size: 15px;
+      text-decoration: none;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--emerald), var(--gold-bright));
+      display: inline-block;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-link {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-sub);
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--ink);
+    }
+
+    .nav-link.active {
+      background: var(--emerald);
+      color: #FFFFFF;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 72px;
+    }
+
+    .notice-bar {
+      background: #F4EFE6;
+      border: 1px solid #DFD6C7;
+      border-left: 4px solid var(--gold);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 13px;
+      color: #3E4641;
+      margin-bottom: 26px;
+    }
+
+    .hero {
+      margin-bottom: 36px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--emerald);
+      background: var(--emerald-tint);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(24px, 3.6vw, 36px);
+      line-height: 1.32;
+      color: var(--ink);
+      margin-bottom: 12px;
+      font-weight: 900;
+    }
+
+    .hero p {
+      font-size: 15px;
+      color: var(--ink-sub);
+      max-width: 780px;
+    }
+
+    .stage-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+      margin-bottom: 48px;
+    }
+
+    @media (max-width: 860px) {
+      .stage-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .video-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .video-frame-wrap {
+      width: 100%;
+      max-width: 344px;
+      margin: 0 auto 14px;
+      aspect-ratio: 9 / 16;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #0D1210;
+      box-shadow: 0 14px 28px rgba(13, 18, 16, 0.2);
+    }
+
+    .video-frame-wrap video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .chapter-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .chapter-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .chapter-btn:hover {
+      border-color: var(--emerald);
+      background: var(--emerald-tint);
+    }
+
+    .chapter-btn.active {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #FFFFFF;
+    }
+
+    .chapter-time {
+      display: block;
+      font-size: 11px;
+      opacity: 0.78;
+      margin-bottom: 2px;
+    }
+
+    .pr-note {
+      font-size: 12px;
+      color: var(--ink-sub);
+      background: var(--surface-soft);
+      border-radius: 10px;
+      padding: 9px 12px;
+      line-height: 1.55;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+
+    .panel-title {
+      font-size: 19px;
+      font-weight: 900;
+      margin-bottom: 12px;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .badge-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      padding: 0 8px;
+      border-radius: 8px;
+      background: var(--emerald);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .spec-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+    }
+
+    .spec-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--emerald);
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+    }
+
+    .spec-val {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .section-hdr {
+      margin: 46px 0 18px;
+    }
+
+    .section-hdr h2 {
+      font-size: clamp(20px, 2.8vw, 27px);
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    .section-hdr p {
+      font-size: 14px;
+      color: var(--ink-sub);
+    }
+
+    .eval-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 780px) {
+      .eval-grid { grid-template-columns: 1fr; }
+    }
+
+    .eval-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .eval-card.warn { border-top: 4px solid var(--crimson); }
+    .eval-card.good { border-top: 4px solid var(--emerald); }
+    .eval-card.gold { border-top: 4px solid var(--gold-bright); }
+
+    .eval-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      display: inline-block;
+    }
+
+    .eval-card.warn .eval-tag { color: var(--crimson); }
+    .eval-card.good .eval-tag { color: var(--emerald); }
+    .eval-card.gold .eval-tag { color: var(--gold); }
+
+    .eval-card h3 {
+      font-size: 16px;
+      margin-bottom: 8px;
+      font-weight: 900;
+    }
+
+    .eval-card p {
+      font-size: 13.5px;
+      color: var(--ink-sub);
+    }
+
+    .biz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+
+    .biz-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .biz-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .biz-rank {
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--emerald);
+      background: var(--emerald-tint);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .biz-monetize {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .biz-card h3 {
+      font-size: 17px;
+      font-weight: 900;
+      margin-top: 6px;
+      margin-bottom: 6px;
+    }
+
+    .contrast-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+
+    .c-late {
+      background: var(--crimson-tint);
+      border-radius: 10px;
+      padding: 10px;
+      color: #5E2816;
+    }
+
+    .c-early {
+      background: var(--emerald-tint);
+      border-radius: 10px;
+      padding: 10px;
+      color: #164436;
+    }
+
+    .c-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 900;
+      margin-bottom: 3px;
+    }
+
+    .sim-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .sim-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .sim-tab {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink-sub);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .sim-tab.active {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #FFFFFF;
+    }
+
+    .sim-preview {
+      background: #141B18;
+      color: #F4EFE6;
+      border-radius: 16px;
+      padding: 22px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    @media (max-width: 720px) {
+      .sim-preview { grid-template-columns: 1fr; }
+    }
+
+    .glass-card-mock {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .glass-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      color: #D4AF37;
+      margin-bottom: 6px;
+    }
+
+    .glass-compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+
+    .glass-col-late {
+      background: rgba(200, 90, 50, 0.16);
+      border: 1px solid rgba(200, 90, 50, 0.45);
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    .glass-col-early {
+      background: rgba(43, 107, 87, 0.28);
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    .sim-script {
+      font-size: 13.5px;
+      line-height: 1.75;
+    }
+
+    .sim-script-title {
+      font-size: 12px;
+      color: #D4AF37;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .copy-btn {
+      margin-top: 14px;
+      appearance: none;
+      border: 1px solid rgba(212, 175, 55, 0.65);
+      background: rgba(212, 175, 55, 0.16);
+      color: #F4EFE6;
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .copy-btn:hover {
+      background: var(--gold-bright);
+      color: #141B18;
+    }
+
+    .footer {
+      margin-top: 52px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--ink-sub);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-dot"></span>
+        <span>トクダネ企画室｜シネマ映像ラボ</span>
+      </a>
+      <nav class="nav-links" aria-label="企画ページ一覧">
+        <a class="nav-link" href="tokudane-cast-audition.html?v=3">シネマ試写室 v3</a>
+        <a class="nav-link" href="tokudane-v4-concepts.html?v=1">実写比較・新キャラ5案</a>
+        <a class="nav-link active" href="tokudane-vfx-cinema-lab.html?v=1">実写VFXシネマ試作</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="notice-bar">
+      ※共有いただいたInstagramリンク2本はログイン／本人確認画面による非公開ロックがかかっていたため、ご指定の2形式（現実×二次元／忘れる人vs用意周到な人の実写VFX比較）を軸に直接シネマ構成・試作へ落とし込んでいます。
+    </div>
+
+    <section class="hero">
+      <span class="eyebrow">ZERO-FILMING CINEMA VFX PILOT</span>
+      <h1>撮影ゼロ・映画クオリティの実写VFXショート＆収益化設計レポート</h1>
+      <p>
+        「当日になって焦る人」と「2週間前から先回りして得している人」のリアルな温度差を、街頭ロケ一切なしの映像制作と、背景が透けるガラス質感の空間文字演出（シネマVFX）だけで1本の縦型ショート映画にまとめました。
+      </p>
+    </section>
+
+    <section class="stage-grid" aria-label="実写VFXシネマ試作プレーヤー">
+      <div class="video-card">
+        <div class="video-frame-wrap">
+          <video id="vfxPlayer" controls playsinline preload="metadata" poster="assets/tokudane_vfx_poster_01.webp?v=1">
+            <source src="assets/tokudane_vfx_cinema_01.mp4?v=1" type="video/mp4" />
+          </video>
+        </div>
+
+        <div class="chapter-list" role="group" aria-label="シーン切替">
+          <button type="button" class="chapter-btn active" data-seek="0.0">
+            <span class="chapter-time">00.0秒｜CUT 01</span>
+            <span>当日飛び込みの焦り</span>
+          </button>
+          <button type="button" class="chapter-btn" data-seek="5.95">
+            <span class="chapter-time">05.9秒｜CUT 02</span>
+            <span>14日前のスマート入店</span>
+          </button>
+          <button type="button" class="chapter-btn" data-seek="13.1">
+            <span class="chapter-time">13.1秒｜CUT 03</span>
+            <span>約1万円差の対比証拠</span>
+          </button>
+          <button type="button" class="chapter-btn" data-seek="21.4">
+            <span class="chapter-time">21.4秒｜CUT 04</span>
+            <span>余韻の30秒タップ締め</span>
+          </button>
+        </div>
+
+        <div class="pr-note">
+          PR・モデル例｜※映像内の料金・割引・特典内容は、時期や店舗条件により変動する演出上のモデル例です。
+        </div>
+      </div>
+
+      <div>
+        <div class="panel">
+          <div class="panel-title">
+            <span class="badge-num">01</span>
+            <span>今回の試作映像で変えた3つの演出ルール</span>
+          </div>
+          <p style="font-size:14.5px; color:var(--ink-sub); margin-bottom:14px;">
+            従来の「静止画の上下運動・機械音声・安っぽい派手文字」をすべて廃止し、大人が最後まで見入ってしまう実写短編CMの文法で作りました。
+          </p>
+          <div class="spec-grid">
+            <div class="spec-item">
+              <div class="spec-label">VISUAL VFX</div>
+              <div class="spec-val">背景の夜景や明かりが透ける半透明ガラス板が頭上に浮かび、顔や料理を一切隠さない</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-label">VOICE &amp; SOUND</div>
+              <div class="spec-val">同世代の落ち着いた実写演技ボイス＋切り替わり時の無音ドロップ＆都市型BGM</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-label">FINAL CTA</div>
+              <div class="spec-val">最後は語りを消して音楽と指先タップの光だけに絞り、自然な予約行動へつなぐ</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">
+            <span class="badge-num">02</span>
+            <span>なぜカメラ撮影なしで「自分ごと」に刺さるのか</span>
+          </div>
+          <p style="font-size:14.5px; color:var(--ink-sub);">
+            人は「知らないお得な情報」をいきなり説明されても動きませんが、<strong>「焦って損する未来の自分」と「涼しい顔で個室に案内される同世代」</strong>を同じ画面で対比されると、数秒で自分ごととして保存・比較を始めます。雨の夜街、木の温もりがある店先、高層階のキャンドル夜景と和牛の湯気まで、すべて実写撮影なしで一貫した主人公のまま表現可能です。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-hdr">
+      <h2>検証1：現実世界にアニメキャラが迷い込む動画はマネタイズできる？</h2>
+      <p>結論から言うと「伸びるだけ」で終わりやすい弱点があるため、お金に換えるには仕組みの工夫が必須です。</p>
+    </div>
+
+    <div class="eval-grid">
+      <div class="eval-card good">
+        <span class="eval-tag">STRENGTH｜伸びる理由</span>
+        <h3>0.5秒で目を止める違和感</h3>
+        <p>
+          現実の渋谷・カフェ・電車内に二次元キャラが自然に立っているギャップは強力で、海外視聴者も含め再生数と保存数が跳ねやすい構造です。
+        </p>
+      </div>
+      <div class="eval-card warn">
+        <span class="eval-tag">RISK｜稼げない罠</span>
+        <h3>既存版権は使えず商品とズレる</h3>
+        <p>
+          有名なアニメキャラの無断利用は収益停止・法務リスクがあり即アウト。オリジナルでも「ただ迷い込んで可愛い」だけだと視聴者が予約や購入に結びつきません。
+        </p>
+      </div>
+      <div class="eval-card gold">
+        <span class="eval-tag">SOLUTION｜勝てる収益化</span>
+        <h3>損を止める案内役×1本導線</h3>
+        <p>
+          オリジナルの小動物やロボットを「現代人のもったいない支払いを食い止める相棒」に固定し、動画内の比較カードからプロフのまとめページ・予約リンクへ1本で流す設計なら成約します。
+        </p>
+      </div>
+    </div>
+
+    <div class="section-hdr">
+      <h2>検証2：「いつも予約を忘れる人 vs 用意周到な人」が効く5大ビジネス</h2>
+      <p>飲食・旅行以外にも、直前で困るほど価格・待機時間・満足度に大差がつき、視聴者がリアルに思い当たる領域です。</p>
+    </div>
+
+    <div class="biz-grid">
+      <article class="biz-card">
+        <div>
+          <div class="biz-head">
+            <span class="biz-rank">BUSINESS 01</span>
+            <span class="biz-monetize">紹介単価 高｜美容医療</span>
+          </div>
+          <h3>肌管理・医療脱毛・審美歯科</h3>
+          <p style="font-size:13.5px; color:var(--ink-sub); margin-bottom:10px;">
+            イベントや夏直前に駆け込む人が多い定番分野。実写VFXで「当日の空きなし画面」を映すだけで刺さります。
+          </p>
+        </div>
+        <div class="contrast-box">
+          <div class="c-late"><span class="c-label">忘れる人（当日・直前）</span>イベント前週に予約できず、通常料金・希望外の曜日しか空かない</div>
+          <div class="c-early"><span class="c-label">用意周到（1ヶ月前）</span>事前予約枠＋初回特典で希望日時を確保し、負担額も抑えられる例</div>
+        </div>
+      </article>
+
+      <article class="biz-card">
+        <div>
+          <div class="biz-head">
+            <span class="biz-rank">BUSINESS 02</span>
+            <span class="biz-monetize">季節成約 高｜暮らし・車</span>
+          </div>
+          <h3>エアコン清掃・車検・タイヤ交換</h3>
+          <p style="font-size:13.5px; color:var(--ink-sub); margin-bottom:10px;">
+            真夏や降雪・車検満了のギリギリで一気に困る領域。「知っていた人だけ複数割引」が見せやすいです。
+          </p>
+        </div>
+        <div class="contrast-box">
+          <div class="c-late"><span class="c-label">忘れる人（繁忙ピーク）</span>暑くなってから探して3週間待ち＆ピーク時期の定価支払い</div>
+          <div class="c-early"><span class="c-label">用意周到（オフ期・早割）</span>オフシーズン早割＋複数台特典で、希望週末にすぐ完了する例</div>
+        </div>
+      </article>
+
+      <article class="biz-card">
+        <div>
+          <div class="biz-head">
+            <span class="biz-rank">BUSINESS 03</span>
+            <span class="biz-monetize">高LTV・単価 高｜記念日</span>
+          </div>
+          <h3>記念日レストラン・高級宿・貸切風呂</h3>
+          <p style="font-size:13.5px; color:var(--ink-sub); margin-bottom:10px;">
+            今回試作した王道パターン。景観・部屋ランク・コース特典の差を数字で視覚化すると保存率が伸びます。
+          </p>
+        </div>
+        <div class="contrast-box">
+          <div class="c-late"><span class="c-label">忘れる人（当日夜）</span>雨の中で空席探し・カウンター席のみ・当日限定の高額アラカルト</div>
+          <div class="c-early"><span class="c-label">用意周到（14日〜30日前）</span>窓際個室＋事前限定コース＋乾杯特典付きで満足度も高い例</div>
+        </div>
+      </article>
+
+      <article class="biz-card">
+        <div>
+          <div class="biz-head">
+            <span class="biz-rank">BUSINESS 04</span>
+            <span class="biz-monetize">家族需要・単価 高｜撮影</span>
+          </div>
+          <h3>フォトスタジオ・七五三・前撮り</h3>
+          <p style="font-size:13.5px; color:var(--ink-sub); margin-bottom:10px;">
+            「まだ大丈夫」と先送りしやすい家族イベントの代表例。早撮り特典の落差がVFXで鮮やかに映えます。
+          </p>
+        </div>
+        <div class="contrast-box">
+          <div class="c-late"><span class="c-label">忘れる人（秋シーズン直前）</span>土日満枠で早朝・夕方のみ、新作衣装やオプションが別料金に</div>
+          <div class="c-early"><span class="c-label">用意周到（半年〜春先）</span>早期限定プランで人気衣装の選び放題＋アルバム特典がつく例</div>
+        </div>
+      </article>
+
+      <article class="biz-card">
+        <div>
+          <div class="biz-head">
+            <span class="biz-rank">BUSINESS 05</span>
+            <span class="biz-monetize">体験・継続型｜学び・子育て</span>
+          </div>
+          <h3>子ども習い事体験・進学準備サービス</h3>
+          <p style="font-size:13.5px; color:var(--ink-sub); margin-bottom:10px;">
+            新学期直前に動き出して入会金や教材費で差が出る分野。親のリアルな共感と保存シェアが強力です。
+          </p>
+        </div>
+        <div class="contrast-box">
+          <div class="c-late"><span class="c-label">忘れる人（3月〜4月直前）</span>希望クラスが定員締め切り・通常の入会金と初期セット一式</div>
+          <div class="c-early"><span class="c-label">用意周到（1月〜先行体験）</span>先行体験キャンペーンで入会金優遇＋通いやすい曜日を確保できる例</div>
+        </div>
+      </article>
+    </div>
+
+    <div class="section-hdr">
+      <h2>実写VFX台本＆ガラス表示シミュレーター</h2>
+      <p>業界を選ぶと、動画の頭上に浮かべるガラス表示と撮影なし用のセリフ構成がすぐ確認できます。</p>
+    </div>
+
+    <section class="sim-wrap" aria-label="実写VFXシミュレーター">
+      <div class="sim-tabs" role="tablist">
+        <button type="button" class="sim-tab active" data-key="dining">記念日ディナー・高級宿</button>
+        <button type="button" class="sim-tab" data-key="beauty">美容医療・肌管理</button>
+        <button type="button" class="sim-tab" data-key="home">エアコン清掃・車検</button>
+        <button type="button" class="sim-tab" data-key="photo">フォトスタジオ・前撮り</button>
+        <button type="button" class="sim-tab" data-key="kids">子ども習い事・進学準備</button>
+      </div>
+
+      <div class="sim-preview">
+        <div class="glass-card-mock">
+          <div class="glass-eyebrow" id="simEyebrow">空間ガラス表示プレビュー｜記念日ディナーモデル例</div>
+          <div style="font-weight:900; font-size:15px;" id="simHeadline">同じ店・同じ夜でも、動く時期だけで約1万円変わる例</div>
+          <div class="glass-compare">
+            <div class="glass-col-late">
+              <div style="font-size:11px; opacity:0.85; margin-bottom:3px;" id="simLateTag">当日予約なし</div>
+              <div style="font-weight:700;" id="simLateVal">満席 × 7店舗・割高料金</div>
+            </div>
+            <div class="glass-col-early">
+              <div style="font-size:11px; color:#D4AF37; font-weight:700; margin-bottom:3px;" id="simEarlyTag">14日前予約＋特典</div>
+              <div style="font-weight:700;" id="simEarlyVal">窓際個室・特別価格＋特典</div>
+            </div>
+          </div>
+          <div style="font-size:11.5px; opacity:0.75; margin-top:10px;" id="simVfxTip">
+            演出VFX：雨街スマホの赤い満席通知から、光の帯スワイプで暖かい個室へ転換
+          </div>
+        </div>
+
+        <div class="sim-script">
+          <div class="sim-script-title">そのまま使える26秒実写VFX台本</div>
+          <div id="simScriptBody">
+            Cut1（焦り）：ヤバい…今日、記念日なのにどこも満席じゃん！当日ってこんなに高いの！？<br />
+            Cut2（余裕）：まだ当日探してるの？俺は2週間前に、窓際個室をクーポン併用で押さえてるよ。<br />
+            Cut3（証拠）：同じ店、同じコースでも、早めの予約と限定特典だけで、1万円近く変わることもある。<br />
+            Cut4（余韻CTA）：無言＋音楽と指先タップの光 →「差がつくのは今押さえる30秒」
+          </div>
+          <button type="button" class="copy-btn" id="copyScriptBtn">この構成台本をコピー</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>トクダネ企画室｜非公開検証ページ（noindex）</span>
+      <span>※掲載の各金額・特典差は構成説明上のモデル例であり、時期や店舗条件により異なります。</span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const player = document.getElementById("vfxPlayer");
+      const chapterButtons = Array.from(document.querySelectorAll(".chapter-btn"));
+
+      chapterButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const sec = parseFloat(btn.getAttribute("data-seek") || "0");
+          if (player) {
+            player.currentTime = sec;
+            player.play().catch(() => {});
+          }
+          chapterButtons.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+        });
+      });
+
+      if (player) {
+        player.addEventListener("timeupdate", () => {
+          const t = player.currentTime;
+          let activeIdx = 0;
+          if (t >= 21.4) activeIdx = 3;
+          else if (t >= 13.1) activeIdx = 2;
+          else if (t >= 5.95) activeIdx = 1;
+          chapterButtons.forEach((b, i) => b.classList.toggle("active", i === activeIdx));
+        });
+      }
+
+      const presets = {
+        dining: {
+          eyebrow: "空間ガラス表示プレビュー｜記念日ディナーモデル例",
+          headline: "同じ店・同じ夜でも、動く時期だけで約1万円変わる例",
+          lateTag: "当日予約なし",
+          lateVal: "満席 × 7店舗・割高料金",
+          earlyTag: "14日前予約＋特典",
+          earlyVal: "窓際個室・特別価格＋特典",
+          vfxTip: "演出VFX：雨街スマホの赤い満席通知から、光の帯スワイプで暖かい個室へ転換",
+          script: [
+            "Cut1（焦り）：ヤバい…今日、記念日なのにどこも満席じゃん！当日ってこんなに高いの！？",
+            "Cut2（余裕）：まだ当日探してるの？俺は2週間前に、窓際個室をクーポン併用で押さえてるよ。",
+            "Cut3（証拠）：同じ店、同じコースでも、早めの予約と限定特典だけで、1万円近く変わることもある。",
+            "Cut4（余韻CTA）：無言＋音楽と指先タップの光 →「差がつくのは今押さえる30秒」"
+          ]
+        },
+        beauty: {
+          eyebrow: "空間ガラス表示プレビュー｜美容医療・肌管理モデル例",
+          headline: "大事な予定の前に焦る人 vs 1ヶ月前から整えている人",
+          lateTag: "予定3日前に検索",
+          lateVal: "希望日満枠・通常価格",
+          earlyTag: "4週間前に予約完了",
+          earlyVal: "初回優待枠・肌負担も安心",
+          vfxTip: "演出VFX：鏡の前でため息をつく映像から、柔らかい朝の自然光ラウンジへ切り替え",
+          script: [
+            "Cut1（焦り）：えっ来週イベントなのに、どこのクリニックも予約埋まってるじゃん…！",
+            "Cut2（余裕）：直前だと枠ないよ？私は先月のうちに、初回特典つきで午前枠を押さえたよ。",
+            "Cut3（証拠）：同じ施術メニューでも、事前予約と紹介特典の有無で数万円近く変わる例もある。",
+            "Cut4（余韻CTA）：無言＋音楽と指先タップの光 →「次の予定から損しない準備を」"
+          ]
+        },
+        home: {
+          eyebrow: "空間ガラス表示プレビュー｜季節家電・車検モデル例",
+          headline: "猛暑・満了直前で高い人 vs オフ時期に済ませる人",
+          lateTag: "ピーク月に依頼",
+          lateVal: "3週間待ち・通常定価",
+          earlyTag: "シーズン前早割",
+          earlyVal: "複数割引＋希望週末に完了",
+          vfxTip: "演出VFX：蒸し暑いリビング時計の警告表示から、爽やかな空気の透き通る室内へ転換",
+          script: [
+            "Cut1（焦り）：うわ、エアコンカビ臭いのに業者どこも3週間待ち！？値段も高っ！",
+            "Cut2（余裕）：夏前に頼めばよかったのに。うちは5月のうちに早割で2台まとめて終わらせたよ。",
+            "Cut3（証拠）：同じ作業でも、ピークを避けて事前予約するだけで待ち時間ゼロ＆費用も抑えられる。",
+            "Cut4（余韻CTA）：無言＋音楽と指先タップの光 →「混む前の30秒で家計を守る」"
+          ]
+        },
+        photo: {
+          eyebrow: "空間ガラス表示プレビュー｜フォトスタジオ・前撮りモデル例",
+          headline: "秋直前で選択肢がない家族 vs 春先にゆっくり撮る家族",
+          lateTag: "本番1ヶ月前",
+          lateVal: "早朝枠のみ・衣装別料金",
+          earlyTag: "早期キャンペーン",
+          earlyVal: "人気衣装＋アルバム特典付",
+          vfxTip: "演出VFX：空き枠ゼロのカレンダー表示から、笑顔が光る和装スタジオ風景へ切り替え",
+          script: [
+            "Cut1（焦り）：え、秋の土日もう全部埋まってるの！？衣装追加もこんなにかかるの！？",
+            "Cut2（余裕）：みんな直前に動くからね。うちは春先の早撮りで、新作着物も特典もぜんぶ付けたよ。",
+            "Cut3（証拠）：同じスタジオ、同じ撮影でも、予約する月を変えるだけで数万円ぶんの特典差がつく。",
+            "Cut4（余韻CTA）：無言＋音楽と指先タップの光 →「思い出も家計も余裕で残す」"
+          ]
+        },
+        kids: {
+          eyebrow: "空間ガラス表示プレビュー｜習い事・進学準備モデル例",
+          headline: "4月直前で定員締め切り vs 年明け先行体験で優遇確保",
+          lateTag: "新学期直前",
+          lateVal: "通える枠満席・通常入会",
+          earlyTag: "先行体験予約",
+          earlyVal: "希望曜日＋入会金特典",
+          vfxTip: "演出VFX：夕方リビングの焦るメモ画面から、落ち着いたデスクの予約完了カードへ転換",
+          script: [
+            "Cut1（焦り）：4月から始めようと思ったら、通いやすい夕方のクラスぜんぶ満席じゃん！",
+            "Cut2（余裕）：人気枠はすぐ埋まるよ。うちは1月の先行体験で申し込んで、入会金特典も間に合ったよ。",
+            "Cut3（証拠）：同じ教室でも、始める前の先回りだけで、通いやすさも初期費用も驚くほど変わる。",
+            "Cut4（余韻CTA）：無言＋音楽と指先タップの光 →「家族の予定を先に押さえる」"
+          ]
+        }
+      };
+
+      const tabs = Array.from(document.querySelectorAll(".sim-tab"));
+      const eyebrow = document.getElementById("simEyebrow");
+      const headline = document.getElementById("simHeadline");
+      const lateTag = document.getElementById("simLateTag");
+      const lateVal = document.getElementById("simLateVal");
+      const earlyTag = document.getElementById("simEarlyTag");
+      const earlyVal = document.getElementById("simEarlyVal");
+      const vfxTip = document.getElementById("simVfxTip");
+      const scriptBody = document.getElementById("simScriptBody");
+      const copyBtn = document.getElementById("copyScriptBtn");
+
+      let currentScriptText = presets.dining.script.join("\n");
+
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const key = tab.getAttribute("data-key") || "dining";
+          const data = presets[key];
+          if (!data) return;
+          tabs.forEach((t) => t.classList.remove("active"));
+          tab.classList.add("active");
+          eyebrow.textContent = data.eyebrow;
+          headline.textContent = data.headline;
+          lateTag.textContent = data.lateTag;
+          lateVal.textContent = data.lateVal;
+          earlyTag.textContent = data.earlyTag;
+          earlyVal.textContent = data.earlyVal;
+          vfxTip.textContent = data.vfxTip;
+          scriptBody.innerHTML = data.script.map((s) => s.replace(/</g, "&lt;")).join("<br />");
+          currentScriptText = data.script.join("\n");
+          copyBtn.textContent = "この構成台本をコピー";
+        });
+      });
+
+      copyBtn.addEventListener("click", () => {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(currentScriptText).then(() => {
+            copyBtn.textContent = "コピー完了しました";
+            setTimeout(() => { copyBtn.textContent = "この構成台本をコピー"; }, 1800);
+          }).catch(() => {});
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
