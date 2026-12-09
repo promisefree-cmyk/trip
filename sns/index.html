@@ -613,6 +613,50 @@
         form.submit();
       }
 
+      async function fetchJsonWithTimeout(url, timeoutMs) {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+        try {
+          const res = await fetch(url, { cache: 'no-store', signal: ctrl.signal });
+          if (!res.ok) return null;
+          return await res.json();
+        } catch (_) {
+          return null;
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
+      async function fetchFreshBeacons() {
+        const ts = Date.now();
+        const tasks = [
+          fetchJsonWithTimeout('https://raw.githubusercontent.com/promisefree-cmyk/trip/main/sns/beacon.json?t=' + ts, 5000),
+          fetchJsonWithTimeout('https://api.github.com/repos/promisefree-cmyk/trip/contents/sns/beacon.json?t=' + ts, 5000).then((d) => {
+            if (!d || !d.content) return null;
+            try {
+              const raw = atob(String(d.content).replace(/\s+/g, ''));
+              return JSON.parse(raw);
+            } catch (_) {
+              return null;
+            }
+          }),
+          fetchJsonWithTimeout('./beacon.json?t=' + ts, 5000)
+        ];
+        const settled = await Promise.allSettled(tasks);
+        const byCt = new Map();
+        for (const s of settled) {
+          const b = s.status === 'fulfilled' ? s.value : null;
+          if (!b || !b.ct || !b.salt || !b.iv) continue;
+          const prev = byCt.get(b.ct);
+          const tNew = Date.parse(b.updatedAt || '') || 0;
+          const tPrev = prev ? Date.parse(prev.updatedAt || '') || 0 : -1;
+          if (!prev || tNew >= tPrev) {
+            byCt.set(b.ct, b);
+          }
+        }
+        return Array.from(byCt.values()).sort((a, b) => (Date.parse(b.updatedAt || '') || 0) - (Date.parse(a.updatedAt || '') || 0));
+      }
+
       async function connectWithPasscode(passcode, isAuto) {
         clearStatus();
         const cleanPass = String(passcode || '').trim();
@@ -640,13 +684,13 @@
         }
 
         try {
-          const beaconRes = await fetch('./beacon.json?t=' + Date.now(), { cache: 'no-store' });
-          if (!beaconRes.ok) {
+          const beacons = await fetchFreshBeacons();
+          if (!beacons.length) {
             throw new Error('BEACON_FETCH_FAILED');
           }
-          const beacon = await beaconRes.json();
-          if (beacon.updatedAt) {
-            const dt = new Date(beacon.updatedAt);
+          const newestBeacon = beacons[0];
+          if (newestBeacon.updatedAt) {
+            const dt = new Date(newestBeacon.updatedAt);
             if (!Number.isNaN(dt.getTime())) {
               beaconTimeLabel.textContent =
                 '最終同期: ' +
@@ -659,18 +703,25 @@
             }
           }
 
-          let payload;
-          try {
-            payload = await decryptBeacon(beacon, cleanPass);
-          } catch (_) {
+          const decryptedOrigins = [];
+          let anyDecryptOk = false;
+          for (const b of beacons) {
+            try {
+              const p = await decryptBeacon(b, cleanPass);
+              anyDecryptOk = true;
+              const rawOrigin = String(p && p.url ? p.url : '').trim();
+              if (isSafeHttpsOrigin(rawOrigin)) {
+                const org = new URL(rawOrigin).origin;
+                if (!decryptedOrigins.includes(org)) decryptedOrigins.push(org);
+              }
+            } catch (_) {}
+          }
+          if (!anyDecryptOk) {
             throw new Error('INVALID_PASSCODE');
           }
-
-          const rawOrigin = String(payload && payload.url ? payload.url : '').trim();
-          if (!isSafeHttpsOrigin(rawOrigin)) {
+          if (!decryptedOrigins.length) {
             throw new Error('INVALID_TARGET');
           }
-          const origin = new URL(rawOrigin).origin;
 
           if (autoCancelled && isAuto) return;
 
@@ -680,15 +731,22 @@
             showStatus('info', '合言葉を確認しました。自宅PCの応答を確認しています…');
           }
 
-          let alive = await probeHealth(origin, 7500);
-          if (!alive) {
-            await new Promise((r) => setTimeout(r, 1500));
-            alive = await probeHealth(origin, 7500);
+          let origin = '';
+          for (const cand of decryptedOrigins) {
+            let ok = await probeHealth(cand, 6500);
+            if (!ok) {
+              await new Promise((r) => setTimeout(r, 1200));
+              ok = await probeHealth(cand, 6500);
+            }
+            if (ok) {
+              origin = cand;
+              break;
+            }
           }
 
           if (autoCancelled && isAuto) return;
 
-          if (!alive) {
+          if (!origin) {
             throw new Error('SERVER_OFFLINE');
           }
 
