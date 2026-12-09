@@ -437,6 +437,7 @@
                       : 'studio';
 
       let autoCancelled = false;
+      let connectSeq = 0;
 
       const roleWorkBtn = document.getElementById('roleWorkBtn');
       const roleWaBtn = document.getElementById('roleWaBtn');
@@ -542,7 +543,8 @@
         const salt = b64ToBytes(beacon.salt);
         const iv = b64ToBytes(beacon.iv);
         const ct = b64ToBytes(beacon.ct);
-        const iter = Number(beacon.iter || 150000);
+        const rawIter = Number(beacon.iter || 150000);
+        const iter = Number.isFinite(rawIter) ? Math.min(1000000, Math.max(100000, Math.trunc(rawIter))) : 150000;
 
         const baseKey = await crypto.subtle.importKey(
           'raw',
@@ -658,6 +660,7 @@
       }
 
       async function connectWithPasscode(passcode, isAuto) {
+        const seq = ++connectSeq;
         clearStatus();
         const cleanPass = String(passcode || '').trim();
         if (!cleanPass) {
@@ -685,6 +688,7 @@
 
         try {
           const beacons = await fetchFreshBeacons();
+          if (seq !== connectSeq || (autoCancelled && isAuto)) return;
           if (!beacons.length) {
             throw new Error('BEACON_FETCH_FAILED');
           }
@@ -708,6 +712,7 @@
           for (const b of beacons) {
             try {
               const p = await decryptBeacon(b, cleanPass);
+              if (seq !== connectSeq || (autoCancelled && isAuto)) return;
               anyDecryptOk = true;
               const rawOrigin = String(p && p.url ? p.url : '').trim();
               if (isSafeHttpsOrigin(rawOrigin)) {
@@ -716,6 +721,7 @@
               }
             } catch (_) {}
           }
+          if (seq !== connectSeq || (autoCancelled && isAuto)) return;
           if (!anyDecryptOk) {
             throw new Error('INVALID_PASSCODE');
           }
@@ -723,20 +729,20 @@
             throw new Error('INVALID_TARGET');
           }
 
-          if (autoCancelled && isAuto) return;
-
           if (isAuto) {
-            autoSub.textContent = 'サーバーの稼働を確認中（最大8秒）…';
+            autoSub.textContent = 'サーバーの稼働を確認中（最大12秒）…';
           } else {
             showStatus('info', '合言葉を確認しました。自宅PCの応答を確認しています…');
           }
 
           let origin = '';
           for (const cand of decryptedOrigins) {
-            let ok = await probeHealth(cand, 6500);
-            if (!ok) {
-              await new Promise((r) => setTimeout(r, 1200));
-              ok = await probeHealth(cand, 6500);
+            if (seq !== connectSeq || (autoCancelled && isAuto)) return;
+            let ok = await probeHealth(cand, 5500);
+            if (!ok && seq === connectSeq && !(autoCancelled && isAuto)) {
+              await new Promise((r) => setTimeout(r, 900));
+              if (seq !== connectSeq || (autoCancelled && isAuto)) return;
+              ok = await probeHealth(cand, 5500);
             }
             if (ok) {
               origin = cand;
@@ -744,7 +750,7 @@
             }
           }
 
-          if (autoCancelled && isAuto) return;
+          if (seq !== connectSeq || (autoCancelled && isAuto)) return;
 
           if (!origin) {
             throw new Error('SERVER_OFFLINE');
