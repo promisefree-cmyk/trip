@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>画像に写らない原因を、筋膜から整える｜Rooton Chiropractic（トップビュー試験プレビュー）</title>
-<link rel="preload" as="image" type="image/avif" fetchpriority="high" media="(min-width: 768px)" href="assets/poster_origin_pv_v10_16x9.avif?v=11">
-<link rel="preload" as="image" type="image/avif" fetchpriority="high" media="(max-width: 767px)" href="assets/poster_origin_pv_v10_4x5.avif?v=11">
+<title>画像に写らない原因を、筋膜から整える｜Rooton Chiropractic（フルスクリーンFV試験プレビュー）</title>
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" media="(min-width: 768px)" href="assets/poster_origin_pv_v10_16x9.avif?v=12">
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" media="(max-width: 767px)" href="assets/poster_origin_pv_v10_9x16.avif?v=12">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
@@ -14,168 +14,218 @@
 :root {
   --linen: #FAF8F4;
   --linen-soft: #F3EFE6;
+  --surface: #FFFFFF;
   --forest: #1B3B2B;
   --forest-deep: #11261B;
   --gold: #C5A059;
-  --gold-deep: #8C6423;
+  --gold-deep: #865F1E;
   --gold-hi: #EAD194;
   --ink: #18221D;
-  --muted: #526058;
-  --hairline: rgba(27, 59, 43, 0.12);
-  --hdr-h: 60px;
+  --muted: #4D5B53;
+  --hairline: rgba(27, 59, 43, 0.11);
+  --hdr-h: 64px;
+  --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; background: var(--linen); }
+html {
+  scroll-behavior: smooth;
+  background: var(--linen);
+  -webkit-text-size-adjust: 100%;
+}
 body {
-  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
   background: var(--linen);
   color: var(--ink);
-  line-height: 1.72;
+  font-size: 16px;
+  line-height: 1.8;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 .serif { font-family: "Shippori Mincho", "Yu Mincho", serif; }
 .keep { display: inline-block; }
 .sp-br { display: none; }
 
-/* ─── FIXED WARM LINEN HEADER (0px OVERLAP WITH HERO VIDEO!) ─── */
+/* ─── FLOATING GLASS HEADER (MELTS OVER FULL-SCREEN VIDEO -> SOLID LINEN ON SCROLL) ─── */
 .rt-header {
   position: fixed;
   top: 0; left: 0; right: 0;
   height: var(--hdr-h);
-  z-index: 60;
-  background: rgba(250, 248, 244, 0.94);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(27, 59, 43, 0.09);
-  padding: 0 24px;
+  z-index: 80;
+  background: rgba(250, 248, 244, 0.56);
+  backdrop-filter: blur(18px) saturate(1.2);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  border-bottom: 1px solid rgba(27, 59, 43, 0.05);
+  padding: 0 28px;
   display: flex;
   align-items: center;
-  transition: background 0.25s ease, box-shadow 0.25s ease;
+  transition: background 0.42s var(--ease-apple), border-color 0.42s var(--ease-apple), box-shadow 0.42s var(--ease-apple);
 }
-.rt-header.is-scrolled {
-  background: rgba(250, 248, 244, 0.98);
-  box-shadow: 0 4px 18px rgba(24, 34, 29, 0.06);
+.rt-header.is-solid {
+  background: rgba(250, 248, 244, 0.96);
+  border-bottom-color: rgba(27, 59, 43, 0.10);
+  box-shadow: 0 6px 24px rgba(24, 34, 29, 0.06);
 }
 .rt-header-inner {
   width: 100%;
-  max-width: 1200px; margin: 0 auto;
-  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
 }
 .rt-brand {
-  display: flex; align-items: center; gap: 10px;
-  text-decoration: none; color: var(--forest);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--forest);
+  min-height: 44px;
 }
 .rt-brand img { width: 38px; height: 38px; border-radius: 50%; object-fit: contain; }
 .rt-brand-tagline {
-  display: flex; flex-direction: column;
-  font-size: 10.5px; line-height: 1.32; font-weight: 700; color: var(--forest); letter-spacing: 0.04em;
+  display: flex;
+  flex-direction: column;
+  font-size: 11px;
+  line-height: 1.32;
+  font-weight: 700;
+  color: var(--forest);
+  letter-spacing: 0.04em;
 }
-.rt-nav { display: flex; align-items: center; gap: 22px; list-style: none; }
+.rt-nav { display: flex; align-items: center; gap: 24px; list-style: none; }
 .rt-nav a {
-  text-decoration: none; color: var(--ink); font-size: 13px; font-weight: 600;
-  transition: color 0.15s;
+  text-decoration: none;
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 8px 2px;
+  transition: color 0.18s ease;
 }
 .rt-nav a:hover { color: var(--gold-deep); }
 .rt-header-actions { display: flex; align-items: center; gap: 10px; }
 .rt-lang {
-  display: inline-flex; align-items: center;
-  font-size: 11.5px; font-weight: 700; color: var(--forest);
-  border: 1px solid rgba(27, 59, 43, 0.22); border-radius: 999px;
-  padding: 6px 11px; text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--forest);
+  background: rgba(250, 248, 244, 0.72);
+  border: 1px solid rgba(27, 59, 43, 0.22);
+  border-radius: 999px;
+  padding: 0 13px;
+  text-decoration: none;
+  transition: background 0.18s ease;
 }
+.rt-lang:hover { background: #FFFFFF; }
 .rt-hdr-cta {
-  background: var(--forest); color: #FAF8F4; text-decoration: none;
-  padding: 8px 19px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
-  white-space: nowrap; transition: background 0.15s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  background: var(--forest);
+  color: #FAF8F4;
+  text-decoration: none;
+  padding: 0 22px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(27, 59, 43, 0.18);
+  transition: background 0.18s ease, transform 0.18s var(--ease-apple);
 }
-.rt-hdr-cta:hover { background: var(--forest-deep); }
+.rt-hdr-cta:hover { background: var(--forest-deep); transform: translateY(-1px); }
 
-/* ─── ZERO-CROP FULL-BLEED HERO STAGE (STARTS CLEANLY BELOW HEADER!) ─── */
-.v2-hero {
-  position: relative;
-  background: var(--linen);
-  padding-top: var(--hdr-h);
-  overflow: hidden;
-}
-.v2-hero__media {
+/* ─── STAGE 1: 100% FULL-SCREEN CINEMA FIRST VIEW (TRUE APPLE STICKY RECEDING CURTAIN!) ─── */
+.stage-shell {
   position: relative;
   width: 100%;
-  max-width: 1600px;
-  margin: 0 auto;
-  height: min(56.25vw, calc(80svh - var(--hdr-h)));
-  min-height: 400px;
-  background: var(--linen);
+}
+.cinema-pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 540px;
+  width: 100%;
+  padding-top: var(--hdr-h);
+  z-index: 1;
   overflow: hidden;
-  line-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--linen);
 }
-@media (min-width: 1601px) {
-  .v2-hero__media {
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 3.5%, #000 96.5%, transparent 100%);
-    mask-image: linear-gradient(90deg, transparent 0%, #000 3.5%, #000 96.5%, transparent 100%);
-  }
+.cinema-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--linen);
+  transform-origin: 50% 44%;
+  will-change: transform, border-radius;
 }
-.v2-hero__poster,
-.v2-hero__video {
+.cinema-poster,
+.cinema-video {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 50%;
+  object-position: 50% 48%;
   display: block;
 }
-.v2-hero__poster {
+.cinema-poster {
   z-index: 1;
-  transition: opacity 0.35s ease;
+  transition: opacity 0.4s var(--ease-apple);
 }
-.v2-hero__video {
+.cinema-video {
   z-index: 2;
   opacity: 0;
-  transition: opacity 0.35s ease;
+  transition: opacity 0.4s var(--ease-apple);
 }
-.v2-hero__media.is-playing .v2-hero__video { opacity: 1; }
-.v2-hero__media.is-playing .v2-hero__poster { opacity: 0; pointer-events: none; }
+.cinema-frame.is-playing .cinema-video { opacity: 1; }
+.cinema-frame.is-playing .cinema-poster { opacity: 0; pointer-events: none; }
 
-/* Subtle 4% seamless bottom kiss into Warm Linen (zero content clip!) */
-.v2-hero__media::after {
-  content: "";
+/* Scroll-driven warm atmospheric veil that softly recedes the video as the page rises */
+.cinema-dim {
   position: absolute;
-  left: 0; right: 0; bottom: 0;
-  height: 4.5%;
-  z-index: 3;
+  inset: 0;
+  z-index: 4;
   pointer-events: none;
-  background: linear-gradient(180deg, rgba(250, 248, 244, 0) 0%, rgba(250, 248, 244, 0.55) 68%, var(--linen) 100%);
+  background: linear-gradient(180deg, rgba(250, 248, 244, 0.12) 0%, rgba(250, 248, 244, 0.52) 100%);
+  opacity: 0;
+  will-change: opacity;
 }
 
-/* Unobtrusive 44px audio pill in empty upper-right corner (below header, 0px overlap!) */
+/* Minimal 44px Frosted Sound Pill (clean empty upper-right safe zone inside cinema frame) */
 .rt-sound-pill {
   position: absolute;
   top: 14px;
-  right: 16px;
-  z-index: 12;
+  right: 18px;
+  z-index: 20;
   min-height: 44px;
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 0 16px;
+  gap: 8px;
+  padding: 0 18px;
   border-radius: 999px;
   border: 1px solid rgba(234, 209, 148, 0.72);
   background: rgba(17, 38, 27, 0.78);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   color: #FAF8F4;
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.03em;
   cursor: pointer;
   font-family: inherit;
-  box-shadow: 0 6px 20px rgba(12, 20, 17, 0.28);
-  transition: all 0.18s ease;
+  box-shadow: 0 8px 24px rgba(12, 20, 17, 0.22);
+  transition: transform 0.22s var(--ease-apple), background 0.22s ease, opacity 0.35s ease;
 }
 .rt-sound-pill:hover {
   background: rgba(17, 38, 27, 0.94);
-  border-color: var(--gold-hi);
   transform: translateY(-1px);
 }
 .rt-sound-pill.is-on {
@@ -184,7 +234,9 @@ body {
   border-color: transparent;
 }
 .rt-sound-dot {
-  width: 7px; height: 7px; border-radius: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
   background: var(--gold-hi);
 }
 .rt-sound-pill.is-on .rt-sound-dot {
@@ -196,211 +248,453 @@ body {
   50% { transform: scale(1.45); opacity: 0.55; }
 }
 
-/* ─── WARM-LINEN CRO BAND RIGHT BELOW VIDEO (ZERO DUPLICATION WITH VIDEO HOOK!) ─── */
-.v2-hero__band {
-  position: relative;
-  z-index: 4;
-  background: var(--linen);
-  padding: 18px 24px 36px;
-}
-.v2-hero__band-inner {
-  max-width: 1160px;
-  margin: 0 auto;
-}
-.v2-hero__row {
-  display: grid;
-  grid-template-columns: 1.25fr auto;
+/* Delicate Apple Scroll Cue at bottom of Full-Screen Video */
+.scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 18;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 16px 30px;
+  gap: 5px;
+  text-decoration: none;
+  padding: 7px 18px;
+  min-height: 44px;
+  border-radius: 999px;
+  background: rgba(250, 248, 244, 0.74);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(27, 59, 43, 0.12);
+  box-shadow: 0 6px 20px rgba(24, 34, 29, 0.08);
+  transition: opacity 0.35s var(--ease-apple), transform 0.35s var(--ease-apple);
 }
-.v2-hero__title {
-  font-size: clamp(22px, 2.3vw, 31px);
-  line-height: 1.38;
+.scroll-cue-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--forest);
+  line-height: 1;
+}
+.scroll-cue-track {
+  width: 1.5px;
+  height: 14px;
+  background: rgba(27, 59, 43, 0.18);
+  border-radius: 2px;
+  overflow: hidden;
+  position: relative;
+}
+.scroll-cue-bar {
+  position: absolute;
+  top: -100%;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--gold-deep);
+  animation: scrollLine 2.0s var(--ease-apple) infinite;
+}
+@keyframes scrollLine {
+  0% { transform: translateY(0%); opacity: 0; }
+  25% { opacity: 1; }
+  85% { transform: translateY(200%); opacity: 0.9; }
+  100% { transform: translateY(220%); opacity: 0; }
+}
+
+/* ─── STAGE 2: SEAMLESS RISING WARM-LINEN EDITORIAL SHEET (APPLE SHEET CURTAIN!) ─── */
+.editorial-sheet {
+  position: relative;
+  z-index: 10;
+  background: var(--linen);
+  border-radius: 32px 32px 0 0;
+  box-shadow: 0 -24px 64px rgba(24, 34, 29, 0.12);
+  margin-top: 0;
+  will-change: border-radius;
+}
+
+/* Generous, Breathable Hero Statement (ZERO tiny dense text!) */
+.hero-statement {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 112px 28px 80px;
+  text-align: center;
+}
+.hero-rule {
+  width: 48px;
+  height: 2px;
+  background: var(--gold);
+  margin: 0 auto 28px;
+  transform-origin: center;
+}
+.hero-h1 {
+  font-size: clamp(28px, 4.1vw, 46px);
+  line-height: 1.44;
   color: var(--forest);
   font-weight: 600;
-  letter-spacing: 0.025em;
+  letter-spacing: 0.03em;
 }
-.v2-hero__title em {
-  font-style: normal;
-  color: var(--gold-deep);
-  background-image: linear-gradient(transparent 72%, rgba(197, 160, 89, 0.34) 72%);
-  padding: 0 2px;
-}
-.v2-hero__sub {
-  margin-top: 4px;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--ink);
-}
-.v2-hero__lead {
-  margin-top: 5px;
-  font-size: 13px;
-  line-height: 1.68;
+.hero-sub {
+  margin-top: 22px;
+  font-size: clamp(16px, 1.8vw, 19px);
+  line-height: 1.85;
   color: var(--muted);
+  font-weight: 500;
 }
-.v2-hero__actions {
+.hero-actions {
+  margin-top: 38px;
   display: flex;
   align-items: center;
-  gap: 10px;
+  justify-content: center;
+  gap: 14px;
   flex-wrap: wrap;
-  justify-content: flex-end;
 }
-.v2-btn-primary {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  background: var(--forest); color: #FAF8F4; text-decoration: none;
-  min-height: 48px;
-  padding: 12px 24px; border-radius: 999px; font-size: 14px; font-weight: 700;
-  box-shadow: 0 10px 24px rgba(27, 59, 43, 0.20);
-  transition: transform 0.15s, background 0.15s;
-  white-space: nowrap;
-}
-.v2-btn-primary:hover { background: var(--forest-deep); transform: translateY(-1px); }
-.v2-btn-atlas {
-  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  background: #FFFFFF; color: var(--forest); text-decoration: none;
-  border: 1.5px solid var(--gold);
-  min-height: 48px;
-  padding: 11px 18px; border-radius: 999px; font-size: 13.5px; font-weight: 700;
-  white-space: nowrap;
-  transition: background 0.15s;
-}
-.v2-btn-atlas:hover { background: rgba(197, 160, 89, 0.10); }
-
-.v2-trust-bar {
-  margin-top: 16px;
-  padding-top: 13px;
-  border-top: 1px solid var(--hairline);
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 0;
-  font-size: 12px;
-  color: var(--muted);
-  font-weight: 600;
-}
-.v2-trust-bar li {
+.btn-primary {
   display: inline-flex;
   align-items: center;
-  padding-right: 14px;
-  margin-right: 14px;
-  border-right: 1px solid rgba(27, 59, 43, 0.20);
-  line-height: 1.35;
+  justify-content: center;
+  min-height: 56px;
+  padding: 15px 34px;
+  border-radius: 999px;
+  background: var(--forest);
+  color: #FAF8F4;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  box-shadow: 0 14px 32px rgba(27, 59, 43, 0.22);
+  transition: transform 0.22s var(--ease-apple), background 0.22s ease, box-shadow 0.22s ease;
 }
-.v2-trust-bar li:last-child { border-right: none; margin-right: 0; padding-right: 0; }
+.btn-primary:hover {
+  background: var(--forest-deep);
+  transform: translateY(-2px);
+  box-shadow: 0 18px 36px rgba(27, 59, 43, 0.26);
+}
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 14px 28px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--forest);
+  border: 1.5px solid var(--gold);
+  text-decoration: none;
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  transition: transform 0.22s var(--ease-apple), background 0.22s ease;
+}
+.btn-secondary:hover {
+  background: rgba(197, 160, 89, 0.10);
+  transform: translateY(-2px);
+}
 
-/* ─── CONTINUATION INTO SECTION 01 ─── */
-.sec-empathy {
-  background: linear-gradient(180deg, var(--linen) 0%, var(--linen-soft) 100%);
-  padding: 36px 24px 68px;
+/* 3 Roomy Scannable Key Facts (Replaces cramped 11px text bar!) */
+.key-facts {
+  margin-top: 52px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
 }
-.sec-empathy-inner { max-width: 1160px; margin: 0 auto; }
-.sec-ch {
-  display: inline-flex; align-items: center; gap: 10px;
-  font-size: 12px; letter-spacing: 0.16em; color: var(--gold-deep); font-weight: 700;
-  margin-bottom: 10px;
-}
-.sec-ch-num {
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 26px; height: 26px; border-radius: 50%;
-  border: 1px solid rgba(197, 160, 89, 0.65); font-size: 11px;
-}
-.sec-h2 { font-size: clamp(22px, 2.8vw, 31px); color: var(--forest); font-weight: 600; margin-bottom: 20px; }
-.empathy-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-.emp-card {
-  background: rgba(255, 255, 255, 0.90);
+.fact-card {
+  background: rgba(255, 255, 255, 0.86);
   border: 1px solid var(--hairline);
-  border-radius: 14px;
-  padding: 20px 18px;
+  border-radius: 20px;
+  padding: 24px 20px;
+  text-align: center;
 }
-.emp-tag { font-size: 11px; color: var(--gold-deep); font-weight: 700; letter-spacing: 0.1em; margin-bottom: 6px; }
-.emp-h { font-size: 15.5px; font-weight: 700; color: var(--forest); margin-bottom: 8px; }
-.emp-p { font-size: 13px; color: var(--muted); line-height: 1.75; }
+.fact-big {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--forest);
+  line-height: 1.4;
+}
+.fact-note {
+  margin-top: 6px;
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* ─── SECTION 01: EMPATHY (LARGE, BREATHABLE, ZERO WALL OF TEXT) ─── */
+.sec-band {
+  padding: 88px 28px;
+}
+.sec-band--soft {
+  background: linear-gradient(180deg, var(--linen) 0%, var(--linen-soft) 100%);
+}
+.sec-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+.sec-head {
+  text-align: center;
+  margin-bottom: 48px;
+}
+.sec-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(197, 160, 89, 0.72);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gold-deep);
+  margin-bottom: 14px;
+}
+.sec-h2 {
+  font-size: clamp(24px, 3.2vw, 36px);
+  line-height: 1.42;
+  color: var(--forest);
+  font-weight: 600;
+}
+
+.empathy-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+.emp-card {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 22px;
+  padding: 32px 26px;
+  transition: transform 0.35s var(--ease-apple), box-shadow 0.35s var(--ease-apple);
+}
+.emp-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(24, 34, 29, 0.06);
+}
+.emp-h {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--forest);
+  line-height: 1.45;
+  margin-bottom: 12px;
+}
+.emp-p {
+  font-size: 15.5px;
+  color: var(--muted);
+  line-height: 1.82;
+}
+
+/* ─── SECTION 02: 3 PILLARS (APPLE EDITORIAL LIST — ULTRA EASY TO SCAN!) ─── */
+.pillars-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  max-width: 820px;
+  margin: 0 auto;
+}
+.pillar-row {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  align-items: start;
+  gap: 20px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid var(--hairline);
+  border-radius: 22px;
+  padding: 28px 30px;
+}
+.pillar-idx {
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--gold-deep);
+  line-height: 1.1;
+}
+.pillar-h {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--forest);
+  line-height: 1.42;
+}
+.pillar-p {
+  margin-top: 8px;
+  font-size: 15.5px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+/* ─── CLOSING INVITATION BAND ─── */
+.closing-cta {
+  text-align: center;
+  padding: 76px 28px 96px;
+  background: var(--linen-soft);
+}
+.closing-h {
+  font-size: clamp(24px, 3vw, 34px);
+  line-height: 1.45;
+  color: var(--forest);
+  font-weight: 600;
+}
+.closing-sub {
+  margin-top: 14px;
+  font-size: 16px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+.closing-actions {
+  margin-top: 32px;
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
 
 .preview-foot {
   background: var(--linen-soft);
-  padding: 0 24px 44px;
+  padding: 0 28px 44px;
 }
 .preview-foot-inner {
-  max-width: 1160px; margin: 0 auto;
+  max-width: 1080px;
+  margin: 0 auto;
   border-top: 1px solid var(--hairline);
-  padding-top: 16px;
-  font-size: 12px;
+  padding-top: 18px;
+  font-size: 13px;
   color: var(--muted);
-  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 16px;
 }
 
-/* ─── MOBILE (390px / 412px GALAXY S26 ULTRA): EXACT 4:5 = 0.00% CROP & 0px SIDE BORDERS! ─── */
+/* ─── APPLE-STYLE SCROLL REVEAL (GPU TRANSFORM + OPACITY ONLY, 0% OVERSHOOT) ─── */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition: opacity 0.72s var(--ease-apple), transform 0.72s var(--ease-apple);
+  transition-delay: var(--delay, 0ms);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* ─── MOBILE PERSISTENT BOTTOM BOOKING BAR (SHOWN ONLY AFTER LEAVING FULL-SCREEN FV!) ─── */
+.mobile-dock {
+  display: none;
+}
+
 @media (max-width: 900px) {
   .rt-nav { display: none; }
-  .v2-hero__row { grid-template-columns: 1fr; gap: 12px; }
-  .v2-hero__actions { justify-content: stretch; }
-  .v2-hero__actions a { flex: 1 1 100%; }
-  .empathy-grid { grid-template-columns: 1fr; }
+  .key-facts { grid-template-columns: 1fr; gap: 12px; }
+  .empathy-grid { grid-template-columns: 1fr; gap: 16px; }
 }
+
 @media (max-width: 767px) {
-  :root { --hdr-h: 52px; }
+  :root { --hdr-h: 56px; }
   .sp-br { display: inline; }
   .rt-header { padding: 0 14px; }
-  .rt-brand img { width: 32px; height: 32px; }
-  .rt-brand-tagline { font-size: 9.5px; }
-  .rt-hdr-cta { padding: 6px 14px; font-size: 12px; }
-
-  /* Exact 4:5 portrait hero match: 0.00% top/bottom clip, 0px side borders, CTA inside 1st screen! */
-  .v2-hero__media {
-    width: 100vw;
-    max-width: 100vw;
-    height: auto;
-    min-height: 0;
-    aspect-ratio: 4 / 5;
-  }
-  .v2-hero__poster,
-  .v2-hero__video {
-    object-fit: contain;
-  }
-  .v2-hero__media::after {
-    height: 3%;
-  }
+  .rt-brand img { width: 34px; height: 34px; }
+  .rt-brand-tagline { font-size: 10px; }
+  .rt-hdr-cta { padding: 0 16px; font-size: 13px; }
   .rt-sound-pill {
-    top: 8px;
-    right: 8px;
-    min-height: 44px;
-    padding: 0 12px;
-    font-size: 11.5px;
+    top: 10px;
+    right: 12px;
+    padding: 0 14px;
+    font-size: 12.5px;
   }
-  .v2-hero__band {
-    padding: 12px 16px 26px;
+
+  .editorial-sheet {
+    border-radius: 26px 26px 0 0;
+    margin-top: 0;
   }
-  .v2-hero__title {
-    font-size: 20px;
-    line-height: 1.36;
+  .hero-statement {
+    padding: 80px 20px 56px;
+    text-align: left;
   }
-  .v2-hero__sub {
-    font-size: 11.5px;
-    line-height: 1.48;
-    margin-top: 3px;
+  .hero-rule { margin: 0 0 22px; }
+  .hero-h1 { font-size: 27px; line-height: 1.44; }
+  .hero-sub { font-size: 16px; line-height: 1.78; margin-top: 16px; }
+  .hero-actions {
+    margin-top: 28px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
   }
-  .v2-hero__lead {
-    font-size: 12px;
-    line-height: 1.58;
-    margin-top: 4px;
+  .btn-primary, .btn-secondary { width: 100%; }
+
+  .key-facts { margin-top: 34px; }
+  .fact-card {
+    text-align: left;
+    padding: 20px 22px;
+    border-radius: 18px;
   }
-  .v2-hero__actions {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 8px;
+  .fact-big { font-size: 17px; }
+  .fact-note { font-size: 14.5px; }
+
+  .sec-band { padding: 64px 20px; }
+  .sec-head { text-align: left; margin-bottom: 30px; }
+  .sec-h2 { font-size: 24px; }
+  .emp-card { padding: 26px 22px; border-radius: 18px; }
+  .emp-h { font-size: 18px; }
+  .emp-p { font-size: 15.5px; }
+
+  .pillar-row {
+    grid-template-columns: 44px 1fr;
+    gap: 14px;
+    padding: 24px 20px;
+    border-radius: 18px;
   }
-  .v2-btn-primary { min-height: 46px; padding: 11px 18px; font-size: 14px; }
-  .v2-btn-atlas { min-height: 44px; padding: 10px 16px; font-size: 13px; }
-  .v2-trust-bar {
-    margin-top: 12px;
-    padding-top: 10px;
-    gap: 4px 0;
-    font-size: 11px;
+  .pillar-idx { font-size: 22px; }
+  .pillar-h { font-size: 18px; }
+  .pillar-p { font-size: 15px; }
+
+  .closing-cta {
+    padding: 56px 20px 108px;
+    text-align: left;
   }
-  .v2-trust-bar li { padding-right: 10px; margin-right: 10px; }
-  .sec-empathy { padding: 26px 16px 48px; }
-  .preview-foot { padding: 0 16px 36px; }
+  .closing-h { font-size: 24px; }
+  .closing-actions { flex-direction: column; align-items: stretch; }
+  .preview-foot { padding: 0 20px 92px; }
+
+  .mobile-dock {
+    position: fixed;
+    left: 14px;
+    right: 14px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    z-index: 75;
+    display: flex;
+    gap: 10px;
+    padding: 8px;
+    border-radius: 999px;
+    background: rgba(250, 248, 244, 0.92);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(27, 59, 43, 0.14);
+    box-shadow: 0 12px 32px rgba(24, 34, 29, 0.16);
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+    pointer-events: none;
+    transition: opacity 0.35s var(--ease-apple), transform 0.35s var(--ease-apple);
+  }
+  .mobile-dock.is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    pointer-events: auto;
+  }
+  .mobile-dock a {
+    flex: 1;
+    min-height: 46px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .mobile-dock .dock-book { background: var(--forest); color: #FAF8F4; }
+  .mobile-dock .dock-atlas { background: #FFFFFF; color: var(--forest); border: 1px solid var(--gold); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .scroll-cue-bar, .rt-sound-pill.is-on .rt-sound-dot { animation: none; }
 }
 </style>
 </head>
@@ -430,108 +724,175 @@ body {
   </div>
 </header>
 
-<main id="top">
-  <!-- 🩺 ロー × 🏴‍☠️ レイリー × 🤖 フランキー合同設計：見切れ0px・高画質1080p・軽量先読みトップビュー -->
-  <section id="hero" class="v2-hero" aria-labelledby="v2-hero-title">
-    <div id="hero-media" class="v2-hero__media">
+<main id="top" class="stage-shell">
+  <!-- STAGE 1: 100% FULL-SCREEN CINEMA FIRST VIEW (PINS SMOOTHLY BEHIND RISING SHEET!) -->
+  <section id="hero" class="cinema-pin" aria-label="ブランド紹介映像">
+    <div id="hero-media" class="cinema-frame">
       <button id="snd-btn" class="rt-sound-pill" type="button" onclick="toggleSound()" aria-pressed="false">
         <span class="rt-sound-dot" aria-hidden="true"></span>
         <span id="snd-label">音声ON</span>
       </button>
 
-      <!-- 0.00s Ultra-Light AVIF/WebP LCP Poster (Zero wait, zero CLS!) -->
+      <!-- Instant 0ms Ultra-Light AVIF/WebP Full-Screen Poster -->
       <picture>
-        <source media="(max-width: 767px)" srcset="assets/poster_origin_pv_v10_4x5.avif?v=11" type="image/avif">
-        <source media="(max-width: 767px)" srcset="assets/poster_origin_pv_v10_4x5.webp?v=11" type="image/webp">
-        <source media="(min-width: 768px)" srcset="assets/poster_origin_pv_v10_16x9.avif?v=11" type="image/avif">
-        <source media="(min-width: 768px)" srcset="assets/poster_origin_pv_v10_16x9.webp?v=11" type="image/webp">
-        <img id="hero-poster" class="v2-hero__poster" src="assets/poster_origin_pv_v10_16x9.jpg?v=11" alt="Rooton Chiropractic ブランド紹介映像" fetchpriority="high" decoding="sync">
+        <source media="(max-width: 767px)" srcset="assets/poster_origin_pv_v10_9x16.avif?v=12" type="image/avif">
+        <source media="(max-width: 767px)" srcset="assets/poster_origin_pv_v10_9x16.webp?v=12" type="image/webp">
+        <source media="(min-width: 768px)" srcset="assets/poster_origin_pv_v10_16x9.avif?v=12" type="image/avif">
+        <source media="(min-width: 768px)" srcset="assets/poster_origin_pv_v10_16x9.webp?v=12" type="image/webp">
+        <img id="hero-poster" class="cinema-poster" src="assets/poster_origin_pv_v10_16x9.jpg?v=12" alt="Rooton Chiropractic ブランド紹介映像" fetchpriority="high" decoding="sync">
       </picture>
 
-      <!-- Single-Variant JS-Bound Full-HD Video (Zero double download!) -->
-      <video id="hero-vid" class="v2-hero__video" autoplay loop muted playsinline webkit-playsinline preload="none"></video>
-    </div>
+      <!-- Single-Variant Full-Screen 1080p Video (PC=16:9 / Mobile=9:16, Zero Double Download) -->
+      <video id="hero-vid" class="cinema-video" autoplay loop muted playsinline webkit-playsinline preload="none"></video>
+      <div id="cinema-dim" class="cinema-dim" aria-hidden="true"></div>
 
-    <div class="v2-hero__band">
-      <div class="v2-hero__band-inner">
-        <div class="v2-hero__row">
-          <div>
-            <h1 id="v2-hero-title" class="v2-hero__title serif"><span class="keep">画像に写らない原因を、</span><br class="sp-br"><span class="keep"><em>筋膜</em>から整える。</span></h1>
-            <p class="v2-hero__sub"><span class="keep">神経・筋肉・骨格を確かめる、</span><span class="keep">WHO基準のカイロプラクティック。</span></p>
-            <p class="v2-hero__lead">くり返す腰痛・首肩こりの背景にある筋膜の緊張を、3D解剖図でわかりやすく説明。中目黒駅徒歩5分の静かな5階空間で、杉山慶彦が一貫担当します。</p>
-          </div>
-          <div class="v2-hero__actions">
-            <a class="v2-btn-primary" href="https://www.ac-chiro.com/booking-calendar/%E6%9D%89%E5%B1%B1%E5%85%88%E7%94%9F%E3%81%AE%E5%88%9D%E8%A8%BA%E3%82%AB%E3%82%A4%E3%83%AD-first-visit-mr-sugiyama?referral=service_list_widget" target="_blank" rel="noopener noreferrer">空き状況を見る・Web予約 →</a>
-            <a class="v2-btn-atlas" href="https://rootonchiro.com/3d-anatomy/" target="_blank" rel="noopener noreferrer">無料3D図鑑で原因を見る</a>
-          </div>
-        </div>
-
-        <ul class="v2-trust-bar" aria-label="基本情報">
-          <li>WHO基準カイロプラクター（国内約3%）</li>
-          <li>中目黒駅 徒歩5分</li>
-          <li>ACカイロプラクティック中目黒内</li>
-          <li>初回 約60分・13,000円（前払い不要）</li>
-          <li>施術場所のGoogle口コミ ★4.9</li>
-        </ul>
-      </div>
+      <a id="scroll-cue" class="scroll-cue" href="#overview" aria-label="下にスクロールして内容を見る">
+        <span class="scroll-cue-label">下にスクロール</span>
+        <span class="scroll-cue-track" aria-hidden="true"><span class="scroll-cue-bar"></span></span>
+      </a>
     </div>
   </section>
 
-  <!-- 本番トップページの次セクションへの連続確認 -->
-  <section class="sec-empathy">
-    <div class="sec-empathy-inner">
-      <div class="sec-ch"><span class="sec-ch-num">01</span><span>気づく</span></div>
-      <h2 class="sec-h2 serif">こんな経験ありませんか？</h2>
-      <div class="empathy-grid">
-        <div class="emp-card">
-          <div class="emp-tag">01 / 日常のサイン</div>
-          <div class="emp-h">揉んでも数日で元のつらさに戻る</div>
-          <p class="emp-p">痛い場所だけを押しても、体全体をつなぐ筋膜の引っ張りが残っているとすぐに引き戻されてしまいます。</p>
+  <!-- STAGE 2: SEAMLESS RISING WARM-LINEN EDITORIAL SHEET -->
+  <div id="editorial-sheet" class="editorial-sheet">
+    <section id="overview" class="hero-statement" aria-labelledby="v2-hero-title">
+      <div class="hero-rule reveal"></div>
+      <h1 id="v2-hero-title" class="hero-h1 serif reveal" style="--delay:60ms"><span class="keep">画像に写らない原因を、</span><br class="sp-br"><span class="keep">筋膜から整える。</span></h1>
+      <p class="hero-sub reveal" style="--delay:120ms">中目黒駅 徒歩5分。体のつながりから穏やかに整える、WHO基準のカイロプラクティックです。</p>
+
+      <div id="primary-cta-band" class="hero-actions reveal" style="--delay:180ms">
+        <a class="btn-primary" href="https://www.ac-chiro.com/booking-calendar/%E6%9D%89%E5%B1%B1%E5%85%88%E7%94%9F%E3%81%AE%E5%88%9D%E8%A8%BA%E3%82%AB%E3%82%A4%E3%83%AD-first-visit-mr-sugiyama?referral=service_list_widget" target="_blank" rel="noopener noreferrer">空き状況を見る・Web予約</a>
+        <a class="btn-secondary" href="https://rootonchiro.com/3d-anatomy/" target="_blank" rel="noopener noreferrer">無料3D筋膜図鑑を見る</a>
+      </div>
+
+      <div class="key-facts">
+        <div class="fact-card reveal" style="--delay:80ms">
+          <div class="fact-big">国内わずか約3%</div>
+          <div class="fact-note">WHO基準カイロプラクター<br>杉山慶彦が一貫担当</div>
         </div>
-        <div class="emp-card">
-          <div class="emp-tag">02 / 検査と実感のズレ</div>
-          <div class="emp-h">「異常なし」と言われたのにつらい</div>
-          <p class="emp-p">レントゲンやMRIに写りにくい筋膜のねじれや、神経・関節のわずかな動きのクセから丁寧に確かめます。</p>
+        <div class="fact-card reveal" style="--delay:140ms">
+          <div class="fact-big">初回 約60分・13,000円</div>
+          <div class="fact-note">前払い不要・完全予約制<br>丁寧な説明と穏やかなケア</div>
         </div>
-        <div class="emp-card">
-          <div class="emp-tag">03 / 静かなケア</div>
-          <div class="emp-h">バキバキがこわい・やさしく整えたい</div>
-          <p class="emp-p">目黒川を望む5階の静かな空間で、お一人おひとりの体の仕組みに合わせた穏やかな調整を行います。</p>
+        <div class="fact-card reveal" style="--delay:200ms">
+          <div class="fact-big">中目黒駅 徒歩5分</div>
+          <div class="fact-note">目黒川沿いの5階空間<br>ACカイロプラクティック中目黒内</div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <footer class="preview-foot">
-    <div class="preview-foot-inner">
-      <span>※ 公式HPトップビュー試験プレビュー v10決定版（本番サイト未変更｜見切れ0px・1080p高画質・軽量配信）</span>
-      <span>PC 16:9・スマホ 4:5 を1本のみ自動切替｜画面外で自動停止＆無音化</span>
-    </div>
-  </footer>
+    <section class="sec-band sec-band--soft" aria-labelledby="empathy-title">
+      <div class="sec-inner">
+        <div class="sec-head reveal">
+          <div class="sec-num">01</div>
+          <h2 id="empathy-title" class="sec-h2 serif">こんなお悩みありませんか？</h2>
+        </div>
+        <div class="empathy-grid">
+          <article class="emp-card reveal" style="--delay:60ms">
+            <h3 class="emp-h">揉んでも数日で戻る</h3>
+            <p class="emp-p">痛い場所だけを押しても、体をつなぐ筋膜の引っ張りが残っていると元に戻りやすくなります。</p>
+          </article>
+          <article class="emp-card reveal" style="--delay:120ms">
+            <h3 class="emp-h">「異常なし」なのにつらい</h3>
+            <p class="emp-p">画像に写りにくい関節の動きのクセや無意識の力みから、原因をひとつずつ確かめます。</p>
+          </article>
+          <article class="emp-card reveal" style="--delay:180ms">
+            <h3 class="emp-h">バキバキがこわい</h3>
+            <p class="emp-p">強い刺激に頼らず、大きな窓から光が差し込む静かな空間で呼吸が深まるように整えます。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec-band" aria-labelledby="pillars-title">
+      <div class="sec-inner">
+        <div class="sec-head reveal">
+          <div class="sec-num">02</div>
+          <h2 id="pillars-title" class="sec-h2 serif">Rooton Chiropracticの考え方</h2>
+        </div>
+        <div class="pillars-list">
+          <div class="pillar-row reveal" style="--delay:60ms">
+            <div class="pillar-idx serif">01</div>
+            <div>
+              <h3 class="pillar-h">3D図鑑で「見てわかる」説明</h3>
+              <p class="pillar-p">専門用語を並べず、動きに合わせた体の伸びと力みを視覚的に共有します。</p>
+            </div>
+          </div>
+          <div class="pillar-row reveal" style="--delay:120ms">
+            <div class="pillar-idx serif">02</div>
+            <div>
+              <h3 class="pillar-h">検査からセルフケアまで一貫担当</h3>
+              <p class="pillar-p">毎回同じ担当者が体の変化を把握し、日常で無理なく続けられる整え方までお伝えします。</p>
+            </div>
+          </div>
+          <div class="pillar-row reveal" style="--delay:180ms">
+            <div class="pillar-idx serif">03</div>
+            <div>
+              <h3 class="pillar-h">目黒川を望む、静かな5階空間</h3>
+              <p class="pillar-p">ACカイロプラクティック中目黒内（Google口コミ ★4.9）。落ち着いた時間をお過ごしいただけます。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing-cta">
+      <div class="sec-inner reveal">
+        <h2 class="closing-h serif">心と体の、緊張の糸をゆるめる。</h2>
+        <p class="closing-sub">まずは空き状況の確認だけでもお気軽にご覧ください。</p>
+        <div class="closing-actions">
+          <a class="btn-primary" href="https://www.ac-chiro.com/booking-calendar/%E6%9D%89%E5%B1%B1%E5%85%88%E7%94%9F%E3%81%AE%E5%88%9D%E8%A8%BA%E3%82%AB%E3%82%A4%E3%83%AD-first-visit-mr-sugiyama?referral=service_list_widget" target="_blank" rel="noopener noreferrer">空き状況を見る・Web予約</a>
+          <a class="btn-secondary" href="origin-pv.html?v=12">動画試写室（3サイズ）を見る</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="preview-foot">
+      <div class="preview-foot-inner">
+        <span>※ 公式HPトップビュー試験プレビュー（本番サイト未変更｜フルスクリーンFV＆シームレススクロール版）</span>
+        <span>PC 16:9・スマホ 9:16 を1本のみ自動切替｜画面外で自動停止＆無音化</span>
+      </div>
+    </footer>
+  </div>
 </main>
+
+<!-- Floating Mobile Quick Action Dock (appears ONLY after scrolling past primary CTA) -->
+<nav id="mobile-dock" class="mobile-dock" aria-label="クイックアクション">
+  <a class="dock-book" href="https://www.ac-chiro.com/booking-calendar/%E6%9D%89%E5%B1%B1%E5%85%88%E7%94%9F%E3%81%AE%E5%88%9D%E8%A8%BA%E3%82%AB%E3%82%A4%E3%83%AD-first-visit-mr-sugiyama?referral=service_list_widget" target="_blank" rel="noopener noreferrer">Web予約</a>
+  <a class="dock-atlas" href="https://rootonchiro.com/3d-anatomy/" target="_blank" rel="noopener noreferrer">無料3D図鑑</a>
+</nav>
 
 <script>
 const isMobile = () => window.innerWidth <= 767;
 const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 const mediaWrap = document.getElementById('hero-media');
+const cinemaDim = document.getElementById('cinema-dim');
+const scrollCue = document.getElementById('scroll-cue');
+const sheet = document.getElementById('editorial-sheet');
 const vid = document.getElementById('hero-vid');
 const sndBtn = document.getElementById('snd-btn');
 const sndLbl = document.getElementById('snd-label');
 const hdr = document.getElementById('rt-hdr');
+const mobileDock = document.getElementById('mobile-dock');
+const primaryCtaBand = document.getElementById('primary-cta-band');
 
 let soundOn = false;
 let hasUnmutedOnce = false;
 let lastKey = null;
 
 function pickBestSrc(mob) {
+  if (mob) {
+    // True 9:16 1080x1920 Full-Screen Mobile Master (universal iOS/Android/In-App compatibility)
+    return 'videos/master_origin_pv_9x16.mp4?v=12';
+  }
   const canVp9 = !isIOS && typeof vid.canPlayType === 'function' && vid.canPlayType('video/webm; codecs="vp9, opus"') !== '';
-  const fmt = mob ? '4x5' : '16x9';
-  const ext = canVp9 ? 'webm' : 'mp4';
-  return `videos/master_origin_pv_${fmt}.${ext}?v=11`;
+  return `videos/master_origin_pv_16x9.${canVp9 ? 'webm' : 'mp4'}?v=12`;
 }
 
 function bindVideo(force) {
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (reducedMotion) return;
   if (navigator.connection && navigator.connection.saveData) return;
   const mob = isMobile();
   const src = pickBestSrc(mob);
@@ -553,9 +914,9 @@ function renderSoundUI() {
   sndBtn.classList.toggle('is-on', soundOn);
   sndBtn.setAttribute('aria-pressed', String(soundOn));
   if (isMobile()) {
-    sndLbl.textContent = soundOn ? '音声あり（OFF）' : '音声ON';
+    sndLbl.textContent = soundOn ? '音声あり' : '音声ON';
   } else {
-    sndLbl.textContent = soundOn ? '音声あり再生中（クリックで無音）' : '音声ON（最初から聴く）';
+    sndLbl.textContent = soundOn ? '音声あり再生中（無音にする）' : '音声ON（最初から聴く）';
   }
 }
 
@@ -570,34 +931,99 @@ function toggleSound() {
   renderSoundUI();
 }
 
-if ('IntersectionObserver' in window) {
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) {
-        if (soundOn) {
-          soundOn = false;
-          vid.muted = true;
-          renderSoundUI();
-        }
-        if (!vid.paused) vid.pause();
-      } else if (lastKey) {
-        vid.play().catch(() => {});
-      }
-    });
-  }, { threshold: 0.08 });
-  io.observe(document.getElementById('hero'));
+/* ─── 60fps GPU-ONLY APPLE SCROLL CHOREOGRAPHY (NO SCROLL-JACKING!) ─── */
+let rafScheduled = false;
+let autoPausedByScroll = false;
+function updateScrollChoreography() {
+  rafScheduled = false;
+  const vh = Math.max(400, window.innerHeight);
+  const y = Math.max(0, window.scrollY || window.pageYOffset || 0);
+  const p = Math.min(1, y / (vh * 0.92));
+
+  // Header turns crisp solid Warm Linen once content sheet approaches top
+  hdr.classList.toggle('is-solid', p > 0.72);
+
+  // Fade out scroll cue smoothly in first 16% of scroll
+  const cueOp = Math.max(0, 1 - p * 5.8);
+  scrollCue.style.opacity = cueOp.toFixed(3);
+  scrollCue.style.pointerEvents = cueOp > 0.1 ? 'auto' : 'none';
+
+  // Fade sound button smoothly as video recedes
+  const sndOp = Math.max(0, 1 - p * 1.9);
+  sndBtn.style.opacity = sndOp.toFixed(3);
+  sndBtn.style.pointerEvents = sndOp > 0.1 ? 'auto' : 'none';
+
+  // Deterministic auto-pause & auto-mute once editorial sheet completely covers pinned video!
+  if (y > vh * 1.02) {
+    if (soundOn) {
+      soundOn = false;
+      vid.muted = true;
+      renderSoundUI();
+    }
+    if (!vid.paused) {
+      vid.pause();
+      autoPausedByScroll = true;
+    }
+  } else if (autoPausedByScroll && y <= vh * 0.95 && lastKey) {
+    autoPausedByScroll = false;
+    vid.play().catch(() => {});
+  }
+
+  if (!reducedMotion) {
+    // Receding full-screen stage (Apple signature scale + lift + corner rounding + soft dim)
+    const sc = 1 - 0.085 * p;
+    const ty = -3.8 * p;
+    const rad = Math.round(28 * p);
+    mediaWrap.style.transform = `translate3d(0, ${ty.toFixed(2)}vh, 0) scale(${sc.toFixed(4)})`;
+    mediaWrap.style.borderRadius = `${rad}px`;
+    cinemaDim.style.opacity = (0.48 * p).toFixed(3);
+
+    // Rising editorial sheet flattens its top curve cleanly as it locks into viewport
+    const sheetRad = Math.round((isMobile() ? 26 : 32) * (1 - p));
+    sheet.style.borderRadius = `${sheetRad}px ${sheetRad}px 0 0`;
+  }
+
+  // Mobile quick dock appears ONLY after scrolling past primary CTA band
+  if (isMobile() && primaryCtaBand) {
+    const r = primaryCtaBand.getBoundingClientRect();
+    mobileDock.classList.toggle('is-visible', r.bottom < 80);
+  } else {
+    mobileDock.classList.remove('is-visible');
+  }
 }
 
 window.addEventListener('scroll', () => {
-  hdr.classList.toggle('is-scrolled', window.scrollY > 20);
+  if (!rafScheduled) {
+    rafScheduled = true;
+    requestAnimationFrame(updateScrollChoreography);
+  }
 }, { passive: true });
+
 window.addEventListener('resize', () => {
   bindVideo(false);
   renderSoundUI();
+  updateScrollChoreography();
 });
 
-// Defer video fetch 1 frame so AVIF LCP poster paints at 0ms without bandwidth contention!
-requestAnimationFrame(() => requestAnimationFrame(() => bindVideo(true)));
+/* ─── VIEWPORT EDITORIAL REVEALS ─── */
+if ('IntersectionObserver' in window) {
+  const ioRev = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-in');
+        ioRev.unobserve(entry.target);
+      }
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => ioRev.observe(el));
+} else {
+  document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-in'));
+}
+
+requestAnimationFrame(() => requestAnimationFrame(() => {
+  bindVideo(true);
+  updateScrollChoreography();
+}));
 renderSoundUI();
 </script>
 </body>
