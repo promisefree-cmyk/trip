@@ -346,17 +346,38 @@ button { font-family: inherit; }
   font-size: 13px; font-weight: 700; color: var(--gold-deep); margin-bottom: 10px;
 }
 .emp-slide__title { font-size: 18px; font-weight: 700; color: var(--forest); line-height: 1.5; }
-.rail-controls {
-  margin-top: 18px; display: flex; align-items: center; justify-content: center; gap: 12px;
-}
-.rail-btn {
+.rail-nav-btn {
+  position: absolute; top: 34%; z-index: 12;
+  transform: translateY(-50%);
   width: 44px; height: 44px; border-radius: 50%;
-  border: 1px solid rgba(27, 59, 43, 0.22); background: var(--surface);
-  color: var(--forest); font-size: 18px; cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.86);
+  background: rgba(250, 248, 244, 0.78);
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  color: var(--forest); cursor: pointer;
   display: inline-flex; align-items: center; justify-content: center;
-  transition: background 0.18s ease, transform 0.18s var(--ease-apple);
+  box-shadow: 0 10px 26px rgba(17, 38, 27, 0.16);
+  transition: background 0.22s var(--ease-apple), color 0.22s ease, transform 0.22s var(--ease-apple), opacity 0.25s ease, border-color 0.22s ease;
 }
-.rail-btn:hover { background: var(--forest); color: #FAF8F4; }
+.rail-wrap--col .rail-nav-btn { top: 29%; }
+.rail-nav-btn--prev { left: 12px; }
+.rail-nav-btn--next { right: 12px; }
+.rail-nav-btn:hover {
+  background: rgba(27, 59, 43, 0.90); color: #FAF8F4;
+  border-color: rgba(234, 209, 148, 0.55);
+  transform: translateY(-50%) scale(1.06);
+}
+.rail-nav-btn:active { transform: translateY(-50%) scale(0.95); }
+.rail-nav-btn.is-edge { opacity: 0.26; pointer-events: none; }
+.rail-dots {
+  margin-top: 14px; display: flex; align-items: center; justify-content: center; gap: 7px;
+}
+.rail-dot {
+  width: 6px; height: 6px; border-radius: 999px; border: none; padding: 0;
+  background: rgba(27, 59, 43, 0.20); cursor: pointer;
+  transition: width 0.28s var(--ease-apple), background 0.28s ease;
+}
+.rail-dot.is-active { width: 22px; background: var(--gold-deep); }
 .conclusion-bar {
   margin-top: 38px; background: var(--surface); border: 1px solid rgba(197, 160, 89, 0.45);
   border-radius: 22px; padding: 26px 32px;
@@ -493,16 +514,101 @@ button { font-family: inherit; }
 .step-h { margin-top: 6px; font-size: 21px; font-weight: 700; color: var(--forest); }
 .step-p { margin-top: 10px; font-size: 15.5px; color: var(--muted); line-height: 1.8; }
 
-.manual-banner {
-  margin-top: 36px; background: var(--surface); border: 1px solid rgba(197, 160, 89, 0.42);
-  border-radius: 24px; padding: 30px 32px;
-  display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+.manual-builder {
+  margin-top: 44px; background: var(--surface);
+  border: 1.5px solid rgba(197, 160, 89, 0.45);
+  border-radius: 28px; padding: 38px 36px;
+  box-shadow: 0 22px 54px rgba(24, 34, 29, 0.05);
 }
-.manual-h { font-size: 20px; font-weight: 700; color: var(--forest); }
-.manual-tags { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin-top: 14px; }
-.manual-tags li {
-  background: var(--linen-soft); color: var(--forest); font-size: 14px; font-weight: 700;
-  padding: 8px 16px; border-radius: 999px;
+.mb-head { text-align: center; max-width: 720px; margin: 0 auto 28px; }
+.mb-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 14px; border-radius: 999px;
+  background: var(--linen-soft); border: 1px solid rgba(197, 160, 89, 0.45);
+  font-size: 12.5px; font-weight: 700; color: var(--gold-deep); letter-spacing: 0.08em;
+}
+.mb-title { margin-top: 14px; font-size: clamp(22px, 2.8vw, 30px); font-weight: 600; color: var(--forest); line-height: 1.42; }
+.mb-lead { margin-top: 10px; font-size: 15.5px; color: var(--muted); line-height: 1.78; }
+
+.mb-step-lbl {
+  font-size: 13.5px; font-weight: 700; color: var(--gold-deep); letter-spacing: 0.06em;
+  margin-bottom: 12px; display: flex; align-items: center; gap: 8px;
+}
+.mb-spots {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; list-style: none;
+}
+.mb-spot-btn {
+  width: 100%; text-align: left; cursor: pointer; min-height: 76px;
+  background: var(--linen); border: 1.5px solid var(--hairline);
+  border-radius: 18px; padding: 16px 18px;
+  transition: all 0.24s var(--ease-apple);
+}
+.mb-spot-btn:hover { border-color: var(--gold); transform: translateY(-2px); }
+.mb-spot-btn[aria-pressed="true"] {
+  background: var(--forest); border-color: var(--forest); color: #FAF8F4;
+  box-shadow: 0 12px 28px rgba(27, 59, 43, 0.18);
+}
+.mb-spot-name { display: block; font-size: 16px; font-weight: 700; color: var(--forest); }
+.mb-spot-sub { display: block; margin-top: 4px; font-size: 13px; color: var(--muted); line-height: 1.45; }
+.mb-spot-btn[aria-pressed="true"] .mb-spot-name { color: #FAF8F4; }
+.mb-spot-btn[aria-pressed="true"] .mb-spot-sub { color: rgba(250, 248, 244, 0.80); }
+
+.mb-scenes-wrap { margin-top: 22px; }
+.mb-scenes { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; }
+.mb-scene-btn {
+  min-height: 44px; padding: 8px 18px; border-radius: 999px; cursor: pointer;
+  background: var(--linen); border: 1px solid var(--hairline);
+  font-size: 14px; font-weight: 700; color: var(--forest);
+  transition: all 0.2s var(--ease-apple);
+}
+.mb-scene-btn[aria-pressed="true"] {
+  background: rgba(197, 160, 89, 0.22); border-color: var(--gold-deep); color: var(--forest-deep);
+}
+
+.mb-result {
+  margin-top: 26px; padding-top: 26px; border-top: 1px solid var(--hairline);
+}
+.mb-compare {
+  display: grid; grid-template-columns: 1fr 1.25fr; gap: 16px; align-items: stretch;
+}
+.mb-box-pain {
+  background: var(--linen-soft); border: 1px solid var(--hairline);
+  border-radius: 20px; padding: 22px 24px;
+}
+.mb-box-opp {
+  background: var(--forest); color: #FAF8F4;
+  border: 1px solid rgba(234, 209, 148, 0.40);
+  border-radius: 20px; padding: 22px 24px;
+}
+.mb-kicker { font-size: 12.5px; font-weight: 700; letter-spacing: 0.08em; color: var(--gold-deep); }
+.mb-box-opp .mb-kicker { color: var(--gold-hi); }
+.mb-box-h { margin-top: 8px; font-size: 18.5px; font-weight: 700; color: var(--forest); line-height: 1.45; }
+.mb-box-opp .mb-box-h { color: #FAF8F4; }
+.mb-box-p { margin-top: 8px; font-size: 14.5px; color: var(--muted); line-height: 1.72; }
+.mb-box-opp .mb-box-p { color: rgba(250, 248, 244, 0.86); }
+
+.mb-hook {
+  margin-top: 18px; padding: 16px 20px; border-radius: 16px;
+  background: rgba(197, 160, 89, 0.11); border-left: 3px solid var(--gold-deep);
+  font-size: 15px; color: var(--ink); line-height: 1.75;
+}
+.mb-hook strong { color: var(--forest); }
+
+.mb-memo-card {
+  margin-top: 18px; background: var(--linen); border: 1px solid rgba(197, 160, 89, 0.45);
+  border-radius: 20px; padding: 20px 22px;
+}
+.mb-memo-lbl { font-size: 13px; font-weight: 700; color: var(--gold-deep); margin-bottom: 8px; }
+.mb-memo-txt {
+  background: var(--surface); border: 1px solid var(--hairline); border-radius: 12px;
+  padding: 13px 16px; font-size: 14.5px; font-weight: 600; color: var(--ink); line-height: 1.65;
+}
+.mb-actions {
+  margin-top: 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+}
+.mb-foot {
+  margin-top: 18px; display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--muted);
 }
 
 /* ─── CHAPTER 05: CONSULTATION CASES ─── */
@@ -710,7 +816,8 @@ button { font-family: inherit; }
 @media (max-width: 960px) {
   .rt-nav { display: none; }
   .rt-menu-btn { display: inline-flex; }
-  .pull-grid, .story-grid, .access-grid, .footer-grid { grid-template-columns: 1fr; }
+  .pull-grid, .story-grid, .access-grid, .footer-grid, .mb-compare { grid-template-columns: 1fr; }
+  .mb-spots { grid-template-columns: repeat(2, 1fr); }
   .key-facts, .cases-list, .tool-shortcuts, .steps-grid, .flow-strip { grid-template-columns: 1fr; }
   .profile-card { grid-template-columns: 1fr; text-align: left; }
   .profile-photo { width: 150px; }
@@ -739,6 +846,17 @@ button { font-family: inherit; }
   .flow-box__h { font-size: 15px; }
   .emp-slide { flex: 0 0 82vw; min-width: 280px; }
   .col-rail > li { flex: 0 0 82vw; min-width: 280px; }
+  .rail-nav-btn { width: 44px; height: 44px; top: 32%; }
+  .rail-wrap--col .rail-nav-btn { top: 26%; }
+  .rail-nav-btn--prev { left: 8px; }
+  .rail-nav-btn--next { right: 8px; }
+  .manual-builder { padding: 28px 20px; }
+  .mb-head { text-align: left; }
+  .mb-title { font-size: clamp(20px, 5.3vw, 23.5px); }
+  .mb-spots { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .mb-spot-btn { padding: 14px; }
+  .mb-spot-name { font-size: 15px; }
+  .mb-actions { flex-direction: column; align-items: stretch; }
   .conclusion-bar { padding: 24px 22px; }
   .conclusion-bar p { font-size: 16.5px; line-height: 1.65; }
   .versus-grid { grid-template-columns: 1fr; }
@@ -796,7 +914,7 @@ button { font-family: inherit; }
       <li><a href="#access">アクセス</a></li>
     </ul>
     <div class="rt-header-actions">
-      <a class="rt-lang" href="hp-full-demo-en.html?v=2" title="Switch to English demo">EN</a>
+      <a class="rt-lang" href="hp-full-demo-en.html?v=3" title="Switch to English demo">EN</a>
       <button type="button" class="rt-hdr-cta" onclick="openReserveModal()">予約</button>
       <button type="button" class="rt-menu-btn" aria-label="メニューを開く" onclick="toggleDrawer(true)">
         <span></span><span></span><span></span>
@@ -895,7 +1013,10 @@ button { font-family: inherit; }
           <h2 id="ch01-title" class="sec-h2 serif">こんな経験ありませんか？</h2>
         </div>
 
-        <div class="rail-wrap reveal">
+        <div class="rail-wrap reveal" data-rail-wrap="emp-rail">
+          <button type="button" class="rail-nav-btn rail-nav-btn--prev is-edge" data-rail-prev="emp-rail" aria-label="前のカードへ" onclick="scrollRail('emp-rail', -350)">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
           <ul id="emp-rail" class="empathy-rail" aria-label="よくある日常の場面">
             <li class="emp-slide">
               <div class="emp-slide__img"><img src="https://rootonchiro.com/assets/images/v2/empathy/empathy-chair-960.jpg?v=3376" alt="椅子に座ると腰が丸まる場面" loading="lazy"></div>
@@ -933,10 +1054,10 @@ button { font-family: inherit; }
               </div>
             </li>
           </ul>
-          <div class="rail-controls">
-            <button type="button" class="rail-btn" aria-label="前へ" onclick="scrollRail('emp-rail', -350)">‹</button>
-            <button type="button" class="rail-btn" aria-label="次へ" onclick="scrollRail('emp-rail', 350)">›</button>
-          </div>
+          <button type="button" class="rail-nav-btn rail-nav-btn--next" data-rail-next="emp-rail" aria-label="次のカードへ" onclick="scrollRail('emp-rail', 350)">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+          <div id="emp-dots" class="rail-dots" aria-hidden="true"></div>
         </div>
 
         <div class="conclusion-bar reveal">
@@ -1110,17 +1231,86 @@ button { font-family: inherit; }
           </li>
         </ol>
 
-        <div class="manual-banner reveal">
+        <div id="manual-builder" class="manual-builder reveal" aria-labelledby="mb-title">
+          <div class="mb-head">
+            <span class="mb-badge">10秒・登録不要｜仮プレビュー</span>
+            <h3 id="mb-title" class="mb-title serif"><span class="keep">自分の「身体の取扱説明書」を</span><span class="keep">作ってみる</span></h3>
+            <p class="mb-lead"><span class="keep">気になる場所を選ぶだけで、</span><span class="keep">見落としやすい「反対側の見立て」と</span><span class="keep">予約コメント欄メモを自動作成します。</span></p>
+          </div>
+
           <div>
-            <h3 class="manual-h serif">分かったクセとケアをまとめる「身体の取扱説明書」</h3>
-            <ul class="manual-tags">
-              <li>1. わたしのクセ</li>
-              <li>2. 根本原因</li>
-              <li>3. セルフケア</li>
-              <li>4. 楽な使い方</li>
+            <div class="mb-step-lbl">STEP 1｜いちばん気になるところを選ぶ</div>
+            <ul class="mb-spots" role="group" aria-label="気になる場所">
+              <li>
+                <button type="button" class="mb-spot-btn" data-spot="0" aria-pressed="true" onclick="selectManualSpot(0)">
+                  <span class="mb-spot-name">腰・骨盤</span>
+                  <span class="mb-spot-sub">立つ・座ると重い</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="mb-spot-btn" data-spot="1" aria-pressed="false" onclick="selectManualSpot(1)">
+                  <span class="mb-spot-name">首・肩・頭</span>
+                  <span class="mb-spot-sub">夕方重くすぐ戻る</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="mb-spot-btn" data-spot="2" aria-pressed="false" onclick="selectManualSpot(2)">
+                  <span class="mb-spot-name">背中・呼吸</span>
+                  <span class="mb-spot-sub">いい姿勢で張る</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="mb-spot-btn" data-spot="3" aria-pressed="false" onclick="selectManualSpot(3)">
+                  <span class="mb-spot-name">股関節・足</span>
+                  <span class="mb-spot-sub">歩きで詰まる</span>
+                </button>
+              </li>
             </ul>
           </div>
-          <a class="text-link" href="https://rootonchiro.com/method/" target="_blank" rel="noopener noreferrer">施術と仕組みを詳しく見る ↗</a>
+
+          <div class="mb-scenes-wrap">
+            <div class="mb-step-lbl">STEP 2｜気になりやすい場面を選ぶ</div>
+            <ul class="mb-scenes" role="group" aria-label="気になりやすい場面">
+              <li><button type="button" class="mb-scene-btn" data-scene="0" aria-pressed="true" onclick="selectManualScene(0)">デスクワーク・スマホ</button></li>
+              <li><button type="button" class="mb-scene-btn" data-scene="1" aria-pressed="false" onclick="selectManualScene(1)">朝・立ち上がり</button></li>
+              <li><button type="button" class="mb-scene-btn" data-scene="2" aria-pressed="false" onclick="selectManualScene(2)">長く座る・移動後</button></li>
+              <li><button type="button" class="mb-scene-btn" data-scene="3" aria-pressed="false" onclick="selectManualScene(3)">ほぐしてもすぐ戻る</button></li>
+            </ul>
+          </div>
+
+          <div class="mb-result" aria-live="polite">
+            <div class="mb-compare">
+              <div class="mb-box-pain">
+                <div class="mb-kicker">あなたが選んだつらい場所</div>
+                <div id="mb-pain-title" class="mb-box-h">腰の後ろ側・骨盤まわり</div>
+                <p id="mb-pain-scene" class="mb-box-p">気になりやすい場面：デスクワーク・スマホ</p>
+              </div>
+              <div class="mb-box-opp">
+                <div class="mb-kicker">意外な「反対側」の見立て例</div>
+                <div id="mb-opp-title" class="mb-box-h">反対側：「お腹の奥・股関節の前側」</div>
+                <p id="mb-opp-body" class="mb-box-p">長く座る姿勢でお腹の奥や股関節の前側がこわばると、腰が前から強く引かれます。腰だけ押しても数日で戻りやすい理由のひとつです。</p>
+              </div>
+            </div>
+
+            <div class="mb-hook">
+              <strong>「痛い場所と反対側が関係するって、どういうこと？」</strong><br>
+              初回は3D解剖図と動きの確認で、あなたの身体に合わせた本物の「取扱説明書」を一緒に完成させます。
+            </div>
+
+            <div class="mb-memo-card">
+              <div class="mb-memo-lbl">予約コメント欄にそのまま貼れるメモ（自動作成）</div>
+              <div id="manual-memo-txt" class="mb-memo-txt">ルートンのHPを見た｜気になる場所：腰・骨盤（デスクワーク・スマホ）／反対側（お腹・股関節の前側）とのつながりを見てほしい</div>
+              <div class="mb-actions">
+                <button type="button" class="btn-primary" onclick="copyManualMemo(true)">このメモをコピーして予約へ進む →</button>
+                <button id="mb-copy-only" type="button" class="btn-secondary" onclick="copyManualMemo(false)">メモだけコピーする</button>
+              </div>
+            </div>
+
+            <div class="mb-foot">
+              <span>※医学的な判断ではなく、初回の見立ての目安です。</span>
+              <a class="text-link" href="https://rootonchiro.com/method/" target="_blank" rel="noopener noreferrer">施術と仕組みを詳しく見る ↗</a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -1130,7 +1320,7 @@ button { font-family: inherit; }
       <div class="wrap">
         <div class="ch-head reveal">
           <h2 id="ch05-title" class="sec-h2 serif">よくあるご相談ケース</h2>
-          <p class="sec-lead"><span class="keep">実際のご感想・クチコミは、</span><span class="keep">施術場所のGoogleマップ（★4.9）で</span><span class="keep">ご覧いただけます。</span></p>
+          <p class="sec-lead"><span class="keep">実際のご感想は、</span><span class="keep">施術場所のGoogleマップ</span><span class="keep">（★4.9）でご覧いただけます。</span></p>
         </div>
 
         <ul class="cases-list reveal">
@@ -1273,7 +1463,10 @@ button { font-family: inherit; }
           <p class="sec-lead"><span class="keep">自分の症状やクセに合わせて選べる</span><span class="keep">専門コラムを35本公開しています。</span></p>
         </div>
 
-        <div class="rail-wrap reveal">
+        <div class="rail-wrap rail-wrap--col reveal" data-rail-wrap="col-rail">
+          <button type="button" class="rail-nav-btn rail-nav-btn--prev is-edge" data-rail-prev="col-rail" aria-label="前の記事へ" onclick="scrollRail('col-rail', -360)">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
           <ul id="col-rail" class="col-rail" aria-label="注目コラム一覧">
             <li>
               <a class="col-card" href="https://rootonchiro.com/column/eye-strain-jaw-clenching-shallow-breathing/" target="_blank" rel="noopener noreferrer">
@@ -1346,10 +1539,10 @@ button { font-family: inherit; }
               </a>
             </li>
           </ul>
-          <div class="rail-controls">
-            <button type="button" class="rail-btn" aria-label="前へ" onclick="scrollRail('col-rail', -360)">‹</button>
-            <button type="button" class="rail-btn" aria-label="次へ" onclick="scrollRail('col-rail', 360)">›</button>
-          </div>
+          <button type="button" class="rail-nav-btn rail-nav-btn--next" data-rail-next="col-rail" aria-label="次の記事へ" onclick="scrollRail('col-rail', 360)">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+          <div id="col-dots" class="rail-dots" aria-hidden="true"></div>
         </div>
 
         <div class="center-row reveal">
@@ -1465,7 +1658,7 @@ button { font-family: inherit; }
     </div>
     <p style="font-size:15.5px;color:var(--muted);">提携先「ACカイロプラクティック中目黒」（中目黒駅 徒歩5分）の<strong>杉山専用カレンダー</strong>が開きます（24時間受付・前払い不要・無料着替えあり／お電話は水〜日 11〜21時）。</p>
     <div class="memo-box">
-      <span>コメント欄メモ：<strong>ルートンのHPを見た</strong></span>
+      <span style="flex:1 1 260px;">コメント欄メモ：<strong id="reserve-memo-txt">ルートンのHPを見た</strong></span>
       <button id="copy-memo-btn" type="button" class="copy-btn" onclick="copyMemo()">コピーする</button>
     </div>
     <div style="display:flex;flex-direction:column;gap:12px;">
@@ -1595,10 +1788,127 @@ function renderPull() {
 function selectPair(idx) { curPair = idx; isPulledMode = true; renderPull(); }
 function setPullMode(pulled) { isPulledMode = pulled; renderPull(); }
 
-/* ─── HORIZONTAL RAILS, FAQ, DRAWER, MODALS ─── */
+/* ─── INTERACTIVE BODY MANUAL BUILDER & HORIZONTAL RAILS ─── */
+const MANUAL_SPOTS = [
+  {
+    label: '腰・骨盤',
+    painTitle: '腰の後ろ側・骨盤まわり',
+    oppTitle: '反対側：「お腹の奥・股関節の前側」',
+    oppBody: '長く座る姿勢でお腹の奥や股関節の前側がこわばると、腰が前から強く引かれます。腰だけ押しても数日で戻りやすい理由のひとつです。',
+    oppShort: 'お腹・股関節の前側',
+  },
+  {
+    label: '首・肩・頭',
+    painTitle: '首の後ろ・肩の上・頭の重さ',
+    oppTitle: '反対側：「胸の前側・腕の付け根」',
+    oppBody: 'デスクワークやスマホで胸や腕の前側が緊張すると、頭が前へ引かれ、首の後ろがずっとブレーキをかけ続ける状態になります。',
+    oppShort: '胸・腕の前側',
+  },
+  {
+    label: '背中・呼吸',
+    painTitle: '背中の張り・肩甲骨まわり・浅い呼吸',
+    oppTitle: '反対側：「みぞおち・肋骨の前側」',
+    oppBody: '体の前側（みぞおち〜肋骨まわり）がかたまると、胸を張ろうとするほど背中が反って力みやすくなり、呼吸も浅くなりがちです。',
+    oppShort: 'みぞおち・肋骨の前側',
+  },
+  {
+    label: '股関節・足',
+    painTitle: '股関節の詰まり・腰や脚の疲れやすさ',
+    oppTitle: '反対側：「足首・ふくらはぎ〜お尻の横」',
+    oppBody: '土台となる足首やふくらはぎのかたさが骨盤を傾け、離れた股関節や反対側の腰まで負担を広げているケースが多く見られます。',
+    oppShort: '足首・ふくらはぎからの連動',
+  },
+];
+const MANUAL_SCENES = [
+  'デスクワーク・スマホ',
+  '朝・立ち上がり',
+  '長く座る・移動後',
+  'ほぐしてもすぐ戻る',
+];
+let curSpot = 0;
+let curScene = 0;
+let activeReserveMemo = 'ルートンのHPを見た';
+
+function buildManualMemoText() {
+  const s = MANUAL_SPOTS[curSpot];
+  const sc = MANUAL_SCENES[curScene];
+  return `ルートンのHPを見た｜気になる場所：${s.label}（${sc}）／反対側（${s.oppShort}）とのつながりを見てほしい`;
+}
+function renderManualBuilder() {
+  const s = MANUAL_SPOTS[curSpot];
+  const sc = MANUAL_SCENES[curScene];
+  document.getElementById('mb-pain-title').textContent = s.painTitle;
+  document.getElementById('mb-pain-scene').textContent = `気になりやすい場面：${sc}`;
+  document.getElementById('mb-opp-title').textContent = s.oppTitle;
+  document.getElementById('mb-opp-body').textContent = s.oppBody;
+  document.getElementById('manual-memo-txt').textContent = buildManualMemoText();
+  document.querySelectorAll('.mb-spot-btn').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.spot) === curSpot)));
+  document.querySelectorAll('.mb-scene-btn').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.scene) === curScene)));
+}
+function selectManualSpot(idx) {
+  curSpot = idx;
+  renderManualBuilder();
+  activeReserveMemo = buildManualMemoText();
+  const rm = document.getElementById('reserve-memo-txt');
+  if (rm) rm.textContent = activeReserveMemo;
+}
+function selectManualScene(idx) {
+  curScene = idx;
+  renderManualBuilder();
+  activeReserveMemo = buildManualMemoText();
+  const rm = document.getElementById('reserve-memo-txt');
+  if (rm) rm.textContent = activeReserveMemo;
+}
+function copyManualMemo(andOpenBooking) {
+  activeReserveMemo = buildManualMemoText();
+  const rm = document.getElementById('reserve-memo-txt');
+  if (rm) rm.textContent = activeReserveMemo;
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(activeReserveMemo).catch(() => {});
+  const b = document.getElementById('mb-copy-only');
+  if (b && !andOpenBooking) {
+    b.textContent = '✓ コピーしました';
+    setTimeout(() => { b.textContent = 'メモだけコピーする'; }, 2200);
+  }
+  if (andOpenBooking) {
+    openReserveModal();
+    const mb = document.getElementById('copy-memo-btn');
+    if (mb) { mb.textContent = '✓ コピー済'; setTimeout(() => { mb.textContent = 'コピーする'; }, 2400); }
+  }
+}
+
 function scrollRail(id, dx) {
   const el = document.getElementById(id);
   if (el) el.scrollBy({ left: dx, behavior: 'smooth' });
+}
+function initRail(railId, dotsId) {
+  const rail = document.getElementById(railId);
+  const dotsWrap = document.getElementById(dotsId);
+  const prev = document.querySelector(`[data-rail-prev="${railId}"]`);
+  const next = document.querySelector(`[data-rail-next="${railId}"]`);
+  if (!rail || !dotsWrap) return;
+  const items = Array.from(rail.children);
+  dotsWrap.innerHTML = items.map((_, i) => `<button type="button" class="rail-dot${i === 0 ? ' is-active' : ''}" aria-label="${i + 1}枚目" data-dot="${i}"></button>`).join('');
+  const dots = Array.from(dotsWrap.querySelectorAll('.rail-dot'));
+  dots.forEach((d, idx) => d.addEventListener('click', () => {
+    const target = items[idx];
+    if (target) rail.scrollTo({ left: target.offsetLeft - 4, behavior: 'smooth' });
+  }));
+  const sync = () => {
+    const maxL = Math.max(0, rail.scrollWidth - rail.clientWidth);
+    const curL = rail.scrollLeft;
+    if (prev) prev.classList.toggle('is-edge', curL <= 8);
+    if (next) next.classList.toggle('is-edge', curL >= maxL - 8);
+    let activeIdx = 0;
+    let bestDist = Infinity;
+    items.forEach((it, idx) => {
+      const dist = Math.abs(it.offsetLeft - curL);
+      if (dist < bestDist) { bestDist = dist; activeIdx = idx; }
+    });
+    dots.forEach((d, idx) => d.classList.toggle('is-active', idx === activeIdx));
+  };
+  rail.addEventListener('scroll', sync, { passive: true });
+  window.addEventListener('resize', sync);
+  sync();
 }
 function toggleFaq() {
   const ex = document.getElementById('faq-extra');
@@ -1616,6 +1926,8 @@ function toggleDrawer(open) {
 }
 function openReserveModal() {
   closeModals();
+  const rm = document.getElementById('reserve-memo-txt');
+  if (rm) rm.textContent = activeReserveMemo;
   const m = document.getElementById('reserve-modal');
   m.classList.add('is-open'); m.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
@@ -1634,8 +1946,7 @@ function closeModals() {
   document.body.style.overflow = '';
 }
 function copyMemo() {
-  const txt = 'ルートンのHPを見た';
-  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).catch(() => {});
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(activeReserveMemo).catch(() => {});
   const b = document.getElementById('copy-memo-btn');
   if (b) { b.textContent = '✓ コピー済'; setTimeout(() => { b.textContent = 'コピーする'; }, 2000); }
 }
@@ -1709,6 +2020,9 @@ requestAnimationFrame(() => requestAnimationFrame(() => {
   updateScrollChoreography();
 }));
 renderSoundUI();
+renderManualBuilder();
+initRail('emp-rail', 'emp-dots');
+initRail('col-rail', 'col-dots');
 </script>
 </body>
 </html>
