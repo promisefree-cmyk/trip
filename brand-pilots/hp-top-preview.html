@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>画像に写らない原因を、筋膜から整える｜Rooton Chiropractic（トップビュー試験プレビュー）</title>
-<link rel="preload" as="image" type="image/avif" fetchpriority="high" media="(min-width: 768px)" href="assets/poster_origin_pv_v10_16x9.avif?v=10">
-<link rel="preload" as="image" type="image/avif" fetchpriority="high" media="(max-width: 767px)" href="assets/poster_origin_pv_v10_4x5.avif?v=10">
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" media="(min-width: 768px)" href="assets/poster_origin_pv_v10_16x9.avif?v=11">
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" media="(max-width: 767px)" href="assets/poster_origin_pv_v10_4x5.avif?v=11">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
@@ -105,7 +105,7 @@ body {
   margin: 0 auto;
   height: min(56.25vw, calc(80svh - var(--hdr-h)));
   min-height: 400px;
-  background: #0C1411;
+  background: var(--linen);
   overflow: hidden;
   line-height: 0;
 }
@@ -441,11 +441,11 @@ body {
 
       <!-- 0.00s Ultra-Light AVIF/WebP LCP Poster (Zero wait, zero CLS!) -->
       <picture>
-        <source media="(max-width: 767px)" srcset="assets/poster_origin_pv_v10_4x5.avif?v=10" type="image/avif">
-        <source media="(max-width: 767px)" srcset="assets/poster_origin_pv_v10_4x5.webp?v=10" type="image/webp">
-        <source media="(min-width: 768px)" srcset="assets/poster_origin_pv_v10_16x9.avif?v=10" type="image/avif">
-        <source media="(min-width: 768px)" srcset="assets/poster_origin_pv_v10_16x9.webp?v=10" type="image/webp">
-        <img id="hero-poster" class="v2-hero__poster" src="assets/poster_origin_pv_v10_16x9.jpg?v=10" alt="Rooton Chiropractic ブランド紹介映像" fetchpriority="high" decoding="sync">
+        <source media="(max-width: 767px)" srcset="assets/poster_origin_pv_v10_4x5.avif?v=11" type="image/avif">
+        <source media="(max-width: 767px)" srcset="assets/poster_origin_pv_v10_4x5.webp?v=11" type="image/webp">
+        <source media="(min-width: 768px)" srcset="assets/poster_origin_pv_v10_16x9.avif?v=11" type="image/avif">
+        <source media="(min-width: 768px)" srcset="assets/poster_origin_pv_v10_16x9.webp?v=11" type="image/webp">
+        <img id="hero-poster" class="v2-hero__poster" src="assets/poster_origin_pv_v10_16x9.jpg?v=11" alt="Rooton Chiropractic ブランド紹介映像" fetchpriority="high" decoding="sync">
       </picture>
 
       <!-- Single-Variant JS-Bound Full-HD Video (Zero double download!) -->
@@ -527,7 +527,7 @@ function pickBestSrc(mob) {
   const canVp9 = !isIOS && typeof vid.canPlayType === 'function' && vid.canPlayType('video/webm; codecs="vp9, opus"') !== '';
   const fmt = mob ? '4x5' : '16x9';
   const ext = canVp9 ? 'webm' : 'mp4';
-  return `videos/master_origin_pv_${fmt}.${ext}?v=10`;
+  return `videos/master_origin_pv_${fmt}.${ext}?v=11`;
 }
 
 function bindVideo(force) {
