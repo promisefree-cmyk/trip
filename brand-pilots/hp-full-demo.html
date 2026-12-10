@@ -40,10 +40,13 @@ body {
   color: var(--ink);
   font-size: 16px;
   line-height: 1.82;
+  line-break: strict;
+  overflow-wrap: anywhere;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
-.serif { font-family: "Shippori Mincho", "Yu Mincho", serif; }
+.serif { font-family: "Shippori Mincho", "Yu Mincho", serif; text-wrap: balance; }
+p { text-wrap: pretty; }
 .keep { display: inline-block; }
 .sp-br { display: none; }
 img { max-width: 100%; height: auto; display: block; }
@@ -429,7 +432,7 @@ button { font-family: inherit; }
 .tool-card__p { margin-top: 4px; font-size: 14.5px; color: var(--muted); }
 .tool-card__arrow { font-size: 20px; color: var(--gold-deep); font-weight: 700; }
 
-/* ─── CHAPTER 03: DEEP OBSIDIAN STORY & DR. SUGIYAMA PROFILE ─── */
+/* ─── CHAPTER 03: DEEP OBSIDIAN STORY & MR. SUGIYAMA PROFILE ─── */
 .story-grid {
   display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center;
 }
@@ -583,8 +586,12 @@ button { font-family: inherit; }
   padding: 6px 4px 18px; scrollbar-width: none;
 }
 .col-rail::-webkit-scrollbar { display: none; }
+.col-rail > li {
+  flex: 0 0 340px; min-width: 300px; scroll-snap-align: start;
+  display: flex;
+}
 .col-card {
-  flex: 0 0 340px; scroll-snap-align: start;
+  width: 100%; height: 100%;
   background: var(--surface); border: 1px solid var(--hairline);
   border-radius: 22px; overflow: hidden; text-decoration: none; color: inherit;
   display: flex; flex-direction: column;
@@ -635,8 +642,13 @@ button { font-family: inherit; }
 
 /* ─── FOOTER ─── */
 .rt-footer { background: var(--obsidian); color: #FAF8F4; padding: 72px 28px 56px; }
-.footer-grid { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 1.1fr 1fr 1fr 1fr; gap: 36px; }
-.footer-brand img { width: 56px; height: 56px; border-radius: 50%; background: var(--linen); padding: 3px; }
+.footer-grid { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 1.38fr 1fr 1fr 1fr; gap: 36px; }
+.footer-brand img {
+  height: 68px; width: auto; display: block;
+  background: transparent; border-radius: 0; padding: 0;
+  filter: brightness(0) invert(1) drop-shadow(0 2px 8px rgba(197, 160, 89, 0.35));
+  opacity: 0.96;
+}
 .footer-desc { margin-top: 16px; font-size: 15px; color: rgba(250, 248, 244, 0.78); line-height: 1.85; }
 .footer-col h3 { font-size: 14px; font-weight: 700; color: var(--gold-hi); letter-spacing: 0.08em; margin-bottom: 16px; }
 .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
@@ -725,8 +737,10 @@ button { font-family: inherit; }
   .sec-h2 { font-size: clamp(21.5px, 5.6vw, 24px); }
   .flow-box { padding: 16px 18px; }
   .flow-box__h { font-size: 15px; }
-  .emp-slide { flex: 0 0 82vw; }
-  .col-card { flex: 0 0 82vw; }
+  .emp-slide { flex: 0 0 82vw; min-width: 280px; }
+  .col-rail > li { flex: 0 0 82vw; min-width: 280px; }
+  .conclusion-bar { padding: 24px 22px; }
+  .conclusion-bar p { font-size: 16.5px; line-height: 1.65; }
   .versus-grid { grid-template-columns: 1fr; }
   .profile-card { padding: 26px 22px; }
   .price-card { padding: 28px 22px; }
@@ -782,7 +796,7 @@ button { font-family: inherit; }
       <li><a href="#access">アクセス</a></li>
     </ul>
     <div class="rt-header-actions">
-      <a class="rt-lang" href="https://rootonchiro.com/en/" target="_blank" rel="noopener noreferrer">EN</a>
+      <a class="rt-lang" href="hp-full-demo-en.html?v=2" title="Switch to English demo">EN</a>
       <button type="button" class="rt-hdr-cta" onclick="openReserveModal()">予約</button>
       <button type="button" class="rt-menu-btn" aria-label="メニューを開く" onclick="toggleDrawer(true)">
         <span></span><span></span><span></span>
@@ -850,7 +864,7 @@ button { font-family: inherit; }
       <h1 id="v2-hero-title" class="hero-h1 serif reveal" style="--delay:60ms">
         <span class="keep">「異常なし」なのに、痛い。</span><br><span class="keep">その原因、筋膜かもしれません。</span>
       </h1>
-      <p class="hero-sub reveal" style="--delay:120ms">画像に写らない筋膜のねじれを探し、神経・筋肉・骨格から穏やかに整えます。</p>
+      <p class="hero-sub reveal" style="--delay:120ms"><span class="keep">画像に写らない筋膜のねじれを探し、</span><span class="keep">神経・筋肉・骨格から</span><span class="keep">穏やかに整えます。</span></p>
 
       <div id="primary-cta-band" class="hero-actions reveal" style="--delay:180ms">
         <button type="button" class="btn-primary" onclick="openReserveModal()">空き状況を見る・Web予約</button>
@@ -926,7 +940,7 @@ button { font-family: inherit; }
         </div>
 
         <div class="conclusion-bar reveal">
-          <p>写らない「筋膜のねじれ」が原因かもしれません。</p>
+          <p><span class="keep">写らない「筋膜のねじれ」が</span><span class="keep">原因かもしれません。</span></p>
           <a class="text-link" href="#why">仕組みを図解で見る ↓</a>
         </div>
       </div>
@@ -938,7 +952,7 @@ button { font-family: inherit; }
         <div class="ch-head reveal">
           <div class="ch-pill"><span class="ch-num">02</span><span>知る</span></div>
           <h2 id="ch02-title" class="sec-h2 serif"><span class="keep">痛い場所と、根本原因の場所は、</span><br class="sp-br"><span class="keep">ちがうことがある。</span></h2>
-          <p class="sec-lead">テーマを選んで「本来の楽な姿勢」と「引っぱられた姿勢」を切り替えてみてください。</p>
+          <p class="sec-lead"><span class="keep">テーマを選んで</span><span class="keep">「本来の楽な姿勢」と</span><span class="keep">「引っぱられた姿勢」を</span><span class="keep">比べてみてください。</span></p>
         </div>
 
         <div class="pull-grid reveal">
@@ -997,7 +1011,7 @@ button { font-family: inherit; }
       </div>
     </section>
 
-    <!-- CHAPTER 03: OBSIDIAN STORY & DR. SUGIYAMA -->
+    <!-- CHAPTER 03: OBSIDIAN STORY & MR. SUGIYAMA -->
     <section id="story" class="sec sec--dark" aria-labelledby="ch03-title">
       <div class="wrap">
         <div class="ch-head reveal">
@@ -1008,7 +1022,7 @@ button { font-family: inherit; }
         <div class="story-grid reveal">
           <figure class="story-xray">
             <img src="https://rootonchiro.com/assets/images/v2/spondy-xray-1200.jpg?v=251" alt="杉山の第5腰椎分離症の模式図" loading="lazy">
-            <figcaption>杉山の腰椎分離症（12歳から）：腰の骨の一部が折れて離れた状態</figcaption>
+            <figcaption><span class="keep">杉山は12歳で</span><span class="keep">腰椎分離症（腰の骨折）になりました</span></figcaption>
           </figure>
           <div>
             <div class="versus-grid">
@@ -1022,8 +1036,8 @@ button { font-family: inherit; }
               </div>
             </div>
             <p class="story-point">
-              画像と痛みは、一致するとは限らない。<br>
-              だから、骨を支える筋肉と筋膜、そして身体の使い方まで<span class="keep">丁寧に見ます。</span>
+              <span class="keep">画像と痛みは、一致するとは限らない。</span><br>
+              <span class="keep">だから、骨を支える筋肉と筋膜、</span><span class="keep">そして身体の使い方まで</span><span class="keep">丁寧に見ます。</span>
             </p>
           </div>
         </div>
@@ -1058,7 +1072,7 @@ button { font-family: inherit; }
         <div class="ch-head reveal">
           <div class="ch-pill"><span class="ch-num">04</span><span>整える</span></div>
           <h2 id="ch04-title" class="sec-h2 serif">4つのステップで、整える。</h2>
-          <p class="sec-lead">まず筋膜と筋肉を穏やかにゆるめてから関節を整えるため、強い刺激が不安な方も安心です。</p>
+          <p class="sec-lead"><span class="keep">まず筋膜と筋肉を穏やかにゆるめてから</span><span class="keep">関節を整えるため、</span><span class="keep">強い刺激が不安な方も安心です。</span></p>
         </div>
 
         <ol class="steps-grid">
@@ -1116,7 +1130,7 @@ button { font-family: inherit; }
       <div class="wrap">
         <div class="ch-head reveal">
           <h2 id="ch05-title" class="sec-h2 serif">よくあるご相談ケース</h2>
-          <p class="sec-lead">実際のご感想・クチコミは、施術場所のGoogleマップ（★4.9）にてご覧いただけます。</p>
+          <p class="sec-lead"><span class="keep">実際のご感想・クチコミは、</span><span class="keep">施術場所のGoogleマップ（★4.9）で</span><span class="keep">ご覧いただけます。</span></p>
         </div>
 
         <ul class="cases-list reveal">
@@ -1174,7 +1188,7 @@ button { font-family: inherit; }
           <div class="price-row">
             <div>
               <div class="price-label">2回目以降（約35分）</div>
-              <div class="price-desc">状態の確認と全身の調整・セルフケアのアップデート</div>
+              <div class="price-desc"><span class="keep">状態の確認と全身の調整・</span><span class="keep">セルフケアの見直し</span></div>
             </div>
             <div class="price-val">6,500<small>円（税込）</small></div>
           </div>
@@ -1256,7 +1270,7 @@ button { font-family: inherit; }
       <div class="wrap">
         <div class="ch-head reveal">
           <h2 id="ch08-title" class="sec-h2 serif">身体のことを、くわしく知る。</h2>
-          <p class="sec-lead">自分の症状やクセに合わせて選べる専門コラムを35本公開しています。</p>
+          <p class="sec-lead"><span class="keep">自分の症状やクセに合わせて選べる</span><span class="keep">専門コラムを35本公開しています。</span></p>
         </div>
 
         <div class="rail-wrap reveal">
@@ -1286,7 +1300,7 @@ button { font-family: inherit; }
                 <div class="col-card__img"><img src="https://rootonchiro.com/assets/images/v2/art/sofa-chain-800.jpg?v=282" alt="ソファー姿勢と骨盤のゆがみ" loading="lazy"></div>
                 <div class="col-card__body">
                   <span class="col-card__tag">筋膜のつながり</span>
-                  <h3 class="col-card__h">骨盤のゆがみは、ソファーから始まる？</h3>
+                  <h3 class="col-card__h">骨盤のゆがみは、<span class="keep">ソファーから始まる？</span></h3>
                   <span class="col-card__cta">この記事を読む ↗</span>
                 </div>
               </a>
@@ -1355,7 +1369,7 @@ button { font-family: inherit; }
           <div class="info-box">
             <dl class="info-dl">
               <div><dt>施術場所</dt><dd><a href="https://www.ac-chiro.com/" target="_blank" rel="noopener noreferrer">ACカイロプラクティック中目黒 ↗</a></dd></div>
-              <div><dt>住所</dt><dd>〒153-0042<br>東京都目黒区青葉台1-23-4 グランベル青葉台ビル5F</dd></div>
+              <div><dt>住所</dt><dd>〒153-0042<br><span class="keep">東京都目黒区青葉台1-23-4</span> <span class="keep">グランベル青葉台ビル5F</span></dd></div>
               <div><dt>最寄り駅</dt><dd>中目黒駅（東横線・日比谷線）正面改札から<span class="keep">徒歩5分</span></dd></div>
               <div><dt>営業時間</dt><dd>水〜金 11:00〜22:00（最終受付 20:45）<br>土・日 9:00〜19:00（最終受付 18:00）<br>月・火休み／完全予約制</dd></div>
               <div><dt>お支払い</dt><dd>現金・クレジットカード・交通系IC・iD・QUICPay</dd></div>
@@ -1374,11 +1388,11 @@ button { font-family: inherit; }
         </div>
 
         <div class="reserve-panel reveal">
-          <h3 class="serif">心と体の、緊張の糸をゆるめる。</h3>
-          <p>Web予約は24時間・所要約1分。コメント欄に「ルートンのHPを見た」とひと言お願いします。</p>
+          <h3 class="serif"><span class="keep">心と体の、</span><span class="keep">緊張の糸をゆるめる。</span></h3>
+          <p><span class="keep">Web予約は24時間・所要約1分。</span><span class="keep">コメント欄に「ルートンのHPを見た」と</span><span class="keep">ひと言お願いします。</span></p>
           <div class="reserve-btns">
             <button type="button" class="btn-gold" onclick="openReserveModal()">空き状況を見る・Web予約</button>
-            <a class="btn-tel" href="tel:03-3716-3222">お電話：03-3716-3222（水〜日 11〜21時）</a>
+            <a class="btn-tel" href="tel:03-3716-3222">お電話：03-3716-3222（水〜日）</a>
           </div>
         </div>
       </div>
@@ -1388,8 +1402,8 @@ button { font-family: inherit; }
     <footer class="rt-footer">
       <div class="footer-grid">
         <div class="footer-brand">
-          <img src="assets/logo_rooton_hd.png" alt="Rooton Chiropractic" width="56" height="56">
-          <p class="footer-desc">身体の声を聴き 心を満たす<br>人生を豊かにする、本物のカイロプラクティック</p>
+          <img src="assets/logo_rooton_hd.png" alt="Rooton Chiropractic" width="68" height="68">
+          <p class="footer-desc">身体の声を聴き 心を満たす<br>人生を豊かにする、<span class="keep">本物のカイロプラクティック</span></p>
         </div>
         <div class="footer-col">
           <h3>ご案内・予約</h3>
