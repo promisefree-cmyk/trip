@@ -501,88 +501,99 @@ button { font-family: inherit; }
 .step-p { margin-top: 10px; font-size: 15.5px; color: var(--muted); line-height: 1.72; }
 
 .manual-builder {
-  margin-top: 44px; background: var(--surface);
-  border: 1.5px solid rgba(197, 160, 89, 0.45);
-  border-radius: 28px; padding: 38px 36px;
-  box-shadow: 0 22px 54px rgba(24, 34, 29, 0.05);
+  margin-top: 36px; background: var(--surface);
+  border: 1.5px solid rgba(197, 160, 89, 0.48);
+  border-radius: 24px; padding: 24px 28px;
+  box-shadow: 0 18px 44px rgba(24, 34, 29, 0.05);
 }
-.mb-head { text-align: center; max-width: 720px; margin: 0 auto 28px; }
-.mb-badge {
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 6px 14px; border-radius: 999px;
-  background: var(--linen-soft); border: 1px solid rgba(197, 160, 89, 0.45);
-  font-size: 12px; font-weight: 700; color: var(--gold-deep); letter-spacing: 0.1em; text-transform: uppercase;
+.mb-trigger {
+  width: 100%; background: transparent; border: none; padding: 0; text-align: left; cursor: pointer;
+  display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
 }
-.mb-title { margin-top: 14px; font-size: clamp(26px, 3.2vw, 36px); font-weight: 600; color: var(--forest); line-height: 1.25; }
-.mb-lead { margin-top: 10px; font-size: 15.5px; color: var(--muted); line-height: 1.72; }
-.mb-step-lbl {
-  font-size: 13px; font-weight: 700; color: var(--gold-deep); letter-spacing: 0.08em; text-transform: uppercase;
-  margin-bottom: 12px;
+.mb-trigger-copy { flex: 1 1 280px; }
+.mb-kicker-top {
+  display: inline-block; font-size: 12px; font-weight: 700; color: var(--gold-deep);
+  letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 4px;
 }
-.mb-spots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; list-style: none; }
-.mb-spot-btn {
-  width: 100%; text-align: left; cursor: pointer; min-height: 76px;
-  background: var(--linen); border: 1.5px solid var(--hairline);
-  border-radius: 18px; padding: 16px 18px;
-  transition: all 0.24s var(--ease-apple);
+.mb-title { font-size: clamp(24px, 3vw, 32px); font-weight: 600; color: var(--forest); line-height: 1.25; }
+.mb-lead { margin-top: 5px; font-size: 14.5px; color: var(--muted); line-height: 1.55; }
+.mb-toggle-pill {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 10px 22px; border-radius: 999px;
+  background: var(--forest); color: #FAF8F4; font-size: 14.5px; font-weight: 700;
+  white-space: nowrap; flex-shrink: 0;
+  box-shadow: 0 10px 24px rgba(27, 59, 43, 0.18);
+  transition: background 0.2s ease, transform 0.2s var(--ease-apple);
 }
-.mb-spot-btn:hover { border-color: var(--gold); transform: translateY(-2px); }
-.mb-spot-btn[aria-pressed="true"] {
-  background: var(--forest); border-color: var(--forest); color: #FAF8F4;
-  box-shadow: 0 12px 28px rgba(27, 59, 43, 0.18);
+.mb-trigger:hover .mb-toggle-pill { background: var(--forest-deep); transform: translateY(-1px); }
+.mb-body {
+  margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--hairline);
 }
-.mb-spot-name { display: block; font-size: 15.5px; font-weight: 700; color: var(--forest); }
-.mb-spot-sub { display: block; margin-top: 4px; font-size: 13px; color: var(--muted); line-height: 1.4; }
-.mb-spot-btn[aria-pressed="true"] .mb-spot-name { color: #FAF8F4; }
-.mb-spot-btn[aria-pressed="true"] .mb-spot-sub { color: rgba(250, 248, 244, 0.80); }
+.mb-body[hidden] { display: none; }
 
-.mb-scenes-wrap { margin-top: 22px; }
-.mb-scenes { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; }
-.mb-scene-btn {
+.mb-controls { display: flex; flex-direction: column; gap: 10px; }
+.mb-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.mb-row-lbl {
+  font-size: 12px; font-weight: 700; color: var(--gold-deep); text-transform: uppercase;
+  letter-spacing: 0.06em; min-width: 64px; flex-shrink: 0;
+}
+.mb-spots, .mb-scenes { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; flex: 1; }
+.mb-spot-btn {
   min-height: 44px; padding: 8px 18px; border-radius: 999px; cursor: pointer;
-  background: var(--linen); border: 1px solid var(--hairline);
+  background: var(--linen); border: 1.5px solid var(--hairline);
   font-size: 14px; font-weight: 700; color: var(--forest);
   transition: all 0.2s var(--ease-apple);
 }
+.mb-spot-btn:hover { border-color: var(--gold); }
+.mb-spot-btn[aria-pressed="true"] {
+  background: var(--forest); border-color: var(--forest); color: #FAF8F4;
+  box-shadow: 0 8px 20px rgba(27, 59, 43, 0.16);
+}
+.mb-scene-btn {
+  min-height: 40px; padding: 6px 14px; border-radius: 999px; cursor: pointer;
+  background: var(--linen); border: 1px solid var(--hairline);
+  font-size: 13.5px; font-weight: 600; color: var(--muted);
+  transition: all 0.2s var(--ease-apple);
+}
 .mb-scene-btn[aria-pressed="true"] {
-  background: rgba(197, 160, 89, 0.22); border-color: var(--gold-deep); color: var(--forest-deep);
+  background: rgba(197, 160, 89, 0.22); border-color: var(--gold-deep); color: var(--forest-deep); font-weight: 700;
 }
-.mb-result { margin-top: 26px; padding-top: 26px; border-top: 1px solid var(--hairline); }
-.mb-compare { display: grid; grid-template-columns: 1fr 1.25fr; gap: 16px; align-items: stretch; }
-.mb-box-pain {
-  background: var(--linen-soft); border: 1px solid var(--hairline);
-  border-radius: 20px; padding: 22px 24px;
-}
-.mb-box-opp {
-  background: var(--forest); color: #FAF8F4;
-  border: 1px solid rgba(234, 209, 148, 0.40);
-  border-radius: 20px; padding: 22px 24px;
-}
-.mb-kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold-deep); }
-.mb-box-opp .mb-kicker { color: var(--gold-hi); }
-.mb-box-h { margin-top: 8px; font-size: 18px; font-weight: 700; color: var(--forest); line-height: 1.4; }
-.mb-box-opp .mb-box-h { color: #FAF8F4; }
-.mb-box-p { margin-top: 8px; font-size: 14.5px; color: var(--muted); line-height: 1.68; }
-.mb-box-opp .mb-box-p { color: rgba(250, 248, 244, 0.86); }
-.mb-hook {
-  margin-top: 18px; padding: 16px 20px; border-radius: 16px;
-  background: rgba(197, 160, 89, 0.11); border-left: 3px solid var(--gold-deep);
-  font-size: 15px; color: var(--ink); line-height: 1.7;
-}
-.mb-hook strong { color: var(--forest); }
-.mb-memo-card {
-  margin-top: 18px; background: var(--linen); border: 1px solid rgba(197, 160, 89, 0.45);
+
+.mb-result {
+  margin-top: 16px; background: var(--forest); color: #FAF8F4;
   border-radius: 20px; padding: 20px 22px;
+  border: 1px solid rgba(234, 209, 148, 0.35);
 }
-.mb-memo-lbl { font-size: 13px; font-weight: 700; color: var(--gold-deep); margin-bottom: 8px; }
+.mb-res-top {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  font-size: 12px; font-weight: 700; color: var(--gold-hi); text-transform: uppercase; letter-spacing: 0.05em;
+}
+.mb-res-tag {
+  background: rgba(250, 248, 244, 0.12); padding: 3px 10px; border-radius: 999px;
+  color: #FAF8F4; text-transform: none; letter-spacing: 0;
+}
+.mb-res-h { margin-top: 8px; font-size: clamp(17.5px, 2vw, 20px); font-weight: 700; color: #FAF8F4; line-height: 1.38; }
+.mb-res-p { margin-top: 6px; font-size: 14px; color: rgba(250, 248, 244, 0.86); line-height: 1.65; }
+
+.mb-memo-bar {
+  margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(250, 248, 244, 0.14);
+  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px;
+}
 .mb-memo-txt {
-  background: var(--surface); border: 1px solid var(--hairline); border-radius: 12px;
-  padding: 13px 16px; font-size: 14.5px; font-weight: 600; color: var(--ink); line-height: 1.62;
+  background: rgba(12, 20, 17, 0.34); border: 1px solid rgba(234, 209, 148, 0.28);
+  border-radius: 12px; padding: 10px 14px;
+  font-size: 13px; color: rgba(250, 248, 244, 0.92); line-height: 1.55;
 }
-.mb-actions { margin-top: 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.mb-actions { display: flex; align-items: center; gap: 10px; }
+.mb-actions .btn-gold { flex: 1; min-height: 48px; padding: 10px 20px; font-size: 14.5px; }
+.mb-copy-pill {
+  min-height: 48px; padding: 0 18px; border-radius: 999px; cursor: pointer;
+  background: rgba(250, 248, 244, 0.12); border: 1px solid rgba(234, 209, 148, 0.50);
+  color: #FAF8F4; font-size: 13.5px; font-weight: 700; white-space: nowrap;
+}
 .mb-foot {
-  margin-top: 18px; display: flex; align-items: center; justify-content: space-between;
-  gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--muted);
+  margin-top: 14px; display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; flex-wrap: wrap; font-size: 12.5px; color: var(--muted);
 }
 
 /* ─── CHAPTER 05: CONSULTATION CASES ─── */
@@ -798,8 +809,7 @@ button { font-family: inherit; }
 @media (max-width: 960px) {
   .rt-nav { display: none; }
   .rt-menu-btn { display: inline-flex; }
-  .pull-grid, .story-grid, .access-grid, .footer-grid, .expat-list, .mb-compare { grid-template-columns: 1fr; }
-  .mb-spots { grid-template-columns: repeat(2, 1fr); }
+  .pull-grid, .story-grid, .access-grid, .footer-grid, .expat-list { grid-template-columns: 1fr; }
   .key-facts, .cases-list, .tool-shortcuts, .steps-grid, .flow-strip { grid-template-columns: 1fr; }
   .profile-card { grid-template-columns: 1fr; text-align: left; }
   .profile-photo { width: 150px; }
@@ -831,12 +841,30 @@ button { font-family: inherit; }
   .rail-wrap--col .rail-nav-btn { top: 26%; }
   .rail-nav-btn--prev { left: 8px; }
   .rail-nav-btn--next { right: 8px; }
-  .manual-builder { padding: 28px 20px; }
-  .mb-head { text-align: left; }
-  .mb-spots { grid-template-columns: 1fr 1fr; gap: 10px; }
-  .mb-spot-btn { padding: 14px; }
-  .mb-spot-name { font-size: 14.5px; }
-  .mb-actions { flex-direction: column; align-items: stretch; }
+  .manual-builder { padding: 18px 16px; }
+  .mb-toggle-pill { width: 100%; }
+  .mb-trigger[aria-expanded="true"] { flex-wrap: nowrap; align-items: center; gap: 10px; }
+  .mb-trigger[aria-expanded="true"] .mb-lead { display: none; }
+  .mb-trigger[aria-expanded="true"] .mb-trigger-copy { flex: 1 1 0; min-width: 0; }
+  .mb-trigger[aria-expanded="true"] .mb-toggle-pill { width: auto; min-height: 38px; padding: 6px 12px; font-size: 12.5px; }
+  .mb-body { margin-top: 12px; padding-top: 12px; }
+  .mb-controls { gap: 8px; }
+  .mb-row { flex-direction: column; align-items: stretch; gap: 4px; }
+  .mb-row-lbl { font-size: 11px; }
+  .mb-spots { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .mb-scenes { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 6px; scrollbar-width: none; padding-bottom: 2px; }
+  .mb-scenes::-webkit-scrollbar { display: none; }
+  .mb-spot-btn { width: 100%; min-height: 38px; padding: 6px 8px; font-size: 12.5px; text-align: center; }
+  .mb-scene-btn { white-space: nowrap; flex-shrink: 0; min-height: 34px; padding: 5px 12px; font-size: 12px; }
+  .mb-result { padding: 14px; margin-top: 10px; }
+  .mb-res-h { font-size: 16px; margin-top: 6px; }
+  .mb-res-p { font-size: 13px; line-height: 1.5; }
+  .mb-memo-bar { margin-top: 10px; padding-top: 10px; grid-template-columns: 1fr; gap: 8px; }
+  .mb-memo-txt { padding: 8px 10px; font-size: 12px; line-height: 1.45; }
+  .mb-actions { flex-wrap: nowrap; }
+  .mb-actions .btn-gold { min-height: 44px; padding: 8px 12px; font-size: 13.5px; }
+  .mb-copy-pill { min-height: 44px; padding: 0 14px; font-size: 13px; }
+  .mb-foot { margin-top: 10px; font-size: 11.5px; }
   .conclusion-bar { padding: 24px 22px; }
   .versus-grid { grid-template-columns: 1fr; }
   .profile-card { padding: 26px 22px; }
@@ -894,7 +922,7 @@ button { font-family: inherit; }
       <li><a href="#access">Access</a></li>
     </ul>
     <div class="rt-header-actions">
-      <a class="rt-lang" href="hp-full-demo.html?v=6" lang="ja" title="Switch to Japanese demo">日本語</a>
+      <a class="rt-lang" href="hp-full-demo.html?v=7" lang="ja" title="Switch to Japanese demo">日本語</a>
       <button type="button" class="rt-hdr-cta" onclick="openReserveModal()">Book</button>
       <button type="button" class="rt-menu-btn" aria-label="Open menu" onclick="toggleDrawer(true)">
         <span></span><span></span><span></span>
@@ -1202,83 +1230,56 @@ button { font-family: inherit; }
         </ol>
 
         <div id="manual-builder" class="manual-builder reveal" aria-labelledby="mb-title">
-          <div class="mb-head">
-            <span class="mb-badge">10 Seconds · No Sign-Up</span>
-            <h3 id="mb-title" class="mb-title serif">Preview Your Own “Body Manual”</h3>
-            <p class="mb-lead">Tap where you feel stiffness to discover the surprising opposite-side fascial link—and auto-create a booking note you can paste in one tap.</p>
-          </div>
+          <button id="mb-trigger" type="button" class="mb-trigger" aria-expanded="false" aria-controls="mb-body" onclick="toggleManualBuilder()">
+            <div class="mb-trigger-copy">
+              <span class="mb-kicker-top">Preview Your Own Body Manual</span>
+              <h3 id="mb-title" class="mb-title serif">Rooton 10-Second Check</h3>
+              <p class="mb-lead">Tap what fits to quickly check the opposite-side root cause</p>
+            </div>
+            <span id="mb-toggle-pill" class="mb-toggle-pill">Open 10-Sec Check ＋</span>
+          </button>
 
-          <div>
-            <div class="mb-step-lbl">Step 1 · Tap where it feels tight or heavy</div>
-            <ul class="mb-spots" role="group" aria-label="Primary discomfort area">
-              <li>
-                <button type="button" class="mb-spot-btn" data-spot="0" aria-pressed="true" onclick="selectManualSpot(0)">
-                  <span class="mb-spot-name">Lower Back &amp; Pelvis</span>
-                  <span class="mb-spot-sub">Heavy sitting or standing</span>
-                </button>
-              </li>
-              <li>
-                <button type="button" class="mb-spot-btn" data-spot="1" aria-pressed="false" onclick="selectManualSpot(1)">
-                  <span class="mb-spot-name">Neck, Shoulders &amp; Head</span>
-                  <span class="mb-spot-sub">Heavy by late afternoon</span>
-                </button>
-              </li>
-              <li>
-                <button type="button" class="mb-spot-btn" data-spot="2" aria-pressed="false" onclick="selectManualSpot(2)">
-                  <span class="mb-spot-name">Upper Back &amp; Breath</span>
-                  <span class="mb-spot-sub">Tight when sitting tall</span>
-                </button>
-              </li>
-              <li>
-                <button type="button" class="mb-spot-btn" data-spot="3" aria-pressed="false" onclick="selectManualSpot(3)">
-                  <span class="mb-spot-name">Hips, Legs &amp; Walking</span>
-                  <span class="mb-spot-sub">Pinch or travel fatigue</span>
-                </button>
-              </li>
-            </ul>
-          </div>
-
-          <div class="mb-scenes-wrap">
-            <div class="mb-step-lbl">Step 2 · When do you notice it most?</div>
-            <ul class="mb-scenes" role="group" aria-label="Typical moment">
-              <li><button type="button" class="mb-scene-btn" data-scene="0" aria-pressed="true" onclick="selectManualScene(0)">Desk &amp; laptop</button></li>
-              <li><button type="button" class="mb-scene-btn" data-scene="1" aria-pressed="false" onclick="selectManualScene(1)">Morning &amp; standing up</button></li>
-              <li><button type="button" class="mb-scene-btn" data-scene="2" aria-pressed="false" onclick="selectManualScene(2)">Long flight or sitting</button></li>
-              <li><button type="button" class="mb-scene-btn" data-scene="3" aria-pressed="false" onclick="selectManualScene(3)">Returns after massage</button></li>
-            </ul>
-          </div>
-
-          <div class="mb-result" aria-live="polite">
-            <div class="mb-compare">
-              <div class="mb-box-pain">
-                <div class="mb-kicker">Where you feel it</div>
-                <div id="mb-pain-title" class="mb-box-h">Lower Back &amp; Pelvis</div>
-                <p id="mb-pain-scene" class="mb-box-p">Most noticeable: Desk &amp; laptop</p>
+          <div id="mb-body" class="mb-body" hidden>
+            <div class="mb-controls">
+              <div class="mb-row">
+                <span class="mb-row-lbl">Area</span>
+                <ul class="mb-spots" role="group" aria-label="Primary discomfort area">
+                  <li><button type="button" class="mb-spot-btn" data-spot="0" aria-pressed="true" onclick="selectManualSpot(0)">Lower Back</button></li>
+                  <li><button type="button" class="mb-spot-btn" data-spot="1" aria-pressed="false" onclick="selectManualSpot(1)">Neck &amp; Shoulders</button></li>
+                  <li><button type="button" class="mb-spot-btn" data-spot="2" aria-pressed="false" onclick="selectManualSpot(2)">Upper Back</button></li>
+                  <li><button type="button" class="mb-spot-btn" data-spot="3" aria-pressed="false" onclick="selectManualSpot(3)">Hips &amp; Legs</button></li>
+                </ul>
               </div>
-              <div class="mb-box-opp">
-                <div class="mb-kicker">Surprising Opposite-Side Link</div>
-                <div id="mb-opp-title" class="mb-box-h">Opposite Side: Front of Hips &amp; Deep Abdomen</div>
-                <p id="mb-opp-body" class="mb-box-p">Long hours in a chair tighten the front hip flexors and deep abdomen, steadily pulling your lower back forward—one common reason back-only massage wears off in days.</p>
+              <div class="mb-row">
+                <span class="mb-row-lbl">Moment</span>
+                <ul class="mb-scenes" role="group" aria-label="Typical moment">
+                  <li><button type="button" class="mb-scene-btn" data-scene="0" aria-pressed="true" onclick="selectManualScene(0)">Desk &amp; laptop</button></li>
+                  <li><button type="button" class="mb-scene-btn" data-scene="1" aria-pressed="false" onclick="selectManualScene(1)">Morning / standing</button></li>
+                  <li><button type="button" class="mb-scene-btn" data-scene="2" aria-pressed="false" onclick="selectManualScene(2)">Long flight / sitting</button></li>
+                  <li><button type="button" class="mb-scene-btn" data-scene="3" aria-pressed="false" onclick="selectManualScene(3)">Returns after massage</button></li>
+                </ul>
               </div>
             </div>
 
-            <div class="mb-hook">
-              <strong>“Wait—why would the opposite side pull on where it hurts?”</strong><br>
-              At your first session, we check your real motion with 3D iPad visuals and build your full personal Body Manual together.
-            </div>
+            <div class="mb-result" aria-live="polite">
+              <div class="mb-res-top">
+                <span id="mb-pain-tag" class="mb-res-tag">Selected: Lower Back (Desk &amp; laptop)</span>
+                <span>→ Opposite-Side Link</span>
+              </div>
+              <div id="mb-opp-title" class="mb-res-h">Possible Root Side: Front of Hips &amp; Deep Abdomen</div>
+              <p id="mb-opp-body" class="mb-res-p">Long sitting tightens the front hip flexors and deep abdomen, steadily pulling your lower back forward. We verify the full link in person with 3D iPad visuals.</p>
 
-            <div class="mb-memo-card">
-              <div class="mb-memo-lbl">Ready-to-paste booking comment note (auto-generated)</div>
-              <div id="manual-memo-txt" class="mb-memo-txt">Saw the Rooton website. | Focus: Lower Back &amp; Pelvis (Desk &amp; laptop) / Curious about the front-hip &amp; abdomen connection</div>
-              <div class="mb-actions">
-                <button type="button" class="btn-primary" onclick="copyManualMemo(true)">Copy Note &amp; Open Booking →</button>
-                <button id="mb-copy-only" type="button" class="btn-secondary" onclick="copyManualMemo(false)">Copy Note Only</button>
+              <div class="mb-memo-bar">
+                <div id="manual-memo-txt" class="mb-memo-txt">Saw the Rooton website. | Focus: Lower Back (Desk &amp; laptop) / Curious about the front-hip &amp; abdomen connection</div>
+                <div class="mb-actions">
+                  <button type="button" class="btn-gold" onclick="copyManualMemo(true)">Copy Note &amp; Book →</button>
+                  <button id="mb-copy-only" type="button" class="mb-copy-pill" onclick="copyManualMemo(false)">Copy</button>
+                </div>
               </div>
             </div>
 
             <div class="mb-foot">
               <span>* Non-medical session preview—your real assessment happens together in person.</span>
-              <a class="text-link" href="https://rootonchiro.com/method-en/" target="_blank" rel="noopener noreferrer">More about the method ↗</a>
             </div>
           </div>
         </div>
@@ -1773,44 +1774,49 @@ function setPullMode(pulled) { isPulledMode = pulled; renderPull(); }
 
 const MANUAL_SPOTS = [
   {
-    label: 'Lower Back & Pelvis',
-    painTitle: 'Lower Back & Pelvis',
-    oppTitle: 'Opposite Side: Front of Hips & Deep Abdomen',
-    oppBody: 'Long hours in a chair tighten the front hip flexors and deep abdomen, steadily pulling your lower back forward—one common reason back-only massage wears off in days.',
+    label: 'Lower Back',
+    oppTitle: 'Possible Root Side: Front of Hips & Deep Abdomen',
+    oppBody: 'Long sitting tightens the front hip flexors and deep abdomen, steadily pulling your lower back forward. We verify the full link in person with 3D iPad visuals.',
     oppShort: 'front-hip & abdomen connection',
   },
   {
-    label: 'Neck, Shoulders & Head',
-    painTitle: 'Back of Neck, Shoulders & Heavy Head',
-    oppTitle: 'Opposite Side: Chest & Front of Arms',
-    oppBody: 'Screen posture tightens the chest and forearm fascial line, drawing your head forward so the back of your neck has to brake all day.',
+    label: 'Neck & Shoulders',
+    oppTitle: 'Possible Root Side: Chest & Front of Arms',
+    oppBody: 'Screen posture tightens the chest and forearm fascial line, drawing your head forward so the back of your neck brakes all day. We verify the full link with 3D iPad visuals.',
     oppShort: 'chest & front-arm connection',
   },
   {
-    label: 'Upper Back & Breath',
-    painTitle: 'Upper Back Tension & Shallow Breathing',
-    oppTitle: 'Opposite Side: Solar Plexus & Front Ribcage',
-    oppBody: 'When the front ribcage stiffens, trying to sit tall forces your upper back to over-arch and keeps breathing shallow.',
+    label: 'Upper Back',
+    oppTitle: 'Possible Root Side: Solar Plexus & Front Ribcage',
+    oppBody: 'When the front ribcage stiffens, trying to sit tall forces your upper back to over-arch and keeps breathing shallow. We check the full link in person.',
     oppShort: 'front-ribcage & breathing connection',
   },
   {
-    label: 'Hips, Legs & Walking',
-    painTitle: 'Hip Pinch, Leg Fatigue & Uneven Gait',
-    oppTitle: 'Opposite Side: Ankles, Calves & Side Hips',
-    oppBody: 'Stiffness down in the ankles and calves can tilt the pelvis, sending hidden strain up into the hips or opposite side of your back.',
+    label: 'Hips & Legs',
+    oppTitle: 'Possible Root Side: Ankles, Calves & Side Hips',
+    oppBody: 'Stiffness in the ankles and calves can tilt the pelvis, sending hidden strain into the hips or opposite side of your back. We verify the full link in person.',
     oppShort: 'ankle-to-pelvis fascial chain',
   },
 ];
 const MANUAL_SCENES = [
   'Desk & laptop',
-  'Morning & standing up',
-  'Long flight or sitting',
+  'Morning / standing',
+  'Long flight / sitting',
   'Returns after massage',
 ];
 let curSpot = 0;
 let curScene = 0;
 let activeReserveMemo = 'Saw the Rooton website.';
 
+function toggleManualBuilder() {
+  const body = document.getElementById('mb-body');
+  const trig = document.getElementById('mb-trigger');
+  const pill = document.getElementById('mb-toggle-pill');
+  const open = body.hidden;
+  body.hidden = !open;
+  trig.setAttribute('aria-expanded', String(open));
+  pill.textContent = open ? 'Close ×' : 'Open 10-Sec Check ＋';
+}
 function buildManualMemoText() {
   const s = MANUAL_SPOTS[curSpot];
   const sc = MANUAL_SCENES[curScene];
@@ -1819,8 +1825,7 @@ function buildManualMemoText() {
 function renderManualBuilder() {
   const s = MANUAL_SPOTS[curSpot];
   const sc = MANUAL_SCENES[curScene];
-  document.getElementById('mb-pain-title').textContent = s.painTitle;
-  document.getElementById('mb-pain-scene').textContent = `Most noticeable: ${sc}`;
+  document.getElementById('mb-pain-tag').textContent = `Selected: ${s.label} (${sc})`;
   document.getElementById('mb-opp-title').textContent = s.oppTitle;
   document.getElementById('mb-opp-body').textContent = s.oppBody;
   document.getElementById('manual-memo-txt').textContent = buildManualMemoText();
@@ -1848,8 +1853,8 @@ function copyManualMemo(andOpenBooking) {
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(activeReserveMemo).catch(() => {});
   const b = document.getElementById('mb-copy-only');
   if (b && !andOpenBooking) {
-    b.textContent = '✓ Copied';
-    setTimeout(() => { b.textContent = 'Copy Note Only'; }, 2200);
+    b.textContent = '✓ Done';
+    setTimeout(() => { b.textContent = 'Copy'; }, 2000);
   }
   if (andOpenBooking) {
     openReserveModal();
