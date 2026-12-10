@@ -440,7 +440,7 @@ button { font-family: inherit; }
 }
 
 .tool-shortcuts {
-  margin-top: 32px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
+  margin: 32px auto 0; max-width: 680px; display: grid; grid-template-columns: 1fr; gap: 16px;
 }
 .tool-card {
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
@@ -871,20 +871,20 @@ button { font-family: inherit; }
   .rt-footer { padding: 56px 20px 104px; }
 
   .mobile-dock {
-    position: fixed; left: 14px; right: 14px; bottom: max(12px, env(safe-area-inset-bottom));
-    z-index: 75; display: flex; gap: 10px; padding: 8px; border-radius: 999px;
-    background: rgba(250, 248, 244, 0.94); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(27, 59, 43, 0.14); box-shadow: 0 12px 32px rgba(24, 34, 29, 0.16);
-    opacity: 0; transform: translate3d(0, 20px, 0); pointer-events: none;
+    position: fixed; left: 50%; bottom: max(14px, env(safe-area-inset-bottom));
+    width: min(calc(100% - 32px), 330px);
+    z-index: 75; display: flex; padding: 5px; border-radius: 999px;
+    background: rgba(250, 248, 244, 0.90); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(27, 59, 43, 0.14); box-shadow: 0 12px 32px rgba(24, 34, 29, 0.20);
+    opacity: 0; transform: translate3d(-50%, 20px, 0); pointer-events: none;
     transition: opacity 0.35s var(--ease-apple), transform 0.35s var(--ease-apple);
   }
-  .mobile-dock.is-visible { opacity: 1; transform: translate3d(0, 0, 0); pointer-events: auto; }
-  .mobile-dock button, .mobile-dock a {
-    flex: 1; min-height: 46px; display: inline-flex; align-items: center; justify-content: center;
-    border-radius: 999px; text-decoration: none; font-size: 14px; font-weight: 700; cursor: pointer;
+  .mobile-dock.is-visible { opacity: 1; transform: translate3d(-50%, 0, 0); pointer-events: auto; }
+  .mobile-dock button {
+    flex: 1; min-height: 48px; display: inline-flex; align-items: center; justify-content: center;
+    border-radius: 999px; font-size: 14.5px; font-weight: 700; cursor: pointer;
   }
   .dock-book { background: var(--forest); color: #FAF8F4; border: none; }
-  .dock-atlas { background: #FFFFFF; color: var(--forest); border: 1px solid var(--gold); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -914,7 +914,7 @@ button { font-family: inherit; }
       <li><a href="#access">アクセス</a></li>
     </ul>
     <div class="rt-header-actions">
-      <a class="rt-lang" href="hp-full-demo-en.html?v=3" title="Switch to English demo">EN</a>
+      <a class="rt-lang" href="hp-full-demo-en.html?v=4" title="Switch to English demo">EN</a>
       <button type="button" class="rt-hdr-cta" onclick="openReserveModal()">予約</button>
       <button type="button" class="rt-menu-btn" aria-label="メニューを開く" onclick="toggleDrawer(true)">
         <span></span><span></span><span></span>
@@ -942,7 +942,6 @@ button { font-family: inherit; }
       <li><a href="#access" onclick="toggleDrawer(false)">アクセス・ご予約<span>↓</span></a></li>
     </ul>
     <button type="button" class="btn-primary" onclick="toggleDrawer(false);openReserveModal()">空き状況を見る・Web予約</button>
-    <a class="btn-secondary" href="https://rootonchiro.com/3d-anatomy/" target="_blank" rel="noopener noreferrer">無料3D筋膜図鑑を見る</a>
   </div>
 </div>
 
@@ -985,8 +984,7 @@ button { font-family: inherit; }
       <p class="hero-sub reveal" style="--delay:120ms"><span class="keep">画像に写らない筋膜のねじれを探し、</span><span class="keep">神経・筋肉・骨格から</span><span class="keep">穏やかに整えます。</span></p>
 
       <div id="primary-cta-band" class="hero-actions reveal" style="--delay:180ms">
-        <button type="button" class="btn-primary" onclick="openReserveModal()">空き状況を見る・Web予約</button>
-        <a class="btn-secondary" href="https://rootonchiro.com/3d-anatomy/" target="_blank" rel="noopener noreferrer">無料3D筋膜図鑑を見る</a>
+        <button type="button" class="btn-primary" onclick="openReserveModal()">空き状況を見る・Web予約 →</button>
       </div>
 
       <div class="key-facts">
@@ -1118,13 +1116,6 @@ button { font-family: inherit; }
             <div>
               <div class="tool-card__h">お悩み・症状を一覧から探す</div>
               <div class="tool-card__p">30秒セルフチェック・受診目安・こどもケア</div>
-            </div>
-            <span class="tool-card__arrow">↗</span>
-          </a>
-          <a class="tool-card" href="https://rootonchiro.com/3d-anatomy/" target="_blank" rel="noopener noreferrer">
-            <div>
-              <div class="tool-card__h">動く無料3D筋膜図鑑</div>
-              <div class="tool-card__p">動きに合わせた体の伸びと力みを3Dで確認</div>
             </div>
             <span class="tool-card__arrow">↗</span>
           </a>
@@ -1642,10 +1633,9 @@ button { font-family: inherit; }
   </div>
 </main>
 
-<!-- Floating Mobile Quick Dock (appears ONLY after scrolling past primary CTA) -->
-<nav id="mobile-dock" class="mobile-dock" aria-label="クイックアクション">
-  <button type="button" class="dock-book" onclick="openReserveModal()">空き状況・予約</button>
-  <a class="dock-atlas" href="https://rootonchiro.com/3d-anatomy/" target="_blank" rel="noopener noreferrer">無料3D図鑑</a>
+<!-- Floating Mobile Quick Dock (booking-focused single pill after scrolling past primary CTA) -->
+<nav id="mobile-dock" class="mobile-dock" aria-label="予約クイックアクション">
+  <button type="button" class="dock-book" onclick="openReserveModal()">空き状況を見る・Web予約 →</button>
 </nav>
 
 <!-- Reservation Sheet Modal -->
