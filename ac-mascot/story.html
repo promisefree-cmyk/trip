@@ -147,6 +147,47 @@
   .pick-row.active .pick-dot {
     box-shadow: 0 0 0 3px rgba(255,255,255,0.28);
   }
+  /* Anytime-Usable Evergreen Variations Grid (directly tappable real 30s videos!) */
+  .anytime-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    margin-bottom: 14px;
+  }
+  .anytime-btn {
+    min-width: 0;
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 9px;
+    border-radius: 11px;
+    border: 2px solid var(--border);
+    background: #F7FAFD;
+    color: var(--ink);
+    text-align: left;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.14s;
+  }
+  .anytime-btn:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .anytime-btn:hover { border-color: #9FB5CE; }
+  .anytime-btn.active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #FFFFFF;
+  }
+  .anytime-btn.active .pick-dot {
+    box-shadow: 0 0 0 3px rgba(255,255,255,0.28);
+  }
+  .anytime-title {
+    flex: 1;
+    min-width: 0;
+    font-size: 11.5px;
+    font-weight: 800;
+    line-height: 1.3;
+    white-space: normal;
+  }
   .pick-main {
     flex: 1;
     min-width: 0;
@@ -409,9 +450,9 @@
 <body>
 <header>
   <div class="wrap">
-    <div class="live-pill"><span class="live-dot"></span><span>自動取得：12/10(木) 16:10 時点 · 中目黒 雨予報</span></div>
+    <div class="live-pill"><span class="live-dot"></span><span>自動取得：12/10(木) 23:36 時点 · 夕方更新（翌日枠） · 中目黒 雨予報</span></div>
     <h1>ACカイロ 毎朝ストーリー更新室</h1>
-    <p class="lead">本日 12/10(木)の空き枠動画を、日本語・英語それぞれ4パターンでご用意しています（毎朝8:30・昼13:30・夕方17:00に自動更新）。</p>
+    <p class="lead">12/11(金)の空き枠動画を、今日ぴったりの4択＋いつでも使えるバリエーションで、日本語・英語どちらもご用意しています（毎朝8:30・昼13:30・夕方17:00に自動更新）。</p>
   </div>
 </header>
 
@@ -424,32 +465,32 @@
         <button id="lang-en" class="lang-btn" type="button" onclick="selectLang('en')">English</button>
       </div>
 
-      <div class="sec-k"><span id="step2-label">② 動画を選ぶ</span><span>4択 · 30秒</span></div>
+      <div class="sec-k"><span id="step2-label">② 今日の動画を選ぶ</span><span>4択 · 30秒</span></div>
       <div class="pick-list">
         
         <button id="slot-day" class="pick-row active" type="button" onclick="selectSlot('day')">
-          <span class="pick-dot" style="background:#D9383A;"></span>
+          <span class="pick-dot" style="background:#C89B3C;"></span>
           <span class="pick-main">
-            <span class="pick-title" id="title-day">残りわずか速報</span>
-            <span class="pick-sub" id="sub-day">12/10(木) 1日枠</span>
+            <span class="pick-title" id="title-day">ワンワンの日・犬の日</span>
+            <span class="pick-sub" id="sub-day">12/11(金) 1日枠</span>
           </span>
-          <span class="reason-tag" id="tag-day">残り2枠の速報</span>
+          <span class="reason-tag" id="tag-day">毎月11日ワンワンの日</span>
         </button>
         <button id="slot-p2" class="pick-row" type="button" onclick="selectSlot('p2')">
-          <span class="pick-dot" style="background:#2563EB;"></span>
+          <span class="pick-dot" style="background:#D9383A;"></span>
           <span class="pick-main">
-            <span class="pick-title" id="title-p2">雨の日・低気圧ケア</span>
-            <span class="pick-sub" id="sub-p2">12/10(木) 1日枠</span>
+            <span class="pick-title" id="title-p2">残りわずか速報</span>
+            <span class="pick-sub" id="sub-p2">12/11(金) 1日枠</span>
           </span>
-          <span class="reason-tag" id="tag-p2">中目黒が雨予報</span>
+          <span class="reason-tag" id="tag-p2">残り3枠の速報</span>
         </button>
         <button id="slot-p3" class="pick-row" type="button" onclick="selectSlot('p3')">
-          <span class="pick-dot" style="background:#0E8A6D;"></span>
+          <span class="pick-dot" style="background:#2563EB;"></span>
           <span class="pick-main">
-            <span class="pick-title" id="title-p3">冬（雪デザイン）</span>
-            <span class="pick-sub" id="sub-p3">12/10(木) 1日枠</span>
+            <span class="pick-title" id="title-p3">雨の日・低気圧ケア</span>
+            <span class="pick-sub" id="sub-p3">12/11(金) 1日枠</span>
           </span>
-          <span class="reason-tag" id="tag-p3">今の季節に最適</span>
+          <span class="reason-tag" id="tag-p3">中目黒が雨予報</span>
         </button>
         <button id="slot-3days" class="pick-row" type="button" onclick="selectSlot('3days')">
           <span class="pick-dot" style="background:#2A4668;"></span>
@@ -461,10 +502,35 @@
         </button>
       </div>
 
+      <div class="sec-k"><span id="step3-label">いつでも使えるバリエーション</span><span>そのまま保存OK</span></div>
+      <div class="anytime-grid">
+        
+        <button id="slot-ev1" class="anytime-btn" type="button" onclick="selectSlot('ev1')">
+          <span class="pick-dot" style="background:#0E8A6D;"></span>
+          <span class="anytime-title" id="title-ev1">冬（雪デザイン）</span>
+        </button>
+        <button id="slot-ev2" class="anytime-btn" type="button" onclick="selectSlot('ev2')">
+          <span class="pick-dot" style="background:#4F46E5;"></span>
+          <span class="anytime-title" id="title-ev2">ぐっすり睡眠ケア</span>
+        </button>
+        <button id="slot-ev3" class="anytime-btn" type="button" onclick="selectSlot('ev3')">
+          <span class="pick-dot" style="background:#D97742;"></span>
+          <span class="anytime-title" id="title-ev3">デスクワーク首肩ケア</span>
+        </button>
+        <button id="slot-ev4" class="anytime-btn" type="button" onclick="selectSlot('ev4')">
+          <span class="pick-dot" style="background:#0E8A6D;"></span>
+          <span class="anytime-title" id="title-ev4">カイロ＆姿勢リセット</span>
+        </button>
+        <button id="slot-ev5" class="anytime-btn" type="button" onclick="selectSlot('ev5')">
+          <span class="pick-dot" style="background:#C2415E;"></span>
+          <span class="anytime-title" id="title-ev5">週末ご褒美リフレッシュ</span>
+        </button>
+      </div>
+
       <div class="phone-frame">
         <video id="story-video" controls playsinline loop preload="metadata"
-               poster="ac_story_day_poster.jpg?v=202612101613"
-               src="ac_story_day_dandy.mp4?v=202612101613">
+               poster="ac_story_day_poster.jpg?v=202612102341"
+               src="ac_story_day_dandy.mp4?v=202612102341">
           お使いのブラウザでは動画を再生できません。
         </video>
       </div>
@@ -477,7 +543,7 @@
     </div>
 
     <div class="card">
-      <h2>本日 12/10(木) の空き枠</h2>
+      <h2>12/11(金) の空き枠</h2>
       <div class="slot-summary">
         <div class="slot-row">
           <span class="slot-k">庭野 祥 院長</span>
@@ -485,7 +551,7 @@
         </div>
         <div class="slot-row">
           <span class="slot-k">杉山 慶彦 先生</span>
-          <div class="slot-chips"><span class="web-chip first">16:15<span class="web-ftag">初診OK</span></span><span class="web-chip">17:00</span></div>
+          <div class="slot-chips"><span class="web-chip">15:30</span><span class="web-chip">18:30</span><span class="web-chip">20:45</span></div>
         </div>
       </div>
 
@@ -511,7 +577,7 @@
         <div class="steps-box">
           <strong>毎朝10秒・ストーリー投稿のしかた</strong>
           <ol>
-            <li>最初に「日本語」か「English」を選び、使いたい動画（4択）をタップします。</li>
+            <li>最初に「日本語」か「English」を選び、今日の動画または「いつでも使えるバリエーション」から使いたいものをタップします。</li>
             <li>緑ボタンで動画を写真アプリへ保存し、「公式予約フォームURLをコピー」を1タップします。</li>
             <li>インスタのストーリーズで動画を選び、下部枠に「リンク」スタンプを貼って投稿します。</li>
           </ol>
@@ -530,42 +596,42 @@
         <div class="ev-grid">
           
         <div class="ev-card">
-          <img src="ac_story_prev_ns_rainy.jpg?v=202612101613" alt="雨の日・低気圧ケア仕様見本" loading="lazy">
+          <img src="ac_story_prev_ns_rainy.jpg?v=202612102341" alt="雨の日・低気圧ケア仕様見本" loading="lazy">
           <div class="ev-name">雨の日・低気圧ケア</div>
           <div class="ev-per">雨天連動（黄色レイン帽）</div>
         </div>
         <div class="ev-card">
-          <img src="ac_story_prev_ns_sunny.jpg?v=202612101613" alt="ぽかぽか快晴ケア仕様見本" loading="lazy">
+          <img src="ac_story_prev_ns_sunny.jpg?v=202612102341" alt="ぽかぽか快晴ケア仕様見本" loading="lazy">
           <div class="ev-name">ぽかぽか快晴ケア</div>
           <div class="ev-per">快晴連動（サングラス）</div>
         </div>
         <div class="ev-card">
-          <img src="ac_story_prev_ns_urgent.jpg?v=202612101613" alt="残りわずか速報仕様見本" loading="lazy">
+          <img src="ac_story_prev_ns_urgent.jpg?v=202612102341" alt="残りわずか速報仕様見本" loading="lazy">
           <div class="ev-name">残りわずか速報</div>
           <div class="ev-per">空き3枠以下で緊急切替</div>
         </div>
         <div class="ev-card">
-          <img src="ac_story_prev_ns_wanwan.jpg?v=202612101613" alt="ワンワンの日・犬の日仕様見本" loading="lazy">
+          <img src="ac_story_prev_ns_wanwan.jpg?v=202612102341" alt="ワンワンの日・犬の日仕様見本" loading="lazy">
           <div class="ev-name">ワンワンの日・犬の日</div>
           <div class="ev-per">毎月11日・11/1（王冠）</div>
         </div>
         <div class="ev-card">
-          <img src="ac_story_prev_ns_posture.jpg?v=202612101613" alt="カイロ＆姿勢リセット仕様見本" loading="lazy">
+          <img src="ac_story_prev_ns_posture.jpg?v=202612102341" alt="カイロ＆姿勢リセット仕様見本" loading="lazy">
           <div class="ev-name">カイロ＆姿勢リセット</div>
           <div class="ev-per">9/18・11/4・週なかケア</div>
         </div>
         <div class="ev-card">
-          <img src="ac_story_prev_ns_sleep.jpg?v=202612101613" alt="ぐっすり睡眠ケア仕様見本" loading="lazy">
+          <img src="ac_story_prev_ns_sleep.jpg?v=202612102341" alt="ぐっすり睡眠ケア仕様見本" loading="lazy">
           <div class="ev-name">ぐっすり睡眠ケア</div>
           <div class="ev-per">睡眠の日・お疲れケア</div>
         </div>
         <div class="ev-card">
-          <img src="ac_story_prev_ns_desk.jpg?v=202612101613" alt="デスクワーク首肩ケア仕様見本" loading="lazy">
+          <img src="ac_story_prev_ns_desk.jpg?v=202612102341" alt="デスクワーク首肩ケア仕様見本" loading="lazy">
           <div class="ev-name">デスクワーク首肩ケア</div>
           <div class="ev-per">平日疲れ（蒸しタオル）</div>
         </div>
         <div class="ev-card">
-          <img src="ac_story_prev_ns_weekend.jpg?v=202612101613" alt="週末ご褒美ケア仕様見本" loading="lazy">
+          <img src="ac_story_prev_ns_weekend.jpg?v=202612102341" alt="週末ご褒美ケア仕様見本" loading="lazy">
           <div class="ev-name">週末ご褒美ケア</div>
           <div class="ev-per">土日向け（ベレー帽）</div>
         </div>
@@ -574,42 +640,42 @@
         <div class="ev-grid">
           
         <div class="ev-card">
-          <img src="ac_story_prev_christmas.jpg?v=202612101613" alt="クリスマス仕様見本" loading="lazy">
+          <img src="ac_story_prev_christmas.jpg?v=202612102341" alt="クリスマス仕様見本" loading="lazy">
           <div class="ev-name">クリスマス</div>
           <div class="ev-per">12/15〜12/25</div>
         </div>
         <div class="ev-card">
-          <img src="ac_story_prev_newyear.jpg?v=202612101613" alt="お正月（謹賀新年）仕様見本" loading="lazy">
+          <img src="ac_story_prev_newyear.jpg?v=202612102341" alt="お正月（謹賀新年）仕様見本" loading="lazy">
           <div class="ev-name">お正月（謹賀新年）</div>
           <div class="ev-per">1/1〜1/7</div>
         </div>
         <div class="ev-card">
-          <img src="ac_story_prev_setsubun.jpg?v=202612101613" alt="節分仕様見本" loading="lazy">
+          <img src="ac_story_prev_setsubun.jpg?v=202612102341" alt="節分仕様見本" loading="lazy">
           <div class="ev-name">節分</div>
           <div class="ev-per">2/1〜2/3</div>
         </div>
         <div class="ev-card">
-          <img src="ac_story_prev_sakura.jpg?v=202612101613" alt="目黒川 桜まつり仕様見本" loading="lazy">
+          <img src="ac_story_prev_sakura.jpg?v=202612102341" alt="目黒川 桜まつり仕様見本" loading="lazy">
           <div class="ev-name">目黒川 桜まつり</div>
           <div class="ev-per">3/15〜4/12</div>
         </div>
         <div class="ev-card">
-          <img src="ac_story_prev_kodomonohi.jpg?v=202612101613" alt="こどもの日（GW）仕様見本" loading="lazy">
+          <img src="ac_story_prev_kodomonohi.jpg?v=202612102341" alt="こどもの日（GW）仕様見本" loading="lazy">
           <div class="ev-name">こどもの日（GW）</div>
           <div class="ev-per">4/29〜5/5</div>
         </div>
         <div class="ev-card">
-          <img src="ac_story_prev_summer.jpg?v=202612101613" alt="海の日・夏休み仕様見本" loading="lazy">
+          <img src="ac_story_prev_summer.jpg?v=202612102341" alt="海の日・夏休み仕様見本" loading="lazy">
           <div class="ev-name">海の日・夏休み</div>
           <div class="ev-per">海の日週・お盆</div>
         </div>
         <div class="ev-card">
-          <img src="ac_story_prev_sports.jpg?v=202612101613" alt="スポーツ・体育の日仕様見本" loading="lazy">
+          <img src="ac_story_prev_sports.jpg?v=202612102341" alt="スポーツ・体育の日仕様見本" loading="lazy">
           <div class="ev-name">スポーツ・体育の日</div>
           <div class="ev-per">10月第2月曜の週</div>
         </div>
         <div class="ev-card">
-          <img src="ac_story_prev_halloween.jpg?v=202612101613" alt="ハロウィン仕様見本" loading="lazy">
+          <img src="ac_story_prev_halloween.jpg?v=202612102341" alt="ハロウィン仕様見本" loading="lazy">
           <div class="ev-name">ハロウィン</div>
           <div class="ev-per">10/18〜10/31</div>
         </div>
@@ -717,8 +783,9 @@
 
 <script>
 const RESERVE_URL = "https://www.ac-chiro.com/reserve";
-const VARS = {"ja_day": {"url": "ac_story_day_dandy.mp4?v=202612101613", "poster": "ac_story_day_poster.jpg?v=202612101613", "filename": "ac_story_12_10_day_ja.mp4", "title": "日本語・残りわずか速報"}, "en_day": {"url": "ac_story_day_en_dandy.mp4?v=202612101613", "poster": "ac_story_day_en_poster.jpg?v=202612101613", "filename": "ac_story_12_10_day_en.mp4", "title": "English · Few Slots Left"}, "ja_p2": {"url": "ac_story_p2_dandy.mp4?v=202612101613", "poster": "ac_story_p2_poster.jpg?v=202612101613", "filename": "ac_story_12_10_p2_ja.mp4", "title": "日本語・雨の日・低気圧ケア"}, "en_p2": {"url": "ac_story_p2_en_dandy.mp4?v=202612101613", "poster": "ac_story_p2_en_poster.jpg?v=202612101613", "filename": "ac_story_12_10_p2_en.mp4", "title": "English · Rainy Day Care"}, "ja_p3": {"url": "ac_story_p3_dandy.mp4?v=202612101613", "poster": "ac_story_p3_poster.jpg?v=202612101613", "filename": "ac_story_12_10_p3_ja.mp4", "title": "日本語・冬（雪デザイン）"}, "en_p3": {"url": "ac_story_p3_en_dandy.mp4?v=202612101613", "poster": "ac_story_p3_en_poster.jpg?v=202612101613", "filename": "ac_story_12_10_p3_en.mp4", "title": "English · Winter Snow"}, "ja_3days": {"url": "ac_story_3days_dandy.mp4?v=202612101613", "poster": "ac_story_3days_poster.jpg?v=202612101613", "filename": "ac_story_12_10_3days_ja.mp4", "title": "日本語・3日間まとめ"}, "en_3days": {"url": "ac_story_3days_en_dandy.mp4?v=202612101613", "poster": "ac_story_3days_en_poster.jpg?v=202612101613", "filename": "ac_story_12_10_3days_en.mp4", "title": "English · 3-Day Outlook"}};
-const SLOT_META = {"day": {"ja": {"title": "残りわずか速報", "sub": "12/10(木) 1日枠", "tag": "残り2枠の速報"}, "en": {"title": "Few Slots Left", "sub": "Dec 10 (Thu) · 1-Day", "tag": "Only 2 Left"}}, "p2": {"ja": {"title": "雨の日・低気圧ケア", "sub": "12/10(木) 1日枠", "tag": "中目黒が雨予報"}, "en": {"title": "Rainy Day Care", "sub": "Dec 10 (Thu) · 1-Day", "tag": "Rain Forecast"}}, "p3": {"ja": {"title": "冬（雪デザイン）", "sub": "12/10(木) 1日枠", "tag": "今の季節に最適"}, "en": {"title": "Winter Snow", "sub": "Dec 10 (Thu) · 1-Day", "tag": "Seasonal Pick"}}, "3days": {"ja": {"title": "3日間まとめ", "sub": "12/11(金)〜12/13(日)", "tag": "まとめて案内"}, "en": {"title": "3-Day Outlook", "sub": "Dec 11–13", "tag": "3-Day View"}}};
+const VARS = {"ja_day": {"url": "ac_story_day_dandy.mp4?v=202612102341", "poster": "ac_story_day_poster.jpg?v=202612102341", "filename": "ac_story_12_11_day_ja.mp4", "title": "日本語・ワンワンの日・犬の日"}, "en_day": {"url": "ac_story_day_en_dandy.mp4?v=202612102341", "poster": "ac_story_day_en_poster.jpg?v=202612102341", "filename": "ac_story_12_11_day_en.mp4", "title": "English · Eishiro Day"}, "ja_p2": {"url": "ac_story_p2_dandy.mp4?v=202612102341", "poster": "ac_story_p2_poster.jpg?v=202612102341", "filename": "ac_story_12_11_p2_ja.mp4", "title": "日本語・残りわずか速報"}, "en_p2": {"url": "ac_story_p2_en_dandy.mp4?v=202612102341", "poster": "ac_story_p2_en_poster.jpg?v=202612102341", "filename": "ac_story_12_11_p2_en.mp4", "title": "English · Few Slots Left"}, "ja_p3": {"url": "ac_story_p3_dandy.mp4?v=202612102341", "poster": "ac_story_p3_poster.jpg?v=202612102341", "filename": "ac_story_12_11_p3_ja.mp4", "title": "日本語・雨の日・低気圧ケア"}, "en_p3": {"url": "ac_story_p3_en_dandy.mp4?v=202612102341", "poster": "ac_story_p3_en_poster.jpg?v=202612102341", "filename": "ac_story_12_11_p3_en.mp4", "title": "English · Rainy Day Care"}, "ja_3days": {"url": "ac_story_3days_dandy.mp4?v=202612102341", "poster": "ac_story_3days_poster.jpg?v=202612102341", "filename": "ac_story_12_11_3days_ja.mp4", "title": "日本語・3日間まとめ"}, "en_3days": {"url": "ac_story_3days_en_dandy.mp4?v=202612102341", "poster": "ac_story_3days_en_poster.jpg?v=202612102341", "filename": "ac_story_12_11_3days_en.mp4", "title": "English · 3-Day Outlook"}, "ja_ev1": {"url": "ac_story_ev1_dandy.mp4?v=202612102341", "poster": "ac_story_ev1_poster.jpg?v=202612102341", "filename": "ac_story_12_11_ev1_ja.mp4", "title": "日本語・冬（雪デザイン）"}, "en_ev1": {"url": "ac_story_ev1_en_dandy.mp4?v=202612102341", "poster": "ac_story_ev1_en_poster.jpg?v=202612102341", "filename": "ac_story_12_11_ev1_en.mp4", "title": "English · Winter Snow"}, "ja_ev2": {"url": "ac_story_ev2_dandy.mp4?v=202612102341", "poster": "ac_story_ev2_poster.jpg?v=202612102341", "filename": "ac_story_12_11_ev2_ja.mp4", "title": "日本語・ぐっすり睡眠ケア"}, "en_ev2": {"url": "ac_story_ev2_en_dandy.mp4?v=202612102341", "poster": "ac_story_ev2_en_poster.jpg?v=202612102341", "filename": "ac_story_12_11_ev2_en.mp4", "title": "English · Deep Sleep Care"}, "ja_ev3": {"url": "ac_story_ev3_dandy.mp4?v=202612102341", "poster": "ac_story_ev3_poster.jpg?v=202612102341", "filename": "ac_story_12_11_ev3_ja.mp4", "title": "日本語・デスクワーク首肩ケア"}, "en_ev3": {"url": "ac_story_ev3_en_dandy.mp4?v=202612102341", "poster": "ac_story_ev3_en_poster.jpg?v=202612102341", "filename": "ac_story_12_11_ev3_en.mp4", "title": "English · Desk Work Relief"}, "ja_ev4": {"url": "ac_story_ev4_dandy.mp4?v=202612102341", "poster": "ac_story_ev4_poster.jpg?v=202612102341", "filename": "ac_story_12_11_ev4_ja.mp4", "title": "日本語・カイロ＆姿勢リセット"}, "en_ev4": {"url": "ac_story_ev4_en_dandy.mp4?v=202612102341", "poster": "ac_story_ev4_en_poster.jpg?v=202612102341", "filename": "ac_story_12_11_ev4_en.mp4", "title": "English · Posture Reset"}, "ja_ev5": {"url": "ac_story_ev5_dandy.mp4?v=202612102341", "poster": "ac_story_ev5_poster.jpg?v=202612102341", "filename": "ac_story_12_11_ev5_ja.mp4", "title": "日本語・週末ご褒美リフレッシュ"}, "en_ev5": {"url": "ac_story_ev5_en_dandy.mp4?v=202612102341", "poster": "ac_story_ev5_en_poster.jpg?v=202612102341", "filename": "ac_story_12_11_ev5_en.mp4", "title": "English · Weekend Refresh"}};
+const SLOT_META = {"day": {"ja": {"title": "ワンワンの日・犬の日", "sub": "12/11(金) 1日枠", "tag": "毎月11日ワンワンの日"}, "en": {"title": "Eishiro Day", "sub": "Dec 11 (Fri) · 1-Day", "tag": "11th Eishiro Day"}}, "p2": {"ja": {"title": "残りわずか速報", "sub": "12/11(金) 1日枠", "tag": "残り3枠の速報"}, "en": {"title": "Few Slots Left", "sub": "Dec 11 (Fri) · 1-Day", "tag": "Only 3 Left"}}, "p3": {"ja": {"title": "雨の日・低気圧ケア", "sub": "12/11(金) 1日枠", "tag": "中目黒が雨予報"}, "en": {"title": "Rainy Day Care", "sub": "Dec 11 (Fri) · 1-Day", "tag": "Rain Forecast"}}, "3days": {"ja": {"title": "3日間まとめ", "sub": "12/11(金)〜12/13(日)", "tag": "まとめて案内"}, "en": {"title": "3-Day Outlook", "sub": "Dec 11–13", "tag": "3-Day View"}}, "ev1": {"ja": {"title": "冬（雪デザイン）", "sub": "12/11(金) 1日枠", "tag": "今の季節"}, "en": {"title": "Winter Snow", "sub": "Dec 11 (Fri) · 1-Day", "tag": "This Season"}}, "ev2": {"ja": {"title": "ぐっすり睡眠ケア", "sub": "12/11(金) 1日枠", "tag": "いつでもOK"}, "en": {"title": "Deep Sleep Care", "sub": "Dec 11 (Fri) · 1-Day", "tag": "Anytime"}}, "ev3": {"ja": {"title": "デスクワーク首肩ケア", "sub": "12/11(金) 1日枠", "tag": "いつでもOK"}, "en": {"title": "Desk Work Relief", "sub": "Dec 11 (Fri) · 1-Day", "tag": "Anytime"}}, "ev4": {"ja": {"title": "カイロ＆姿勢リセット", "sub": "12/11(金) 1日枠", "tag": "いつでもOK"}, "en": {"title": "Posture Reset", "sub": "Dec 11 (Fri) · 1-Day", "tag": "Anytime"}}, "ev5": {"ja": {"title": "週末ご褒美リフレッシュ", "sub": "12/11(金) 1日枠", "tag": "ご褒美ケア"}, "en": {"title": "Weekend Refresh", "sub": "Dec 11 (Fri) · 1-Day", "tag": "Refresh"}}};
+const ALL_SLOTS = ["day", "p2", "p3", "3days", "ev1", "ev2", "ev3", "ev4", "ev5"];
 
 let activeLang = "ja";
 let activeSlot = "day";
@@ -734,9 +801,11 @@ function applySelection() {
     if (lb) lb.classList.toggle("active", l === activeLang);
   });
   const step2 = document.getElementById("step2-label");
-  if (step2) step2.textContent = (activeLang === "en") ? "② 動画を選ぶ（English）" : "② 動画を選ぶ";
+  if (step2) step2.textContent = (activeLang === "en") ? "② 今日の動画を選ぶ（English）" : "② 今日の動画を選ぶ";
+  const step3 = document.getElementById("step3-label");
+  if (step3) step3.textContent = (activeLang === "en") ? "いつでも使えるバリエーション（English）" : "いつでも使えるバリエーション";
 
-  ["day", "p2", "p3", "3days"].forEach(s => {
+  ALL_SLOTS.forEach(s => {
     const el = document.getElementById("slot-" + s);
     if (el) el.classList.toggle("active", s === activeSlot);
     const meta = SLOT_META[s] && SLOT_META[s][activeLang];
