@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>全プロジェクト進捗＆やり残しボード（2026/12/11 19:55）</title>
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --card: #FFFFFF;
+      --sub: #F3EDE0;
+      --ink: #1E2420;
+      --muted: #56635B;
+      --line: #E2DACB;
+      --green: #1B3B2B;
+      --gold: #B88E3E;
+      --red-bg: #FCF1EE;
+      --red-ink: #A52E1E;
+      --red-bd: #E8C0B6;
+      --amber-bg: #FDF7EC;
+      --amber-ink: #825711;
+      --amber-bd: #E5CA94;
+      --ok-bg: #EEF6F1;
+      --ok-ink: #1B5E3A;
+      --ok-bd: #BBDAC7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'BIZ UDPGothic', 'Yu Gothic UI', system-ui, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 18px 14px 48px;
+    }
+    header {
+      background: var(--green);
+      color: #FAF8F5;
+      border-radius: 16px;
+      padding: 18px 18px 16px;
+      margin-bottom: 14px;
+    }
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: #DFC07C;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: clamp(18px, 4.8vw, 24px);
+      line-height: 1.3;
+    }
+    .updated {
+      margin: 0;
+      font-size: 12.5px;
+      color: rgba(250, 248, 245, 0.86);
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 10px;
+      text-align: center;
+    }
+    .kpi-num {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+    .kpi.is-red .kpi-num { color: var(--red-ink); }
+    .kpi.is-amber .kpi-num { color: var(--amber-ink); }
+    .kpi.is-ok .kpi-num { color: var(--ok-ink); }
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .filters {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .fbtn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 40px;
+    }
+    .fbtn.is-active {
+      background: var(--green);
+      border-color: var(--green);
+      color: #FFFFFF;
+    }
+    section {
+      margin-bottom: 18px;
+    }
+    .sec-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--green);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 720px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 2px 8px rgba(30, 36, 32, 0.04);
+    }
+    .card.is-hidden { display: none; }
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .card-name {
+      font-size: 14.5px;
+      font-weight: 800;
+      margin: 0;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+    .b-red { background: var(--red-bg); color: var(--red-ink); border-color: var(--red-bd); }
+    .b-amber { background: var(--amber-bg); color: var(--amber-ink); border-color: var(--amber-bd); }
+    .b-ok { background: var(--ok-bg); color: var(--ok-ink); border-color: var(--ok-bd); }
+    .card-done {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin: 0;
+    }
+    .card-todo {
+      font-size: 13px;
+      font-weight: 700;
+      background: var(--sub);
+      border-left: 3px solid var(--gold);
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin: 0;
+    }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--green);
+      color: var(--green);
+      background: #FFFFFF;
+      min-height: 36px;
+    }
+    .btn.is-primary {
+      background: var(--green);
+      color: #FFFFFF;
+    }
+    .note-box {
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 22px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="eyebrow">OVERALL PROGRESS &amp; LEFTOVERS</div>
+      <h1>全プロジェクト進捗＆やり残し ひと目ボード</h1>
+      <p class="updated">最新照合：2026年12月11日 19:55（全11領域＋SNS予約枠＋動画再制作ログ実測）</p>
+    </header>
+
+    <div class="kpi-grid">
+      <div class="kpi is-red">
+        <div class="kpi-num">6件</div>
+        <div class="kpi-label">本人確認・操作待ち</div>
+      </div>
+      <div class="kpi is-amber">
+        <div class="kpi-num">2件</div>
+        <div class="kpi-label">AIで即再開・修正可</div>
+      </div>
+      <div class="kpi is-ok">
+        <div class="kpi-num">5領域</div>
+        <div class="kpi-label">本番稼働・待機安定</div>
+      </div>
+    </div>
+
+    <div class="filters" role="group" aria-label="表示の絞り込み">
+      <button type="button" class="fbtn is-active" data-filter="all">すべて表示（11）</button>
+      <button type="button" class="fbtn" data-filter="user">🔴 本人操作・OK待ち</button>
+      <button type="button" class="fbtn" data-filter="ai">🟡 AIで即対応できる残件</button>
+      <button type="button" class="fbtn" data-filter="ok">🟢 順調稼働・安定待機</button>
+    </div>
+
+    <section>
+      <h2 class="sec-title">優先アクション順・全11領域ステータス</h2>
+      <div class="grid" id="card-grid">
+
+        <article class="card" data-cat="user ai">
+          <div class="card-head">
+            <h3 class="card-name">📱 SNS自動配信（StealthFlow）</h3>
+            <span class="badge b-red">🔴 最優先・再許可待ち</span>
+          </div>
+          <p class="card-done">完了・稼働：本業26件完了・48件予約中／note今夜20:00自動公開待機（ログイン正常）／本業YTと旧Global YTは本日19時台に更新済み。</p>
+          <p class="card-todo">やり残し：①WA日本版YouTubeだけ再許可が未完了（期限切れで4本失敗中） ②本業Threads単発1件の再ログイン確認＆一部未送信2件の整理。</p>
+          <div class="links">
+            <a class="btn is-primary" href="https://promisefree-cmyk.github.io/trip/sns/?role=work&tab=studio" target="_blank" rel="noopener">本業スタジオ ↗</a>
+            <a class="btn" href="https://promisefree-cmyk.github.io/trip/sns/?role=world-anatomy&tab=studio" target="_blank" rel="noopener">WAスタジオ ↗</a>
+          </div>
+        </article>
+
+        <article class="card" data-cat="ai user">
+          <div class="card-head">
+            <h3 class="card-name">🌍 動画一括作り直し（本業＋WA）</h3>
+            <span class="badge b-amber">🟡 残り6本・AI再開可</span>
+          </div>
+          <p class="card-done">完了：『12/14ふたご座流星群 v2』と本日18:57完成の『EP09 胸・お腹リセット v3』が完了・同期済み。旧WA Global（英語）は廃止・リセット完了。</p>
+          <p class="card-todo">やり残し：制作ツールの画面重なりで途中停止した残り6本（本業の動く解剖図解4本＋WAのアルミホイル・ピラミッド2本）の再開と、完成済み2本の確認OK。</p>
+          <div class="links">
+            <a class="btn is-primary" href="https://promisefree-cmyk.github.io/trip/rayleigh-master/" target="_blank" rel="noopener">レイリー管制室 ↗</a>
+            <a class="btn" href="https://promisefree-cmyk.github.io/trip/quality-ssot/" target="_blank" rel="noopener">品質基準まとめ ↗</a>
+          </div>
+        </article>
+
+        <article class="card" data-cat="user">
+          <div class="card-head">
+            <h3 class="card-name">🎬 動画スタジオ（ガチガチ＆統一3D）</h3>
+            <span class="badge b-red">🔴 試写OK待ち</span>
+          </div>
+          <p class="card-done">完了：ガチガチ1話・2話公開済み。3話（兄ゆうたの亀さん猫背）は右手単独＋赤点滅ガイドへ刷新し検品合格。統一3D透視3本セットv9も公開済み。</p>
+          <p class="card-todo">やり残し：①ガチガチ3話を確認OK→公開＆第4話（クリスマス）映像制作へ ②統一3D透視3本セットv9の最終確認。</p>
+          <div class="links">
+            <a class="btn is-primary" href="https://promisefree-cmyk.github.io/trip/reels/gg-ep03/?v=3" target="_blank" rel="noopener">ガチガチ3話 試写 ↗</a>
+            <a class="btn" href="https://promisefree-cmyk.github.io/trip/reels/unified-3d-series/?v=9" target="_blank" rel="noopener">統一3D v9 ↗</a>
+            <a class="btn" href="https://promisefree-cmyk.github.io/trip/reels/gachigachi-winter-plan/" target="_blank" rel="noopener">冬12話企画表 ↗</a>
+          </div>
+        </article>
+
+        <article class="card" data-cat="user ok">
+          <div class="card-head">
+            <h3 class="card-name">🏥 公式HP（Rooton・全92頁）</h3>
+            <span class="badge b-ok">🟢 本番稼働・実機確認</span>
+          </div>
+          <p class="card-done">完了：今日だけで①3D図鑑の縦1列・動き主役＆全47動作ブログ直行化 ②日英全70記事のプロ構成刷新 ③新3D解説2本（筋膜の点／首テコ負荷）＆全機種対応PVまで本番反映・全自動テスト合格。</p>
+          <p class="card-todo">次の確認：スマホ・PCで「3D図鑑」「施術と仕組み」「緊張型頭痛コラム」の表示確認（今夜21:00に初回ブログ自動公開）。</p>
+          <div class="links">
+            <a class="btn is-primary" href="https://rootonchiro.com/3d-anatomy/?habit=phone-neck" target="_blank" rel="noopener">3D図鑑を確認 ↗</a>
+            <a class="btn" href="https://rootonchiro.com/method/" target="_blank" rel="noopener">施術と仕組み ↗</a>
+            <a class="btn" href="https://rootonchiro.com/column/tension-headache/" target="_blank" rel="noopener">頭痛コラム ↗</a>
+          </div>
+        </article>
+
+        <article class="card" data-cat="user">
+          <div class="card-head">
+            <h3 class="card-name">🦴 有料3D筋膜アプリ（Cinema PRO）</h3>
+            <span class="badge b-red">🔴 最終OK→販売開始待ち</span>
+          </div>
+          <p class="card-done">完了：全12動作の往復シームレス映像、iPad手描きペン、自院QRシート出力、特商法ページ＆決済システムまで完成済み。</p>
+          <p class="card-todo">やり残し：スマホ／iPadで刷新した「食いしばり」「階段の上り」を含む全12動作を最終OK→決済開通＆SNS販売スタート。</p>
+          <div class="links">
+            <a class="btn is-primary" href="https://promisefree-cmyk.github.io/trip/anatomy-cinema-app/" target="_blank" rel="noopener">PRO版を開く ↗</a>
+          </div>
+        </article>
+
+        <article class="card" data-cat="user">
+          <div class="card-head">
+            <h3 class="card-name">🎨 タトゥー制作（背骨の杖）</h3>
+            <span class="badge b-red">🔴 デザイン6選の選択待ち</span>
+          </div>
+          <p class="card-done">完了：Step 24まで制作・公開済み（細身の背骨の杖＋惑星モチーフの取っ手6案）。</p>
+          <p class="card-todo">やり残し：W-1〜W-6の中から最終案を決定→超高解像度マスター原画＆本番用下絵を納品。</p>
+          <div class="links">
+            <a class="btn is-primary" href="https://promisefree-cmyk.github.io/trip/tattoo/step24_spine_cane_planet_handles.html?v=1" target="_blank" rel="noopener">Step 24 を見る ↗</a>
+          </div>
+        </article>
+
+        <article class="card" data-cat="user ok">
+          <div class="card-head">
+            <h3 class="card-name">🐾 ACくん毎朝ストーリー＆レゾナンスPV</h3>
+            <span class="badge b-ok">🟢 自動稼働中・実機確認</span>
+          </div>
+          <p class="card-done">完了：08:30・13:30・17:00の定時自動更新と、約25秒で最新予約枠へ作り直せるボタンが常時稼働中。公式紹介リール・レゾナンス縦PVも完成済み。</p>
+          <p class="card-todo">やり残し：スマホで「いまの予約状況で動画を作り直す」ボタンを一度試して保存確認→共有。</p>
+          <div class="links">
+            <a class="btn is-primary" href="https://promisefree-cmyk.github.io/trip/ac-mascot/story.html" target="_blank" rel="noopener">毎朝更新室 ↗</a>
+            <a class="btn" href="https://promisefree-cmyk.github.io/trip/ac-mascot/reel.html?v=22" target="_blank" rel="noopener">紹介リール ↗</a>
+          </div>
+        </article>
+
+        <article class="card" data-cat="user ok">
+          <div class="card-head">
+            <h3 class="card-name">🧠 J.A.R.V.I.S. 司令室（Watch 8対応）</h3>
+            <span class="badge b-ok">🟢 全57テスト合格・稼働中</span>
+          </div>
+          <p class="card-done">完了：時計向けの円形4桁テンキー接続と1クリック番号発行を実装済み。</p>
+          <p class="card-todo">やり残し：Galaxy Watch 8実機での4桁番号ログイン＆操作確認。</p>
+          <div class="links">
+            <a class="btn" href="https://promisefree-cmyk.github.io/trip/jarvis/" target="_blank" rel="noopener">司令室 ↗</a>
+            <a class="btn" href="https://promisefree-cmyk.github.io/trip/jarvis/watch.html" target="_blank" rel="noopener">Watch画面 ↗</a>
+          </div>
+        </article>
+
+        <article class="card" data-cat="user">
+          <div class="card-head">
+            <h3 class="card-name">💰 経理・請求書・領収書</h3>
+            <span class="badge b-red">🔴 資料回収待ち</span>
+          </div>
+          <p class="card-done">完了：7月・8月・10月の実績反映と試算表の更新まで完了。</p>
+          <p class="card-todo">やり残し：9月・11月分の請求書および領収書の回収・整理（確定申告準備）。</p>
+        </article>
+
+        <article class="card" data-cat="ok">
+          <div class="card-head">
+            <h3 class="card-name">🎞️ Rootonブランド動画（新展開）</h3>
+            <span class="badge b-ok">🟢 現行PV本番稼働中</span>
+          </div>
+          <p class="card-done">完了：iPhone・Galaxy・iPad・PC全端末対応の1080p高画質PVをトップへ本番反映済み。</p>
+          <p class="card-todo">次の一手：ご希望のタイミングで新規ビジネス向けイメージ映像の制作へ着手可能。</p>
+          <div class="links">
+            <a class="btn" href="https://rootonchiro.com/" target="_blank" rel="noopener">トップページ確認 ↗</a>
+          </div>
+        </article>
+
+        <article class="card" data-cat="ok">
+          <div class="card-head">
+            <h3 class="card-name">🍜 ラーメン行こ ／ 📈 投資システム</h3>
+            <span class="badge b-ok">🟢 安定待機・一時休止</span>
+          </div>
+          <p class="card-done">完了：ラーメン行こ第33版（自動テスト200項目合格・本人限定）／投資システムは安全に一時完全休止中。</p>
+          <p class="card-todo">次の一手：どちらも必要時のご指示でいつでも再開・更新できます。</p>
+        </article>
+
+      </div>
+    </section>
+
+    <p class="note-box">検索非公開（noindex）・個人情報・金額データ非掲載｜スマホ・PC両対応</p>
+  </div>
+
+  <script>
+    const btns = document.querySelectorAll('.fbtn');
+    const cards = document.querySelectorAll('.card');
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        btns.forEach((b) => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        const f = btn.dataset.filter;
+        cards.forEach((c) => {
+          const cats = (c.dataset.cat || '').split(/\s+/);
+          c.classList.toggle('is-hidden', f !== 'all' && !cats.includes(f));
+        });
+      });
+    });
+  </script>
+</body>
+</html>
