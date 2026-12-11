@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>WORLD ANATOMY（米国メイン）公式チャンネル紹介トレーラー v1 試写室</title>
+  <style>
+    :root {
+      --bg: #0D1216;
+      --card: #151C22;
+      --ink: #F5F2EB;
+      --muted: #A6B2BC;
+      --gold: #DFC07C;
+      --green: #1B3B2B;
+      --line: rgba(223, 192, 124, 0.24);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'BIZ UDPGothic', 'Yu Gothic UI', system-ui, sans-serif;
+      line-height: 1.55;
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 18px 14px 48px;
+    }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: clamp(19px, 4.8vw, 26px);
+      line-height: 1.3;
+    }
+    .lead {
+      margin: 0 0 14px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .player-card {
+      background: #000;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 12px 36px rgba(0,0,0,0.45);
+      margin-bottom: 12px;
+    }
+    video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+    }
+    .sub-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    .sbtn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 40px;
+    }
+    .sbtn.is-active {
+      background: var(--green);
+      border-color: var(--gold);
+      color: #FAF8F5;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+    .chip {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      color: var(--gold);
+    }
+    h2 {
+      font-size: 15.5px;
+      margin: 0 0 10px;
+      color: var(--gold);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 680px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .scene {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .scene-tag {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: 0.05em;
+    }
+    .scene-title {
+      font-size: 14px;
+      font-weight: 800;
+      margin: 3px 0 4px;
+    }
+    .scene-ja {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin: 0;
+    }
+    .cta-row {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .link-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 16px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13px;
+      background: var(--green);
+      border: 1px solid var(--gold);
+      color: #FAF8F5;
+      min-height: 44px;
+    }
+    .foot {
+      margin-top: 22px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="eyebrow">OFFICIAL CHANNEL TRAILER PREVIEW · 16:9 CINEMA</div>
+    <h1>WORLD ANATOMY 米国メイン・チャンネル紹介トレーラー v1</h1>
+    <p class="lead">新作6本＋代表作1本（全7シーン・約39秒）。下のボタンで「日本語字幕」「英語字幕」「字幕オフ」をすぐ切り替えられます。</p>
+
+    <div class="player-card">
+      <video id="trailer-video" controls playsinline preload="metadata">
+        <source src="trailer_v1.mp4" type="video/mp4" />
+        <track id="trk-ja" kind="subtitles" srclang="ja" label="日本語字幕" src="sub_ja.vtt" default />
+        <track id="trk-en" kind="subtitles" srclang="en" label="English" src="sub_en.vtt" />
+      </video>
+    </div>
+
+    <div class="sub-bar" role="group" aria-label="字幕の切り替え">
+      <button type="button" class="sbtn is-active" data-lang="ja">🇯🇵 日本語字幕 ON</button>
+      <button type="button" class="sbtn" data-lang="en">🇺🇸 English CC ON</button>
+      <button type="button" class="sbtn" data-lang="off">字幕 OFF（米国表示そのまま）</button>
+    </div>
+
+    <div class="badge-row">
+      <span class="chip">16:9 チャンネル紹介フォーマット</span>
+      <span class="chip">新作6本＋人気作1本</span>
+      <span class="chip">日英CC字幕＆日本語翻訳タイトル自動対応</span>
+      <span class="chip">-15.0 LUFS スタジオ音量調整済</span>
+    </div>
+
+    <h2>収録ラインナップ（全7シーン）</h2>
+    <div class="grid">
+      <div class="scene">
+        <div class="scene-tag">新作 01 · 00:00–00:05</div>
+        <div class="scene-title">YOUR BRAIN'S FINAL 7 MINUTES</div>
+        <p class="scene-ja">心臓が止まったあとの7分間、脳の奥で起きる黄金色の神経活動</p>
+      </div>
+      <div class="scene">
+        <div class="scene-tag">新作 02 · 00:05–00:11</div>
+        <div class="scene-title">12,500 FT · 0.002 SECONDS</div>
+        <p class="scene-ja">水深3,800mの深海がわずか0.002秒でチタン潜水艇を押し潰す物理</p>
+      </div>
+      <div class="scene">
+        <div class="scene-tag">新作 03 · 00:11–00:16</div>
+        <div class="scene-title">15 SECONDS IN SPACE</div>
+        <p class="scene-ja">宇宙服なしで宇宙空間に出た15秒間、人体に起きる本当の現象</p>
+      </div>
+      <div class="scene">
+        <div class="scene-tag">新作 04 · 00:16–00:21</div>
+        <div class="scene-title">1,600X VAPOR BLAST</div>
+        <p class="scene-ja">たった1滴の水が200℃の油で1,600倍の水蒸気爆発を起こす瞬間</p>
+      </div>
+      <div class="scene">
+        <div class="scene-tag">新作 05 · 00:21–00:26</div>
+        <div class="scene-title">300,000,000 VOLTS</div>
+        <p class="scene-ja">3億ボルトの稲妻が落ちた瞬間、人体の神経を駆け巡る電気の正体</p>
+      </div>
+      <div class="scene">
+        <div class="scene-tag">新作 06 · 00:26–00:31</div>
+        <div class="scene-title">3 BILLION BEATS · ZERO REST</div>
+        <p class="scene-ja">なぜ人の心臓は一度も休まず30億回も動き続けられるのか</p>
+      </div>
+      <div class="scene">
+        <div class="scene-tag">代表作＆フィナーレ · 00:31–00:39</div>
+        <div class="scene-title">WHY EVERY AIRPLANE WINDOW HAS THIS HOLE → WORLD ANATOMY</div>
+        <p class="scene-ja">高度1万mの飛行機の窓の小さな穴から、チャンネル登録エンドカードへ</p>
+      </div>
+    </div>
+
+    <div class="cta-row">
+      <a class="link-btn" href="https://www.youtube.com/@worldanatomy_global" target="_blank" rel="noopener">WORLD ANATOMY 米国メインチャンネルを開く ↗</a>
+    </div>
+
+    <p class="foot">検索非公開（noindex）試写室｜YouTubeアップロード時は1080pマスター版＋英語/日本語公式字幕ファイル＋日本語タイトル翻訳を自動適用します。</p>
+  </div>
+
+  <script>
+    const vid = document.getElementById('trailer-video');
+    const btns = document.querySelectorAll('.sbtn');
+    function applyTrack(lang) {
+      const tracks = vid.textTracks;
+      for (let i = 0; i < tracks.length; i++) {
+        tracks[i].mode = (lang !== 'off' && tracks[i].language === lang) ? 'showing' : 'hidden';
+      }
+      btns.forEach((b) => b.classList.toggle('is-active', b.dataset.lang === lang));
+    }
+    btns.forEach((b) => b.addEventListener('click', () => applyTrack(b.dataset.lang)));
+    vid.addEventListener('loadedmetadata', () => applyTrack('ja'));
+  </script>
+</body>
+</html>
