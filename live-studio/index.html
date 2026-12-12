@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>実写動画自動化・月300万制作司令室｜Mrボディハック</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0B132B;
+      --navy-mid: #14213D;
+      --linen: #FAF8F5;
+      --linen-sub: #F2EDE4;
+      --card: #FFFFFF;
+      --border: #E5DEC9;
+      --gold: #B88E3E;
+      --gold-bright: #C5A059;
+      --cyan: #0E7490;
+      --emerald: #0F766E;
+      --coral: #C2410C;
+      --ink: #0F172A;
+      --muted: #475569;
+      --shadow: 0 10px 28px rgba(11, 19, 43, 0.06);
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--linen);
+      color: var(--ink);
+      font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    .serif { font-family: 'Shippori Mincho', serif; }
+    .hero {
+      background: var(--navy);
+      color: var(--linen);
+      padding: 28px 18px 22px;
+      border-bottom: 3px solid var(--gold-bright);
+    }
+    .hero-inner { max-width: 980px; margin: 0 auto; }
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: var(--gold-bright);
+      border: 1px solid rgba(197, 160, 89, 0.45);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(22px, 4.5vw, 32px);
+      line-height: 1.35;
+      font-weight: 700;
+    }
+    .hero p {
+      margin: 0;
+      color: #CBD5E1;
+      font-size: 14px;
+      max-width: 680px;
+    }
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+      font-size: 12px;
+      color: #E2E8F0;
+    }
+    .meta-pill {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 248, 245, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-tabs {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      gap: 6px;
+      padding: 10px 12px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex: 0 0 auto;
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .tab-btn.active {
+      background: var(--navy);
+      color: var(--linen);
+      border-color: var(--navy);
+    }
+    main {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px 16px 72px;
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .section-title {
+      font-size: 20px;
+      margin: 0 0 12px;
+      color: var(--navy);
+      padding-left: 12px;
+      border-left: 4px solid var(--gold);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .card-dark {
+      background: var(--navy-mid);
+      color: var(--linen);
+      border: 1px solid rgba(197, 160, 89, 0.35);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .ratio-bar {
+      display: flex;
+      height: 42px;
+      border-radius: 12px;
+      overflow: hidden;
+      margin: 12px 0;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .ratio-past {
+      width: 40%;
+      background: var(--gold);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ratio-pro {
+      width: 60%;
+      background: var(--navy);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      padding: 11px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--linen-sub);
+      color: var(--navy);
+      font-weight: 700;
+    }
+    .table-wrap { overflow-x: auto; }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .badge-gold { background: rgba(184, 142, 62, 0.16); color: #8A641B; }
+    .badge-cyan { background: rgba(14, 116, 144, 0.12); color: var(--cyan); }
+    .badge-ok { background: rgba(15, 118, 110, 0.13); color: var(--emerald); }
+    .badge-ng { background: rgba(194, 65, 12, 0.12); color: var(--coral); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      gap: 8px;
+    }
+    .btn-primary { background: var(--navy); color: var(--linen); }
+    .btn-gold { background: var(--gold); color: #FFFFFF; }
+    .btn-outline { background: var(--card); border-color: var(--border); color: var(--navy); }
+    .sim-box {
+      background: var(--linen-sub);
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+    .sim-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .sim-row input[type=range] {
+      grid-column: 1 / -1;
+      width: 100%;
+      accent-color: var(--navy);
+      min-height: 32px;
+    }
+    .sim-total {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--navy);
+      margin: 4px 0;
+    }
+    .cue-item {
+      border-left: 3px solid var(--gold);
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      background: var(--linen);
+      border-radius: 0 10px 10px 0;
+    }
+    .cue-time { font-size: 12px; font-weight: 700; color: var(--cyan); }
+    .cue-spoken { font-size: 15px; font-weight: 500; margin: 4px 0; }
+    .cue-dir { font-size: 12px; color: var(--muted); }
+    .checklist label {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px;
+      min-height: 44px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .checklist input {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      accent-color: var(--emerald);
+      flex-shrink: 0;
+    }
+    /* Fullscreen Teleprompter Overlay */
+    .tp-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: #070B14;
+      color: #FAF8F5;
+      flex-direction: column;
+    }
+    .tp-overlay.open { display: flex; }
+    .tp-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px 16px;
+      background: #10192D;
+      border-bottom: 1px solid rgba(197, 160, 89, 0.35);
+    }
+    .tp-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 28px 20px 140px;
+      max-width: 760px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .tp-line {
+      font-size: 28px;
+      line-height: 1.65;
+      padding: 16px 14px;
+      margin-bottom: 16px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border-left: 4px solid var(--gold-bright);
+    }
+    .tp-line small {
+      display: block;
+      font-size: 13px;
+      color: #93C5FD;
+      margin-bottom: 6px;
+    }
+    .tp-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px 16px;
+      background: #10192D;
+      border-top: 1px solid rgba(255,255,255,0.12);
+    }
+    video.preview-player {
+      width: 100%;
+      max-width: 320px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #000;
+    }
+    img.qa-img {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-top: 10px;
+    }
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--navy);
+      color: var(--linen);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      display: none;
+      z-index: 1200;
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <span class="eyebrow">Mrボディハック × Rooton 実写自動化システム</span>
+      <h1 class="serif">週1回45分の撮影だけで回る<br>実写ショート自動編集 ＆ 月300万司令室</h1>
+      <p>撮影動画を置くだけで無音カット・丸フチテロップ・3D筋膜映像差し込みまで自動完了。スマホで台本カンペと確認作業だけをこなす統合スタジオです。</p>
+      <div class="meta-strip">
+        <span class="meta-pill">投稿目標：週2本の実写配信</span>
+        <span class="meta-pill">先生の作業：撮影45分＋確認3分</span>
+        <span class="meta-pill">最終更新：2026-12-12 12:34</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-wrap" aria-label="司令室メニュー">
+    <div class="nav-tabs">
+      <button class="tab-btn active" data-tab="strategy">1. 全体戦略</button>
+      <button class="tab-btn" data-tab="revenue">2. 月300万設計</button>
+      <button class="tab-btn" data-tab="scripts">3. 台本＆カンペ</button>
+      <button class="tab-btn" data-tab="preview">4. 自動編集・確認</button>
+      <button class="tab-btn" data-tab="checklist">5. 撮影＆法規</button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- TAB 1: 全体戦略 -->
+    <section id="tab-strategy" class="panel active">
+      <h2 class="section-title serif">「この人の言葉なら聞きたい」を生む黄金バランス</h2>
+      <div class="card">
+        <p><strong>結論：過去の重み 40% × WHO基準プロの納得 60%</strong>で語ることが、1万円講座と直接施術の両方を伸ばす最短ルートです。</p>
+        <div class="ratio-bar" aria-label="構成比率">
+          <div class="ratio-past">過去の重み 40%（共感）</div>
+          <div class="ratio-pro">WHO基準プロの納得 60%（信頼）</div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <span class="badge badge-gold">入口の役割：40%の原体験</span>
+            <p style="margin-top:8px;font-size:14px;">12歳での腰の骨折から20年間悩んだ実体験を先に置くことで、「どうせプロには私の痛みが分からない」という心の壁を溶かします。</p>
+          </div>
+          <div>
+            <span class="badge badge-cyan">出口の役割：60%の仕組み解説</span>
+            <p style="margin-top:8px;font-size:14px;">『お腹と腰の綱引き』など0.3秒で浮かぶ例えと、筋膜を押さえて伸ばす10秒体感で「この人なら任せられる」という確信へ変えます。</p>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="section-title serif">@issei_english 分析 → 杉山先生モデルへの翻訳</h2>
+      <div class="card">
+        <p style="font-size:13px;color:var(--muted);margin-top:0;">※ 共有リンク1本目（BAiyR9s5FN）の固有カット割りまで反映したい場合は、スクショ2〜3枚か話している流れをチャットへお送りください。</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>参考アカウントの勝ち要素</th><th>杉山先生（Mrボディハック）への置き換え</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>① 原体験と哲学でファン化</strong></td><td>体操のやり方だけでなく「腰ばかり揉んで変わらなかった20年」と「見る場所の違い」を語る</td></tr>
+              <tr><td><strong>② 「Day ○○」シリーズ化</strong></td><td>冒頭に<strong>「20年腰痛と向き合った記録｜Day 1〜」</strong>を掲げ、連続で見たくなる流れを作る</td></tr>
+              <tr><td><strong>③ 0〜2秒の断言＋間詰め</strong></td><td>挨拶ゼロで本題から入り、息継ぎや沈黙（0.38秒以上）は自動編集でテンポよくカット</td></tr>
+              <tr><td><strong>④ 2〜3秒ごとの映像変化</strong></td><td>先生のリアル音声を途切れさせず、3秒ごとの微ズームと3D筋膜イメージ映像を自動差し込み</td></tr>
+              <tr><td><strong>⑤ 苦しみを知る伴走者トーン</strong></td><td>上から教えず「僕も同じで苦しかったからこそ伝えたい」という誠実な語り口に統一</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <h2 class="section-title serif">実写制作サポートチーム（7役連携）</h2>
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>担当</th><th>先生のために裏で動く仕事</th></tr></thead>
+            <tbody>
+              <tr><td><strong>ウソップ（企画・台本）</strong></td><td>冒頭2秒フック作成・感情を動かす台本＆投稿文の準備</td></tr>
+              <tr><td><strong>ロビン（体の仕組み）</strong></td><td>神経・筋肉・骨格・筋膜の正確性チェックとわかりやすい比喩作成</td></tr>
+              <tr><td><strong>チョッパー（共感・救済）</strong></td><td>悩む人の不安に寄り添う言葉選びと安全チェック</td></tr>
+              <tr><td><strong>レイリー（映像演出）</strong></td><td>セリフに合う3D筋膜映像の自動選定と追加映像の設計</td></tr>
+              <tr><td><strong>フランキー（自動編集）</strong></td><td>無音カット・丸フチテロップ・イメージ差し込み・確認ページ更新</td></tr>
+              <tr><td><strong>ナミ（売上設計）</strong></td><td>1万円講座から継続・直接施術へつながる収益バランスの管理</td></tr>
+              <tr><td><strong>ゾロ（最終門番）</strong></td><td>医療法規・やさしい日本語・文字被り0pxの最終チェック</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: 月300万設計 -->
+    <section id="tab-revenue" class="panel">
+      <h2 class="section-title serif">辛辣チェック：1万円単体ではなく「3段ロケット」で月300万</h2>
+      <div class="card-dark">
+        <p style="margin-top:0;color:#FDE68A;font-weight:700;">1万円講座「だけ」で月300万 ＝ 毎月307本の新規販売が必要（SNS再生が落ちた月に売上が急落する危険）</p>
+        <p style="margin-bottom:0;font-size:14px;color:#E2E8F0;">入口の<strong>9,800円『腰痛完全ガイド』</strong>で信頼を勝ち取り、<strong>継続クラブ・30日集中プログラム・中目黒の直接施術</strong>へ自然につながる3段構造にすることで、毎月安定した月商300万円超を作れます。</p>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0;">月商300万円 売上シミュレーター（つまみを動かして試算できます）</h3>
+        <div class="sim-box">
+          <div class="sim-row">
+            <span>① 腰痛完全ガイド動画（9,800円）</span>
+            <strong id="val-guide">100本（980,000円）</strong>
+            <input type="range" id="rng-guide" min="10" max="250" step="5" value="100">
+          </div>
+          <div class="sim-row">
+            <span>② 体メンテナンスクラブ（月額4,980円）</span>
+            <strong id="val-club">150名（747,000円）</strong>
+            <input type="range" id="rng-club" min="0" max="300" step="10" value="150">
+          </div>
+          <div class="sim-row">
+            <span>③ 30日リセット集中プログラム（29,800円）</span>
+            <strong id="val-prog">20名（596,000円）</strong>
+            <input type="range" id="rng-prog" min="0" max="50" step="1" value="20">
+          </div>
+          <div class="sim-row">
+            <span>④ 中目黒での直接施術＆上位個別枠（万円）</span>
+            <strong id="val-clinic">76万円</strong>
+            <input type="range" id="rng-clinic" min="20" max="150" step="5" value="76">
+          </div>
+          <hr style="border:none;border-top:1px solid var(--border);margin:14px 0;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;">
+            <span style="font-weight:700;">月間売上見込み合計</span>
+            <div class="sim-total" id="sim-total">3,083,000円</div>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="section-title serif">税込9,800円『この20年で学んだ 腰痛完全ガイド』全5章・12本</h2>
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>章</th><th>収録動画（各6〜10分・計約100分）</th></tr></thead>
+            <tbody>
+              <tr><td><strong>序章（2本）</strong></td><td>①20年腰に悩んだ僕が「腰だけを見る」のをやめた日／②お腹と腰の『綱引き』の仕組み</td></tr>
+              <tr><td><strong>第1章（2本）</strong></td><td>③4タイプ別セルフ見分け方（朝・夕方・反り腰・前かがみ）／④無理をしてはいけない受診サイン</td></tr>
+              <tr><td><strong>第2章（3本）</strong></td><td>⑤お腹の奥・足の付け根を押さえて伸ばす／⑥太もも外側とお尻の連動ケア／⑦胸の前と呼吸の整え方</td></tr>
+              <tr><td><strong>第3章（3本）</strong></td><td>⑧デスクワーク10秒リセット／⑨布団の中の朝の準備／⑩立ち方・歩き方の3つの合図</td></tr>
+              <tr><td><strong>第4章（2本）</strong></td><td>⑪朝3分・夜5分「迷わない順番」ルーティン／⑫良い状態を保つメンテナンス計画</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-bottom:0;font-size:14px;"><strong>購入特典3点：</strong>①4タイプセルフチェック表PDF ②朝昼夜5分レスキュー順番カード ③無料3D筋膜図鑑連動ガイド</p>
+      </div>
+    </section>
+
+    <!-- TAB 3: 初回台本4本 & カンペ撮影室 -->
+    <section id="tab-scripts" class="panel">
+      <h2 class="section-title serif">今週の45分まとめ撮影：初回4本台本（2週間分）</h2>
+      <p style="margin-top:0;font-size:14px;color:var(--muted);">「カンペ画面を開く」を押すとスマホが大文字カンペに変わります。三脚の横に置いて1〜4を連続撮影してください。</p>
+      <div id="scripts-container"></div>
+    </section>
+
+    <!-- TAB 4: 自動編集 & 確認室 -->
+    <section id="tab-preview" class="panel">
+      <h2 class="section-title serif">撮影データを入れるだけの全自動編集フロー</h2>
+      <div class="card">
+        <ol style="margin:0;padding-left:20px;font-size:14px;">
+          <li><strong>撮影動画を置く：</strong>4本を撮影して専用フォルダ（<code>inbox</code>）へ保存</li>
+          <li><strong>ダブルクリック1回：</strong>自動編集ランチャー（<code>run_auto_edit.bat</code>）を起動</li>
+          <li><strong>10分後に完成：</strong>無音ジャンプカット → 3D筋膜Bロール自動差し込み → 丸フチテロップ → 放送音声仕上げ</li>
+          <li><strong>スマホで3分確認：</strong>この確認室に動画と投稿文が届いたら、見てOKを出すだけ！</li>
+        </ol>
+      </div>
+
+      <h2 class="section-title serif">編集済み動画の確認スロット</h2>
+      <div id="previews-container"></div>
+    </section>
+
+    <!-- TAB 5: 撮影チェック & 法規ガード -->
+    <section id="tab-checklist" class="panel">
+      <h2 class="section-title serif">45分まとめ撮影 事前チェックリスト</h2>
+      <div class="card checklist" id="shoot-checklist">
+        <label><input type="checkbox" data-key="chk_look"><span>服装とメガネ：黒スクラブ着用・メガネ反射がない位置にライトを置いた</span></label>
+        <label><input type="checkbox" data-key="chk_frame"><span>縦画面9:16の画角：頭の上に少し余白があり、胸から上がしっかり映っている</span></label>
+        <label><input type="checkbox" data-key="chk_mic"><span>音声テスト：ピンマイクまたは静かな部屋で5秒試し撮りし、声がクリアか確認した</span></label>
+        <label><input type="checkbox" data-key="chk_hook"><span>冒頭2秒の入り方：挨拶（「こんにちは」等）を抜いて、1文字目からハッキリ言い切った</span></label>
+        <label><input type="checkbox" data-key="chk_pin"><span>ケア実演：軽く触るだけでなく「しっかり押さえて筋膜のしわを伸ばす」動きを見せた</span></label>
+      </div>
+
+      <h2 class="section-title serif">医療法規＆やさしい日本語 絶対ルール</h2>
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>使ってはいけない言葉（NG）</th><th>安全で伝わる言い換え（OK）</th></tr></thead>
+            <tbody>
+              <tr><td><span class="badge badge-ng">禁止</span> 効果を断定する強い言い切り（100%保証など）</td><td><strong><span class="badge badge-ok">推奨</span></strong> 体が軽く変わる仕組み／セルフケアの目安</td></tr>
+              <tr><td><span class="badge badge-ng">禁止</span> 難解なカタカナ専門用語・英語の直訳調</td><td><strong><span class="badge badge-ok">推奨</span></strong> 骨の並び・美しいS字／体の仕組みに基づいた理由</td></tr>
+              <tr><td><span class="badge badge-ng">禁止</span> 「縮む」「悪者」など不安や誤解を生む比喩</td><td><strong><span class="badge badge-ok">推奨</span></strong> 緊張と脱力／引っぱられている場所・もとの原因</td></tr>
+              <tr><td><span class="badge badge-ng">禁止</span> 独立店舗と誤認する院名表現・私生活の情報</td><td><strong><span class="badge badge-ok">推奨</span></strong> Rooton／WHO基準カイロプラクター／中目黒</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Teleprompter Fullscreen Modal -->
+  <div id="tp-overlay" class="tp-overlay" role="dialog" aria-modal="true" aria-label="撮影カンペモード">
+    <div class="tp-bar">
+      <strong id="tp-title" style="color:#FDE68A;">Day 1 カンペ</strong>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <span id="tp-timer" style="font-variant-numeric:tabular-nums;font-weight:700;">00:00</span>
+        <button class="btn btn-outline" id="tp-close" style="min-height:40px;padding:6px 12px;">閉じる</button>
+      </div>
+    </div>
+    <div id="tp-body" class="tp-body"></div>
+    <div class="tp-controls">
+      <button class="btn btn-gold" id="tp-play">自動スクロール開始</button>
+      <button class="btn btn-outline" id="tp-speed">速度: 標準</button>
+      <button class="btn btn-outline" id="tp-size">文字: 大</button>
+      <button class="btn btn-outline" id="tp-reset">先頭へ</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">コピーしました</div>
+
+  <script>
+    const SCRIPTS = [{"episode_id": "batch01_ep01", "day_label": "Day 1", "title": "揉んでも戻る腰痛、実は「見ている場所」がちがいます", "theme": "原体験×常識転換（お腹と腰の『綱引き』）", "balance_ratio": "過去の重み40% × プロの納得60%", "target_duration_sec": 42, "shooting_note": "冒頭はカメラを真っ直ぐ見て落ち着いた強い声で。中盤はおへそ横を押さえる手元をゆっくり見せる。", "cues": [{"t0": 0.0, "t1": 3.2, "lines": ["腰を揉んでも戻るなら", "見る場所がちがいます"], "hero_word": "見る場所", "palette": "coral", "fx": "pop_shine", "position": "top", "spoken_text": "Day1。もしあなたが腰を揉んでもすぐ戻るなら、今見ている場所がちがいます。", "director_cue": "カメラ目線・前置きゼロで少し前のめりに言い切る"}, {"t0": 3.2, "t1": 9.5, "lines": ["12歳で腰の骨を折って", "20年ずっと腰に悩みました"], "hero_word": "20年", "palette": "gold", "fx": "pop_shine", "position": "bottom", "spoken_text": "僕は12歳で腰の骨を折り、そこから20年間、朝起きるのもつらい腰の痛みに苦しんできました。", "director_cue": "少しトーンを落とし、実体験の重みを込めて話す"}, {"t0": 9.5, "t1": 16.5, "lines": ["痛む腰ばかり揉んで", "変わらなかった理由"], "hero_word": "腰ばかり", "palette": "coral", "fx": "brush_underline", "position": "bottom", "spoken_text": "当時ずっと痛い腰ばかり揉んでいましたが、変わらなかったんです。WHO基準のカイロを学んで気づいたのは、", "director_cue": "ここで3D透視・腰イメージ映像へ自然に切り替え"}, {"t0": 16.5, "t1": 24.5, "lines": ["体の中でお腹と腰の", "『綱引き』が起きていたこと"], "hero_word": "『綱引き』", "palette": "coral", "fx": "tug_shake", "position": "bottom", "spoken_text": "体の中で「お腹側と腰の綱引き」が起きていたこと。お腹の奥の筋膜が緊張すると、後ろの腰がずっと引っぱられます。", "director_cue": "お腹と腰の『綱引き』イメージ映像を上に表示しつつ話す"}, {"t0": 24.5, "t1": 34.5, "lines": ["おへその横を押さえて", "深く息を吐きながら伸ばす"], "hero_word": "押さえて", "palette": "emerald", "fx": "brush_underline", "position": "bottom", "spoken_text": "今すぐ10秒だけ、おへその少し横を指でしっかり押さえたまま、深く息を吐いてお腹の筋膜のしわを伸ばしてみてください。", "director_cue": "両手でおへそ横を押さえる実演＋ケア映像を差し込み"}, {"t0": 34.5, "t1": 42.0, "lines": ["同じ悩みなら保存して", "1か2で教えてね"], "hero_word": "保存して", "palette": "gold", "fx": "pop_shine", "position": "bottom", "spoken_text": "腰を変える第一歩は、原因を見誤らないこと。保存して今夜試してみて。朝と夕方どっちがつらいか数字で教えてね。", "director_cue": "優しく微笑んで1.2秒の余韻を残す"}], "broll_windows": [{"t0": 3.2, "t1": 8.0, "broll_tag": "lower_back_morning_hook", "layout": "split_top"}, {"t0": 15.0, "t1": 23.5, "broll_tag": "lower_back_tug_mechanism", "layout": "split_top"}, {"t0": 24.5, "t1": 33.0, "broll_tag": "lower_back_breath_release", "layout": "split_top"}, {"t0": 34.5, "t1": 39.5, "broll_tag": "lower_back_after_smile", "layout": "fullscreen"}], "post_pack": {"instagram_caption": "【20年腰痛と向き合った記録｜Day 1】\n腰が痛いとき、つい腰ばかり揉んでいませんか？\n12歳で腰の骨を折り20年悩んだ僕も、ずっとそうでした。\nでも本当にお腹側の筋膜が緊張して腰を引っぱっていたとしたら、見るべき場所が180度変わります。\n\n① おへその少し横（指3本外側）に指を当てる\n② 軽く押さえて固定したまま、ゆっくり息を吐く\n③ 筋膜のしわをじわっと伸ばす（10秒）\n\n今夜お風呂上がりに試せるよう【保存】して見返してください。\nあなたの腰がつらいのは【1】朝起きた時 【2】夕方座り続けた後、どっちですか？コメントで数字1つだけ教えてください。", "tiktok_caption": "腰を揉んでも戻るならお腹と腰の『綱引き』かも。あなたは1・朝／2・夕方どっちがつらい？", "youtube_title": "揉んでも戻る腰痛、実は見る場所がちがいます【20年腰痛記録 Day 1】", "pinned_comment": "あなたは【1】朝起きた時 【2】夕方デスク後 どちらがつらいですか？1か2で教えてください！", "hashtags": ["#腰痛セルフケア", "#筋膜リリース", "#Mrボディハック", "#腰と向き合う記録", "#中目黒"]}}, {"episode_id": "batch01_ep02", "day_label": "Day 2", "title": "肩が重い人、肩を回す前に「胸の前」を10秒押さえて", "theme": "肩こり・首こり救済×胸前筋膜しわ伸ばし", "balance_ratio": "共感40% × 筋膜連動60%", "target_duration_sec": 38, "shooting_note": "胸の前でTシャツを引っぱるジェスチャーを挟むと0.3秒で伝わる。", "cues": [{"t0": 0.0, "t1": 3.0, "lines": ["肩がガチガチな人ほど", "肩を回してもすぐ戻ります"], "hero_word": "すぐ戻ります", "palette": "coral", "fx": "pop_shine", "position": "top", "spoken_text": "Day2。肩がガチガチな人ほど、どれだけ肩を回してもすぐ元に戻ります。", "director_cue": "カメラ目線で静かに、でもハッキリと言い切る"}, {"t0": 3.0, "t1": 11.0, "lines": ["胸の前でTシャツを", "引っぱられたままの状態"], "hero_word": "引っぱられた", "palette": "coral", "fx": "tug_shake", "position": "bottom", "spoken_text": "なぜか。パソコン作業で胸の前の筋膜が緊張し、まるで胸の前でTシャツを下にグッと引っぱられている状態だからです。", "director_cue": "左手で胸の前をつまむ動き＋胸前筋膜映像を表示"}, {"t0": 11.0, "t1": 18.5, "lines": ["後ろの肩は毎日", "前に引っぱられ続けている"], "hero_word": "引っぱられ", "palette": "gold", "fx": "brush_underline", "position": "bottom", "spoken_text": "つまり肩が勝手に悪くなったのではなく、胸の前が引っぱるせいで後ろの肩と首が毎日耐えているだけなんです。", "director_cue": "『救い』が伝わる優しい語調へ切り替える"}, {"t0": 18.5, "t1": 30.0, "lines": ["鎖骨の下を押さえて", "腕をゆっくり後ろへ回す"], "hero_word": "押さえて", "palette": "emerald", "fx": "brush_underline", "position": "bottom", "spoken_text": "だから鎖骨のすぐ下の胸の前を手でしっかり押さえたまま、腕をゆっくり後ろへ大きく回して、筋膜のしわを伸ばしてみてください。", "director_cue": "実演ケア映像を上半分に表示しながら一緒に1回だけ回す"}, {"t0": 30.0, "t1": 38.0, "lines": ["呼吸が深くなったら", "それが正しい場所の合図"], "hero_word": "呼吸が深く", "palette": "gold", "fx": "pop_shine", "position": "bottom", "spoken_text": "終わったあと息が深く吸えたら、そこがあなたの肩を引っぱっていた場所です。保存して仕事の合間に試してみてね。", "director_cue": "深く息を吸ってほっとした表情で締める"}], "broll_windows": [{"t0": 3.0, "t1": 10.5, "broll_tag": "shoulder_fascia_chest_tension", "layout": "split_top"}, {"t0": 18.5, "t1": 29.0, "broll_tag": "shoulder_fascia_pin_care", "layout": "split_top"}, {"t0": 30.0, "t1": 36.0, "broll_tag": "shoulder_fascia_relief", "layout": "fullscreen"}], "post_pack": {"instagram_caption": "【20年腰痛と向き合った記録｜Day 2】\n肩こり・首こりがつらいとき、肩だけをほぐしてもすぐ戻ってしまう方が多いです。\n胸の前の筋膜が緊張していると、まるで胸の前でTシャツを引っぱられているように肩が前へ引かれます。\n\n① 鎖骨のすぐ下を手でしっかり押さえて固定\n② そのまま腕を後ろへゆっくり5回大きく回す\n③ 終わったあとの呼吸のしやすさを比べる\n\n【保存】してデスクワークの合間にやってみてください。\n胸の前を押さえたとき「いたっ」と感じた方は、コメントで『いたっ』か『かるい』と教えてくださいね。", "tiktok_caption": "肩を回す前に「鎖骨の下」を10秒押さえてみて。呼吸が変わります。", "youtube_title": "肩が重い人、回す前に「胸の前」を10秒押さえてみて【Day 2】", "pinned_comment": "鎖骨の下を押さえてみてどうでしたか？『いたっ』か『平気』で教えてくださいね！", "hashtags": ["#肩こりセルフケア", "#巻き肩", "#筋膜リリース", "#Mrボディハック", "#WHO基準カイロプラクター"]}}, {"episode_id": "batch01_ep03", "day_label": "Day 3", "title": "「もう歳だから」と腰を諦める前に、1分だけ聞いてほしい話", "theme": "過去の重み40%×WHO基準の希望60%（言葉の力でファン化）", "balance_ratio": "過去の重み55% × 専門家の希望45%", "target_duration_sec": 48, "shooting_note": "一番「この人の言葉なら聞きたい」と思われる回。テンポを少し落ち着かせ、誠実な語り口で。", "cues": [{"t0": 0.0, "t1": 3.8, "lines": ["「もう歳だから仕方ない」", "そう思っている人へ"], "hero_word": "もう歳だから", "palette": "gold", "fx": "pop_shine", "position": "top", "spoken_text": "Day3。もしあなたが今「この腰はもう歳だから仕方ない」と諦めかけているなら、少しだけ聞いてください。", "director_cue": "カメラのレンズ越しに一人に語りかける目線"}, {"t0": 3.8, "t1": 13.0, "lines": ["20年間ずっと腰を抱え", "好きなことも怖かった"], "hero_word": "20年間", "palette": "coral", "fx": "pop_shine", "position": "bottom", "spoken_text": "僕は12歳で腰の骨を折ってから20年間、どこへ行っても変わらなくて「一生このままだ」と本気で思っていました。", "director_cue": "過去のリアルな苦しさを飾らず淡々と伝える"}, {"t0": 13.0, "t1": 24.0, "lines": ["体を変えるきっかけは", "強い力じゃなかった"], "hero_word": "強い力", "palette": "gold", "fx": "brush_underline", "position": "bottom", "spoken_text": "でも東京カレッジ・オブ・カイロプラクティックで4200時間体の仕組みを学び、気づいたんです。体を変えるのは強い力じゃない。", "director_cue": "3D骨盤骨格の透視映像を差し込み、知性と信頼を見せる"}, {"t0": 24.0, "t1": 36.0, "lines": ["少し筋膜のしわを伸ばすだけで", "動きが変わる人がいる"], "hero_word": "筋膜のしわ", "palette": "emerald", "fx": "brush_underline", "position": "bottom", "spoken_text": "見ている場所をほんの少し変えて、硬くなった筋膜のしわを整えてあげるだけで、何年も重かった体がスッと軽くなる人がたくさんいます。", "director_cue": "穏やかな希望が伝わる表情で、手を胸の前で軽く開く"}, {"t0": 36.0, "t1": 48.0, "lines": ["あなたの体はまだ変わる", "一緒に見つけていこう"], "hero_word": "まだ変わる", "palette": "gold", "fx": "pop_shine", "position": "bottom", "spoken_text": "年齢のせいだと決める前に、見ている場所を一度見直してみてほしい。この発信で順番に伝えていくので、フォローして一緒に変えていきましょう。", "director_cue": "うなずきながら静かな笑顔で1.5秒余韻"}], "broll_windows": [{"t0": 4.0, "t1": 11.5, "broll_tag": "hip_fascia_hook", "layout": "split_top"}, {"t0": 14.0, "t1": 23.0, "broll_tag": "glute_3d_xray", "layout": "split_top"}, {"t0": 25.0, "t1": 34.5, "broll_tag": "hip_fascia_3d_tug", "layout": "split_top"}, {"t0": 38.0, "t1": 45.5, "broll_tag": "hip_fascia_relief_5", "layout": "fullscreen"}], "post_pack": {"instagram_caption": "【20年腰痛と向き合った記録｜Day 3】\n「もう歳だから」「体質だから」\nそう言って痛みを我慢している方に、僕が20年かけて見つけた視点を届けたくて実写で話し始めました。\n\n12歳で腰を痛めてから、ずっと「腰そのもの」ばかり追いかけていた頃は何も変わりませんでした。\nでも体のつながりと筋膜の仕組みを知ってから、同じように悩む方が笑顔で帰っていく姿を何百回も見てきました。\n\nあなたの体は、見る場所を変えればまだ軽くなれます。\n今いちばん長く続いているつらさはどこですか？【1】腰 【2】首肩 【3】股関節・お尻、番号で教えてくださいね。", "tiktok_caption": "「もう歳だから」と腰を諦める前に。20年悩んだ僕が見つけた視点。", "youtube_title": "「もう歳だから」と腰を諦める前に聞いてほしい話【Day 3】", "pinned_comment": "今いちばん長く続いている場所は？【1】腰 【2】首・肩 【3】その他（コメントで教えてください）", "hashtags": ["#慢性腰痛", "#カイロプラクティック", "#Mrボディハック", "#筋膜", "#中目黒"]}}, {"episode_id": "batch01_ep04", "day_label": "Day 4", "title": "20年かけて辿り着いた、腰を守る「たった1つの順番」", "theme": "講座・完全ガイド・直接施術への自然な信頼導線", "balance_ratio": "プロの納得70% × 原体験30%", "target_duration_sec": 45, "shooting_note": "売り込みゼロ・教育100%で「この人の20年分のガイドなら受けたい・学びたい」と自然に思わせる設計。", "cues": [{"t0": 0.0, "t1": 3.2, "lines": ["腰のケアで9割が間違う", "「順番」の話をします"], "hero_word": "「順番」", "palette": "coral", "fx": "pop_shine", "position": "top", "spoken_text": "Day4。腰のセルフケアで、9割の人が最初に間違えてしまう「順番」の話をします。", "director_cue": "指を1本立てて、明快にテーマを提示"}, {"t0": 3.2, "t1": 12.0, "lines": ["いきなり腰を伸ばす前に", "まず『足の付け根』をゆるめる"], "hero_word": "足の付け根", "palette": "gold", "fx": "brush_underline", "position": "bottom", "spoken_text": "いきなり腰を反らしたり伸ばしたりする前に、まず足の付け根とお腹の前の筋膜から順番にゆるめる必要があります。", "director_cue": "股関節前面の筋膜映像を上に表示して連動を視覚化"}, {"t0": 12.0, "t1": 22.0, "lines": ["前をほどかずに後ろを伸ばすと", "かえって腰が踏ん張る"], "hero_word": "踏ん張る", "palette": "coral", "fx": "tug_shake", "position": "bottom", "spoken_text": "前側がギュッと緊張したまま後ろだけを引っ張ると、腰は守ろうとして逆に踏ん張ってしまうからです。", "director_cue": "綱引きジェスチャーで直感的に見せる"}, {"t0": 22.0, "t1": 33.5, "lines": ["足の付け根を押さえて", "お尻を後ろへ軽く引く"], "hero_word": "軽く引く", "palette": "emerald", "fx": "brush_underline", "position": "bottom", "spoken_text": "立っていても座っていてもいいので、そけい部を押さえたままお尻を少し後ろへ引いて、筋膜のしわをじわっと伸ばしてみてください。", "director_cue": "実演ケアクリップを挟み、視聴者がすぐ真似できるように"}, {"t0": 33.5, "t1": 45.0, "lines": ["20年の学びを1つに", "順番で体はもっと軽くなる"], "hero_word": "順番", "palette": "gold", "fx": "pop_shine", "position": "bottom", "spoken_text": "僕の20年と臨床の知識をまとめた完全ガイドも準備しています。まずはこの順番を保存して、プロフィールの3D図鑑も見てみてね。", "director_cue": "押し売り感ゼロで、知的な笑顔で締める"}], "broll_windows": [{"t0": 3.5, "t1": 11.5, "broll_tag": "hip_fascia_3d_tug", "layout": "split_top"}, {"t0": 22.0, "t1": 32.5, "broll_tag": "hip_fascia_pin_care", "layout": "split_top"}, {"t0": 34.0, "t1": 41.0, "broll_tag": "hip_fascia_stretch_4", "layout": "fullscreen"}], "post_pack": {"instagram_caption": "【20年腰痛と向き合った記録｜Day 4】\n同じセルフケアでも「どの順番でやるか」だけで体の軽さは大きく変わります。\n\n① 足の付け根・お腹の前からゆるめる\n② 呼吸を使って筋膜のしわを伸ばす\n③ 最後に背中・腰が自然に伸びる感覚を確かめる\n\nこの「順番」を間違えないために、プロフィールの無料3D筋膜図鑑で「どこがつながっているか」を先に目で見ておくのがおすすめです。\n20年かけて整理した『腰痛完全ガイド』動画も準備中なので、楽しみに待っていてください！\n\n腰を伸ばす前に付け根からやるのは【1】知ってた 【2】初めて知った、どっちですか？", "tiktok_caption": "腰のケアで9割が間違う『順番』。伸ばす前に足の付け根を押さえてみて！", "youtube_title": "20年かけて辿り着いた、腰を守るたった1つの順番【Day 4】", "pinned_comment": "ケアの『順番』は【1】知ってた 【2】初めて知った、数字で教えてね！", "hashtags": ["#腰痛対策", "#筋膜", "#セルフケア", "#Mrボディハック", "#Rooton"]}}];
+    const PREVIEWS = [];
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.display = 'block';
+      clearTimeout(window._toastT);
+      window._toastT = setTimeout(() => { el.style.display = 'none'; }, 1800);
+    }
+
+    // Tabs
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    // Revenue Simulator
+    const gEl = document.getElementById('rng-guide');
+    const cEl = document.getElementById('rng-club');
+    const pEl = document.getElementById('rng-prog');
+    const clEl = document.getElementById('rng-clinic');
+    function updateSim() {
+      const g = Number(gEl.value), c = Number(cEl.value), p = Number(pEl.value), cl = Number(clEl.value);
+      const revG = g * 9800, revC = c * 4980, revP = p * 29800, revCl = cl * 10000;
+      document.getElementById('val-guide').textContent = g + '本（' + revG.toLocaleString() + '円）';
+      document.getElementById('val-club').textContent = c + '名（' + revC.toLocaleString() + '円）';
+      document.getElementById('val-prog').textContent = p + '名（' + revP.toLocaleString() + '円）';
+      document.getElementById('val-clinic').textContent = cl + '万円';
+      document.getElementById('sim-total').textContent = (revG + revC + revP + revCl).toLocaleString() + '円';
+    }
+    [gEl, cEl, pEl, clEl].forEach(el => el.addEventListener('input', updateSim));
+    updateSim();
+
+    // Render Scripts
+    function renderScripts() {
+      const root = document.getElementById('scripts-container');
+      root.innerHTML = '';
+      SCRIPTS.forEach((ep, idx) => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        const cuesHtml = (ep.cues || []).map(c => `
+          <div class="cue-item">
+            <div class="cue-time">${c.t0}秒〜${c.t1}秒 ｜ 強調：${c.hero_word || ''}</div>
+            <div class="cue-spoken">${c.spoken_text || (c.lines || []).join(' ')}</div>
+            <div class="cue-dir">演出メモ：${c.director_cue || ''}</div>
+          </div>
+        `).join('');
+        const brollText = (ep.broll_windows || []).map(b => `${b.t0}〜${b.t1}s（${b.layout === 'fullscreen' ? '全画面' : '上下分割'}）`).join(' ／ ');
+        const igCap = (ep.post_pack && ep.post_pack.instagram_caption) ? ep.post_pack.instagram_caption : '';
+        card.innerHTML = `
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+            <div>
+              <span class="badge badge-gold">${ep.day_label || ''}</span>
+              <span class="badge badge-cyan">約${ep.target_duration_sec || 40}秒</span>
+            </div>
+            <button class="btn btn-gold" data-tp-idx="${idx}">カンペ画面を開く</button>
+          </div>
+          <h3 class="serif" style="margin:6px 0 8px;font-size:18px;">${ep.title}</h3>
+          <p style="font-size:13px;color:var(--muted);margin:0 0 12px;">バランス：${ep.balance_ratio || ''} ／ 自動差し込み映像：${brollText}</p>
+          ${cuesHtml}
+          <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;">
+            <button class="btn btn-outline" data-copy-idx="${idx}">投稿文とコメント質問をコピー</button>
+          </div>
+        `;
+        root.appendChild(card);
+      });
+
+      root.querySelectorAll('[data-tp-idx]').forEach(btn => {
+        btn.addEventListener('click', () => openTeleprompter(Number(btn.dataset.tpIdx)));
+      });
+      root.querySelectorAll('[data-copy-idx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const ep = SCRIPTS[Number(btn.dataset.copyIdx)];
+          const pp = ep.post_pack || {};
+          const txt = (pp.instagram_caption || '') + '\n\n' + (pp.hashtags || []).join(' ') + '\n\n【固定コメント案】\n' + (pp.pinned_comment || '');
+          navigator.clipboard.writeText(txt).then(() => showToast('投稿文をコピーしました'));
+        });
+      });
+    }
+    renderScripts();
+
+    // Teleprompter Logic
+    let tpRunning = false, tpTimerId = null, tpSec = 0, tpSpeedIdx = 1, tpSizeIdx = 0;
+    const tpSpeeds = [{ label: 'ゆっくり', px: 0.7 }, { label: '標準', px: 1.25 }, { label: '速い', px: 2.0 }];
+    const tpSizes = [{ label: '大', px: '28px' }, { label: '特大', px: '36px' }];
+    let tpRaf = null;
+
+    function openTeleprompter(idx) {
+      const ep = SCRIPTS[idx];
+      document.getElementById('tp-title').textContent = `${ep.day_label || ''}：${ep.title}`;
+      const body = document.getElementById('tp-body');
+      body.innerHTML = (ep.cues || []).map(c => `
+        <div class="tp-line" style="font-size:${tpSizes[tpSizeIdx].px}">
+          <small>${c.t0}秒〜${c.t1}秒 ｜ ${c.director_cue || ''}</small>
+          ${c.spoken_text || (c.lines || []).join(' ')}
+        </div>
+      `).join('');
+      body.scrollTop = 0;
+      tpSec = 0;
+      updateTpTimer();
+      stopTp();
+      document.getElementById('tp-overlay').classList.add('open');
+    }
+    function updateTpTimer() {
+      const m = String(Math.floor(tpSec / 60)).padStart(2, '0');
+      const s = String(tpSec % 60).padStart(2, '0');
+      document.getElementById('tp-timer').textContent = `${m}:${s}`;
+    }
+    function stepScroll() {
+      if (!tpRunning) return;
+      document.getElementById('tp-body').scrollTop += tpSpeeds[tpSpeedIdx].px;
+      tpRaf = requestAnimationFrame(stepScroll);
+    }
+    function startTp() {
+      tpRunning = true;
+      document.getElementById('tp-play').textContent = '一時停止';
+      tpTimerId = setInterval(() => { tpSec++; updateTpTimer(); }, 1000);
+      tpRaf = requestAnimationFrame(stepScroll);
+    }
+    function stopTp() {
+      tpRunning = false;
+      document.getElementById('tp-play').textContent = '自動スクロール開始';
+      clearInterval(tpTimerId);
+      cancelAnimationFrame(tpRaf);
+    }
+    document.getElementById('tp-play').addEventListener('click', () => tpRunning ? stopTp() : startTp());
+    document.getElementById('tp-close').addEventListener('click', () => {
+      stopTp();
+      document.getElementById('tp-overlay').classList.remove('open');
+    });
+    document.getElementById('tp-reset').addEventListener('click', () => {
+      stopTp();
+      document.getElementById('tp-body').scrollTop = 0;
+      tpSec = 0;
+      updateTpTimer();
+    });
+    document.getElementById('tp-speed').addEventListener('click', () => {
+      tpSpeedIdx = (tpSpeedIdx + 1) % tpSpeeds.length;
+      document.getElementById('tp-speed').textContent = '速度: ' + tpSpeeds[tpSpeedIdx].label;
+    });
+    document.getElementById('tp-size').addEventListener('click', () => {
+      tpSizeIdx = (tpSizeIdx + 1) % tpSizes.length;
+      document.getElementById('tp-size').textContent = '文字: ' + tpSizes[tpSizeIdx].label;
+      document.querySelectorAll('.tp-line').forEach(el => el.style.fontSize = tpSizes[tpSizeIdx].px);
+    });
+
+    // Previews Tab
+    function renderPreviews() {
+      const root = document.getElementById('previews-container');
+      if (!PREVIEWS.length) {
+        root.innerHTML = `
+          <div class="card">
+            <span class="badge badge-gold">初回撮影スタンバイ中</span>
+            <h3 style="margin:10px 0 6px;">最初の実写動画をお待ちしています</h3>
+            <p style="font-size:14px;color:var(--muted);margin:0;">3番タブの「台本＆カンペ」を見ながらスマホで1〜4本を撮影し、専用フォルダへ入れて自動編集を実行すると、この画面に完成動画・1秒チェック画像・投稿文コピー欄が自動で並びます。</p>
+          </div>`;
+        return;
+      }
+      root.innerHTML = PREVIEWS.map((pv, i) => `
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+            <strong>${pv.day_label ? pv.day_label + '｜' : ''}${pv.title}</strong>
+            <span class="badge ${pv.compliance_passed ? 'badge-ok' : 'badge-ng'}">${pv.compliance_passed ? '法規・日本語チェック合格' : '表現要確認'}</span>
+          </div>
+          <p style="font-size:13px;color:var(--muted);">仕上がり尺：${pv.cut_stats.edited_duration_sec || '-'}秒（無音${pv.cut_stats.seconds_trimmed || 0}秒カット済み） ／ 容量：${pv.size_mb} MB</p>
+          <video class="preview-player" controls playsinline preload="metadata" src="${pv.preview_rel}"></video>
+          <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;">
+            <button class="btn btn-outline" onclick="copyPreviewCap(${i})">投稿文をコピー</button>
+          </div>
+          ${pv.qa_rel ? `<details style="margin-top:12px;"><summary style="cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;">1秒ごと確認シートを見る</summary><img class="qa-img" src="${pv.qa_rel}" alt="1秒ごと確認画像"></details>` : ''}
+        </div>
+      `).join('');
+    }
+    window.copyPreviewCap = function(i) {
+      const pp = (PREVIEWS[i] && PREVIEWS[i].post_pack) || {};
+      const txt = (pp.instagram_caption || '') + '\n\n' + (pp.hashtags || []).join(' ') + '\n\n【固定コメント案】\n' + (pp.pinned_comment || '');
+      navigator.clipboard.writeText(txt).then(() => showToast('投稿文をコピーしました'));
+    };
+    renderPreviews();
+
+    // Checklist Persistence
+    document.querySelectorAll('#shoot-checklist input[type=checkbox]').forEach(cb => {
+      const k = 'mbh_live_' + cb.dataset.key;
+      cb.checked = localStorage.getItem(k) === '1';
+      cb.addEventListener('change', () => localStorage.setItem(k, cb.checked ? '1' : '0'));
+    });
+  </script>
+</body>
+</html>
