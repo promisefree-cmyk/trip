@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>うっかり彼氏×愛ある彼女のシネマ日常｜収益化チーム提案書</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --film: #1C1F26;
+      --film-soft: #272B34;
+      --paper: #FAF7F2;
+      --paper-warm: #F1EAE0;
+      --card: #FFFFFF;
+      --border: #E4DACB;
+      --amber: #C68B3C;
+      --sage: #3A6B5C;
+      --rose: #B45309;
+      --ink: #1F242D;
+      --muted: #525B6B;
+      --radius: 16px;
+      --shadow: 0 10px 26px rgba(28, 31, 38, 0.06);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    .serif { font-family: 'Shippori Mincho', serif; }
+    .hero {
+      background: var(--film);
+      color: var(--paper);
+      padding: 28px 18px 22px;
+      border-bottom: 3px solid var(--amber);
+    }
+    .hero-inner { max-width: 960px; margin: 0 auto; }
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: #F3D19C;
+      border: 1px solid rgba(198, 139, 60, 0.5);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(22px, 4.5vw, 31px);
+      line-height: 1.38;
+    }
+    .hero p {
+      margin: 0;
+      color: #CBD5E1;
+      font-size: 14px;
+      max-width: 680px;
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+      font-size: 12px;
+    }
+    .pill {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 5px 12px;
+      border-radius: 999px;
+      color: #F1F5F9;
+    }
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 247, 242, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-tabs {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      gap: 6px;
+      padding: 10px 12px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex: 0 0 auto;
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--film);
+      color: var(--paper);
+      border-color: var(--film);
+    }
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 16px 72px;
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .section-title {
+      font-size: 20px;
+      margin: 0 0 12px;
+      color: var(--film);
+      padding-left: 12px;
+      border-left: 4px solid var(--amber);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .card-dark {
+      background: var(--film-soft);
+      color: var(--paper);
+      border: 1px solid rgba(198, 139, 60, 0.45);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .ratio-bar {
+      display: flex;
+      min-height: 46px;
+      border-radius: 12px;
+      overflow: hidden;
+      margin: 12px 0;
+      font-weight: 700;
+      font-size: clamp(11px, 2.9vw, 13px);
+      line-height: 1.25;
+      text-align: center;
+    }
+    .ratio-a {
+      width: 70%;
+      background: var(--film);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 8px;
+    }
+    .ratio-b {
+      width: 30%;
+      background: var(--amber);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 8px;
+    }
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      padding: 11px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--paper-warm);
+      color: var(--film);
+      font-weight: 700;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .badge-amber { background: rgba(198, 139, 60, 0.16); color: #8A5B1A; }
+    .badge-sage { background: rgba(58, 107, 92, 0.14); color: var(--sage); }
+    .badge-ng { background: rgba(180, 83, 9, 0.13); color: var(--rose); }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .sim-box {
+      background: var(--paper-warm);
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+    .sim-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .sim-row input[type=range] {
+      grid-column: 1 / -1;
+      width: 100%;
+      accent-color: var(--film);
+      min-height: 32px;
+    }
+    .sim-total {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--film);
+    }
+    .beat {
+      border-left: 3px solid var(--amber);
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      background: var(--paper);
+      border-radius: 0 10px 10px 0;
+    }
+    .beat-sec { font-size: 12px; font-weight: 700; color: var(--sage); }
+    .beat-voice { font-size: 15px; font-weight: 700; margin: 4px 0; }
+    .beat-meta { font-size: 12px; color: var(--muted); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--film);
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .btn-amber {
+      background: var(--amber);
+      color: #FFFFFF;
+      border-color: transparent;
+    }
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--film);
+      color: var(--paper);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      display: none;
+      z-index: 999;
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <span class="eyebrow">5役チーム会議 厳選プラン</span>
+      <h1 class="serif">映画みたいなシネマ映像 7 × 彼女の愛あるツッコミ 3<br>うっかり彼氏との日常 収益化プラン</h1>
+      <p>ナカモトフウフの「映像美×等身大のリアル」を、顔出しなし・炎上ゼロ・高単価物販へ翻訳した完全匿名テスト計画です。</p>
+      <div class="meta-row">
+        <span class="pill">更新：2026-12-12 15:35:56</span>
+        <span class="pill">制作時間：週30分から試作可能</span>
+        <span class="pill">本業アカウント完全分離</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-wrap" aria-label="提案書メニュー">
+    <div class="nav-tabs">
+      <button class="tab-btn active" data-tab="strategy">1. 最適路線の結論</button>
+      <button class="tab-btn" data-tab="revenue">2. 収益化＆グッズ10選</button>
+      <button class="tab-btn" data-tab="scripts">3. 初回テスト台本3本</button>
+      <button class="tab-btn" data-tab="safety">4. 炎上ゼロ＆運用</button>
+    </div>
+  </nav>
+
+  <main>
+    <section id="tab-strategy" class="panel active">
+      <h2 class="section-title serif">チーム満場一致：純シネマでも純コミカルでもなく「ギャップ7:3」</h2>
+      <div class="card">
+        <p><strong>結論：美しい映画風の映像（7割）に、彼女の冷静で愛のあるボソッとツッコミ（3割）を乗せる形</strong>が、初速の再生数・保存数・物販単価のすべてで最も伸びます。</p>
+        <div class="ratio-bar">
+          <div class="ratio-a">映画風の綺麗な映像 70%</div>
+          <div class="ratio-b">愛ある冷静ツッコミ 30%</div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>路線パターン</th><th>強み</th><th>弱い点・リスク</th></tr></thead>
+            <tbody>
+              <tr><td><strong>A：純シネマティック</strong></td><td>世界観が綺麗・PR単価が高い</td><td>冒頭2秒が静かすぎて伸びにくく、撮影も大変</td></tr>
+              <tr><td><strong>B：純コミカル</strong></td><td>初速は出やすい</td><td>相手をからかう空気になりやすく炎上＆低単価になりがち</td></tr>
+              <tr><td><strong>🏆 C：シネマ7 × ツッコミ3</strong></td><td><strong>0.5秒で目を奪い、1.5秒の裏切りで保存と応援が集まる</strong></td><td><strong>最後を必ず「暮らしの工夫で仲直り」にすると無敵</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <h2 class="section-title serif">辛辣参謀の提案：本業を圧迫しない2つの撮影スタイル</h2>
+      <div class="card-dark">
+        <p style="margin-top:0;color:#F3D19C;font-weight:700;">本業の週2実写を先に軌道に乗せるのが最優先。この企画は以下のどちらか「省エネ匿名スタイル」で実験してください。</p>
+        <div class="grid-2">
+          <div>
+            <span class="badge badge-amber">おすすめ① 手元・後ろ姿スマホ実写</span>
+            <p style="font-size:14px;color:#E2E8F0;">顔は出さず、コーヒーや冷蔵庫や玄関など手元・後ろ姿をスマホで週30分撮影。後から彼女の落ち着いた声を入れるだけで映画風になります。</p>
+          </div>
+          <div>
+            <span class="badge badge-sage">おすすめ② AIシネマ実写モデル固定</span>
+            <p style="font-size:14px;color:#E2E8F0;">カメラ撮影ゼロ。既存の生成クレジット範囲内で固定の映画調カップル像を作り、完全自動で週3本回して市場テストができます。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-revenue" class="panel">
+      <h2 class="section-title serif">月収シミュレーション（物販 × 有料ガイド × 長尺・PR）</h2>
+      <div class="card">
+        <p style="margin-top:0;font-size:14px;color:var(--muted);">あるあるを見て笑って終わりではなく、「これでケンカ消えた」と解決アイテムや暮らしのルール表につなげる3本柱です。</p>
+        <div class="sim-box">
+          <div class="sim-row">
+            <span>① 便利グッズ紹介（1件あたり報酬目安800円）</span>
+            <strong id="v-goods">150件（120,000円）</strong>
+            <input type="range" id="r-goods" min="0" max="500" step="10" value="150">
+          </div>
+          <div class="sim-row">
+            <span>② 暮らしの仕組み化シート・note（1,480円）</span>
+            <strong id="v-note">80部（118,400円）</strong>
+            <input type="range" id="r-note" min="0" max="300" step="5" value="80">
+          </div>
+          <div class="sim-row">
+            <span>③ YouTube広告 ＆ 暮らし系PR案件（万円）</span>
+            <strong id="v-ads">15万円</strong>
+            <input type="range" id="r-ads" min="0" max="60" step="1" value="15">
+          </div>
+          <hr style="border:none;border-top:1px solid var(--border);margin:14px 0;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;">
+            <strong>月間収益イメージ合計</strong>
+            <div class="sim-total" id="sim-sum">388,400円</div>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="section-title serif">動画から自然に売れる「仲良く暮らす便利グッズ」10選</h2>
+      <div id="goods-grid" class="grid-2"></div>
+    </section>
+
+    <section id="tab-scripts" class="panel">
+      <h2 class="section-title serif">今すぐテストできる初回ショート台本 3本</h2>
+      <p style="margin-top:0;font-size:14px;color:var(--muted);">すべて「映画風の綺麗な画 → 0.3秒無音からの冷静ツッコミ → 仲良く暮らすアイテム紹介 → コメント質問」の黄金型です。</p>
+      <div id="scripts-box"></div>
+    </section>
+
+    <section id="tab-safety" class="panel">
+      <h2 class="section-title serif">炎上ゼロ・審査合格の言葉選びルール</h2>
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>避ける表現（炎上・制限の原因）</th><th>愛される言い換え（保存・ファン化）</th></tr></thead>
+            <tbody>
+              <tr><td><span class="badge badge-ng">禁止</span> 診断名を笑いのオチや見下しに使う</td><td><strong><span class="badge badge-sage">推奨</span></strong> 「うっかり多めな彼氏」「マイペースな彼氏」と表現</td></tr>
+              <tr><td><span class="badge badge-ng">禁止</span> 「なんでできないの」と責めて終わる</td><td><strong><span class="badge badge-sage">推奨</span></strong> 「悪気がないと分かるから、仕組みで助け合う」で締める</td></tr>
+              <tr><td><span class="badge badge-ng">禁止</span> 本業の話題や実名・自宅を特定させる要素</td><td><strong><span class="badge badge-sage">推奨</span></strong> 本業とは完全別アカウント・別回線・別世界観で徹底隔離</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast">コピーしました</div>
+
+  <script>
+    const GOODS = [{"no": 1, "pain": "鍵・財布が行方不明", "item": "超薄型紛失防止カードタグ", "copy": "スマホから音を鳴らすだけで朝の捜索ゼロ", "price": "約3,500円"}, {"no": 2, "pain": "あと何分の感覚が薄い", "item": "色面で残りが減る視覚タイマー", "copy": "急かさずに自分から動ける安心アイテム", "price": "約3,000円"}, {"no": 3, "pain": "靴下・服がソファに散らばる", "item": "投げるだけオープンバスケット", "copy": "「開けてしまう」動作をなくして床を守る", "price": "約3,200円"}, {"no": 4, "pain": "充電ケーブルがいつも迷子", "item": "マグネット式ケーブルホルダー", "copy": "机の端でピタッと止まるだけで散らからない", "price": "約1,500円"}, {"no": 5, "pain": "予定・ゴミ出しを忘れる", "item": "冷蔵庫用マグネットクリアボード", "copy": "視界のど真ん中に置けばすれ違い半減", "price": "約1,800円"}, {"no": 6, "pain": "玄関で忘れ物に気づく", "item": "磁石で付く玄関ドア収納トレー", "copy": "ドアを開ける目線に必需品を全部まとめる", "price": "約2,400円"}, {"no": 7, "pain": "集中して呼びかけに気づかない", "item": "オープンイヤー型イヤホン", "copy": "外の音が聞こえるから返事が途切れない", "price": "約15,000円"}, {"no": 8, "pain": "買い物の二重買い・抜け漏れ", "item": "共有お買い物チェックメモ", "copy": "リアルタイム同期で買い直しゼロ", "price": "無料〜"}, {"no": 9, "pain": "家事のひと手間が億劫", "item": "自動開閉ゴミ箱＆簡単洗剤", "copy": "1動作減らすだけでお互いの余裕が増える", "price": "約4,000円"}, {"no": 10, "pain": "夜の切り替えが苦手", "item": "暖色スマート間接照明", "copy": "時間になったら優しい光で休む合図を出す", "price": "約3,800円"}];
+    const SCRIPTS = [{"ep": "第1話", "title": "映画みたいな丁寧な朝、でも彼氏の鍵は冷蔵庫の中", "goods": "超薄型紛失防止カードタグ", "timeline": [{"sec": "0〜2.5秒", "visual": "【映画調】朝の窓光。丁寧にコーヒーを注ぐ手元。", "voice": "まるで映画みたいに静かで丁寧な朝。", "telop": "丁寧な暮らしに憧れる朝。"}, {"sec": "2.5〜4.5秒", "visual": "【無音0.3秒→切替】冷蔵庫を開けるとバターの横に鍵。", "voice": "……なのに彼氏の鍵は、いつも冷蔵庫から見つかります。", "telop": "でも彼氏の鍵は、なぜか冷蔵庫。"}, {"sec": "4.5〜12秒", "visual": "出かける直前に慌てて探す後ろ姿（少し早送り）。", "voice": "毎回出かける5分前に大捜索が始まって、空気が重くなるのが悩みでした。", "telop": "出かける5分前の大捜索。"}, {"sec": "12〜21秒", "visual": "【解決】薄いカードタグを財布から出しスマホで鳴らす手元。", "voice": "怒るのをやめて、この薄いカードを鍵と財布に忍ばせただけ。探す時間ゼロで笑顔が増えました。", "telop": "怒らず『仕組み』で解決した。"}, {"sec": "21〜25秒", "visual": "2人で仲良くコーヒーを持つ手元。", "voice": "冷蔵庫から変なもの出たことある人は、コメントで1か2で教えてね。", "telop": "あるある？ 1・ある ／ 2・ない"}], "caption": "丁寧な暮らしを目指していたはずなのに、朝の冷蔵庫から車の鍵が出てきました。\n最初は「なんでそこ置くの！」ってケンカになりそうだったけど、怒る代わりに『薄いカードタグ』を鍵と財布に入れたら探す時間がゼロに。\n同じ体験がある人は【1】ある 【2】ない、コメントで数字1つ教えてね！", "hashtags": "#カップル日常 #うっかり彼氏 #暮らしの知恵 #丁寧な暮らし #便利グッズ"}, {"ep": "第2話", "title": "あと5分で家を出るはずが、急に棚の掃除を始めた彼氏", "goods": "色面で残りが減る視覚タイマー", "timeline": [{"sec": "0〜2.5秒", "visual": "【映画調】玄関の鏡の前でお出かけ準備を整える手元。", "voice": "今日は時間どおりに映画のワンシーンみたいに優雅に出かける予定でした。", "telop": "あと5分で出発の予定。"}, {"sec": "2.5〜5秒", "visual": "【無音0.3秒→切替】なぜか雑巾を持って本棚を拭き始める後ろ姿。", "voice": "あと5分なのに、なぜか急に本棚の拭き掃除を始めました。", "telop": "なぜか今、棚の大掃除スタート。"}, {"sec": "5〜13秒", "visual": "時計と穏やかに見守る彼女の目線カット。", "voice": "悪気はないんです。ただ『あと5分』の感覚が頭の中でぼんやりしてるだけ。", "telop": "『あと5分』の感覚が違うだけ。"}, {"sec": "13〜22秒", "visual": "【解決】赤い色面がゆっくり減る視覚タイマーを机に置く手元。", "voice": "言葉で急かすのをやめて、残り時間が色で見えるタイマーを置いたら、自分から動けるように。", "telop": "色で伝えるタイマーで仲直り。"}, {"sec": "22〜25秒", "visual": "笑顔でドアノブに手をかける2人。", "voice": "出かける直前に別のこと始めちゃう人、周りにいますか？", "telop": "直前に掃除しがち？ コメントで教えて"}], "caption": "出かける5分前に急に掃除や片付けを始めちゃうの、あるあるじゃないですか？\n言葉で「早くして！」と伝えるとお互いピリピリするから、残り時間が色で見えるタイマーに任せたら驚くほど穏やかに出かけられるようになりました。\n保存して試してみてね。あなたの周りにはいる？【1】まさにそう 【2】私がそれ", "hashtags": "#カップルあるある #時間管理 #暮らしの工夫 #仲良しカップル #ライフハック"}, {"ep": "第3話", "title": "毎日リビングに靴下が咲く謎、1つのカゴでケンカが消えた日", "goods": "投げるだけオープンバスケット", "timeline": [{"sec": "0〜2.5秒", "visual": "【映画調】夕日の差し込む整ったリビングの引き画。", "voice": "一日がんばって帰る、大好きなリビング。", "telop": "理想のおしゃれなリビング。"}, {"sec": "2.5〜5秒", "visual": "【切替】ソファの足元に丸まった靴下が2つ転がる。", "voice": "毎日そこに咲く、見事な脱ぎたて靴下の花。", "telop": "毎日ソファに咲く『脱ぎたて靴下』。"}, {"sec": "5〜13秒", "visual": "フタ付きの洗濯カゴを開け閉めして面倒くさそうな手元。", "voice": "フタを開けて入れる動作が1つ増えるだけで、人は戻せなくなるらしいです。", "telop": "1動作増えるだけで戻せない。"}, {"sec": "13〜22秒", "visual": "【解決】ソファ横のオシャレなカゴへ靴下をポイッと投げる映像。", "voice": "注意するのをやめて、定位置の横に『投げるだけのカゴ』を置いたら、ケンカがゼロになりました。", "telop": "投げるだけカゴでケンカゼロ。"}, {"sec": "22〜26秒", "visual": "カゴがすっきり収まった夕方の部屋。", "voice": "靴下あるある、みんなは許せる？それとも毎日拾ってる？コメントで教えてね。", "telop": "あなたは 1・許せる ／ 2・毎日拾ってる"}], "caption": "なぜソファの下から毎日靴下が生えてくるのか問題。\n「洗濯カゴに入れてよ！」と言い続けるのに疲れて、靴下を脱ぐ定位置の真横に『フタなしのカゴ』を置いたら、それだけで一発解決しました。\n同じ悩みがある人は【保存】して試してみてね！あなたは【1】見守る派 【2】毎日拾う派、どっちですか？", "hashtags": "#同棲あるある #片付け術 #暮らしを整える #カップルvlog #収納アイデア"}];
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.display = 'block';
+      clearTimeout(window._t);
+      window._t = setTimeout(() => { el.style.display = 'none'; }, 1800);
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    const rg = document.getElementById('r-goods'), rn = document.getElementById('r-note'), ra = document.getElementById('r-ads');
+    function calcSim() {
+      const g = Number(rg.value), n = Number(rn.value), a = Number(ra.value);
+      const vg = g * 800, vn = n * 1480, va = a * 10000;
+      document.getElementById('v-goods').textContent = g + '件（' + vg.toLocaleString() + '円）';
+      document.getElementById('v-note').textContent = n + '部（' + vn.toLocaleString() + '円）';
+      document.getElementById('v-ads').textContent = a + '万円';
+      document.getElementById('sim-sum').textContent = (vg + vn + va).toLocaleString() + '円';
+    }
+    [rg, rn, ra].forEach(el => el.addEventListener('input', calcSim));
+    calcSim();
+
+    document.getElementById('goods-grid').innerHTML = GOODS.map(g => `
+      <div class="card" style="margin-bottom:0;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;">
+          <span class="badge badge-amber">No.${g.no}</span>
+          <span style="font-size:12px;color:var(--muted);">${g.price}</span>
+        </div>
+        <strong style="font-size:16px;display:block;margin-bottom:4px;">${g.item}</strong>
+        <div style="font-size:13px;color:var(--rose);margin-bottom:6px;">悩み：${g.pain}</div>
+        <div style="font-size:13px;color:var(--sage);">ひと言：${g.copy}</div>
+      </div>
+    `).join('');
+
+    document.getElementById('scripts-box').innerHTML = SCRIPTS.map((s, idx) => `
+      <div class="card">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:8px;">
+          <div><span class="badge badge-amber">${s.ep}</span> <span class="badge badge-sage">${s.goods}</span></div>
+        </div>
+        <h3 class="serif" style="margin:4px 0 12px;font-size:18px;">${s.title}</h3>
+        ${s.timeline.map(b => `
+          <div class="beat">
+            <div class="beat-sec">${b.sec} ｜ 字幕：${b.telop}</div>
+            <div class="beat-voice">語り：${b.voice}</div>
+            <div class="beat-meta">映像：${b.visual}</div>
+          </div>
+        `).join('')}
+        <button class="btn btn-amber" onclick="copyCap(${idx})" style="margin-top:8px;">投稿文とハッシュタグをコピー</button>
+      </div>
+    `).join('');
+
+    window.copyCap = function(idx) {
+      const s = SCRIPTS[idx];
+      navigator.clipboard.writeText(s.caption + '\n\n' + s.hashtags).then(() => showToast('投稿文をコピーしました'));
+    };
+  </script>
+</body>
+</html>
