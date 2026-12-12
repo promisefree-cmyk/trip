@@ -152,12 +152,14 @@
     }
     .ratio-bar {
       display: flex;
-      height: 42px;
+      min-height: 46px;
       border-radius: 12px;
       overflow: hidden;
       margin: 12px 0;
       font-weight: 700;
-      font-size: 13px;
+      font-size: clamp(11px, 2.9vw, 13px);
+      line-height: 1.25;
+      text-align: center;
     }
     .ratio-past {
       width: 40%;
@@ -166,6 +168,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      padding: 6px 8px;
     }
     .ratio-pro {
       width: 60%;
@@ -174,6 +177,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      padding: 6px 8px;
     }
     table {
       width: 100%;
@@ -360,7 +364,7 @@
       <div class="meta-strip">
         <span class="meta-pill">投稿目標：週2本の実写配信</span>
         <span class="meta-pill">先生の作業：撮影45分＋確認3分</span>
-        <span class="meta-pill">最終更新：2026-12-12 12:35</span>
+        <span class="meta-pill">最終更新：2026-12-12 12:37:49</span>
       </div>
     </div>
   </header>
@@ -382,8 +386,8 @@
       <div class="card">
         <p><strong>結論：過去の重み 40% × WHO基準プロの納得 60%</strong>で語ることが、1万円講座と直接施術の両方を伸ばす最短ルートです。</p>
         <div class="ratio-bar" aria-label="構成比率">
-          <div class="ratio-past">過去の重み 40%（共感）</div>
-          <div class="ratio-pro">WHO基準プロの納得 60%（信頼）</div>
+          <div class="ratio-past">過去の重み 40%</div>
+          <div class="ratio-pro">WHO基準プロの納得 60%</div>
         </div>
         <div class="grid-2">
           <div>
@@ -464,7 +468,7 @@
           <div class="sim-row">
             <span>④ 中目黒での直接施術＆上位個別枠（万円）</span>
             <strong id="val-clinic">76万円</strong>
-            <input type="range" id="rng-clinic" min="20" max="150" step="5" value="76">
+            <input type="range" id="rng-clinic" min="20" max="150" step="1" value="76">
           </div>
           <hr style="border:none;border-top:1px solid var(--border);margin:14px 0;">
           <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;">
