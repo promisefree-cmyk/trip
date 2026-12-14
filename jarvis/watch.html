@@ -1,1156 +1,360 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<meta name="robots" content="noindex, nofollow, noarchive" />
-<meta name="theme-color" content="#000000" />
-<meta name="apple-mobile-web-app-capable" content="yes" />
-<title>J.A.R.V.I.S. Watch 8 司令室</title>
-<link rel="manifest" href="./watch_manifest.json" />
-<link rel="icon" type="image/svg+xml" href="./icon.svg" />
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"/>
+<meta name="robots" content="noindex,nofollow,noarchive"/>
+<meta name="theme-color" content="#000"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<title>J.A.R.V.I.S. Watch 8</title>
+<link rel="manifest" href="./watch_manifest.json"/>
+<link rel="icon" type="image/svg+xml" href="./icon.svg"/>
 <style>
-:root {
-  --bg: #000000;
-  --surf: #11161F;
-  --surf2: #171E2B;
-  --line: #232F42;
-  --txt: #F8FAFC;
-  --sub: #A3B3C6;
-  --green: #10B981;
-  --gold: #F59E0B;
-  --cyan: #38BDF8;
-  --red: #EF4444;
-  --reader-size: 16px;
-}
-* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-html, body {
-  margin: 0; padding: 0; width: 100%; height: 100%;
-  background: var(--bg); color: var(--txt);
-  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
-  font-size: 14px; line-height: 1.45; overflow-x: hidden;
-}
-button, input, textarea { font-family: inherit; color: inherit; }
-[hidden] { display: none !important; }
-
-.stage {
-  min-height: 100vh; width: 100%;
-  display: flex; align-items: center; justify-content: center; gap: 28px;
-  padding: 18px;
-  background: radial-gradient(circle at 30% 25%, #0D1522 0%, #000000 72%);
-}
-.watch-bezel {
-  position: relative; width: 420px; height: 420px; border-radius: 50%; padding: 10px;
-  background: linear-gradient(145deg, #252F3D, #080B10);
-  box-shadow: 0 0 0 2px #2F3C4E, 0 24px 60px rgba(0,0,0,0.88);
-  flex-shrink: 0; transition: all 0.2s ease;
-}
-.watch-screen {
-  position: relative; width: 100%; height: 100%; border-radius: 50%;
-  -webkit-clip-path: circle(50% at 50% 50%); clip-path: circle(50% at 50% 50%);
-  isolation: isolate;
-  background: #000000; overflow: hidden; display: flex; flex-direction: column;
-  border: 1px solid #1C2534;
-}
-.outer-ring {
-  position: absolute; inset: 0; width: 100%; height: 100%;
-  pointer-events: none; z-index: 30;
-}
-.ring-spin { transform-origin: 200px 200px; animation: spinArc 2.4s linear infinite; }
-@keyframes spinArc { to { transform: rotate(360deg); } }
-
-/* PC view switch */
-body.view-phone .watch-bezel { width: 390px; height: 680px; border-radius: 36px; padding: 10px; }
-body.view-phone .watch-screen { border-radius: 28px; clip-path: none; -webkit-clip-path: none; }
-body.view-phone .outer-ring { display: none; }
-body.view-phone .pane, body.view-phone .modal-scroll { padding-left: 16px; padding-right: 16px; padding-bottom: 48px; }
-body.view-phone .top-chrome { padding-top: 12px; max-width: 100%; }
-body.view-phone .tabs-pill { width: calc(100% - 32px); max-width: 320px; }
-
-body.view-wide .watch-bezel { width: 680px; height: 680px; border-radius: 24px; padding: 8px; }
-body.view-wide .watch-screen { border-radius: 18px; clip-path: none; -webkit-clip-path: none; }
-body.view-wide .outer-ring { display: none; }
-body.view-wide .pane, body.view-wide .modal-scroll { padding-left: 24px; padding-right: 24px; padding-bottom: 48px; }
-body.view-wide .top-chrome { padding-top: 12px; max-width: 100%; }
-body.view-wide .tabs-pill { width: 300px; max-width: 300px; }
-
-@media (max-width: 540px) {
-  .stage { padding: 0; display: block; background: #000000; }
-  .side-guide { display: none !important; }
-  .watch-bezel {
-    width: 100vw; height: 100dvh; border-radius: 0; padding: 0;
-    background: #000000; box-shadow: none;
-  }
-  .watch-screen { border-radius: 0; border: none; }
-}
-@media (max-width: 540px) and (max-aspect-ratio: 4/5) {
-  .watch-screen { clip-path: none !important; -webkit-clip-path: none !important; }
-  .outer-ring { display: none; }
-  .top-chrome { padding-top: 12px !important; max-width: 100% !important; }
-  .tabs-pill { width: calc(100% - 32px) !important; max-width: 340px !important; }
-  .pane, .modal-scroll { padding-left: 16px !important; padding-right: 16px !important; padding-bottom: 56px !important; }
-}
-
-.top-chrome {
-  flex-shrink: 0; z-index: 10;
-  max-width: 168px; margin: 0 auto; padding: 18px 4px 2px;
-  display: flex; align-items: center; justify-content: center; gap: 6px;
-}
-.clock-txt { font-size: 12px; font-weight: 700; color: var(--sub); font-variant-numeric: tabular-nums; }
-.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
-.dot.ok { background: var(--green); box-shadow: 0 0 6px var(--green); }
-.dot.busy { background: var(--gold); box-shadow: 0 0 6px var(--gold); animation: pulse 1.1s infinite; }
-.dot.warn { background: var(--gold); }
-.dot.err, .dot.off { background: var(--red); }
-@keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.35;} }
-.hdr-label { font-size: 12px; font-weight: 800; color: var(--txt); white-space: nowrap; }
-
-.tabs-pill {
-  flex-shrink: 0; z-index: 10;
-  width: 212px; max-width: 212px; margin: 4px auto 6px;
-  background: #0F141C; border: 1px solid var(--line); border-radius: 999px;
-  padding: 3px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3px;
-}
-.tab-btn {
-  min-height: 32px; border: none; border-radius: 999px; background: transparent;
-  color: var(--sub); font-size: 12px; font-weight: 800; cursor: pointer; padding: 0 4px;
-}
-.tab-btn.on { background: #1D2B3E; color: #FFFFFF; box-shadow: 0 0 0 1px #334A66; }
-
-.pager {
-  flex: 1; display: flex; width: 300%; min-height: 0;
-  transform: translateX(-33.3333%); transition: transform 0.24s ease-out;
-}
-.pane {
-  width: 33.3333%; height: 100%; overflow-y: auto;
-  padding: 8px 46px 124px; scrollbar-width: none;
-}
-.pane::-webkit-scrollbar { display: none; }
-
-.mini-bar {
-  display: flex; align-items: center; justify-content: space-between; gap: 6px;
-  margin: 4px 2px 8px; font-size: 11.5px; font-weight: 800; color: var(--sub);
-}
-.mini-pill {
-  min-height: 30px; padding: 2px 11px; border-radius: 999px;
-  border: 1px solid var(--line); background: #0E141D; color: var(--txt);
-  font-size: 11.5px; font-weight: 700; cursor: pointer;
-}
-
-/* 1-line Open / Close Accordion Pills */
-.acc-btn {
-  width: 100%; min-height: 48px; border-radius: 999px;
-  border: 1px solid var(--line); background: var(--surf); color: var(--txt);
-  padding: 8px 13px; font-size: 13px; font-weight: 800; cursor: pointer;
-  display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  margin-bottom: 8px; text-align: left;
-}
-.acc-btn:active { transform: scale(0.98); }
-.acc-btn.is-open { border-color: var(--cyan); background: #132030; }
-.acc-btn.warn-row { border-color: #B45309; background: #171106; }
-.acc-left { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
-.acc-lbl { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.acc-tag {
-  flex-shrink: 0; font-size: 11px; font-weight: 800;
-  padding: 3px 9px; border-radius: 999px; background: #1B2738; color: var(--cyan);
-}
-.acc-btn.is-open .acc-tag { background: #0C3452; color: #FFFFFF; }
-.acc-body { margin: 0 0 10px; display: flex; flex-direction: column; gap: 6px; }
-
-.card {
-  background: var(--surf); border: 1px solid var(--line); border-radius: 20px;
-  padding: 12px 13px; margin-bottom: 4px;
-}
-.card.warn { border-color: #B45309; background: #161106; }
-.card-title { font-size: 14.5px; font-weight: 800; margin: 0 0 5px; word-break: break-word; line-height: 1.35; }
-.muted { font-size: 12.5px; color: #CBD5E1; margin: 0 0 8px; word-break: break-word; }
-.target-pill {
-  background: #0D1522; border: 1px solid #1E2E44; border-radius: 999px;
-  padding: 8px 13px; margin-bottom: 8px; font-size: 12.5px; font-weight: 800;
-  color: var(--cyan); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center;
-}
-
-.btn {
-  width: 100%; min-height: 48px; border-radius: 999px;
-  border: 1px solid #324258; background: var(--surf2); color: var(--txt);
-  font-size: 13.5px; font-weight: 800; padding: 10px 14px; cursor: pointer;
-  display: flex; align-items: center; justify-content: center; gap: 7px; text-decoration: none;
-}
-.btn:active { transform: scale(0.97); }
-.btn.green { background: #059669; border-color: #34D399; color: #FFFFFF; }
-.btn.gold { background: #B45309; border-color: #FBBF24; color: #FFFFFF; }
-.btn.cyan { background: #0369A1; border-color: #38BDF8; color: #FFFFFF; }
-.btn.red { background: #991B1B; border-color: #F87171; color: #FFFFFF; }
-.btn.sm { min-height: 42px; font-size: 12.5px; padding: 6px 12px; }
-.btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
-.stack { display: flex; flex-direction: column; gap: 8px; margin-bottom: 8px; }
-
-.chip-wrap { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 6px; }
-.chip {
-  min-height: 38px; padding: 6px 12px; border-radius: 999px;
-  border: 1px solid #2A384D; background: #0E141D; color: var(--sub);
-  font-size: 12px; font-weight: 700; cursor: pointer;
-}
-.chip.active { background: #0C2E49; border-color: var(--cyan); color: #FFFFFF; }
-
-.txt-input {
-  width: 100%; min-height: 68px; border-radius: 16px;
-  border: 1px solid #334155; background: #0A0F16; color: var(--txt);
-  padding: 10px 12px; font-size: 16px; line-height: 1.45; resize: vertical;
-}
-
-.modal {
-  position: absolute; inset: 0; background: #000000; z-index: 20;
-  display: flex; flex-direction: column;
-}
-.modal-top {
-  flex-shrink: 0; padding: 24px 4px 10px; max-width: 156px; width: 156px; margin: 0 auto;
-  display: flex; flex-direction: column; align-items: center; gap: 6px;
-}
-.close-pill {
-  width: 100%; min-height: 38px; border-radius: 999px;
-  border: 1px solid #334155; background: #161F2D; color: #F8FAFC;
-  font-size: 12.5px; font-weight: 800; cursor: pointer;
-  display: flex; align-items: center; justify-content: center; gap: 6px;
-}
-.modal-scroll { flex: 1; overflow-y: auto; padding: 12px 48px 124px; scrollbar-width: none; }
-.modal-scroll::-webkit-scrollbar { display: none; }
-
-.reader-tools {
-  display: flex; align-items: center; justify-content: space-between; gap: 6px;
-  margin-bottom: 10px; flex-wrap: wrap;
-}
-.size-group {
-  display: inline-flex; background: #0F151E; border: 1px solid var(--line);
-  border-radius: 999px; padding: 2px; gap: 2px;
-}
-.size-btn {
-  min-width: 34px; min-height: 34px; border: none; border-radius: 999px;
-  background: transparent; color: var(--sub); font-size: 12px; font-weight: 800; cursor: pointer;
-}
-.size-btn.on { background: #1E293B; color: #FFFFFF; }
-.full-text {
-  white-space: pre-wrap; word-break: break-word;
-  font-size: var(--reader-size); line-height: 1.65; color: #F1F5F9;
-  background: #0D131C; border: 1px solid #1E293B; border-radius: 18px;
-  padding: 13px 14px; margin-bottom: 10px;
-}
-.thread-box {
-  background: #0A0F17; border: 1px solid #1E293B; border-radius: 16px;
-  padding: 9px 11px;
-}
-.thread-q { font-size: 12px; color: var(--cyan); font-weight: 700; margin-bottom: 3px; }
-.thread-a { font-size: 13px; color: #CBD5E1; white-space: pre-wrap; word-break: break-word; }
-
-.toast {
-  position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%);
-  max-width: 72%; background: #064E3B; border: 1px solid var(--green);
-  color: #ECFDF5; border-radius: 999px; padding: 7px 14px;
-  font-size: 12px; font-weight: 700; z-index: 40; text-align: center;
-}
-.toast.err { background: #7F1D1D; border-color: var(--red); }
-
-.side-guide {
-  max-width: 320px; background: #0C121B; border: 1px solid #1E293B;
-  border-radius: 18px; padding: 18px; font-size: 13px;
-}
-.side-guide h2 { margin: 0 0 8px; font-size: 15px; color: var(--cyan); }
-.side-guide p { margin: 6px 0; color: var(--sub); }
-.view-switch { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin: 10px 0; }
-.ico { width: 15px; height: 15px; flex-shrink: 0; }
+:root{--bg:#000;--surf:#10141B;--surf2:#171E29;--line:#222C3B;--txt:#F5F7FA;--sub:#8F9EB3;--em:#10B981;--amb:#F59E0B;--sky:#38BDF8;--red:#EF4444;--rsz:16px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;width:100%;height:100%;background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;font-size:14px;line-height:1.45;overflow-x:hidden}
+button,textarea{font-family:inherit;color:inherit}
+[hidden]{display:none!important}
+.stage{min-height:100vh;width:100%;display:flex;align-items:center;justify-content:center;gap:28px;padding:18px;background:radial-gradient(circle at 30% 25%,#0C1320 0%,#000 72%)}
+.watch-bezel{position:relative;width:420px;height:420px;border-radius:50%;padding:10px;background:linear-gradient(145deg,#252F3D,#080B10);box-shadow:0 0 0 2px #2F3C4E,0 24px 60px rgba(0,0,0,.9);flex-shrink:0;transition:all .2s ease}
+.watch-screen{position:relative;width:100%;height:100%;border-radius:50%;-webkit-clip-path:circle(50% at 50% 50%);clip-path:circle(50% at 50% 50%);isolation:isolate;background:#000;overflow:hidden;display:flex;flex-direction:column;border:1px solid #1C2534}
+.outer-ring{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+.ring-spin{transform-origin:200px 200px;animation:spinArc 2.4s linear infinite}
+@keyframes spinArc{to{transform:rotate(360deg)}}
+body.view-phone .watch-bezel{width:390px;height:680px;border-radius:36px;padding:10px}
+body.view-phone .watch-screen{border-radius:28px;clip-path:none;-webkit-clip-path:none}
+body.view-wide .watch-bezel{width:680px;height:680px;border-radius:24px;padding:8px}
+body.view-wide .watch-screen{border-radius:18px;clip-path:none;-webkit-clip-path:none}
+body.view-phone .outer-ring,body.view-wide .outer-ring{display:none}
+body.view-phone .tile,body.view-wide .tile{padding:16px 24px}
+body.view-phone .sheet-scroll,body.view-wide .sheet-scroll{padding:12px 24px 48px}
+@media(max-width:540px){.stage{padding:0;display:block;background:#000}.side-guide{display:none!important}.watch-bezel{width:100vw;height:100dvh;border-radius:0;padding:0;background:#000;box-shadow:none}.watch-screen{border-radius:0;border:none}}
+@media(max-width:540px) and (max-aspect-ratio:4/5){.watch-screen{clip-path:none!important;-webkit-clip-path:none!important}.outer-ring{display:none}.tile{padding:12px 18px!important}.sheet-scroll{padding:12px 18px 56px!important}}
+.top-arc{flex-shrink:0;z-index:10;padding:14px 4px 2px;display:flex;justify-content:center}
+.status-pill{min-height:28px;padding:3px 12px;border-radius:999px;border:1px solid #1E2836;background:#0A0E14;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:11.5px;font-weight:700;color:var(--txt)}
+.clock-txt{color:var(--sub);font-variant-numeric:tabular-nums}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--em);flex-shrink:0}
+.dot.ok{background:var(--em);box-shadow:0 0 6px var(--em)}
+.dot.busy{background:var(--amb);box-shadow:0 0 6px var(--amb);animation:pulse 1.1s infinite}
+.dot.warn{background:var(--amb)}
+.dot.off,.dot.err{background:var(--red)}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.tiles-wrap{flex:1;display:flex;width:300%;min-height:0;transform:translateX(-33.3333%);transition:transform .25s cubic-bezier(.22,.68,.36,1)}
+.tile{width:33.3333%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:6px 40px 8px;overflow:hidden}
+.hero-btn{width:100%;max-width:228px;min-height:54px;border-radius:999px;border:1px solid #34D399;background:linear-gradient(180deg,#059669,#047857);color:#fff;font-size:15px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 6px 20px rgba(16,185,129,.22)}
+.hero-btn:active,.pill-btn:active,.comp-card:active{transform:scale(.96)}
+.comp-row{width:100%;max-width:288px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.comp-card{min-height:66px;border-radius:20px;border:1px solid var(--line);background:var(--surf);padding:8px 10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;min-width:0}
+.comp-card.warn{border-color:#B45309;background:#171005}
+.comp-lbl{font-size:11px;font-weight:700;color:var(--sub)}
+.comp-val{font-size:18px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--txt);line-height:1.15}
+.comp-card.warn .comp-val{color:var(--amb)}
+.comp-sub{width:100%;font-size:12px;font-weight:700;color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill-btn{width:100%;max-width:264px;min-height:46px;border-radius:999px;border:1px solid #2A3648;background:var(--surf2);color:var(--txt);font-size:13.5px;font-weight:800;padding:8px 15px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;text-align:center}
+.pill-btn.sb{justify-content:space-between}
+.pill-btn.narrow{max-width:228px}
+.pill-btn.ctx{max-width:222px;background:#0C131D;border-color:#1E2E44;color:var(--sky);font-size:12.5px}
+.pill-btn.ctx span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pill-btn.em{background:#059669;border-color:#34D399;color:#fff}
+.pill-btn.sky{background:#0369A1;border-color:#38BDF8;color:#fff}
+.pill-btn.amb{background:#92400E;border-color:#F59E0B;color:#fff}
+.pill-btn.red{background:#991B1B;border-color:#F87171;color:#fff}
+.pill-badge{font-size:11.5px;font-weight:800;padding:2px 9px;border-radius:999px;background:#0F1724;color:var(--sub);border:1px solid #263448}
+.twin-row{width:100%;max-width:236px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.twin-row .pill-btn{max-width:none;padding:6px 10px;font-size:12.5px}
+.dots-bar{flex-shrink:0;z-index:10;padding:2px 0 12px;display:flex;justify-content:center;align-items:center;gap:4px}
+.nav-dot-btn{width:28px;height:28px;border:none;background:transparent;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.nav-dot{width:7px;height:7px;border-radius:50%;background:#2E3B4E;transition:all .18s ease}
+.nav-dot-btn.on .nav-dot{width:18px;border-radius:999px;background:var(--sky)}
+.sheet{position:absolute;inset:0;background:#000;z-index:20;display:flex;flex-direction:column}
+.sheet-top{flex-shrink:0;padding:18px 8px 6px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.close-pill{min-width:118px;min-height:44px;border-radius:999px;border:1px solid #303E52;background:#141C28;color:#F8FAFC;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:0 16px}
+.sheet-title{font-size:12.5px;font-weight:800;color:var(--sub);margin:2px 0 0}
+.sheet-scroll{flex:1;overflow-y:auto;padding:6px 58px 108px;scrollbar-width:none;display:flex;flex-direction:column;align-items:center;gap:8px}
+.sheet-scroll::-webkit-scrollbar{display:none}
+.list-item{width:100%;max-width:274px;min-height:48px;border-radius:999px;border:1px solid var(--line);background:var(--surf);color:var(--txt);padding:8px 14px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;transition:transform .08s linear,opacity .08s linear;flex-shrink:0}
+.list-item.on{border-color:var(--sky);background:#0E2235}
+.list-left{display:flex;align-items:center;gap:8px;min-width:0;flex:1;text-align:left}
+.list-ttl{font-size:13px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.list-sub{font-size:11px;color:var(--sub);flex-shrink:0}
+.deck-nav{width:100%;max-width:240px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mini-nav{min-width:44px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--surf2);color:var(--txt);font-size:15px;font-weight:800;cursor:pointer}
+.deck-card{width:100%;max-width:276px;background:#161005;border:1px solid #B45309;border-radius:20px;padding:12px 14px}
+.deck-ttl{font-size:14px;font-weight:800;margin:0 0 5px;word-break:break-word}
+.deck-sum{font-size:12.5px;color:#CBD5E1;margin:0;word-break:break-word;line-height:1.45}
+.reader-tools{width:100%;max-width:276px;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.size-group{display:inline-flex;background:var(--surf);border:1px solid var(--line);border-radius:999px;padding:2px;gap:2px}
+.size-btn{min-width:38px;min-height:38px;border:none;border-radius:999px;background:transparent;color:var(--sub);font-size:12px;font-weight:800;cursor:pointer}
+.size-btn.on{background:#1E293B;color:#fff}
+.chip-btn{min-height:40px;padding:4px 14px;border-radius:999px;border:1px solid #2A384D;background:var(--surf);color:var(--txt);font-size:12px;font-weight:800;cursor:pointer}
+.reader-title{width:100%;max-width:276px;font-size:14.5px;font-weight:800;line-height:1.38;word-break:break-word}
+.full-text{width:100%;max-width:276px;white-space:pre-wrap;word-break:break-word;font-size:var(--rsz);line-height:1.68;color:#F1F5F9;background:#0C1118;border:1px solid #1E293B;border-radius:18px;padding:12px 13px}
+.thread-box{width:100%;max-width:276px;background:#0A0F17;border:1px solid #1E293B;border-radius:16px;padding:9px 11px}
+.thread-q{font-size:12px;color:var(--sky);font-weight:700;margin-bottom:3px}
+.thread-a{font-size:13px;color:#CBD5E1;white-space:pre-wrap;word-break:break-word}
+.txt-input{width:100%;max-width:276px;min-height:92px;border-radius:16px;border:1px solid #334155;background:#0A0F16;color:var(--txt);padding:10px 12px;font-size:16px;line-height:1.45;resize:vertical}
+.pair-top{flex-shrink:0;padding:18px 8px 2px;text-align:center}
+.hdr-label{font-size:12.5px;font-weight:800;color:var(--txt)}
+.pair-body{flex:1;display:flex;flex-direction:column;align-items:center;padding:2px 34px 28px;overflow:hidden}
+.pair-sub{font-size:12px;font-weight:700;color:var(--sub);text-align:center;margin:0 0 6px;max-width:230px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pin-dots{display:flex;justify-content:center;gap:12px;margin:2px auto 8px}
+.pin-dots.shake{animation:shake .28s ease}
+@keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}
+.pin-dot{width:12px;height:12px;border-radius:50%;border:1.5px solid #475569;background:transparent;transition:all .14s ease}
+.pin-dot.on{background:var(--sky);border-color:var(--sky);box-shadow:0 0 8px var(--sky)}
+.pin-grid{width:100%;max-width:222px;display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.pin-btn{min-height:44px;border-radius:999px;border:1px solid #2A384D;background:var(--surf2);color:#F8FAFC;font-size:18px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.pin-btn:active{transform:scale(.94);background:#23334B}
+.pin-btn.act{font-size:12.5px;color:var(--sub);background:#0E141D}
+.pin-btn.go{font-size:12.5px;background:#059669;border-color:#34D399;color:#fff}
+.pin-btn:disabled{opacity:.45;cursor:default}
+body.view-phone .pair-top,body.view-wide .pair-top{padding-top:28px}
+body.view-phone .pin-grid,body.view-wide .pin-grid{max-width:256px;gap:10px}
+.toast{position:absolute;left:50%;bottom:36px;transform:translateX(-50%);max-width:72%;background:#064E3B;border:1px solid var(--em);color:#ECFDF5;border-radius:999px;padding:7px 14px;font-size:12px;font-weight:700;z-index:40;text-align:center}
+.toast.err{background:#7F1D1D;border-color:var(--red)}
+.side-guide{max-width:310px;background:#0C121B;border:1px solid #1E293B;border-radius:18px;padding:18px;font-size:13px}
+.side-guide h2{margin:0 0 8px;font-size:15px;color:var(--sky)}
+.side-guide p{margin:6px 0;color:var(--sub);line-height:1.5}
+.view-switch{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:10px 0}
+.view-btn{min-height:44px;border-radius:999px;border:1px solid #2A3648;background:var(--surf2);color:var(--txt);font-size:12.5px;font-weight:800;cursor:pointer}
+.view-btn.on{background:#0369A1;border-color:#38BDF8;color:#fff}
+.ico{width:16px;height:16px;flex-shrink:0}
 </style>
 </head>
 <body>
-<div class="stage">
-  <div class="watch-bezel">
-    <main class="watch-screen" id="watch-root" aria-label="Galaxy Watch 8 司令室">
-      <svg class="outer-ring" viewBox="0 0 400 400" aria-hidden="true">
-        <circle cx="200" cy="200" r="196" fill="none" stroke="#182230" stroke-width="3" />
-        <circle id="ring-active" cx="200" cy="200" r="196" fill="none" stroke="#10B981" stroke-width="3.5"
-          stroke-linecap="round" stroke-dasharray="140 1100" hidden />
-      </svg>
-
-      <header class="top-chrome">
-        <span class="clock-txt" id="watch-clock">--:--</span>
-        <span class="dot ok" id="live-dot"></span>
-        <span class="hdr-label" id="pane-title">確認</span>
-      </header>
-
-      <nav class="tabs-pill" aria-label="画面切替">
-        <button type="button" class="tab-btn" id="tab-0">お願い</button>
-        <button type="button" class="tab-btn on" id="tab-1">確認</button>
-        <button type="button" class="tab-btn" id="tab-2">続ける</button>
-      </nav>
-
-      <section class="pager" id="pager">
-        <!-- 左(0): 新しいお願い（初期4行のみ） -->
-        <div class="pane" id="pane-new">
-          <button type="button" class="acc-btn" id="acc-lane-picker">
-            <span class="acc-left"><span class="acc-lbl" id="acc-lane-lbl">対象：全体</span></span>
-            <span class="acc-tag">開く</span>
-          </button>
-          <div class="acc-body" id="body-lane-picker" hidden>
-            <div class="chip-wrap" id="lane-chips"></div>
-          </div>
-
-          <div class="stack">
-            <button type="button" class="btn cyan" id="btn-voice-new">
-              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></svg>
-              <span>声でお願い</span>
-            </button>
-          </div>
-
-          <button type="button" class="acc-btn" id="acc-text-input">
-            <span class="acc-left"><span class="acc-lbl">文字で入力</span></span>
-            <span class="acc-tag">開く</span>
-          </button>
-          <div class="acc-body" id="body-text-input" hidden>
-            <textarea class="txt-input" id="new-prompt-input" placeholder="お願いを入力"></textarea>
-            <button type="button" class="btn green sm" id="btn-confirm-new">確認へ進む</button>
-          </div>
-
-          <button type="button" class="acc-btn" id="acc-presets">
-            <span class="acc-left"><span class="acc-lbl">よく使うお願い</span></span>
-            <span class="acc-tag">開く</span>
-          </button>
-          <div class="acc-body" id="body-presets" hidden>
-            <button type="button" class="btn sm js-preset" data-prompt="いまの状況と今日まずやるべき1点を3行で整理して">今日の優先1点を整理</button>
-            <button type="button" class="btn sm js-preset" data-prompt="この案件で次に作る発信ネタや改善案を2つ提案して">次の改善案を2つ出す</button>
-            <button type="button" class="btn sm js-preset" data-prompt="直近の仕上がりや安全面に抜け漏れがないか点検して">抜け漏れを点検する</button>
-          </div>
-        </div>
-
-        <!-- 中央(1): 確認（初期3行の開く／閉じるピル） -->
-        <div class="pane" id="pane-feed">
-          <div class="mini-bar">
-            <span id="pc-mini-status">接続を確認中...</span>
-            <button type="button" class="mini-pill" id="btn-refresh">更新</button>
-          </div>
-          <div id="approvals-wrap"></div>
-          <div id="jobs-wrap"></div>
-          <div id="lanes-wrap"></div>
-        </div>
-
-        <!-- 右(2): 続ける（初期4行のみ） -->
-        <div class="pane" id="pane-continue">
-          <div class="target-pill" id="active-target-title">対象：全体</div>
-          <div class="stack">
-            <button type="button" class="btn green js-cont-chip" data-text="そのまま進めて、次の仕上げ案をまとめて">そのまま進めて</button>
-            <button type="button" class="btn js-cont-chip" data-text="もっと短く・やさしい日本語に直して">短く直す</button>
-          </div>
-          <button type="button" class="acc-btn" id="acc-more-cont">
-            <span class="acc-left"><span class="acc-lbl">ほかの直し・送信</span></span>
-            <span class="acc-tag">開く</span>
-          </button>
-          <div class="acc-body" id="body-more-cont" hidden>
-            <button type="button" class="btn sm js-cont-chip" data-text="方向性を変えた別の案を2つ出して">別案を2つ出す</button>
-            <button type="button" class="btn cyan sm js-cont-chip" data-text="確認しやすい最終形に整えて、スマホでも見られるようにまとめて">仕上げてスマホへ</button>
-            <button type="button" class="btn gold sm" id="btn-hold-phone">あとでスマホで見る</button>
-            <button type="button" class="btn cyan sm" id="btn-voice-fix">声で直す</button>
-            <textarea class="txt-input" id="fix-prompt-input" placeholder="直しの一言"></textarea>
-            <button type="button" class="btn green sm" id="btn-confirm-fix">確認へ進む</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- 文字確認リーダー -->
-      <div class="modal" id="detail-modal" hidden>
-        <div class="modal-top">
-          <button type="button" class="close-pill" id="btn-detail-close">
-            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
-            <span>閉じる</span>
-          </button>
-        </div>
-        <div class="modal-scroll" id="detail-scroll">
-          <div class="card-title" id="detail-title"></div>
-          <div class="reader-tools">
-            <div class="size-group" aria-label="文字サイズ">
-              <button type="button" class="size-btn" data-sz="14">小</button>
-              <button type="button" class="size-btn on" data-sz="16">中</button>
-              <button type="button" class="size-btn" data-sz="18">大</button>
-            </div>
-            <button type="button" class="chip" id="btn-speak" style="min-height:36px;">
-              <span id="speak-label">聞く</span>
-            </button>
-          </div>
-          <div class="full-text" id="detail-full"></div>
-          <div id="detail-thread-wrap"></div>
-          <div class="stack" style="margin-top:8px;">
-            <button type="button" class="btn green" id="btn-detail-continue">続ける</button>
-            <div class="btn-row">
-              <button type="button" class="btn cyan sm" id="btn-detail-phone">スマホへ</button>
-              <button type="button" class="btn sm" id="btn-detail-close-btm">閉じる</button>
-            </div>
-            <button type="button" class="btn red sm" id="btn-detail-cancel" hidden>作業を止める</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- 送信前確認モーダル -->
-      <div class="modal" id="confirm-modal" hidden>
-        <div class="modal-top">
-          <button type="button" class="close-pill" id="btn-confirm-back">
-            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
-            <span>閉じる</span>
-          </button>
-        </div>
-        <div class="modal-scroll">
-          <div class="target-pill" id="confirm-lane-badge">対象：全体</div>
-          <div class="card-title">この内容で送る？</div>
-          <textarea class="txt-input" id="confirm-text" style="min-height:104px;margin-bottom:10px;"></textarea>
-          <div class="stack">
-            <button type="button" class="btn green" id="btn-confirm-send">送信する</button>
-            <button type="button" class="btn sm" id="btn-confirm-cancel">閉じる</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- 初回ペアリングモーダル（超短文＋開閉） -->
-      <div class="modal" id="pair-modal" hidden>
-        <div class="modal-top">
-          <span class="hdr-label">時計をつなぐ</span>
-        </div>
-        <div class="modal-scroll">
-          <div class="card warn">
-            <div class="card-title" id="pair-msg">リンクを1回開くだけ</div>
-            <p class="muted">司令室のWatch用リンクを開くと自動で繋がります。</p>
-            <a class="btn cyan sm" href="./" target="_blank" rel="noopener noreferrer">司令室を開く</a>
-          </div>
-          <button type="button" class="acc-btn" id="acc-manual-key">
-            <span class="acc-left"><span class="acc-lbl">手動で入れる</span></span>
-            <span class="acc-tag">開く</span>
-          </button>
-          <div class="acc-body" id="body-manual-key" hidden>
-            <textarea class="txt-input" id="pair-key-input" placeholder="64文字の鍵を貼り付け"></textarea>
-            <button type="button" class="btn green sm" id="btn-pair-save">接続する</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="toast" id="toast" hidden></div>
-    </main>
-  </div>
-
-  <aside class="side-guide">
-    <h2>Galaxy Watch 8 司令室</h2>
-    <div class="view-switch">
-      <button type="button" class="btn sm cyan js-view" data-v="watch">丸時計</button>
-      <button type="button" class="btn sm js-view" data-v="phone">スマホ幅</button>
-      <button type="button" class="btn sm js-view" data-v="wide">広め</button>
-    </div>
-    <p>必要な項目だけ「開く／閉じる」で操作できます。</p>
-  </aside>
+<div class="stage"><div class="watch-bezel"><main class="watch-screen" id="watch-root" aria-label="Galaxy Watch 8 司令室">
+<svg class="outer-ring" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="196" fill="none" stroke="#182230" stroke-width="3"/><circle id="ring-active" cx="200" cy="200" r="196" fill="none" stroke="#10B981" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="140 1100" hidden/></svg>
+<header class="top-arc"><button type="button" class="status-pill" id="btn-status-pill" aria-label="状態と設定"><span class="clock-txt" id="watch-clock">--:--</span><span class="dot ok" id="live-dot"></span><span id="status-lbl">接続中</span></button></header>
+<section class="tiles-wrap" id="tiles-wrap">
+<div class="tile" id="tile-order">
+<button type="button" class="pill-btn ctx" id="btn-pick-lane"><span id="order-lane-lbl">対象：全体 ▾</span></button>
+<button type="button" class="pill-btn js-preset" data-prompt="いまの状況と今日まずやるべき1点を3行で整理して">今日の最優先を3行で</button>
+<button type="button" class="pill-btn js-preset" data-prompt="この案件で次に作る発信ネタや改善案を2つ提案して">次の改善案を2つ</button>
+<button type="button" class="pill-btn narrow js-preset" data-prompt="直近の仕上がりや安全面に抜け漏れがないか点検して">安全・抜け漏れ点検</button>
+<div class="twin-row">
+<button type="button" class="pill-btn em" id="btn-voice-new"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></svg><span>声で話す</span></button>
+<button type="button" class="pill-btn" id="btn-type-new"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span>文字で打つ</span></button>
+</div></div>
+<div class="tile" id="tile-home">
+<button type="button" class="hero-btn" id="btn-hero-voice"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></svg><span>声で頼む</span></button>
+<div class="comp-row">
+<button type="button" class="comp-card" id="card-approvals"><span class="comp-lbl">確認待ち</span><span class="comp-val" id="ap-count">0</span></button>
+<button type="button" class="comp-card" id="card-latest"><span class="comp-lbl" id="latest-lbl">最新作業</span><span class="comp-sub" id="latest-sub">まだなし</span></button>
 </div>
-
+<button type="button" class="pill-btn sb" id="btn-open-lanes"><span>各案件</span><span class="pill-badge" id="lanes-cnt">0件</span></button>
+<button type="button" class="pill-btn sb narrow" id="btn-open-jobs"><span>作業履歴</span><span class="pill-badge" id="jobs-cnt">0件</span></button>
+</div>
+<div class="tile" id="tile-cont">
+<button type="button" class="pill-btn ctx" id="active-target-title"><span>対象：全体</span></button>
+<button type="button" class="pill-btn em js-cont-chip" data-text="そのまま進めて、次の仕上げ案をまとめて">そのまま進めて</button>
+<button type="button" class="pill-btn js-cont-chip" data-text="もっと短く・やさしい日本語に直して">短く・やさしく直す</button>
+<button type="button" class="pill-btn narrow js-cont-chip" data-text="方向性を変えた別の案を2つ出して">別案を2つ出す</button>
+<div class="twin-row">
+<button type="button" class="pill-btn sky" id="btn-voice-fix"><span>声で直す</span></button>
+<button type="button" class="pill-btn amb" id="btn-hold-phone"><span>スマホへ</span></button>
+</div></div>
+</section>
+<nav class="dots-bar" aria-label="画面位置"><button type="button" class="nav-dot-btn" id="dot-0" aria-label="頼む"><span class="nav-dot"></span></button><button type="button" class="nav-dot-btn on" id="dot-1" aria-label="いま"><span class="nav-dot"></span></button><button type="button" class="nav-dot-btn" id="dot-2" aria-label="続き"><span class="nav-dot"></span></button></nav>
+<div class="sheet" id="sheet-approvals" hidden><div class="sheet-top"><button type="button" class="close-pill" id="btn-ap-close">閉じる</button><div class="sheet-title" id="ap-deck-pos">確認待ち</div></div><div class="sheet-scroll" id="ap-deck-scroll"></div></div>
+<div class="sheet" id="sheet-list" hidden><div class="sheet-top"><button type="button" class="close-pill" id="btn-list-close">閉じる</button><div class="sheet-title" id="list-title">一覧</div></div><div class="sheet-scroll" id="list-scroll"></div></div>
+<div class="sheet" id="sheet-reader" hidden><div class="sheet-top"><button type="button" class="close-pill" id="btn-reader-close">閉じる</button></div><div class="sheet-scroll" id="reader-scroll"><div class="reader-title" id="reader-title"></div><div class="reader-tools"><div class="size-group" aria-label="文字サイズ"><button type="button" class="size-btn" data-sz="14">小</button><button type="button" class="size-btn on" data-sz="16">中</button><button type="button" class="size-btn" data-sz="18">大</button></div><button type="button" class="chip-btn" id="btn-speak"><span id="speak-lbl">聞く</span></button></div><div class="full-text" id="reader-body"></div><div id="reader-thread" style="width:100%;display:flex;flex-direction:column;align-items:center;gap:6px"></div><button type="button" class="pill-btn em" id="btn-reader-cont">続ける</button><div class="twin-row"><button type="button" class="pill-btn sky" id="btn-reader-phone">スマホへ</button><button type="button" class="pill-btn" id="btn-reader-close2">閉じる</button></div><button type="button" class="pill-btn red narrow" id="btn-reader-cancel" hidden>作業を止める</button></div></div>
+<div class="sheet" id="sheet-confirm" hidden><div class="sheet-top"><button type="button" class="close-pill" id="btn-confirm-close">閉じる</button><div class="sheet-title" id="confirm-badge">対象：全体</div></div><div class="sheet-scroll"><textarea class="txt-input" id="confirm-text" placeholder="お願いを入力"></textarea><button type="button" class="pill-btn em" id="btn-confirm-send">送信する</button><button type="button" class="pill-btn narrow" id="btn-confirm-cancel">閉じる</button></div></div>
+<div class="sheet" id="sheet-settings" hidden><div class="sheet-top"><button type="button" class="close-pill" id="btn-set-close">閉じる</button><div class="sheet-title">状態と接続</div></div><div class="sheet-scroll"><div class="deck-card" style="background:var(--surf);border-color:var(--line)"><div class="deck-ttl" id="set-status-txt">確認中...</div><p class="deck-sum" id="set-pc-txt">PCと安全につながっています。</p></div><button type="button" class="pill-btn sky" id="btn-set-refresh">今すぐ更新</button><button type="button" class="pill-btn narrow" id="btn-set-repair">時計をつなぎ直す</button></div></div>
+<div class="sheet" id="pair-modal" hidden><div class="pair-top"><span class="hdr-label">時計をつなぐ</span></div><div class="pair-body"><div class="pair-sub" id="pair-msg">PCの4桁番号を入力</div><div class="pin-dots" id="pin-dots" aria-label="4桁番号"><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span></div><div class="pin-grid" id="pin-grid"></div></div></div>
+<div class="toast" id="toast" hidden></div>
+</main></div>
+<aside class="side-guide"><h2>Galaxy Watch 8 コックピット</h2><div class="view-switch"><button type="button" class="view-btn on js-view" data-v="watch">丸時計</button><button type="button" class="view-btn js-view" data-v="phone">スマホ幅</button><button type="button" class="view-btn js-view" data-v="wide">広め</button></div><p>左右スワイプで「頼む / いま / 続き」を切り替えられます。</p></aside>
+</div>
 <script>
 (() => {
-  "use strict";
-  const STORAGE_KEY = "jarvis_master_key_v1";
-  const CACHE_KEY = "jarvis_watch_last_feed_v1";
-  const SIZE_KEY = "jarvis_watch_reader_sz_v1";
-  const LANE_LIST = [
-    { id: "brain", label: "全体" },
-    { id: "hp", label: "公式HP" },
-    { id: "douga", label: "動画" },
-    { id: "sns", label: "SNS" },
-    { id: "fascia", label: "筋膜3D" },
-    { id: "science", label: "科学動画" },
-    { id: "jarvis", label: "司令室" }
-  ];
-
-  const st = {
-    pane: 1, laneId: "brain", masterKey: "", apiBase: "",
-    feed: null, selectedJob: null, selectedLane: null, pendingConfirm: null,
-    pollTimer: null, elapsedTimer: null, speaking: false,
-    openSections: {
-      approvals: false, jobs: false, lanes: false,
-      lanePicker: false, textInput: false, presets: false,
-      moreCont: false, manualKey: false, thread: false
-    },
-    openApprovalIds: {}
-  };
-  const $ = (id) => document.getElementById(id);
-
-  function haptic(ms = 18) {
-    try {
-      if (!navigator.vibrate) return;
-      if (navigator.userActivation && !navigator.userActivation.hasBeenActive) return;
-      navigator.vibrate(ms);
-    } catch (_) {}
+"use strict";
+const K_M="jarvis_master_key_v1",K_WT="jarvis_watch_token_v1",K_WB="jarvis_watch_beacon_key_v1",K_URL="jarvis_watch_last_url_v1",K_C="jarvis_watch_last_feed_v1",K_S="jarvis_watch_reader_sz_v1";
+const GH="https://api.github.com/repos/promisefree-cmyk/trip/contents/jarvis/";
+const LANES=[{id:"brain",label:"全体"},{id:"hp",label:"公式HP"},{id:"douga",label:"動画"},{id:"sns",label:"SNS"},{id:"fascia",label:"筋膜3D"},{id:"science",label:"科学動画"},{id:"jarvis",label:"司令室"}];
+const st={tile:1,laneId:"brain",tok:"",kind:"",bKey:"",base:"",pin:"",busy:false,feed:null,job:null,lane:null,apIdx:0,lKind:"",sThr:false,pend:{laneId:"brain",cid:""},pT:null,eT:null,spk:false,off:false};
+const $=(id)=>document.getElementById(id);
+const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k)||"";if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);}catch(_){return "";}};
+const on=(id,fn)=>$(id).addEventListener("click",fn);
+const mk=(tag,cls,txt)=>{const e=document.createElement(tag);if(tag==="button")e.type="button";if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;};
+const vib=(ms=16)=>{try{if(navigator.vibrate&&(!navigator.userActivation||navigator.userActivation.hasBeenActive))navigator.vibrate(ms);}catch(_){}};
+const toast=(m,err)=>{const e=$("toast");e.textContent=m;e.className=err?"toast err":"toast";e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>{e.hidden=true;},2500);};
+const tickClock=()=>{const d=new Date();$("watch-clock").textContent=`${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`;};
+const hideSheets=()=>{["sheet-approvals","sheet-list","sheet-reader","sheet-confirm","sheet-settings"].forEach(i=>{$(i).hidden=true;});stopSpk();};
+const curve=(c)=>{const cr=c.getBoundingClientRect();if(!cr.height)return;const mid=cr.top+cr.height/2,mx=cr.height*.56;c.querySelectorAll(".list-item").forEach(e=>{const r=e.getBoundingClientRect(),d=Math.min(1,Math.abs(r.top+r.height/2-mid)/mx);e.style.transform=`scale(${(1-.1*d*d).toFixed(3)})`;e.style.opacity=(1-.34*d*d).toFixed(3);});};
+const setSz=(s)=>{const v=["14","16","18"].includes(String(s))?String(s):"16";document.documentElement.style.setProperty("--rsz",`${v}px`);ls(K_S,v);document.querySelectorAll(".size-btn").forEach(b=>b.classList.toggle("on",b.dataset.sz===v));};
+const stopSpk=()=>{st.spk=false;$("speak-lbl").textContent="聞く";try{if(window.speechSynthesis)window.speechSynthesis.cancel();}catch(_){}};
+function toggleSpk(){
+  if(!window.speechSynthesis){toast("読み上げ非対応です",1);return;}
+  if(st.spk){stopSpk();return;}
+  const t=($("reader-title").textContent+"。"+$("reader-body").textContent).slice(0,1400);if(!t.trim())return;
+  stopSpk();const u=new SpeechSynthesisUtterance(t);u.lang="ja-JP";u.rate=1.05;
+  u.onend=u.onerror=()=>{st.spk=false;$("speak-lbl").textContent="聞く";};
+  st.spk=true;$("speak-lbl").textContent="止める";window.speechSynthesis.speak(u);
+}
+const isLoc=()=>["localhost","127.0.0.1","[::1]"].includes((location.hostname||"").toLowerCase());
+const h64=(s)=>/^[0-9a-f]{64}$/.test(s);
+function readAuth(){
+  const m=(location.hash||"").match(/key=([0-9a-fA-F]{64})/);
+  if(m){const k=m[1].toLowerCase();ls(K_M,k);try{history.replaceState(null,"",location.pathname+location.search);}catch(_){}st.tok=k;st.kind="master";st.bKey="";return;}
+  const wt=ls(K_WT).trim().toLowerCase(),wk=ls(K_WB).trim().toLowerCase();
+  if(h64(wt)&&h64(wk)){st.tok=wt;st.kind="watch";st.bKey=wk;return;}
+  const mkKey=ls(K_M).trim().toLowerCase();
+  if(h64(mkKey)){st.tok=mkKey;st.kind="master";st.bKey="";return;}
+  st.tok="";st.kind="";st.bKey="";
+}
+const b64=(s)=>{const b=atob(s),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a;};
+const hex=(s)=>{const a=new Uint8Array(s.length/2);for(let i=0;i<a.length;i++)a[i]=parseInt(s.slice(i*2,i*2+2),16);return a;};
+async function ghJson(f){
+  if(isLoc()){const r=await fetch(`./${f}?t=${Date.now()}`,{cache:"no-store"});if(!r.ok)throw new Error();return r.json();}
+  try{const g=await fetch(`${GH}${f}?t=${Date.now()}`,{cache:"no-store"});if(g.ok){const m=await g.json(),c=String(m.content||"").replace(/\s+/g,"");if(c)return JSON.parse(new TextDecoder().decode(b64(c)));}}catch(_){}
+  const r=await fetch(`./${f}?t=${Date.now()}`,{cache:"no-store"});if(!r.ok)throw new Error();return r.json();
+}
+async function decAes(o,kh){const k=await crypto.subtle.importKey("raw",hex(kh),{name:"AES-GCM"},false,["decrypt"]);return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(o.iv)},k,b64(o.ct))));}
+async function decPin(o,p){const bk=await crypto.subtle.importKey("raw",new TextEncoder().encode(p),"PBKDF2",false,["deriveKey"]);const ak=await crypto.subtle.deriveKey({name:"PBKDF2",salt:b64(o.salt),iterations:Number(o.iter||150000),hash:"SHA-256"},bk,{name:"AES-GCM",length:256},false,["decrypt"]);return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(o.iv)},ak,b64(o.ct))));}
+async function probe(u){const c=new AbortController(),t=setTimeout(()=>c.abort(),3000);try{const r=await fetch(`${u}/api/health-public`,{cache:"no-store",signal:c.signal});return r.ok&&!!(await r.json())?.ok;}catch(_){return false;}finally{clearTimeout(t);}}
+function drawDots(){const d=$("pin-dots").children;for(let i=0;i<d.length;i++)d[i].classList.toggle("on",i<st.pin.length);$("btn-pin-go").disabled=st.busy||st.pin.length!==4;}
+const setBusy=(b)=>{st.busy=b;document.querySelectorAll(".pin-btn").forEach(x=>{x.disabled=b;});if(!b)drawDots();};
+function openPair(msg="PCの4桁番号を入力",shk=false){st.pin="";$("pair-msg").textContent=msg;setBusy(false);drawDots();if(shk){const d=$("pin-dots");d.classList.remove("shake");void d.offsetWidth;d.classList.add("shake");}$("pair-modal").hidden=false;}
+async function submitPin(){
+  if(st.busy||st.pin.length!==4)return;
+  const p=st.pin;setBusy(true);$("pair-msg").textContent="接続しています...";
+  try{
+    const o=await ghJson("pair.json");if(!o||!o.active)throw new Error("PCで番号を出してください");
+    let inn;try{inn=await decPin(o,p);}catch(_){throw new Error("番号が違います");}
+    const u=String(inn.u||"").replace(/\/+$/,"");if(!u.startsWith("https://")||!inn.n)throw new Error("番号が違います");
+    const r=await fetch(`${u}/api/watch/pair-redeem`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({pin:p,nonce:inn.n,label:"Galaxy Watch 8"})});
+    const d=await r.json().catch(()=>({}));if(!r.ok||!d.watch_token)throw new Error(d.detail||"接続できませんでした");
+    st.tok=d.watch_token;st.kind="watch";st.bKey=d.beacon_key;st.base=u;ls(K_WT,d.watch_token);ls(K_WB,d.beacon_key);ls(K_URL,u);
+    $("pair-modal").hidden=true;st.pin="";toast("つながりました");refresh(true);
+  }catch(e){openPair(e?.message||"やり直してください",true);}finally{setBusy(false);}
+}
+async function resolve(){
+  if(isLoc()){st.base="";$("pair-modal").hidden=true;return true;}
+  if(!st.tok){openPair();return false;}
+  const cu=ls(K_URL).trim().replace(/\/+$/,"");if(cu.startsWith("https://")&&await probe(cu)){st.base=cu;$("pair-modal").hidden=true;return true;}
+  try{const p=await decAes(await ghJson(st.kind==="watch"?"watch_beacon.json":"beacon.json"),st.kind==="watch"?st.bKey:st.tok);if(!p.jarvis_url)throw new Error();st.base=String(p.jarvis_url).replace(/\/+$/,"");ls(K_URL,st.base);$("pair-modal").hidden=true;return true;}
+  catch(_){openPair("PC起動後に更新してください");return false;}
+}
+async function api(path,opts={}){
+  if(!isLoc()&&!st.base&&!(await resolve()))throw new Error("接続待ち");
+  const h=Object.assign({"Content-Type":"application/json"},opts.headers||{});if(st.tok)h["X-Jarvis-Key"]=st.tok;
+  let r;try{r=await fetch(`${st.base}${path}`,{method:opts.method||"GET",headers:h,body:opts.body?JSON.stringify(opts.body):undefined});}
+  catch(e){if(!opts._r&&!isLoc()){st.base="";ls(K_URL,null);if(await resolve())return api(path,Object.assign({},opts,{_r:1}));}throw e;}
+  if(r.status===401||r.status===429){
+    if(r.status===401&&!isLoc()){st.base="";st.tok="";st.bKey="";ls(K_URL,null);if(st.kind==="watch"){ls(K_WT,null);ls(K_WB,null);}else ls(K_M,null);openPair("番号を入れ直してください");}
+    const e=await r.json().catch(()=>({}));throw new Error(e.detail||`制限 (${r.status})`);
   }
-
-  function showToast(msg, isErr = false) {
-    const el = $("toast");
-    el.textContent = msg;
-    el.className = isErr ? "toast err" : "toast";
-    el.hidden = false;
-    clearTimeout(showToast._t);
-    showToast._t = setTimeout(() => { el.hidden = true; }, 2600);
-  }
-
-  function updateClock() {
-    const d = new Date();
-    $("watch-clock").textContent = `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
-  }
-
-  function setAccState(btnEl, bodyEl, isOpen) {
-    if (!btnEl || !bodyEl) return;
-    btnEl.classList.toggle("is-open", isOpen);
-    const tag = btnEl.querySelector(".acc-tag");
-    if (tag) tag.textContent = isOpen ? "閉じる" : "開く";
-    bodyEl.hidden = !isOpen;
-  }
-
-  function createAccPill(label, isOpen, dotClass, onToggle, extraCls = "") {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = `acc-btn${isOpen ? " is-open" : ""}${extraCls ? " " + extraCls : ""}`;
-    const left = document.createElement("span");
-    left.className = "acc-left";
-    if (dotClass) {
-      const d = document.createElement("span");
-      d.className = `dot ${dotClass}`;
-      left.appendChild(d);
-    }
-    const lbl = document.createElement("span");
-    lbl.className = "acc-lbl";
-    lbl.textContent = label;
-    left.appendChild(lbl);
-    const tag = document.createElement("span");
-    tag.className = "acc-tag";
-    tag.textContent = isOpen ? "閉じる" : "開く";
-    b.append(left, tag);
-    b.addEventListener("click", () => { haptic(10); onToggle(); });
-    return b;
-  }
-
-  function applyReaderSize(sz) {
-    const val = ["14", "16", "18"].includes(String(sz)) ? String(sz) : "16";
-    document.documentElement.style.setProperty("--reader-size", `${val}px`);
-    try { localStorage.setItem(SIZE_KEY, val); } catch (_) {}
-    document.querySelectorAll(".size-btn").forEach((b) => b.classList.toggle("on", b.dataset.sz === val));
-  }
-
-  function stopSpeaking() {
-    st.speaking = false;
-    $("speak-label").textContent = "聞く";
-    try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (_) {}
-  }
-
-  function toggleSpeak() {
-    if (!window.speechSynthesis) { showToast("読み上げ非対応の画面です", true); return; }
-    if (st.speaking) { stopSpeaking(); return; }
-    const text = ($("detail-title").textContent + "。" + $("detail-full").textContent).slice(0, 1400);
-    if (!text.trim()) return;
-    stopSpeaking();
-    const utt = new SpeechSynthesisUtterance(text);
-    utt.lang = "ja-JP"; utt.rate = 1.05;
-    utt.onend = () => { st.speaking = false; $("speak-label").textContent = "聞く"; };
-    utt.onerror = () => { st.speaking = false; $("speak-label").textContent = "聞く"; };
-    st.speaking = true;
-    $("speak-label").textContent = "止める";
-    window.speechSynthesis.speak(utt);
-  }
-
-  function isLocalHost() {
-    const h = (location.hostname || "").toLowerCase();
-    return h === "localhost" || h === "127.0.0.1" || h === "[::1]";
-  }
-
-  function extractKey() {
-    const m = (location.hash || "").match(/key=([0-9a-fA-F]{64})/);
-    if (m) {
-      const k = m[1].toLowerCase();
-      try { localStorage.setItem(STORAGE_KEY, k); } catch (_) {}
-      try { history.replaceState(null, "", location.pathname + location.search); } catch (_) {}
-      return k;
-    }
-    try {
-      const s = (localStorage.getItem(STORAGE_KEY) || "").trim().toLowerCase();
-      return /^[0-9a-f]{64}$/.test(s) ? s : "";
-    } catch (_) { return ""; }
-  }
-
-  function b64ToBytes(b64) {
-    const bin = atob(b64), arr = new Uint8Array(bin.length);
-    for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
-    return arr;
-  }
-  function hexToBytes(hex) {
-    const out = new Uint8Array(hex.length / 2);
-    for (let i = 0; i < out.length; i++) out[i] = parseInt(hex.slice(i * 2, i * 2 + 2), 16);
-    return out;
-  }
-
-  async function resolveApiBase() {
-    if (isLocalHost()) { st.apiBase = ""; return true; }
-    if (!st.masterKey) { $("pair-modal").hidden = false; return false; }
-    try {
-      const res = await fetch(`./beacon.json?t=${Date.now()}`, { cache: "no-store" });
-      if (!res.ok) throw new Error();
-      const b = await res.json();
-      const keyObj = await crypto.subtle.importKey("raw", hexToBytes(st.masterKey), { name: "AES-GCM" }, false, ["decrypt"]);
-      const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64ToBytes(b.iv) }, keyObj, b64ToBytes(b.ct));
-      const payload = JSON.parse(new TextDecoder().decode(pt));
-      if (!payload.jarvis_url) throw new Error();
-      st.apiBase = String(payload.jarvis_url).replace(/\/+$/, "");
-      $("pair-modal").hidden = true;
-      return true;
-    } catch (_) {
-      $("pair-msg").textContent = "PC接続を確認してください";
-      $("pair-modal").hidden = false;
-      return false;
-    }
-  }
-
-  async function apiFetch(path, opts = {}) {
-    if (!isLocalHost() && !st.apiBase) {
-      const ok = await resolveApiBase();
-      if (!ok) throw new Error("接続待ち");
-    }
-    const headers = Object.assign({ "Content-Type": "application/json" }, opts.headers || {});
-    if (st.masterKey) headers["X-Jarvis-Key"] = st.masterKey;
-    const res = await fetch(`${st.apiBase}${path}`, {
-      method: opts.method || "GET",
-      headers,
-      body: opts.body ? JSON.stringify(opts.body) : undefined,
-    });
-    if (res.status === 401 || res.status === 429) {
-      if (res.status === 401 && !isLocalHost()) {
-        $("pair-msg").textContent = "リンクを開き直してください";
-        $("pair-modal").hidden = false;
-      }
-      const errData = await res.json().catch(() => ({}));
-      throw new Error(errData.detail || `制限 (${res.status})`);
-    }
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data.detail || "通信失敗");
-    return data;
-  }
-
-  function setPane(idx, silent = false) {
-    st.pane = Math.max(0, Math.min(2, idx));
-    const offset = st.pane === 0 ? "0%" : st.pane === 1 ? "-33.3333%" : "-66.6666%";
-    $("pager").style.transform = `translateX(${offset})`;
-    $("pane-title").textContent = ["お願い", "確認", "続ける"][st.pane];
-    [0, 1, 2].forEach((i) => $("tab-" + i).classList.toggle("on", i === st.pane));
-    if (!silent) haptic(12);
-  }
-
-  function renderLaneChips() {
-    const lnCur = LANE_LIST.find((x) => x.id === st.laneId) || LANE_LIST[0];
-    $("acc-lane-lbl").textContent = `対象：${lnCur.label}`;
-    const wrap = $("lane-chips");
-    wrap.innerHTML = "";
-    LANE_LIST.forEach((ln) => {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "chip" + (st.laneId === ln.id ? " active" : "");
-      b.textContent = ln.label;
-      b.addEventListener("click", () => {
-        st.laneId = ln.id;
-        st.openSections.lanePicker = false;
-        setAccState($("acc-lane-picker"), $("body-lane-picker"), false);
-        renderLaneChips(); updateActiveTargetCard(); haptic(10);
-      });
-      wrap.appendChild(b);
-    });
-  }
-
-  function updateActiveTargetCard() {
-    const ln = LANE_LIST.find((x) => x.id === st.laneId) || LANE_LIST[0];
-    if (st.selectedJob) {
-      $("active-target-title").textContent = st.selectedJob.headline || st.selectedJob.prompt;
-    } else {
-      $("active-target-title").textContent = `対象：${ln.label}`;
-    }
-  }
-
-  function updateElapsedTicker(jobs) {
-    clearInterval(st.elapsedTimer);
-    const active = (jobs || []).find((j) => j.status === "queued" || j.status === "running");
-    if (!active || !active.created_at) return;
-    const startMs = Date.parse(active.created_at);
-    if (Number.isNaN(startMs)) return;
-    const tick = () => {
-      const sec = Math.max(1, Math.floor((Date.now() - startMs) / 1000));
-      $("pc-mini-status").textContent = `作業中 ${sec}秒`;
-    };
-    tick();
-    st.elapsedTimer = setInterval(tick, 1000);
-  }
-
-  function renderFeed(data, fromCache = false) {
-    st.feed = data;
-    if (!fromCache) {
-      try { localStorage.setItem(CACHE_KEY, JSON.stringify(data)); } catch (_) {}
-    }
-    const running = Number(data.running_jobs || 0) > 0;
-    if (running) st.openSections.jobs = true;
-
-    $("live-dot").className = fromCache ? "dot off" : (running ? "dot busy" : "dot ok");
-    $("ring-active").hidden = !running || fromCache;
-    $("ring-active").classList.toggle("ring-spin", running && !fromCache);
-
-    if (fromCache) {
-      $("pc-mini-status").textContent = "再接続待ち";
-      clearInterval(st.elapsedTimer);
-    } else if (running) {
-      updateElapsedTicker(data.jobs);
-    } else {
-      clearInterval(st.elapsedTimer);
-      $("pc-mini-status").textContent = "接続OK";
-    }
-
-    // 1. 確認待ち（0件なら非表示・既定閉・1行ピル群）
-    const apWrap = $("approvals-wrap");
-    apWrap.innerHTML = "";
-    const approvals = data.approvals || [];
-    if (approvals.length > 0) {
-      const isOpen = !!st.openSections.approvals;
-      apWrap.appendChild(
-        createAccPill(`確認待ち（${approvals.length}件）`, isOpen, "warn", () => {
-          st.openSections.approvals = !st.openSections.approvals;
-          renderFeed(st.feed, fromCache);
-        }, "warn-row")
-      );
-      if (isOpen) {
-        const body = document.createElement("div");
-        body.className = "acc-body";
-        const recordedCount = approvals.filter((a) => !a.executable).length;
-        if (recordedCount >= 2 && !fromCache) {
-          const archBtn = document.createElement("button");
-          archBtn.type = "button"; archBtn.className = "btn sm";
-          archBtn.textContent = `まとめて整理（${recordedCount}件）`;
-          archBtn.addEventListener("click", () => archiveRecordedApprovals(archBtn));
-          body.appendChild(archBtn);
-        }
-        approvals.forEach((ap) => {
-          const itemOpen = !!st.openApprovalIds[ap.id];
-          const label = ap.watch_title || ap.title || "確認";
-          body.appendChild(
-            createAccPill(label, itemOpen, ap.executable ? "ok" : "warn", () => {
-              st.openApprovalIds[ap.id] = !st.openApprovalIds[ap.id];
-              renderFeed(st.feed, fromCache);
-            })
-          );
-          if (itemOpen) {
-            const card = document.createElement("div");
-            card.className = "card warn";
-            const sum = document.createElement("p");
-            sum.className = "muted";
-            sum.textContent = ap.watch_summary || (ap.summary || "").slice(0, 80);
-            const row = document.createElement("div");
-            row.className = "btn-row";
-            const okBtn = document.createElement("button");
-            okBtn.type = "button"; okBtn.className = "btn green sm";
-            okBtn.textContent = ap.executable ? "承認実行" : "確認済";
-            okBtn.addEventListener("click", () => decideApproval(ap.id, "approve", okBtn));
-            const skipBtn = document.createElement("button");
-            skipBtn.type = "button"; skipBtn.className = "btn sm";
-            skipBtn.textContent = "見送る";
-            skipBtn.addEventListener("click", () => decideApproval(ap.id, "skip", skipBtn));
-            row.append(okBtn, skipBtn);
-            card.append(sum, row);
-            body.appendChild(card);
-          }
-        });
-        apWrap.appendChild(body);
-      }
-    }
-
-    // 2. AIの作業（1行ピル・タップで文字確認モーダル）
-    const jWrap = $("jobs-wrap");
-    jWrap.innerHTML = "";
-    const jobs = data.jobs || [];
-    if (jobs.length === 0) {
-      const emptyBtn = document.createElement("button");
-      emptyBtn.type = "button"; emptyBtn.className = "acc-btn";
-      emptyBtn.innerHTML = `<span class="acc-left"><span class="acc-lbl">AIの作業（まだなし）</span></span><span class="acc-tag">お願いへ</span>`;
-      emptyBtn.addEventListener("click", () => setPane(0));
-      jWrap.appendChild(emptyBtn);
-    } else {
-      const firstJob = jobs[0];
-      if (!st.selectedJob) {
-        st.selectedJob = firstJob; st.laneId = firstJob.lane_id || st.laneId; updateActiveTargetCard();
-      }
-      const jOpen = !!st.openSections.jobs;
-      jWrap.appendChild(
-        createAccPill(`AIの作業（${jobs.length}件）`, jOpen, running ? "busy" : "ok", () => {
-          st.openSections.jobs = !st.openSections.jobs;
-          renderFeed(st.feed, fromCache);
-        })
-      );
-      if (jOpen) {
-        const body = document.createElement("div");
-        body.className = "acc-body";
-        jobs.slice(0, 8).forEach((job) => {
-          const dc = job.status === "failed" || job.audit_status === "error"
-            ? "err" : (job.status === "queued" || job.status === "running" ? "busy" : (job.audit_status === "warn" ? "warn" : "ok"));
-          const b = document.createElement("button");
-          b.type = "button"; b.className = "acc-btn";
-          b.innerHTML = `<span class="acc-left"><span class="dot ${dc}"></span><span class="acc-lbl"></span></span><span class="acc-tag">開く</span>`;
-          b.querySelector(".acc-lbl").textContent = job.headline || job.prompt || "作業";
-          b.addEventListener("click", () => openJobDetail(job.id));
-          body.appendChild(b);
-        });
-        jWrap.appendChild(body);
-      }
-    }
-
-    // 3. 各案件（11件・既定閉・開くと1行ピル群）
-    const lWrap = $("lanes-wrap");
-    lWrap.innerHTML = "";
-    const lanes = data.lanes || [];
-    if (lanes.length > 0) {
-      const lOpen = !!st.openSections.lanes;
-      lWrap.appendChild(
-        createAccPill(`各案件（${lanes.length}件）`, lOpen, "", () => {
-          st.openSections.lanes = !st.openSections.lanes;
-          renderFeed(st.feed, fromCache);
-        })
-      );
-      if (lOpen) {
-        const body = document.createElement("div");
-        body.className = "acc-body";
-        lanes.forEach((lane) => {
-          const b = document.createElement("button");
-          b.type = "button"; b.className = "acc-btn";
-          b.innerHTML = `<span class="acc-left"><span class="dot ok"></span><span class="acc-lbl"></span></span><span class="acc-tag">開く</span>`;
-          b.querySelector(".acc-lbl").textContent = lane.name || "案件";
-          b.addEventListener("click", () => openLaneDetail(lane));
-          body.appendChild(b);
-        });
-        lWrap.appendChild(body);
-      }
-    }
-
-    scheduleNextPoll(running);
-  }
-
-  function scheduleNextPoll(running) {
-    clearTimeout(st.pollTimer);
-    if (document.hidden) return;
-    st.pollTimer = setTimeout(() => { refreshFeed(true); }, running ? 4000 : 30000);
-  }
-
-  async function refreshFeed(silent = false) {
-    try {
-      const data = await apiFetch("/api/watch/feed");
-      renderFeed(data, false);
-    } catch (e) {
-      $("live-dot").className = "dot off";
-      try {
-        const cached = localStorage.getItem(CACHE_KEY);
-        if (cached && !st.feed) {
-          renderFeed(JSON.parse(cached), true);
-          return;
-        }
-      } catch (_) {}
-      $("pc-mini-status").textContent = "再接続待ち";
-      if (!silent) showToast(e.message, true);
-      scheduleNextPoll(false);
-    }
-  }
-
-  async function decideApproval(id, decision, btnEl) {
-    btnEl.disabled = true; haptic(20);
-    try {
-      const res = await apiFetch(`/api/approvals/${encodeURIComponent(id)}/decide`, {
-        method: "POST", body: { decision }
-      });
-      showToast(res.message || "更新しました");
-      await refreshFeed(true);
-    } catch (e) { showToast(e.message, true); }
-    finally { btnEl.disabled = false; }
-  }
-
-  async function archiveRecordedApprovals(btnEl) {
-    btnEl.disabled = true; haptic(20);
-    try {
-      const res = await apiFetch("/api/approvals/archive-recorded", { method: "POST" });
-      showToast(res.message || "整理しました");
-      await refreshFeed(true);
-    } catch (e) { showToast(e.message, true); }
-    finally { btnEl.disabled = false; }
-  }
-
-  async function openJobDetail(jobId) {
-    stopSpeaking(); haptic(14);
-    try {
-      const res = await apiFetch(`/api/watch/jobs/${encodeURIComponent(jobId)}`);
-      const job = res.job;
-      st.selectedJob = job; st.selectedLane = null;
-      st.laneId = job.lane_id || st.laneId;
-      renderLaneChips(); updateActiveTargetCard();
-
-      $("detail-title").textContent = job.headline || job.prompt;
-      $("detail-full").textContent = job.deliverable_text || (job.summary_lines || []).join("\n") || "作成中です…";
-
-      const tWrap = $("detail-thread-wrap");
-      tWrap.innerHTML = "";
-      const thread = res.thread || [];
-      if (thread.length > 1) {
-        st.openSections.thread = false;
-        const renderThread = () => {
-          tWrap.innerHTML = "";
-          tWrap.appendChild(
-            createAccPill(`過去のやりとり（${thread.length}回）`, st.openSections.thread, "", () => {
-              st.openSections.thread = !st.openSections.thread;
-              renderThread();
-            })
-          );
-          if (st.openSections.thread) {
-            const boxWrap = document.createElement("div");
-            boxWrap.className = "acc-body";
-            thread.forEach((turn, idx) => {
-              const box = document.createElement("div");
-              box.className = "thread-box";
-              const q = document.createElement("div");
-              q.className = "thread-q";
-              q.textContent = `${idx + 1}. ${turn.prompt}`;
-              const a = document.createElement("div");
-              a.className = "thread-a";
-              a.textContent = turn.headline || (turn.summary_lines || []).join(" / ");
-              box.append(q, a);
-              boxWrap.appendChild(box);
-            });
-            tWrap.appendChild(boxWrap);
-          }
-        };
-        renderThread();
-      }
-
-      const isBusy = job.status === "queued" || job.status === "running";
-      $("btn-detail-continue").hidden = isBusy;
-      $("btn-detail-cancel").hidden = !isBusy;
-      $("detail-modal").hidden = false;
-      $("detail-scroll").scrollTop = 0;
-    } catch (e) { showToast(e.message, true); }
-  }
-
-  function openLaneDetail(lane) {
-    stopSpeaking(); haptic(14);
-    st.selectedLane = lane; st.selectedJob = null;
-    st.laneId = LANE_LIST.some((x) => x.id === lane.lane_id) ? lane.lane_id : "brain";
-    renderLaneChips(); updateActiveTargetCard();
-
-    $("detail-title").textContent = lane.name || "案件";
-    $("detail-full").textContent = lane.full_text || (lane.summary_lines || []).join("\n");
-    $("detail-thread-wrap").innerHTML = "";
-    $("btn-detail-continue").hidden = false;
-    $("btn-detail-cancel").hidden = true;
-    $("detail-modal").hidden = false;
-    $("detail-scroll").scrollTop = 0;
-  }
-
-  function openConfirmOverlay(promptText, conversationId = "") {
-    const txt = (promptText || "").trim();
-    if (!txt) { showToast("内容を入力してください", true); return; }
-    const ln = LANE_LIST.find((x) => x.id === st.laneId) || LANE_LIST[0];
-    st.pendingConfirm = { laneId: st.laneId, conversationId };
-    $("confirm-lane-badge").textContent = conversationId ? `続き（${ln.label}）` : `対象：${ln.label}`;
-    $("confirm-text").value = txt;
-    $("confirm-modal").hidden = false;
-  }
-
-  async function submitConfirmedJob() {
-    const promptTxt = $("confirm-text").value.trim();
-    if (!promptTxt) { showToast("内容が空です", true); return; }
-    const meta = st.pendingConfirm || { laneId: st.laneId, conversationId: "" };
-    $("btn-confirm-send").disabled = true; haptic(22);
-    try {
-      const res = await apiFetch("/api/watch/jobs", {
-        method: "POST",
-        body: {
-          prompt: promptTxt, lane_id: meta.laneId,
-          conversation_id: meta.conversationId || "", mode: "plan", source: "watch"
-        }
-      });
-      $("confirm-modal").hidden = true; $("detail-modal").hidden = true;
-      stopSpeaking();
-      $("new-prompt-input").value = ""; $("fix-prompt-input").value = "";
-      if (res.full_job) st.selectedJob = res.full_job;
-      st.openSections.jobs = true;
-      setPane(1);
-      showToast("開始しました");
-      await refreshFeed(true);
-    } catch (e) { showToast(e.message, true); }
-    finally { $("btn-confirm-send").disabled = false; }
-  }
-
-  function startVoiceInput(targetInputEl) {
-    const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!Rec) {
-      if (targetInputEl === $("new-prompt-input")) {
-        st.openSections.textInput = true;
-        setAccState($("acc-text-input"), $("body-text-input"), true);
-      } else {
-        st.openSections.moreCont = true;
-        setAccState($("acc-more-cont"), $("body-more-cont"), true);
-      }
-      targetInputEl.focus();
-      showToast("入力欄のマイクで話せます");
-      return;
-    }
-    try {
-      const rec = new Rec();
-      rec.lang = "ja-JP"; rec.interimResults = false; rec.maxAlternatives = 1;
-      showToast("お話しください…");
-      rec.onresult = (ev) => {
-        const text = ev.results && ev.results[0] && ev.results[0][0] ? ev.results[0][0].transcript : "";
-        if (text) {
-          targetInputEl.value = text;
-          const cid = (targetInputEl === $("fix-prompt-input") && st.selectedJob) ? (st.selectedJob.conversation_id || "") : "";
-          openConfirmOverlay(text, cid);
-        }
-      };
-      rec.onerror = () => {
-        targetInputEl.focus();
-        showToast("文字入力も使えます", true);
-      };
-      rec.start();
-    } catch (_) { targetInputEl.focus(); }
-  }
-
-  function bindEvents() {
-    $("tab-0").addEventListener("click", () => setPane(0));
-    $("tab-1").addEventListener("click", () => setPane(1));
-    $("tab-2").addEventListener("click", () => setPane(2));
-    $("btn-refresh").addEventListener("click", () => { haptic(14); refreshFeed(false); });
-
-    // Accordion binds
-    const accPairs = [
-      ["lanePicker", "acc-lane-picker", "body-lane-picker"],
-      ["textInput", "acc-text-input", "body-text-input"],
-      ["presets", "acc-presets", "body-presets"],
-      ["moreCont", "acc-more-cont", "body-more-cont"],
-      ["manualKey", "acc-manual-key", "body-manual-key"]
-    ];
-    accPairs.forEach(([key, bId, bodyId]) => {
-      $(bId).addEventListener("click", () => {
-        st.openSections[key] = !st.openSections[key];
-        setAccState($(bId), $(bodyId), st.openSections[key]);
-        haptic(10);
-      });
-    });
-
-    $("btn-voice-new").addEventListener("click", () => startVoiceInput($("new-prompt-input")));
-    $("btn-confirm-new").addEventListener("click", () => openConfirmOverlay($("new-prompt-input").value, ""));
-
-    document.querySelectorAll(".js-preset").forEach((b) => {
-      b.addEventListener("click", () => openConfirmOverlay(b.dataset.prompt || "", ""));
-    });
-    document.querySelectorAll(".js-cont-chip").forEach((b) => {
-      b.addEventListener("click", () => {
-        const cid = st.selectedJob ? (st.selectedJob.conversation_id || "") : "";
-        openConfirmOverlay(b.dataset.text || "", cid);
-      });
-    });
-
-    $("btn-voice-fix").addEventListener("click", () => startVoiceInput($("fix-prompt-input")));
-    $("btn-confirm-fix").addEventListener("click", () => {
-      const cid = st.selectedJob ? (st.selectedJob.conversation_id || "") : "";
-      openConfirmOverlay($("fix-prompt-input").value, cid);
-    });
-
-    $("btn-hold-phone").addEventListener("click", async () => {
-      const title = st.selectedJob ? (st.selectedJob.headline || "あとで見る") : "あとで確認";
-      const summary = st.selectedJob ? (st.selectedJob.summary_lines || []).join("\n") : "後ほどスマホで確認します。";
-      try {
-        await apiFetch("/api/watch/send-to-phone", { method: "POST", body: { title, summary, url: "" } });
-        showToast("スマホへ送りました");
-        setPane(1);
-      } catch (e) { showToast(e.message, true); }
-    });
-
-    const closeDetail = () => { stopSpeaking(); $("detail-modal").hidden = true; };
-    $("btn-detail-close").addEventListener("click", closeDetail);
-    $("btn-detail-close-btm").addEventListener("click", closeDetail);
-    $("btn-speak").addEventListener("click", toggleSpeak);
-    document.querySelectorAll(".size-btn").forEach((b) => {
-      b.addEventListener("click", () => applyReaderSize(b.dataset.sz));
-    });
-    $("btn-detail-continue").addEventListener("click", () => {
-      if (st.selectedJob) {
-        openConfirmOverlay("この続きを安全に進めて、次の要点をまとめて", st.selectedJob.conversation_id || "");
-      } else if (st.selectedLane) {
-        openConfirmOverlay(`「${st.selectedLane.name}」の次の一手（${st.selectedLane.next_action}）について具体案を出して`, "");
-      }
-    });
-    $("btn-detail-phone").addEventListener("click", async () => {
-      const title = $("detail-title").textContent || "確認";
-      const summary = ($("detail-full").textContent || "").slice(0, 350);
-      const url = st.selectedLane ? (st.selectedLane.preview_url || "") : "";
-      try {
-        await apiFetch("/api/watch/send-to-phone", { method: "POST", body: { title, summary, url } });
-        showToast("スマホへ送りました");
-      } catch (e) { showToast(e.message, true); }
-    });
-    $("btn-detail-cancel").addEventListener("click", async () => {
-      if (!st.selectedJob) return;
-      try {
-        await apiFetch(`/api/watch/jobs/${encodeURIComponent(st.selectedJob.id)}/cancel`, { method: "POST" });
-        closeDetail(); showToast("止めました");
-        await refreshFeed(true);
-      } catch (e) { showToast(e.message, true); }
-    });
-
-    $("btn-confirm-back").addEventListener("click", () => { $("confirm-modal").hidden = true; });
-    $("btn-confirm-cancel").addEventListener("click", () => { $("confirm-modal").hidden = true; });
-    $("btn-confirm-send").addEventListener("click", submitConfirmedJob);
-
-    $("btn-pair-save").addEventListener("click", async () => {
-      const k = ($("pair-key-input").value || "").trim().toLowerCase();
-      if (!/^[0-9a-f]{64}$/.test(k)) { showToast("64文字の鍵を入れてください", true); return; }
-      st.masterKey = k;
-      try { localStorage.setItem(STORAGE_KEY, k); } catch (_) {}
-      const ok = await resolveApiBase();
-      if (ok) { showToast("接続しました"); refreshFeed(true); }
-    });
-
-    document.querySelectorAll(".js-view").forEach((b) => {
-      b.addEventListener("click", () => {
-        document.body.classList.remove("view-phone", "view-wide");
-        document.querySelectorAll(".js-view").forEach((x) => x.classList.remove("cyan"));
-        b.classList.add("cyan");
-        if (b.dataset.v === "phone") document.body.classList.add("view-phone");
-        if (b.dataset.v === "wide") document.body.classList.add("view-wide");
-      });
-    });
-
-    // Touch swipe & bezel rotation
-    let sx = 0, sy = 0;
-    const pager = $("pager");
-    pager.addEventListener("touchstart", (e) => {
-      if (e.touches && e.touches[0]) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }
-    }, { passive: true });
-    pager.addEventListener("touchend", (e) => {
-      if (!e.changedTouches || !e.changedTouches[0]) return;
-      const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
-      if (Math.abs(dx) > 54 && Math.abs(dx) > Math.abs(dy) * 1.4) setPane(dx < 0 ? st.pane + 1 : st.pane - 1);
-    }, { passive: true });
-
-    document.addEventListener("rotarydetent", (ev) => {
-      const dir = ev && ev.detail && ev.detail.direction === "CW" ? 1 : -1;
-      const modal = !$("detail-modal").hidden ? $("detail-scroll") : null;
-      const target = modal || [$("pane-new"), $("pane-feed"), $("pane-continue")][st.pane];
-      if (target) target.scrollBy({ top: dir * 90, behavior: "smooth" });
-    });
-
-    document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshFeed(true); });
-  }
-
-  async function init() {
-    if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
-    try { applyReaderSize(localStorage.getItem(SIZE_KEY) || "16"); } catch (_) { applyReaderSize("16"); }
-    updateClock(); setInterval(updateClock, 15000);
-    st.masterKey = extractKey();
-    renderLaneChips(); updateActiveTargetCard(); bindEvents(); setPane(1, true);
-    const ok = await resolveApiBase();
-    if (ok) await refreshFeed(true);
-  }
-  init();
+  const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.detail||"通信失敗");return d;
+}
+function setTile(i,sil=false){st.tile=Math.max(0,Math.min(2,i));$("tiles-wrap").style.transform=`translateX(${["0%","-33.3333%","-66.6666%"][st.tile]})`;[0,1,2].forEach(x=>$("dot-"+x).classList.toggle("on",x===st.tile));if(!sil)vib(12);}
+function updTgt(){const l=LANES.find(x=>x.id===st.laneId)||LANES[0];$("order-lane-lbl").textContent=`対象：${l.label} ▾`;$("active-target-title").querySelector("span").textContent=st.job?(st.job.headline||st.job.prompt):`対象：${l.label}`;}
+function updStat(d,off){
+  st.off=off;const jobs=d?.jobs||[],aps=d?.approvals||[],run=Number(d?.running_jobs||0)>0;clearInterval(st.eT);
+  $("live-dot").className=off?"dot off":(run?"dot busy":(aps.length?"dot warn":"dot ok"));
+  $("ring-active").hidden=!run||off;$("ring-active").classList.toggle("ring-spin",run&&!off);
+  if(off)$("status-lbl").textContent="再接続";
+  else if(run){$("status-lbl").textContent="作業中";const a=jobs.find(j=>j.status==="queued"||j.status==="running"),ms=a?.created_at?Date.parse(a.created_at):NaN;if(!Number.isNaN(ms)){const tk=()=>{$("latest-lbl").textContent=`作業中 ${Math.max(1,Math.floor((Date.now()-ms)/1000))}秒`;};tk();st.eT=setInterval(tk,1000);}else $("latest-lbl").textContent="作業中";}
+  else{$("status-lbl").textContent=aps.length?`要確認${aps.length}`:"待機中";$("latest-lbl").textContent="最新作業";}
+  $("set-status-txt").textContent=off?"PCとの再接続を待っています":(run?"いまAIが作業しています":"PCと接続中");
+  $("set-pc-txt").textContent=d?.pc_status?.quiet||"PCと安全につながっています。";
+}
+function renderHome(d,off=false){
+  st.feed=d;if(!off)ls(K_C,JSON.stringify(d));updStat(d,off);
+  const aps=d.approvals||[],jobs=d.jobs||[],lanes=d.lanes||[];
+  $("ap-count").textContent=String(aps.length);$("card-approvals").classList.toggle("warn",aps.length>0);
+  if(jobs.length){if(!st.job){st.job=jobs[0];st.laneId=jobs[0].lane_id||st.laneId;updTgt();}$("latest-sub").textContent=jobs[0].headline||jobs[0].prompt||"完了";}else $("latest-sub").textContent="まだなし";
+  $("lanes-cnt").textContent=`${lanes.length}件`;$("jobs-cnt").textContent=`${jobs.length}件`;
+  if(!$("sheet-approvals").hidden)drawAp();if(!$("sheet-list").hidden)drawList(st.lKind);
+  clearTimeout(st.pT);if(!document.hidden)st.pT=setTimeout(()=>refresh(true),Number(d.running_jobs||0)>0?4000:30000);
+}
+async function refresh(sil=false){
+  try{renderHome(await api("/api/watch/feed"),false);}
+  catch(e){$("live-dot").className="dot off";$("status-lbl").textContent="再接続";const c=ls(K_C);if(c&&!st.feed){try{renderHome(JSON.parse(c),true);return;}catch(_){}}if(!sil)toast(e.message,1);clearTimeout(st.pT);if(!document.hidden)st.pT=setTimeout(()=>refresh(true),30000);}
+}
+function drawAp(){
+  const aps=st.feed?.approvals||[],w=$("ap-deck-scroll");w.innerHTML="";
+  if(!aps.length){$("ap-deck-pos").textContent="確認待ちなし";const c=mk("div","deck-card");c.style.cssText="background:var(--surf);border-color:var(--line);text-align:center";c.appendChild(mk("p","deck-sum","いま確認が必要な項目はありません。"));w.appendChild(c);return;}
+  if(st.apIdx>=aps.length)st.apIdx=0;if(st.apIdx<0)st.apIdx=aps.length-1;
+  const ap=aps[st.apIdx];$("ap-deck-pos").textContent=`確認待ち ${st.apIdx+1} / ${aps.length}`;
+  if(aps.length>1){const n=mk("div","deck-nav"),p=mk("button","mini-nav","‹"),nx=mk("button","mini-nav","›");p.onclick=()=>{st.apIdx--;vib(10);drawAp();};nx.onclick=()=>{st.apIdx++;vib(10);drawAp();};n.append(p,mk("span","sheet-title",`${st.apIdx+1}件目`),nx);w.appendChild(n);}
+  const c=mk("div","deck-card");c.append(mk("div","deck-ttl",ap.watch_title||ap.title||"確認"),mk("p","deck-sum",ap.watch_summary||(ap.summary||"").slice(0,88)));
+  const r=mk("div","twin-row"),ob=mk("button","pill-btn em",ap.executable?"承認実行":"確認済"),sb=mk("button","pill-btn","見送る");
+  ob.onclick=()=>act(`/api/approvals/${encodeURIComponent(ap.id)}/decide`,{decision:"approve"},ob,"更新しました");
+  sb.onclick=()=>act(`/api/approvals/${encodeURIComponent(ap.id)}/decide`,{decision:"skip"},sb,"見送りました");
+  r.append(ob,sb);w.append(c,r);
+  const rc=aps.filter(a=>!a.executable).length;if(rc>=2&&!st.off){const ab=mk("button","pill-btn narrow",`お知らせ一括整理 (${rc}件)`);ab.onclick=()=>act("/api/approvals/archive-recorded",undefined,ab,"整理しました");w.appendChild(ab);}
+}
+async function act(u,b,btn,m){btn.disabled=true;vib(20);try{const r=await api(u,{method:"POST",body:b});toast(r.message||m);await refresh(true);}catch(e){toast(e.message,1);}finally{btn.disabled=false;}}
+function drawList(k){
+  st.lKind=k;const sc=$("list-scroll");sc.innerHTML="";
+  const addRow=(dot,ttl,sub,onT,cls="")=>{const b=mk("button","list-item"+cls),l=mk("span","list-left");if(dot)l.appendChild(mk("span","dot "+dot));l.appendChild(mk("span","list-ttl",ttl));b.append(l,mk("span","list-sub",sub));b.onclick=onT;sc.appendChild(b);};
+  if(k==="pick"){$("list-title").textContent="対象を選ぶ";LANES.forEach(l=>addRow("",l.label,st.laneId===l.id?"選択中":"選ぶ",()=>{st.laneId=l.id;updTgt();$("sheet-list").hidden=true;vib(12);},st.laneId===l.id?" on":""));}
+  else if(k==="lanes"){const ls2=st.feed?.lanes||[];$("list-title").textContent=`各案件 (${ls2.length}件)`;if(!ls2.length)sc.appendChild(mk("p","deck-sum","案件データを読み込み中です。"));ls2.forEach(l=>addRow("ok",l.short_name||l.name||"案件",l.headline?l.headline.slice(0,7):"開く",()=>openLane(l)));}
+  else{const js=st.feed?.jobs||[];$("list-title").textContent=`作業履歴 (${js.length}件)`;if(!js.length){const b=mk("button","pill-btn em","新しいお願いを出す");b.onclick=()=>{hideSheets();setTile(0);};sc.appendChild(b);}js.slice(0,12).forEach(j=>addRow((j.status==="failed"||j.audit_status==="error")?"err":((j.status==="queued"||j.status==="running")?"busy":(j.audit_status==="warn"?"warn":"ok")),j.headline||j.prompt||"作業","開く",()=>openJob(j.id)));}
+  sc.scrollTop=0;requestAnimationFrame(()=>curve(sc));
+}
+async function openJob(id){
+  stopSpk();vib(14);
+  try{
+    const res=await api(`/api/watch/jobs/${encodeURIComponent(id)}`),j=res.job;st.job=j;st.lane=null;st.laneId=j.lane_id||st.laneId;updTgt();
+    $("reader-title").textContent=j.headline||j.prompt;$("reader-body").textContent=j.deliverable_text||(j.summary_lines||[]).join("\n")||"作成中です…";
+    const tw=$("reader-thread");tw.innerHTML="";const th=res.thread||[];
+    if(th.length>1){st.sThr=false;const dr=()=>{tw.innerHTML="";const tb=mk("button","chip-btn",`やりとり履歴 (${th.length}回) ${st.sThr?"▲":"▼"}`);tb.onclick=()=>{st.sThr=!st.sThr;dr();};tw.appendChild(tb);if(st.sThr)th.forEach((t,i)=>{const bx=mk("div","thread-box");bx.append(mk("div","thread-q",`${i+1}. ${t.prompt}`),mk("div","thread-a",t.headline||(t.summary_lines||[]).join(" / ")));tw.appendChild(bx);});};dr();}
+    const bz=j.status==="queued"||j.status==="running";$("btn-reader-cont").hidden=bz;$("btn-reader-cancel").hidden=!bz;
+    $("sheet-list").hidden=true;$("sheet-reader").hidden=false;$("reader-scroll").scrollTop=0;
+  }catch(e){toast(e.message,1);}
+}
+function openLane(l){stopSpk();vib(14);st.lane=l;st.job=null;st.laneId=LANES.some(x=>x.id===l.lane_id)?l.lane_id:"brain";updTgt();$("reader-title").textContent=l.name||"案件";$("reader-body").textContent=l.full_text||(l.summary_lines||[]).join("\n");$("reader-thread").innerHTML="";$("btn-reader-cont").hidden=false;$("btn-reader-cancel").hidden=true;$("sheet-list").hidden=true;$("sheet-reader").hidden=false;$("reader-scroll").scrollTop=0;}
+function openConf(t,cid="",empty=false){const c=(t||"").trim();if(!c&&!empty){toast("内容を入力してください",1);return;}const l=LANES.find(x=>x.id===st.laneId)||LANES[0];st.pend={laneId:st.laneId,cid};$("confirm-badge").textContent=cid?`続き：${l.label}`:`対象：${l.label}`;$("confirm-text").value=c;$("sheet-confirm").hidden=false;if(empty)setTimeout(()=>$("confirm-text").focus(),60);}
+async function sendJob(){const c=$("confirm-text").value.trim();if(!c){toast("内容を入力してください",1);return;}$("btn-confirm-send").disabled=true;vib(22);try{const r=await api("/api/watch/jobs",{method:"POST",body:{prompt:c,lane_id:st.pend.laneId,conversation_id:st.pend.cid||"",mode:"plan",source:"watch"}});hideSheets();if(r.full_job)st.job=r.full_job;updTgt();setTile(1);toast("開始しました");await refresh(true);}catch(e){toast(e.message,1);}finally{$("btn-confirm-send").disabled=false;}}
+function voice(cid=""){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){openConf("",cid,true);toast("入力欄のマイクで話せます");return;}try{const r=new R();r.lang="ja-JP";r.interimResults=false;r.maxAlternatives=1;toast("お話しください…");r.onresult=ev=>{const t=ev.results?.[0]?.[0]?.transcript||"";openConf(t,cid,!t);};r.onerror=()=>{openConf("",cid,true);toast("文字でも入力できます",1);};r.start();}catch(_){openConf("",cid,true);}}
+function buildPinPad(){
+  const g=$("pin-grid");
+  [["1","1"],["2","2"],["3","3"],["4","4"],["5","5"],["6","6"],["7","7"],["8","8"],["9","9"],["del","消","act"],["0","0"],["go","接続","go","btn-pin-go"]].forEach(([k,lb,c,id])=>{
+    const b=mk("button","pin-btn"+(c?" "+c:""),lb);b.dataset.k=k;if(id)b.id=id;g.appendChild(b);
+  });
+}
+function bind(){
+  [0,1,2].forEach(i=>on("dot-"+i,()=>setTile(i)));
+  on("btn-status-pill",()=>{vib(10);$("sheet-settings").hidden=false;});
+  on("btn-set-close",()=>{$("sheet-settings").hidden=true;});
+  on("btn-set-refresh",()=>{vib(14);$("sheet-settings").hidden=true;refresh(false);});
+  on("btn-set-repair",()=>{vib(16);hideSheets();ls(K_WT,null);ls(K_WB,null);ls(K_M,null);ls(K_URL,null);st.tok="";st.kind="";st.bKey="";st.base="";openPair();});
+  on("btn-hero-voice",()=>voice(""));on("btn-voice-new",()=>voice(""));on("btn-type-new",()=>openConf("","",true));
+  on("btn-pick-lane",()=>{vib(10);$("sheet-list").hidden=false;drawList("pick");});
+  on("btn-open-lanes",()=>{vib(10);$("sheet-list").hidden=false;drawList("lanes");});
+  on("btn-open-jobs",()=>{vib(10);$("sheet-list").hidden=false;drawList("jobs");});
+  on("btn-list-close",()=>{$("sheet-list").hidden=true;});
+  $("list-scroll").addEventListener("scroll",()=>curve($("list-scroll")),{passive:true});
+  on("card-approvals",()=>{vib(10);st.apIdx=0;$("sheet-approvals").hidden=false;drawAp();});
+  on("btn-ap-close",()=>{$("sheet-approvals").hidden=true;});
+  on("card-latest",()=>{const j=st.feed?.jobs?.[0];if(j)openJob(j.id);else{vib(10);setTile(0);}});
+  on("active-target-title",()=>{vib(10);$("sheet-list").hidden=false;drawList("pick");});
+  document.querySelectorAll(".js-preset").forEach(b=>b.onclick=()=>openConf(b.dataset.prompt||"",""));
+  document.querySelectorAll(".js-cont-chip").forEach(b=>b.onclick=()=>openConf(b.dataset.text||"",st.job?.conversation_id||""));
+  on("btn-voice-fix",()=>voice(st.job?.conversation_id||""));
+  on("btn-hold-phone",async()=>{try{await api("/api/watch/send-to-phone",{method:"POST",body:{title:st.job?.headline||"あとで確認",summary:(st.job?.summary_lines||[]).join("\n")||"後ほどスマホで確認します。",url:""}});toast("スマホへ送りました");setTile(1);}catch(e){toast(e.message,1);}});
+  const clR=()=>{stopSpk();$("sheet-reader").hidden=true;};
+  on("btn-reader-close",clR);on("btn-reader-close2",clR);on("btn-speak",toggleSpk);
+  document.querySelectorAll(".size-btn").forEach(b=>b.onclick=()=>setSz(b.dataset.sz));
+  on("btn-reader-cont",()=>{if(st.job)openConf("この続きを安全に進めて、次の要点をまとめて",st.job.conversation_id||"");else if(st.lane)openConf(`「${st.lane.name}」の次の一手（${st.lane.next_action}）について具体案を出して`,"");});
+  on("btn-reader-phone",async()=>{try{await api("/api/watch/send-to-phone",{method:"POST",body:{title:$("reader-title").textContent||"確認",summary:($("reader-body").textContent||"").slice(0,350),url:st.lane?.preview_url||""}});toast("スマホへ送りました");}catch(e){toast(e.message,1);}});
+  on("btn-reader-cancel",async()=>{if(!st.job)return;try{await api(`/api/watch/jobs/${encodeURIComponent(st.job.id)}/cancel`,{method:"POST"});clR();toast("止めました");await refresh(true);}catch(e){toast(e.message,1);}});
+  on("btn-confirm-close",()=>{$("sheet-confirm").hidden=true;});on("btn-confirm-cancel",()=>{$("sheet-confirm").hidden=true;});on("btn-confirm-send",sendJob);
+  on("pin-grid",ev=>{const b=ev.target?.closest?.(".pin-btn");if(!b||st.busy)return;const k=b.dataset.k;vib(12);if(k==="del"){st.pin=st.pin.slice(0,-1);drawDots();}else if(k==="go")submitPin();else if(/^\d$/.test(k)&&st.pin.length<4){st.pin+=k;drawDots();if(st.pin.length===4)submitPin();}});
+  document.querySelectorAll(".js-view").forEach(b=>b.onclick=()=>{document.body.classList.remove("view-phone","view-wide");document.querySelectorAll(".js-view").forEach(x=>x.classList.remove("on"));b.classList.add("on");if(b.dataset.v==="phone")document.body.classList.add("view-phone");if(b.dataset.v==="wide")document.body.classList.add("view-wide");});
+  let sx=0,sy=0;const tw=$("tiles-wrap");
+  tw.addEventListener("touchstart",e=>{if(e.touches?.[0]){sx=e.touches[0].clientX;sy=e.touches[0].clientY;}},{passive:true});
+  tw.addEventListener("touchend",e=>{const t=e.changedTouches?.[0];if(!t)return;const dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)>52&&Math.abs(dx)>Math.abs(dy)*1.35)setTile(dx<0?st.tile+1:st.tile-1);},{passive:true});
+  document.addEventListener("rotarydetent",ev=>{const d=ev?.detail?.direction==="CW"?1:-1,s=["sheet-reader","sheet-list","sheet-approvals","sheet-settings"].map($).find(x=>!x.hidden),sc=s?.querySelector(".sheet-scroll");if(sc)sc.scrollBy({top:d*88,behavior:"smooth"});else setTile(st.tile+d);});
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh(true);});
+}
+async function init(){
+  if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js").catch(()=>{});
+  buildPinPad();setSz(ls(K_S)||"16");tickClock();setInterval(tickClock,15000);readAuth();updTgt();bind();drawDots();setTile(1,true);
+  if(await resolve())await refresh(true);
+}
+init();
 })();
 </script>
 </body>
