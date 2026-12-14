@@ -2598,10 +2598,6 @@
       decideApproval(btn.dataset.id, btn.dataset.decision, btn);
     });
 
-    document.getElementById("sample-approval-btn").addEventListener("click", (ev) => {
-      triggerPostAction("/api/approvals/sample", ev.currentTarget, "追加中...");
-    });
-
     // Butler Briefing Controls
     document.getElementById("briefing-refresh-btn").addEventListener("click", async (ev) => {
       const btn = ev.currentTarget;
