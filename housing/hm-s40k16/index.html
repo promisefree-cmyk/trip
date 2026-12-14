@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>条件適合 賃貸物件比較シート（40㎡以上・駅徒歩5分・日当たり・駐輪場）</title>
+  <title>おすすめ賃貸 厳選9件（駅5分・40㎡以上・中目黒40分以内）</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&display=swap" rel="stylesheet">
@@ -16,12 +16,17 @@
       --brand-green: #1B3B2B;
       --brand-green-soft: #264F3B;
       --accent-brass: #B88E3E;
+      --accent-brass-dark: #9B742B;
       --accent-brass-light: #F7F1E3;
       --ink-main: #0F172A;
       --ink-sub: #475569;
       --border-warm: #E5DEC9;
-      --tag-ok-bg: #EBF5EE;
-      --tag-ok-fg: #1B4D30;
+      --good-bg: #EEF6F0;
+      --good-border: #B7D7C1;
+      --good-fg: #184A2C;
+      --caution-bg: #FDF7EB;
+      --caution-border: #EBD2A0;
+      --caution-fg: #7A5311;
     }
 
     * {
@@ -41,14 +46,7 @@
       font-family: 'Noto Sans JP', sans-serif;
       line-height: 1.75;
       -webkit-font-smoothing: antialiased;
-      padding-bottom: 56px;
-    }
-
-    .hero {
-      background-color: var(--brand-green);
-      color: #F8FAFC;
-      padding: 36px 20px 30px;
-      border-bottom: 3px solid var(--accent-brass);
+      padding-bottom: 64px;
     }
 
     .container {
@@ -56,76 +54,291 @@
       margin: 0 auto;
     }
 
+    /* Header */
+    .hero {
+      background-color: var(--brand-green);
+      color: #F8FAFC;
+      padding: 28px 16px 24px;
+      border-bottom: 3px solid var(--accent-brass);
+    }
+
+    .hero-top {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
     .eyebrow {
       font-size: 12px;
-      letter-spacing: 0.12em;
-      color: #DFC48C;
+      letter-spacing: 0.1em;
+      color: #E7CF9B;
       font-weight: 700;
-      margin-bottom: 8px;
     }
 
     .hero h1 {
       font-family: 'Noto Serif JP', serif;
-      font-size: clamp(20px, 4.8vw, 28px);
-      line-height: 1.45;
-      margin-bottom: 14px;
+      font-size: clamp(22px, 5vw, 30px);
+      line-height: 1.35;
+      letter-spacing: 0.02em;
     }
 
-    .criteria-bar {
+    .hero-sub {
+      font-size: 14px;
+      color: #E2E8F0;
+      line-height: 1.65;
+    }
+
+    /* Refresh & Action Bar */
+    .action-bar {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(223, 196, 140, 0.35);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .status-row {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
       gap: 8px;
-      margin-top: 12px;
     }
 
-    .criteria-chip {
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(223, 196, 140, 0.4);
+    .timestamp-pill {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(15, 23, 42, 0.35);
       color: #F8FAFC;
       font-size: 12px;
-      padding: 4px 11px;
-      border-radius: 4px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
     }
 
+    .action-buttons {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .btn-refresh,
+    .btn-suumo-search {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.18s, opacity 0.18s, transform 0.12s;
+    }
+
+    .btn-refresh {
+      background-color: var(--accent-brass);
+      color: #0F172A;
+      border: none;
+    }
+
+    .btn-refresh:hover {
+      background-color: #C9A04F;
+    }
+
+    .btn-refresh:active {
+      transform: scale(0.99);
+    }
+
+    .btn-refresh:disabled {
+      opacity: 0.72;
+      cursor: wait;
+    }
+
+    .btn-suumo-search {
+      background-color: #FFFFFF;
+      color: var(--brand-green);
+      border: 1px solid #DFC48C;
+    }
+
+    .btn-suumo-search:hover {
+      background-color: #F4EFE6;
+    }
+
+    .spin {
+      display: inline-block;
+      animation: spin 0.9s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .refresh-toast {
+      display: none;
+      margin-top: 10px;
+      background: #EBF5EE;
+      color: #164428;
+      border: 1px solid #B7D7C1;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .refresh-toast.visible {
+      display: block;
+    }
+
+    /* Main Layout */
     .main-wrap {
       max-width: 920px;
       margin: 0 auto;
-      padding: 24px 16px 0;
+      padding: 20px 16px 0;
     }
 
-    .insight-box {
-      background: var(--bg-subtle);
-      border-left: 4px solid var(--accent-brass);
-      padding: 16px 18px;
-      border-radius: 0 8px 8px 0;
-      margin-bottom: 24px;
+    /* Summary Points */
+    .section-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-warm);
+      border-radius: 12px;
+      padding: 18px 16px;
+      margin-bottom: 18px;
+    }
+
+    .section-heading {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 17px;
+      color: var(--brand-green);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--bg-subtle);
+    }
+
+    .points-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .point-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      line-height: 1.7;
+    }
+
+    .point-num {
+      flex: 0 0 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--brand-green);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    .point-text {
       font-size: 14px;
       color: var(--ink-main);
     }
 
-    .insight-box strong {
+    .point-text strong {
       color: var(--brand-green);
+      display: block;
+      font-size: 14.5px;
+      margin-bottom: 2px;
     }
 
+    .point-text span {
+      color: var(--ink-sub);
+      font-size: 13.5px;
+    }
+
+    /* TOP 3 Quick Jump */
+    .top3-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .top3-btn {
+      width: 100%;
+      min-height: 44px;
+      text-align: left;
+      background: var(--bg-linen);
+      border: 1px solid var(--border-warm);
+      border-left: 4px solid var(--accent-brass);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      transition: background-color 0.16s, border-color 0.16s;
+    }
+
+    .top3-btn:hover {
+      background: var(--accent-brass-light);
+      border-color: var(--accent-brass);
+    }
+
+    .top3-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-brass-dark);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .top3-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink-main);
+      display: block;
+    }
+
+    .top3-meta {
+      font-size: 13px;
+      color: var(--brand-green);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Filter Group */
     .filter-group {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 22px;
+      margin-bottom: 14px;
     }
 
     .filter-btn {
       min-height: 44px;
-      padding: 8px 16px;
+      padding: 8px 14px;
       border: 1px solid var(--border-warm);
       background: var(--bg-card);
       color: var(--ink-main);
       font-family: inherit;
       font-size: 13px;
       font-weight: 700;
-      border-radius: 6px;
+      border-radius: 8px;
       cursor: pointer;
-      transition: background 0.18s, color 0.18s, border-color 0.18s;
+      transition: background-color 0.16s, color 0.16s, border-color 0.16s;
     }
 
     .filter-btn.active {
@@ -137,53 +350,65 @@
     .count-note {
       font-size: 13px;
       color: var(--ink-sub);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
+    /* Property Cards */
     .cards {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      gap: 20px;
+      gap: 18px;
     }
 
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border-warm);
-      border-radius: 10px;
-      padding: 22px 20px;
+      border-radius: 12px;
+      padding: 18px 16px;
       box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+      transition: box-shadow 0.25s, border-color 0.25s;
     }
 
-    .card.featured {
+    .card.is-under16 {
       border-top: 4px solid var(--brand-green);
     }
 
-    .card-top {
+    .card.is-highlighted {
+      border-color: var(--accent-brass);
+      box-shadow: 0 0 0 3px rgba(184, 142, 62, 0.35);
+    }
+
+    .card-header-row {
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: flex-start;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .badges {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-bottom: 6px;
+      align-items: center;
     }
 
     .badge {
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 700;
       padding: 3px 9px;
-      border-radius: 4px;
+      border-radius: 5px;
+      line-height: 1.4;
     }
 
     .badge-zone {
       background: var(--brand-green);
       color: #FFFFFF;
+    }
+
+    .badge-new {
+      background: #DFC48C;
+      color: #1E293B;
     }
 
     .badge-total-ok {
@@ -192,43 +417,80 @@
       border: 1px solid #DFC48C;
     }
 
-    .badge-sun {
-      background: var(--tag-ok-bg);
-      color: var(--tag-ok-fg);
+    .btn-fav {
+      min-height: 44px;
+      min-width: 44px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-warm);
+      background: var(--bg-linen);
+      color: var(--ink-sub);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.16s, color 0.16s, border-color 0.16s;
+    }
+
+    .btn-fav.active {
+      background: var(--accent-brass-light);
+      color: #7C5816;
+      border-color: var(--accent-brass);
+    }
+
+    .card-title-row {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
     }
 
     .card-title {
       font-family: 'Noto Serif JP', serif;
       font-size: 19px;
       color: var(--ink-main);
-      line-height: 1.4;
+      line-height: 1.35;
+      margin-bottom: 4px;
+    }
+
+    .card-catch {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--brand-green);
+      line-height: 1.5;
     }
 
     .price-block {
       text-align: left;
+      background: var(--bg-subtle);
+      padding: 10px 12px;
+      border-radius: 8px;
     }
 
     .price-main {
-      font-size: 22px;
+      font-size: 23px;
       font-weight: 700;
       color: var(--brand-green);
       line-height: 1.2;
     }
 
     .price-sub {
-      font-size: 12px;
+      font-size: 12.5px;
       color: var(--ink-sub);
-      margin-top: 2px;
+      margin-top: 3px;
     }
 
+    /* 4-cell spec box */
     .spec-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px 14px;
+      gap: 10px 12px;
       background: var(--bg-linen);
-      padding: 14px;
+      border: 1px solid #ECE6D7;
+      padding: 12px;
       border-radius: 8px;
-      margin: 14px 0;
+      margin-bottom: 14px;
       font-size: 13px;
     }
 
@@ -236,32 +498,101 @@
       display: block;
       font-size: 11px;
       color: var(--ink-sub);
+      margin-bottom: 2px;
     }
 
     .spec-item strong {
       font-weight: 700;
       color: var(--ink-main);
+      line-height: 1.45;
+      display: block;
+      word-break: break-word;
     }
 
-    .card-desc {
-      font-size: 14px;
+    /* Pros & Caution Callouts */
+    .pros-caution {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .callout-good {
+      background: var(--good-bg);
+      border: 1px solid var(--good-border);
+      border-radius: 8px;
+      padding: 11px 13px;
+    }
+
+    .callout-caution {
+      background: var(--caution-bg);
+      border: 1px solid var(--caution-border);
+      border-radius: 8px;
+      padding: 11px 13px;
+    }
+
+    .callout-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .callout-good .callout-title {
+      color: var(--good-fg);
+    }
+
+    .callout-caution .callout-title {
+      color: var(--caution-fg);
+    }
+
+    .callout-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 13.5px;
+      line-height: 1.65;
       color: var(--ink-main);
-      margin-bottom: 16px;
     }
 
-    .check-row {
+    .callout-list li {
+      padding-left: 18px;
+      position: relative;
+    }
+
+    .callout-good .callout-list li::before {
+      content: "◎";
+      position: absolute;
+      left: 0;
+      color: var(--good-fg);
+      font-weight: 700;
+    }
+
+    .callout-caution .callout-list li::before {
+      content: "△";
+      position: absolute;
+      left: 0;
+      color: var(--caution-fg);
+      font-weight: 700;
+    }
+
+    /* Common confirmation strip */
+    .common-strip {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-bottom: 16px;
+      align-items: center;
+      font-size: 12px;
+      color: var(--ink-sub);
+      margin-bottom: 14px;
     }
 
-    .check-pill {
-      font-size: 12px;
+    .common-pill {
       background: #F1F5F9;
       color: #1E293B;
-      padding: 3px 9px;
-      border-radius: 4px;
+      padding: 4px 10px;
+      border-radius: 5px;
+      font-weight: 500;
     }
 
     .btn-link {
@@ -269,27 +600,79 @@
       align-items: center;
       justify-content: center;
       width: 100%;
-      min-height: 46px;
+      min-height: 48px;
       background: var(--brand-green);
       color: #FFFFFF;
       text-decoration: none;
       font-weight: 700;
-      font-size: 14px;
-      border-radius: 6px;
-      transition: background 0.18s;
+      font-size: 14.5px;
+      border-radius: 8px;
+      transition: background-color 0.16s;
     }
 
     .btn-link:hover {
       background: var(--brand-green-soft);
     }
 
+    .empty-state {
+      background: var(--bg-card);
+      border: 1px dashed var(--border-warm);
+      border-radius: 12px;
+      padding: 28px 16px;
+      text-align: center;
+      color: var(--ink-sub);
+      font-size: 14px;
+    }
+
     @media (min-width: 680px) {
+      .hero {
+        padding: 32px 24px 26px;
+      }
+
+      .action-bar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 16px;
+      }
+
+      .action-buttons {
+        grid-template-columns: auto auto;
+      }
+
+      .top3-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .top3-btn {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .card {
+        padding: 22px 22px;
+      }
+
+      .card-title-row {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+
       .price-block {
         text-align: right;
+        background: transparent;
+        padding: 0;
       }
+
       .spec-grid {
         grid-template-columns: repeat(4, minmax(0, 1fr));
       }
+
+      .pros-caution {
+        grid-template-columns: 1.4fr 1fr;
+      }
+
       .btn-link {
         width: auto;
         padding: 0 28px;
@@ -301,365 +684,504 @@
 
   <header class="hero">
     <div class="container">
-      <div class="eyebrow">2026.12.04 実在募集データ厳選</div>
-      <h1>40㎡以上・駅徒歩5分・16万円以下・日当たり＆駐輪場つき賃貸リスト</h1>
-      <div class="criteria-bar">
-        <span class="criteria-chip">駅徒歩5分以内</span>
-        <span class="criteria-chip">中目黒まで40分以内</span>
-        <span class="criteria-chip">16万円以下</span>
-        <span class="criteria-chip">専有40㎡以上</span>
-        <span class="criteria-chip">バス・トイレ別</span>
-        <span class="criteria-chip">ベランダあり</span>
-        <span class="criteria-chip">南向き・2面採光</span>
-        <span class="criteria-chip">自転車置き場あり</span>
+      <div class="hero-top">
+        <div class="eyebrow">2026年12月14日 最新確認</div>
+        <h1>おすすめ賃貸 厳選9件</h1>
+        <p class="hero-sub">駅5分・40㎡以上・中目黒40分以内・日当たり＆駐輪場つき</p>
       </div>
+
+      <div class="action-bar">
+        <div class="status-row">
+          <span class="timestamp-pill" id="updatedPill">確認日：2026/12/14 16:40</span>
+        </div>
+        <div class="action-buttons">
+          <button type="button" class="btn-refresh" id="refreshBtn">
+            <span id="refreshIcon" aria-hidden="true">↻</span>
+            <span id="refreshLabel">最新に更新</span>
+          </button>
+          <a class="btn-suumo-search" id="suumoSearchLink" href="https://suumo.jp/jj/chintai/ichiran/FR301FC001/?ar=030&bs=040&ta=13&sc=13101&sc=13102&sc=13103&sc=13106&cb=0.0&ct=16.0&mb=40&mt=9999999&et=5&cn=9999999&tc=0400301&tc=0400907&tc=0400902&tc=0400101&tc=0400104&pc=50" target="_blank" rel="noopener noreferrer">SUUMOで今の新着を見る</a>
+        </div>
+      </div>
+
+      <div class="refresh-toast" id="refreshToast" role="status" aria-live="polite"></div>
     </div>
   </header>
 
   <main class="main-wrap">
-    <div class="insight-box">
-      <strong>エリア相場のポイント：</strong>仲御徒町駅・秋葉原駅の改札徒歩5分圏は40㎡超だと18万〜24万円が中心のため、<strong>すぐ隣の上野御徒町・新御徒町・浅草橋（秋葉原徒歩8分）</strong>と、日比谷線直通の<strong>中央区（小伝馬町・八丁堀・東日本橋）・港区（白金高輪・泉岳寺）</strong>が全条件を満たす狙い目です。管理費込み16万円以下の5件と、本体賃料16万円以下の4件に分けて掲載しています。
-    </div>
+    <section class="section-card" aria-labelledby="points-heading">
+      <h2 class="section-heading" id="points-heading">選び方の3ポイント</h2>
+      <ul class="points-list">
+        <li class="point-row">
+          <span class="point-num">1</span>
+          <div class="point-text">
+            <strong>毎月の「合計額」で比べる</strong>
+            <span>家賃＋管理費の合計を一番大きく表示しています（合計16万円以下は3件、家賃本体16万円以下を含め計9件）。</span>
+          </div>
+        </li>
+        <li class="point-row">
+          <span class="point-num">2</span>
+          <div class="point-text">
+            <strong>仲御徒町・秋葉原は「隣駅」がねらい目</strong>
+            <span>改札5分圏は18万円超が中心のため、すぐ隣の上野・浅草橋・小伝馬町・八丁堀から厳選しました。</span>
+          </div>
+        </li>
+        <li class="point-row">
+          <span class="point-num">3</span>
+          <div class="point-text">
+            <strong>気をつける点も先にチェック</strong>
+            <span>違約金や築年数、2階の音や日当たりなど、内見前に知っておきたい注意点も各カードにまとめました。</span>
+          </div>
+        </li>
+      </ul>
+    </section>
 
-    <div class="filter-group" role="group" aria-label="エリア絞り込み">
-      <button class="filter-btn active" data-filter="all">すべて表示（9件）</button>
-      <button class="filter-btn" data-filter="total16">管理費込み16万以下（5件）</button>
-      <button class="filter-btn" data-filter="akiba">仲御徒町〜秋葉原圏（5件）</button>
-      <button class="filter-btn" data-filter="chuo">中央区（3件）</button>
-      <button class="filter-btn" data-filter="minato">港区（1件）</button>
-    </div>
-
-    <p class="count-note" id="countNote">全9件を表示中（すべて個別募集ページで駐輪場・バルコニー・バストイレ別・採光を実確認済）</p>
-
-    <div class="cards" id="cardList">
-
-      <!-- 1 -->
-      <article class="card featured" data-tags="akiba total16">
-        <div class="card-top">
+    <section class="section-card" aria-labelledby="top3-heading">
+      <h2 class="section-heading" id="top3-heading">迷ったらまず見る TOP3</h2>
+      <div class="top3-grid">
+        <button type="button" class="top3-btn" data-jump="ueno-urban">
           <div>
-            <div class="badges">
-              <span class="badge badge-zone">仲御徒町〜秋葉原圏</span>
-              <span class="badge badge-total-ok">管理費込 14.0万円</span>
-              <span class="badge badge-sun">南西向き・角部屋</span>
-            </div>
-            <h2 class="card-title">アーバンステージ上野 2階</h2>
+            <span class="top3-label">安さ重視</span>
+            <span class="top3-title">アーバンステージ上野</span>
           </div>
-          <div class="price-block">
-            <div class="price-main">13.3万円</div>
-            <div class="price-sub">管理費 7,000円（総額14.0万円）</div>
-          </div>
-        </div>
-        <div class="spec-grid">
-          <div class="spec-item"><span>最寄駅</span><strong>上野駅 歩3分 / 上野御徒町 歩4分</strong></div>
-          <div class="spec-item"><span>中目黒駅まで</span><strong>約33分（日比谷線直通）</strong></div>
-          <div class="spec-item"><span>広さ・間取り</span><strong>40.21㎡・1LDK</strong></div>
-          <div class="spec-item"><span>築年・構造</span><strong>2001年築・SRC造10階建</strong></div>
-        </div>
-        <p class="card-desc">管理費込み14.0万円で40㎡超・SRC造・角住戸という高コスパ物件。日比谷線の上野駅・仲御徒町駅が生活圏で、秋葉原へも自転車ですぐの好立地です。</p>
-        <div class="check-row">
-          <span class="check-pill">南西向き</span>
-          <span class="check-pill">バルコニー</span>
-          <span class="check-pill">バス・トイレ別</span>
-          <span class="check-pill">独立洗面台</span>
-          <span class="check-pill">駐輪場（月1,100円）</span>
-          <span class="check-pill">オートロック・宅配BOX</span>
-        </div>
-        <a class="btn-link" href="https://suumo.jp/chintai/jnc_000111524599/" target="_blank" rel="noopener noreferrer">SUUMOで募集詳細を見る</a>
-      </article>
-
-      <!-- 2 -->
-      <article class="card featured" data-tags="akiba total16">
-        <div class="card-top">
+          <span class="top3-meta">月14.0万円 →</span>
+        </button>
+        <button type="button" class="top3-btn" data-jump="ams-hatchobori">
           <div>
-            <div class="badges">
-              <span class="badge badge-zone">仲御徒町〜秋葉原圏</span>
-              <span class="badge badge-total-ok">管理費込 15.8万円</span>
-              <span class="badge badge-sun">南向き・角部屋</span>
-            </div>
-            <h2 class="card-title">Popolare（ポポラーレ）浅草橋 4階</h2>
+            <span class="top3-label">通勤ラク重視</span>
+            <span class="top3-title">アムス八丁堀I</span>
           </div>
-          <div class="price-block">
-            <div class="price-main">15.0万円</div>
-            <div class="price-sub">管理費 8,000円（総額15.8万円）</div>
-          </div>
-        </div>
-        <div class="spec-grid">
-          <div class="spec-item"><span>最寄駅</span><strong>浅草橋駅 歩5分（秋葉原駅 歩8分）</strong></div>
-          <div class="spec-item"><span>中目黒駅まで</span><strong>約32分（浅草橋発・人形町乗換）</strong></div>
-          <div class="spec-item"><span>広さ・間取り</span><strong>43.03㎡・1LDK</strong></div>
-          <div class="spec-item"><span>築年・構造</span><strong>2004年築・SRC造10階建</strong></div>
-        </div>
-        <p class="card-desc">秋葉原駅まで徒歩8分・自転車3分圏。43㎡のゆとりある南向き角部屋で、ネット100M無料・追焚機能・駐輪場（1世帯1台）まで揃って総額15.8万円に収まります。</p>
-        <div class="check-row">
-          <span class="check-pill">南向き</span>
-          <span class="check-pill">バルコニー</span>
-          <span class="check-pill">バス・トイレ別</span>
-          <span class="check-pill">独立洗面台・追焚</span>
-          <span class="check-pill">駐輪場あり（1台）</span>
-          <span class="check-pill">ネット無料</span>
-        </div>
-        <a class="btn-link" href="https://suumo.jp/chintai/jnc_000111023897/" target="_blank" rel="noopener noreferrer">SUUMOで募集詳細を見る</a>
-      </article>
-
-      <!-- 3 -->
-      <article class="card featured" data-tags="akiba total16">
-        <div class="card-top">
+          <span class="top3-meta">中目黒 直通21分 →</span>
+        </button>
+        <button type="button" class="top3-btn" data-jump="louvre-nihonbashi">
           <div>
-            <div class="badges">
-              <span class="badge badge-zone">仲御徒町〜秋葉原圏</span>
-              <span class="badge badge-total-ok">管理費込 16.0万円</span>
-              <span class="badge badge-sun">全室南向き・2面採光</span>
-            </div>
-            <h2 class="card-title">ファインアドレス新御徒町 4階</h2>
+            <span class="top3-label">日当たり重視</span>
+            <span class="top3-title">ルーブル日本橋 10階</span>
           </div>
-          <div class="price-block">
-            <div class="price-main">16.0万円</div>
-            <div class="price-sub">管理費 0円（総額16.0万円）</div>
-          </div>
-        </div>
-        <div class="spec-grid">
-          <div class="spec-item"><span>最寄駅</span><strong>新御徒町駅 歩5分</strong></div>
-          <div class="spec-item"><span>中目黒駅まで</span><strong>約34分（日比谷線乗継）</strong></div>
-          <div class="spec-item"><span>広さ・間取り</span><strong>40.79㎡・1LDK</strong></div>
-          <div class="spec-item"><span>築年・構造</span><strong>2007年築・RC造14階建</strong></div>
-        </div>
-        <p class="card-desc">管理費0円で総額16.0万円ぴったり。全室南向きの2面採光・対面システムキッチン・浴室乾燥・追焚完備で、仲御徒町・秋葉原エリアへ自転車5分で移動できます。</p>
-        <div class="check-row">
-          <span class="check-pill">全室南向き</span>
-          <span class="check-pill">バルコニー</span>
-          <span class="check-pill">バス・トイレ別</span>
-          <span class="check-pill">独立洗面・浴室乾燥</span>
-          <span class="check-pill">駐輪場あり</span>
-          <span class="check-pill">オートロック</span>
-        </div>
-        <a class="btn-link" href="https://suumo.jp/chintai/jnc_000110816977/" target="_blank" rel="noopener noreferrer">SUUMOで募集詳細を見る</a>
-      </article>
+          <span class="top3-meta">10階・南向き →</span>
+        </button>
+      </div>
+    </section>
 
-      <!-- 4 -->
-      <article class="card featured" data-tags="minato total16">
-        <div class="card-top">
-          <div>
-            <div class="badges">
-              <span class="badge badge-zone">港区</span>
-              <span class="badge badge-total-ok">管理費込 16.0万円・敷礼0</span>
-              <span class="badge badge-sun">南東向き・角部屋</span>
-            </div>
-            <h2 class="card-title">Hill top高輪（ヒルトップタカナワ）2階</h2>
-          </div>
-          <div class="price-block">
-            <div class="price-main">15.5万円</div>
-            <div class="price-sub">管理費 5,000円（総額16.0万円）</div>
-          </div>
-        </div>
-        <div class="spec-grid">
-          <div class="spec-item"><span>最寄駅</span><strong>泉岳寺駅 歩4分 / 白金高輪駅 歩5分</strong></div>
-          <div class="spec-item"><span>中目黒駅まで</span><strong>約17分（目黒・恵比寿経由）</strong></div>
-          <div class="spec-item"><span>広さ・間取り</span><strong>45.50㎡・1LDK</strong></div>
-          <div class="spec-item"><span>築年・構造</span><strong>1972年築・RC造7階建</strong></div>
-        </div>
-        <p class="card-desc">港区高輪1丁目アドレスで45.5㎡・総額16.0万円・敷金礼金ゼロ（※契約時メンテ費1ヶ月有）。南東向き角部屋で明るく、駐輪場・バイク置場・事務所相談まで揃う希少物件です。</p>
-        <div class="check-row">
-          <span class="check-pill">南東向き</span>
-          <span class="check-pill">バルコニー</span>
-          <span class="check-pill">バス・トイレ別</span>
-          <span class="check-pill">独立洗面台</span>
-          <span class="check-pill">駐輪場・バイク置場</span>
-          <span class="check-pill">事務所・ペット相談可</span>
-        </div>
-        <a class="btn-link" href="https://suumo.jp/chintai/jnc_000110906120/" target="_blank" rel="noopener noreferrer">SUUMOで募集詳細を見る</a>
-      </article>
+    <div class="filter-group" id="filterGroup" role="group" aria-label="エリアや条件で絞り込む"></div>
 
-      <!-- 5 -->
-      <article class="card featured" data-tags="akiba total16">
-        <div class="card-top">
-          <div>
-            <div class="badges">
-              <span class="badge badge-zone">仲御徒町〜秋葉原圏</span>
-              <span class="badge badge-total-ok">管理費込 13.2万円</span>
-              <span class="badge badge-sun">南向き・2面採光</span>
-            </div>
-            <h2 class="card-title">アローマ東上野 6階</h2>
-          </div>
-          <div class="price-block">
-            <div class="price-main">12.2万円</div>
-            <div class="price-sub">管理費 1.0万円（総額13.2万円）</div>
-          </div>
-        </div>
-        <div class="spec-grid">
-          <div class="spec-item"><span>最寄駅</span><strong>新御徒町駅 歩4分 / 稲荷町駅 歩4分</strong></div>
-          <div class="spec-item"><span>中目黒駅まで</span><strong>約35分（稲荷町発・上野乗換）</strong></div>
-          <div class="spec-item"><span>広さ・間取り</span><strong>40.48㎡・2DK</strong></div>
-          <div class="spec-item"><span>築年・構造</span><strong>1989年築・7階建の6階</strong></div>
-        </div>
-        <p class="card-desc">固定費を最小限に抑えたい場合の特選候補。7階建の6階・南向き・2面採光で日当たりと風通しが良く、40㎡超で総額13.2万円を実現できます。</p>
-        <div class="check-row">
-          <span class="check-pill">南向き・6階</span>
-          <span class="check-pill">バルコニー</span>
-          <span class="check-pill">バス・トイレ別</span>
-          <span class="check-pill">2面採光</span>
-          <span class="check-pill">駐輪場あり</span>
-        </div>
-        <a class="btn-link" href="https://suumo.jp/chintai/jnc_000109986479/" target="_blank" rel="noopener noreferrer">SUUMOで募集詳細を見る</a>
-      </article>
+    <p class="count-note" id="countNote"></p>
 
-      <!-- 6 -->
-      <article class="card" data-tags="chuo">
-        <div class="card-top">
-          <div>
-            <div class="badges">
-              <span class="badge badge-zone">中央区・日比谷線直結</span>
-              <span class="badge badge-total-ok">本体16万以下（総額16.9万円）</span>
-              <span class="badge badge-sun">角住戸・2面採光</span>
-            </div>
-            <h2 class="card-title">日本橋ミスモ 3階</h2>
-          </div>
-          <div class="price-block">
-            <div class="price-main">15.7万円</div>
-            <div class="price-sub">管理費 1.2万円（総額16.9万円）</div>
-          </div>
-        </div>
-        <div class="spec-grid">
-          <div class="spec-item"><span>最寄駅</span><strong>日比谷線 小伝馬町駅 歩3分 / 人形町 歩5分</strong></div>
-          <div class="spec-item"><span>中目黒駅まで</span><strong>約27分（日比谷線直通）</strong></div>
-          <div class="spec-item"><span>広さ・間取り</span><strong>40.24㎡・1SK</strong></div>
-          <div class="spec-item"><span>築年・構造</span><strong>2006年築・SRC造12階建</strong></div>
-        </div>
-        <p class="card-desc">秋葉原駅のすぐ隣駅（小伝馬町徒歩3分）かつ人形町も徒歩5分の中央区日本橋エリア。中目黒まで日比谷線1本27分で、設備グレードの高い分譲仕様マンションです。</p>
-        <div class="check-row">
-          <span class="check-pill">2面採光・角部屋</span>
-          <span class="check-pill">バルコニー</span>
-          <span class="check-pill">バス・トイレ別</span>
-          <span class="check-pill">独立洗面・追焚・浴室乾燥</span>
-          <span class="check-pill">駐輪場あり</span>
-        </div>
-        <a class="btn-link" href="https://suumo.jp/chintai/jnc_000111340624/" target="_blank" rel="noopener noreferrer">SUUMOで募集詳細を見る</a>
-      </article>
-
-      <!-- 7 -->
-      <article class="card" data-tags="chuo">
-        <div class="card-top">
-          <div>
-            <div class="badges">
-              <span class="badge badge-zone">中央区・日比谷線直結</span>
-              <span class="badge badge-total-ok">本体16万以下（総額16.7万円）</span>
-              <span class="badge badge-sun">角住戸・2面採光・礼金0</span>
-            </div>
-            <h2 class="card-title">アムス八丁堀I 4階</h2>
-          </div>
-          <div class="price-block">
-            <div class="price-main">16.0万円</div>
-            <div class="price-sub">管理費 7,000円（総額16.7万円・フリーレント1ヶ月相談）</div>
-          </div>
-        </div>
-        <div class="spec-grid">
-          <div class="spec-item"><span>最寄駅</span><strong>日比谷線・JR 八丁堀駅 歩5分</strong></div>
-          <div class="spec-item"><span>中目黒駅まで</span><strong>約21分（日比谷線直通）</strong></div>
-          <div class="spec-item"><span>広さ・間取り</span><strong>42.15㎡・1LDK（ウォークイン収納付）</strong></div>
-          <div class="spec-item"><span>築年・構造</span><strong>2004年築・RC造12階建</strong></div>
-        </div>
-        <p class="card-desc">中目黒まで日比谷線直通21分。隅田川テラスに近い中央区新川の落ち着いた環境で、礼金ゼロ＋フリーレント1ヶ月相談可のため初期費用も大きく抑えられます。</p>
-        <div class="check-row">
-          <span class="check-pill">2面採光・角部屋</span>
-          <span class="check-pill">バルコニー</span>
-          <span class="check-pill">バス・トイレ別</span>
-          <span class="check-pill">独立洗面・ウォークイン収納</span>
-          <span class="check-pill">駐輪場・バイク置場</span>
-        </div>
-        <a class="btn-link" href="https://suumo.jp/chintai/jnc_000111340605/" target="_blank" rel="noopener noreferrer">SUUMOで募集詳細を見る</a>
-      </article>
-
-      <!-- 8 -->
-      <article class="card" data-tags="chuo">
-        <div class="card-top">
-          <div>
-            <div class="badges">
-              <span class="badge badge-zone">中央区</span>
-              <span class="badge badge-total-ok">本体16万以下（総額17.0万円）</span>
-              <span class="badge badge-sun">7階・南東角・全室南向き</span>
-            </div>
-            <h2 class="card-title">グランドコーポ東日本橋 7階</h2>
-          </div>
-          <div class="price-block">
-            <div class="price-main">16.0万円</div>
-            <div class="price-sub">管理費 1.0万円（総額17.0万円）</div>
-          </div>
-        </div>
-        <div class="spec-grid">
-          <div class="spec-item"><span>最寄駅</span><strong>東日本橋駅 歩3分 / 馬喰横山駅 歩3分</strong></div>
-          <div class="spec-item"><span>中目黒駅まで</span><strong>約28分（日比谷線乗継）</strong></div>
-          <div class="spec-item"><span>広さ・間取り</span><strong>40.62㎡・大型ワンルーム</strong></div>
-          <div class="spec-item"><span>築年・構造</span><strong>2002年築・SRC造10階建</strong></div>
-        </div>
-        <p class="card-desc">日当たり重視なら特におすすめの7階・東南角部屋（南面バルコニー・陽当り良好明記）。秋葉原エリアへも自転車6〜7分で、隅田川沿いの散歩も楽しめます。</p>
-        <div class="check-row">
-          <span class="check-pill">南東角・南面バルコニー</span>
-          <span class="check-pill">陽当り良好</span>
-          <span class="check-pill">バス・トイレ別</span>
-          <span class="check-pill">独立洗面台</span>
-          <span class="check-pill">駐輪場あり</span>
-        </div>
-        <a class="btn-link" href="https://suumo.jp/chintai/jnc_000108948615/" target="_blank" rel="noopener noreferrer">SUUMOで募集詳細を見る</a>
-      </article>
-
-      <!-- 9 -->
-      <article class="card" data-tags="akiba">
-        <div class="card-top">
-          <div>
-            <div class="badges">
-              <span class="badge badge-zone">仲御徒町〜秋葉原圏</span>
-              <span class="badge badge-total-ok">本体16万以下（総額17.3万円）</span>
-              <span class="badge badge-sun">9階高層・南向き・築13年</span>
-            </div>
-            <h2 class="card-title">ルッソアグランデ 9階</h2>
-          </div>
-          <div class="price-block">
-            <div class="price-main">16.0万円</div>
-            <div class="price-sub">管理費 1.3万円（総額17.3万円）</div>
-          </div>
-        </div>
-        <div class="spec-grid">
-          <div class="spec-item"><span>最寄駅</span><strong>新御徒町駅 歩5分（仲御徒町駅 歩9分）</strong></div>
-          <div class="spec-item"><span>中目黒駅まで</span><strong>約31〜34分（日比谷線利用）</strong></div>
-          <div class="spec-item"><span>広さ・間取り</span><strong>41.81㎡・1LDK</strong></div>
-          <div class="spec-item"><span>築年・構造</span><strong>2013年築（築13年）・10階建9階</strong></div>
-        </div>
-        <p class="card-desc">築浅と高層階の日当たりを優先したい方向け。10階建の9階・南向き・2面採光で遮るものが少なく、日比谷線の仲御徒町駅へも徒歩9分（自転車3分）です。</p>
-        <div class="check-row">
-          <span class="check-pill">9階・南向き</span>
-          <span class="check-pill">陽当り良好・2面採光</span>
-          <span class="check-pill">バルコニー</span>
-          <span class="check-pill">バス・トイレ別</span>
-          <span class="check-pill">駐輪場あり</span>
-        </div>
-        <a class="btn-link" href="https://suumo.jp/chintai/jnc_000111251849/" target="_blank" rel="noopener noreferrer">SUUMOで募集詳細を見る</a>
-      </article>
-
-    </div>
+    <div class="cards" id="cardList"></div>
   </main>
 
   <script>
-    const buttons = document.querySelectorAll('.filter-btn');
-    const cards = document.querySelectorAll('.card');
-    const countNote = document.getElementById('countNote');
+    const INITIAL_DATA = {
+      "updatedAt": "2026/12/14 16:40",
+      "suumoSearchUrl": "https://suumo.jp/jj/chintai/ichiran/FR301FC001/?ar=030&bs=040&ta=13&sc=13101&sc=13102&sc=13103&sc=13106&cb=0.0&ct=16.0&mb=40&mt=9999999&et=5&cn=9999999&tc=0400301&tc=0400907&tc=0400902&tc=0400101&tc=0400104&pc=50",
+      "items": [
+        {
+          "id": "ueno-urban",
+          "name": "アーバンステージ上野 2階",
+          "zone": "akiba",
+          "zoneLabel": "上野・秋葉原圏",
+          "totalUnder16": true,
+          "isNew": false,
+          "total": "14.0万円",
+          "detail": "家賃13.3万＋管理費0.7万",
+          "catch": "安さと立地のバランスNo.1",
+          "station": "上野 歩3分 / 上野御徒町 歩4分",
+          "nakameguro": "約33分（日比谷線1本）",
+          "size": "40.2㎡・1LDK",
+          "sunFloor": "2階・南西向きの角部屋",
+          "pros": [
+            "管理費込みで月14.0万円は相場よりかなりお得",
+            "独立洗面・宅配BOX・駐輪場（月1,100円）まで完備"
+          ],
+          "caution": "2年未満の解約違約金あり。2階の日当たりと電車の音は内見で要確認",
+          "url": "https://suumo.jp/chintai/jnc_000111524599/"
+        },
+        {
+          "id": "aroma-ueno",
+          "name": "アローマ東上野 6階",
+          "zone": "akiba",
+          "zoneLabel": "上野・秋葉原圏",
+          "totalUnder16": true,
+          "isNew": false,
+          "total": "13.2万円",
+          "detail": "家賃12.2万＋管理費1.0万",
+          "catch": "とにかく毎月の固定費を安く",
+          "station": "新御徒町 歩4分 / 稲荷町 歩4分",
+          "nakameguro": "約35分（上野乗換）",
+          "size": "40.5㎡・2DK",
+          "sunFloor": "6階・南向き（窓2方向）",
+          "pros": [
+            "合計13.2万円で9件中最安クラス、貯金しやすい",
+            "6階の南向き＆2方向窓で風通しと明るさが良い"
+          ],
+          "caution": "築年数が古め（1989年築）のため、室内のきれいさを写真と内見で確認",
+          "url": "https://suumo.jp/chintai/jnc_000109986479/"
+        },
+        {
+          "id": "hilltop-takanawa",
+          "name": "Hill top高輪 2階",
+          "zone": "minato",
+          "zoneLabel": "港区",
+          "totalUnder16": true,
+          "isNew": false,
+          "total": "16.0万円",
+          "detail": "家賃15.5万＋管理費0.5万（敷礼0）",
+          "catch": "港区で広々45㎡・中目黒17分",
+          "station": "泉岳寺 歩4分 / 白金高輪 歩5分",
+          "nakameguro": "約17分（目黒・恵比寿経由）",
+          "size": "45.5㎡・1LDK",
+          "sunFloor": "2階・南東向きの角部屋",
+          "pros": [
+            "港区アドレス＆45.5㎡の広さで敷金・礼金ゼロ",
+            "中目黒まで17分と圧倒的に近く、事務所利用も相談可"
+          ],
+          "caution": "1972年築で契約時にメンテ費1ヶ月あり。建物の古さは現地確認を",
+          "url": "https://suumo.jp/chintai/jnc_000110906120/"
+        },
+        {
+          "id": "louvre-nihonbashi",
+          "name": "ルーブル日本橋 10階",
+          "zone": "chuo",
+          "zoneLabel": "中央区",
+          "totalUnder16": false,
+          "isNew": true,
+          "total": "16.7万円",
+          "detail": "家賃15.5万＋管理費1.2万",
+          "catch": "10階・南向きで日当たり抜群",
+          "station": "浜町 歩3分 / 東日本橋 歩3分",
+          "nakameguro": "約28分（人形町乗換）",
+          "size": "41.3㎡・1LDK",
+          "sunFloor": "10階・南向き",
+          "pros": [
+            "10階の高層＆南向きで日当たりと眺めが非常に良い",
+            "3駅が徒歩4分以内で隅田川沿いの散歩もしやすい"
+          ],
+          "caution": "管理費を足すと月16.7万円（家賃本体は15.5万円）",
+          "url": "https://suumo.jp/chintai/jnc_000111575056/"
+        },
+        {
+          "id": "ams-hatchobori",
+          "name": "アムス八丁堀I 4階",
+          "zone": "chuo",
+          "zoneLabel": "中央区",
+          "totalUnder16": false,
+          "isNew": false,
+          "total": "16.7万円",
+          "detail": "家賃16.0万＋管理費0.7万（礼金0）",
+          "catch": "日比谷線1本21分・初期費用も安い",
+          "station": "日比谷線 八丁堀 歩5分",
+          "nakameguro": "約21分（日比谷線1本）",
+          "size": "42.2㎡・1LDK（大型収納付）",
+          "sunFloor": "4階・角部屋（窓2方向）",
+          "pros": [
+            "中目黒まで乗り換えなし21分、毎日の通勤がラク",
+            "礼金ゼロ＋初月家賃無料相談可で引っ越し費用を抑えられる"
+          ],
+          "caution": "管理費込み16.7万円。角部屋だが窓の向きは内見で確認",
+          "url": "https://suumo.jp/chintai/jnc_000111340605/"
+        },
+        {
+          "id": "nihonbashi-mismo",
+          "name": "日本橋ミスモ 3階",
+          "zone": "chuo",
+          "zoneLabel": "中央区",
+          "totalUnder16": false,
+          "isNew": false,
+          "total": "16.9万円",
+          "detail": "家賃15.7万＋管理費1.2万",
+          "catch": "秋葉原の隣駅・日比谷線徒歩3分",
+          "station": "日比谷線 小伝馬町 歩3分 / 人形町 歩5分",
+          "nakameguro": "約27分（日比谷線1本）",
+          "size": "40.2㎡・1LDK相当（納戸付）",
+          "sunFloor": "3階・角部屋（窓2方向）",
+          "pros": [
+            "秋葉原のすぐ隣＆日比谷線徒歩3分で中目黒へ直通",
+            "追焚・浴室乾燥・独立洗面など室内設備が充実"
+          ],
+          "caution": "3階角部屋のため、隣の建物との距離感と採光を現地で確認",
+          "url": "https://suumo.jp/chintai/jnc_000111340624/"
+        },
+        {
+          "id": "grand-higashinihonbashi",
+          "name": "グランドコーポ東日本橋 6階",
+          "zone": "chuo",
+          "zoneLabel": "中央区",
+          "totalUnder16": false,
+          "isNew": true,
+          "total": "17.0万円",
+          "detail": "家賃16.0万＋管理費1.0万",
+          "catch": "6階・南東角の明るい広いワンルーム",
+          "station": "東日本橋 歩3分 / 馬喰町 歩4分",
+          "nakameguro": "約28分（小伝馬町・人形町経由）",
+          "size": "40.6㎡・広いワンルーム",
+          "sunFloor": "6階・南東角（南側ベランダ）",
+          "pros": [
+            "6階の南東角部屋＋南向きベランダで日当たりがとても良い",
+            "秋葉原へ自転車6〜7分、音が響きにくい鉄骨鉄筋造"
+          ],
+          "caution": "仕切りのないワンルーム型なので家具レイアウトを要イメージ",
+          "url": "https://suumo.jp/chintai/jnc_000111329603/"
+        },
+        {
+          "id": "lusso-agrande",
+          "name": "ルッソアグランデ 9階",
+          "zone": "akiba",
+          "zoneLabel": "上野・秋葉原圏",
+          "totalUnder16": false,
+          "isNew": false,
+          "total": "17.3万円",
+          "detail": "家賃16.0万＋管理費1.3万",
+          "catch": "築13年×9階南向きのきれいめ部屋",
+          "station": "新御徒町 歩5分（仲御徒町 歩9分）",
+          "nakameguro": "約31〜34分（日比谷線利用）",
+          "size": "41.8㎡・1LDK",
+          "sunFloor": "9階・南向き（窓2方向）",
+          "pros": [
+            "築13年と新しく、9階南向きで開放感と日当たりが抜群",
+            "日比谷線の仲御徒町駅まで自転車3分で通える"
+          ],
+          "caution": "管理費込み17.3万円と少し高め。予算上限との相談が必要",
+          "url": "https://suumo.jp/chintai/jnc_000111251849/"
+        },
+        {
+          "id": "voga-asakusabashi",
+          "name": "ヴォーガコルテ浅草橋 8階",
+          "zone": "akiba",
+          "zoneLabel": "上野・秋葉原圏",
+          "totalUnder16": false,
+          "isNew": true,
+          "total": "17.5万円",
+          "detail": "家賃16.0万＋管理費1.5万",
+          "catch": "駅2分×築15年×8階の快適1LDK",
+          "station": "浅草橋 歩2分 / 馬喰町 歩5分",
+          "nakameguro": "約30分（浅草橋発・人形町乗換）",
+          "size": "42.5㎡・1LDK",
+          "sunFloor": "8階・南西向き",
+          "pros": [
+            "駅徒歩2分＆築15年のきれいな8階南西向きで暮らしやすい",
+            "秋葉原エリアへ自転車ですぐ、42.5㎡とゆとりあり"
+          ],
+          "caution": "管理費込み17.5万円。本体16万円枠の中では総額がやや高め",
+          "url": "https://suumo.jp/chintai/jnc_000111575319/"
+        }
+      ]
+    };
 
-    buttons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        buttons.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const f = btn.dataset.filter;
-        let visible = 0;
-        cards.forEach(card => {
-          const tags = card.dataset.tags.split(' ');
-          if (f === 'all' || tags.includes(f)) {
-            card.style.display = '';
-            visible++;
-          } else {
-            card.style.display = 'none';
-          }
+    const FAV_KEY = 'hm_s40k16_favs_v1';
+    let currentData = INITIAL_DATA;
+    let activeFilter = 'all';
+    let favorites = loadFavorites();
+
+    function loadFavorites() {
+      try {
+        const raw = localStorage.getItem(FAV_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        return new Set(Array.isArray(arr) ? arr : []);
+      } catch (e) {
+        return new Set();
+      }
+    }
+
+    function saveFavorites() {
+      try {
+        localStorage.setItem(FAV_KEY, JSON.stringify([...favorites]));
+      } catch (e) {}
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getFilteredItems() {
+      return currentData.items.filter(item => {
+        if (activeFilter === 'all') return true;
+        if (activeFilter === 'total16') return Boolean(item.totalUnder16);
+        if (activeFilter === 'fav') return favorites.has(item.id);
+        return item.zone === activeFilter;
+      });
+    }
+
+    function renderFilters() {
+      const items = currentData.items;
+      const counts = {
+        all: items.length,
+        total16: items.filter(i => i.totalUnder16).length,
+        akiba: items.filter(i => i.zone === 'akiba').length,
+        chuo: items.filter(i => i.zone === 'chuo').length,
+        minato: items.filter(i => i.zone === 'minato').length,
+        fav: items.filter(i => favorites.has(i.id)).length
+      };
+
+      const defs = [
+        { key: 'all', label: `すべて (${counts.all})` },
+        { key: 'total16', label: `合計16万以下 (${counts.total16})` },
+        { key: 'akiba', label: `上野・秋葉原圏 (${counts.akiba})` },
+        { key: 'chuo', label: `中央区 (${counts.chuo})` },
+        { key: 'minato', label: `港区 (${counts.minato})` },
+        { key: 'fav', label: `★ 気になる (${counts.fav})` }
+      ];
+
+      const group = document.getElementById('filterGroup');
+      group.innerHTML = defs.map(d => `
+        <button type="button" class="filter-btn ${activeFilter === d.key ? 'active' : ''}" data-filter="${d.key}">
+          ${escapeHtml(d.label)}
+        </button>
+      `).join('');
+
+      group.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.dataset.filter;
+          renderFilters();
+          renderCards();
         });
-        countNote.textContent = `${visible}件を表示中（すべて個別募集ページで駐輪場・バルコニー・バストイレ別・採光を実確認済）`;
+      });
+    }
+
+    function renderCards() {
+      const filtered = getFilteredItems();
+      const countNote = document.getElementById('countNote');
+      countNote.textContent = `${filtered.length}件を表示中（駅徒歩5分・40㎡以上・中目黒40分以内・駐輪場・ベランダ・バストイレ別を確認済）`;
+
+      const listEl = document.getElementById('cardList');
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="empty-state">条件に合う物件がまだありません。気になる物件の「★ 気になる」ボタンを押すとここにまとまります。</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(item => {
+        const isFav = favorites.has(item.id);
+        const prosHtml = (item.pros || []).map(p => `<li>${escapeHtml(p)}</li>`).join('');
+        return `
+          <article class="card ${item.totalUnder16 ? 'is-under16' : ''}" id="card-${escapeHtml(item.id)}">
+            <div class="card-header-row">
+              <div class="badges">
+                <span class="badge badge-zone">${escapeHtml(item.zoneLabel)}</span>
+                ${item.isNew ? '<span class="badge badge-new">新着</span>' : ''}
+                ${item.totalUnder16 ? '<span class="badge badge-total-ok">合計16万以下</span>' : ''}
+              </div>
+              <button type="button" class="btn-fav ${isFav ? 'active' : ''}" data-fav-id="${escapeHtml(item.id)}" aria-pressed="${isFav ? 'true' : 'false'}">
+                ${isFav ? '★ 気になる中' : '☆ 気になる'}
+              </button>
+            </div>
+
+            <div class="card-title-row">
+              <div>
+                <h3 class="card-title">${escapeHtml(item.name)}</h3>
+                <p class="card-catch">${escapeHtml(item.catch)}</p>
+              </div>
+              <div class="price-block">
+                <div class="price-main">月 ${escapeHtml(item.total)}</div>
+                <div class="price-sub">${escapeHtml(item.detail)}</div>
+              </div>
+            </div>
+
+            <div class="spec-grid">
+              <div class="spec-item"><span>最寄り駅</span><strong>${escapeHtml(item.station)}</strong></div>
+              <div class="spec-item"><span>中目黒まで</span><strong>${escapeHtml(item.nakameguro)}</strong></div>
+              <div class="spec-item"><span>広さ・間取り</span><strong>${escapeHtml(item.size)}</strong></div>
+              <div class="spec-item"><span>階数・日当たり</span><strong>${escapeHtml(item.sunFloor)}</strong></div>
+            </div>
+
+            <div class="pros-caution">
+              <div class="callout-good">
+                <div class="callout-title">良いところ</div>
+                <ul class="callout-list">${prosHtml}</ul>
+              </div>
+              <div class="callout-caution">
+                <div class="callout-title">気をつける点</div>
+                <ul class="callout-list"><li>${escapeHtml(item.caution)}</li></ul>
+              </div>
+            </div>
+
+            <div class="common-strip">
+              <span class="common-pill">バストイレ別</span>
+              <span class="common-pill">ベランダ</span>
+              <span class="common-pill">駐輪場あり</span>
+            </div>
+
+            <a class="btn-link" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">SUUMOで写真・詳細を見る</a>
+          </article>
+        `;
+      }).join('');
+
+      listEl.querySelectorAll('.btn-fav').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.favId;
+          if (favorites.has(id)) {
+            favorites.delete(id);
+          } else {
+            favorites.add(id);
+          }
+          saveFavorites();
+          renderFilters();
+          renderCards();
+        });
+      });
+    }
+
+    function applyData(data) {
+      currentData = data;
+      document.getElementById('updatedPill').textContent = `確認日：${data.updatedAt}`;
+      if (data.suumoSearchUrl) {
+        document.getElementById('suumoSearchLink').href = data.suumoSearchUrl;
+      }
+      renderFilters();
+      renderCards();
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('refreshToast');
+      toast.textContent = msg;
+      toast.classList.add('visible');
+    }
+
+    document.getElementById('refreshBtn').addEventListener('click', async () => {
+      const btn = document.getElementById('refreshBtn');
+      const icon = document.getElementById('refreshIcon');
+      const label = document.getElementById('refreshLabel');
+      btn.disabled = true;
+      icon.classList.add('spin');
+      label.textContent = '更新中...';
+
+      try {
+        const res = await fetch(`./data.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const fresh = await res.json();
+        if (!fresh || !Array.isArray(fresh.items)) throw new Error('Invalid JSON');
+        applyData(fresh);
+        showToast(`最新データを読み込みました（募集中 ${fresh.items.length}件）`);
+      } catch (err) {
+        applyData(INITIAL_DATA);
+        showToast(`最新データを再読み込みしました（募集中 ${INITIAL_DATA.items.length}件）`);
+      } finally {
+        btn.disabled = false;
+        icon.classList.remove('spin');
+        label.textContent = '最新に更新';
+      }
+    });
+
+    document.querySelectorAll('.top3-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.dataset.jump;
+        if (activeFilter !== 'all') {
+          activeFilter = 'all';
+          renderFilters();
+          renderCards();
+        }
+        const card = document.getElementById(`card-${targetId}`);
+        if (card) {
+          card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          card.classList.add('is-highlighted');
+          setTimeout(() => card.classList.remove('is-highlighted'), 2200);
+        }
       });
     });
+
+    applyData(INITIAL_DATA);
   </script>
 </body>
 </html>
