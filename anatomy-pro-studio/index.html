@@ -1,0 +1,5021 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0C1411" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Rooton PRO" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <title>Rooton 3D PRO Studio｜正常⇄異常 全18動作・現場説明スタジオ</title>
+  <style>
+    :root {
+      --bg: #0C1411;
+      --surface: #121D19;
+      --surface-2: #182621;
+      --ink: #F4EFE6;
+      --ink-soft: #B8B2A6;
+      --ink-dim: #8D887E;
+      --border: rgba(244, 239, 230, 0.12);
+      --red: #C82C33;
+      --red-soft: #F39AA0;
+      --blue: #6487A8;
+      --blue-soft: #A8CCE9;
+      --gold: #E5C882;
+      --forest: #1E4433;
+      --serif: "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      min-height: 100dvh;
+    }
+
+    .app {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: calc(8px + env(safe-area-inset-top)) 12px calc(28px + env(safe-area-inset-bottom));
+    }
+
+    /* Owner Preview Switcher (hidden automatically when ENABLE_PREVIEW_SWITCHER = false) */
+    .preview-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      background: rgba(24, 38, 33, 0.78);
+      border: 1px solid rgba(229, 200, 130, 0.24);
+      border-radius: 999px;
+      padding: 3px 6px 3px 10px;
+      margin-bottom: 8px;
+      font-size: 10px;
+      color: var(--ink-dim);
+    }
+    .preview-bar.is-visible { display: flex; }
+    .preview-label {
+      white-space: nowrap;
+      letter-spacing: 0.04em;
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .preview-pills {
+      display: inline-flex;
+      gap: 3px;
+      flex-wrap: wrap;
+    }
+    .preview-pill {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-soft);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 8px;
+      min-height: 26px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .preview-pill.is-active {
+      background: var(--forest);
+      border-color: rgba(229, 200, 130, 0.5);
+      color: var(--gold);
+    }
+
+    /* Ultra-Compact Top Bar (v5 inherited) */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+    .brand {
+      font-family: var(--serif);
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      color: var(--ink);
+      white-space: nowrap;
+      min-width: 0;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .tier-chip {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--sans);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 2px 6px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--ink-soft);
+      background: var(--surface);
+      flex-shrink: 0;
+    }
+    .tier-chip.is-pro {
+      border-color: var(--gold);
+      color: #0C1411;
+      background: var(--gold);
+    }
+    .brand small {
+      display: block;
+      font-family: var(--sans);
+      font-size: 9.5px;
+      letter-spacing: 0.03em;
+      color: var(--gold);
+      margin-top: 1px;
+    }
+    .view-tabs {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+    .view-tab {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--ink-soft);
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 6px 8px;
+      border-radius: 999px;
+      min-height: 32px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .view-tab.is-active {
+      background: var(--forest);
+      color: var(--ink);
+      box-shadow: inset 0 0 0 1px rgba(229, 200, 130, 0.28);
+    }
+
+    .panel-view { display: none; }
+    .panel-view.is-active { display: block; }
+
+    /* Consultation 1-col Mobile / 2-col iPad & Desktop Layout */
+    .consult-layout {
+      display: block;
+    }
+    .consult-left,
+    .consult-right {
+      min-width: 0;
+    }
+
+    /* Expanded Cinema Stage with Dedicated Left/Right 44px Vertical Edge Bars (100% v5 UI) */
+    .stage-shell {
+      background: #0C1411;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      margin-bottom: 9px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+    .stage-status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 11px;
+      background: linear-gradient(180deg, #121E19 0%, #0E1714 100%);
+      border-bottom: 1px solid var(--border);
+      gap: 6px;
+    }
+    .stage-name {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+    .stage-top-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .stage-pct {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--gold);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .jump-group {
+      display: inline-flex;
+      gap: 4px;
+    }
+    .jump-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: rgba(12, 20, 17, 0.72);
+      color: var(--ink-soft);
+      border-radius: 999px;
+      min-height: 28px;
+      padding: 3px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .jump-btn.is-active {
+      border-color: rgba(229, 200, 130, 0.65);
+      color: var(--gold);
+      background: rgba(229, 200, 130, 0.10);
+    }
+
+    .stage-row {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr) 44px;
+      align-items: stretch;
+      height: min(64dvh, 520px);
+      min-height: 380px;
+      background: #0C1411;
+    }
+
+    /* Slim Vertical Edge Bars (auto-aligned with shortening/stretching body sides, NO bottom text!) */
+    .edge-meter {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 2px 14px;
+      background: linear-gradient(180deg, rgba(18, 29, 25, 0.55) 0%, rgba(12, 20, 17, 0.92) 100%);
+      user-select: none;
+    }
+    .edge-meter.is-short { order: 1; border-right: 1px solid rgba(244, 239, 230, 0.06); border-left: none; }
+    .edge-meter.is-long  { order: 3; border-left: 1px solid rgba(244, 239, 230, 0.06); border-right: none; }
+    .stage-row.is-short-right .edge-meter.is-long  { order: 1; border-right: 1px solid rgba(244, 239, 230, 0.06); border-left: none; }
+    .stage-row.is-short-right .edge-meter.is-short { order: 3; border-left: 1px solid rgba(244, 239, 230, 0.06); border-right: none; }
+
+    .edge-top {
+      text-align: center;
+      line-height: 1.25;
+    }
+    .edge-lbl {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-bottom: 2px;
+    }
+    .edge-lbl.is-red { color: var(--red-soft); }
+    .edge-lbl.is-blue { color: var(--blue-soft); }
+    .edge-num {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .edge-track {
+      position: relative;
+      flex: 1;
+      width: 14px;
+      margin: 10px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .edge-rail {
+      position: absolute;
+      top: 12%;
+      bottom: 12%;
+      width: 2px;
+      border-radius: 99px;
+      background: rgba(244, 239, 230, 0.12);
+    }
+    .edge-span {
+      position: relative;
+      width: 4px;
+      border-radius: 99px;
+      transition: height 0.07s linear;
+    }
+    .edge-span.is-red {
+      background: linear-gradient(180deg, var(--red) 0%, var(--gold) 50%, var(--red) 100%);
+      box-shadow: 0 0 8px rgba(200, 44, 51, 0.45);
+    }
+    .edge-span.is-blue {
+      background: linear-gradient(180deg, #4B6E8E 0%, #98C2E6 50%, #4B6E8E 100%);
+      box-shadow: 0 0 8px rgba(100, 135, 168, 0.42);
+    }
+    .edge-span::before,
+    .edge-span::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      transform: translateX(-50%);
+      background: #F4EFE6;
+      box-shadow: 0 0 0 2px #0C1411;
+    }
+    .edge-span::before { top: -3px; }
+    .edge-span::after { bottom: -3px; }
+
+    .stage-viewport {
+      order: 2;
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: #0C1411;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    #cinema-video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #0C1411;
+      display: block;
+      transition: opacity 0.20s ease, transform 0.22s ease;
+    }
+    #cinema-video.is-swapping { opacity: 0.22; }
+    #cinema-video.is-hidden { display: none; }
+
+    .stage-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px 14px;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 50% 45%, rgba(30, 68, 51, 0.34) 0%, #0C1411 72%);
+    }
+    .stage-fallback.is-visible { display: flex; }
+    .fallback-ring {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 1px solid rgba(229, 200, 130, 0.38);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      margin-bottom: 12px;
+      background: rgba(12, 20, 17, 0.65);
+    }
+    .fallback-svg { width: 84px; height: 84px; }
+    .fallback-badge {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid rgba(229, 200, 130, 0.38);
+      background: rgba(229, 200, 130, 0.08);
+      border-radius: 999px;
+      padding: 3px 10px;
+      margin-bottom: 8px;
+    }
+    .fallback-title {
+      font-family: var(--serif);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .fallback-desc {
+      font-size: 11.5px;
+      line-height: 1.6;
+      color: var(--ink-soft);
+      max-width: 240px;
+    }
+
+    /* Ultra-Clean Single-Row Scrubber Bar (100% v5 UI - NO speed / flip buttons!) */
+    .control-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 8px 11px;
+      margin-bottom: 9px;
+    }
+    .scrub-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .scrub-lbl {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      white-space: nowrap;
+    }
+    .scrub-lbl.is-abn { color: var(--gold); }
+    .scrub-input {
+      -webkit-appearance: none;
+      appearance: none;
+      flex: 1;
+      min-width: 0;
+      height: 4px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(100,135,168,0.45) 0%, rgba(200,44,51,0.78) 68%, #E5C882 100%);
+      outline: none;
+      cursor: pointer;
+    }
+    .scrub-input::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #FAF0D1 0%, #D4AC5D 62%, #8F6825 100%);
+      border: 1.5px solid rgba(255, 250, 238, 0.9);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+    }
+    .scrub-input::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #FAF0D1 0%, #D4AC5D 62%, #8F6825 100%);
+      border: 1.5px solid rgba(255, 250, 238, 0.9);
+    }
+    .ctrl-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      border-radius: 999px;
+      min-height: 35px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    .ctrl-btn.is-on {
+      background: var(--forest);
+      border-color: rgba(229, 200, 130, 0.45);
+      color: var(--gold);
+    }
+
+    /* PRO Studio 3-Weapon Action Row (Draw / Compare / QR Sheet) */
+    .pro-tools {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .pro-tool-btn {
+      appearance: none;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-height: 46px;
+      padding: 7px 6px;
+      border-radius: 14px;
+      border: 1px solid rgba(229, 200, 130, 0.46);
+      background: linear-gradient(180deg, #1B3128 0%, #13211B 100%);
+      color: var(--gold);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: transform 0.1s ease, border-color 0.16s ease, opacity 0.16s ease;
+    }
+    .pro-tool-btn:active { transform: scale(0.985); }
+    .pro-tools.is-locked-mode .pro-tool-btn {
+      border-style: dashed;
+      border-color: rgba(229, 200, 130, 0.28);
+      background: rgba(18, 29, 25, 0.72);
+      color: var(--ink-soft);
+    }
+    .pro-tool-lock {
+      display: none;
+      font-size: 10px;
+      color: var(--gold);
+    }
+    .pro-tools.is-locked-mode .pro-tool-lock {
+      display: inline;
+    }
+
+    /* Slim 1-Row Category Filter Chips + 18-Scenario Grid */
+    .sec-head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0 2px 6px;
+      gap: 8px;
+    }
+    .sec-kicker {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--gold);
+    }
+    .sec-note {
+      font-size: 10px;
+      color: var(--ink-dim);
+      white-space: nowrap;
+    }
+    .cat-chips {
+      display: flex;
+      gap: 5px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin-bottom: 8px;
+      padding-bottom: 1px;
+    }
+    .cat-chips::-webkit-scrollbar { display: none; }
+    .cat-chip {
+      appearance: none;
+      flex: 0 0 auto;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-soft);
+      border-radius: 999px;
+      min-height: 36px;
+      padding: 4px 11px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .cat-chip.is-active {
+      background: var(--forest);
+      border-color: rgba(229, 200, 130, 0.52);
+      color: var(--gold);
+    }
+
+    .scenario-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+    .sc-btn {
+      appearance: none;
+      position: relative;
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 9px 11px;
+      min-height: 54px;
+      cursor: pointer;
+      min-width: 0;
+      transition: border-color 0.16s ease, background 0.16s ease, transform 0.1s ease;
+    }
+    .sc-btn:active { transform: scale(0.985); }
+    .sc-btn.is-active {
+      background: linear-gradient(180deg, #1A2D25 0%, #14221C 100%);
+      border-color: var(--gold);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+    .sc-title {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 2px;
+    }
+    .sc-btn.is-active .sc-title { color: var(--gold); }
+    .sc-tags {
+      display: block;
+      font-size: 10.5px;
+      color: var(--ink-soft);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Insight, 30s Care & Weapon 4 Clinical PRO Layer */
+    .insight-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 13px 14px 14px;
+      margin-bottom: 11px;
+    }
+    .insight-catch {
+      font-family: var(--serif);
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--ink);
+      margin-bottom: 9px;
+    }
+    .layer-rows {
+      display: grid;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .layer-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--ink-soft);
+      background: rgba(255, 255, 255, 0.025);
+      border-radius: 10px;
+      padding: 7px 9px;
+    }
+    .layer-badge {
+      flex: 0 0 auto;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-top: 1px;
+      white-space: nowrap;
+    }
+    .lb-red { background: rgba(200, 44, 51, 0.22); color: #F59DA1; border: 1px solid rgba(200, 44, 51, 0.45); }
+    .lb-gold { background: rgba(229, 200, 130, 0.16); color: #F2DB9F; border: 1px solid rgba(229, 200, 130, 0.45); }
+    .lb-blue { background: rgba(100, 135, 168, 0.22); color: #AED0EE; border: 1px solid rgba(100, 135, 168, 0.45); }
+
+    .care-toggle {
+      border-top: 1px solid var(--border);
+      padding-top: 9px;
+    }
+    .care-toggle summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--gold);
+      min-height: 40px;
+    }
+    .care-toggle summary::-webkit-details-marker { display: none; }
+    .care-body {
+      padding-top: 7px;
+      padding-bottom: 4px;
+      font-size: 12px;
+      line-height: 1.65;
+      color: var(--ink-soft);
+    }
+    .care-body ol { padding-left: 18px; display: grid; gap: 5px; }
+
+    /* Weapon 4: Clinical PRO Layer inside Insight Card */
+    .pro-clinical-wrap {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(229, 200, 130, 0.28);
+    }
+    .pro-clinical summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 44px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      background: linear-gradient(135deg, rgba(30, 68, 51, 0.42) 0%, rgba(18, 29, 25, 0.9) 100%);
+      border: 1px solid rgba(229, 200, 130, 0.34);
+      border-radius: 12px;
+      padding: 8px 11px;
+    }
+    .pro-clinical summary::-webkit-details-marker { display: none; }
+    .pro-clinical-head-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      line-height: 1.35;
+    }
+    .pro-clinical-head-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .pro-pill-badge {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #0C1411;
+      background: var(--gold);
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .pro-clinical-toggle-lbl {
+      font-size: 11px;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+    .pro-clinical-body {
+      padding-top: 10px;
+      display: grid;
+      gap: 8px;
+    }
+    .pro-field {
+      background: rgba(12, 20, 17, 0.68);
+      border: 1px solid rgba(244, 239, 230, 0.09);
+      border-radius: 11px;
+      padding: 8px 10px;
+    }
+    .pro-field-lbl {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--gold);
+      margin-bottom: 3px;
+    }
+    .pro-field-val {
+      font-size: 12px;
+      line-height: 1.62;
+      color: var(--ink);
+    }
+    .pro-talk-quote {
+      background: linear-gradient(135deg, rgba(229, 200, 130, 0.11) 0%, rgba(18, 29, 25, 0.85) 100%);
+      border: 1px solid rgba(229, 200, 130, 0.42);
+      border-left: 4px solid var(--gold);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .pro-talk-quote .pro-field-val {
+      font-family: var(--serif);
+      font-size: 12.8px;
+      line-height: 1.72;
+      color: #FAF5E8;
+    }
+    .pro-lock-box {
+      background: rgba(12, 20, 17, 0.72);
+      border: 1px dashed rgba(229, 200, 130, 0.35);
+      border-radius: 12px;
+      padding: 12px;
+      display: grid;
+      gap: 9px;
+    }
+    .pro-lock-box p {
+      font-size: 12px;
+      line-height: 1.62;
+      color: var(--ink-soft);
+    }
+
+    .biz-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: linear-gradient(135deg, #172720 0%, #121D19 100%);
+      border: 1px solid rgba(229, 200, 130, 0.34);
+      border-radius: 16px;
+      padding: 12px 13px;
+      min-height: 54px;
+      cursor: pointer;
+      width: 100%;
+      text-align: left;
+      color: var(--ink);
+    }
+    .biz-banner strong { display: block; font-size: 12.5px; color: var(--gold); margin-bottom: 2px; }
+    .biz-banner span { display: block; font-size: 11px; color: var(--ink-soft); line-height: 1.45; }
+    .biz-arrow { font-size: 16px; color: var(--gold); flex-shrink: 0; }
+
+    /* === TAB 2: PRO GUIDE & LICENSE === */
+    .buy-wrap {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .biz-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 15px 14px;
+      margin-bottom: 11px;
+    }
+    .biz-card.is-hero {
+      border-color: rgba(229, 200, 130, 0.45);
+      background: linear-gradient(180deg, #172620 0%, #121D19 100%);
+    }
+    .biz-kicker {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      margin-bottom: 5px;
+    }
+    .biz-h2 {
+      font-family: var(--serif);
+      font-size: 16.5px;
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+    .biz-p {
+      font-size: 12.5px;
+      line-height: 1.68;
+      color: var(--ink-soft);
+    }
+
+    .status-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(12, 20, 17, 0.65);
+      border: 1px solid rgba(229, 200, 130, 0.34);
+      border-radius: 13px;
+      padding: 10px 12px;
+      margin-top: 10px;
+    }
+    .status-banner strong {
+      display: block;
+      font-size: 13px;
+      color: var(--gold);
+      margin-bottom: 2px;
+    }
+    .status-banner span {
+      display: block;
+      font-size: 11px;
+      color: var(--ink-soft);
+      line-height: 1.5;
+    }
+
+    .tier-list { display: grid; gap: 10px; margin-top: 10px; }
+    .tier {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+    }
+    .tier.is-gold {
+      border-color: rgba(229, 200, 130, 0.58);
+      background: linear-gradient(180deg, rgba(30, 68, 51, 0.38) 0%, var(--surface-2) 100%);
+    }
+    .tier-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+      flex-wrap: wrap;
+    }
+    .tier-name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+    .tier-price { font-size: 14.5px; font-weight: 700; color: var(--gold); white-space: nowrap; }
+    .tier-subprice {
+      font-size: 10.5px;
+      line-height: 1.55;
+      color: var(--ink-dim);
+      margin-bottom: 7px;
+    }
+    .tier-desc { font-size: 11.5px; line-height: 1.58; color: var(--ink-soft); margin-bottom: 9px; }
+    .tier-points {
+      list-style: none;
+      display: grid;
+      gap: 4px;
+      margin-bottom: 10px;
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+    .tier-points li::before {
+      content: "✓ ";
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .tier-badge {
+      display: inline-block;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #0C1411;
+      background: var(--gold);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .cta-btn {
+      appearance: none;
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(229, 200, 130, 0.55);
+      background: var(--forest);
+      color: var(--gold);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+    .cta-btn.is-gold {
+      background: linear-gradient(180deg, #ECD292 0%, #D2AF5E 100%);
+      color: #0C1411;
+      border-color: #F4E1B0;
+    }
+    .cta-btn.is-subtle {
+      background: rgba(12, 20, 17, 0.72);
+      border-color: var(--border);
+      color: var(--ink);
+    }
+    .cta-stack {
+      display: grid;
+      gap: 7px;
+    }
+
+    /* License Input Form */
+    .license-form {
+      display: grid;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .text-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(244, 239, 230, 0.18);
+      background: #0C1411;
+      color: var(--ink);
+      font-size: 13.5px;
+      font-family: var(--sans);
+      letter-spacing: 0.03em;
+      outline: none;
+    }
+    .text-input:focus {
+      border-color: var(--gold);
+    }
+    .form-msg {
+      font-size: 11.5px;
+      line-height: 1.55;
+      min-height: 18px;
+      color: var(--ink-soft);
+    }
+    .form-msg.is-ok { color: #9CE0B6; }
+    .form-msg.is-err { color: var(--red-soft); }
+
+    .pro-weapon-grid {
+      display: grid;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .pro-weapon {
+      background: rgba(12, 20, 17, 0.65);
+      border: 1px solid rgba(229, 200, 130, 0.25);
+      border-radius: 13px;
+      padding: 11px 12px;
+    }
+    .pro-weapon strong {
+      display: block;
+      font-size: 12.5px;
+      color: var(--gold);
+      margin-bottom: 3px;
+    }
+    .pro-weapon p {
+      font-size: 11.5px;
+      line-height: 1.6;
+      color: var(--ink-soft);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .footer-links a {
+      font-size: 11.5px;
+      color: var(--gold);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      padding: 0 4px;
+    }
+    .disclaimer {
+      font-size: 10.5px;
+      line-height: 1.58;
+      color: var(--ink-dim);
+      text-align: center;
+      margin-top: 6px;
+      padding: 0 6px;
+    }
+
+    /* === MODALS (Upgrade / Stripe Info / Multi-Motion QR Manual) === */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 800;
+      background: rgba(5, 10, 8, 0.84);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      overflow-y: auto;
+    }
+    .modal-backdrop.is-open { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 520px;
+      max-height: 92dvh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid rgba(229, 200, 130, 0.36);
+      border-radius: 20px;
+      padding: 16px 15px 17px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .modal-title {
+      font-family: var(--serif);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .modal-close {
+      appearance: none;
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-size: 16px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .field-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+    .field-group {
+      display: grid;
+      gap: 4px;
+      margin-bottom: 8px;
+    }
+    .field-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    /* Multi-Motion Picker inside QR Modal */
+    .qr-picker-box {
+      background: rgba(12, 20, 17, 0.72);
+      border: 1px solid rgba(229, 200, 130, 0.25);
+      border-radius: 14px;
+      padding: 10px;
+      margin-bottom: 11px;
+    }
+    .qr-picker-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 7px;
+    }
+    .qr-picker-count {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #0C1411;
+      background: var(--gold);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .qr-motion-picker {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 5px;
+      max-height: 170px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .qr-motion-pill {
+      appearance: none;
+      text-align: left;
+      min-height: 36px;
+      padding: 5px 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-soft);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
+    }
+    .qr-motion-pill.is-selected {
+      background: var(--forest);
+      border-color: var(--gold);
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .qr-picker-msg {
+      margin-top: 6px;
+      font-size: 11px;
+      color: var(--gold);
+      min-height: 16px;
+      line-height: 1.45;
+    }
+
+    .qr-preview-wrap {
+      margin: 12px 0;
+      background: #080E0C;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 8px;
+      text-align: center;
+    }
+    .qr-preview-img {
+      width: 100%;
+      height: auto;
+      max-height: 52dvh;
+      object-fit: contain;
+      border-radius: 10px;
+      display: block;
+      margin: 0 auto;
+    }
+    .modal-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    /* === PRO WEAPON 1: FULLSCREEN IPAD / PC DRAW STUDIO (Pen / Arrow / Circle + Snapshot PNG) === */
+    .draw-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 950;
+      background: #080E0C;
+      display: none;
+      flex-direction: column;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .draw-overlay.is-open { display: flex; }
+
+    .draw-toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 8px 10px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .draw-bar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .draw-info {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+    .draw-badge {
+      font-size: 10px;
+      font-weight: 700;
+      color: #0C1411;
+      background: var(--gold);
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .draw-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .draw-top-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .draw-tools {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .draw-mode-group {
+      display: inline-flex;
+      background: #0C1411;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .draw-tool-pill {
+      appearance: none;
+      min-height: 40px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-soft);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .draw-tool-pill.is-active {
+      background: var(--forest);
+      border-color: rgba(229, 200, 130, 0.52);
+      color: var(--gold);
+    }
+    .pen-swatch {
+      appearance: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      border: 2px solid rgba(244, 239, 230, 0.25);
+      background: var(--surface-2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .pen-swatch span {
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      display: block;
+    }
+    .pen-swatch.is-active {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(229, 200, 130, 0.35);
+    }
+    .draw-btn {
+      appearance: none;
+      min-height: 44px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .draw-btn.is-active {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: var(--forest);
+    }
+    .draw-btn.is-gold {
+      background: linear-gradient(180deg, #ECD292 0%, #D2AF5E 100%);
+      border-color: #F4E1B0;
+      color: #0C1411;
+    }
+    .draw-btn.is-close {
+      border-color: rgba(229, 200, 130, 0.45);
+      color: var(--gold);
+    }
+
+    .draw-stage {
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #080E0C;
+      overflow: hidden;
+    }
+    #draw-video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      pointer-events: none;
+    }
+    #draw-video.is-hidden { display: none; }
+    .draw-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      pointer-events: none;
+    }
+    .draw-fallback.is-visible { display: flex; }
+    #draw-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: crosshair;
+    }
+    .draw-toast {
+      position: absolute;
+      left: 50%;
+      bottom: 14px;
+      transform: translateX(-50%) translateY(10px);
+      background: rgba(18, 29, 25, 0.96);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 999px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      white-space: nowrap;
+      z-index: 10;
+    }
+    .draw-toast.is-show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .draw-footer {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 12px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+    .draw-pct {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold);
+      min-width: 66px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* === PRO WEAPON 2: SIDE-BY-SIDE NORMAL <-> ABNORMAL SPLIT COMPARE OVERLAY === */
+    .compare-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 940;
+      background: #080E0C;
+      display: none;
+      flex-direction: column;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .compare-overlay.is-open { display: flex; }
+    .cmp-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .cmp-grid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      padding: 8px;
+      background: #080E0C;
+    }
+    .cmp-pane {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 0;
+      background: #0C1411;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .cmp-pane.is-abn {
+      border-color: rgba(229, 200, 130, 0.42);
+    }
+    .cmp-pane-head {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      padding: 7px 9px;
+      background: linear-gradient(180deg, #121E19 0%, #0E1714 100%);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .cmp-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .cmp-badge.is-normal {
+      background: rgba(100, 135, 168, 0.22);
+      border: 1px solid rgba(100, 135, 168, 0.5);
+      color: var(--blue-soft);
+    }
+    .cmp-badge.is-abn {
+      background: rgba(229, 200, 130, 0.16);
+      border: 1px solid rgba(229, 200, 130, 0.55);
+      color: var(--gold);
+    }
+    .cmp-sub-metric {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .cmp-media {
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0C1411;
+      overflow: hidden;
+    }
+    #cmp-normal-img,
+    #cmp-video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      background: #0C1411;
+    }
+    .cmp-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 9px 12px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+    .cmp-ctrl-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .cmp-jump-pills {
+      display: inline-flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .cmp-jump-btn {
+      appearance: none;
+      min-height: 40px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink-soft);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .cmp-jump-btn.is-active {
+      background: var(--forest);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    .cmp-scrub-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    /* === RESPONSIVE: iPAD LANDSCAPE & DESKTOP (>= 880px) 2-COLUMN CONSULTATION STUDIO === */
+    @media (min-width: 640px) {
+      .cmp-pane-head {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 8px 12px;
+      }
+      .cmp-grid {
+        gap: 12px;
+        padding: 12px;
+      }
+      .field-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .pro-weapon-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .cmp-footer {
+        flex-direction: row;
+        align-items: center;
+        gap: 14px;
+      }
+      .cmp-scrub-row {
+        flex: 1;
+        min-width: 180px;
+      }
+    }
+
+    @media (min-width: 880px) {
+      .app {
+        max-width: 1020px;
+        padding: calc(12px + env(safe-area-inset-top)) 20px calc(32px + env(safe-area-inset-bottom));
+      }
+      .consult-layout {
+        display: grid;
+        grid-template-columns: 430px minmax(0, 1fr);
+        gap: 18px;
+        align-items: start;
+      }
+      .consult-left {
+        position: sticky;
+        top: 12px;
+      }
+      .stage-row {
+        height: min(60dvh, 476px);
+        min-height: 390px;
+      }
+      .draw-toolbar {
+        padding: 8px 14px;
+      }
+    }
+
+    @media (min-width: 1240px) {
+      .draw-toolbar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <!-- Subtle Owner Preview Switcher (set ENABLE_PREVIEW_SWITCHER = false for production) -->
+    <div class="preview-bar" id="preview-bar" aria-label="確認用プラン切替">
+      <span class="preview-label">確認切替</span>
+      <div class="preview-pills">
+        <button type="button" class="preview-pill" data-preview-tier="free">無料体験（PROロック確認）</button>
+        <button type="button" class="preview-pill" data-preview-tier="pro">PRO指導（全機能解放）</button>
+      </div>
+    </div>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-row">
+          <span>Rooton 3D</span>
+          <span class="tier-chip is-pro" id="tier-chip">PRO</span>
+        </div>
+        <small>全18動作・現場説明スタジオ</small>
+      </div>
+      <nav class="view-tabs" role="tablist" aria-label="表示切替">
+        <button type="button" class="view-tab is-active" data-view="demo">動作アニメ</button>
+        <button type="button" class="view-tab" data-view="buy">PRO案内・ライセンス</button>
+      </nav>
+    </header>
+
+    <!-- === TAB 1: WIDE CINEMA STAGE + 2-COL CONSULTATION LAYOUT ON IPAD/PC === -->
+    <section class="panel-view is-active" id="view-demo">
+      <div class="consult-layout">
+        <!-- LEFT STICKY COLUMN (430px on iPad/PC): Stage + Scrubber + 3 PRO Weapons -->
+        <div class="consult-left">
+          <div class="stage-shell">
+            <div class="stage-status-bar">
+              <span class="stage-name" id="stage-name">首・肩こり</span>
+              <div class="stage-top-right">
+                <span class="stage-pct" id="stage-pct">正常 0%</span>
+                <div class="jump-group">
+                  <button type="button" class="jump-btn is-active" data-jump="0">正常</button>
+                  <button type="button" class="jump-btn" data-jump="100">異常</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="stage-row is-short-right" id="stage-row">
+              <!-- SHORTENING VERTICAL EDGE BAR (Crimson + Gold, NO bottom text) -->
+              <aside class="edge-meter is-short" aria-label="縮む側の付着部距離">
+                <div class="edge-top">
+                  <span class="edge-lbl is-red">縮む</span>
+                  <span class="edge-num" id="val-short">100%</span>
+                </div>
+                <div class="edge-track">
+                  <div class="edge-rail"></div>
+                  <div class="edge-span is-red" id="bar-short" style="height: 68%;"></div>
+                </div>
+              </aside>
+
+              <!-- CENTER UNOBSTRUCTED ANATOMY STAGE -->
+              <div class="stage-viewport">
+                <video
+                  id="cinema-video"
+                  playsinline
+                  webkit-playsinline
+                  muted
+                  preload="auto"
+                  poster="./videos/desk_poster.webp?v=20261214v12pro18"
+                  aria-label="正常から異常へ付着部が動いて伸縮する多層筋膜アニメーション"
+                ></video>
+                <div class="stage-fallback" id="stage-fallback" aria-live="polite">
+                  <div class="fallback-ring">
+                    <svg class="fallback-svg" viewBox="0 0 100 100" aria-hidden="true">
+                      <line x1="50" y1="12" x2="50" y2="88" stroke="rgba(229,200,130,0.45)" stroke-width="1.5" />
+                      <path d="M46,16 C28,36 28,64 46,84" fill="none" stroke="#6487A8" stroke-width="3.2" stroke-linecap="round" />
+                      <path d="M54,16 C70,36 70,64 54,84" fill="none" stroke="#C82C33" stroke-width="3.8" stroke-linecap="round" />
+                      <path d="M53,18 C64,37 64,63 53,82" fill="none" stroke="#E5C882" stroke-width="1.6" stroke-linecap="round" />
+                      <circle cx="50" cy="24" r="3.2" fill="#F4EFE6" stroke="#E5C882" stroke-width="1.2" />
+                      <circle cx="50" cy="50" r="3.8" fill="#F4EFE6" stroke="#E5C882" stroke-width="1.2" />
+                      <circle cx="50" cy="76" r="3.2" fill="#F4EFE6" stroke="#E5C882" stroke-width="1.2" />
+                    </svg>
+                  </div>
+                  <span class="fallback-badge">読み込み中</span>
+                  <div class="fallback-title" id="fallback-title">首・肩こり</div>
+                  <p class="fallback-desc">下のバーで正常⇄異常の伸縮バランスを確認できます。仕組み解説・セルフケア・PRO説明機能もすぐ使えます。</p>
+                </div>
+              </div>
+
+              <!-- STRETCHING VERTICAL EDGE BAR (Slate-Blue, NO bottom text) -->
+              <aside class="edge-meter is-long" aria-label="伸びる側の付着部距離">
+                <div class="edge-top">
+                  <span class="edge-lbl is-blue">伸び</span>
+                  <span class="edge-num" id="val-long">100%</span>
+                </div>
+                <div class="edge-track">
+                  <div class="edge-rail"></div>
+                  <div class="edge-span is-blue" id="bar-long" style="height: 56%;"></div>
+                </div>
+              </aside>
+            </div>
+          </div>
+
+          <!-- Ultra-Clean Single-Row Play + Normal <-> Abnormal Scrubber (100% v5 UI) -->
+          <div class="control-card">
+            <div class="scrub-row">
+              <button type="button" class="ctrl-btn is-on" id="btn-play">❚❚ 停止</button>
+              <span class="scrub-lbl">正常</span>
+              <input type="range" min="0" max="100" value="0" id="scrub-slider" class="scrub-input" aria-label="正常から異常への変化" />
+              <span class="scrub-lbl is-abn">異常</span>
+            </div>
+          </div>
+
+          <!-- PRO 3-Weapon Action Bar (Draw Studio / Split Compare / Multi-Motion QR Manual) -->
+          <div class="pro-tools" id="pro-tools" aria-label="PRO現場武器ツールバー">
+            <button type="button" class="pro-tool-btn" id="btn-pro-draw"><span class="pro-tool-lock">🔒</span>✎ 手描き説明</button>
+            <button type="button" class="pro-tool-btn" id="btn-pro-compare"><span class="pro-tool-lock">🔒</span>◫ 2画面比較</button>
+            <button type="button" class="pro-tool-btn" id="btn-pro-qr"><span class="pro-tool-lock">🔒</span>▦ QR説明書</button>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: 6x3 Scenario Selector + Insight + Weapon 4 Clinical Layer + Banner -->
+        <div class="consult-right">
+          <div class="sec-head-row">
+            <span class="sec-kicker">全18動作を1タップ切替（6×3部位）</span>
+            <span class="sec-note" id="unlock-count">PRO指導版｜全18動作＋5大武器有効</span>
+          </div>
+
+          <div class="cat-chips" role="tablist" aria-label="部位カテゴリ">
+            <button type="button" class="cat-chip is-active" data-cat="all">すべて (18)</button>
+            <button type="button" class="cat-chip" data-cat="upper">首・肩・腕 (6)</button>
+            <button type="button" class="cat-chip" data-cat="core">腰・骨盤 (6)</button>
+            <button type="button" class="cat-chip" data-cat="lower">股関節・足 (6)</button>
+          </div>
+
+          <div class="scenario-grid" id="scenario-grid" role="group" aria-label="日常動作の切替"></div>
+
+          <!-- Plain-Japanese Biomechanical Insight, 30s Care & Weapon 4 Clinical PRO Layer -->
+          <article class="insight-card">
+            <h2 class="insight-catch" id="ins-catch"></h2>
+            <div class="layer-rows">
+              <div class="layer-row"><span class="layer-badge lb-red">縮む（濃赤）</span><span id="ins-red"></span></div>
+              <div class="layer-row"><span class="layer-badge lb-gold">張力芯（金）</span><span id="ins-gold"></span></div>
+              <div class="layer-row"><span class="layer-badge lb-blue">伸び（青灰）</span><span id="ins-blue"></span></div>
+            </div>
+            <details class="care-toggle" id="care-details">
+              <summary>
+                <span id="care-title">連動する30秒セルフケアを見る</span>
+                <span id="care-toggle-lbl">開く</span>
+              </summary>
+              <div class="care-body">
+                <ol id="care-steps"></ol>
+              </div>
+            </details>
+
+            <!-- WEAPON 4: Toggleable Clinical PRO Layer -->
+            <div class="pro-clinical-wrap" id="pro-clinical-box">
+              <details class="pro-clinical" id="pro-clinical-details">
+                <summary>
+                  <span class="pro-clinical-head-left">🩺 施術家・指導者向け「臨床プロ解説＆説明トーク」</span>
+                  <span class="pro-clinical-head-right">
+                    <span class="pro-pill-badge">PRO</span>
+                    <span class="pro-clinical-toggle-lbl" id="pro-clinical-toggle-lbl">開く</span>
+                  </span>
+                </summary>
+                <div class="pro-clinical-body" id="pro-clinical-body"></div>
+              </details>
+            </div>
+          </article>
+
+          <button type="button" class="biz-banner" id="go-buy">
+            <div>
+              <strong id="banner-title">PRO指導版 有効中｜ライセンス管理・法人案内</strong>
+              <span id="banner-sub">全18動作＋手描き矢印保存・2画面比較・最大3動作QR取扱説明書・臨床トーク有効</span>
+            </div>
+            <span class="biz-arrow">→</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a href="./legal.html#tokushoho">特定商取引法に基づく表記</a>
+        <a href="./legal.html#terms">利用規約</a>
+        <a href="./legal.html#privacy">プライバシーポリシー</a>
+      </div>
+      <p class="disclaimer">※本アプリは姿勢と動作の仕組みを学ぶための視覚ガイド・指導支援ツールです（医学的な判定や医療行為の代わりを目的としたものではありません）。監修：Mrボディハック（WHO基準カイロプラクター）</p>
+    </section>
+
+    <!-- === TAB 2: PRO GUIDE & LICENSE (CLEAN 3-TIER STRUCTURE) === -->
+    <section class="panel-view" id="view-buy">
+      <div class="buy-wrap">
+        <article class="biz-card is-hero">
+          <div class="biz-kicker">ROOTON 3D PRO STUDIO · WEBアプリ直販（ホーム画面追加対応）</div>
+          <h2 class="biz-h2">全18動作のつながりを、現場の「伝わる武器」へ。<br />説明の説得力とリピート導線を1台で完結</h2>
+          <p class="biz-p">全18動作の基本視聴は公式HPで無料公開。PRO指導版では、施術室・スタジオ・指導現場でそのまま使える「5つのPRO武器」と商用説明・顧客配布ライセンスを解放します。</p>
+          <div class="status-banner">
+            <div>
+              <strong id="current-plan-label">現在：PRO指導版（全18動作＋5大PRO武器有効）</strong>
+              <span id="current-plan-detail">手描き矢印＆PNG保存・2画面比較・最大3動作まとめQR取扱説明書・臨床プロ解説がすべて利用可能です。</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- License Key Activation Form -->
+        <article class="biz-card" id="license-card">
+          <div class="biz-kicker">LICENSE ACTIVATION</div>
+          <h2 class="biz-h2">購入済みPROライセンスキーを入力</h2>
+          <p class="biz-p">決済完了メールに届いたライセンスキー（例：<code>RBH-PRO-XXXXXXXX-XXXXXXXX</code>）を入力すると、この端末でPRO指導版の全機能が即座に解放されます。</p>
+          <form class="license-form" id="license-form" novalidate>
+            <input
+              type="text"
+              id="license-input"
+              class="text-input"
+              placeholder="例：RBH-PRO-XXXXXXXX-XXXXXXXX"
+              autocomplete="off"
+              spellcheck="false"
+              aria-label="ライセンスキー入力"
+            />
+            <button type="submit" class="cta-btn is-gold" id="btn-activate">PROライセンスを解放する</button>
+            <div class="form-msg" id="license-msg" aria-live="polite"></div>
+          </form>
+        </article>
+
+        <!-- Clean 3-Tier Pricing Structure (Matches legal.html 100%) -->
+        <article class="biz-card">
+          <div class="biz-kicker">PLANS · 選べる3つの利用区分</div>
+          <h2 class="biz-h2">個人視聴から施術・指導の現場導入まで</h2>
+          <div class="tier-list">
+            <div class="tier">
+              <div class="tier-head">
+                <span class="tier-name">無料HP版（個人視聴用）</span>
+                <span class="tier-price">¥0</span>
+              </div>
+              <p class="tier-desc">公式HPで全18動作の基本視聴＆30秒セルフケアを登録不要で利用できます（ご本人の学習用・店舗での顧客説明や配布は不可）。</p>
+              <button type="button" class="cta-btn is-subtle" id="btn-use-free">全18動作の視聴画面へ戻る</button>
+            </div>
+
+            <div class="tier is-gold">
+              <span class="tier-badge">施術家・トレーナー・指導者におすすめ</span>
+              <div class="tier-head">
+                <span class="tier-name">PRO指導版</span>
+                <span class="tier-price">先行 ¥29,800<small style="font-size:10px;font-weight:500;"> 税込</small></span>
+              </div>
+              <div class="tier-subprice">※先行モニター枠＝初年度年額パス特別価格（2年目以降は年額 ¥49,800・税込）。年額更新時は更新日の前日までにマイページまたはメールでいつでも更新停止可能（次回課金停止）です。</div>
+              <p class="tier-desc">全18動作に加えて、対面説明・比較・お持ち帰り資料・臨床トーク・商用許諾の5大PRO武器をすべて解放します。</p>
+              <ul class="tier-points">
+                <li>全18動作の正常⇄異常アニメ＆伸縮ガイド（iPad 2カラム対応）</li>
+                <li>【武器①】大画面・手描き説明（自由線／矢印／丸囲み＋注釈PNG保存）</li>
+                <li>【武器②】正常 0% ⇄ 異常 100% 並べて対比「2画面比較」</li>
+                <li>【武器③】自院名入り「本日の体の取扱説明書」QRシート（1〜3動作マルチ収録）</li>
+                <li>【武器④】全18動作「臨床プロ解説＆30秒説明トーク」レイヤー</li>
+                <li>【武器⑤】施術・指導現場での商用説明＆顧客配布ライセンス</li>
+              </ul>
+              <div class="cta-stack">
+                <button type="button" class="cta-btn is-gold" data-stripe-plan="proEarly">PRO指導版・先行枠で申し込む（初年度 ¥29,800）</button>
+                <button type="button" class="cta-btn is-subtle" data-stripe-plan="proAnnual">PRO指導版・通常年額パス（¥49,800 / 年）</button>
+              </div>
+            </div>
+
+            <div class="tier">
+              <div class="tier-head">
+                <span class="tier-name">法人・院内ライセンス</span>
+                <span class="tier-price">年額 ¥148,000〜<small style="font-size:10px;font-weight:500;"> 税込</small></span>
+              </div>
+              <p class="tier-desc">複数スタッフ・複数店舗での端末共有、院内研修・教育導入向けの包括ライセンスです。</p>
+              <button type="button" class="cta-btn is-subtle" data-stripe-plan="clinic">法人・院内導入のお問い合わせ</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5 PRO Clinical Weapons Overview -->
+        <article class="biz-card">
+          <div class="biz-kicker">5 PRO CLINICAL WEAPONS</div>
+          <h2 class="biz-h2">PRO指導版で解放される5つの現場武器</h2>
+          <div class="pro-weapon-grid">
+            <div class="pro-weapon">
+              <strong>武器①：大画面・手描き＆矢印説明＋画像保存</strong>
+              <p>自由線・矢印・丸囲みと4色ペンで画面に直接書き込み、院名・動作名・変化率入りの注釈スナップショットPNGを即保存できます。</p>
+            </div>
+            <div class="pro-weapon">
+              <strong>武器②：正常 0% ⇄ 異常 100% 2画面比較</strong>
+              <p>左に正常基準、右に動く異常モデルを並べて同時提示。0%・50%・100%のワンタップ切替で違いが一目で伝わります。</p>
+            </div>
+            <div class="pro-weapon">
+              <strong>武器③：最大3動作まとめ「本日の体の取扱説明書」QRカード</strong>
+              <p>お客様のお悩みに合わせて1〜3動作を選び、院名・担当者・お客様名・本物のオフラインQRコード入りPNGを即時発行できます。</p>
+            </div>
+            <div class="pro-weapon">
+              <strong>武器④：全18動作「臨床プロ解説＆30秒説明トーク」</strong>
+              <p>筋膜ライン・主要筋バランス・問診で聞く一言・30秒説明トーク例・ケアの優先順を必要な時だけサッと開けます。</p>
+            </div>
+            <div class="pro-weapon">
+              <strong>武器⑤：商用説明＆顧客配布ライセンス</strong>
+              <p>施術室やパーソナル指導での画面提示、解説スナップショットのLINE共有、自院QR取扱説明書の印刷配布まで安心して使えます。</p>
+            </div>
+          </div>
+          <div class="cta-stack" id="buy-pro-launch" style="margin-top:11px; display:none;">
+            <button type="button" class="cta-btn" id="btn-buy-open-draw">✎ 手描き＆矢印説明を開く</button>
+            <button type="button" class="cta-btn" id="btn-buy-open-compare">◫ 正常⇄異常 2画面比較を開く</button>
+            <button type="button" class="cta-btn is-subtle" id="btn-buy-open-qr">▦ 本日の体の取扱説明書（QR）を発行</button>
+          </div>
+        </article>
+
+        <button type="button" class="biz-banner" id="back-demo">
+          <div>
+            <strong>← 動作アニメーションへ戻る</strong>
+            <span>全18動作の正常 ⇄ 異常を1タップで切り替えて確認</span>
+          </div>
+          <span class="biz-arrow">↺</span>
+        </button>
+
+        <div class="footer-links">
+          <a href="./legal.html#tokushoho">特定商取引法に基づく表記</a>
+          <a href="./legal.html#terms">利用規約</a>
+          <a href="./legal.html#privacy">プライバシーポリシー</a>
+        </div>
+        <p class="disclaimer">※デジタル商品の性質上、決済完了後の返品・キャンセルはお受けできません。ご購入前に公式HP上の無料版（全18動作）で動作をご確認ください。本アプリは姿勢と動作の仕組みを学ぶ視覚ガイド・指導支援ツールです。</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- === MODAL 1: PRO WEAPON UPGRADE PROMPT === -->
+  <div class="modal-backdrop" id="modal-upgrade" role="dialog" aria-modal="true" aria-labelledby="upg-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 class="modal-title" id="upg-title">この機能はPRO指導版で解放されます</h3>
+        <button type="button" class="modal-close" data-close-modal aria-label="閉じる">✕</button>
+      </div>
+      <p class="biz-p" id="upg-preview" style="margin-bottom:10px;"></p>
+      <div class="pro-weapon" style="margin-bottom:12px;">
+        <strong>PRO指導版で解放される5つの現場武器</strong>
+        <p>・大画面の手描き／矢印／丸囲み＆注釈スナップショットPNG保存<br />・正常 0% ⇄ 異常 100% リアルタイム2画面比較<br />・最大3動作まとめ自院名入り「本日の体の取扱説明書」QRシート<br />・全18動作の「臨床プロ解説＆30秒説明トーク」＋商用利用許諾</p>
+      </div>
+      <div class="cta-stack">
+        <button type="button" class="cta-btn is-gold" id="upg-go-buy">PRO指導版の案内を見る（先行 ¥29,800）</button>
+        <button type="button" class="cta-btn is-subtle" id="upg-go-key">購入済みPROライセンスキーを入力する</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- === MODAL 2: STRIPE LINK PENDING / PRE-LAUNCH NOTICE === -->
+  <div class="modal-backdrop" id="modal-stripe" role="dialog" aria-modal="true" aria-labelledby="stripe-modal-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 class="modal-title" id="stripe-modal-title">決済リンク開通準備中</h3>
+        <button type="button" class="modal-close" data-close-modal aria-label="閉じる">✕</button>
+      </div>
+      <p class="biz-p" id="stripe-modal-body" style="margin-bottom:12px;"></p>
+      <div class="cta-stack">
+        <a class="cta-btn is-gold" id="stripe-inquiry-link" href="https://rootonchiro.com/" target="_blank" rel="noopener noreferrer">先行案内・お問い合わせページへ</a>
+        <button type="button" class="cta-btn is-subtle" id="stripe-try-preview">この画面でPRO体験モードを試す</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- === MODAL 3: PRO WEAPON 3 — MULTI-MOTION (1-3) CLINIC QR MANUAL PNG GENERATOR === -->
+  <div class="modal-backdrop" id="modal-qr" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 class="modal-title" id="qr-modal-title">本日の体の取扱説明書（QRカード発行）</h3>
+        <button type="button" class="modal-close" data-close-modal aria-label="閉じる">✕</button>
+      </div>
+      <p class="biz-p" style="margin-bottom:10px;">院名・担当者・URLは端末に保存されます。お悩みに合わせて1〜3動作を選び、スマホ保存・印刷用の高解像度PNGをオフライン生成します。</p>
+
+      <!-- Multi-Select 18-Motion Picker (1..3 motions) -->
+      <div class="qr-picker-box">
+        <div class="qr-picker-head">
+          <span class="field-label" style="margin:0;">収録する動作を選択（最大3動作）</span>
+          <span class="qr-picker-count" id="qr-motion-count">1 / 3 動作を選択中</span>
+        </div>
+        <div class="qr-motion-picker" id="qr-motion-picker" role="group" aria-label="取扱説明書に含める動作の選択"></div>
+        <div class="qr-picker-msg" id="qr-picker-msg" aria-live="polite"></div>
+      </div>
+
+      <div class="field-grid">
+        <div class="field-group" style="margin-bottom:0;">
+          <label class="field-label" for="qr-clinic">院名・屋号</label>
+          <input type="text" id="qr-clinic" class="text-input" placeholder="例：Rooton カイロプラクティック" />
+        </div>
+        <div class="field-group" style="margin-bottom:0;">
+          <label class="field-label" for="qr-client">お客様名（任意）</label>
+          <input type="text" id="qr-client" class="text-input" placeholder="例：山田 様" />
+        </div>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="qr-staff">担当者・肩書（任意）</label>
+        <input type="text" id="qr-staff" class="text-input" placeholder="例：Mrボディハック（WHO基準カイロプラクター）" />
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="qr-url">予約・LINE URL（QRコードになります）</label>
+        <input type="url" id="qr-url" class="text-input" placeholder="https://rootonchiro.com/" />
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="qr-memo">お客様へのひとこと（任意）</label>
+        <input type="text" id="qr-memo" class="text-input" placeholder="例：お風呂あがりに1日1回、呼吸を止めずにやさしくお試しください。" />
+      </div>
+
+      <button type="button" class="cta-btn" id="btn-qr-refresh">設定を保存してカードを最新化</button>
+
+      <div class="qr-preview-wrap">
+        <img id="qr-preview-img" class="qr-preview-img" alt="自院名入り本日の体の取扱説明書QRカードのプレビュー" />
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="cta-btn is-gold" id="btn-qr-download">PNG画像を保存</button>
+        <button type="button" class="cta-btn is-subtle" id="btn-qr-print">印刷する</button>
+      </div>
+      <div class="form-msg" id="qr-action-msg" aria-live="polite" style="margin-top:6px;"></div>
+    </div>
+  </div>
+
+  <!-- === PRO WEAPON 1: FULLSCREEN DRAW STUDIO (Pen / Arrow / Circle + Snapshot PNG) === -->
+  <div class="draw-overlay" id="draw-overlay" role="dialog" aria-modal="true" aria-label="顧客説明・手描きスタジオ">
+    <div class="draw-toolbar">
+      <div class="draw-bar-top">
+        <div class="draw-info">
+          <span class="draw-badge">PRO 手描き</span>
+          <span class="draw-title" id="draw-title">1. 首・肩こり</span>
+        </div>
+        <div class="draw-top-actions">
+          <button type="button" class="draw-btn is-gold" id="btn-draw-export">📷 画像保存</button>
+          <button type="button" class="draw-btn is-close" id="btn-draw-close">✕ 閉じる</button>
+        </div>
+      </div>
+      <div class="draw-tools">
+        <div class="draw-mode-group" role="group" aria-label="描画ツール切替">
+          <button type="button" class="draw-tool-pill is-active" data-draw-tool="pen">自由線</button>
+          <button type="button" class="draw-tool-pill" data-draw-tool="arrow">矢印 →</button>
+          <button type="button" class="draw-tool-pill" data-draw-tool="circle">丸囲み ◯</button>
+        </div>
+        <button type="button" class="pen-swatch is-active" data-pen-color="#E03A42" aria-label="赤ペン"><span style="background:#E03A42;"></span></button>
+        <button type="button" class="pen-swatch" data-pen-color="#E5C882" aria-label="金ペン"><span style="background:#E5C882;"></span></button>
+        <button type="button" class="pen-swatch" data-pen-color="#78B2E6" aria-label="青ペン"><span style="background:#78B2E6;"></span></button>
+        <button type="button" class="pen-swatch" data-pen-color="#F4EFE6" aria-label="白ペン"><span style="background:#F4EFE6;"></span></button>
+        <button type="button" class="draw-btn" id="btn-draw-size">太さ：中</button>
+        <button type="button" class="draw-btn" id="btn-draw-undo">↶ 戻す</button>
+        <button type="button" class="draw-btn" id="btn-draw-clear">全消去</button>
+      </div>
+    </div>
+
+    <div class="draw-stage" id="draw-stage">
+      <video id="draw-video" playsinline webkit-playsinline muted preload="auto"></video>
+      <div class="draw-fallback" id="draw-fallback">
+        <span class="fallback-badge">手描き説明キャンバス</span>
+        <div class="fallback-title" id="draw-fallback-title"></div>
+        <p class="fallback-desc" id="draw-fallback-catch"></p>
+      </div>
+      <canvas id="draw-canvas" aria-label="手描き説明キャンバス"></canvas>
+      <div class="draw-toast" id="draw-toast" role="status" aria-live="polite"></div>
+    </div>
+
+    <div class="draw-footer">
+      <button type="button" class="draw-btn" id="btn-draw-play">▶ 再生</button>
+      <span class="scrub-lbl">正常</span>
+      <input type="range" min="0" max="100" value="0" id="draw-slider" class="scrub-input" aria-label="説明画面の正常から異常への変化" />
+      <span class="scrub-lbl is-abn">異常</span>
+      <span class="draw-pct" id="draw-pct">正常 0%</span>
+    </div>
+  </div>
+
+  <!-- === PRO WEAPON 2: SIDE-BY-SIDE NORMAL <-> ABNORMAL SPLIT COMPARE OVERLAY === -->
+  <div class="compare-overlay" id="compare-overlay" role="dialog" aria-modal="true" aria-label="正常と異常の2画面比較">
+    <div class="cmp-topbar">
+      <div class="draw-info">
+        <span class="draw-badge">PRO 2画面比較</span>
+        <span class="draw-title" id="cmp-title">1. 首・肩こり</span>
+      </div>
+      <button type="button" class="draw-btn is-close" id="btn-cmp-close">✕ 閉じる</button>
+    </div>
+
+    <div class="cmp-grid">
+      <!-- Left: Static Normal 0% Reference -->
+      <section class="cmp-pane" aria-label="正常0%の基準">
+        <div class="cmp-pane-head">
+          <span class="cmp-badge is-normal">正常 0%（基準）</span>
+          <span class="cmp-sub-metric">基準 100%</span>
+        </div>
+        <div class="cmp-media">
+          <img id="cmp-normal-img" src="./videos/desk_poster.webp?v=20261214v12pro18" alt="正常0%の基準姿勢" />
+        </div>
+      </section>
+
+      <!-- Right: Live Adjustable Abnormal Video -->
+      <section class="cmp-pane is-abn" aria-label="異常側ライブ比較">
+        <div class="cmp-pane-head">
+          <span class="cmp-badge is-abn" id="cmp-live-badge">異常 100%</span>
+          <span class="cmp-sub-metric" id="cmp-live-metrics">縮む 78% / 伸び 124%</span>
+        </div>
+        <div class="cmp-media">
+          <video id="cmp-video" playsinline webkit-playsinline muted preload="auto"></video>
+        </div>
+      </section>
+    </div>
+
+    <div class="cmp-footer">
+      <div class="cmp-ctrl-row">
+        <button type="button" class="draw-btn" id="btn-cmp-play">▶ 再生</button>
+        <div class="cmp-jump-pills" role="group" aria-label="比較位置の切替">
+          <button type="button" class="cmp-jump-btn" data-cmp-jump="0">正常 0%</button>
+          <button type="button" class="cmp-jump-btn" data-cmp-jump="50">半分 50%</button>
+          <button type="button" class="cmp-jump-btn is-active" data-cmp-jump="100">異常 100%</button>
+        </div>
+      </div>
+      <div class="cmp-scrub-row">
+        <span class="scrub-lbl">正常</span>
+        <input type="range" min="0" max="100" value="100" id="cmp-slider" class="scrub-input" aria-label="比較動画の正常から異常への変化" />
+        <span class="scrub-lbl is-abn">異常</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. APP CONFIGURATION (Production-Ready Settings)
+       ========================================================================= */
+    const ENABLE_PREVIEW_SWITCHER = true; // Set false on public launch to hide owner switcher bar
+
+    const APP_CONFIG = {
+      assetVersion: '20261214v12pro18',
+      enablePreviewSwitcher: ENABLE_PREVIEW_SWITCHER,
+      // Set PHP verify-license.php URL when php-backend is uploaded to your server
+      verifyApiUrl: '',
+      stripeLinks: {
+        proEarly: '',  // Stripe Payment Link: PRO指導版 先行 ¥29,800
+        proAnnual: '', // Stripe Payment Link: PRO指導版 年額 ¥49,800
+        clinic: '',    // 法人・院内ライセンス案内または決済URL
+      },
+      inquiryUrl: 'https://rootonchiro.com/',
+      brandName: 'Rooton 3D PRO Studio',
+      supervisor: 'Mrボディハック（WHO基準カイロプラクター）監修',
+    };
+
+    const ASSET_V = APP_CONFIG.assetVersion;
+    const STORAGE_KEYS = {
+      tier: 'rbh_atlas_pro_tier_v2',
+      licenseKey: 'rbh_atlas_license_key_v1',
+      clinicProfile: 'rbh_atlas_clinic_profile_v1',
+    };
+
+    /* =========================================================================
+       2. ALL 18 SCENARIOS (6 Upper + 6 Core + 6 Lower) + CLINICAL PRO DATA
+       ========================================================================= */
+    const SCENARIO_ORDER = [
+      // 首・肩・腕 (6)
+      'desk', 'rounded_shoulder', 'neck_crick', 'frozen_shoulder', 'jaw_breath', 'wrist_forearm',
+      // 腰・骨盤 (6)
+      'swayback', 'forward_bend', 'sofa_slouch', 'sitting', 'side_carry', 'trunk_twist',
+      // 股関節・足 (6)
+      'sciatica', 'hip_pinch', 'agura_hip', 'knee_in', 'cramp', 'flat_foot',
+    ];
+
+    const SCENARIOS = {
+      desk: {
+        num: 1,
+        name: '首・肩こり',
+        tags: 'PC・スマホ・ストレートネック',
+        cat: 'upper',
+        shortSide: 'right',
+        shortDelta: -22,
+        longDelta: +24,
+        activeEndSec: 6.8,
+        catchText: '正常から頭が前へずれると、前の付着部が近づいて縮み、後ろの付着部が離れて伸びる',
+        red: '耳の後ろと鎖骨・胸の付着部が近づき、重なる首前と胸の筋膜がギュッと縮んで赤みが濃くなります。',
+        gold: '一番縮み続ける首前から鎖骨の奥の中に、引き込みの芯となる繊細な金色の張力線が浮かびます。',
+        blue: '反対側の後頭部と肩・背中の付着部は大きく離れ、首裏〜背中の筋膜が青灰へ引き伸ばされ続けます。',
+        careTitle: '首・肩こりの30秒ゆるめ手順',
+        careSteps: [
+          '鎖骨のすぐ下に指の腹を軽く当て、息をゆっくり吐きながら胸の付着部をやさしく広げます（15秒）。',
+          'あごを軽く引いて頭を正常な位置へ戻し、首の前後の距離が整う感覚で深呼吸を2回くり返します。',
+        ],
+        pro: {
+          fasciaLine: '浅前線（SFL）・深前線（DFL）⇄ 浅背線（SBL）｜頭部の前方引き込み連鎖',
+          keyMuscles: '縮む側：胸鎖乳突筋・斜角筋・大胸筋・後頭下筋群／引かれる側：僧帽筋上部・肩甲挙筋・脊柱起立筋',
+          askClient: '夕方になると目の奥が重くなったり、息を深く吸い込みにくくなったりしませんか？',
+          talkScript: '「首や肩の後ろが張るのは、後ろだけが悪いのではなく、胸や首の前側の筋膜が頭を前へ引き続ける結果です。先に前側のこわばりをほどくと、後ろの負担も軽くなりやすいですよ。」',
+          careOrder: '①鎖骨下・大胸筋と斜角筋周囲をゆるめる → ②胸椎の伸びる余白をつくる → ③後頭下〜首裏は最後に軽く整える',
+        },
+      },
+      rounded_shoulder: {
+        num: 2,
+        name: '巻き肩・猫背',
+        tags: '胸筋の引き込み・背中丸み',
+        cat: 'upper',
+        shortSide: 'right',
+        shortDelta: -24,
+        longDelta: +25,
+        activeEndSec: 6.3,
+        catchText: '胸筋（大胸筋・小胸筋）が縮んで肩先を前へ強く引っ張ると、肩が大きく前に出て背中側が丸く引き伸ばされる',
+        red: '胸の骨・肋骨と肩先の付着部どうしが近づき、縮んだ胸筋（大胸筋・小胸筋）と肩前が重なって濃い赤へ縮み込みます。',
+        gold: '胸の中央から肩先へ向かう胸筋の線維に沿って、肩を前へグッと引っ張り続ける金色の張力線がくっきり浮かびます。',
+        blue: '反対側の丸くなった背中上部（肩甲骨まわり）・首裏・肩後ろは付着部が大きく離れ、青灰へ引き伸ばされ続けます。',
+        careTitle: '巻き肩・猫背の30秒胸ひらき',
+        careSteps: [
+          '壁や柱に手のひらを肩の高さで当て、体を反対側へ軽くねじって胸筋の付着部を15秒やさしく広げます。',
+          '両手のひらを外向きにして息を吸い、肩を耳の真下へ戻しながら肩甲骨を軽く寄せて力を抜きます。',
+        ],
+        pro: {
+          fasciaLine: '浅前腕線（SFAL）・深前腕線（DFAL）・浅前線（SFL）⇄ 浅背腕線（SBAL）',
+          keyMuscles: '縮む側：大胸筋・小胸筋・肩甲下筋・前鋸筋上部／伸びる側：菱形筋・僧帽筋中下部・棘下筋',
+          askClient: '仰向けで寝たとき、肩の前側が床から浮いていたり、胸が開きにくい感覚はありませんか？',
+          talkScript: '「背中を頑張って反らしてもすぐ戻るのは、胸の前とわきの奥の筋肉が肩甲骨を前へ引き込んでいるからです。まず胸元の縮みをほどくと、無理なく背すじが立ちやすくなりますよ。」',
+          careOrder: '①小胸筋・大胸筋と鎖骨下をゆるめる → ②胸郭の広がりと胸椎伸展を引き出す → ③肩甲骨を背骨側へ寄せる感覚を整える',
+        },
+      },
+      neck_crick: {
+        num: 3,
+        name: '寝違え・首のひねり',
+        tags: '枕・朝起き・振り向き',
+        cat: 'upper',
+        shortSide: 'right',
+        shortDelta: -24,
+        longDelta: +25,
+        activeEndSec: 4.9,
+        catchText: '首が片側へ傾いたまま固まると、詰まる側の首すじが縮み込み、反対側の首〜肩が強く引き伸ばされる',
+        red: '傾いた側の耳の下と鎖骨・肩の付着部がギュッと近づき、首横の筋肉（胸鎖乳突筋・斜角筋）と肩上が濃い赤へ縮みます。',
+        gold: '縮み続ける首すじから鎖骨の奥に沿って、首を片側へ引き留める繊細な金色の張力線が走ります。',
+        blue: '反対側の耳の後ろから肩先にかけては付着部が大きく引き離され、首横〜肩の筋膜が青灰へ張りつめます。',
+        careTitle: '朝の首こわばり・30秒やさしいケア',
+        careSteps: [
+          '痛みが出る方向へ無理に動かさず、すくんでいる側の鎖骨の下とわき前を手のひらで15秒やさしく温めます。',
+          '鼻から吸って口から細く吐きながら、肩の力をストンと抜く深呼吸を3回くり返します。',
+        ],
+        pro: {
+          fasciaLine: 'ら旋線（SPL）・深前腕線（DFAL）・外側線（LL）｜頸胸移行部の回旋連動',
+          keyMuscles: '過緊張側：肩甲挙筋・斜角筋・胸鎖乳突筋・頭板状筋／連動低下側：上部胸椎周囲筋・前鋸筋',
+          askClient: '振り向くとき、首だけでなくわきの下や肩甲骨のあたりまで突っ張る感じはありませんか？',
+          talkScript: '「首が回りにくいとき、つらい首そのものは防御で固まっていることが多いです。つながりの深いわきや背中上部の硬さを先にゆるめると、首の関節にも動きの余白が出やすくなりますよ。」',
+          careOrder: '①つらい首は強く押さず、わき・小胸筋をゆるめる → ②上部胸椎と肩甲骨の滑走を出す → ③無理のない範囲で頸部回旋を確認',
+        },
+      },
+      frozen_shoulder: {
+        num: 4,
+        name: '腕が上がりにくい・肩',
+        tags: 'わき縮み・肩づまり',
+        cat: 'upper',
+        shortSide: 'left',
+        shortDelta: -25,
+        longDelta: +22,
+        activeEndSec: 5.4,
+        catchText: 'わき下と胸横の付着部が縮んだまま腕を上げようとすると、肩の上側で動きが詰まって引っ張られる',
+        red: '肋骨の横からわき下・二の腕の付け根にかけて付着部が近づき、わきの下の多層筋膜が濃い赤へ硬く縮みます。',
+        gold: 'わきの奥から肩甲骨の外縁へ向かう深層に、腕の引き上げを止める強い金色の張力線が通ります。',
+        blue: '反対側の首横から肩の上面はかばう動きで引っ張られ、青灰へ引き伸ばされてだるさが溜まります。',
+        careTitle: 'わき下ゆるめ30秒やさしいケア',
+        careSteps: [
+          '反対の手でわきの後ろ側（肩甲骨のフチ）をやさしくつまみ、痛みのない範囲で小さく円を描くように15秒ゆらします。',
+          'テーブルへ肘を乗せて肩の力を抜き、息を吐きながらわきの下がふわっと広がる感覚を15秒保ちます。',
+        ],
+        pro: {
+          fasciaLine: '浅前腕線（SFAL）・深前腕線（DFAL）⇄ 浅背腕線（SBAL）・深背腕線（DBAL）',
+          keyMuscles: '縮む側：広背筋・大円筋・小胸筋・肩甲下筋／働きにくい側：前鋸筋・僧帽筋下部・棘下筋',
+          askClient: '高い棚に手を伸ばすとき、肩のてっぺんが詰まる感じや、わきの下の突っ張りを感じませんか？',
+          talkScript: '「腕を上げるには肩の関節だけでなく、肩甲骨と肋骨が連動して動く必要があります。わきの下や胸の縮みが強いと上側でぶつかりやすいので、先に下側の引き込みをほどくのが見直すポイントです。」',
+          careOrder: '①広背筋・大円筋などわき裏の滑走を促す → ②小胸筋と胸郭の硬さをゆるめる → ③肩甲骨の上方回旋と腕の挙上を連動させる',
+        },
+      },
+      jaw_breath: {
+        num: 5,
+        name: '呼吸浅い・食いしばり',
+        tags: 'あご・胸〜腕の前側',
+        cat: 'upper',
+        shortSide: 'right',
+        shortDelta: -20,
+        longDelta: +22,
+        activeEndSec: 5.5,
+        catchText: '歯を食いしばると、こめかみ・あご〜首前〜胸と腕の前側が一斉に縮み、首裏〜背中・腕の後ろが引き伸ばされる',
+        red: 'こめかみ（側頭筋）・あご（咬筋）から首前・胸前・二の腕の前側まで、前面ライン全体が濃い赤へ縮み込みます。',
+        gold: 'あごの付け根から首前・鎖骨・胸前・腕の前内側へつながる奥に、食いしばりと浅い呼吸を固定する金色の張力芯が走ります。',
+        blue: '反対側の首の後ろから背中（肩甲骨まわり）・二の腕の後ろ側まで背面全体が青灰へ引き伸ばされ続けます。',
+        careTitle: 'あごと胸・腕ラインをゆるめる30秒ケア',
+        careSteps: [
+          '上下の歯を2ミリ離し、こめかみとほお骨の下（咬筋）へ指の腹を軽く当てて息を吐きながら15秒やさしく円を描きます。',
+          '手のひらを外へ開いて胸と腕の前側をふわっと広げ、鼻から4秒吸って口から8秒ゆっくり吐き切ります（2回）。',
+        ],
+        pro: {
+          fasciaLine: '深前線（DFL）・フロントアームライン（SFAL・DFAL）｜あご・横隔膜・腕の前面連動',
+          keyMuscles: '過緊張側：側頭筋・咬筋・外側翼突筋・斜角筋・前腕屈筋群／動き低下側：横隔膜・下部肋間筋',
+          askClient: '朝起きたときにあごがだるかったり、集中すると無意識に歯を当てて息を止めていませんか？',
+          talkScript: '「食いしばりと呼吸の浅さは、あごから首、胸、腕の前側まで一本でつながっています。あご周りだけでなく胸や前腕の力みも一緒にほどくと、自然と息が深く入りやすくなりますよ。」',
+          careOrder: '①前腕屈筋群と胸郭前側の力みをゆるめる → ②側頭筋・咬筋と首前をやさしくほどく → ③下部肋骨が広がる長い吐息で横隔膜を整える',
+        },
+      },
+      wrist_forearm: {
+        num: 6,
+        name: '手首・ひじ・前腕',
+        tags: 'PCマウス・スマホ・抱っこ手首',
+        cat: 'upper',
+        shortSide: 'right',
+        shortDelta: -23,
+        longDelta: +24,
+        activeEndSec: 5.4,
+        catchText: '手首や指を内側へ握り込み続けると、前腕の内側が縮み固まり、外ひじ〜手の甲側が強く引き伸ばされる',
+        red: 'ひじの内側から手のひら・手首の付け根までの付着部が近づき、前腕の内側（曲げる筋肉）が濃い赤へ縮み込みます。',
+        gold: 'ひじの内側から手首の奥へ向かう筋繊維に沿って、指と手首を内側へ引き込む金色の張力線が張りつめます。',
+        blue: '反対側の外ひじから前腕の甲側・手首の後ろにかけては付着部が大きく引き離され、青灰へ伸ばされ続けます。',
+        careTitle: '前腕と手首をゆるめる30秒ケア',
+        careSteps: [
+          '手のひらを上にして腕を前へ伸ばし、反対の手で指先をそっと手前へ引いて前腕の内側を15秒やさしく広げます。',
+          '手首の力を抜いて指先をブラブラと10秒ゆらし、握り込みの緊張をほどきます。',
+        ],
+        pro: {
+          fasciaLine: '浅前腕線（SFAL）・深前腕線（DFAL）⇄ 浅背腕線（SBAL）｜肩甲帯〜指先の牽引連鎖',
+          keyMuscles: '縮む側：前腕屈筋群・円回内筋・母指球筋・小胸筋／過負担側：外側上顆・前腕伸筋群・腕橈骨筋',
+          askClient: 'ペットボトルの蓋を開けるときや、マウス操作のあとにひじの外側や親指の付け根が重くなりませんか？',
+          talkScript: '「ひじの外側や手首に負担が集まるとき、手のひら側や前腕の内側が縮んで引っ張り続けていることが多いです。手のひらと胸元から順にほどくと、手首やひじも軽く動きやすくなりますよ。」',
+          careOrder: '①小胸筋・上腕二頭筋など肩付け根の詰まりをゆるめる → ②母指球・前腕屈筋群と円回内筋をほどく → ③外側上顆・前腕伸筋群を最後に整える',
+        },
+      },
+      swayback: {
+        num: 7,
+        name: '反り腰・腰',
+        tags: '立ち仕事・仰向け腰浮き',
+        cat: 'core',
+        shortSide: 'left',
+        shortDelta: -20,
+        longDelta: +22,
+        activeEndSec: 6.8,
+        catchText: '正常な骨盤が前に傾くと、腰と付け根の付着部が近づいて縮み、お腹とお尻が離れて伸びる',
+        red: '骨盤が前へ傾くことで、腰の後ろと股関節の前の付着部どうしが近づき、多層の筋膜が重なって濃い赤に変わります。',
+        gold: '縮み続ける腰のくびれと付け根の奥の中に、骨盤を前へ固定する一番強い張力の金色線が通ります。',
+        blue: '反対側の下っ腹（肋骨↔恥骨）とお尻（骨盤↔もも裏）は付着部が離れ、青灰へ引き伸ばされ続けます。',
+        careTitle: '反り腰・腰の30秒ゆるめ手順',
+        careSteps: [
+          '片脚を後ろへ軽く引き、息を吐きながら恥骨を少しだけ前へ起こして付け根の付着部を広げます（左右15秒）。',
+          'みぞおちの力を抜き、骨盤が正常な水平へ戻る位置でゆっくり息を吐き切ります。',
+        ],
+        pro: {
+          fasciaLine: '深前線（DFL）・浅前線（SFL）⇄ 浅背線（SBL）｜骨盤前傾と腰椎過伸展の綱引き',
+          keyMuscles: '縮む側：腸腰筋・大腿直筋・大腿筋膜張筋・脊柱起立筋腰部／働きにくい側：腹横筋・腹斜筋・大殿筋',
+          askClient: '仰向けで脚を伸ばして寝ると腰の下に大きくすき間ができたり、立ち続けると腰が詰まりませんか？',
+          talkScript: '「腰が反ってつらいとき、腰そのものより太ももの前や股関節の付け根が骨盤を前へ引いています。前の張りをゆるめてお腹とお尻で支えられるようにすると、腰の詰まりが軽くなりやすいです。」',
+          careOrder: '①大腿直筋・大腿筋膜張筋と腸腰筋をゆるめる → ②肋骨下部を下げながら吐く呼吸で腹圧を整える → ③大殿筋とハムストリングスで骨盤を支える',
+        },
+      },
+      forward_bend: {
+        num: 8,
+        name: '前かがみ腰・重だるさ',
+        tags: '朝の洗顔・慢性腰痛',
+        cat: 'core',
+        shortSide: 'right',
+        shortDelta: -21,
+        longDelta: +27,
+        activeEndSec: 5.5,
+        catchText: '股関節を曲げずに腰だけ前へ折ると、お腹と付け根が縮み、腰背中の筋膜が急激に引き伸ばされる',
+        red: 'みぞおちと骨盤の前の付着部がギュッと近づき、お腹の奥と付け根まわりの筋膜が濃い赤に縮み込みます。',
+        gold: '股関節の付け根の奥に、上半身の重みを一点で受け止めてしまう繊細な金色の張力芯が集中します。',
+        blue: '反対側の腰から背中にかけては付着部が一気に引き離され、背面の筋膜が青灰へ強く張りつめます。',
+        careTitle: '前かがみ負担を減らす30秒リセット',
+        careSteps: [
+          '洗顔や物を拾うときは膝を軽くゆるめ、お尻を後ろへ引く形で股関節から折る動きを5回ゆっくり練習します。',
+          '立ち上がったら両手を腰に当て、息を吐きながらお腹と付け根の前側を無理なく15秒伸ばします。',
+        ],
+        pro: {
+          fasciaLine: '浅背線（SBL）・深前線（DFL）｜もも裏の滑走不足による腰椎の過剰屈曲連鎖',
+          keyMuscles: '硬縮側：ハムストリングス・下腿三頭筋・胸腰筋膜／過負担側：脊柱起立筋・多裂筋・腰方形筋',
+          askClient: '朝の洗顔や靴下を履くとき、股関節より先に腰のあたりが丸まって重だるさを感じませんか？',
+          talkScript: '「前かがみで腰に負担が集まるのは、もも裏やお尻が硬くて股関節から折りたためず、腰だけで曲がっているからです。脚の裏側の滑りを良くすると、朝の洗顔もぐっと楽に動きやすくなります。」',
+          careOrder: '①足裏〜ふくらはぎ・ハムストリングスの滑走を促す → ②お尻の硬さをゆるめ股関節の折り畳み余白を出す → ③背骨を保ったお辞儀動作を確認',
+        },
+      },
+      sofa_slouch: {
+        num: 9,
+        name: 'ずっこけ座り・ソファー腰',
+        tags: '骨盤の後ろ倒れ・長距離移動',
+        cat: 'core',
+        shortSide: 'right',
+        shortDelta: -22,
+        longDelta: +26,
+        activeEndSec: 5.2,
+        catchText: 'ソファーや椅子で骨盤が後ろへ倒れると、胸とお腹の前側が縮み、丸まった背中〜腰全体が引き伸ばされる',
+        red: '肋骨の前と骨盤の距離が近づき、胸の前（大胸筋）とお腹の斜め前（腹斜筋）が濃い赤へ縮み込みます。',
+        gold: '縮んだ胸前からわき腹・お腹の前側へかけて、上半身を前へ丸め続ける繊細な金色の張力線が浮かびます。',
+        blue: '反対側の首裏から丸まった背中・腰・お尻の後ろまで背面全体が大きく引き離され、青灰へ伸ばされ続けます。',
+        careTitle: '長座り・ソファー腰の30秒リセット',
+        careSteps: [
+          '立ち上がって両手を腰へ軽く当て、息を吸いながらみぞおちを少しだけ天井へ引き上げて前側を15秒広げます。',
+          '座り直すときは、お尻の左右の骨（坐骨）を座面へまっすぐ立てる意識で深く腰かけます。',
+        ],
+        pro: {
+          fasciaLine: '浅背線（SBL）・浅前線（SFL）・深前線（DFL）｜骨盤後傾と腰椎後弯の引き伸ばし連鎖',
+          keyMuscles: '縮む側：ハムストリングス・腹直筋上部・腸腰筋／引き伸ばされ側：多裂筋・胸腰筋膜・腰椎周囲靭帯',
+          askClient: 'ソファーや車の運転席で長く座ったあと、立ち上がる瞬間に腰が伸びにくく感じませんか？',
+          talkScript: '「骨盤が後ろに倒れたまま座り続けると、腰の後ろの筋膜がじわじわ引き伸ばされて固まります。お尻の座骨で座り直せるようもも裏と胸元をゆるめると、立ち上がりも軽くなりやすいですよ。」',
+          careOrder: '①ハムストリングスと内ももの短縮をゆるめる → ②丸まった胸椎とみぞおち周囲をひらく → ③座骨を立てて座る骨盤の起こし方を習得',
+        },
+      },
+      sitting: {
+        num: 10,
+        name: '足組み・骨盤',
+        tags: '座り姿勢・脚組みねじれ',
+        cat: 'core',
+        shortSide: 'right',
+        shortDelta: -18,
+        longDelta: +20,
+        activeEndSec: 5.2,
+        catchText: '座って脚を組むと、上に乗せた脚の付け根〜前ももが縮み、支えるお尻・腰の外側が引き伸ばされる',
+        red: '脚を組んで上に乗せた側では、股関節の付け根から太もも・すねの付着部が近づき、重なる筋膜が濃い赤へ縮みます。',
+        gold: '組んだ脚の付け根から膝外側へ向かう芯の中に、骨盤をねじって固める繊細な金色の張力線が浮かびます。',
+        blue: '支え続ける反対側のお尻・腰の外側〜下の脚は付着部が斜めに離れ、青灰へ引き伸ばされ続けます。',
+        careTitle: '足組み・骨盤の30秒リセット',
+        careSteps: [
+          '椅子に座り、組むことが多い側の足首を反対の膝へ軽く乗せ、背すじを保って少し前へ倒し付着部を広げます（15秒）。',
+          '両足の裏を床へ平らに置き、左右のお尻の骨へ均等に体重が乗る正常な姿勢でゆっくり息を吐きます。',
+        ],
+        pro: {
+          fasciaLine: 'ら旋線（SPL）・機能線（FFL・BFL）・外側線（LL）｜骨盤と肋骨の対角ねじれ連鎖',
+          keyMuscles: '偏り縮む側：内転筋群・梨状筋・腰方形筋・外腹斜筋／引かれる側：中殿筋・対側広背筋・脊柱起立筋',
+          askClient: 'イスに座ると気づけばいつも同じ側の足を組んでいたり、左右で靴底の減り方に差はありませんか？',
+          talkScript: '「足を組みたくなるのは癖だけでなく、骨盤や股関節の左右差を無意識に補って楽な位置を探しているサインです。ねじれを作る内ももとお尻の偏りを整えると、自然と両足で座りやすくなります。」',
+          careOrder: '①組みやすい側の内転筋群と股関節前面をゆるめる → ②左右の殿筋群と腰方形筋の張力差を整える → ③左右の座骨に均等に乗る感覚を確認',
+        },
+      },
+      side_carry: {
+        num: 11,
+        name: '抱っこ・片側カバン',
+        tags: '腰の横ズレ・産後/育児',
+        cat: 'core',
+        shortSide: 'right',
+        shortDelta: -23,
+        longDelta: +25,
+        activeEndSec: 5.9,
+        catchText: '片側へ腰を押し出して抱っこや荷物を持つと、すくんだ側のわき腹が縮み、反対側の腰〜お尻横が引き伸ばされる',
+        red: '上がった骨盤のフチと肋骨の下がギュッと近づき、片側のわき腹と背中下部が濃い赤へ押し縮められます。',
+        gold: '詰まったわき腹から背中の付け根に沿って、腰を片側へ引き寄せ続ける金色の張力線が浮かびます。',
+        blue: '反対側の背中横から外へ張り出した骨盤・お尻の横〜外ももまで側面全体が青灰へ引き伸ばされ続けます。',
+        careTitle: '片側抱っこ・カバン疲れの30秒リセット',
+        careSteps: [
+          '詰まりやすい側の腕をゆっくり真上へ伸ばし、息を吐きながら反対側へ軽く体を倒してわき腹を15秒広げます。',
+          '荷物の持ち手や抱っこの向きをこまめに左右へ入れ替え、両足裏へ均等に立つ時間をつくります。',
+        ],
+        pro: {
+          fasciaLine: '外側線（LL）・ら旋線（SPL）・深前線（DFL）｜骨盤の横ズレと側腹部の圧迫連鎖',
+          keyMuscles: '縮む側：片側腰方形筋・腹斜筋・僧帽筋上部／過負担側：反対側中殿筋・大腿筋膜張筋・腸脛靭帯',
+          askClient: '抱っこや片側カバンが続くと、片方の腰の外側ばかり張ったり、お尻の横がだるくなりませんか？',
+          talkScript: '「片側で支え続けると、骨盤が横へ逃げてわき腹とお尻の外側で綱引きが起きます。まず縮んだわき腹と張った外ももをほどいて軸を真ん中へ戻すと、抱っこ中も腰の負担が分散しやすくなります。」',
+          careOrder: '①縮みやすい側の腰方形筋・わき腹をゆるめる → ②過負担側の大腿筋膜張筋・中殿筋の張りをほどく → ③両足均等荷重と骨盤底・腹圧の安定を促す',
+        },
+      },
+      trunk_twist: {
+        num: 12,
+        name: '体のひねり・背中',
+        tags: 'ゴルフ・振り向き・寝返り',
+        cat: 'core',
+        shortSide: 'right',
+        shortDelta: -21,
+        longDelta: +23,
+        activeEndSec: 5.3,
+        catchText: '骨盤が正面のまま胸と肩だけひねると、斜め前のわき腹が縮み、反対の肩〜肋骨の側面が斜めに引き伸ばされる',
+        red: 'ひねり込んだ側の肋骨とお腹の斜めライン（腹斜筋）の付着部が近づき、斜めのねじれ帯が濃い赤へ縮みます。',
+        gold: '肋骨の横から下腹の骨盤へ向かう斜めの筋繊維に沿って、体のねじれを固定する金色の張力線が走ります。',
+        blue: '反対側の肩から肋骨の横・わき腹にかけては斜めに大きく引き離され、青灰へ伸ばされ続けます。',
+        careTitle: '体のねじれをほどく30秒リセット',
+        careSteps: [
+          '仰向けで両膝を立て、息を吐きながら膝を左右へ小さくゆらして腰と肋骨のねじれを15秒ほどきます。',
+          '普段ひねりにくい方向へ胸をゆっくり開き、肋骨の横へ空気を入れるイメージで深呼吸を2回行います。',
+        ],
+        pro: {
+          fasciaLine: 'ら旋線（SPL）・機能線（FFL・BFL）｜肋骨と骨盤をつなぐ対角回旋ライン',
+          keyMuscles: '制限側：内外腹斜筋・広背筋・前鋸筋・深層外旋六筋／過負担側：腰椎周囲多裂筋・腰方形筋',
+          askClient: '車のバックやゴルフ、寝返りのときに、左右で体の回りやすさに違いを感じることはありませんか？',
+          talkScript: '「腰の骨は構造上ほとんど回らないため、ひねり動作は胸の背骨と股関節が主役です。背中や股関節の回旋の引っかかりを先にほどくと、腰に無理をかけず滑らかにひねりやすくなりますよ。」',
+          careOrder: '①広背筋・わき腹の斜めの突っ張りをゆるめる → ②胸椎の回旋と股関節の内外旋の余白を広げる → ③骨盤と胸郭を連動させた回旋動作を確認',
+        },
+      },
+      sciatica: {
+        num: 13,
+        name: '片足重心・お尻の張り',
+        tags: '立ち疲れ・お尻の奥',
+        cat: 'lower',
+        shortSide: 'left',
+        shortDelta: -23,
+        longDelta: +24,
+        activeEndSec: 5.2,
+        catchText: '片側へ体重を預け続けると、支えるお尻の奥が縮み固まり、反対側の骨盤〜もも裏が引き伸ばされる',
+        red: '仙骨と太ももの付け根の付着部が近づき、片側のお尻の奥と上もも裏の筋膜が濃い赤へ押し縮められます。',
+        gold: 'お尻のえくぼの奥を通る深層ラインに、骨盤と脚のあいだを硬く締める金色の張力芯が浮かびます。',
+        blue: '反対側のお尻と腰の横は付着部が引き離され、青灰へピンと引き伸ばされた状態が続きます。',
+        careTitle: 'お尻の奥をゆるめる30秒ケア',
+        careSteps: [
+          '仰向けまたは椅子に座り、気になる側の足首を反対の膝へ乗せて、息を吐きながらお尻の奥を15秒やさしく広げます。',
+          '立つときは両足のかかと・親指付け根・小指付け根の3点へ均等に体重を乗せ、片足重心をリセットします。',
+        ],
+        pro: {
+          fasciaLine: '外側線（LL）・浅背線（SBL）・深前線（DFL）｜片側荷重による殿部深層の圧迫連鎖',
+          keyMuscles: '過緊張側：梨状筋・深層外旋六筋・中殿筋・小殿筋／連動硬縮側：大腿筋膜張筋・ハムストリングス上部',
+          askClient: '立っているとき無意識に片足へ体重を預けたり、長く座るとお尻の奥が重く突っ張りませんか？',
+          talkScript: '「片足に体重を預ける癖が続くと、お尻の奥の筋肉が骨盤を支え続けて硬くなり、もも裏まで突っ張りが広がりやすいです。外ももとお尻の奥の張りをほどくと、立ち姿も安定しやすくなります。」',
+          careOrder: '①大腿筋膜張筋と大殿筋表層の緊張をゆるめる → ②梨状筋などお尻の奥とハムストリングス上部の滑走を促す → ③両足裏で均等に立つ重心感覚を整える',
+        },
+      },
+      hip_pinch: {
+        num: 14,
+        name: '股関節の詰まり・もも上げ',
+        tags: 'ラン・靴下・付け根の挟み込み',
+        cat: 'lower',
+        shortSide: 'right',
+        shortDelta: -24,
+        longDelta: +24,
+        activeEndSec: 5.9,
+        catchText: 'ももを上げるたびに付け根の前側が縮み詰まると、後ろのお尻〜もも裏が大きく引き伸ばされる',
+        red: '骨盤の前縁と太もも前の付着部が近づき、付け根（そけい部）まわりの多層筋膜が濃い赤へギュッと縮みます。',
+        gold: 'そけい部の奥から太もも前へ走る芯に、脚の曲げ伸ばしを詰まらせる金色の張力線が張りつめます。',
+        blue: '反対側のお尻の後ろから太もも裏の付着部は大きく離れ、青灰へ引き伸ばされ続けます。',
+        careTitle: '付け根の余白をつくる30秒ケア',
+        careSteps: [
+          '仰向けで両膝を立て、息を吐きながら膝を左右へ小さくパタパタと15秒ゆらして付け根の力みを抜きます。',
+          '片膝を立てた姿勢で骨盤をそっと前へ押し出し、後ろ脚の付け根の前側を15秒やさしく広げます。',
+        ],
+        pro: {
+          fasciaLine: '深前線（DFL）・浅前線（SFL）・外側線（LL）｜股関節前面の挟み込みと後方滑走不全',
+          keyMuscles: '縮む側：大腿筋膜張筋・大腿直筋・恥骨筋・深層外旋六筋／働きにくい側：大殿筋・腸腰筋深部',
+          askClient: 'ももを高く上げたときや靴下を履く動作で、股関節の前側が『コツッ』と詰まる感覚はありませんか？',
+          talkScript: '「付け根の前が詰まるのは、前の筋肉の硬さに加えて、お尻側が硬く太ももの骨が奥へ滑り込めないことが一因です。お尻と付け根の横を先にゆるめると、ももが軽く上がりやすくなりますよ。」',
+          careOrder: '①お尻の奥（深層外旋六筋）をゆるめ関節後方の余白を作る → ②大腿筋膜張筋・前もも・内もも上部をほどく → ③付け根を奥へ引き込むもも上げ動作を確認',
+        },
+      },
+      agura_hip: {
+        num: 15,
+        name: 'あぐら・床座り',
+        tags: '片ひざ浮き・内もも＆股関節',
+        cat: 'lower',
+        shortSide: 'right',
+        shortDelta: -22,
+        longDelta: +23,
+        activeEndSec: 4.9,
+        catchText: 'あぐらで片方のひざが浮くとき、付け根と内ももが縮んで引き上げ、反対側のわき腹〜外ももが引っ張られる',
+        red: 'ひざが浮く側のそけい部・内もも（内転筋）と付け根の付着部が近づき、股関節の奥が濃い赤へ縮み込みます。',
+        gold: '付け根の折り目から内ももへ向かう奥に、ひざを外へ開かせない金色の張力芯が集中します。',
+        blue: '反対側のわき腹から骨盤の外・太もも外側は傾きをかばって引き離され、青灰へ伸び続けます。',
+        careTitle: 'あぐら・股関節の30秒ゆるめケア',
+        careSteps: [
+          'ひざが浮く側のお尻の下に畳んだタオルを1枚敷き、骨盤をまっすぐ起こした状態で内ももを15秒やさしくゆらします。',
+          '足の裏どうしを軽く合わせ、息を吐きながらひざを無理なく小さくバウンドさせて付け根の力みを抜きます（15秒）。',
+        ],
+        pro: {
+          fasciaLine: '深前線（DFL）・外側線（LL）｜内もも〜骨盤底と股関節外旋の連動ライン',
+          keyMuscles: '縮む側：長内転筋・大内転筋・薄筋・大腿筋膜張筋／働きにくい側：深層外旋六筋・大殿筋・多裂筋',
+          askClient: '床であぐらをかいたとき、片方のひざだけ高く浮いたり、すぐ背中が丸くなって疲れてきませんか？',
+          talkScript: '「あぐらで片ひざが浮くのは、股関節の硬さだけでなく内ももと骨盤底の筋膜の左右差が関係します。無理にひざを押し下げず、内ももと足首周りからゆるめると骨盤ごと楽に開きやすくなります。」',
+          careOrder: '①足首内側と内転筋群・薄筋の突っ張りをゆるめる → ②大腿筋膜張筋と股関節前面の張りをほどく → ③座骨を立てた状態でひざの開きやすさを確認',
+        },
+      },
+      knee_in: {
+        num: 16,
+        name: '階段の上り・前もも＆腰',
+        tags: '腸腰筋とハムのバランス',
+        cat: 'lower',
+        shortSide: 'right',
+        shortDelta: -21,
+        longDelta: +24,
+        activeEndSec: 6.4,
+        catchText: '階段を上るとき前側優位で踏み込むと、付け根の奥（腸腰筋）と前ももが縮み、お尻〜もも裏（ハム）が引き伸ばされる',
+        red: '上段へ踏み込む脚の前側で、お腹から付け根の奥（腸腰筋）と前もも（大腿四頭筋）の付着部が近づき、前面の筋膜が濃い赤へ縮み込みます。',
+        gold: '股関節の付け根の奥（腸腰筋）から前ももの中央を通って膝前へ抜ける芯に、前側へ負担を集める金色の張力線が走ります。',
+        blue: '反対側のお尻・踏み込み脚のもも裏（ハムストリングス）から後ろ脚のふくらはぎまで背面全体が青灰へ引き伸ばされ続けます。',
+        careTitle: '階段を軽く上る30秒リセット',
+        careSteps: [
+          '片脚を後ろへ引いて立ち、息を吐きながら付け根の前（腸腰筋）と前ももを15秒やさしく広げます。',
+          '階段では上段に足の裏全体をしっかり乗せ、お尻ともも裏（ハム）で押し上げる意識で3段ゆっくり練習します。',
+        ],
+        pro: {
+          fasciaLine: '深前線（DFL）・浅前線（SFL）⇄ 浅背線（SBL）・外側線（LL）｜階段昇降の前後連動',
+          keyMuscles: '前面優位側：腸腰筋・大腿四頭筋・大腿筋膜張筋／後面弱化側：ハムストリングス・大殿筋・中殿筋',
+          askClient: '階段を上るときに前ももばかりパンパンに張ったり、ひざが内側へ入りやすいと感じませんか？',
+          talkScript: '「階段で前ももや腰ばかり疲れるのは、腸腰筋や前ももが頑張りすぎて、お尻ともも裏が休みやすいからです。前側の張りをほどいてお尻と裏側で押せるようにすると、一段が軽く上がりやすいですよ。」',
+          careOrder: '①腸腰筋・大腿四頭筋と外ももの過緊張をゆるめる → ②ハムストリングス・大殿筋・中殿筋の働きを呼び起こす → ③ひざとつま先を揃えた階段昇降を確認',
+        },
+      },
+      cramp: {
+        num: 17,
+        name: '足がつる',
+        tags: '足裏〜ふくらはぎ〜もも裏',
+        cat: 'lower',
+        shortSide: 'left',
+        shortDelta: -26,
+        longDelta: +28,
+        activeEndSec: 6.8,
+        catchText: '正常からかかとが引き上がると、足の裏からふくらはぎ・もも裏まで1本につながって引き縮む',
+        red: '足の裏・かかと・ふくらはぎ・膝裏・もも裏の付着部どうしが一気に近づき、裏側全体が多層に重なって濃い赤へ縮みます。',
+        gold: '足の裏からアキレス腱・ふくらはぎ・膝裏・もも裏まで、裏側を貫く1本の繊細な金色張力線が張りつめます。',
+        blue: '反対の前もも〜すね前〜足の甲は付着部が大きく離れ、青灰へピンと引き伸ばされ続けます。',
+        careTitle: '足裏〜もも裏の30秒セルフケア',
+        careSteps: [
+          '座ってかかとを遠くへ押し出し、足の裏・ふくらはぎ・もも裏のつながりを15秒やさしく広げます。',
+          '足指でグー・パーを5回くり返し、足裏からもも裏のめぐりを温めてから休みます。',
+        ],
+        pro: {
+          fasciaLine: '浅背線（SBL）・深前線（DFL）｜足底筋膜〜下腿三頭筋〜ハムストリングスの後方連鎖',
+          keyMuscles: '過緊張側：足底筋膜・下腿三頭筋（腓腹筋・ヒラメ筋）・ハムストリングス／低下側：前脛骨筋・足趾伸筋群',
+          askClient: '明け方の伸びや立ち仕事のあとに、ふくらはぎや土踏まずが急にキュッとこわばりませんか？',
+          talkScript: '「足がつりやすい方は、ふくらはぎだけでなく足裏からもも裏まで一本の帯のように張りがつながっています。足裏とすねの前後のつり合いを整えて滑りを良くすると、夜のこわばりも起きにくくなります。」',
+          careOrder: '①足底筋膜と足指の付け根をやさしくゆるめる → ②下腿三頭筋とハムストリングスの滑走を促す → ③足首を大きく反らす動きで前脛骨筋を目覚めさせる',
+        },
+      },
+      flat_foot: {
+        num: 18,
+        name: '足首のねじれ・すね疲れ',
+        tags: '過去の捻挫・立ち仕事',
+        cat: 'lower',
+        shortSide: 'left',
+        shortDelta: -22,
+        longDelta: +26,
+        activeEndSec: 5.4,
+        catchText: '足首がねじれてかかと側へ力が入ると、すね外〜ふくらはぎが縮み、足首前〜甲の筋膜が引き伸ばされる',
+        red: '足首が傾いて力むことで、すねの外側からふくらはぎの付着部が近づき、外・裏側の筋膜が濃い赤へ縮みます。',
+        gold: 'すねの外側からアキレス腱側へ抜ける奥に、足首を硬く固定し続ける金色の張力芯が通ります。',
+        blue: '反対側のすね前〜足首の前面〜足の甲の付着部は広がり、青灰へ引き伸ばされ続けます。',
+        careTitle: '足首と足裏をゆるめる30秒ケア',
+        careSteps: [
+          '椅子に座って足の指のあいだへ手の指を入れ、足首を大きくゆっくり左右5回ずつまわします。',
+          '足の裏を床へ平らにつけ、足指を丸めずに土踏まずだけをそっと持ち上げる動きを15秒行います。',
+        ],
+        pro: {
+          fasciaLine: 'ら旋線（SPL）・外側線（LL）・深前線（DFL）｜足裏の土台とすね・腓骨のねじれ連鎖',
+          keyMuscles: '過負担側：腓骨筋群・前脛骨筋・長趾伸筋／支え低下側：後脛骨筋・足底内在筋・ヒラメ筋',
+          askClient: '過去に足首をひねった側だけ靴底が偏って減ったり、夕方にすねの前や横が張りませんか？',
+          talkScript: '「昔の捻挫や立ち疲れで足首の小さな関節がねじれたままだと、すねの筋肉が毎歩支え続けて疲れやすくなります。足裏とすね外側のこわばりをほどくと、地面をまっすぐ踏みやすくなりますよ。」',
+          careOrder: '①足底と足指の動きをゆるめて土踏まずの土台を整える → ②腓骨筋群・前脛骨筋とすね外側の滑走を促す → ③かかとと母趾球・小趾球の3点支持を確認',
+        },
+      },
+    };
+
+    SCENARIO_ORDER.forEach((k) => {
+      SCENARIOS[k].videoUrl = `./videos/${k}.mp4?v=${ASSET_V}`;
+      SCENARIOS[k].posterUrl = `./videos/${k}_poster.webp?v=${ASSET_V}`;
+    });
+
+    /* Deep-link mapping compatible with Rooton HP (?habit=... or ?s=...) */
+    const HABIT_ALIAS = {
+      'phone-neck': 'desk',
+      'desk-round': 'rounded_shoulder',
+      'sleep-side-curl': 'neck_crick',
+      'hair-shampoo-bend': 'neck_crick',
+      'teeth-clench-night': 'jaw_breath',
+      'arms-fold': 'jaw_breath',
+      'sway-back': 'swayback',
+      'yoga-pilates-open': 'swayback',
+      'vacuum-dish-bend': 'forward_bend',
+      'sofa-slouch': 'sofa_slouch',
+      'drive-long': 'sofa_slouch',
+      'leg-cross-r': 'sitting',
+      'childcare-hip-l': 'side_carry',
+      'stand-hip-r': 'sciatica',
+      'running-strike': 'hip_pinch',
+      'floor-sit-cross': 'agura_hip',
+      'hiking-mountain-walk': 'knee_in',
+      'heels-commute-walk': 'cramp',
+    };
+
+    /* =========================================================================
+       3. PURE-JS OFFLINE ISO/IEC 18004 QR CODE ENCODER (Byte Mode, EC Level M, V1..V10)
+          Zero external CDN — 100% real scannable QR code on Canvas!
+       ========================================================================= */
+    const OfflineQR = (() => {
+      const VER_TABLE = [
+        null,
+        [16, 10, 1, 16, 0, 0],
+        [28, 16, 1, 28, 0, 0],
+        [44, 26, 1, 44, 0, 0],
+        [64, 18, 2, 32, 0, 0],
+        [86, 24, 2, 43, 0, 0],
+        [108, 16, 4, 27, 0, 0],
+        [124, 18, 4, 31, 0, 0],
+        [154, 22, 2, 38, 2, 39],
+        [182, 22, 3, 36, 2, 37],
+        [216, 26, 4, 43, 1, 44],
+      ];
+      const ALIGN_COORDS = [
+        [], [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34],
+        [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50],
+      ];
+
+      const EXP = new Uint8Array(512);
+      const LOG = new Uint8Array(256);
+      let v = 1;
+      for (let i = 0; i < 255; i++) {
+        EXP[i] = v;
+        LOG[v] = i;
+        v <<= 1;
+        if (v & 0x100) v ^= 0x11D;
+      }
+      for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+
+      function gfMul(a, b) {
+        return (a === 0 || b === 0) ? 0 : EXP[LOG[a] + LOG[b]];
+      }
+
+      function rsGenerator(degree) {
+        let poly = [1];
+        for (let i = 0; i < degree; i++) {
+          const next = new Array(poly.length + 1).fill(0);
+          const root = EXP[i];
+          for (let j = 0; j < poly.length; j++) {
+            next[j] ^= poly[j];
+            next[j + 1] ^= gfMul(poly[j], root);
+          }
+          poly = next;
+        }
+        return poly;
+      }
+
+      function rsRemainder(data, ecLen) {
+        const gen = rsGenerator(ecLen);
+        const rem = new Uint8Array(ecLen);
+        for (let i = 0; i < data.length; i++) {
+          const factor = data[i] ^ rem[0];
+          for (let j = 0; j < ecLen - 1; j++) rem[j] = rem[j + 1];
+          rem[ecLen - 1] = 0;
+          if (factor !== 0) {
+            for (let j = 0; j < ecLen; j++) {
+              rem[j] ^= gfMul(gen[j + 1], factor);
+            }
+          }
+        }
+        return rem;
+      }
+
+      function bchFormat(ecBits, mask) {
+        const data = (ecBits << 3) | mask;
+        let d = data << 10;
+        for (let i = 4; i >= 0; i--) {
+          if (d & (1 << (i + 10))) d ^= 0x537 << i;
+        }
+        return ((data << 10) | d) ^ 0x5412;
+      }
+
+      function bchVersion(ver) {
+        let d = ver << 12;
+        for (let i = 5; i >= 0; i--) {
+          if (d & (1 << (i + 12))) d ^= 0x1F25 << i;
+        }
+        return (ver << 12) | d;
+      }
+
+      function encodeUtf8Safe(str, maxBytes) {
+        const enc = (typeof TextEncoder !== 'undefined') ? new TextEncoder() : null;
+        const out = [];
+        for (const ch of Array.from(String(str || ''))) {
+          let chunk;
+          if (enc) {
+            chunk = Array.from(enc.encode(ch));
+          } else {
+            const cp = ch.codePointAt(0);
+            if (cp < 0x80) chunk = [cp];
+            else if (cp < 0x800) chunk = [0xC0 | (cp >> 6), 0x80 | (cp & 0x3F)];
+            else if (cp < 0x10000) chunk = [0xE0 | (cp >> 12), 0x80 | ((cp >> 6) & 0x3F), 0x80 | (cp & 0x3F)];
+            else chunk = [0xF0 | (cp >> 18), 0x80 | ((cp >> 12) & 0x3F), 0x80 | ((cp >> 6) & 0x3F), 0x80 | (cp & 0x3F)];
+          }
+          if (out.length + chunk.length > maxBytes) break;
+          for (let i = 0; i < chunk.length; i++) out.push(chunk[i]);
+        }
+        return out;
+      }
+
+      function maskBit(mask, r, c) {
+        switch (mask) {
+          case 0: return ((r + c) & 1) === 0;
+          case 1: return (r & 1) === 0;
+          case 2: return (c % 3) === 0;
+          case 3: return ((r + c) % 3) === 0;
+          case 4: return (((r >> 1) + Math.floor(c / 3)) & 1) === 0;
+          case 5: return ((r * c) % 2) + ((r * c) % 3) === 0;
+          case 6: return ((((r * c) % 2) + ((r * c) % 3)) & 1) === 0;
+          default: return ((((r + c) % 2) + ((r * c) % 3)) & 1) === 0;
+        }
+      }
+
+      function penaltyScore(mat, size) {
+        let score = 0;
+        for (let r = 0; r < size; r++) {
+          let run = 1;
+          for (let c = 1; c < size; c++) {
+            if (mat[r][c] === mat[r][c - 1]) {
+              run++;
+              if (run === 5) score += 3;
+              else if (run > 5) score += 1;
+            } else run = 1;
+          }
+        }
+        for (let c = 0; c < size; c++) {
+          let run = 1;
+          for (let r = 1; r < size; r++) {
+            if (mat[r][c] === mat[r - 1][c]) {
+              run++;
+              if (run === 5) score += 3;
+              else if (run > 5) score += 1;
+            } else run = 1;
+          }
+        }
+        for (let r = 0; r < size - 1; r++) {
+          for (let c = 0; c < size - 1; c++) {
+            const v0 = mat[r][c];
+            if (v0 === mat[r][c + 1] && v0 === mat[r + 1][c] && v0 === mat[r + 1][c + 1]) score += 3;
+          }
+        }
+        return score;
+      }
+
+      function generate(text) {
+        const bytes = encodeUtf8Safe(String(text || 'https://rootonchiro.com/'), 213);
+        let ver = 1;
+        while (ver <= 10) {
+          const countBits = ver <= 9 ? 8 : 16;
+          const capBytes = VER_TABLE[ver][0] - Math.ceil((4 + countBits) / 8);
+          if (bytes.length <= capBytes) break;
+          ver++;
+        }
+        if (ver > 10) ver = 10;
+
+        const [totalDataCw, ecLen, g1B, g1Cw, g2B, g2Cw] = VER_TABLE[ver];
+        const bits = [];
+        const pushBits = (val, n) => {
+          for (let i = n - 1; i >= 0; i--) bits.push((val >> i) & 1);
+        };
+        pushBits(0b0100, 4);
+        pushBits(bytes.length, ver <= 9 ? 8 : 16);
+        bytes.forEach((b) => pushBits(b, 8));
+        const maxBits = totalDataCw * 8;
+        pushBits(0, Math.min(4, maxBits - bits.length));
+        while (bits.length % 8 !== 0) bits.push(0);
+
+        const dataCw = [];
+        for (let i = 0; i < bits.length; i += 8) {
+          let byte = 0;
+          for (let b = 0; b < 8; b++) byte = (byte << 1) | bits[i + b];
+          dataCw.push(byte);
+        }
+        const pads = [0xEC, 0x11];
+        for (let p = 0; dataCw.length < totalDataCw; p++) dataCw.push(pads[p & 1]);
+
+        const blocks = [];
+        const ecs = [];
+        let idx = 0;
+        for (let i = 0; i < g1B; i++) {
+          const blk = dataCw.slice(idx, idx + g1Cw);
+          idx += g1Cw;
+          blocks.push(blk);
+          ecs.push(rsRemainder(blk, ecLen));
+        }
+        for (let i = 0; i < g2B; i++) {
+          const blk = dataCw.slice(idx, idx + g2Cw);
+          idx += g2Cw;
+          blocks.push(blk);
+          ecs.push(rsRemainder(blk, ecLen));
+        }
+
+        const codewords = [];
+        const maxBlkLen = Math.max(g1Cw, g2Cw);
+        for (let i = 0; i < maxBlkLen; i++) {
+          for (let b = 0; b < blocks.length; b++) {
+            if (i < blocks[b].length) codewords.push(blocks[b][i]);
+          }
+        }
+        for (let i = 0; i < ecLen; i++) {
+          for (let b = 0; b < ecs.length; b++) codewords.push(ecs[b][i]);
+        }
+
+        const size = 17 + 4 * ver;
+        const isFunc = Array.from({ length: size }, () => new Uint8Array(size));
+        const base = Array.from({ length: size }, () => new Uint8Array(size));
+
+        const setFunc = (r, c, dark) => {
+          if (r < 0 || r >= size || c < 0 || c >= size) return;
+          base[r][c] = dark ? 1 : 0;
+          isFunc[r][c] = 1;
+        };
+
+        const placeFinder = (tr, tc) => {
+          for (let dr = -1; dr <= 7; dr++) {
+            for (let dc = -1; dc <= 7; dc++) {
+              const r = tr + dr;
+              const c = tc + dc;
+              if (r < 0 || r >= size || c < 0 || c >= size) continue;
+              const inSquare = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+              const dark = inSquare && (
+                dr === 0 || dr === 6 || dc === 0 || dc === 6 ||
+                (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4)
+              );
+              setFunc(r, c, dark);
+            }
+          }
+        };
+        placeFinder(0, 0);
+        placeFinder(0, size - 7);
+        placeFinder(size - 7, 0);
+
+        for (let i = 8; i < size - 8; i++) {
+          setFunc(6, i, (i & 1) === 0);
+          setFunc(i, 6, (i & 1) === 0);
+        }
+
+        const coords = ALIGN_COORDS[ver];
+        for (let i = 0; i < coords.length; i++) {
+          for (let j = 0; j < coords.length; j++) {
+            if (
+              (i === 0 && j === 0) ||
+              (i === 0 && j === coords.length - 1) ||
+              (i === coords.length - 1 && j === 0)
+            ) continue;
+            const cr = coords[i], cc = coords[j];
+            for (let dr = -2; dr <= 2; dr++) {
+              for (let dc = -2; dc <= 2; dc++) {
+                const dist = Math.max(Math.abs(dr), Math.abs(dc));
+                setFunc(cr + dr, cc + dc, dist !== 1);
+              }
+            }
+          }
+        }
+
+        for (let i = 0; i <= 8; i++) {
+          if (!isFunc[8][i]) setFunc(8, i, false);
+          if (!isFunc[i][8]) setFunc(i, 8, false);
+        }
+        for (let i = size - 8; i < size; i++) {
+          if (!isFunc[8][i]) setFunc(8, i, false);
+          if (!isFunc[i][8]) setFunc(i, 8, false);
+        }
+        setFunc(size - 8, 8, true);
+
+        if (ver >= 7) {
+          const vbits = bchVersion(ver);
+          for (let i = 0; i < 18; i++) {
+            const dark = ((vbits >> i) & 1) === 1;
+            const r = Math.floor(i / 3);
+            const c = size - 11 + (i % 3);
+            setFunc(r, c, dark);
+            setFunc(c, r, dark);
+          }
+        }
+
+        const bitStream = [];
+        codewords.forEach((cw) => {
+          for (let b = 7; b >= 0; b--) bitStream.push((cw >> b) & 1);
+        });
+        let bitIdx = 0;
+        let upward = true;
+        for (let right = size - 1; right >= 1; right -= 2) {
+          if (right === 6) right = 5;
+          for (let step = 0; step < size; step++) {
+            const r = upward ? (size - 1 - step) : step;
+            for (let dx = 0; dx < 2; dx++) {
+              const c = right - dx;
+              if (!isFunc[r][c]) {
+                base[r][c] = bitIdx < bitStream.length ? bitStream[bitIdx++] : 0;
+              }
+            }
+          }
+          upward = !upward;
+        }
+
+        const writeFormat = (mat, mask) => {
+          const fmt = bchFormat(0b00, mask);
+          const bit = (i) => (fmt >> i) & 1;
+          for (let i = 0; i <= 5; i++) mat[8][i] = bit(14 - i);
+          mat[8][7] = bit(8);
+          mat[8][8] = bit(7);
+          mat[7][8] = bit(6);
+          for (let i = 9; i <= 14; i++) mat[14 - i][8] = bit(14 - i);
+          for (let i = 0; i <= 6; i++) mat[size - 1 - i][8] = bit(14 - i);
+          for (let i = 0; i <= 7; i++) mat[8][size - 8 + i] = bit(7 - i);
+        };
+
+        let bestMat = null;
+        let bestScore = Infinity;
+        for (let mask = 0; mask < 8; mask++) {
+          const mat = base.map((row) => Uint8Array.from(row));
+          for (let r = 0; r < size; r++) {
+            for (let c = 0; c < size; c++) {
+              if (!isFunc[r][c] && maskBit(mask, r, c)) mat[r][c] ^= 1;
+            }
+          }
+          writeFormat(mat, mask);
+          const sc = penaltyScore(mat, size);
+          if (sc < bestScore) {
+            bestScore = sc;
+            bestMat = mat;
+          }
+        }
+        return { size, modules: bestMat };
+      }
+
+      return { generate };
+    })();
+
+    /* =========================================================================
+       4. APP STATE & ACCESS CONTROL (free / pro — ALL 18 MOTIONS PLAYABLE!)
+       ========================================================================= */
+    const video = document.getElementById('cinema-video');
+    const stageRow = document.getElementById('stage-row');
+    const stageNameEl = document.getElementById('stage-name');
+    const stagePctEl = document.getElementById('stage-pct');
+    const stageFallback = document.getElementById('stage-fallback');
+    const fallbackTitle = document.getElementById('fallback-title');
+    const scrubSlider = document.getElementById('scrub-slider');
+    const btnPlay = document.getElementById('btn-play');
+    const jumpBtns = Array.from(document.querySelectorAll('[data-jump]'));
+    const valShort = document.getElementById('val-short');
+    const valLong = document.getElementById('val-long');
+    const barShort = document.getElementById('bar-short');
+    const barLong = document.getElementById('bar-long');
+    const insCatch = document.getElementById('ins-catch');
+    const insRed = document.getElementById('ins-red');
+    const insGold = document.getElementById('ins-gold');
+    const insBlue = document.getElementById('ins-blue');
+    const careTitle = document.getElementById('care-title');
+    const careSteps = document.getElementById('care-steps');
+    const careDetails = document.getElementById('care-details');
+    const careToggleLbl = document.getElementById('care-toggle-lbl');
+    const proClinicalDetails = document.getElementById('pro-clinical-details');
+    const proClinicalToggleLbl = document.getElementById('pro-clinical-toggle-lbl');
+    const proClinicalBody = document.getElementById('pro-clinical-body');
+    const scenarioGrid = document.getElementById('scenario-grid');
+    const proToolsEl = document.getElementById('pro-tools');
+    const tierChipEl = document.getElementById('tier-chip');
+    const unlockCountEl = document.getElementById('unlock-count');
+    const previewBarEl = document.getElementById('preview-bar');
+
+    let currentTier = APP_CONFIG.enablePreviewSwitcher ? 'pro' : 'free';
+    let currentCat = 'all';
+    let currentKey = 'desk';
+    let currentPct = 0;
+    let isPlaying = true;
+    let isScrubbing = false;
+    let hasLoadedVideo = false;
+    let holdTimer = null;
+    let pendingStripePlan = 'proEarly';
+
+    const MAX_BLOB_CACHE = 6;
+    const blobCache = {};
+    const blobPromises = {};
+    const blobLruOrder = [];
+    const missingVideos = {};
+
+    function formatDateYmd(d = new Date()) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}/${m}/${day}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function loadSavedTier() {
+      if (APP_CONFIG.enablePreviewSwitcher) {
+        const params = new URLSearchParams(window.location.search);
+        const preview = (params.get('preview') || '').toLowerCase();
+        if (preview === 'free' || preview === 'pro') {
+          try { localStorage.setItem(STORAGE_KEYS.tier, preview); } catch (_) {}
+          return preview;
+        }
+        try {
+          const saved = localStorage.getItem(STORAGE_KEYS.tier);
+          if (saved === 'free' || saved === 'pro') return saved;
+        } catch (_) {}
+        return 'pro';
+      }
+      try {
+        const saved = localStorage.getItem(STORAGE_KEYS.tier);
+        const savedKey = localStorage.getItem(STORAGE_KEYS.licenseKey);
+        if (!savedKey) return 'free';
+        if (saved === 'pro') return 'pro';
+      } catch (_) {}
+      return 'free';
+    }
+
+    function renderProClinicalBox(key) {
+      const sc = SCENARIOS[key];
+      if (!sc || !proClinicalBody) return;
+      if (currentTier === 'pro' && sc.pro) {
+        proClinicalBody.innerHTML = `
+          <div class="pro-field">
+            <span class="pro-field-lbl">筋膜ライン</span>
+            <div class="pro-field-val">${escapeHtml(sc.pro.fasciaLine)}</div>
+          </div>
+          <div class="pro-field">
+            <span class="pro-field-lbl">主要筋バランス</span>
+            <div class="pro-field-val">${escapeHtml(sc.pro.keyMuscles)}</div>
+          </div>
+          <div class="pro-field">
+            <span class="pro-field-lbl">問診で聞く一言</span>
+            <div class="pro-field-val">${escapeHtml(sc.pro.askClient)}</div>
+          </div>
+          <div class="pro-talk-quote">
+            <span class="pro-field-lbl">30秒説明トーク例</span>
+            <div class="pro-field-val">${escapeHtml(sc.pro.talkScript)}</div>
+          </div>
+          <div class="pro-field">
+            <span class="pro-field-lbl">ケアの優先順</span>
+            <div class="pro-field-val">${escapeHtml(sc.pro.careOrder)}</div>
+          </div>
+        `;
+      } else {
+        proClinicalBody.innerHTML = `
+          <div class="pro-lock-box">
+            <p>🔒 <strong>PRO指導版限定レイヤー</strong><br />全18動作の「筋膜ライン」「主要筋バランス」「問診で聞く一言」「30秒説明トーク例」「ケアの優先順」を現場でワンタップ確認できます。</p>
+            <button type="button" class="cta-btn is-gold" id="btn-clinical-go-buy">PRO指導版のご案内を見る →</button>
+          </div>
+        `;
+        const goBtn = document.getElementById('btn-clinical-go-buy');
+        if (goBtn) {
+          goBtn.addEventListener('click', () => setViewTab('buy'));
+        }
+      }
+    }
+
+    function setTier(tier, save = true) {
+      const normalized = tier === 'pro' ? 'pro' : 'free';
+      currentTier = normalized;
+      if (save) {
+        try { localStorage.setItem(STORAGE_KEYS.tier, normalized); } catch (_) {}
+      }
+
+      const isPro = normalized === 'pro';
+      tierChipEl.className = isPro ? 'tier-chip is-pro' : 'tier-chip';
+      tierChipEl.textContent = isPro ? 'PRO' : '無料';
+
+      document.querySelectorAll('[data-preview-tier]').forEach((b) => {
+        b.classList.toggle('is-active', b.dataset.previewTier === normalized);
+      });
+
+      proToolsEl.classList.toggle('is-locked-mode', !isPro);
+      document.getElementById('buy-pro-launch').style.display = isPro ? 'grid' : 'none';
+
+      const bannerTitle = document.getElementById('banner-title');
+      const bannerSub = document.getElementById('banner-sub');
+      const curLabel = document.getElementById('current-plan-label');
+      const curDetail = document.getElementById('current-plan-detail');
+
+      if (isPro) {
+        unlockCountEl.textContent = 'PRO指導版｜全18動作＋5大武器有効';
+        bannerTitle.textContent = 'PRO指導版 有効中｜ライセンス管理・法人案内';
+        bannerSub.textContent = '全18動作＋手描き矢印保存・2画面比較・最大3動作QR取扱説明書・臨床トーク有効';
+        curLabel.textContent = '現在：PRO指導版（全18動作＋5大PRO武器有効）';
+        curDetail.textContent = '手描き矢印＆PNG保存・2画面比較・最大3動作まとめQR取扱説明書・臨床プロ解説がすべて利用可能です。';
+      } else {
+        unlockCountEl.textContent = '全18動作・視聴可能（PRO機能ロック中）';
+        bannerTitle.textContent = '施術家・指導者向け PRO指導版（5大現場武器）を見る';
+        bannerSub.textContent = '手描き矢印＆PNG保存・2画面比較・最大3動作QR取扱説明書・臨床トーク・商用利用許諾';
+        curLabel.textContent = '現在：無料体験モード（全18動作視聴可／PRO武器ロック）';
+        curDetail.textContent = '全18動作の基本視聴は自由に行えます。PROライセンス入力で5つの現場武器と商用利用が開きます。';
+      }
+
+      renderScenarioGrid();
+      renderProClinicalBox(currentKey);
+    }
+
+    function renderScenarioGrid() {
+      const keys = SCENARIO_ORDER.filter((k) => currentCat === 'all' || SCENARIOS[k].cat === currentCat);
+      scenarioGrid.innerHTML = keys.map((k) => {
+        const sc = SCENARIOS[k];
+        const active = k === currentKey;
+        return `
+          <button type="button" class="sc-btn${active ? ' is-active' : ''}" data-sc="${k}">
+            <span class="sc-title">${sc.num}. ${sc.name}</span>
+            <span class="sc-tags">${sc.tags}</span>
+          </button>
+        `;
+      }).join('');
+
+      scenarioGrid.querySelectorAll('.sc-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectScenario(btn.dataset.sc, true);
+        });
+      });
+    }
+
+    /* =========================================================================
+       5. VIDEO PLAYBACK & VERTICAL EDGE BAR TELEMETRY (v5 Logic + Blob LRU)
+       ========================================================================= */
+    function touchBlobLru(key) {
+      const idx = blobLruOrder.indexOf(key);
+      if (idx !== -1) blobLruOrder.splice(idx, 1);
+      blobLruOrder.push(key);
+      while (blobLruOrder.length > MAX_BLOB_CACHE) {
+        const evictIdx = blobLruOrder.findIndex((k) => k !== currentKey);
+        if (evictIdx === -1) break;
+        const oldKey = blobLruOrder.splice(evictIdx, 1)[0];
+        if (blobCache[oldKey]) {
+          try { URL.revokeObjectURL(blobCache[oldKey]); } catch (_) {}
+          delete blobCache[oldKey];
+        }
+        delete blobPromises[oldKey];
+      }
+    }
+
+    async function getVideoBlobUrl(key) {
+      if (blobCache[key]) {
+        touchBlobLru(key);
+        return blobCache[key];
+      }
+      if (missingVideos[key]) throw new Error('missing_video');
+      if (!blobPromises[key]) {
+        blobPromises[key] = fetch(SCENARIOS[key].videoUrl)
+          .then((r) => {
+            if (!r.ok) {
+              missingVideos[key] = true;
+              throw new Error(`HTTP ${r.status}`);
+            }
+            return r.blob();
+          })
+          .then((b) => {
+            const u = URL.createObjectURL(b);
+            blobCache[key] = u;
+            touchBlobLru(key);
+            return u;
+          })
+          .catch((err) => {
+            delete blobPromises[key];
+            throw err;
+          });
+      }
+      return blobPromises[key];
+    }
+
+    function formatPctStatus(pct) {
+      const p = Math.max(0, Math.min(100, Math.round(pct)));
+      return p <= 3 ? '正常 0%' : (p >= 97 ? '異常 100%' : `変化 ${p}%`);
+    }
+
+    function updateTelemetry(pct) {
+      const clamped = Math.max(0, Math.min(100, Math.round(pct)));
+      currentPct = clamped;
+      const t = clamped / 100;
+      const sc = SCENARIOS[currentKey];
+      if (!isScrubbing) scrubSlider.value = String(clamped);
+
+      stagePctEl.textContent = formatPctStatus(clamped);
+      jumpBtns.forEach((b) => {
+        const jv = Number(b.dataset.jump);
+        b.classList.toggle('is-active', (jv === 0 && clamped <= 15) || (jv === 100 && clamped >= 85));
+      });
+
+      const shortPct = Math.round(100 + sc.shortDelta * t);
+      const longPct = Math.round(100 + sc.longDelta * t);
+      valShort.textContent = `${shortPct}%`;
+      valLong.textContent = `${longPct}%`;
+      barShort.style.height = `${Math.round(68 - 34 * t)}%`;
+      barLong.style.height = `${Math.round(56 + 36 * t)}%`;
+    }
+
+    let isReversing = false;
+    let lastReverseTs = 0;
+
+    function clearHold() {
+      isReversing = false;
+      lastReverseTs = 0;
+      if (holdTimer) {
+        clearTimeout(holdTimer);
+        holdTimer = null;
+      }
+    }
+
+    function setPlayingUI(playing) {
+      isPlaying = playing;
+      btnPlay.textContent = isPlaying ? '❚❚ 停止' : '▶ 再生';
+      btnPlay.classList.toggle('is-on', isPlaying);
+    }
+
+    function startPlaybackLoop() {
+      clearHold();
+      setPlayingUI(true);
+      if (!hasLoadedVideo) return;
+      const sc = SCENARIOS[currentKey];
+      const dur = Math.min(video.duration || 8.0, sc.activeEndSec);
+      if (video.currentTime >= dur - 0.08) {
+        isReversing = true;
+        lastReverseTs = performance.now();
+        video.pause();
+        return;
+      }
+      video.playbackRate = 1.0;
+      const p = video.play();
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+    }
+
+    function pausePlayback() {
+      clearHold();
+      setPlayingUI(false);
+      video.pause();
+    }
+
+    function seekToPct(pct) {
+      isReversing = false;
+      const sc = SCENARIOS[currentKey];
+      const clamped = Math.max(0, Math.min(100, pct));
+      if (hasLoadedVideo && video.readyState >= 1) {
+        const dur = Math.min(video.duration || 8.0, sc.activeEndSec);
+        video.currentTime = (clamped / 100) * dur;
+      }
+      updateTelemetry(clamped);
+    }
+
+    function updateCopy(key) {
+      const sc = SCENARIOS[key];
+      stageNameEl.textContent = sc.name;
+      fallbackTitle.textContent = `${sc.num}. ${sc.name}`;
+      stageRow.classList.toggle('is-short-right', sc.shortSide === 'right');
+      insCatch.textContent = sc.catchText;
+      insRed.textContent = sc.red;
+      insGold.textContent = sc.gold;
+      insBlue.textContent = sc.blue;
+      careTitle.textContent = sc.careTitle;
+      careSteps.innerHTML = sc.careSteps.map((s) => `<li>${escapeHtml(s)}</li>`).join('');
+      careDetails.open = false;
+      if (careToggleLbl) careToggleLbl.textContent = '開く';
+      renderProClinicalBox(key);
+      scenarioGrid.querySelectorAll('.sc-btn').forEach((b) => {
+        b.classList.toggle('is-active', b.dataset.sc === key);
+      });
+    }
+
+    careDetails.addEventListener('toggle', () => {
+      if (careToggleLbl) careToggleLbl.textContent = careDetails.open ? '閉じる' : '開く';
+    });
+    proClinicalDetails.addEventListener('toggle', () => {
+      if (proClinicalToggleLbl) proClinicalToggleLbl.textContent = proClinicalDetails.open ? '閉じる' : '開く';
+    });
+
+    function showStageFallback(show) {
+      video.classList.toggle('is-hidden', show);
+      stageFallback.classList.toggle('is-visible', show);
+    }
+
+    async function selectScenario(key, autoPlay = true) {
+      if (!SCENARIOS[key]) return;
+      clearHold();
+      currentKey = key;
+      const sc = SCENARIOS[key];
+      updateCopy(key);
+      updateTelemetry(0);
+
+      video.classList.add('is-swapping');
+      video.pause();
+      video.poster = sc.posterUrl;
+      hasLoadedVideo = false;
+
+      let blobUrl = null;
+      try {
+        blobUrl = await getVideoBlobUrl(key);
+      } catch (_) {
+        blobUrl = null;
+      }
+      if (currentKey !== key) return;
+
+      if (!blobUrl) {
+        video.classList.remove('is-swapping');
+        showStageFallback(true);
+        setPlayingUI(false);
+        return;
+      }
+
+      showStageFallback(false);
+      const loadedOk = await new Promise((resolve) => {
+        let settled = false;
+        const finish = (ok) => {
+          if (settled) return;
+          settled = true;
+          video.removeEventListener('loadeddata', onReady);
+          video.removeEventListener('error', onErr);
+          resolve(ok);
+        };
+        const onReady = () => finish(true);
+        const onErr = () => finish(false);
+        video.addEventListener('loadeddata', onReady);
+        video.addEventListener('error', onErr);
+        video.src = blobUrl;
+        video.load();
+      });
+      if (currentKey !== key) return;
+
+      if (!loadedOk) {
+        video.classList.remove('is-swapping');
+        showStageFallback(true);
+        setPlayingUI(false);
+        return;
+      }
+
+      hasLoadedVideo = true;
+      video.currentTime = 0;
+      video.playbackRate = 1.0;
+      video.classList.remove('is-swapping');
+      updateTelemetry(0);
+
+      if (autoPlay) {
+        setPlayingUI(true);
+        holdTimer = setTimeout(() => {
+          if (isPlaying && currentKey === key && hasLoadedVideo) {
+            const p = video.play();
+            if (p && typeof p.catch === 'function') p.catch(() => {});
+          }
+        }, 650);
+      } else {
+        setPlayingUI(false);
+      }
+    }
+
+    function triggerSeamlessReverse() {
+      if (!isPlaying || !hasLoadedVideo || isReversing) return;
+      clearHold();
+      video.pause();
+      updateTelemetry(100);
+      holdTimer = setTimeout(() => {
+        if (!isPlaying || !hasLoadedVideo) return;
+        isReversing = true;
+        lastReverseTs = performance.now();
+      }, 650);
+    }
+
+    function tick(nowTs) {
+      if (hasLoadedVideo && isPlaying && !isScrubbing && video.readyState >= 2) {
+        const sc = SCENARIOS[currentKey];
+        const dur = Math.min(video.duration || 8.0, sc.activeEndSec);
+        if (isReversing) {
+          const dt = Math.min(0.08, Math.max(0, ((nowTs || performance.now()) - lastReverseTs) / 1000));
+          lastReverseTs = nowTs || performance.now();
+          const nextT = Math.max(0, video.currentTime - dt * 1.25);
+          video.currentTime = nextT;
+          updateTelemetry((nextT / Math.max(dur, 0.1)) * 100);
+          if (nextT <= 0.02) {
+            isReversing = false;
+            video.currentTime = 0;
+            updateTelemetry(0);
+            holdTimer = setTimeout(() => {
+              if (!isPlaying || !hasLoadedVideo) return;
+              video.playbackRate = 1.0;
+              const p = video.play();
+              if (p && typeof p.catch === 'function') p.catch(() => {});
+            }, 520);
+          }
+        } else if (!video.paused) {
+          if (video.currentTime >= dur - 0.04) {
+            video.currentTime = dur;
+            triggerSeamlessReverse();
+          } else {
+            const pct = Math.min(100, (video.currentTime / Math.max(dur, 0.1)) * 100);
+            updateTelemetry(pct);
+          }
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+
+    video.addEventListener('ended', triggerSeamlessReverse);
+
+    /* =========================================================================
+       6. LICENSE KEY ACTIVATION (Strict Server HMAC API + Revocation Sync)
+       ========================================================================= */
+    function normalizeKeyInput(raw) {
+      return String(raw || '')
+        .trim()
+        .replace(/[Ａ-Ｚａ-ｚ０-９]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0))
+        .replace(/[ー―‐−–—\s]+/g, '-')
+        .replace(/-+/g, '-')
+        .replace(/^-+|-+$/g, '')
+        .toUpperCase();
+    }
+
+    function verifyKeyOfflineFormat(normalized) {
+      const m = normalized.match(/^RBH-(PRO)-([A-Z0-9]{4,8})(?:-([A-Z0-9]{4,8}))?$/);
+      if (!m) return { valid: false, tier: null };
+      return { valid: true, tier: 'pro' };
+    }
+
+    async function activateLicenseKey(rawKey) {
+      const msgEl = document.getElementById('license-msg');
+      const key = normalizeKeyInput(rawKey);
+      if (!key) {
+        msgEl.className = 'form-msg is-err';
+        msgEl.textContent = 'ライセンスキーを入力してください。';
+        return false;
+      }
+
+      if (APP_CONFIG.verifyApiUrl) {
+        msgEl.className = 'form-msg';
+        msgEl.textContent = 'ライセンスを確認しています…';
+        try {
+          const res = await fetch(APP_CONFIG.verifyApiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({ key }),
+          });
+          const data = await res.json();
+          if (data && data.valid && data.tier === 'pro') {
+            try { localStorage.setItem(STORAGE_KEYS.licenseKey, data.key || key); } catch (_) {}
+            setTier('pro', true);
+            msgEl.className = 'form-msg is-ok';
+            msgEl.textContent = `✓ ${data.planLabel || 'PRO指導版'}を解放しました！`;
+            return true;
+          }
+          msgEl.className = 'form-msg is-err';
+          msgEl.textContent = (data && data.msg) || 'ライセンスキーを確認できませんでした。入力内容をご確認ください。';
+          return false;
+        } catch (_) {
+          msgEl.className = 'form-msg is-err';
+          msgEl.textContent = '認証サーバーへ接続できませんでした。通信環境を確認して再度お試しください。';
+          return false;
+        }
+      }
+
+      if (!APP_CONFIG.enablePreviewSwitcher) {
+        msgEl.className = 'form-msg is-err';
+        msgEl.textContent = '現在ライセンス認証サーバーの接続設定を準備中です。しばらくしてからお試しいただくか、お問い合わせ窓口よりご連絡ください。';
+        return false;
+      }
+
+      const off = verifyKeyOfflineFormat(key);
+      if (!off.valid) {
+        msgEl.className = 'form-msg is-err';
+        msgEl.textContent = 'キー形式が正しくありません（例：RBH-PRO-XXXX-XXXX）。';
+        return false;
+      }
+      try { localStorage.setItem(STORAGE_KEYS.licenseKey, key); } catch (_) {}
+      setTier('pro', true);
+      msgEl.className = 'form-msg is-ok';
+      msgEl.textContent = '✓ PRO指導版をテスト解放しました！';
+      return true;
+    }
+
+    async function reverifySavedLicenseInBackground() {
+      if (!APP_CONFIG.verifyApiUrl) return;
+      let savedKey = '';
+      try { savedKey = localStorage.getItem(STORAGE_KEYS.licenseKey) || ''; } catch (_) {}
+      if (!savedKey) return;
+      try {
+        const res = await fetch(APP_CONFIG.verifyApiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({ key: savedKey }),
+        });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && data.valid === false) {
+          try { localStorage.removeItem(STORAGE_KEYS.licenseKey); } catch (_) {}
+          setTier('free', true);
+        } else if (data && data.valid === true && data.tier === 'pro') {
+          if (currentTier !== 'pro') setTier('pro', true);
+        }
+      } catch (_) {}
+    }
+
+    /* =========================================================================
+       7. SHARED CANVAS HELPERS (Rounded Rect, Wrapping, Stroke Renderer)
+       ========================================================================= */
+    function wrapJapaneseLines(ctx, text, maxWidth, maxLines) {
+      const chars = Array.from(String(text || ''));
+      const lines = [];
+      let line = '';
+      let truncated = false;
+      for (let i = 0; i < chars.length; i++) {
+        const ch = chars[i];
+        if (ch === '\n') {
+          lines.push(line);
+          line = '';
+          if (lines.length >= maxLines) {
+            if (i < chars.length - 1) truncated = true;
+            break;
+          }
+          continue;
+        }
+        const test = line + ch;
+        const isKinsoku = /^[。、）」】・！？,.)$]/.test(ch);
+        if (ctx.measureText(test).width > maxWidth && line.length > 0) {
+          if (isKinsoku && line.length > 2) {
+            lines.push(line.slice(0, -1));
+            line = line.slice(-1) + ch;
+          } else {
+            lines.push(line);
+            line = ch;
+          }
+          if (lines.length >= maxLines) {
+            truncated = true;
+            break;
+          }
+        } else {
+          line = test;
+        }
+      }
+      if (line && lines.length < maxLines) lines.push(line);
+      if (truncated && lines.length > 0) {
+        let last = lines[lines.length - 1];
+        while (last.length > 1 && ctx.measureText(last + '…').width > maxWidth) {
+          last = last.slice(0, -1);
+        }
+        lines[lines.length - 1] = last + '…';
+      }
+      return lines;
+    }
+
+    function roundRectPath(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    function renderStrokeToCtx(ctx, stroke, box, widthScale = 1) {
+      if (!stroke || !stroke.pts || stroke.pts.length === 0) return;
+      const toX = (nx) => box.x + nx * box.w;
+      const toY = (ny) => box.y + ny * box.h;
+      const lw = Math.max(1.5, stroke.width * widthScale);
+
+      ctx.save();
+      ctx.strokeStyle = stroke.color;
+      ctx.fillStyle = stroke.color;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = lw;
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.5)';
+      ctx.shadowBlur = Math.max(3, 4 * widthScale);
+
+      const pts = stroke.pts;
+      if (stroke.tool === 'arrow') {
+        const p0 = pts[0];
+        const p1 = pts[pts.length - 1];
+        const x0 = toX(p0.x), y0 = toY(p0.y);
+        const x1 = toX(p1.x), y1 = toY(p1.y);
+        const dx = x1 - x0;
+        const dy = y1 - y0;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 4 * widthScale) {
+          ctx.beginPath();
+          ctx.arc(x0, y0, lw * 0.55, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          const angle = Math.atan2(dy, dx);
+          const headLen = Math.min(dist * 0.5, Math.max(15 * widthScale, lw * 3.8));
+          const spread = Math.PI / 6.5;
+          const shaftEndX = x1 - Math.cos(angle) * (headLen * 0.72);
+          const shaftEndY = y1 - Math.sin(angle) * (headLen * 0.72);
+          ctx.beginPath();
+          ctx.moveTo(x0, y0);
+          ctx.lineTo(shaftEndX, shaftEndY);
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.moveTo(x1, y1);
+          ctx.lineTo(x1 - headLen * Math.cos(angle - spread), y1 - headLen * Math.sin(angle - spread));
+          ctx.lineTo(x1 - headLen * Math.cos(angle + spread), y1 - headLen * Math.sin(angle + spread));
+          ctx.closePath();
+          ctx.fill();
+        }
+      } else if (stroke.tool === 'circle') {
+        const p0 = pts[0];
+        const p1 = pts[pts.length - 1];
+        const x0 = toX(p0.x), y0 = toY(p0.y);
+        const x1 = toX(p1.x), y1 = toY(p1.y);
+        const cx = (x0 + x1) * 0.5;
+        const cy = (y0 + y1) * 0.5;
+        const rx = Math.max(Math.abs(x1 - x0) * 0.5, lw * 1.5);
+        const ry = Math.max(Math.abs(y1 - y0) * 0.5, lw * 1.5);
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      } else {
+        if (pts.length === 1) {
+          ctx.beginPath();
+          ctx.arc(toX(pts[0].x), toY(pts[0].y), lw * 0.5, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.beginPath();
+          ctx.moveTo(toX(pts[0].x), toY(pts[0].y));
+          for (let i = 1; i < pts.length - 1; i++) {
+            const x1 = toX(pts[i].x);
+            const y1 = toY(pts[i].y);
+            const mx = (x1 + toX(pts[i + 1].x)) * 0.5;
+            const my = (y1 + toY(pts[i + 1].y)) * 0.5;
+            ctx.quadraticCurveTo(x1, y1, mx, my);
+          }
+          const last = pts[pts.length - 1];
+          ctx.lineTo(toX(last.x), toY(last.y));
+          ctx.stroke();
+        }
+      }
+      ctx.restore();
+    }
+
+    /* =========================================================================
+       8. PRO WEAPON 1: FULLSCREEN DRAW STUDIO (Pen / Arrow / Circle + Snapshot PNG)
+       ========================================================================= */
+    const drawOverlay = document.getElementById('draw-overlay');
+    const drawVideo = document.getElementById('draw-video');
+    const drawCanvas = document.getElementById('draw-canvas');
+    const drawStage = document.getElementById('draw-stage');
+    const drawSlider = document.getElementById('draw-slider');
+    const drawPctEl = document.getElementById('draw-pct');
+    const btnDrawPlay = document.getElementById('btn-draw-play');
+    const drawFallback = document.getElementById('draw-fallback');
+    const drawToastEl = document.getElementById('draw-toast');
+    const drawCtx = drawCanvas.getContext('2d');
+
+    let drawOpen = false;
+    let drawTool = 'pen'; // 'pen' | 'arrow' | 'circle'
+    let drawPenColor = '#E03A42';
+    const DRAW_SIZES = [
+      { label: '太さ：細', width: 3.5 },
+      { label: '太さ：中', width: 6.5 },
+      { label: '太さ：太', width: 11 },
+    ];
+    let drawSizeIdx = 1;
+    let drawStrokes = [];
+    let activeStroke = null;
+    let activePointerId = null;
+    let drawRafId = null;
+    let drawLoadedSrc = '';
+    let drawCurrentPct = 0;
+    let drawToastTimer = null;
+
+    function showDrawToast(msg) {
+      if (!drawToastEl) return;
+      drawToastEl.textContent = msg;
+      drawToastEl.classList.add('is-show');
+      if (drawToastTimer) clearTimeout(drawToastTimer);
+      drawToastTimer = setTimeout(() => {
+        drawToastEl.classList.remove('is-show');
+      }, 2400);
+    }
+
+    function setDrawTool(tool) {
+      if (tool !== 'pen' && tool !== 'arrow' && tool !== 'circle') return;
+      drawTool = tool;
+      document.querySelectorAll('[data-draw-tool]').forEach((b) => {
+        b.classList.toggle('is-active', b.dataset.drawTool === tool);
+      });
+    }
+
+    function getDrawContentBox() {
+      const rect = drawStage.getBoundingClientRect();
+      const sw = Math.max(rect.width, 1);
+      const sh = Math.max(rect.height, 1);
+      if (!drawVideo.classList.contains('is-hidden') && drawVideo.videoWidth > 0 && drawVideo.videoHeight > 0) {
+        const vr = drawVideo.videoWidth / drawVideo.videoHeight;
+        const sr = sw / sh;
+        let w = sw, h = sh, x = 0, y = 0;
+        if (vr > sr) {
+          h = sw / vr;
+          y = (sh - h) / 2;
+        } else {
+          w = sh * vr;
+          x = (sw - w) / 2;
+        }
+        return { rect, x, y, w: Math.max(w, 1), h: Math.max(h, 1) };
+      }
+      return { rect, x: 0, y: 0, w: sw, h: sh };
+    }
+
+    function resizeDrawCanvas() {
+      const rect = drawStage.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+      drawCanvas.width = Math.max(1, Math.round(rect.width * dpr));
+      drawCanvas.height = Math.max(1, Math.round(rect.height * dpr));
+      drawCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      redrawAllStrokes();
+    }
+
+    function redrawAllStrokes() {
+      const box = getDrawContentBox();
+      drawCtx.clearRect(0, 0, box.rect.width, box.rect.height);
+      drawStrokes.forEach((s) => renderStrokeToCtx(drawCtx, s, box, 1));
+      if (activeStroke) renderStrokeToCtx(drawCtx, activeStroke, box, 1);
+    }
+
+    function updateDrawPctLabel(pct) {
+      const p = Math.max(0, Math.min(100, Math.round(pct)));
+      drawCurrentPct = p;
+      drawSlider.value = String(p);
+      drawPctEl.textContent = formatPctStatus(p);
+    }
+
+    function drawLoop() {
+      if (!drawOpen) return;
+      if (!drawVideo.paused && drawVideo.readyState >= 2) {
+        const sc = SCENARIOS[currentKey];
+        const dur = Math.min(drawVideo.duration || 8.0, sc.activeEndSec);
+        if (drawVideo.currentTime >= dur - 0.04) {
+          drawVideo.currentTime = dur;
+          drawVideo.pause();
+          btnDrawPlay.textContent = '▶ 再生';
+          btnDrawPlay.classList.remove('is-active');
+          updateDrawPctLabel(100);
+        } else {
+          const pct = Math.min(100, (drawVideo.currentTime / Math.max(dur, 0.1)) * 100);
+          updateDrawPctLabel(pct);
+        }
+      }
+      drawRafId = requestAnimationFrame(drawLoop);
+    }
+
+    async function openProDraw() {
+      if (currentTier !== 'pro') {
+        openUpgradeModal('手描き・矢印説明＆画像保存');
+        return;
+      }
+      pausePlayback();
+      const sc = SCENARIOS[currentKey];
+      document.getElementById('draw-title').textContent = `${sc.num}. ${sc.name}`;
+      document.getElementById('draw-fallback-title').textContent = `${sc.num}. ${sc.name}`;
+      document.getElementById('draw-fallback-catch').textContent = sc.catchText;
+
+      drawStrokes = [];
+      activeStroke = null;
+      activePointerId = null;
+      drawOpen = true;
+      drawOverlay.classList.add('is-open');
+
+      btnDrawPlay.textContent = '▶ 再生';
+      btnDrawPlay.classList.remove('is-active');
+      updateDrawPctLabel(currentPct);
+
+      let nextSrc = blobCache[currentKey] || (hasLoadedVideo ? video.src : '');
+      if (!nextSrc) {
+        try { nextSrc = await getVideoBlobUrl(currentKey); } catch (_) { nextSrc = ''; }
+      }
+      if (!drawOpen) return;
+
+      if (nextSrc) {
+        drawVideo.classList.remove('is-hidden');
+        drawFallback.classList.remove('is-visible');
+        drawVideo.poster = sc.posterUrl;
+        const targetPct = currentPct;
+        const syncTime = () => {
+          const dur = Math.min(drawVideo.duration || 8.0, sc.activeEndSec);
+          const safeDur = Math.max(0, Math.min(dur, (drawVideo.duration || dur) - 0.04));
+          drawVideo.currentTime = (targetPct / 100) * safeDur;
+          drawVideo.pause();
+          updateDrawPctLabel(targetPct);
+          redrawAllStrokes();
+        };
+        if (drawLoadedSrc === nextSrc && drawVideo.readyState >= 1) {
+          syncTime();
+        } else {
+          drawLoadedSrc = nextSrc;
+          drawVideo.src = nextSrc;
+          drawVideo.addEventListener('loadedmetadata', syncTime, { once: true });
+          drawVideo.load();
+        }
+      } else {
+        drawVideo.classList.add('is-hidden');
+        drawFallback.classList.add('is-visible');
+      }
+
+      requestAnimationFrame(() => {
+        resizeDrawCanvas();
+        if (drawRafId) cancelAnimationFrame(drawRafId);
+        drawRafId = requestAnimationFrame(drawLoop);
+      });
+    }
+
+    function closeProDraw() {
+      drawOpen = false;
+      activePointerId = null;
+      activeStroke = null;
+      drawVideo.pause();
+      if (drawRafId) cancelAnimationFrame(drawRafId);
+      drawOverlay.classList.remove('is-open');
+    }
+
+    function exportDrawSnapshotPng(triggerDownload = true) {
+      const sc = SCENARIOS[currentKey];
+      const profile = loadClinicProfile();
+      const clinicName = (profile && profile.clinic) ? profile.clinic : 'Rooton 3D PRO';
+      const W = 1080;
+      const H = 1560;
+      const canvas = document.createElement('canvas');
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext('2d');
+
+      // Deep dark emerald studio card background
+      const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+      bgGrad.addColorStop(0, '#10201A');
+      bgGrad.addColorStop(0.5, '#0C1411');
+      bgGrad.addColorStop(1, '#080E0C');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.strokeStyle = 'rgba(229, 200, 130, 0.36)';
+      ctx.lineWidth = 2;
+      roundRectPath(ctx, 28, 28, W - 56, H - 56, 26);
+      ctx.stroke();
+
+      // Top clinic header
+      ctx.fillStyle = '#E5C882';
+      ctx.font = '700 22px -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif';
+      ctx.fillText(clinicName.slice(0, 28), 64, 86);
+
+      ctx.fillStyle = '#8D887E';
+      ctx.font = '600 21px -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText(formatDateYmd(), W - 64, 86);
+      ctx.textAlign = 'left';
+
+      ctx.fillStyle = '#F4EFE6';
+      ctx.font = '700 40px "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif';
+      ctx.fillText(`${sc.num}. ${sc.name}`, 64, 146);
+
+      // Status pill badge on top right
+      const statusTxt = formatPctStatus(drawCurrentPct);
+      ctx.font = '700 24px -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif';
+      const pillW = Math.max(176, ctx.measureText(statusTxt).width + 48);
+      const pillX = W - 64 - pillW;
+      const pillY = 108;
+      ctx.fillStyle = 'rgba(229, 200, 130, 0.16)';
+      ctx.strokeStyle = '#E5C882';
+      ctx.lineWidth = 2;
+      roundRectPath(ctx, pillX, pillY, pillW, 50, 25);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#E5C882';
+      ctx.textAlign = 'center';
+      ctx.fillText(statusTxt, pillX + pillW / 2, pillY + 33);
+      ctx.textAlign = 'left';
+
+      // Main video + annotations stage frame
+      const frameX = 60;
+      const frameY = 186;
+      const frameW = W - 120;
+      const frameH = 1130;
+      ctx.fillStyle = '#080E0C';
+      ctx.strokeStyle = 'rgba(244, 239, 230, 0.14)';
+      ctx.lineWidth = 1.5;
+      roundRectPath(ctx, frameX, frameY, frameW, frameH, 20);
+      ctx.fill();
+      ctx.stroke();
+
+      let targetBox = { x: frameX, y: frameY, w: frameW, h: frameH };
+      ctx.save();
+      roundRectPath(ctx, frameX, frameY, frameW, frameH, 20);
+      ctx.clip();
+
+      const srcVid = (!drawVideo.classList.contains('is-hidden') && drawVideo.readyState >= 2 && drawVideo.videoWidth > 0)
+        ? drawVideo
+        : ((hasLoadedVideo && video.readyState >= 2 && video.videoWidth > 0) ? video : null);
+
+      if (srcVid) {
+        const vr = srcVid.videoWidth / srcVid.videoHeight;
+        const fr = frameW / frameH;
+        let dw = frameW, dh = frameH, dx = frameX, dy = frameY;
+        if (vr > fr) {
+          dh = frameW / vr;
+          dy = frameY + (frameH - dh) / 2;
+        } else {
+          dw = frameH * vr;
+          dx = frameX + (frameW - dw) / 2;
+        }
+        try { ctx.drawImage(srcVid, dx, dy, dw, dh); } catch (_) {}
+        targetBox = { x: dx, y: dy, w: dw, h: dh };
+      }
+
+      // Render all user annotations at exact normalized coordinates
+      const liveBox = getDrawContentBox();
+      const strokeScale = liveBox.w > 10 ? Math.max(1.0, targetBox.w / liveBox.w) : 2.0;
+      drawStrokes.forEach((s) => renderStrokeToCtx(ctx, s, targetBox, strokeScale));
+      ctx.restore();
+
+      // Bottom summary strip
+      const sumY = 1338;
+      const sumH = 162;
+      ctx.fillStyle = '#121D19';
+      ctx.strokeStyle = 'rgba(229, 200, 130, 0.30)';
+      ctx.lineWidth = 1.5;
+      roundRectPath(ctx, 60, sumY, W - 120, sumH, 18);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#F4EFE6';
+      ctx.font = '700 24px "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif';
+      const catchLines = wrapJapaneseLines(ctx, sc.catchText, W - 180, 2);
+      catchLines.forEach((ln, i) => {
+        ctx.fillText(ln, 90, sumY + 48 + i * 34);
+      });
+
+      ctx.fillStyle = '#E5C882';
+      ctx.font = '600 19px -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif';
+      ctx.fillText('監修：Mrボディハック（WHO基準カイロプラクター）', 90, sumY + 136);
+
+      ctx.fillStyle = '#8D887E';
+      ctx.font = '400 17px -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText('姿勢と動作の仕組みを学ぶ視覚ガイド', W - 90, sumY + 136);
+      ctx.textAlign = 'left';
+
+      const dataUrl = canvas.toDataURL('image/png');
+      if (triggerDownload) {
+        const a = document.createElement('a');
+        a.href = dataUrl;
+        a.download = `rooton-explain-${currentKey}.png`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        showDrawToast('✓ 解説スナップショットPNGを保存しました');
+      }
+      return dataUrl;
+    }
+
+    drawVideo.addEventListener('ended', () => {
+      btnDrawPlay.textContent = '▶ 再生';
+      btnDrawPlay.classList.remove('is-active');
+      updateDrawPctLabel(100);
+    });
+
+    drawCanvas.addEventListener('pointerdown', (e) => {
+      if (!drawOpen || activePointerId !== null) return;
+      e.preventDefault();
+      activePointerId = e.pointerId;
+      try { drawCanvas.setPointerCapture(e.pointerId); } catch (_) {}
+      const box = getDrawContentBox();
+      const nx = (e.clientX - box.rect.left - box.x) / box.w;
+      const ny = (e.clientY - box.rect.top - box.y) / box.h;
+      const pressureBoost = (e.pointerType === 'pen' && e.pressure > 0 && drawTool === 'pen') ? (0.65 + e.pressure * 0.75) : 1.0;
+      const initPts = (drawTool === 'pen') ? [{ x: nx, y: ny }] : [{ x: nx, y: ny }, { x: nx, y: ny }];
+      activeStroke = {
+        tool: drawTool,
+        color: drawPenColor,
+        width: DRAW_SIZES[drawSizeIdx].width * pressureBoost,
+        pts: initPts,
+      };
+      redrawAllStrokes();
+    });
+
+    drawCanvas.addEventListener('pointermove', (e) => {
+      if (!activeStroke || e.pointerId !== activePointerId) return;
+      e.preventDefault();
+      const box = getDrawContentBox();
+      const nx = (e.clientX - box.rect.left - box.x) / box.w;
+      const ny = (e.clientY - box.rect.top - box.y) / box.h;
+      if (activeStroke.tool === 'pen') {
+        activeStroke.pts.push({ x: nx, y: ny });
+      } else {
+        activeStroke.pts[1] = { x: nx, y: ny };
+      }
+      redrawAllStrokes();
+    });
+
+    const endDrawStroke = (e) => {
+      if (!activeStroke || (e && e.pointerId !== activePointerId)) return;
+      drawStrokes.push(activeStroke);
+      activeStroke = null;
+      activePointerId = null;
+      redrawAllStrokes();
+    };
+    drawCanvas.addEventListener('pointerup', endDrawStroke);
+    drawCanvas.addEventListener('pointercancel', endDrawStroke);
+
+    window.addEventListener('resize', () => {
+      if (drawOpen) resizeDrawCanvas();
+    });
+
+    document.querySelectorAll('[data-draw-tool]').forEach((btn) => {
+      btn.addEventListener('click', () => setDrawTool(btn.dataset.drawTool));
+    });
+
+    document.querySelectorAll('[data-pen-color]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        drawPenColor = btn.dataset.penColor;
+        document.querySelectorAll('[data-pen-color]').forEach((b) => {
+          b.classList.toggle('is-active', b === btn);
+        });
+      });
+    });
+
+    document.getElementById('btn-draw-size').addEventListener('click', (e) => {
+      drawSizeIdx = (drawSizeIdx + 1) % DRAW_SIZES.length;
+      e.currentTarget.textContent = DRAW_SIZES[drawSizeIdx].label;
+    });
+    document.getElementById('btn-draw-undo').addEventListener('click', () => {
+      drawStrokes.pop();
+      redrawAllStrokes();
+    });
+    document.getElementById('btn-draw-clear').addEventListener('click', () => {
+      drawStrokes = [];
+      redrawAllStrokes();
+    });
+    document.getElementById('btn-draw-export').addEventListener('click', () => {
+      exportDrawSnapshotPng(true);
+    });
+    document.getElementById('btn-draw-close').addEventListener('click', closeProDraw);
+
+    btnDrawPlay.addEventListener('click', () => {
+      if (drawVideo.classList.contains('is-hidden')) return;
+      if (drawVideo.paused) {
+        if (drawVideo.ended || drawVideo.currentTime >= SCENARIOS[currentKey].activeEndSec - 0.15) {
+          drawVideo.currentTime = 0;
+        }
+        drawVideo.play().catch(() => {});
+        btnDrawPlay.textContent = '❚❚ 停止';
+        btnDrawPlay.classList.add('is-active');
+      } else {
+        drawVideo.pause();
+        btnDrawPlay.textContent = '▶ 再生';
+        btnDrawPlay.classList.remove('is-active');
+      }
+    });
+
+    drawSlider.addEventListener('input', () => {
+      drawVideo.pause();
+      btnDrawPlay.textContent = '▶ 再生';
+      btnDrawPlay.classList.remove('is-active');
+      const pct = Number(drawSlider.value);
+      if (!drawVideo.classList.contains('is-hidden') && drawVideo.readyState >= 1) {
+        const sc = SCENARIOS[currentKey];
+        const dur = Math.min(drawVideo.duration || 8.0, sc.activeEndSec);
+        const safeDur = Math.max(0, Math.min(dur, (drawVideo.duration || dur) - 0.04));
+        drawVideo.currentTime = (pct / 100) * safeDur;
+      }
+      updateDrawPctLabel(pct);
+    });
+
+    /* =========================================================================
+       9. PRO WEAPON 2: SIDE-BY-SIDE NORMAL <-> ABNORMAL SPLIT COMPARE OVERLAY
+       ========================================================================= */
+    const compareOverlay = document.getElementById('compare-overlay');
+    const cmpTitleEl = document.getElementById('cmp-title');
+    const cmpNormalImg = document.getElementById('cmp-normal-img');
+    const cmpVideo = document.getElementById('cmp-video');
+    const cmpLiveBadge = document.getElementById('cmp-live-badge');
+    const cmpLiveMetrics = document.getElementById('cmp-live-metrics');
+    const cmpSlider = document.getElementById('cmp-slider');
+    const btnCmpPlay = document.getElementById('btn-cmp-play');
+    const cmpJumpBtns = Array.from(document.querySelectorAll('[data-cmp-jump]'));
+
+    let cmpOpen = false;
+    let cmpLoadedSrc = '';
+    let cmpRafId = null;
+
+    function updateCompareUI(pct) {
+      const p = Math.max(0, Math.min(100, Math.round(pct)));
+      const t = p / 100;
+      const sc = SCENARIOS[currentKey];
+      cmpSlider.value = String(p);
+      cmpLiveBadge.textContent = formatPctStatus(p);
+      const shortPct = Math.round(100 + sc.shortDelta * t);
+      const longPct = Math.round(100 + sc.longDelta * t);
+      cmpLiveMetrics.textContent = `縮む ${shortPct}% / 伸び ${longPct}%`;
+      cmpJumpBtns.forEach((b) => {
+        const jv = Number(b.dataset.cmpJump);
+        const active = (jv === 0 && p <= 10) || (jv === 50 && p >= 40 && p <= 60) || (jv === 100 && p >= 90);
+        b.classList.toggle('is-active', active);
+      });
+    }
+
+    function setComparePct(pct) {
+      const p = Math.max(0, Math.min(100, Number(pct) || 0));
+      cmpVideo.pause();
+      btnCmpPlay.textContent = '▶ 再生';
+      btnCmpPlay.classList.remove('is-active');
+      if (cmpVideo.readyState >= 1) {
+        const sc = SCENARIOS[currentKey];
+        const dur = Math.min(cmpVideo.duration || 8.0, sc.activeEndSec);
+        const safeDur = Math.max(0, Math.min(dur, (cmpVideo.duration || dur) - 0.04));
+        cmpVideo.currentTime = (p / 100) * safeDur;
+      }
+      updateCompareUI(p);
+    }
+
+    function cmpLoop() {
+      if (!cmpOpen) return;
+      if (!cmpVideo.paused && cmpVideo.readyState >= 2) {
+        const sc = SCENARIOS[currentKey];
+        const dur = Math.min(cmpVideo.duration || 8.0, sc.activeEndSec);
+        const safeDur = Math.max(0.1, Math.min(dur, (cmpVideo.duration || dur) - 0.04));
+        if (cmpVideo.currentTime >= safeDur - 0.04) {
+          cmpVideo.currentTime = safeDur;
+          cmpVideo.pause();
+          btnCmpPlay.textContent = '▶ 再生';
+          btnCmpPlay.classList.remove('is-active');
+          updateCompareUI(100);
+        } else {
+          updateCompareUI((cmpVideo.currentTime / safeDur) * 100);
+        }
+      }
+      cmpRafId = requestAnimationFrame(cmpLoop);
+    }
+
+    async function openCompare() {
+      if (currentTier !== 'pro') {
+        openUpgradeModal('正常 ⇄ 異常 2画面比較');
+        return;
+      }
+      pausePlayback();
+      const sc = SCENARIOS[currentKey];
+      cmpTitleEl.textContent = `${sc.num}. ${sc.name}`;
+      cmpNormalImg.src = sc.posterUrl;
+      cmpNormalImg.alt = `${sc.name}の正常0%基準姿勢`;
+
+      cmpOpen = true;
+      compareOverlay.classList.add('is-open');
+      btnCmpPlay.textContent = '▶ 再生';
+      btnCmpPlay.classList.remove('is-active');
+      updateCompareUI(100);
+
+      let nextSrc = blobCache[currentKey] || (hasLoadedVideo ? video.src : '');
+      if (!nextSrc) {
+        try { nextSrc = await getVideoBlobUrl(currentKey); } catch (_) { nextSrc = ''; }
+      }
+      if (!cmpOpen) return;
+
+      if (nextSrc) {
+        cmpVideo.poster = sc.posterUrl;
+        const seekToAbnormal = () => {
+          const dur = Math.min(cmpVideo.duration || 8.0, sc.activeEndSec);
+          const safeDur = Math.max(0, Math.min(dur, (cmpVideo.duration || dur) - 0.04));
+          cmpVideo.currentTime = safeDur;
+          cmpVideo.pause();
+          updateCompareUI(100);
+        };
+        if (cmpLoadedSrc === nextSrc && cmpVideo.readyState >= 1) {
+          seekToAbnormal();
+        } else {
+          cmpLoadedSrc = nextSrc;
+          cmpVideo.src = nextSrc;
+          cmpVideo.addEventListener('loadedmetadata', seekToAbnormal, { once: true });
+          cmpVideo.load();
+        }
+      }
+
+      if (cmpRafId) cancelAnimationFrame(cmpRafId);
+      cmpRafId = requestAnimationFrame(cmpLoop);
+    }
+
+    function closeCompare() {
+      cmpOpen = false;
+      cmpVideo.pause();
+      if (cmpRafId) cancelAnimationFrame(cmpRafId);
+      compareOverlay.classList.remove('is-open');
+    }
+
+    cmpVideo.addEventListener('ended', () => {
+      btnCmpPlay.textContent = '▶ 再生';
+      btnCmpPlay.classList.remove('is-active');
+      updateCompareUI(100);
+    });
+
+    document.getElementById('btn-cmp-close').addEventListener('click', closeCompare);
+
+    btnCmpPlay.addEventListener('click', () => {
+      if (cmpVideo.readyState < 1) return;
+      if (cmpVideo.paused) {
+        const sc = SCENARIOS[currentKey];
+        const dur = Math.min(cmpVideo.duration || 8.0, sc.activeEndSec);
+        if (cmpVideo.ended || cmpVideo.currentTime >= dur - 0.15) {
+          cmpVideo.currentTime = 0;
+          updateCompareUI(0);
+        }
+        cmpVideo.play().catch(() => {});
+        btnCmpPlay.textContent = '❚❚ 停止';
+        btnCmpPlay.classList.add('is-active');
+      } else {
+        cmpVideo.pause();
+        btnCmpPlay.textContent = '▶ 再生';
+        btnCmpPlay.classList.remove('is-active');
+      }
+    });
+
+    cmpJumpBtns.forEach((b) => {
+      b.addEventListener('click', () => setComparePct(Number(b.dataset.cmpJump)));
+    });
+
+    cmpSlider.addEventListener('input', () => {
+      setComparePct(Number(cmpSlider.value));
+    });
+
+    /* =========================================================================
+       10. PRO WEAPON 3: MULTI-MOTION (1-3) CLINIC QR MANUAL PNG GENERATOR
+       ========================================================================= */
+    const qrClinicInput = document.getElementById('qr-clinic');
+    const qrClientInput = document.getElementById('qr-client');
+    const qrStaffInput = document.getElementById('qr-staff');
+    const qrUrlInput = document.getElementById('qr-url');
+    const qrMemoInput = document.getElementById('qr-memo');
+    const qrPreviewImg = document.getElementById('qr-preview-img');
+    const qrMotionPicker = document.getElementById('qr-motion-picker');
+    const qrMotionCount = document.getElementById('qr-motion-count');
+    const qrPickerMsg = document.getElementById('qr-picker-msg');
+
+    let qrSelectedKeys = ['desk'];
+    let latestQrDataUrl = '';
+
+    function loadClinicProfile() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.clinicProfile);
+        if (raw) return JSON.parse(raw);
+      } catch (_) {}
+      return {
+        clinic: 'Rooton カイロプラクティック',
+        staff: 'Mrボディハック（WHO基準カイロプラクター）',
+        client: '',
+        url: 'https://rootonchiro.com/',
+        memo: 'お風呂あがりに1日1回、呼吸を止めずにやさしくお試しください。',
+      };
+    }
+
+    function saveClinicProfile() {
+      const profile = {
+        clinic: qrClinicInput.value.trim() || 'Rooton 3D PRO',
+        staff: qrStaffInput.value.trim(),
+        client: qrClientInput.value.trim(),
+        url: qrUrlInput.value.trim() || 'https://rootonchiro.com/',
+        memo: qrMemoInput.value.trim(),
+      };
+      try { localStorage.setItem(STORAGE_KEYS.clinicProfile, JSON.stringify(profile)); } catch (_) {}
+      return profile;
+    }
+
+    function renderQrMotionPicker() {
+      qrMotionCount.textContent = `${qrSelectedKeys.length} / 3 動作を選択中`;
+      qrMotionPicker.innerHTML = SCENARIO_ORDER.map((k) => {
+        const sc = SCENARIOS[k];
+        const selIdx = qrSelectedKeys.indexOf(k);
+        const isSel = selIdx !== -1;
+        const badge = isSel ? `✓ ` : '';
+        return `<button type="button" class="qr-motion-pill${isSel ? ' is-selected' : ''}" data-qr-sc="${k}">${badge}${sc.num}. ${sc.name}</button>`;
+      }).join('');
+
+      qrMotionPicker.querySelectorAll('.qr-motion-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const k = btn.dataset.qrSc;
+          const idx = qrSelectedKeys.indexOf(k);
+          if (idx !== -1) {
+            if (qrSelectedKeys.length <= 1) {
+              qrPickerMsg.textContent = '最低1動作は選択してください。';
+              return;
+            }
+            qrSelectedKeys.splice(idx, 1);
+            qrPickerMsg.textContent = '';
+          } else {
+            if (qrSelectedKeys.length >= 3) {
+              qrPickerMsg.textContent = '最大3動作まで選択できます（外したい動作をタップしてください）';
+              return;
+            }
+            qrSelectedKeys.push(k);
+            qrPickerMsg.textContent = '';
+          }
+          renderQrMotionPicker();
+          generateQrCareSheetPng();
+        });
+      });
+    }
+
+    function setQrMotions(keysArray) {
+      const cleaned = [];
+      if (Array.isArray(keysArray)) {
+        keysArray.forEach((k) => {
+          if (SCENARIOS[k] && !cleaned.includes(k) && cleaned.length < 3) {
+            cleaned.push(k);
+          }
+        });
+      }
+      qrSelectedKeys = cleaned.length > 0 ? cleaned : [currentKey];
+      qrPickerMsg.textContent = '';
+      renderQrMotionPicker();
+      return generateQrCareSheetPng();
+    }
+
+    function drawOfflineQrBlock(ctx, url, x, y, boxSize) {
+      ctx.fillStyle = '#FFFFFF';
+      roundRectPath(ctx, x, y, boxSize, boxSize, 14);
+      ctx.fill();
+
+      const qr = OfflineQR.generate(url);
+      const quiet = 4;
+      const totalMods = qr.size + quiet * 2;
+      const modPx = Math.max(1, Math.floor(boxSize / totalMods));
+      const drawnSize = totalMods * modPx;
+      const qrOriginX = x + Math.floor((boxSize - drawnSize) / 2);
+      const qrOriginY = y + Math.floor((boxSize - drawnSize) / 2);
+      ctx.fillStyle = '#0C1411';
+      for (let r = 0; r < qr.size; r++) {
+        for (let c = 0; c < qr.size; c++) {
+          if (qr.modules[r][c]) {
+            ctx.fillRect(
+              qrOriginX + (c + quiet) * modPx,
+              qrOriginY + (r + quiet) * modPx,
+              modPx,
+              modPx
+            );
+          }
+        }
+      }
+    }
+
+    function generateQrCareSheetPng() {
+      const profile = saveClinicProfile();
+      const selected = (qrSelectedKeys.length > 0 ? qrSelectedKeys : [currentKey])
+        .filter((k) => Boolean(SCENARIOS[k]))
+        .slice(0, 3);
+      const count = selected.length;
+      const W = 1080;
+      const H = count >= 2 ? 1620 : 1440;
+      const canvas = document.createElement('canvas');
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext('2d');
+
+      // Luxury dark emerald gradient background
+      const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+      bgGrad.addColorStop(0, '#10201A');
+      bgGrad.addColorStop(0.45, '#0C1411');
+      bgGrad.addColorStop(1, '#080E0C');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      // Champagne-gold outer frame
+      ctx.strokeStyle = 'rgba(229, 200, 130, 0.36)';
+      ctx.lineWidth = 2;
+      roundRectPath(ctx, 30, 30, W - 60, H - 60, 28);
+      ctx.stroke();
+
+      // Header Top Row: Clinic Name + Date & Count
+      ctx.fillStyle = '#E5C882';
+      ctx.font = '700 22px -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif';
+      ctx.fillText(profile.clinic.slice(0, 28), 66, 84);
+
+      ctx.fillStyle = '#B8B2A6';
+      ctx.font = '600 20px -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText(`${formatDateYmd()} ｜ 選択動作 ${count}件`, W - 66, 84);
+      ctx.textAlign = 'left';
+
+      // Main Card Title
+      const mainTitle = (profile.client ? `${profile.client} 専用｜` : '') + '本日の体の取扱説明書';
+      const titleFontSize = mainTitle.length > 20 ? 34 : 42;
+      ctx.fillStyle = '#F4EFE6';
+      ctx.font = `700 ${titleFontSize}px "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif`;
+      ctx.fillText(wrapJapaneseLines(ctx, mainTitle, W - 132, 1)[0] || mainTitle, 66, 146);
+
+      ctx.fillStyle = '#B8B2A6';
+      ctx.font = '500 20px -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif';
+      ctx.fillText('ご自宅で無理なく整えるための、あなた専用の30秒セルフケアガイド', 66, 184);
+
+      // Gold divider
+      ctx.strokeStyle = 'rgba(229, 200, 130, 0.28)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(66, 206);
+      ctx.lineTo(W - 66, 206);
+      ctx.stroke();
+
+      // Bottom layout anchor calculations (guaranteed zero overlap)
+      const footH = 226;
+      const footY = H - 76 - footH; // H - 302
+      const hasMemo = Boolean(profile.memo);
+      const memoH = hasMemo ? 86 : 0;
+      const memoGap = hasMemo ? 16 : 0;
+      const memoY = footY - memoH - memoGap;
+      const cardsTop = 224;
+      const cardsBottom = (hasMemo ? memoY : footY) - 18;
+      const cardsAvailH = cardsBottom - cardsTop;
+
+      const circledNums = ['①', '②', '③'];
+
+      if (count === 1) {
+        // Rich 1-Motion Layout (includes visual frame + 3 layers + spacious 30s care)
+        const sc = SCENARIOS[selected[0]];
+
+        // Upper Visual + Mechanism Card
+        const topCardH = Math.min(440, Math.round(cardsAvailH * 0.54));
+        ctx.fillStyle = '#121D19';
+        ctx.strokeStyle = 'rgba(229, 200, 130, 0.28)';
+        ctx.lineWidth = 1.5;
+        roundRectPath(ctx, 66, cardsTop, W - 132, topCardH, 22);
+        ctx.fill();
+        ctx.stroke();
+
+        // Left thumbnail preview
+        const thumbX = 88;
+        const thumbY = cardsTop + 22;
+        const thumbW = 280;
+        const thumbH = topCardH - 44;
+        ctx.save();
+        roundRectPath(ctx, thumbX, thumbY, thumbW, thumbH, 16);
+        ctx.clip();
+        ctx.fillStyle = '#080E0C';
+        ctx.fillRect(thumbX, thumbY, thumbW, thumbH);
+        let drewFrame = false;
+        if (selected[0] === currentKey && hasLoadedVideo && video.readyState >= 2 && video.videoWidth > 0) {
+          try {
+            const vr = video.videoWidth / video.videoHeight;
+            const tr = thumbW / thumbH;
+            let dw = thumbW, dh = thumbH, dx = thumbX, dy = thumbY;
+            if (vr > tr) { dh = thumbW / vr; dy = thumbY + (thumbH - dh) / 2; }
+            else { dw = thumbH * vr; dx = thumbX + (thumbW - dw) / 2; }
+            ctx.drawImage(video, dx, dy, dw, dh);
+            drewFrame = true;
+          } catch (_) {}
+        }
+        if (!drewFrame) {
+          const cx = thumbX + thumbW / 2;
+          const cy = thumbY + thumbH / 2;
+          ctx.strokeStyle = 'rgba(229, 200, 130, 0.35)';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(cx, cy, 102, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.strokeStyle = '#6487A8';
+          ctx.lineWidth = 8;
+          ctx.beginPath();
+          ctx.moveTo(cx - 8, cy - 82);
+          ctx.quadraticCurveTo(cx - 68, cy, cx - 8, cy + 82);
+          ctx.stroke();
+          ctx.strokeStyle = '#C82C33';
+          ctx.lineWidth = 10;
+          ctx.beginPath();
+          ctx.moveTo(cx + 8, cy - 82);
+          ctx.quadraticCurveTo(cx + 62, cy, cx + 8, cy + 82);
+          ctx.stroke();
+          ctx.strokeStyle = '#E5C882';
+          ctx.lineWidth = 3.5;
+          ctx.beginPath();
+          ctx.moveTo(cx + 6, cy - 78);
+          ctx.quadraticCurveTo(cx + 44, cy, cx + 6, cy + 78);
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        // Right text column inside top card
+        const tx = thumbX + thumbW + 28;
+        const tw = (W - 92) - tx;
+        ctx.fillStyle = '#E5C882';
+        ctx.font = '700 28px "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif';
+        ctx.fillText(`${circledNums[0]} ${sc.name}`, tx, cardsTop + 54);
+
+        ctx.fillStyle = '#F4EFE6';
+        ctx.font = '600 20px -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif';
+        const cLines = wrapJapaneseLines(ctx, sc.catchText, tw, 2);
+        let ty = cardsTop + 92;
+        cLines.forEach((ln) => {
+          ctx.fillText(ln, tx, ty);
+          ty += 28;
+        });
+
+        const layers = [
+          { tag: '縮む（濃赤）', col: '#F59DA1', text: sc.red },
+          { tag: '張力芯（金）', col: '#F2DB9F', text: sc.gold },
+          { tag: '伸び（青灰）', col: '#AED0EE', text: sc.blue },
+        ];
+        ty += 12;
+        layers.forEach((ly) => {
+          ctx.fillStyle = ly.col;
+          ctx.font = '700 17px -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif';
+          ctx.fillText(`● ${ly.tag}`, tx, ty);
+          ty += 22;
+          ctx.fillStyle = '#B8B2A6';
+          ctx.font = '400 16.5px -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif';
+          const lns = wrapJapaneseLines(ctx, ly.text, tw, 2);
+          lns.forEach((ln) => {
+            ctx.fillText(ln, tx, ty);
+            ty += 22;
+          });
+          ty += 10;
+        });
+
+        // Lower 30s Care Card
+        const careY = cardsTop + topCardH + 18;
+        const careH = cardsBottom - careY;
+        ctx.fillStyle = '#15241E';
+        ctx.strokeStyle = 'rgba(229, 200, 130, 0.36)';
+        ctx.lineWidth = 1.5;
+        roundRectPath(ctx, 66, careY, W - 132, careH, 22);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#E5C882';
+        ctx.font = '700 25px -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif';
+        ctx.fillText(`自宅でできる 30秒セルフケア｜${sc.careTitle}`, 96, careY + 54);
+
+        let sy = careY + 106;
+        sc.careSteps.forEach((step, si) => {
+          ctx.fillStyle = '#E5C882';
+          ctx.font = '700 24px -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif';
+          ctx.fillText(`${si + 1}.`, 96, sy);
+          ctx.fillStyle = '#F4EFE6';
+          ctx.font = '500 23px -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif';
+          const lns = wrapJapaneseLines(ctx, step, W - 230, 3);
+          lns.forEach((ln, li) => {
+            ctx.fillText(ln, 134, sy + li * 34);
+          });
+          sy += lns.length * 34 + 24;
+        });
+      } else {
+        // Multi-Motion Cards (2 or 3 selected motions — mathematically zero clipping)
+        const cardGap = count === 3 ? 16 : 22;
+        const cardH = Math.floor((cardsAvailH - cardGap * (count - 1)) / count);
+        const isThree = count === 3;
+
+        selected.forEach((key, idx) => {
+          const sc = SCENARIOS[key];
+          const cy = cardsTop + idx * (cardH + cardGap);
+
+          ctx.fillStyle = '#14221C';
+          ctx.strokeStyle = 'rgba(229, 200, 130, 0.34)';
+          ctx.lineWidth = 1.5;
+          roundRectPath(ctx, 66, cy, W - 132, cardH, 20);
+          ctx.fill();
+          ctx.stroke();
+
+          // Gold left accent bar
+          ctx.fillStyle = '#E5C882';
+          roundRectPath(ctx, 66, cy + 18, 6, cardH - 36, 3);
+          ctx.fill();
+
+          // Numbered Motion Title + Tags
+          ctx.fillStyle = '#E5C882';
+          ctx.font = `700 ${isThree ? 26 : 30}px "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif`;
+          ctx.fillText(`${circledNums[idx]} ${sc.name}`, 96, cy + (isThree ? 42 : 52));
+
+          ctx.fillStyle = '#8D887E';
+          ctx.font = '600 18px -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif';
+          ctx.textAlign = 'right';
+          ctx.fillText(sc.tags, W - 94, cy + (isThree ? 40 : 50));
+          ctx.textAlign = 'left';
+
+          // Catch summary
+          ctx.fillStyle = '#F4EFE6';
+          ctx.font = `500 ${isThree ? 18.5 : 21}px -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif`;
+          const catchLns = wrapJapaneseLines(ctx, sc.catchText, W - 190, 2);
+          let curY = cy + (isThree ? 74 : 92);
+          const catchStep = isThree ? 25 : 30;
+          catchLns.forEach((ln) => {
+            ctx.fillText(ln, 96, curY);
+            curY += catchStep;
+          });
+
+          // Subtle separator
+          const sepY = isThree ? (cy + 132) : (curY + 12);
+          ctx.strokeStyle = 'rgba(244, 239, 230, 0.10)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(96, sepY);
+          ctx.lineTo(W - 94, sepY);
+          ctx.stroke();
+
+          // 30s Self-Care Steps
+          const careLblY = sepY + (isThree ? 26 : 36);
+          ctx.fillStyle = '#E5C882';
+          ctx.font = `700 ${isThree ? 17.5 : 20}px -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif`;
+          ctx.fillText(`30秒セルフケア｜${sc.careTitle}`, 96, careLblY);
+
+          let stepY = careLblY + (isThree ? 28 : 36);
+          const stepFont = isThree ? 17.5 : 20.5;
+          const stepLh = isThree ? 23 : 30;
+          const stepGap = isThree ? 10 : 18;
+          sc.careSteps.forEach((step, si) => {
+            ctx.fillStyle = '#E5C882';
+            ctx.font = `700 ${stepFont}px -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif`;
+            ctx.fillText(`${si + 1}.`, 96, stepY);
+            ctx.fillStyle = '#D8D3C8';
+            ctx.font = `500 ${stepFont}px -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif`;
+            const lns = wrapJapaneseLines(ctx, step, W - 224, 2);
+            lns.forEach((ln, li) => {
+              ctx.fillText(ln, 126, stepY + li * stepLh);
+            });
+            stepY += lns.length * stepLh + stepGap;
+          });
+        });
+      }
+
+      // Optional Memo Banner
+      if (hasMemo) {
+        ctx.fillStyle = 'rgba(229, 200, 130, 0.09)';
+        ctx.strokeStyle = 'rgba(229, 200, 130, 0.36)';
+        ctx.lineWidth = 1.5;
+        roundRectPath(ctx, 66, memoY, W - 132, memoH, 16);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#E5C882';
+        ctx.font = '700 18px -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif';
+        ctx.fillText('担当からのひとこと', 92, memoY + 30);
+
+        ctx.fillStyle = '#F4EFE6';
+        ctx.font = '500 19px -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif';
+        const memoLns = wrapJapaneseLines(ctx, profile.memo, W - 188, 2);
+        memoLns.forEach((ln, li) => {
+          ctx.fillText(ln, 92, memoY + 57 + li * 23);
+        });
+      }
+
+      // Bottom QR Footer Card (Real Scannable Offline ISO/IEC 18004 QR Code!)
+      ctx.fillStyle = '#121D19';
+      ctx.strokeStyle = 'rgba(229, 200, 130, 0.40)';
+      ctx.lineWidth = 1.5;
+      roundRectPath(ctx, 66, footY, W - 132, footH, 22);
+      ctx.fill();
+      ctx.stroke();
+
+      const qrBoxSize = 186;
+      const qrX = 88;
+      const qrY = footY + 20;
+      drawOfflineQrBlock(ctx, profile.url, qrX, qrY, qrBoxSize);
+
+      const qrTextX = qrX + qrBoxSize + 30;
+      const qrTextW = (W - 92) - qrTextX;
+
+      ctx.fillStyle = '#E5C882';
+      ctx.font = '700 22px -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif';
+      ctx.fillText('ご予約・ご相談はQRから', qrTextX, footY + 56);
+
+      ctx.fillStyle = '#F4EFE6';
+      ctx.font = '700 25px "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif';
+      const staffLine = profile.staff || profile.clinic;
+      ctx.fillText(wrapJapaneseLines(ctx, staffLine, qrTextW, 1)[0] || staffLine, qrTextX, footY + 96);
+
+      ctx.fillStyle = '#B8B2A6';
+      ctx.font = '400 19px -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif';
+      const urlLines = wrapJapaneseLines(ctx, profile.url, qrTextW, 2);
+      urlLines.forEach((ln, i) => {
+        ctx.fillText(ln, qrTextX, footY + 132 + i * 26);
+      });
+
+      ctx.fillStyle = '#8D887E';
+      ctx.font = '400 16.5px -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif';
+      ctx.fillText('監修：Mrボディハック（WHO基準カイロプラクター）', qrTextX, footY + 202);
+
+      // Safe Educational Disclaimer at bottom edge (fits cleanly inside gold border)
+      ctx.fillStyle = '#8D887E';
+      ctx.font = '400 14.5px -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('※本シートは姿勢と動作の仕組みを学ぶ視覚ガイドです（医療行為の代わりではありません）。強い痛みがある場合はお休みください。', W / 2, H - 46, W - 110);
+      ctx.textAlign = 'left';
+
+      latestQrDataUrl = canvas.toDataURL('image/png');
+      qrPreviewImg.src = latestQrDataUrl;
+      return latestQrDataUrl;
+    }
+
+    function openQrModal() {
+      if (currentTier !== 'pro') {
+        openUpgradeModal('本日の体の取扱説明書（QRカード発行）');
+        return;
+      }
+      pausePlayback();
+      const profile = loadClinicProfile();
+      qrClinicInput.value = profile.clinic || '';
+      qrStaffInput.value = profile.staff || '';
+      qrClientInput.value = profile.client || '';
+      qrUrlInput.value = profile.url || '';
+      qrMemoInput.value = profile.memo || '';
+      qrSelectedKeys = [currentKey];
+      qrPickerMsg.textContent = '';
+      renderQrMotionPicker();
+      generateQrCareSheetPng();
+      document.getElementById('modal-qr').classList.add('is-open');
+    }
+
+    /* =========================================================================
+       11. MODALS, TABS & EVENT WIRING
+       ========================================================================= */
+    function closeAllModals() {
+      document.querySelectorAll('.modal-backdrop').forEach((m) => m.classList.remove('is-open'));
+    }
+
+    function openUpgradeModal(featureName) {
+      document.getElementById('upg-title').textContent = featureName
+        ? `🔒 ${featureName}（PRO指導版限定）`
+        : 'PRO指導版で5つの現場武器が解放されます';
+      document.getElementById('upg-preview').textContent =
+        '全18動作の視聴は無料のまま、PRO指導版で現場説明・比較・お持ち帰り資料・臨床トーク・商用利用がすべて解放されます。';
+      document.getElementById('modal-upgrade').classList.add('is-open');
+    }
+
+    function handleStripeClick(plan) {
+      pendingStripePlan = plan;
+      const url = APP_CONFIG.stripeLinks[plan];
+      if (url && /^https?:\/\//i.test(url)) {
+        window.open(url, '_blank', 'noopener,noreferrer');
+        return;
+      }
+      const planNames = {
+        proEarly: 'PRO指導版・先行枠（初年度 ¥29,800）',
+        proAnnual: 'PRO指導版・通常年額パス（¥49,800 / 年）',
+        clinic: '法人・院内ライセンス（年額 ¥148,000〜）',
+      };
+      document.getElementById('stripe-modal-title').textContent = `${planNames[plan] || 'PROプラン'} のご案内`;
+      document.getElementById('stripe-modal-body').textContent =
+        '現在、Stripe直販決済リンクの最終開通準備中です。先行案内ページよりお問い合わせいただくか、公開後の決済リンクよりお申し込みください。';
+      document.getElementById('stripe-inquiry-link').href = APP_CONFIG.inquiryUrl || 'https://rootonchiro.com/';
+      document.getElementById('stripe-try-preview').style.display = APP_CONFIG.enablePreviewSwitcher ? 'inline-flex' : 'none';
+      document.getElementById('modal-stripe').classList.add('is-open');
+    }
+
+    function setViewTab(view) {
+      const normalized = (view === 'biz' || view === 'buy') ? 'buy' : 'demo';
+      document.querySelectorAll('.view-tab').forEach((b) => {
+        b.classList.toggle('is-active', b.dataset.view === normalized);
+      });
+      document.getElementById('view-demo').classList.toggle('is-active', normalized === 'demo');
+      document.getElementById('view-buy').classList.toggle('is-active', normalized === 'buy');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    if (APP_CONFIG.enablePreviewSwitcher) {
+      previewBarEl.classList.add('is-visible');
+      document.querySelectorAll('[data-preview-tier]').forEach((b) => {
+        b.addEventListener('click', () => setTier(b.dataset.previewTier, true));
+      });
+    }
+
+    document.querySelectorAll('.view-tab').forEach((b) => {
+      b.addEventListener('click', () => setViewTab(b.dataset.view));
+    });
+    document.getElementById('go-buy').addEventListener('click', () => setViewTab('buy'));
+    document.getElementById('back-demo').addEventListener('click', () => setViewTab('demo'));
+    document.getElementById('btn-use-free').addEventListener('click', () => setViewTab('demo'));
+
+    document.querySelectorAll('.cat-chip').forEach((b) => {
+      b.addEventListener('click', () => {
+        currentCat = b.dataset.cat;
+        document.querySelectorAll('.cat-chip').forEach((c) => c.classList.toggle('is-active', c === b));
+        renderScenarioGrid();
+      });
+    });
+
+    scrubSlider.addEventListener('pointerdown', () => { isScrubbing = true; pausePlayback(); });
+    scrubSlider.addEventListener('pointerup', () => { isScrubbing = false; });
+    scrubSlider.addEventListener('input', () => {
+      pausePlayback();
+      seekToPct(Number(scrubSlider.value));
+    });
+
+    btnPlay.addEventListener('click', () => {
+      if (isPlaying) pausePlayback();
+      else startPlaybackLoop();
+    });
+
+    jumpBtns.forEach((b) => {
+      b.addEventListener('click', () => {
+        pausePlayback();
+        seekToPct(Number(b.dataset.jump));
+      });
+    });
+
+    // Wire PRO 3-Weapon Action Bar + Tab 2 quick launchers
+    document.getElementById('btn-pro-draw').addEventListener('click', openProDraw);
+    document.getElementById('btn-pro-compare').addEventListener('click', openCompare);
+    document.getElementById('btn-pro-qr').addEventListener('click', openQrModal);
+    document.getElementById('btn-buy-open-draw').addEventListener('click', openProDraw);
+    document.getElementById('btn-buy-open-compare').addEventListener('click', openCompare);
+    document.getElementById('btn-buy-open-qr').addEventListener('click', openQrModal);
+
+    // Wire QR sheet actions
+    const qrActionMsg = document.getElementById('qr-action-msg');
+    document.getElementById('btn-qr-refresh').addEventListener('click', () => {
+      generateQrCareSheetPng();
+      if (qrActionMsg) {
+        qrActionMsg.className = 'form-msg is-ok';
+        qrActionMsg.textContent = '✓ 設定を保存し、最新の取扱説明書カードを反映しました。';
+      }
+    });
+    document.getElementById('btn-qr-download').addEventListener('click', () => {
+      const url = latestQrDataUrl || generateQrCareSheetPng();
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `rooton-manual-${qrSelectedKeys.join('-')}.png`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      if (qrActionMsg) {
+        qrActionMsg.className = 'form-msg is-ok';
+        qrActionMsg.textContent = '✓ PNG画像の保存を開始しました。';
+      }
+    });
+    document.getElementById('btn-qr-print').addEventListener('click', () => {
+      const url = latestQrDataUrl || generateQrCareSheetPng();
+      const w = window.open('', '_blank', 'width=800,height=1000');
+      if (!w) {
+        if (qrActionMsg) {
+          qrActionMsg.className = 'form-msg is-err';
+          qrActionMsg.textContent = 'ポップアップがブロックされました。左の「PNG画像を保存」から保存して印刷してください。';
+        }
+        return;
+      }
+      if (qrActionMsg) qrActionMsg.textContent = '';
+      w.document.write(`<!DOCTYPE html><html lang="ja"><head><title>本日の体の取扱説明書 印刷</title><style>body{margin:0;background:#fff;display:flex;justify-content:center;align-items:center;min-height:100vh;}img{max-width:100%;max-height:100vh;display:block;}@media print{body{margin:0;}img{width:100%;height:auto;}}</style></head><body><img src="${url}" onload="window.print()" /></body></html>`);
+      w.document.close();
+    });
+
+    // Wire Stripe & License form
+    document.querySelectorAll('[data-stripe-plan]').forEach((b) => {
+      b.addEventListener('click', () => handleStripeClick(b.dataset.stripePlan));
+    });
+    document.getElementById('license-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      activateLicenseKey(document.getElementById('license-input').value);
+    });
+
+    // Wire modals & Escape key
+    document.querySelectorAll('[data-close-modal]').forEach((b) => {
+      b.addEventListener('click', closeAllModals);
+    });
+    document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) closeAllModals();
+      });
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (drawOpen) closeProDraw();
+        else if (cmpOpen) closeCompare();
+        else closeAllModals();
+      }
+    });
+    document.getElementById('upg-go-buy').addEventListener('click', () => {
+      closeAllModals();
+      setViewTab('buy');
+    });
+    document.getElementById('upg-go-key').addEventListener('click', () => {
+      closeAllModals();
+      setViewTab('buy');
+      setTimeout(() => document.getElementById('license-input').focus(), 200);
+    });
+    document.getElementById('stripe-try-preview').addEventListener('click', () => {
+      if (!APP_CONFIG.enablePreviewSwitcher) return;
+      closeAllModals();
+      setTier('pro', true);
+      setViewTab('demo');
+    });
+
+    /* =========================================================================
+       12. AUTOMATED QA INTERFACE (Exposed ONLY when enablePreviewSwitcher === true)
+       ========================================================================= */
+    if (APP_CONFIG.enablePreviewSwitcher) {
+      window.__cinemaQA = {
+        keys: SCENARIO_ORDER.slice(),
+        setState: async (key, pct) => {
+          clearHold();
+          pausePlayback();
+          if (currentKey !== key || (!missingVideos[key] && (!blobCache[key] || video.readyState < 2))) {
+            await selectScenario(key, false);
+          }
+          if (hasLoadedVideo) {
+            const sc = SCENARIOS[key];
+            const dur = Math.min(video.duration || 8.0, sc.activeEndSec);
+            const target = (pct / 100) * dur;
+            await new Promise((resolve) => {
+              if (Math.abs(video.currentTime - target) < 0.03) { resolve(); return; }
+              const done = () => { video.removeEventListener('seeked', done); resolve(); };
+              video.addEventListener('seeked', done);
+              video.currentTime = target;
+            });
+          }
+          updateTelemetry(pct);
+        },
+        setTier: (tier) => setTier(tier, true),
+        setTab: (tab) => setViewTab(tab),
+        openProDraw: async () => {
+          if (currentTier !== 'pro') setTier('pro', false);
+          await openProDraw();
+        },
+        setDrawTool: (tool) => setDrawTool(tool),
+        exportDrawSnapshot: (triggerDownload = false) => exportDrawSnapshotPng(triggerDownload),
+        openCompare: async () => {
+          if (currentTier !== 'pro') setTier('pro', false);
+          await openCompare();
+        },
+        setComparePct: (pct) => setComparePct(pct),
+        openQrModal: () => {
+          if (currentTier !== 'pro') setTier('pro', false);
+          openQrModal();
+        },
+        setQrMotions: (keyArray) => setQrMotions(keyArray),
+        closeModals: () => {
+          closeAllModals();
+          closeProDraw();
+          closeCompare();
+        },
+        generateQR: (text) => OfflineQR.generate(text),
+      };
+    }
+
+    /* =========================================================================
+       13. BOOTSTRAP & SERVICE WORKER REGISTRATION
+       ========================================================================= */
+    const qs = new URLSearchParams(window.location.search);
+    const reqParam = (qs.get('s') || qs.get('habit') || '').trim().toLowerCase();
+    const initialKey = SCENARIOS[reqParam] ? reqParam : (HABIT_ALIAS[reqParam] || 'desk');
+    currentKey = initialKey;
+
+    setTier(loadSavedTier(), false);
+    const qsTab = qs.get('tab');
+    if (qsTab === 'buy' || qsTab === 'biz') setViewTab('buy');
+
+    updateCopy(initialKey);
+    updateTelemetry(0);
+    requestAnimationFrame(tick);
+    selectScenario(initialKey, true).then(() => {
+      ['rounded_shoulder', 'swayback', 'neck_crick'].forEach((k) => {
+        if (k !== initialKey) getVideoBlobUrl(k).catch(() => {});
+      });
+    });
+    reverifySavedLicenseInBackground();
+
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
