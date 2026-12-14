@@ -1,10 +1,12 @@
-const CACHE_NAME = "studio-desk-v20261214d";
+const CACHE_NAME = "jarvis-shell-v16";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
+  "./watch.html",
   "./styles.css",
   "./app.js",
   "./manifest.json",
+  "./watch_manifest.json",
   "./icon.svg"
 ];
 
