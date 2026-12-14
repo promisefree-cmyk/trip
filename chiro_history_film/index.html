@@ -4,64 +4,120 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>カイロプラクティック130年の物語｜フルアニメーション試写室</title>
+<title>カイロプラクティック130年の物語｜世界15言語 自動切替シアター</title>
 <style>
-  body { margin:0; font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,sans-serif; background:#FAF8F5; color:#0F172A; line-height:1.7; }
-  .wrap { max-width:1120px; margin:0 auto; padding:24px 16px 64px; }
-  .badge { display:inline-block; font-size:12px; font-weight:700; color:#1B3B2B; background:#E7EFEA; border:1px solid #C5D8CD; padding:5px 12px; border-radius:999px; margin-bottom:10px; }
-  h1 { margin:0 0 8px; font-size:clamp(22px,3.8vw,32px); color:#1B3B2B; letter-spacing:.02em; }
-  .sub { margin:0 0 22px; color:#475569; font-size:14px; }
-  .player-box { background:#0D1210; border:1px solid #C5A059; border-radius:16px; overflow:hidden; box-shadow:0 16px 40px rgba(13,18,16,.14); margin-bottom:10px; }
+  :root { --bg:#FAF8F5; --ink:#0F172A; --forest:#1B3B2B; --gold:#C5A059; --muted:#475569; --card:#FFFFFF; --line:#E5DFD3; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.7; }
+  .wrap { max-width:1140px; margin:0 auto; padding:22px 16px 64px; }
+  .badge { display:inline-block; font-size:12px; font-weight:700; color:var(--forest); background:#E7EFEA; border:1px solid #C5D8CD; padding:5px 13px; border-radius:999px; margin-bottom:10px; }
+  h1 { margin:0 0 8px; font-size:clamp(21px,3.6vw,31px); color:var(--forest); letter-spacing:.02em; line-height:1.35; }
+  .sub { margin:0 0 18px; color:var(--muted); font-size:14px; }
+  .lang-panel { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px 16px; margin-bottom:20px; box-shadow:0 8px 24px rgba(15,23,42,.05); }
+  .lang-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; }
+  .lang-label { font-size:13px; font-weight:700; color:var(--forest); display:flex; align-items:center; gap:8px; }
+  .audio-ctrl { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .audio-pill { font-size:12px; font-weight:700; padding:6px 12px; border-radius:999px; border:1px solid #C5D8CD; background:#F1F6F3; color:var(--forest); cursor:pointer; transition:.15s; }
+  .audio-pill.active { background:var(--forest); color:#FAF8F5; border-color:var(--forest); }
+  .lang-pills { display:flex; flex-wrap:wrap; gap:6px; }
+  .lpill { font-size:12px; font-weight:600; padding:6px 11px; border-radius:999px; border:1px solid var(--line); background:#FAF8F5; color:#334155; cursor:pointer; transition:.15s; }
+  .lpill:hover { border-color:var(--gold); color:var(--forest); }
+  .lpill.active { background:var(--forest); color:#FFF8E7; border-color:var(--forest); box-shadow:0 3px 10px rgba(27,59,43,.22); }
+  .status-bar { margin-top:10px; font-size:12px; color:#475569; background:#F8F5EE; border-left:3px solid var(--gold); padding:6px 10px; border-radius:6px; }
+  .player-box { background:#0D1210; border:1px solid var(--gold); border-radius:16px; overflow:hidden; box-shadow:0 16px 40px rgba(13,18,16,.14); margin-bottom:10px; position:relative; }
   .player-box video { width:100%; aspect-ratio:16/9; display:block; background:#0D1210; }
+  video::cue { font-size:1.05em; font-weight:700; background:rgba(10,14,12,.78); color:#FFFDF7; text-shadow:0 2px 6px rgba(0,0,0,.95); }
   .dual-players { display:grid; grid-template-columns:1.65fr 1fr; gap:24px; align-items:start; margin-bottom:14px; }
   @media (max-width:860px) { .dual-players { grid-template-columns:1fr; } }
   .short-box { max-width:340px; margin:0 auto 10px; }
   .short-box video { aspect-ratio:9/16; }
   .pnote { font-size:12px; color:#64748B; margin:0 0 24px; }
-  h2 { font-size:19px; color:#1B3B2B; border-left:4px solid #C5A059; padding-left:12px; margin:32px 0 16px; }
+  h2 { font-size:18px; color:var(--forest); border-left:4px solid var(--gold); padding-left:12px; margin:26px 0 14px; }
   .pairs { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; }
-  .pair { background:#fff; border:1px solid #E5DFD3; border-radius:14px; padding:14px; }
-  .pname { font-weight:700; font-size:14px; color:#1B3B2B; margin-bottom:10px; }
+  .pair { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; }
+  .pname { font-weight:700; font-size:14px; color:var(--forest); margin-bottom:10px; }
   .pgrid { display:grid; grid-template-columns:1fr 1.6fr; gap:10px; align-items:center; }
   figure { margin:0; }
   figure img { width:100%; height:150px; object-fit:cover; object-position:top center; border-radius:8px; display:block; }
   figcaption { font-size:11px; color:#64748B; margin-top:4px; text-align:center; }
   .sgrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:18px; }
-  .scard { background:#fff; border:1px solid #E5DFD3; border-radius:14px; overflow:hidden; display:flex; flex-direction:column; }
+  .scard { background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; display:flex; flex-direction:column; }
   .smeta { display:flex; justify-content:space-between; align-items:center; padding:10px 14px 6px; font-size:11px; }
   .snum { font-weight:700; color:#B88E3E; letter-spacing:.06em; }
   .sact { color:#64748B; }
   .scard img { width:100%; aspect-ratio:16/9; object-fit:cover; display:block; }
-  .scard h3 { margin:12px 14px 4px; font-size:15px; color:#1B3B2B; }
+  .scard h3 { margin:12px 14px 4px; font-size:15px; color:var(--forest); }
   .scard p { margin:0 14px 14px; font-size:13px; color:#334155; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <span class="badge">Mrボディハック × 中目黒 Rooton｜左上シーンタイトル常設＆高視認キネティック完全版</span>
-  <h1>1895年から130年。カイロプラクティックの原点と、あなたの体の本来の可能性</h1>
-  <p class="sub">どこから再生しても何の説明をしているか一目でわかる『左上シーンタイトル』を縦横すべてのシーンに常設し、スマホでも0.1秒で読める極太・4層縁取りキネティック字幕（音声連動の読み進めバー＋強調グラデーション＋動き演出）へ仕上げた最新版です。ハーベイ・リラードの紹介から『ポキッ!!』衝撃波→『聞こえます!!』＆音の文字演出、WHO基準4,200時間比較・100人中3人グラフまで飽きずに一気に見られます。</p>
+  <span class="badge">Mrボディハック × 中目黒 Rooton｜世界15言語 自動切替シアター（日本語スタジオ音声＋15言語字幕＆自動音声吹替）</span>
+  <h1 id="pageTitle">1895年から130年。カイロプラクティックの原点と、あなたの体の本来の可能性</h1>
+  <p class="sub" id="pageSub">お使いの端末の言語を自動判定し、日本人には日本語ナレーション、海外の方には各国語の字幕と音声へ自動切替します。</p>
+
+  <div class="lang-panel">
+    <div class="lang-head">
+      <div class="lang-label">🌐 言語を選択（自動判定対応・全15言語）</div>
+      <div class="audio-ctrl">
+        <button id="dubToggleBtn" class="audio-pill active" type="button">🔊 外国語音声の自動切替：ON</button>
+      </div>
+    </div>
+    <div class="lang-pills" id="langPills"></div>
+    <div class="status-bar" id="langStatus">判定中...</div>
+  </div>
+
   <div class="dual-players">
     <div class="pcol">
-      <h2>① 横長フル本編（16:9・YouTube本編）</h2>
+      <h2>① 横長フル本編（16:9・全12シーン）</h2>
       <div class="player-box">
-        <video controls playsinline preload="metadata" poster="thumb_1280x720.jpg?v=9">
-          <source src="chiro_history_v4_16x9.mp4?v=9" type="video/mp4">
-          <track kind="subtitles" srclang="en" label="English" src="chiro_history_en.vtt?v=9">
+        <video id="vid16" controls playsinline preload="metadata" crossorigin="anonymous" poster="thumb_1280x720.jpg?v=10">
+          <source id="src16" src="chiro_history_v4_16x9.mp4?v=10" type="video/mp4">
+          <track kind="subtitles" srclang="ja" label="日本語" src="subs/chiro_16x9.ja.vtt?v=10">
+          <track kind="subtitles" srclang="en" label="English" src="subs/chiro_16x9.en.vtt?v=10">
+          <track kind="subtitles" srclang="zh-Hant" label="繁體中文" src="subs/chiro_16x9.zh-Hant.vtt?v=10">
+          <track kind="subtitles" srclang="zh-Hans" label="简体中文" src="subs/chiro_16x9.zh-Hans.vtt?v=10">
+          <track kind="subtitles" srclang="ko" label="한국어" src="subs/chiro_16x9.ko.vtt?v=10">
+          <track kind="subtitles" srclang="es" label="Español" src="subs/chiro_16x9.es.vtt?v=10">
+          <track kind="subtitles" srclang="fr" label="Français" src="subs/chiro_16x9.fr.vtt?v=10">
+          <track kind="subtitles" srclang="de" label="Deutsch" src="subs/chiro_16x9.de.vtt?v=10">
+          <track kind="subtitles" srclang="pt" label="Português" src="subs/chiro_16x9.pt.vtt?v=10">
+          <track kind="subtitles" srclang="it" label="Italiano" src="subs/chiro_16x9.it.vtt?v=10">
+          <track kind="subtitles" srclang="th" label="ไทย" src="subs/chiro_16x9.th.vtt?v=10">
+          <track kind="subtitles" srclang="vi" label="Tiếng Việt" src="subs/chiro_16x9.vi.vtt?v=10">
+          <track kind="subtitles" srclang="id" label="Indonesia" src="subs/chiro_16x9.id.vtt?v=10">
+          <track kind="subtitles" srclang="hi" label="हिन्दी" src="subs/chiro_16x9.hi.vtt?v=10">
+          <track kind="subtitles" srclang="ar" label="العربية" src="subs/chiro_16x9.ar.vtt?v=10">
         </video>
       </div>
-      <p class="pnote">全12シーン＋エンディング（約2分22秒・全編極太キネティック字幕・衝撃波＆音波演出・WHO基準＆97%対3%比較グラフ・日英字幕つき）</p>
+      <p class="pnote">全12シーン＋エンディング（約2分24秒・全シーン左上タイトル常設・世界15言語の同期字幕＆自動音声切替対応）</p>
     </div>
     <div class="pcol short-col">
-      <h2>② 縦型ショート（9:16・YouTube / TikTok / Instagram / Threads）</h2>
+      <h2>② 縦型ショート（9:16・SNS正規版）</h2>
       <div class="player-box short-box">
-        <video controls playsinline preload="metadata">
-          <source src="chiro_history_v4_9x16.mp4?v=9" type="video/mp4">
+        <video id="vid9" controls playsinline preload="metadata" crossorigin="anonymous">
+          <source id="src9" src="chiro_history_v4_9x16.mp4?v=10" type="video/mp4">
+          <track kind="subtitles" srclang="ja" label="日本語" src="subs/chiro_9x16.ja.vtt?v=10">
+          <track kind="subtitles" srclang="en" label="English" src="subs/chiro_9x16.en.vtt?v=10">
+          <track kind="subtitles" srclang="zh-Hant" label="繁體中文" src="subs/chiro_9x16.zh-Hant.vtt?v=10">
+          <track kind="subtitles" srclang="zh-Hans" label="简体中文" src="subs/chiro_9x16.zh-Hans.vtt?v=10">
+          <track kind="subtitles" srclang="ko" label="한국어" src="subs/chiro_9x16.ko.vtt?v=10">
+          <track kind="subtitles" srclang="es" label="Español" src="subs/chiro_9x16.es.vtt?v=10">
+          <track kind="subtitles" srclang="fr" label="Français" src="subs/chiro_9x16.fr.vtt?v=10">
+          <track kind="subtitles" srclang="de" label="Deutsch" src="subs/chiro_9x16.de.vtt?v=10">
+          <track kind="subtitles" srclang="pt" label="Português" src="subs/chiro_9x16.pt.vtt?v=10">
+          <track kind="subtitles" srclang="it" label="Italiano" src="subs/chiro_9x16.it.vtt?v=10">
+          <track kind="subtitles" srclang="th" label="ไทย" src="subs/chiro_9x16.th.vtt?v=10">
+          <track kind="subtitles" srclang="vi" label="Tiếng Việt" src="subs/chiro_9x16.vi.vtt?v=10">
+          <track kind="subtitles" srclang="id" label="Indonesia" src="subs/chiro_9x16.id.vtt?v=10">
+          <track kind="subtitles" srclang="hi" label="हिन्दी" src="subs/chiro_9x16.hi.vtt?v=10">
+          <track kind="subtitles" srclang="ar" label="العربية" src="subs/chiro_9x16.ar.vtt?v=10">
         </video>
       </div>
-      <p class="pnote">ハーベイ・リラード紹介→『ポキッ!!』衝撃波→『聞こえます!!』＆音文字→4,200時間比較→100人中3人グラフまで極太キネティック字幕で仕上げた縦型ショート版</p>
+      <p class="pnote">全パート左上タイトル常設・世界15言語の同期字幕＆自動音声切替対応</p>
     </div>
   </div>
+
   <h2>実写原本と「生きていた時代の再現」比較</h2>
   <div class="pairs">
     <div class="pair">
@@ -93,81 +149,254 @@
       </div>
     </div>
   </div>
+
   <h2>全12シーン 絵コンテ＆ナレーション台本（検閲合格済み）</h2>
   <div class="sgrid">
     <div class="scard">
       <div class="smeta"><span class="snum">SCENE 01</span><span class="sact">Act I: 1895年の原点</span></div>
-      <img src="img/scene_01.jpg?v=9" alt="1895年・手ひとつの始まり">
+      <img src="img/scene_01.jpg?v=10" alt="1895年・手ひとつの始まり">
       <h3>1895年・手ひとつの始まり</h3>
       <p>1895年・アメリカ。たった「手ひとつ」から始まった、体の科学があります。</p>
     </div>
     <div class="scard">
       <div class="smeta"><span class="snum">SCENE 02</span><span class="sact">Act I: 1895年の原点</span></div>
-      <img src="img/scene_02.jpg?v=9" alt="創始者 D.D.パーマー">
+      <img src="img/scene_02.jpg?v=10" alt="創始者 D.D.パーマー">
       <h3>創始者 D.D.パーマー</h3>
       <p>創始者D.D.パーマーは、背骨と神経のつながりを毎日研究し続けていました。</p>
     </div>
     <div class="scard">
       <div class="smeta"><span class="snum">SCENE 03</span><span class="sact">Act I: 1895年の原点</span></div>
-      <img src="img/scene_03.jpg?v=9" alt="ハーベイ・リラードとの出会い">
+      <img src="img/scene_03.jpg?v=10" alt="ハーベイ・リラードとの出会い">
       <h3>ハーベイ・リラードとの出会い</h3>
       <p>そこへ来たのが、17年間ほぼ耳が聞こえなかった管理人ハーベイ・リラード。きっかけは、背中を痛めた日でした。</p>
     </div>
     <div class="scard">
       <div class="smeta"><span class="snum">SCENE 04</span><span class="sact">Act I: 1895年の原点</span></div>
-      <img src="img/scene_04.jpg?v=9" alt="両手ダブルリコイル「ポキッ!!」→「耳が聞こえます、先生!!」">
+      <img src="img/scene_04.jpg?v=10" alt="両手ダブルリコイル「ポキッ!!」→「耳が聞こえます、先生!!」">
       <h3>両手ダブルリコイル「ポキッ!!」→「耳が聞こえます、先生!!」</h3>
       <p>うつ伏せのリラードの背骨を、パーマーが両手のダブルリコイルで整えた直後…「ポキッ!!」驚いて身体を反らせたリラードは「うわっ！？ 耳が聞こえます、先生！！」と叫んだと言われます。これが「手による技術」カイロの始まりです。</p>
     </div>
     <div class="scard">
       <div class="smeta"><span class="snum">SCENE 05</span><span class="sact">Act II: 世界基準への進化</span></div>
-      <img src="img/scene_05.jpg?v=9" alt="B.J.パーマーと体系的な学問">
+      <img src="img/scene_05.jpg?v=10" alt="B.J.パーマーと体系的な学問">
       <h3>B.J.パーマーと体系的な学問</h3>
       <p>息子のB.J.パーマーが大学と研究体制を整え、感覚から「体系的な学問」へ進化させました。</p>
     </div>
     <div class="scard">
       <div class="smeta"><span class="snum">SCENE 06</span><span class="sact">Act II: 世界基準への進化</span></div>
-      <img src="img/scene_06.jpg?v=9" alt="神経の通り道と緊張の解放">
+      <img src="img/scene_06.jpg?v=10" alt="神経の通り道と緊張の解放">
       <h3>神経の通り道と緊張の解放</h3>
       <p>背骨は脳と全身をつなぐ神経の通り道。周囲の緊張がほどけて動きが戻ると、体じゅうの連携が一気にスムーズになります。</p>
     </div>
     <div class="scard">
       <div class="smeta"><span class="snum">SCENE 07</span><span class="sact">Act II: 世界基準への進化</span></div>
-      <img src="img/scene_07.jpg?v=9" alt="WHO国際基準（4,200時間+）vs 短期講習の約100倍の差">
+      <img src="img/scene_07.jpg?v=10" alt="WHO国際基準（4,200時間+）vs 短期講習の約100倍の差">
       <h3>WHO国際基準（4,200時間+）vs 短期講習の約100倍の差</h3>
       <p>世界保健機関（WHO）の国際基準とは、解剖学や神経学を4年制大学で4,200時間以上学ぶこと。海外では40カ国以上で国家資格となり、数日の講習とは学びの厚みがまるで違います。</p>
     </div>
     <div class="scard">
       <div class="smeta"><span class="snum">SCENE 08</span><span class="sact">Act III: 日本のリアルと約3%</span></div>
-      <img src="img/scene_08.jpg?v=9" alt="国内の約97%は自称カイロ｜WHO基準は100人にたった3人">
+      <img src="img/scene_08.jpg?v=10" alt="国内の約97%は自称カイロ｜WHO基準は100人にたった3人">
       <h3>国内の約97%は自称カイロ｜WHO基準は100人にたった3人</h3>
       <p>ところが日本はまだ法規制がなく、わずか数日の講習でもカイロと名乗れてしまいます。そのため国内の約97%は国際基準外の「自称カイロ」。WHO基準の修了者は100人にたった3人、わずか約3%だけなんです。</p>
     </div>
     <div class="scard">
       <div class="smeta"><span class="snum">SCENE 09</span><span class="sact">Act III: 日本のリアルと約3%</span></div>
-      <img src="img/scene_09.jpg?v=9" alt="WHO基準カイロプラクター・杉山慶彦">
+      <img src="img/scene_09.jpg?v=10" alt="WHO基準カイロプラクター・杉山慶彦">
       <h3>WHO基準カイロプラクター・杉山慶彦</h3>
       <p>私・杉山慶彦も20年間、腰の痛みに苦しみました。だから東京カレッジ・オブ・カイロプラクティックで4,200時間以上を学び抜いたのです。</p>
     </div>
     <div class="scard">
       <div class="smeta"><span class="snum">SCENE 10</span><span class="sact">Act IV: 本来の可能性を解放する喜び</span></div>
-      <img src="img/scene_10.jpg?v=9" alt="中目黒 Rooton のやさしいケア">
+      <img src="img/scene_10.jpg?v=10" alt="中目黒 Rooton のやさしいケア">
       <h3>中目黒 Rooton のやさしいケア</h3>
       <p>中目黒のRootonでは、痛い場所だけをもまずに、背骨・神経・筋膜のつながりを確かめ、やさしい手で緊張をほどきます。</p>
     </div>
     <div class="scard">
       <div class="smeta"><span class="snum">SCENE 11</span><span class="sact">Act IV: 本来の可能性を解放する喜び</span></div>
-      <img src="img/scene_11.jpg?v=9" alt="体本来の可能性を解放する喜び">
+      <img src="img/scene_11.jpg?v=10" alt="体本来の可能性を解放する喜び">
       <h3>体本来の可能性を解放する喜び</h3>
       <p>余分な力みが抜けると、呼吸も一歩目も驚くほど軽やかに。自分の体が持つ本来の可能性を解放する喜びを、ぜひ体感してください。</p>
     </div>
     <div class="scard">
       <div class="smeta"><span class="snum">SCENE 12</span><span class="sact">Act IV: 本来の可能性を解放する喜び</span></div>
-      <img src="img/scene_12.jpg?v=9" alt="130年のバトンを、あなたの体へ">
+      <img src="img/scene_12.jpg?v=10" alt="130年のバトンを、あなたの体へ">
       <h3>130年のバトンを、あなたの体へ</h3>
       <p>1895年のあの手から130年。本物のカイロプラクティックで、あなたの体をもっと自由へ。中目黒 Rooton でお待ちしています。</p>
     </div>
   </div>
 </div>
+
+<script>
+(() => {
+  const LANGS = [{"code": "ja", "yt_cap": "ja", "yt_loc": "ja", "speech": "ja-JP", "flag": "🇯🇵", "name": "日本語", "ui_title": "1895年から130年。カイロプラクティックの原点と、あなたの体の本来の可能性", "ui_sub": "お使いの言語に合わせて字幕と音声を自動切替します。上部のボタンからいつでも15言語へ切り替えられます。"}, {"code": "en", "yt_cap": "en", "yt_loc": "en", "speech": "en-US", "flag": "🇺🇸", "name": "English", "ui_title": "130 Years of Chiropractic: From 1895 to Your Body's True Potential", "ui_sub": "Subtitles and audio automatically adapt to your language. Switch freely among 15 world languages anytime."}, {"code": "zh-Hant", "yt_cap": "zh-Hant", "yt_loc": "zh-TW", "speech": "zh-TW", "flag": "🇹🇼", "name": "繁體中文", "ui_title": "始於1895年的130年歷史：脊骨神經醫學的起點與身體的真正潛能", "ui_sub": "系統會依您的語言自動切換字幕與語音，您也可隨時於上方切換15國語言。"}, {"code": "zh-Hans", "yt_cap": "zh-Hans", "yt_loc": "zh-CN", "speech": "zh-CN", "flag": "🇨🇳", "name": "简体中文", "ui_title": "始于1895年的130年历程：脊骨神经医学的起点与身体的真正潜能", "ui_sub": "系统将根据您的语言自动切换字幕与语音，随时可在上方自由切换15种语言。"}, {"code": "ko", "yt_cap": "ko", "yt_loc": "ko", "speech": "ko-KR", "flag": "🇰🇷", "name": "한국어", "ui_title": "1895년부터 130년, 카이로프랙틱의 기원과 몸 본래의 가능성", "ui_sub": "기기 언어에 맞춰 자막과 음성이 자동 전환됩니다. 상단 버튼으로 15개 언어를 자유롭게 선택하세요."}, {"code": "es", "yt_cap": "es", "yt_loc": "es", "speech": "es-ES", "flag": "🇪🇸", "name": "Español", "ui_title": "130 años de quiropráctica: desde 1895 hasta el verdadero potencial de tu cuerpo", "ui_sub": "Los subtítulos y el audio se adaptan automáticamente a tu idioma. Cambia entre 15 idiomas cuando quieras."}, {"code": "fr", "yt_cap": "fr", "yt_loc": "fr", "speech": "fr-FR", "flag": "🇫🇷", "name": "Français", "ui_title": "130 ans de chiropraxie : de 1895 au plein potentiel de votre corps", "ui_sub": "Les sous-titres et l'audio s'adaptent automatiquement à votre langue parmi 15 langues mondiales."}, {"code": "de", "yt_cap": "de", "yt_loc": "de", "speech": "de-DE", "flag": "🇩🇪", "name": "Deutsch", "ui_title": "130 Jahre Chiropraktik: Von 1895 zum vollen Potenzial Ihres Körpers", "ui_sub": "Untertitel und Ton passen sich automatisch Ihrer Sprache an. Jederzeit zwischen 15 Sprachen wechseln."}, {"code": "pt", "yt_cap": "pt", "yt_loc": "pt", "speech": "pt-BR", "flag": "🇧🇷", "name": "Português", "ui_title": "130 anos de quiropraxia: de 1895 ao verdadeiro potencial do seu corpo", "ui_sub": "Legendas e áudio se ajustam automaticamente ao seu idioma. Alterne entre 15 idiomas a qualquer momento."}, {"code": "it", "yt_cap": "it", "yt_loc": "it", "speech": "it-IT", "flag": "🇮🇹", "name": "Italiano", "ui_title": "130 anni di chiropratica: dal 1895 al vero potenziale del tuo corpo", "ui_sub": "Sottotitoli e audio si adattano automaticamente alla tua lingua tra 15 lingue internazionali."}, {"code": "th", "yt_cap": "th", "yt_loc": "th", "speech": "th-TH", "flag": "🇹🇭", "name": "ไทย", "ui_title": "130 ปีแห่งไคโรแพรคติก จากปี 1895 สู่ศักยภาพที่แท้จริงของร่างกายคุณ", "ui_sub": "คำบรรยายและเสียงปรับตามภาษาของคุณโดยอัตโนมัติ เปลี่ยนได้ 15 ภาษาทั่วโลกทุกเมื่อ"}, {"code": "vi", "yt_cap": "vi", "yt_loc": "vi", "speech": "vi-VN", "flag": "🇻🇳", "name": "Tiếng Việt", "ui_title": "130 năm Trị liệu Thần kinh Cột sống: Từ 1895 đến tiềm năng thực sự của cơ thể", "ui_sub": "Phụ đề và âm thanh tự động chuyển theo ngôn ngữ của bạn với 15 ngôn ngữ quốc tế."}, {"code": "id", "yt_cap": "id", "yt_loc": "id", "speech": "id-ID", "flag": "🇮🇩", "name": "Indonesia", "ui_title": "130 Tahun Kiropraktik: Dari 1895 Menuju Potensi Sejati Tubuh Anda", "ui_sub": "Subtitle dan audio otomatis menyesuaikan bahasa Anda. Bebas pilih dari 15 bahasa dunia."}, {"code": "hi", "yt_cap": "hi", "yt_loc": "hi", "speech": "hi-IN", "flag": "🇮🇳", "name": "हिन्दी", "ui_title": "काइरोप्रैक्टिक के 130 वर्ष: 1895 से आपके शरीर की वास्तविक क्षमता तक", "ui_sub": "सबटाइटल और ऑडियो आपकी भाषा के अनुसार स्वतः बदलते हैं। कभी भी 15 भाषाओं में बदलें।"}, {"code": "ar", "yt_cap": "ar", "yt_loc": "ar", "speech": "ar-SA", "flag": "🇸🇦", "name": "العربية", "ui_title": "130 عاماً من تقويم العمود الفقري: من 1895 إلى الإمكانات الحقيقية لجسدك", "ui_sub": "تتبدل الترجمة والصوت تلقائياً حسب لغتك مع إمكانية الاختيار بين 15 لغة عالمية."}];
+  const HAS_STUDIO_EN = false;
+  const VER = "10";
+  const vid16 = document.getElementById("vid16");
+  const vid9 = document.getElementById("vid9");
+  const pillsWrap = document.getElementById("langPills");
+  const statusEl = document.getElementById("langStatus");
+  const titleEl = document.getElementById("pageTitle");
+  const subEl = document.getElementById("pageSub");
+  const dubBtn = document.getElementById("dubToggleBtn");
+
+  let currentLang = "ja";
+  let autoDubEnabled = true;
+  let lastSpokenKey = "";
+
+  function detectLang() {
+    const urlLang = new URLSearchParams(location.search).get("lang");
+    const raw = (urlLang || navigator.language || "ja").toLowerCase();
+    if (raw.startsWith("ja")) return "ja";
+    if (raw === "zh-tw" || raw === "zh-hk" || raw === "zh-hant") return "zh-Hant";
+    if (raw.startsWith("zh")) return "zh-Hans";
+    const base = raw.split("-")[0];
+    const match = LANGS.find(l => l.code.toLowerCase() === raw || l.code.toLowerCase() === base);
+    return match ? match.code : "en";
+  }
+
+  function stopSpeech() {
+    try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (_e) {}
+    lastSpokenKey = "";
+  }
+
+  function pickVoice(speechTag) {
+    if (!("speechSynthesis" in window)) return null;
+    const voices = window.speechSynthesis.getVoices() || [];
+    const low = speechTag.toLowerCase();
+    const base = low.split("-")[0];
+    return voices.find(v => v.lang.toLowerCase() === low) || voices.find(v => v.lang.toLowerCase().startsWith(base)) || null;
+  }
+
+  function speakCue(text, langMeta) {
+    if (!autoDubEnabled || !("speechSynthesis" in window)) return;
+    if (langMeta.code === "ja") return;
+    if (langMeta.code === "en" && HAS_STUDIO_EN) return; // Uses studio English MP4 directly!
+    const clean = String(text || "").replace(/[「」『』“”«»„]/g, "").trim();
+    if (!clean) return;
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(clean);
+      u.lang = langMeta.speech;
+      const v = pickVoice(langMeta.speech);
+      if (v) u.voice = v;
+      u.rate = 1.08;
+      window.speechSynthesis.speak(u);
+    } catch (_e) {}
+  }
+
+  function bindVideo(videoEl, jaSrc, enSrc) {
+    videoEl.addEventListener("pause", stopSpeech);
+    videoEl.addEventListener("ended", stopSpeech);
+    videoEl.addEventListener("seeking", stopSpeech);
+    const bindTrackEvents = () => {
+      for (const tr of videoEl.textTracks) {
+        tr.oncuechange = () => {
+          if (videoEl.paused || tr.language !== currentLang) return;
+          const langMeta = LANGS.find(l => l.code === currentLang);
+          if (!langMeta || currentLang === "ja" || (currentLang === "en" && HAS_STUDIO_EN)) {
+            videoEl.volume = 1.0;
+            return;
+          }
+          if (autoDubEnabled) {
+            videoEl.volume = 0.16;
+            const active = tr.activeCues && tr.activeCues[0];
+            if (active && active.text) {
+              const key = `${currentLang}_${active.startTime}`;
+              if (key !== lastSpokenKey) {
+                lastSpokenKey = key;
+                speakCue(active.text, langMeta);
+              }
+            }
+          } else {
+            videoEl.volume = 1.0;
+          }
+        };
+      }
+    };
+    videoEl.addEventListener("loadedmetadata", bindTrackEvents);
+    bindTrackEvents();
+    return { jaSrc, enSrc };
+  }
+
+  const meta16 = bindVideo(vid16, `chiro_history_v4_16x9.mp4?v=${VER}`, `chiro_history_en_16x9.mp4?v=${VER}`);
+  const meta9 = bindVideo(vid9, `chiro_history_v4_9x16.mp4?v=${VER}`, `chiro_history_en_9x16.mp4?v=${VER}`);
+
+  function swapVideoSourceIfNeeded(videoEl, meta, wantStudioEn) {
+    const targetSrc = wantStudioEn ? meta.enSrc : meta.jaSrc;
+    const srcTag = videoEl.querySelector("source");
+    if (!srcTag || srcTag.getAttribute("src") === targetSrc) return;
+    const t = videoEl.currentTime || 0;
+    const wasPlaying = !videoEl.paused;
+    srcTag.setAttribute("src", targetSrc);
+    videoEl.load();
+    videoEl.addEventListener("loadedmetadata", () => {
+      try { videoEl.currentTime = Math.min(t, Math.max(0, videoEl.duration - 0.5)); } catch (_e) {}
+      if (wasPlaying) videoEl.play().catch(() => {});
+    }, { once: true });
+  }
+
+  function applyLanguage(code) {
+    stopSpeech();
+    currentLang = code;
+    const langMeta = LANGS.find(l => l.code === code) || LANGS[0];
+    document.documentElement.lang = code;
+    document.documentElement.dir = code === "ar" ? "rtl" : "ltr";
+    titleEl.textContent = langMeta.ui_title;
+    subEl.textContent = langMeta.ui_sub;
+
+    const useStudioEn = HAS_STUDIO_EN && code === "en";
+    swapVideoSourceIfNeeded(vid16, meta16, useStudioEn);
+    swapVideoSourceIfNeeded(vid9, meta9, useStudioEn);
+
+    for (const v of [vid16, vid9]) {
+      v.volume = (code === "ja" || useStudioEn || !autoDubEnabled) ? 1.0 : 0.16;
+      for (const tr of v.textTracks) {
+        if (code === "ja") {
+          tr.mode = "disabled"; // Japanese native narration + burned-in bold JP kinetic subtitles!
+        } else {
+          tr.mode = (tr.language === code) ? "showing" : "disabled";
+        }
+      }
+    }
+
+    for (const btn of pillsWrap.querySelectorAll(".lpill")) {
+      btn.classList.toggle("active", btn.dataset.code === code);
+    }
+
+    if (code === "ja") {
+      statusEl.textContent = "🇯🇵 現在：日本語オリジナル音声（スタジオ収録・画面テロップ内蔵）で再生します。";
+    } else if (useStudioEn) {
+      statusEl.textContent = "🇺🇸 現在：英語スタジオ収録音声（ネイティブ英語版映像＋英語字幕）へ自動切替中です。";
+    } else if (autoDubEnabled) {
+      statusEl.textContent = `${langMeta.flag} 現在：${langMeta.name} の字幕＋自動音声吹替（BGM維持）へ切替中です。`;
+    } else {
+      statusEl.textContent = `${langMeta.flag} 現在：${langMeta.name} の公式字幕を表示中です（音声はオリジナル）。`;
+    }
+  }
+
+  for (const m of LANGS) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "lpill";
+    b.dataset.code = m.code;
+    b.textContent = `${m.flag} ${m.name}`;
+    b.addEventListener("click", () => applyLanguage(m.code));
+    pillsWrap.appendChild(b);
+  }
+
+  dubBtn.addEventListener("click", () => {
+    autoDubEnabled = !autoDubEnabled;
+    dubBtn.classList.toggle("active", autoDubEnabled);
+    dubBtn.textContent = autoDubEnabled ? "🔊 外国語音声の自動切替：ON" : "🔇 外国語音声の自動切替：OFF（字幕のみ）";
+    applyLanguage(currentLang);
+  });
+
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.onvoiceschanged = () => {};
+  }
+  applyLanguage(detectLang());
+})();
+</script>
 </body>
 </html>
