@@ -1,628 +1,402 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#05080D" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="theme-color" content="#12100E" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="robots" content="noindex, nofollow" />
-  <title>J.A.R.V.I.S. 総司令室</title>
-  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
-  <link rel="apple-touch-icon" href="./icon.svg" />
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261123d" />
+  <title>Studio Desk — マスター作業台</title>
+  <link rel="icon" type="image/svg+xml" href="./icon.svg?v=20261214d" />
+  <link rel="manifest" href="./manifest.json?v=20261214d" />
+  <link rel="stylesheet" href="./styles.css?v=20261214d" />
 </head>
 <body>
-  <!-- ⚡ 重厚アーク・イグニッション起動オーバーレイ（PC / スマホ用、Watchモードでは非表示） -->
-  <section class="boot-overlay" id="boot-overlay" aria-label="J.A.R.V.I.S. 起動画面" hidden>
-    <canvas id="arc-boot-canvas" aria-hidden="true"></canvas>
-    <div class="boot-grid-backdrop" aria-hidden="true"></div>
-
-    <div class="boot-center-core">
-      <div class="boot-mark-badge">STARK-INSPIRED COMMAND OS // MARK VII</div>
-      <div class="boot-logo-text" id="boot-logo-text">J.A.R.V.I.S.</div>
-      <p class="boot-logo-sub">JUST A RATHER VERY INTELLIGENT SYSTEM</p>
-
-      <div class="boot-standby-controls" id="boot-standby-controls">
-        <button type="button" class="boot-trigger-btn" id="boot-trigger-btn">
-          <span class="boot-btn-core" aria-hidden="true"></span>
-          <span>⚡ SYSTEM BOOT</span>
-        </button>
-        <button type="button" class="boot-silent-btn" id="boot-silent-skip-btn">
-          <span>🔇 静かに即起動（無音で開く）</span>
-        </button>
-        <p class="boot-standby-status" id="boot-standby-status">待機中 — システム点検スタンバイ完了</p>
-      </div>
-
-      <div class="boot-sequence-panel" id="boot-sequence-panel" hidden>
-        <div class="boot-phase-row">
-          <span class="boot-phase-label" id="boot-phase-label">ARC CORE IGNITION...</span>
-          <span class="boot-phase-pct" id="boot-phase-pct">0%</span>
-        </div>
-        <div class="boot-progress-track">
-          <div class="boot-progress-fill" id="boot-progress-fill"></div>
-        </div>
-        <div class="boot-diag-log" id="boot-diag-log" aria-live="polite"></div>
-        <button type="button" class="boot-skip-inline" id="boot-skip-inline-btn">
-          タップまたは Esc キーでスキップ ➔
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <!-- 最上部スリムHUDバー（高さ56px・ライブ光波形＋稼働ランプ＋リアルタイム時計） -->
-  <header class="top-bar" id="top-bar">
-    <div class="top-bar-inner">
-      <div class="brand-cluster">
-        <span class="live-dot" id="header-live-dot" aria-hidden="true"></span>
-        <h1 class="brand-title">J.A.R.V.I.S.</h1>
-        <span class="brand-sub">統合司令センター</span>
-      </div>
-
-      <div class="wave-holder" aria-hidden="true">
-        <canvas id="wave-canvas" width="280" height="28"></canvas>
-      </div>
-
-      <div class="header-controls">
-        <div class="hud-clock" id="hud-clock" aria-label="現在時刻">--:--:--</div>
-        <div class="briefing-pill-desktop" id="briefing-pill-desktop" hidden>
-          <span>朝通知：</span>
-          <strong id="briefing-desktop-text">確認中</strong>
-        </div>
-        <button type="button" class="icon-btn icon-only-compact" id="sound-toggle-btn" title="効果音・起動音の設定" aria-label="効果音の切り替え">
-          <span id="sound-toggle-icon">🔊</span>
-        </button>
-        <button type="button" class="icon-btn cyan-ghost" id="replay-boot-btn" hidden title="起動アニメーションを再演" aria-label="起動アニメーションを再演">
-          <span aria-hidden="true">⚡</span><span class="hud-label-sm">再演</span>
-        </button>
-        <button type="button" class="icon-btn" id="pairing-open-btn" hidden title="スマホ・時計の初期接続リンクを表示" aria-label="端末接続リンクを表示">
-          <span aria-hidden="true">📱</span><span class="hud-label-sm">端末</span>
-        </button>
-        <button type="button" class="icon-btn" id="refresh-btn" aria-label="最新の状態に更新">
-          <span aria-hidden="true">🔄</span><span class="hud-label-sm">更新</span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- 🔐 本人専用ペアリング画面（リモートでキー未登録の時のみ表示・内部情報は一切出さない） -->
-  <section class="pairing-screen" id="pairing-screen" hidden>
-    <form class="pairing-card" id="pairing-form">
-      <span class="pairing-badge">🔐 本人専用ゲート</span>
-      <h2 class="pairing-title">J.A.R.V.I.S. 端末ペアリング</h2>
-      <p class="pairing-desc">
-        自宅PCで発行された専用ペアリングURLを開くか、64文字の専用合言葉キーを一度だけ入力してください。登録後はホーム画面のアイコンから自動でつながります。
-      </p>
-      <label for="pairing-key-input" class="meter-label">専用合言葉キー（64文字）</label>
-      <input
-        type="password"
-        id="pairing-key-input"
-        class="pairing-input"
-        placeholder="64文字の英数字キーを入力"
-        autocomplete="off"
-        spellcheck="false"
-        required
-      />
-      <p class="pairing-error" id="pairing-error" hidden></p>
-      <button type="submit" class="cmd-btn gold">この端末をペアリングして開く</button>
-    </form>
-  </section>
-
-  <!-- メイン総司令室（PC & Galaxy スマホ画面） -->
-  <main class="command-shell" id="command-shell" hidden>
-    <!-- スマホ幅用の次回ブリーフィング表示帯 -->
-    <div class="briefing-strip-mobile" id="briefing-strip-mobile">
-      <span>🌅 次回ブリーフィング</span>
-      <strong id="briefing-mobile-text">--:--</strong>
-    </div>
-
-    <!-- 🖥️ サイバー・モニタードック（ワンタップで司令ブリッジ ⇄ 中央作業モニター切替） -->
-    <section class="monitor-dock-panel hud-frame" id="workspace-stage" aria-label="作業モニター切替ドック">
-      <div class="monitor-dock-head">
-        <div class="monitor-dock-title-group">
-          <span class="hud-code-tag">APP LAUNCHER // DIRECT WORKSPACE</span>
-          <span class="monitor-dock-hint">タップで全画面（新しいタブ）で直接開きます（枠内エラーなし）</span>
-        </div>
-        <div class="monitor-dock-tools">
-          <button type="button" class="icon-btn cyan-ghost" id="split-toggle-btn" title="PC画面で2つのモニターを横に並べて同時作業">
-            <span>◫ 2画面分割</span>
-          </button>
-          <button type="button" class="icon-btn gold-ghost" id="add-monitor-btn" title="好きなWebページやツールをモニター追加">
-            <span>＋ モニター追加</span>
-          </button>
+  <!-- 初回のみ：外出先スマホから開いた場合の端末接続画面 -->
+  <section id="pairing-overlay" class="pairing-overlay" hidden>
+    <div class="pairing-card">
+      <div class="pairing-head">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="4" width="18" height="16" rx="3" />
+            <line x1="3" y1="9" x2="21" y2="9" />
+            <line x1="9" y1="9" x2="9" y2="20" />
+          </svg>
+        </span>
+        <div>
+          <h1 class="pairing-title">Studio Desk 端末接続</h1>
+          <p class="pairing-sub">自宅PCと安全につなぐため、初回だけ専用キーを入力してください。</p>
         </div>
       </div>
 
-      <div class="monitor-dock-list" id="monitor-dock-list"></div>
-
-      <!-- 📺 ハイブリッド中央作業モニター枠（通常時は非表示、システム選択時に展開） -->
-      <div class="monitor-bay" id="monitor-bay" hidden>
-        <div class="monitor-bay-grid" id="monitor-bay-grid">
-          <!-- MONITOR 01 (Primary Pane A) -->
-          <section class="monitor-pane" id="monitor-pane-a" aria-label="メイン作業モニター 01">
-            <div class="monitor-scan-sweep" aria-hidden="true"></div>
-            <div class="monitor-pane-bar">
-              <div class="monitor-pane-id">
-                <span class="monitor-slot-tag">MON-01</span>
-                <label class="sr-only" for="monitor-select-a">モニター01の表示切替</label>
-                <select id="monitor-select-a" class="monitor-pane-select"></select>
-              </div>
-              <div class="monitor-pane-actions">
-                <button type="button" class="pane-action-btn" id="pane-a-reload" title="モニターを再読み込み">🔄 再読込</button>
-                <a class="pane-action-btn" id="pane-a-popout" href="#" target="_blank" rel="noopener noreferrer" title="新しいタブで大きく開く">↗ 別タブ</a>
-                <button type="button" class="pane-action-btn close" id="pane-a-close" title="司令ブリッジへ戻る">🏠 戻る</button>
-              </div>
-            </div>
-            <div class="monitor-pane-body" id="pane-a-body"></div>
-          </section>
-
-          <!-- MONITOR 02 (Secondary Pane B — Desktop Split Mode) -->
-          <section class="monitor-pane" id="monitor-pane-b" aria-label="サブ作業モニター 02" hidden>
-            <div class="monitor-scan-sweep" aria-hidden="true"></div>
-            <div class="monitor-pane-bar">
-              <div class="monitor-pane-id">
-                <span class="monitor-slot-tag gold">MON-02</span>
-                <label class="sr-only" for="monitor-select-b">モニター02の表示切替</label>
-                <select id="monitor-select-b" class="monitor-pane-select"></select>
-              </div>
-              <div class="monitor-pane-actions">
-                <button type="button" class="pane-action-btn" id="pane-b-reload" title="モニターを再読み込み">🔄 再読込</button>
-                <a class="pane-action-btn" id="pane-b-popout" href="#" target="_blank" rel="noopener noreferrer" title="新しいタブで大きく開く">↗ 別タブ</a>
-                <button type="button" class="pane-action-btn close" id="pane-b-close" title="2画面分割を閉じる">✕ 閉じる</button>
-              </div>
-            </div>
-            <div class="monitor-pane-body" id="pane-b-body"></div>
-          </section>
-        </div>
-      </div>
-    </section>
-
-    <!-- 🛡️ 司令ブリッジ（全体状況・承認・遠隔操作・PC健康・一言オーダー） -->
-    <div class="bridge-view" id="bridge-view">
-      <!-- 承認センター（0件時はスリム1行／承認待ち発生時は2択決裁カード） -->
-      <section class="approval-zone" aria-label="承認センター">
-        <div class="approval-empty-bar hud-frame" id="approval-empty-bar">
-          <span class="approval-empty-text">
-            <span class="approval-check-mark">✓</span>
-            <span>現在、承認待ちの項目はありません — 公開・送信・投資・お金は必ずここで確認します</span>
-          </span>
-        </div>
-        <div class="approval-cards-list" id="approval-cards-list" hidden></div>
-      </section>
-
-      <!-- 📡 執事ブリーフィング（朝＆夜21:00 AI 3行要約カード） -->
-      <section class="panel hud-frame briefing-card" id="butler-briefing-panel" aria-labelledby="butler-briefing-heading">
-        <div class="panel-head">
-          <div class="briefing-card-title-row">
-            <h2 class="panel-title" id="butler-briefing-heading">📡 執事ブリーフィング（朝＆夜21:00 AI要約）</h2>
-            <span class="grill-cat-badge gold" id="briefing-kind-badge">確認中</span>
-            <span class="panel-note" id="briefing-updated-at">--:--</span>
-          </div>
-          <div class="briefing-card-actions">
-            <button type="button" class="subtle-action-btn" id="briefing-refresh-btn">🔄 今すぐ要約</button>
-            <button type="button" class="subtle-action-btn" id="briefing-notify-btn">📲 スマホへ送る</button>
-          </div>
-        </div>
-        <p class="briefing-summary-body" id="briefing-summary-text">稼働状況を読み込んでおります。少々お待ちくださいませ。</p>
-      </section>
-
-      <!-- 🚨 自動見張り ＆ 安全復旧パネル -->
-      <section class="panel hud-frame watchdog-card" id="watchdog-panel" aria-labelledby="watchdog-heading">
-        <div class="panel-head">
-          <div class="briefing-card-title-row">
-            <h2 class="panel-title" id="watchdog-heading">🚨 自動見張り ＆ 安全復旧</h2>
-            <span class="watchdog-badge ok" id="watchdog-badge">全系統 異常なし</span>
-          </div>
-          <div class="watchdog-head-right">
-            <span class="panel-note" id="watchdog-last-checked">待機中</span>
-            <button type="button" class="subtle-action-btn" id="watchdog-check-btn">🔍 今すぐ点検</button>
-          </div>
-        </div>
-        <div class="watchdog-alerts-list" id="watchdog-alerts-list">
-          <div class="watchdog-ok-line">主要サービス・Obsidian同期・空き容量はすべて安定しています。</div>
-        </div>
-        <details class="watchdog-history-wrap" id="watchdog-history-wrap" hidden>
-          <summary>直近の自動復旧・見張り記録を見る</summary>
-          <div class="watchdog-history-list" id="watchdog-history-list"></div>
-        </details>
-      </section>
-
-      <!-- 非対称2カラム：左＝基幹システム稼働＆リモコン ／ 右＝PC健康＆保守＆高速ワープ -->
-      <div class="main-grid">
-        <div class="panel-group">
-          <section class="panel hud-frame" aria-labelledby="systems-heading">
-            <div class="panel-head">
-              <h2 class="panel-title" id="systems-heading">稼働システム ＆ 遠隔スイッチ</h2>
-              <span class="panel-note" id="updated-time-label">自動更新中</span>
-            </div>
-            <div class="systems-stack" id="systems-stack"></div>
-          </section>
-
-          <!-- 1タップ高速ワープドック -->
-          <section class="panel hud-frame" aria-labelledby="warp-heading">
-            <div class="panel-head">
-              <h2 class="panel-title" id="warp-heading">1タップ高速ワープ</h2>
-              <span class="panel-note">制作スタジオ・個人アプリを即起動</span>
-            </div>
-            <div class="warp-grid" id="warp-grid"></div>
-          </section>
-        </div>
-
-        <div class="panel-group">
-          <!-- PC健康状態 ＆ アーク炉型サイバー計器 -->
-          <section class="panel hud-frame" aria-labelledby="health-heading">
-            <div class="panel-head">
-              <h2 class="panel-title" id="health-heading">自宅PCの健康 ＆ アーク計器</h2>
-              <span class="hud-code-tag subtle">ARC TELEMETRY</span>
-            </div>
-
-            <div class="quiet-banner" id="quiet-banner" data-quiet="quiet">
-              <span id="quiet-icon">🟢</span>
-              <span id="quiet-label">静音・省電力で稼働中</span>
-            </div>
-
-            <div class="meters-grid">
-              <div class="meter-box arc-box">
-                <div class="arc-gauge" aria-hidden="true">
-                  <svg viewBox="0 0 80 80" class="arc-svg">
-                    <circle class="arc-track" cx="40" cy="40" r="32"></circle>
-                    <circle class="arc-fill cyan" id="cpu-ring" cx="40" cy="40" r="32"></circle>
-                  </svg>
-                  <span class="arc-center-val" id="cpu-val">--%</span>
-                </div>
-                <span class="meter-label">頭脳の負荷 (CPU)</span>
-                <span class="meter-sub">ファンの静かさ目安</span>
-                <div class="meter-bar"><div class="meter-fill" id="cpu-bar" style="width: 0%"></div></div>
-              </div>
-
-              <div class="meter-box arc-box">
-                <div class="arc-gauge" aria-hidden="true">
-                  <svg viewBox="0 0 80 80" class="arc-svg">
-                    <circle class="arc-track" cx="40" cy="40" r="32"></circle>
-                    <circle class="arc-fill cyan" id="mem-ring" cx="40" cy="40" r="32"></circle>
-                  </svg>
-                  <span class="arc-center-val" id="mem-val">--%</span>
-                </div>
-                <span class="meter-label">作業メモリ</span>
-                <span class="meter-sub" id="mem-free-sub">空き -- GB</span>
-                <div class="meter-bar"><div class="meter-fill" id="mem-bar" style="width: 0%"></div></div>
-              </div>
-
-              <div class="meter-box arc-box">
-                <div class="arc-gauge" aria-hidden="true">
-                  <svg viewBox="0 0 80 80" class="arc-svg">
-                    <circle class="arc-track" cx="40" cy="40" r="32"></circle>
-                    <circle class="arc-fill gold" id="disk-ring" cx="40" cy="40" r="32"></circle>
-                  </svg>
-                  <span class="arc-center-val" id="disk-val">-- GB</span>
-                </div>
-                <span class="meter-label">保存容量の空き</span>
-                <span class="meter-sub" id="disk-pct-sub">使用 --%</span>
-                <div class="meter-bar"><div class="meter-fill gold" id="disk-bar" style="width: 0%"></div></div>
-              </div>
-            </div>
-
-            <div class="briefing-schedule-note">
-              <span id="briefing-detail-label">次回ブリーフィング：計算中</span>
-              <span id="briefing-rule-label">水木金 08:50 ／ 土日 07:00 ／ 月火 08:00 ／ 夜 21:00</span>
-            </div>
-
-            <div class="bloat-strip" id="bloat-strip">
-              <span class="bloat-chip" id="bloat-summary-text">🧹 整理できる一時ゴミ：確認中...</span>
-              <span class="bloat-schedule-pill" id="daily-clean-badge">🕒 毎日 03:00 自動掃除</span>
-            </div>
-          </section>
-
-          <!-- ワンタップ保守・PCフルパワー解放アクション -->
-          <section class="panel hud-frame" aria-labelledby="maint-heading">
-            <div class="panel-head">
-              <h2 class="panel-title" id="maint-heading">ワンタップ保守・PCフルパワー解放</h2>
-              <span class="panel-note">1回押すだけでメモリ＆ゴミ一掃</span>
-            </div>
-            <div class="maint-actions">
-              <button type="button" class="cmd-btn boost-primary" id="btn-pc-boost">
-                <span>⚡ PCフルパワー解放（メモリ＆一時ゴミ一掃）</span>
-              </button>
-              <label class="cm-check-row boost-opt-row">
-                <input type="checkbox" id="boost-stop-heavy" checked />
-                <span>重い一時アプリ（投資・動画スタジオ）も同時に止める</span>
-              </label>
-              <div class="boost-result-card" id="boost-result-card" hidden aria-live="polite"></div>
-              <button type="button" class="cmd-btn" id="btn-maintain">
-                <span>🧹 データ整理・記録同期のみ実行</span>
-              </button>
-              <button type="button" class="cmd-btn gold" id="btn-quiet-mode">
-                <span>🌙 重いアプリを一括オフ（静音モード）</span>
-              </button>
-              <button type="button" class="cmd-btn" id="btn-test-notify">
-                <span>📲 スマホ＆Watchへテスト通知を送る</span>
-              </button>
-            </div>
-          </section>
-        </div>
-      </div>
-
-      <!-- 🧠 J.A.R.V.I.S. 参謀コンソール（3タブ統合：参謀チャット / AI壁打ち / ミッションボード） -->
-      <section class="order-panel hud-frame" id="order-panel" aria-labelledby="order-heading">
-        <div class="panel-head advisor-panel-head">
-          <div class="advisor-title-wrap">
-            <h2 class="panel-title" id="order-heading">🧠 J.A.R.V.I.S. 参謀コンソール</h2>
-            <span class="panel-note" id="ai-brain-subtitle">最高峰ダンディー執事が状況を見て助言します</span>
-          </div>
-          <div class="advisor-head-controls">
-            <label for="ai-model-select" class="sr-only">AI頭脳モデル選択</label>
-            <select id="ai-model-select" class="ai-model-select" aria-label="AI頭脳モデル選択">
-              <option value="gemini-4-neon-xhigh">🧠 Gemini 4 Neon XHigh（最強思考・Ultra契約済）</option>
-              <option value="gemini-4-neon-high">✨ Gemini 4 Neon High（高品質バランス・Ultra契約済）</option>
-              <option value="gemini-4-carbon">💎 Gemini 4 Carbon High（実装主力・Ultra契約済）</option>
-              <option value="claude-opus">👑 Claude Opus（別枠最強・契約済）</option>
-              <option value="gemini-3.5-flash-lite">⚡ Gemini 3.5 Flash-Lite（高速無料）</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="advisor-tabs" role="tablist" aria-label="参謀モード切替">
-          <button type="button" class="advisor-tab-btn active" role="tab" aria-selected="true" data-tab="chat" id="tab-btn-chat">
-            <span>💬 参謀チャット</span>
-          </button>
-          <button type="button" class="advisor-tab-btn" role="tab" aria-selected="false" data-tab="grill" id="tab-btn-grill">
-            <span>🔥 AI壁打ち＆一言オーダー</span>
-          </button>
-          <button type="button" class="advisor-tab-btn" role="tab" aria-selected="false" data-tab="missions" id="tab-btn-missions">
-            <span>📋 ミッションボード</span>
-            <span class="tab-count-badge" id="missions-badge">0</span>
-          </button>
-        </div>
-
-        <!-- タブ1：参謀チャット -->
-        <div class="advisor-tab-pane" id="tab-pane-chat">
-          <div class="ai-chat-toolbar">
-            <span class="panel-note">PC・HP・SNSの最新状況を自動で踏まえてご提案します</span>
-            <button type="button" class="subtle-action-btn" id="ai-chat-clear-btn">🗑️ 履歴クリア</button>
-          </div>
-          <div class="ai-chat-list" id="ai-chat-list" aria-live="polite"></div>
-          <form class="ai-chat-form" id="ai-chat-form">
-            <input
-              type="text"
-              id="ai-chat-input"
-              class="order-input"
-              placeholder="例：今の状況で今日いちばん先にやるべき一手は？"
-              maxlength="1000"
-              aria-label="参謀AIへのメッセージ"
-            />
-            <button type="button" class="cmd-btn voice-btn" id="ai-chat-voice-btn" aria-label="音声で相談する">
-              <span>🎙️ 音声</span>
-            </button>
-            <button type="submit" class="cmd-btn cyan send-order-btn" id="ai-chat-send-btn">
-              <span>相談する</span>
-            </button>
-          </form>
-        </div>
-
-        <!-- タブ2：AI壁打ち＆一言オーダー（従来ID互換維持） -->
-        <div class="advisor-tab-pane" id="tab-pane-grill" hidden>
-          <p class="panel-note" style="margin: 0 0 10px;">選んだ頭脳AIがテーマに合わせた「（おすすめ）付き3問」を作ります。そのままミッション送信も可。</p>
-          <form class="order-form" id="order-form">
-            <input
-              type="text"
-              id="order-input"
-              class="order-input"
-              placeholder="例：次のMrボディハック動画のテーマは肩甲骨はがしにしたい"
-              maxlength="500"
-              aria-label="ジャービスへの一言オーダー入力欄"
-            />
-            <button type="button" class="cmd-btn voice-btn" id="voice-btn" aria-label="音声で入力する">
-              <span>🎙️ 音声</span>
-            </button>
-            <button type="button" class="cmd-btn grill-trigger-btn" id="grill-start-btn" aria-label="AIの3問壁打ちで方針を固める">
-              <span>🔥 AI壁打ち</span>
-            </button>
-            <button type="submit" class="cmd-btn gold send-order-btn" id="send-order-btn">
-              <span>送信</span>
-            </button>
-          </form>
-
-          <!-- 空欄で「🔥 AI壁打ち」を押した時に出るワンタップ例題チップ -->
-          <div class="grill-examples-bar" id="grill-examples-bar" hidden>
-            <span class="grill-examples-label">すぐ試せる例題（タップでAI壁打ち開始）：</span>
-            <div class="grill-examples-chips">
-              <button type="button" class="grill-example-chip" data-topic="Mrボディハックで肩甲骨はがしのショート動画を作りたい">
-                Mrボディハックの肩甲骨ショート動画
-              </button>
-              <button type="button" class="grill-example-chip" data-topic="公式HPに初めての方向けの安心ガイドを追加したい">
-                公式HPに初めての方の安心ガイド追加
-              </button>
-              <button type="button" class="grill-example-chip" data-topic="次の休みに1泊2日で温泉と美味しい夕食を楽しむ旅行計画">
-                1泊2日の温泉・グルメ旅行計画
-              </button>
-            </div>
-          </div>
-
-          <!-- 🔥 壁打ち（Grill-Me）3問インタビュー＆確定カード -->
-          <div class="grill-session-box" id="grill-session-box" aria-live="polite" hidden></div>
-
-          <div class="orders-history" id="orders-history"></div>
-        </div>
-
-        <!-- タブ3：ミッションボード -->
-        <div class="advisor-tab-pane" id="tab-pane-missions" hidden>
-          <div class="mission-toolbar">
-            <input
-              type="search"
-              id="mission-search-input"
-              class="order-input mission-search-input"
-              placeholder="ミッションを検索..."
-              maxlength="100"
-              aria-label="ミッション検索"
-            />
-            <select id="mission-status-select" class="ai-model-select mission-status-select" aria-label="状態で絞り込み">
-              <option value="active">進行中のみ</option>
-              <option value="all">すべて表示</option>
-              <option value="done">完了済み</option>
-            </select>
-          </div>
-          <div class="mission-cat-chips" id="mission-cat-chips">
-            <button type="button" class="mission-chip active" data-cat="all">すべて</button>
-            <button type="button" class="mission-chip" data-cat="hp">🏥 HP</button>
-            <button type="button" class="mission-chip" data-cat="sns">📱 SNS</button>
-            <button type="button" class="mission-chip" data-cat="video">🎬 動画</button>
-            <button type="button" class="mission-chip" data-cat="money">💰 お金</button>
-            <button type="button" class="mission-chip" data-cat="travel">✈️ 旅行</button>
-            <button type="button" class="mission-chip" data-cat="general">📌 一般</button>
-          </div>
-          <div class="missions-list" id="missions-list"></div>
-        </div>
-      </section>
-
-      <!-- 🎯 収益直結「今日の次の一手」ランチャー -->
-      <section class="panel hud-frame launcher-section" id="revenue-launcher-panel" aria-labelledby="launcher-heading">
-        <div class="panel-head">
-          <h2 class="panel-title" id="launcher-heading">🎯 収益直結「今日の次の一手」ランチャー</h2>
-          <span class="panel-note">確認・起動を1タップ実行（本番変更や課金操作は自動実行しません）</span>
-        </div>
-        <div class="launcher-grid">
-          <button type="button" class="cmd-btn cyan launcher-btn" id="btn-hp-speed-check">
-            <span>⚡ 公式HP 速度詳細チェック</span>
-          </button>
-          <button type="button" class="cmd-btn launcher-btn" id="btn-hp-local-check">
-            <span>🛡️ 公式HP 19項目ローカル点検（本番変更なし）</span>
-          </button>
-          <button type="button" class="cmd-btn launcher-btn" id="btn-studio-restart">
-            <span>🎬 動画スタジオ 起動／再起動</span>
-          </button>
-          <button type="button" class="cmd-btn gold launcher-btn" id="btn-obsidian-sync-launcher">
-            <span>🧠 共通の脳・全拠点同期</span>
-          </button>
-        </div>
-        <div class="launcher-result-card" id="launcher-result-card" hidden aria-live="polite"></div>
-      </section>
-
-      <!-- 🧭 全8領域 並列チャット横断ボード ＆ Obsidian 同期管理 -->
-      <section class="panel hud-frame brain-lanes-section" id="brain-lanes-panel" aria-labelledby="brain-lanes-heading">
-        <div class="panel-head">
-          <div class="briefing-card-title-row">
-            <h2 class="panel-title" id="brain-lanes-heading">🧭 全8領域 並列チャット横断ボード ＆ Obsidian 同期</h2>
-            <span class="panel-note" id="brain-handoff-meta">読み込み中...</span>
-          </div>
-          <div class="watchdog-head-right">
-            <span class="watchdog-badge ok" id="obsidian-sync-badge">同期確認中</span>
-            <button type="button" class="subtle-action-btn" id="btn-obsidian-sync">🔄 全拠点同期</button>
-          </div>
-        </div>
-        <div class="brain-lanes-grid" id="brain-lanes-grid">
-          <div class="panel-note">横断ボードを読み込んでいます...</div>
-        </div>
-      </section>
-    </div>
-  </main>
-
-  <!-- ⌚ Galaxy Watch 8 円形ディスプレイ専用コンパクトリモコン (280x280 / ?mode=watch) -->
-  <section class="watch-shell" id="watch-shell" hidden aria-label="Galaxy Watch 司令リモコン">
-    <div class="watch-header">
-      <div class="watch-title-row">
-        <span class="live-dot" id="watch-live-dot"></span>
-        <span>J.A.R.V.I.S.</span>
-      </div>
-      <span class="watch-quiet-sub" id="watch-quiet-sub">状態を確認中</span>
-    </div>
-
-    <!-- Watch用ワンタップ承認ボックス（承認待ちがある時のみ最優先表示） -->
-    <div class="watch-approval-box" id="watch-approval-box" hidden>
-      <p class="watch-approval-title" id="watch-approval-title">承認待ち</p>
-      <button type="button" class="watch-btn emerald" id="watch-approve-btn">✓ 承認して実行</button>
-      <button type="button" class="watch-btn" id="watch-skip-btn">✕ 見送る</button>
-    </div>
-
-    <!-- 4系統ひと目ランプ -->
-    <div class="watch-dots-row" id="watch-dots-row">
-      <div class="watch-mini-lamp"><span class="watch-mini-dot" id="w-dot-hp"></span><span>HP</span></div>
-      <div class="watch-mini-lamp"><span class="watch-mini-dot" id="w-dot-sns"></span><span>SNS</span></div>
-      <div class="watch-mini-lamp"><span class="watch-mini-dot" id="w-dot-inv"></span><span>投資</span></div>
-      <div class="watch-mini-lamp"><span class="watch-mini-dot" id="w-dot-3d"></span><span>3D</span></div>
-    </div>
-
-    <!-- Watch特大ボタン群 (>=46px) -->
-    <button type="button" class="watch-btn gold" id="watch-quiet-btn">🌙 静音一括オフ</button>
-    <button type="button" class="watch-btn" id="watch-inv-toggle-btn">⚡ 投資 起動する</button>
-    <button type="button" class="watch-btn" id="watch-maint-btn">⚡ フルパワー解放</button>
-    <button type="button" class="watch-btn" id="watch-refresh-btn">🔄 状態を更新</button>
-  </section>
-
-  <!-- 📱 スマホ＆Watch 初期ペアリング案内モーダル（認証済み時のみ表示可能） -->
-  <div class="modal-backdrop" id="pairing-modal" hidden>
-    <div class="modal-card hud-frame" role="dialog" aria-modal="true" aria-labelledby="modal-pairing-title">
-      <h3 class="panel-title" id="modal-pairing-title">📱 Galaxy スマホ ＆ Watch 8 永久アイコン登録</h3>
-      <p class="pairing-desc">
-        下の「スマホ用ペアリングURLをコピー」を押して Galaxy で1回だけ開き、ブラウザメニューから「ホーム画面に追加」を選ぶと、PC再起動後もずっと同じ1つのアイコンで自動接続されます。
-      </p>
-      <div>
-        <span class="meter-label">Galaxy スマホ用ペアリングURL</span>
-        <div class="code-box" id="modal-phone-url">読み込み中...</div>
-      </div>
-      <div>
-        <span class="meter-label">Galaxy Watch 8 用ペアリングURL</span>
-        <div class="code-box" id="modal-watch-url">読み込み中...</div>
-      </div>
-      <div>
-        <span class="meter-label">ntfy アプリ購読トピック名（朝ブリーフィング受信用）</span>
-        <div class="code-box" id="modal-ntfy-topic">読み込み中...</div>
-      </div>
-      <div class="sys-actions">
-        <button type="button" class="cmd-btn gold" id="copy-phone-url-btn">スマホ用URLをコピー</button>
-        <button type="button" class="cmd-btn" id="close-pairing-modal-btn">閉じる</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ＋ カスタムモニター追加・管理モーダル -->
-  <div class="modal-backdrop" id="custom-monitor-modal" hidden>
-    <div class="modal-card hud-frame" role="dialog" aria-modal="true" aria-labelledby="modal-cm-title">
-      <div class="panel-head" style="margin-bottom: 4px;">
-        <h3 class="panel-title" id="modal-cm-title">＋ カスタムモニター登録・管理</h3>
-        <button type="button" class="grill-close-btn" id="close-custom-modal-btn">閉じる</button>
-      </div>
-      <p class="pairing-desc">
-        よく使う管理ページや社内ツールを登録すると、上のモニタードックからワンタップで開けます。
-      </p>
-      <form class="cm-form" id="custom-monitor-form">
-        <div class="cm-row-2">
-          <div class="cm-field">
-            <label for="cm-icon" class="meter-label">アイコン</label>
-            <input type="text" id="cm-icon" class="cm-input" value="🖥️" maxlength="6" />
-          </div>
-          <div class="cm-field grow">
-            <label for="cm-name" class="meter-label">モニター名</label>
-            <input type="text" id="cm-name" class="cm-input" placeholder="例：YouTube管理画面" maxlength="48" required />
-          </div>
-        </div>
-        <div class="cm-field">
-          <label for="cm-url" class="meter-label">開くアドレス（http:// または https://）</label>
-          <input type="url" id="cm-url" class="cm-input" placeholder="https://example.com" maxlength="500" required />
-        </div>
-        <div class="cm-field">
-          <label for="cm-desc" class="meter-label">一言メモ（任意）</label>
-          <input type="text" id="cm-desc" class="cm-input" placeholder="例：チャンネル分析・公開予約の確認" maxlength="120" />
-        </div>
-        <label class="cm-check-row">
-          <input type="checkbox" id="cm-embeddable" checked />
-          <span>中央モニター枠内でそのまま開く（外部ログイン画面などはオフ推奨）</span>
-        </label>
-        <button type="submit" class="cmd-btn cyan" id="cm-submit-btn">モニターに追加する</button>
+      <form id="pairing-form" class="pairing-form" autocomplete="off">
+        <label class="field-label" for="pairing-key-input">専用アクセスキー（64文字）</label>
+        <input
+          id="pairing-key-input"
+          class="text-input"
+          type="password"
+          inputmode="text"
+          spellcheck="false"
+          placeholder="専用キーを貼り付け"
+          required
+        />
+        <p id="pairing-error" class="form-error" hidden></p>
+        <button id="pairing-submit-btn" type="submit" class="btn btn-brass btn-full">接続して作業台を開く</button>
       </form>
-      <div class="cm-saved-list-wrap">
-        <span class="meter-label">登録済みカスタムモニター</span>
-        <div class="cm-saved-list" id="custom-monitor-list"></div>
-      </div>
     </div>
+  </section>
+
+  <!-- メイン OS ウィンドウ・シェル -->
+  <div id="desk-shell" class="desk-shell" hidden>
+    <!-- 上部ウィンドウ・タブバー -->
+    <header class="window-bar" role="banner">
+      <div class="window-bar-left">
+        <button id="toggle-sidebar-btn" type="button" class="icon-btn" title="左メニュー開閉" aria-label="左メニュー開閉">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="4" width="18" height="16" rx="2.5" />
+            <line x1="9" y1="4" x2="9" y2="20" />
+          </svg>
+        </button>
+        <button id="brand-home-btn" type="button" class="brand-pill" title="全体一覧へ戻る">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="brand-name">Studio Desk</span>
+        </button>
+      </div>
+
+      <!-- PCブラウザ風 ウィンドウタブ一覧 -->
+      <nav id="window-tabs" class="window-tabs" role="tablist" aria-label="開いている作業ウィンドウ"></nav>
+
+      <div class="window-bar-right">
+        <button id="approvals-pill-btn" type="button" class="status-pill-btn" hidden>
+          <span class="led led-warn"></span>
+          <span id="approvals-pill-label">承認待ち 0</span>
+        </button>
+
+        <button id="refresh-all-btn" type="button" class="icon-btn" title="全体を最新に更新" aria-label="全体を最新に更新">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+            <polyline points="21 3 21 9 15 9" />
+          </svg>
+        </button>
+
+        <button id="toggle-inspector-btn" type="button" class="icon-btn" title="右の編集・指示パネル開閉" aria-label="右の編集・指示パネル開閉">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="4" width="18" height="16" rx="2.5" />
+            <line x1="15" y1="4" x2="15" y2="20" />
+          </svg>
+        </button>
+
+        <div id="conn-badge" class="conn-badge" title="PC接続状態">
+          <span id="conn-led" class="led led-ok"></span>
+          <span id="conn-clock" class="conn-clock">--:--</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 3ペイン作業領域 -->
+    <div id="desk-body" class="desk-body">
+      <!-- 左サイドバー：進行中の全案件ナビ -->
+      <aside id="left-rail" class="left-rail" aria-label="案件切り替え一覧">
+        <div class="rail-search-wrap">
+          <input
+            id="project-filter-input"
+            class="rail-search"
+            type="search"
+            placeholder="案件を検索..."
+            aria-label="案件を検索"
+          />
+        </div>
+
+        <div class="rail-scroll">
+          <button id="rail-overview-btn" type="button" class="rail-item rail-overview-item is-active">
+            <span class="rail-item-main">
+              <span class="rail-item-title">全体一覧</span>
+              <span class="rail-item-sub">全案件の進捗・承認を一望</span>
+            </span>
+          </button>
+
+          <div class="rail-section-head">
+            <span>進行中の案件</span>
+            <span id="rail-active-count" class="count-chip">0</span>
+          </div>
+          <div id="rail-active-list" class="rail-list"></div>
+
+          <details id="rail-paused-group" class="rail-paused-group">
+            <summary class="rail-section-head rail-summary">
+              <span>休止・その他</span>
+              <span id="rail-paused-count" class="count-chip">0</span>
+            </summary>
+            <div id="rail-paused-list" class="rail-list"></div>
+          </details>
+        </div>
+
+        <div class="rail-footer">
+          <span id="rail-service-status" class="rail-service-text">同期中...</span>
+        </div>
+      </aside>
+
+      <!-- 中央ステージ：全体一覧 OR 選択中案件のライブ作業ウィンドウ -->
+      <main id="center-stage" class="center-stage" role="main">
+        <!-- 全体一覧ビュー -->
+        <section id="overview-view" class="overview-view">
+          <div class="overview-top">
+            <div>
+              <h1 class="overview-heading">進行中の作業一覧</h1>
+              <p class="overview-lead">案件をクリックすると上のウィンドウタブに開き、そのまま確認・編集・AI修正ができます。</p>
+            </div>
+            <div id="kpi-strip" class="kpi-strip">
+              <div class="kpi-cell">
+                <span class="kpi-label">進行中</span>
+                <strong id="kpi-active" class="kpi-val">-</strong>
+              </div>
+              <div class="kpi-cell" id="kpi-approvals-cell">
+                <span class="kpi-label">承認待ち</span>
+                <strong id="kpi-approvals" class="kpi-val">-</strong>
+              </div>
+              <div class="kpi-cell">
+                <span class="kpi-label">動画の確認待ち</span>
+                <strong id="kpi-review" class="kpi-val">-</strong>
+              </div>
+              <div class="kpi-cell">
+                <span class="kpi-label">5日先の予約</span>
+                <strong id="kpi-scheduled" class="kpi-val">-</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- AI実行中ライブ帯（実行中ジョブがある時だけ表示） -->
+          <section id="overview-running-strip" class="banner-strip banner-running" hidden></section>
+
+          <!-- 公開前・安全承認待ち（0件のときは完全非表示） -->
+          <section id="overview-approvals-section" class="overview-block" hidden>
+            <div class="block-head">
+              <h2 class="block-title">公開・重要操作の確認待ち</h2>
+              <span class="block-note">承認を押すまで外部公開や削除は実行されません</span>
+            </div>
+            <div id="overview-approvals-list" class="approvals-grid"></div>
+          </section>
+
+          <!-- 進行中プロジェクト カードグリッド -->
+          <section class="overview-block">
+            <div class="block-head">
+              <h2 class="block-title">開いて作業する案件</h2>
+              <span id="overview-updated-label" class="block-note"></span>
+            </div>
+            <div id="overview-projects-grid" class="projects-grid"></div>
+          </section>
+
+          <!-- 最近の編集・AI修正履歴 -->
+          <section id="overview-recent-section" class="overview-block" hidden>
+            <div class="block-head">
+              <h2 class="block-title">直近の編集・再確認ログ</h2>
+            </div>
+            <div id="overview-recent-list" class="recent-list"></div>
+          </section>
+        </section>
+
+        <!-- 個別案件ウィンドウビュー -->
+        <section id="project-window-view" class="project-window-view" hidden>
+          <div class="stage-toolbar">
+            <div id="preview-switcher" class="preview-switcher"></div>
+            <div class="stage-toolbar-actions">
+              <button id="stage-reload-btn" type="button" class="tool-btn tool-btn-brass" title="変更後の最新版を再読み込み">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+                  <polyline points="21 3 21 9 15 9" />
+                </svg>
+                <span>最新版を再確認</span>
+              </button>
+              <button id="stage-viewport-btn" type="button" class="tool-btn" title="PC幅／スマホ幅を切り替え">
+                <span id="stage-viewport-label">スマホ幅</span>
+              </button>
+              <button id="stage-verify-btn" type="button" class="tool-btn" title="公開URLの動作を実確認">
+                <span>生存確認</span>
+              </button>
+              <a id="stage-open-external" class="tool-btn" href="#" target="_blank" rel="noopener noreferrer">別窓で開く</a>
+            </div>
+          </div>
+
+          <!-- 複数案件のiframeを保持して0ms切り替えを実現する永続ステージ -->
+          <div id="stage-panes-host" class="stage-panes-host"></div>
+        </section>
+      </main>
+
+      <!-- 右インスペクター：編集・AI修正指示・履歴＆再確認 -->
+      <aside id="right-inspector" class="right-inspector" aria-label="編集とAI指示パネル">
+        <div class="inspector-head">
+          <div class="inspector-title-wrap">
+            <span id="inspector-category" class="inspector-cat">全体</span>
+            <h2 id="inspector-title" class="inspector-title">案件を選択してください</h2>
+          </div>
+          <span id="inspector-status-badge" class="status-badge">稼働中</span>
+        </div>
+
+        <div class="inspector-tabs" role="tablist">
+          <button type="button" class="ins-tab is-active" data-ins-tab="edit" role="tab">かんたん編集</button>
+          <button type="button" class="ins-tab" data-ins-tab="instruct" role="tab">AI修正指示</button>
+          <button type="button" class="ins-tab" data-ins-tab="history" role="tab">履歴・承認</button>
+        </div>
+
+        <div id="inspector-body" class="inspector-body">
+          <!-- Tab 1: かんたん編集 -->
+          <div id="ins-pane-edit" class="ins-pane">
+            <div id="edit-empty-hint" class="empty-card">
+              左のメニューか全体一覧から案件を開くと、ここで投稿文・予定日時・動画承認・確認メモをすぐ編集できます。
+            </div>
+
+            <div id="edit-project-content" hidden>
+              <!-- 現在の状況＆次やること -->
+              <section class="ins-card">
+                <div class="ins-card-head">
+                  <h3>今の進捗と次やること</h3>
+                  <button id="toggle-handoff-edit-btn" type="button" class="text-btn">直接編集</button>
+                </div>
+                <p id="edit-summary-text" class="ins-summary"></p>
+                <div class="ins-next-box">
+                  <span class="ins-next-label">次の確認</span>
+                  <p id="edit-next-text" class="ins-next-val"></p>
+                </div>
+
+                <form id="handoff-edit-form" class="inline-form" hidden>
+                  <label class="field-label" for="handoff-next-input">次やることメモ</label>
+                  <textarea id="handoff-next-input" class="text-area" rows="3"></textarea>
+                  <div class="inline-form-actions">
+                    <button type="button" id="cancel-handoff-edit-btn" class="btn btn-ghost">キャンセル</button>
+                    <button type="submit" class="btn btn-brass">保存して反映</button>
+                  </div>
+                </form>
+              </section>
+
+              <!-- 連動する動画・メディア確認（対象案件のみ） -->
+              <section id="media-review-section" class="ins-card" hidden>
+                <div class="ins-card-head">
+                  <h3>動画・試写の確認</h3>
+                  <div class="mini-filter">
+                    <button type="button" class="mini-pill is-active" data-media-filter="pending">要確認</button>
+                    <button type="button" class="mini-pill" data-media-filter="all">すべて</button>
+                  </div>
+                </div>
+                <div id="media-review-list" class="stack-list"></div>
+              </section>
+
+              <!-- 連動するSNS予約投稿その場編集（対象案件のみ） -->
+              <section id="sns-queue-section" class="ins-card" hidden>
+                <div class="ins-card-head">
+                  <h3>予約投稿のその場編集</h3>
+                  <button id="sns-auto-toggle-btn" type="button" class="mini-toggle" title="自動投稿のON/OFF"></button>
+                </div>
+                <div id="sns-queue-list" class="stack-list"></div>
+              </section>
+
+              <!-- 案件ごとの確認チェックリスト -->
+              <section class="ins-card">
+                <div class="ins-card-head">
+                  <h3>作業メモ・チェック</h3>
+                </div>
+                <form id="note-add-form" class="note-add-row">
+                  <input id="note-add-input" class="text-input" type="text" placeholder="気づいた点・直す場所をメモ..." />
+                  <button type="submit" class="btn btn-iron">追加</button>
+                </form>
+                <div id="project-notes-list" class="notes-list"></div>
+              </section>
+            </div>
+          </div>
+
+          <!-- Tab 2: AIへ修正指示 -->
+          <div id="ins-pane-instruct" class="ins-pane" hidden>
+            <div id="instruct-empty-hint" class="empty-card">
+              案件ウィンドウを開くと、その案件の作業フォルダへ直接AI修正指示を送れます。
+            </div>
+
+            <div id="instruct-project-content" hidden>
+              <section class="ins-card">
+                <div class="ins-card-head">
+                  <h3 id="instruct-target-label">修正内容をAIに指示</h3>
+                </div>
+                <p class="ins-hint">
+                  指示を送ると裏でAIが作業し、完了したら中央画面の「最新版を再確認」で変更結果をそのまま見られます。
+                </p>
+
+                <div id="instruct-chips" class="chip-grid"></div>
+
+                <div id="continue-thread-bar" class="continue-bar" hidden>
+                  <span>前回の作業の続きから指示します</span>
+                  <button id="clear-continue-btn" type="button" class="text-btn">解除</button>
+                </div>
+
+                <form id="instruct-form" class="instruct-form">
+                  <textarea
+                    id="instruct-prompt"
+                    class="text-area"
+                    rows="5"
+                    placeholder="例：スマホ表示でタイトルが詰まっているので余白を広げて／第4話の最新状況を教えて"
+                    required
+                  ></textarea>
+
+                  <div class="mode-switch" role="radiogroup" aria-label="実行モード">
+                    <label class="mode-option">
+                      <input type="radio" name="instruct-mode" value="edit" checked />
+                      <span class="mode-box">
+                        <strong>安全編集を実行</strong>
+                        <small>ファイルを修正（公開や削除は承認待ち）</small>
+                      </span>
+                    </label>
+                    <label class="mode-option">
+                      <input type="radio" name="instruct-mode" value="plan" />
+                      <span class="mode-box">
+                        <strong>修正案だけ作成</strong>
+                        <small>ファイルを変えず提案のみ確認</small>
+                      </span>
+                    </label>
+                  </div>
+
+                  <button id="instruct-submit-btn" type="submit" class="btn btn-brass btn-full">AIに指示を送る</button>
+                </form>
+              </section>
+
+              <!-- 最新のAI作業結果＆再確認カード -->
+              <section id="instruct-live-section" class="ins-card" hidden>
+                <div class="ins-card-head">
+                  <h3>AIの作業状況・結果</h3>
+                  <button id="instruct-reload-preview-btn" type="button" class="text-btn">画面を再確認</button>
+                </div>
+                <div id="instruct-jobs-list" class="stack-list"></div>
+              </section>
+            </div>
+          </div>
+
+          <!-- Tab 3: 履歴・承認 -->
+          <div id="ins-pane-history" class="ins-pane" hidden>
+            <section id="drawer-approvals-section" class="ins-card" hidden>
+              <div class="ins-card-head">
+                <h3>承認待ち</h3>
+              </div>
+              <div id="drawer-approvals-list" class="stack-list"></div>
+            </section>
+
+            <section class="ins-card">
+              <div class="ins-card-head">
+                <h3>この案件の編集・確認ログ</h3>
+              </div>
+              <div id="project-history-list" class="stack-list"></div>
+            </section>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- スマホ専用ボトム3タブ（PCでは非表示） -->
+    <nav id="mobile-bottom-nav" class="mobile-bottom-nav" aria-label="画面切り替え">
+      <button type="button" class="mob-nav-btn is-active" data-mob-pane="list">案件一覧</button>
+      <button type="button" class="mob-nav-btn" data-mob-pane="stage">プレビュー</button>
+      <button type="button" class="mob-nav-btn" data-mob-pane="inspector">編集・指示</button>
+    </nav>
   </div>
 
   <!-- 通知トースト -->
-  <div class="toast-box" id="toast-box" role="status" aria-live="polite" hidden></div>
+  <div id="toast-bar" class="toast-bar" role="status" aria-live="polite" hidden></div>
 
-  <script src="./app.js?v=20261214a"></script>
+  <script src="./app.js?v=20261214d"></script>
 </body>
 </html>

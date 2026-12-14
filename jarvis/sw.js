@@ -1,14 +1,11 @@
-const CACHE_NAME = "jarvis-shell-v16";
+const CACHE_NAME = "studio-desk-v20261214d";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
-  "./watch.html",
   "./styles.css",
   "./app.js",
   "./manifest.json",
-  "./watch_manifest.json",
-  "./icon.svg",
-  "./boot_voice.mp3?v=jp-dandy-3"
+  "./icon.svg"
 ];
 
 self.addEventListener("install", (event) => {
@@ -30,7 +27,6 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
 
   const url = new URL(req.url);
-  // Never cache dynamic API responses, proxied app routes, or encrypted beacon/pair JSON
   if (
     url.origin !== self.location.origin ||
     url.pathname.includes("/api/") ||
@@ -42,7 +38,6 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Network-first for shell so updates appear immediately, falling back to cache offline
   event.respondWith(
     fetch(req)
       .then((res) => {
