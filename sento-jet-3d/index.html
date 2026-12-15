@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#FAF8F5" id="meta-theme" />
+  <title>都内銭湯・スパ 3Dジェットバス攻略ガイド｜Mrボディハック</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --bg-soft: #F2EDE4;
+      --surface: #FFFFFF;
+      --surface-2: #F7F3EB;
+      --ink: #17201C;
+      --ink-soft: #4F5B54;
+      --pine: #1B3B2B;
+      --pine-ink: #FAF8F5;
+      --gold: #B68D3E;
+      --gold-bg: rgba(182, 141, 62, 0.12);
+      --ok: #0F8F6B;
+      --ok-bg: rgba(15, 143, 107, 0.10);
+      --ng: #C83737;
+      --ng-bg: rgba(200, 55, 55, 0.10);
+      --border: rgba(27, 59, 43, 0.11);
+      --shadow: 0 12px 32px rgba(23, 32, 28, 0.07);
+      --stage-top: #F2EDE4;
+      --stage-bot: #E3DBD0;
+      --serif: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+      --sans: "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", system-ui, sans-serif;
+    }
+
+    html.theme-dark, body.theme-dark {
+      --bg: #0D1512;
+      --bg-soft: #13201B;
+      --surface: #14221D;
+      --surface-2: #1A2B24;
+      --ink: #F4EFE6;
+      --ink-soft: #B9B3A7;
+      --pine: #24513B;
+      --pine-ink: #FAF8F5;
+      --gold: #DFC07C;
+      --gold-bg: rgba(223, 192, 124, 0.15);
+      --ok: #26C798;
+      --ok-bg: rgba(38, 199, 152, 0.14);
+      --ng: #F26464;
+      --ng-bg: rgba(242, 100, 100, 0.14);
+      --border: rgba(244, 239, 230, 0.12);
+      --shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+      --stage-top: #182722;
+      --stage-bot: #0A100E;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { margin: 0; padding: 0; }
+    body {
+      margin: 0; padding: 0;
+      background: var(--bg); color: var(--ink);
+      font-family: var(--sans); line-height: 1.72;
+      overflow-x: clip;
+      transition: background 0.3s ease, color 0.25s ease;
+    }
+
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 16px 72px; }
+
+    /* Header */
+    .site-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: max(16px, env(safe-area-inset-top)) 0 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 22px;
+    }
+    .brand-title {
+      font-family: var(--serif); font-size: clamp(18px, 3.6vw, 24px);
+      font-weight: 600; color: var(--ink); letter-spacing: 0.03em; margin: 0;
+    }
+    .brand-sub {
+      font-size: 12px; color: var(--ink-soft); margin: 2px 0 0;
+    }
+    .theme-pill {
+      display: inline-flex; align-items: center; padding: 3px;
+      border-radius: 999px; background: var(--bg-soft); border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .theme-btn {
+      border: 0; background: transparent; color: var(--ink-soft);
+      font-family: var(--sans); font-size: 12px; font-weight: 700;
+      min-height: 36px; padding: 0 13px; border-radius: 999px; cursor: pointer;
+    }
+    .theme-btn.is-active { background: var(--pine); color: var(--pine-ink); }
+
+    /* Hero Intro + Video Theater */
+    .hero-grid {
+      display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 24px;
+      align-items: center; margin-bottom: 42px;
+    }
+    @media (max-width: 860px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 18px; }
+    }
+    .eyebrow {
+      display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em;
+      color: var(--pine); background: var(--gold-bg); border: 1px solid rgba(182,141,62,0.34);
+      padding: 4px 12px; border-radius: 999px; margin-bottom: 12px;
+    }
+    html.theme-dark .eyebrow { color: var(--gold); }
+    h1.hero-h1 {
+      font-family: var(--serif); font-size: clamp(25px, 4.6vw, 37px);
+      line-height: 1.35; margin: 0 0 14px; font-weight: 600;
+    }
+    .hero-lead { color: var(--ink-soft); font-size: 15px; margin: 0 0 18px; }
+    .hero-points {
+      display: grid; gap: 8px; margin: 0 0 20px; padding: 0; list-style: none;
+    }
+    .hero-points li {
+      font-size: 14px; padding: 10px 14px; border-radius: 12px;
+      background: var(--surface); border: 1px solid var(--border);
+    }
+    .hero-points b { color: var(--ok); margin-right: 6px; }
+
+    .theater-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 16px; box-shadow: var(--shadow);
+    }
+    .theater-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      flex-wrap: wrap; margin-bottom: 12px;
+    }
+    .seg-group { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+    .pill-btn {
+      min-height: 44px; padding: 0 15px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface-2);
+      color: var(--ink); font-family: var(--sans); font-size: 13px; font-weight: 700;
+      cursor: pointer; transition: 0.18s ease;
+    }
+    .pill-btn.is-active { background: var(--pine); color: var(--pine-ink); border-color: var(--pine); }
+    .video-wrap {
+      position: relative; width: 100%; border-radius: 14px; overflow: hidden;
+      background: #0B110E; display: flex; justify-content: center;
+    }
+    .video-wrap video {
+      width: 100%; max-height: 540px; object-fit: contain; display: block;
+    }
+    .video-wrap.is-portrait video { max-width: 320px; }
+    .video-note {
+      font-size: 12px; color: var(--ink-soft); margin: 10px 0 0;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    }
+    .dl-link {
+      color: var(--gold); font-weight: 700; text-decoration: none; font-size: 12.5px;
+    }
+
+    /* Section Headings */
+    .sec-head { margin: 46px 0 18px; }
+    .sec-head h2 {
+      font-family: var(--serif); font-size: clamp(22px, 3.8vw, 29px);
+      margin: 0 0 6px; line-height: 1.35;
+    }
+    .sec-head p { margin: 0; font-size: 14.5px; color: var(--ink-soft); }
+
+    /* Interactive 3D Simulator */
+    .sim-grid {
+      display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 20px;
+      align-items: stretch;
+    }
+    @media (max-width: 900px) { .sim-grid { grid-template-columns: 1fr; } }
+    .stage-card {
+      position: relative; min-height: 490px; border-radius: 22px; overflow: hidden;
+      border: 1px solid var(--border); box-shadow: var(--shadow);
+      background: radial-gradient(ellipse at 50% 35%, var(--stage-top) 0%, var(--stage-bot) 100%);
+      display: flex; flex-direction: column;
+    }
+    @media (max-width: 600px) { .stage-card { min-height: 430px; } }
+    #sim-canvas-wrap { position: relative; flex: 1; width: 100%; min-height: 390px; touch-action: none; }
+    .stage-overlay-top {
+      padding: 10px 12px; background: var(--surface); border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .stage-badge {
+      font-size: 12px; font-weight: 700;
+      padding: 5px 11px; border-radius: 999px;
+      background: rgba(20, 30, 26, 0.88); color: #FAF8F5;
+      white-space: nowrap;
+    }
+    .stage-overlay-bot {
+      padding: 10px 12px; background: var(--surface); border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .layer-btn {
+      min-height: 40px; padding: 0 12px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface-2);
+      color: var(--ink); font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+    .layer-btn.is-active { background: var(--pine); color: var(--pine-ink); border-color: var(--pine); }
+
+    .sim-loader {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      background: rgba(15, 22, 19, 0.48); color: #FAF8F5; font-size: 13.5px; font-weight: 600;
+      z-index: 8; transition: opacity 0.3s ease;
+    }
+    .sim-loader.is-done { opacity: 0; pointer-events: none; }
+
+    .sim-panel {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 22px; padding: 18px; box-shadow: var(--shadow);
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .jet-tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    @media (max-width: 480px) { .jet-tabs { grid-template-columns: 1fr; } }
+    .jet-tab {
+      min-height: 46px; padding: 8px 12px; border-radius: 12px; text-align: left;
+      border: 1px solid var(--border); background: var(--surface-2);
+      color: var(--ink); font-family: var(--sans); font-size: 13px; font-weight: 700;
+      cursor: pointer; transition: 0.16s ease;
+    }
+    .jet-tab small { display: block; font-size: 11px; font-weight: 500; color: var(--ink-soft); }
+    .jet-tab.is-active { background: var(--pine); color: var(--pine-ink); border-color: var(--pine); }
+    .jet-tab.is-active small { color: rgba(250, 248, 245, 0.78); }
+
+    .okng-toggle {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      padding: 4px; border-radius: 14px; background: var(--bg-soft); border: 1px solid var(--border);
+    }
+    .okng-btn {
+      min-height: 44px; border: 0; border-radius: 10px; background: transparent;
+      color: var(--ink-soft); font-family: var(--sans); font-size: 13.5px; font-weight: 800;
+      cursor: pointer; transition: 0.18s ease;
+    }
+    .okng-btn.is-ok.is-active { background: var(--ok); color: #FFFFFF; }
+    .okng-btn.is-ng.is-active { background: var(--ng); color: #FFFFFF; }
+
+    .advice-box {
+      padding: 15px 16px; border-radius: 16px; border: 1px solid var(--border);
+      background: var(--ok-bg);
+    }
+    .advice-box.is-ng { background: var(--ng-bg); }
+    .advice-box h3 { margin: 0 0 6px; font-size: 16.5px; color: var(--ink); }
+    .advice-box p { margin: 0 0 10px; font-size: 14px; color: var(--ink); }
+    .spec-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .spec-chip {
+      font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border); color: var(--ink);
+    }
+
+    /* 5-Step Golden Routine */
+    .routine-grid {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px;
+    }
+    @media (max-width: 920px) { .routine-grid { grid-template-columns: 1fr; } }
+    .step-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 16px; box-shadow: var(--shadow);
+    }
+    .step-num {
+      display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 0.06em;
+      color: var(--pine-ink); background: var(--pine); padding: 3px 9px; border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .step-card h3 { margin: 0 0 6px; font-size: 15px; }
+    .step-card p { margin: 0; font-size: 13px; color: var(--ink-soft); }
+
+    .safety-note {
+      margin-top: 14px; padding: 14px 18px; border-radius: 14px;
+      background: var(--gold-bg); border: 1px solid rgba(182, 141, 62, 0.35);
+      font-size: 13.5px; color: var(--ink);
+    }
+
+    /* Tokyo Directory */
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .dir-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+    }
+    @media (max-width: 920px) { .dir-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .dir-grid { grid-template-columns: 1fr; } }
+    .fac-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 16px; box-shadow: var(--shadow);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .fac-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .fac-name { font-size: 16px; font-weight: 800; margin: 0; }
+    .fac-area { font-size: 12px; color: var(--ink-soft); }
+    .tier-badge {
+      font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+      background: var(--gold-bg); color: var(--gold); border: 1px solid rgba(182,141,62,0.34);
+    }
+    .tier-badge.is-strong { background: var(--ng-bg); color: var(--ng); border-color: rgba(200,55,55,0.3); }
+    .fac-spec { font-size: 13.5px; color: var(--ink-soft); margin: 0; }
+    .fac-tip {
+      margin-top: auto; padding: 8px 10px; border-radius: 10px;
+      background: var(--ok-bg); font-size: 12.5px; font-weight: 600; color: var(--ink);
+    }
+
+    .foot-note {
+      margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border);
+      font-size: 12.5px; color: var(--ink-soft); text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="site-head">
+      <div>
+        <p class="brand-title">Mrボディハック｜3D 銭湯ジェットバス案内室</p>
+        <p class="brand-sub">WHO基準カイロプラクター視点 × 都内銭湯・スパ実地仕様ガイド</p>
+      </div>
+      <div class="theme-pill" role="group" aria-label="表示切替">
+        <button type="button" class="theme-btn is-active" data-theme="light">昼の湯</button>
+        <button type="button" class="theme-btn" data-theme="dark">夜の湯</button>
+      </div>
+    </header>
+
+    <section class="hero-grid">
+      <div>
+        <span class="eyebrow">3D解剖CG × ジェット水流シミュレーション</span>
+        <h1 class="hero-h1">「痛い所」を外して当てると、<br>腰も肩も、湯上がりまで軽い。</h1>
+        <p class="hero-lead">
+          都内の銭湯・スパのジェットバスは<strong>「立ち・座り・左右挟み・寝風呂」の4系統</strong>。
+          ノズルの高さと向きに合わせて体の角度を少し変えるだけで、防御の力みを起こさずに深い脱力を引き出せます。
+        </p>
+        <ul class="hero-points">
+          <li><b>⭕ 腰・股関節</b>立ちジェットは背中正面を避け、手すりを持って<strong>斜め45度（お尻の横）</strong>へ。</li>
+          <li><b>⭕ 肩こり・首</b>首の骨を叩かず、肩甲骨の内側と<strong>前向き鎖骨の下（胸の前側）</strong>を開く。</li>
+          <li><b>⭕ 入浴の順番</b>いきなり強圧へ入らず、まず炭酸泉や泡風呂で5分温めてから60秒ずつ。</li>
+        </ul>
+      </div>
+
+      <div class="theater-card">
+        <div class="theater-top">
+          <strong style="font-size:14px;">🎬 3D解剖アニメ解説動画</strong>
+          <div class="seg-group">
+            <button type="button" class="pill-btn is-active" data-vid="9x16">9:16 縦ショート</button>
+            <button type="button" class="pill-btn" data-vid="16x9">16:9 横解説</button>
+          </div>
+        </div>
+        <div class="video-wrap is-portrait" id="video-wrap">
+          <video id="main-video" controls playsinline preload="metadata" poster="poster_16x9.jpg">
+            <source id="video-src" src="sento_jet_chiro_9x16_web.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div class="video-note">
+          <span>スタジオBGM＋字幕 先行試写版（24fps・3D物理水流）</span>
+          <a id="video-dl" class="dl-link" href="sento_jet_chiro_9x16_web.mp4" download>動画を保存</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="simulator">
+      <div class="sec-head">
+        <h2>3D全身モデルで確かめる「向き別」ジェットの当て方</h2>
+        <p>指やマウスで360度まわしながら、ジェットの種類と「⭕カイロ式 / ❌やりがちNG」を切り替えて体感してください。</p>
+      </div>
+
+      <div class="sim-grid">
+        <div class="stage-card">
+          <div class="stage-overlay-top">
+            <span class="stage-badge" id="sim-badge">立ちハイパージェット｜⭕ カイロ式</span>
+            <span class="stage-badge">360° ドラッグ回転</span>
+          </div>
+          <div id="sim-canvas-wrap">
+            <div class="sim-loader" id="sim-loader">3D全身解剖モデルを読み込み中…</div>
+          </div>
+          <div class="stage-overlay-bot">
+            <div class="seg-group">
+              <button type="button" class="layer-btn is-active" data-layer="both">全身</button>
+              <button type="button" class="layer-btn" data-layer="muscle">筋肉</button>
+              <button type="button" class="layer-btn" data-layer="bone">骨格</button>
+              <button type="button" class="layer-btn" data-layer="fascia">筋膜</button>
+            </div>
+            <button type="button" class="layer-btn" id="btn-reset-cam">正面へ戻す</button>
+          </div>
+        </div>
+
+        <div class="sim-panel">
+          <div>
+            <div style="font-size:12.5px;font-weight:700;color:var(--ink-soft);margin-bottom:8px;">1. 浴槽・ノズルタイプを選ぶ</div>
+            <div class="jet-tabs" id="jet-tabs">
+              <button type="button" class="jet-tab is-active" data-jet="stand">
+                1. 立ちハイパージェット
+                <small>水平噴射・強圧（床から約25〜95cm）</small>
+              </button>
+              <button type="button" class="jet-tab" data-jet="seat">
+                2. 座風呂・座ジェット
+                <small>背中斜め＋足裏ノズル</small>
+              </button>
+              <button type="button" class="jet-tab" data-jet="shoulder">
+                3. 肩・胸ほぐしジェット
+                <small>肩甲骨〜胸高さ（床から約120〜132cm）</small>
+              </button>
+              <button type="button" class="jet-tab" data-jet="estate">
+                4. エステバス（左右挟み）
+                <small>両側壁から内側へ強圧噴射</small>
+              </button>
+              <button type="button" class="jet-tab" data-jet="lounge">
+                5. 寝風呂・寝ジェット
+                <small>底面から上向き（弱〜中圧・冷水枕）</small>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <div style="font-size:12.5px;font-weight:700;color:var(--ink-soft);margin-bottom:8px;">2. 当て方を比較する</div>
+            <div class="okng-toggle">
+              <button type="button" class="okng-btn is-ok is-active" data-stance="ok">⭕ カイロ式（緩む）</button>
+              <button type="button" class="okng-btn is-ng" data-stance="ng">❌ NG（固まる）</button>
+            </div>
+          </div>
+
+          <div class="advice-box" id="advice-box">
+            <h3 id="adv-title">斜め45度でお尻の横・股関節まわりへ</h3>
+            <p id="adv-desc"></p>
+            <div class="spec-chips" id="adv-chips"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head">
+        <h2>カイロプラクターが実践する「銭湯・スパ」黄金ルーティン</h2>
+        <p>筋肉をゆるめ、背骨を通る自律神経のスイッチまで整える安全な入り方の順番です。</p>
+      </div>
+      <div class="routine-grid">
+        <article class="step-card">
+          <span class="step-num">STEP 1</span>
+          <h3>水分補給 ＆ かけ湯</h3>
+          <p>入浴前に水をコップ1杯。かけ湯は心臓から遠い足先・手先からゆっくりかけ、急な血圧変動を防ぎます。</p>
+        </article>
+        <article class="step-card">
+          <span class="step-num">STEP 2</span>
+          <h3>炭酸泉で5分下茹で</h3>
+          <p>いきなり強圧ジェットへ入らず、38〜40℃の炭酸泉や泡風呂で5〜8分。浮力で背骨の重みを抜き筋肉を温めます。</p>
+        </article>
+        <article class="step-card">
+          <span class="step-num">STEP 3</span>
+          <h3>向き別ジェット（各60秒）</h3>
+          <p>1カ所60〜90秒（合計3〜5分）を目安に、腰は斜め45度・肩は胸の前側へ。当てすぎで肌や筋肉に負担をかけないのがコツです。</p>
+        </article>
+        <article class="step-card">
+          <span class="step-num">STEP 4</span>
+          <h3>温冷交代浴（2〜3周）</h3>
+          <p>湯船で3〜5分温まった後、水風呂またはぬる水シャワーを30〜60秒。血管の拡張と収縮を繰り返し巡りを高めます。</p>
+        </article>
+        <article class="step-card">
+          <span class="step-num">STEP 5</span>
+          <h3>外気浴・休憩（5〜10分）</h3>
+          <p>最後は水風呂のあとか温浴で終えてイスで静かに休憩。呼吸が深くなり副交感神経が優位になって夜まで脱力が続きます。</p>
+        </article>
+      </div>
+      <div class="safety-note">
+        <strong>安全のための確認：</strong>高血圧・心臓や脳血管の持病がある方、飲酒後、強い疲労がある時の冷水浴・交代浴・強圧ジェットの連続利用はお控えください。初めはぬるめの水シャワーから慣らすのが安心です。
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head">
+        <h2>都内の強圧ジェット・名設備 銭湯＆スパ一覧（21施設）</h2>
+        <p>水圧の強さやノズル仕様が確認された東京都内の代表スポットを、強さ・施設タイプ別に絞り込めます。</p>
+      </div>
+      <div class="filter-bar" id="dir-filters">
+        <button type="button" class="pill-btn is-active" data-filter="all">すべて表示 (21)</button>
+        <button type="button" class="pill-btn" data-filter="strong">爆圧・強力ジェット</button>
+        <button type="button" class="pill-btn" data-filter="sento">銭湯・デザイナーズ湯</button>
+        <button type="button" class="pill-btn" data-filter="spa">大型スパ・スーパー銭湯</button>
+      </div>
+      <div class="dir-grid" id="dir-grid"></div>
+    </section>
+
+    <footer class="foot-note">
+      Mrボディハック（WHO基準カイロプラクター 杉山 慶彦／東京カレッジ・オブ・カイロプラクティック卒）｜セルフケア参考案内
+    </footer>
+  </div>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    // -----------------------------------------------------------------------
+    // 1. Theme & Video Switcher
+    // -----------------------------------------------------------------------
+    const metaTheme = document.getElementById('meta-theme');
+    const sharedUniforms = {
+      uThemeDark: { value: 0.0 },
+      uFasciaOnly: { value: 0.0 },
+      uZone1Pos: { value: new THREE.Vector3(0.11, 0.90, -0.02) },
+      uZone1Rad: { value: 0.24 },
+      uZone1Col: { value: new THREE.Color(0x10B981) },
+      uZone1Str: { value: 0.72 },
+      uZone2Pos: { value: new THREE.Vector3(0.0, 0.30, 0.0) },
+      uZone2Rad: { value: 0.22 },
+      uZone2Str: { value: 0.0 },
+    };
+
+    function applyTheme(dark) {
+      document.documentElement.classList.toggle('theme-dark', dark);
+      document.body.classList.toggle('theme-dark', dark);
+      metaTheme.setAttribute('content', dark ? '#0D1512' : '#FAF8F5');
+      sharedUniforms.uThemeDark.value = dark ? 1.0 : 0.0;
+      document.querySelectorAll('[data-theme]').forEach((b) => {
+        b.classList.toggle('is-active', (b.dataset.theme === 'dark') === dark);
+      });
+    }
+    document.querySelectorAll('[data-theme]').forEach((b) => {
+      b.addEventListener('click', () => applyTheme(b.dataset.theme === 'dark'));
+    });
+
+    const videoWrap = document.getElementById('video-wrap');
+    const videoEl = document.getElementById('main-video');
+    const videoSrc = document.getElementById('video-src');
+    const videoDl = document.getElementById('video-dl');
+    document.querySelectorAll('[data-vid]').forEach((b) => {
+      b.addEventListener('click', () => {
+        const asp = b.dataset.vid;
+        document.querySelectorAll('[data-vid]').forEach((x) => x.classList.toggle('is-active', x === b));
+        const file = asp === '9x16' ? 'sento_jet_chiro_9x16_web.mp4' : 'sento_jet_chiro_16x9_web.mp4';
+        videoWrap.classList.toggle('is-portrait', asp === '9x16');
+        videoSrc.src = file;
+        videoDl.href = file;
+        videoEl.load();
+      });
+    });
+
+    // -----------------------------------------------------------------------
+    // 2. Jet Simulator Presets (Anatomical Target Zones, Nozzle Geometry, Advice)
+    // -----------------------------------------------------------------------
+    const JET_PRESETS = {
+      stand: {
+        label: '立ちハイパージェット',
+        waterY: 0.96,
+        benchVis: false,
+        pillowVis: false,
+        nozzles: [
+          { pos: [0, 0.93, -0.48], target: [0.09, 0.90, -0.02] },
+        ],
+        ok: {
+          title: '⭕ 斜め45度でお尻の横・股関節まわりへ',
+          desc: '手すりにつかまり体を斜め45度にひねると、強い水流が背骨を避けてお尻の横（中ほどの筋膜）と股関節まわりに当たります。骨盤の横が緩むと腰の張りも連動してスッと抜けます。',
+          chips: ['向き：斜め45度', '高さ：腰〜お尻横 (約90cm)', '時間：左右各60秒', 'ポイント：手すりで踏ん張る'],
+          bodyRot: [0, -0.78, 0], // -45 deg Y turn
+          bodyPos: [0, 0, 0],
+          z1Pos: [-0.11, 0.90, -0.02], z1Rad: 0.24, z1Col: 0x10B981, z1Str: 0.82,
+          z2Str: 0.0,
+          camPos: [-1.95, 1.36, 1.88], camTgt: [0, 0.90, -0.02],
+        },
+        ng: {
+          title: '❌ 腰のど真ん中へ直撃させない',
+          desc: '腰が痛いからと背骨の真後ろから強い水圧を当て続けると、体が守ろうとして反射で無意識に力み、かえって腰まわりの筋肉がガチガチになりやすいです。',
+          chips: ['NG：背骨の真上直撃', '危険：反射で力みが増える', '対策：斜め横にずらす'],
+          bodyRot: [0, 0.25, 0],
+          bodyPos: [0, 0, 0],
+          z1Pos: [0.0, 0.96, -0.05], z1Rad: 0.21, z1Col: 0xE03E3E, z1Str: 0.88,
+          z2Str: 0.0,
+          camPos: [-1.55, 1.38, -2.08], camTgt: [0, 0.92, -0.02],
+        },
+      },
+      seat: {
+        label: '座風呂・座ジェット',
+        waterY: 0.88,
+        benchVis: true,
+        pillowVis: false,
+        nozzles: [
+          { pos: [-0.09, 0.96, -0.46], target: [-0.08, 0.94, -0.08] },
+          { pos: [0.09, 0.96, -0.46], target: [0.08, 0.94, -0.08] },
+          { pos: [-0.09, 0.28, -0.22], target: [-0.09, 0.28, 0.04] },
+          { pos: [0.09, 0.28, -0.22], target: [0.09, 0.28, 0.04] },
+        ],
+        ok: {
+          title: '⭕ 浅く座って骨盤を立て＋足裏・ふくらはぎも流す',
+          desc: 'ベンチに少し浅く腰かけて骨盤を立てると、背中ノズルが背骨の両脇とお尻の上にきれいに当たります。同時に足元ノズルでふくらはぎと足裏の張りを抜くと、腰を支える土台が整います。',
+          chips: ['姿勢：浅座り＆骨盤立て', '部位：背骨の両脇＋ふくらはぎ', '時間：2〜3分'],
+          bodyRot: [-0.14, -0.45, 0],
+          bodyPos: [0, 0, 0.08],
+          z1Pos: [0.0, 0.94, -0.06], z1Rad: 0.22, z1Col: 0x10B981, z1Str: 0.72,
+          z2Pos: [0.0, 0.26, -0.02], z2Rad: 0.24, z2Str: 0.72,
+          camPos: [-1.95, 1.25, 1.55], camTgt: [0, 0.74, -0.02],
+        },
+        ng: {
+          title: '❌ 深く沈み込んで腰を丸めたまま直撃',
+          desc: '奥まで深くもたれて腰を丸めると、丸まった背骨のカーブの頂点に強い水流が一点集中しやすくなります。浅めに腰を浮かせて調整するのが通の入り方です。',
+          chips: ['NG：猫背で深く沈む', '対策：拳1個ぶん前に座る'],
+          bodyRot: [0.18, -0.35, 0],
+          bodyPos: [0, 0, -0.04],
+          z1Pos: [0.0, 1.00, -0.06], z1Rad: 0.20, z1Col: 0xE03E3E, z1Str: 0.84,
+          z2Str: 0.0,
+          camPos: [-1.90, 1.25, -1.65], camTgt: [0, 0.80, -0.05],
+        },
+      },
+      shoulder: {
+        label: '肩・胸ほぐしジェット',
+        waterY: 0.96,
+        benchVis: false,
+        pillowVis: false,
+        nozzles: [
+          { pos: [0, 1.32, -0.48], target: [0, 1.31, 0.04] },
+        ],
+        ok: {
+          title: '⭕ 肩甲骨の内側 ＋ 前向きで鎖骨の下（胸の前側）',
+          desc: '肩こりの原因の多くは肩の後ろだけでなく、スマホや仕事で前側が緊張して肩が内巻きになること。ノズルから18cmほど離れて前向きになり、鎖骨の下〜胸の前側をやさしく当てると肩がスッと開きます。',
+          chips: ['向き：斜め後ろ→前向き', '部位：肩甲骨の内側・鎖骨下', 'コツ：強い圧は15〜20cm離す'],
+          bodyRot: [0, 2.72, 0], // facing toward back wall nozzles (~156 deg)
+          bodyPos: [0, 0, -0.04],
+          z1Pos: [0.0, 1.30, 0.09], z1Rad: 0.24, z1Col: 0x10B981, z1Str: 0.76,
+          z2Str: 0.0,
+          camPos: [-1.62, 1.48, 0.92], camTgt: [0, 1.28, -0.02],
+        },
+        ng: {
+          title: '❌ 首の骨の真後ろへ強圧を当てない',
+          desc: '首の後ろには大切な神経と血管が集まっています。高い位置のハイパージェットを首の真後ろへ直撃させると、めまいや強い防衛緊張につながるので避けましょう。',
+          chips: ['NG：首の真後ろへ強打', '危険：神経・血管への負担', '対策：胸側か肩甲骨内側へ'],
+          bodyRot: [0, 0.30, 0],
+          bodyPos: [0, 0, 0],
+          z1Pos: [0.0, 1.46, -0.04], z1Rad: 0.16, z1Col: 0xE03E3E, z1Str: 0.88,
+          z2Str: 0.0,
+          camPos: [-1.45, 1.56, -1.35], camTgt: [0, 1.38, 0],
+        },
+      },
+      estate: {
+        label: 'エステバス（左右挟み）',
+        waterY: 0.98,
+        benchVis: false,
+        pillowVis: false,
+        nozzles: [
+          { pos: [-0.46, 0.88, 0.0], target: [-0.14, 0.88, 0.0] },
+          { pos: [0.46, 0.88, 0.0], target: [0.14, 0.88, 0.0] },
+          { pos: [-0.46, 0.65, 0.0], target: [-0.12, 0.65, 0.0] },
+          { pos: [0.46, 0.65, 0.0], target: [0.12, 0.65, 0.0] },
+        ],
+        ok: {
+          title: '⭕ 膝をわずかに緩めて立ち、脇腹と太もも外側をほぐす',
+          desc: '横壁からの強圧ジェットに対抗して膝をピンと伸ばし切ると、腰が反ってしまいます。手すりを軽く握って膝を少し緩め、お腹を軽く引いて立つと、脇腹から太ももの外側（お尻横の筋膜）まで奥から緩みます。',
+          chips: ['姿勢：膝を5〜10度緩める', '部位：お尻横・太もも外側', '時間：60〜90秒'],
+          bodyRot: [0, 0.14, 0],
+          bodyPos: [0, 0, 0],
+          z1Pos: [0.14, 0.78, 0.0], z1Rad: 0.25, z1Col: 0x10B981, z1Str: 0.74,
+          z2Pos: [-0.14, 0.78, 0.0], z2Rad: 0.25, z2Str: 0.74,
+          camPos: [0.35, 1.38, 2.38], camTgt: [0, 0.88, 0],
+        },
+        ng: {
+          title: '❌ 膝をロックして腰を反らせたまま踏ん張る',
+          desc: '強い水圧で流されないよう全身を力ませると、太もも外側やお尻の筋肉がさらに固くなります。少し体を斜めに回して水流の当たりを逃がすのも有効です。',
+          chips: ['NG：膝ピン張り・反り腰', '対策：膝を抜き脱力する'],
+          bodyRot: [-0.08, 0.0, 0],
+          bodyPos: [0, 0, 0],
+          z1Pos: [0.0, 0.95, -0.05], z1Rad: 0.22, z1Col: 0xE03E3E, z1Str: 0.82,
+          z2Str: 0.0,
+          camPos: [-1.4, 1.35, 2.15], camTgt: [0, 0.90, 0],
+        },
+      },
+      lounge: {
+        label: '寝風呂・寝ジェット',
+        waterY: 0.44,
+        benchVis: false,
+        pillowVis: true,
+        nozzles: [
+          { pos: [-0.52, 0.06, 0.0], target: [-0.52, 0.34, 0.0] },
+          { pos: [-0.14, 0.06, 0.0], target: [-0.14, 0.34, 0.0] },
+          { pos: [0.24, 0.06, 0.0], target: [0.24, 0.34, 0.0] },
+          { pos: [0.62, 0.06, 0.0], target: [0.62, 0.34, 0.0] },
+        ],
+        ok: {
+          title: '⭕ 浮力に全身を預け、足先から背中へ巡りを押し戻す',
+          desc: 'お湯の浮力で体重の負担を減らし、足裏→ふくらはぎ→お尻→背中の順に穏やかな水流を受けます。頭を冷たい水枕（冷水パイプ）に預けると、のぼせを防ぎながら全身が深く脱力します。',
+          chips: ['姿勢：仰向け完全脱力', '向き：下から上向き噴射', '流れ：足先 → 心臓側'],
+          bodyRot: [-Math.PI * 0.42, Math.PI * 0.5, 0], // lounge supine: qY * qX via helper
+          isSupine: true,
+          bodyPos: [0.80, 0.16, 0.0],
+          z1Pos: [0.0, 0.72, -0.04], z1Rad: 0.48, z1Col: 0x10B981, z1Str: 0.78,
+          z2Pos: [0.0, 0.24, -0.02], z2Rad: 0.32, z2Str: 0.72,
+          camPos: [-0.08, 1.85, 3.05], camTgt: [-0.02, 0.36, 0.0],
+        },
+        ng: {
+          title: '❌ 首・肩に力が入ったまま浮いてしまう',
+          desc: '枕に頭を乗せずに首を浮かせて耐えていると、かえって首の前や肩に力が入ります。後頭部をしっかり水枕に預け、息を長く吐いて力を抜きましょう。',
+          chips: ['NG：頭を浮かせ首に力み', '対策：水枕に預け長呼吸'],
+          bodyRot: [-Math.PI * 0.39, Math.PI * 0.5, 0],
+          isSupine: true,
+          bodyPos: [0.80, 0.22, 0.0],
+          z1Pos: [0.0, 1.44, 0.02], z1Rad: 0.20, z1Col: 0xE03E3E, z1Str: 0.85,
+          z2Str: 0.0,
+          camPos: [-0.20, 1.85, 2.95], camTgt: [-0.08, 0.40, 0.0],
+        },
+      },
+    };
+
+    // -----------------------------------------------------------------------
+    // 3. Three.js 3D Museum Sento Stage
+    // -----------------------------------------------------------------------
+    const wrap = document.getElementById('sim-canvas-wrap');
+    const loaderEl = document.getElementById('sim-loader');
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(wrap.clientWidth || 500, wrap.clientHeight || 420);
+    renderer.toneMapping = THREE.AgXToneMapping;
+    renderer.toneMappingExposure = 1.02;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    wrap.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(32, (wrap.clientWidth || 500) / (wrap.clientHeight || 420), 0.05, 25);
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.07;
+    controls.minDistance = 0.7;
+    controls.maxDistance = 5.5;
+    controls.maxPolarAngle = Math.PI * 0.55;
+
+    // Soft studio + warm sento lighting
+    const keyLight = new THREE.DirectionalLight(0xFFF3E2, 2.2);
+    keyLight.position.set(2.4, 3.6, 3.2);
+    scene.add(keyLight);
+    const fillLight = new THREE.DirectionalLight(0xD8E8F0, 1.0);
+    fillLight.position.set(-2.5, 2.4, 1.6);
+    scene.add(fillLight);
+    const rimLight = new THREE.DirectionalLight(0xB8E6EE, 0.9);
+    rimLight.position.set(0.5, 2.2, -3.2);
+    scene.add(rimLight);
+    scene.add(new THREE.HemisphereLight(0xFAF6EE, 0x26322D, 0.65));
+
+    // Bath Stage Environment (Slate Floor, Hinoki Rim, Water Plane, Optional Bench & Cold Pillow)
+    const stageGroup = new THREE.Group();
+    scene.add(stageGroup);
+    const floorMesh = new THREE.Mesh(
+      new THREE.CylinderGeometry(1.55, 1.55, 0.04, 48),
+      new THREE.MeshStandardMaterial({ color: 0x253034, roughness: 0.45, metalness: 0.05 })
+    );
+    floorMesh.position.y = -0.02;
+    stageGroup.add(floorMesh);
+
+    const benchMesh = new THREE.Mesh(
+      new THREE.BoxGeometry(0.95, 0.42, 0.44),
+      new THREE.MeshStandardMaterial({ color: 0x33474D, roughness: 0.35 })
+    );
+    benchMesh.position.set(0, 0.21, -0.22);
+    benchMesh.visible = false;
+    stageGroup.add(benchMesh);
+
+    const pillowMesh = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.045, 0.045, 0.58, 24),
+      new THREE.MeshStandardMaterial({ color: 0x7EC8E3, roughness: 0.25, metalness: 0.75 })
+    );
+    pillowMesh.rotation.x = Math.PI * 0.5;
+    pillowMesh.position.set(-0.72, 0.42, 0.0);
+    pillowMesh.visible = false;
+    stageGroup.add(pillowMesh);
+
+    const waterMat = new THREE.MeshPhysicalMaterial({
+      color: 0x8CDCE8,
+      roughness: 0.08,
+      metalness: 0.0,
+      transparent: true,
+      opacity: 0.22,
+      side: THREE.DoubleSide,
+      depthWrite: false,
+    });
+    const waterPlane = new THREE.Mesh(new THREE.CircleGeometry(1.48, 48), waterMat);
+    waterPlane.rotation.x = -Math.PI * 0.5;
+    waterPlane.position.y = 0.96;
+    waterPlane.renderOrder = 20;
+    stageGroup.add(waterPlane);
+
+    // Dynamic Jet Nozzles, Water Cones, & Flowing Bubbles
+    const jetsGroup = new THREE.Group();
+    scene.add(jetsGroup);
+    const nozzleMat = new THREE.MeshStandardMaterial({ color: 0xD0D7DC, roughness: 0.22, metalness: 0.9 });
+    const coneMat = new THREE.MeshBasicMaterial({
+      color: 0x8DE8F5, transparent: true, opacity: 0.28, side: THREE.DoubleSide, depthWrite: false,
+    });
+    const bubbleMat = new THREE.MeshBasicMaterial({ color: 0xECFCFF, transparent: true, opacity: 0.82 });
+    const bubbleGeom = new THREE.SphereGeometry(0.012, 8, 8);
+    let activeStreamAnimators = [];
+
+    function rebuildJetVisuals(preset) {
+      while (jetsGroup.children.length) jetsGroup.remove(jetsGroup.children[0]);
+      activeStreamAnimators = [];
+      for (const nz of preset.nozzles) {
+        const p0 = new THREE.Vector3(...nz.pos);
+        const p1 = new THREE.Vector3(...nz.target);
+        const dir = p1.clone().sub(p0);
+        const dist = Math.max(0.08, dir.length());
+        const unit = dir.clone().normalize();
+        const quat = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), unit);
+
+        const housing = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.038, 0.03, 20), nozzleMat);
+        housing.position.copy(p0);
+        housing.quaternion.copy(quat);
+        jetsGroup.add(housing);
+
+        const cone = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.020, dist, 20, 1, true), coneMat);
+        cone.position.copy(p0).addScaledVector(unit, dist * 0.5);
+        cone.quaternion.copy(quat);
+        cone.renderOrder = 18;
+        jetsGroup.add(cone);
+
+        const bubbles = [];
+        for (let i = 0; i < 14; i++) {
+          const b = new THREE.Mesh(bubbleGeom, bubbleMat);
+          jetsGroup.add(b);
+          bubbles.push({ mesh: b, phase: i / 14, ang: i * 2.4 });
+        }
+        activeStreamAnimators.push({ p0, unit, dist, bubbles });
+      }
+    }
+
+    // Anatomy Body Root & Shaders
+    const bodyGroup = new THREE.Group();
+    bodyGroup.rotation.order = 'YXZ';
+    scene.add(bodyGroup);
+    let muscMesh = null, skelMesh = null, skullMesh = null, teethMesh = null, fasciaMesh = null;
+
+    const FASCIA_VERT = /* glsl */ `
+      attribute vec4 aZone;
+      varying vec4 vZone; varying vec3 vLocalPos; varying vec3 vWorldPos; varying vec3 vWorldNormal;
+      void main() {
+        vZone = aZone; vLocalPos = position;
+        vec4 wp = modelMatrix * vec4(position, 1.0);
+        vWorldPos = wp.xyz;
+        vWorldNormal = normalize(mat3(modelMatrix) * normal);
+        gl_Position = projectionMatrix * viewMatrix * wp;
+      }
+    `;
+    const FASCIA_FRAG = /* glsl */ `
+      precision highp float;
+      uniform float uThemeDark; uniform float uFasciaOnly;
+      varying vec4 vZone; varying vec3 vLocalPos; varying vec3 vWorldPos; varying vec3 vWorldNormal;
+      void main() {
+        float edgeFeather = clamp(vZone.b, 0.0, 1.0);
+        if (edgeFeather < 0.02) discard;
+        vec3 N = normalize(vWorldNormal);
+        vec3 V = normalize(cameraPosition - vWorldPos);
+        float fresnel = pow(1.0 - max(dot(N, V), 0.001), 2.3);
+        float alpha = clamp(0.03 + fresnel * 0.34, 0.02, 0.55);
+        alpha = mix(alpha, clamp(alpha * 2.1 + 0.12, 0.08, 0.80), uFasciaOnly) * smoothstep(0.02, 0.9, edgeFeather);
+        gl_FragColor = vec4(vec3(0.93, 0.89, 0.83), alpha);
+      }
+    `;
+
+    const gltfLoader = new GLTFLoader();
+    gltfLoader.setMeshoptDecoder(MeshoptDecoder);
+    gltfLoader.load(
+      '../anatomy-3d-master/models/full_body_master_v5.glb?v=20261205c',
+      (gltf) => {
+        const root = gltf.scene;
+        root.traverse((obj) => {
+          if (!obj.isMesh) return;
+          const n = obj.name || '';
+          if (n.includes('SkullPorcelain') || n.includes('SkeletonBody')) {
+            if (n.includes('Skull')) skullMesh = obj; else skelMesh = obj;
+            const srcMap = obj.material && obj.material.map ? obj.material.map : null;
+            obj.material = new THREE.MeshPhysicalMaterial({
+              map: srcMap, color: 0xFFFFFF, roughness: 0.78, metalness: 0.0,
+              sheen: 0.16, sheenColor: new THREE.Color(0xF2E8D6),
+            });
+          } else if (n.includes('TeethIvory')) {
+            teethMesh = obj;
+            obj.material = new THREE.MeshPhysicalMaterial({ color: 0xEBE4D6, roughness: 0.42 });
+          } else if (n.includes('MuscleFullBody')) {
+            muscMesh = obj;
+            const structMap = obj.material && obj.material.map ? obj.material.map : null;
+            if (structMap) { structMap.colorSpace = THREE.NoColorSpace; structMap.needsUpdate = true; }
+            const mat = new THREE.MeshPhysicalMaterial({
+              map: structMap, color: 0xFFFFFF, roughness: 0.75, metalness: 0.0,
+              sheen: 0.30, sheenColor: new THREE.Color(0xD8B4A6),
+            });
+            mat.onBeforeCompile = (shader) => {
+              shader.uniforms.uZone1Pos = sharedUniforms.uZone1Pos;
+              shader.uniforms.uZone1Rad = sharedUniforms.uZone1Rad;
+              shader.uniforms.uZone1Col = sharedUniforms.uZone1Col;
+              shader.uniforms.uZone1Str = sharedUniforms.uZone1Str;
+              shader.uniforms.uZone2Pos = sharedUniforms.uZone2Pos;
+              shader.uniforms.uZone2Rad = sharedUniforms.uZone2Rad;
+              shader.uniforms.uZone2Str = sharedUniforms.uZone2Str;
+              shader.vertexShader = shader.vertexShader
+                .replace('#include <common>', '#include <common>\nvarying vec3 vLocalPos;')
+                .replace('#include <begin_vertex>', '#include <begin_vertex>\nvLocalPos = position;');
+              shader.fragmentShader = shader.fragmentShader
+                .replace('#include <common>', `#include <common>
+                  uniform vec3 uZone1Pos; uniform float uZone1Rad; uniform vec3 uZone1Col; uniform float uZone1Str;
+                  uniform vec3 uZone2Pos; uniform float uZone2Rad; uniform float uZone2Str;
+                  varying vec3 vLocalPos;`)
+                .replace('#include <map_fragment>', `
+                  vec3 sData = vec3(0.85, 0.0, 0.50);
+                  #ifdef USE_MAP
+                    sData = texture2D(map, vMapUv).rgb;
+                  #endif
+                  float ao = clamp(sData.r, 0.28, 1.0);
+                  float tendon = smoothstep(0.24, 0.78, clamp(sData.g, 0.0, 1.0));
+                  vec3 base = mix(vec3(0.41, 0.13, 0.085), vec3(0.75, 0.68, 0.58), tendon);
+                  float m1 = (1.0 - smoothstep(0.03, uZone1Rad, distance(vLocalPos, uZone1Pos))) * uZone1Str;
+                  float m2 = (1.0 - smoothstep(0.03, uZone2Rad, distance(vLocalPos, uZone2Pos))) * uZone2Str;
+                  base = mix(base, uZone1Col, clamp(m1, 0.0, 0.72));
+                  base = mix(base, vec3(0.06, 0.72, 0.50), clamp(m2, 0.0, 0.72));
+                  diffuseColor.rgb = base * mix(0.35, 1.0, ao);
+                `);
+            };
+            obj.material = mat;
+          } else if (n.includes('FasciaVeil')) {
+            fasciaMesh = obj;
+            const cAttr = obj.geometry.getAttribute('color');
+            const count = obj.geometry.getAttribute('position').count;
+            const zArr = new Float32Array(count * 4);
+            for (let i = 0; i < count; i++) {
+              zArr[i * 4 + 0] = cAttr ? cAttr.getX(i) : 0.35;
+              zArr[i * 4 + 1] = cAttr ? cAttr.getY(i) : 0.0;
+              zArr[i * 4 + 2] = cAttr ? cAttr.getZ(i) : 1.0;
+              zArr[i * 4 + 3] = (cAttr && cAttr.itemSize >= 4) ? cAttr.getW(i) : 0.2;
+            }
+            obj.geometry.setAttribute('aZone', new THREE.BufferAttribute(zArr, 4));
+            if (cAttr) obj.geometry.deleteAttribute('color');
+            obj.material = new THREE.ShaderMaterial({
+              vertexShader: FASCIA_VERT, fragmentShader: FASCIA_FRAG,
+              uniforms: { uThemeDark: sharedUniforms.uThemeDark, uFasciaOnly: sharedUniforms.uFasciaOnly },
+              transparent: true, depthWrite: false, side: THREE.FrontSide,
+            });
+            obj.renderOrder = 12;
+          }
+        });
+        bodyGroup.add(root);
+        loaderEl.classList.add('is-done');
+        applySimulatorState(true);
+      },
+      undefined,
+      (err) => {
+        console.error(err);
+        loaderEl.textContent = '3Dモデルの読み込みに失敗しました。再読み込みしてください。';
+      }
+    );
+
+    // -----------------------------------------------------------------------
+    // 4. Simulator State Transitions & Controls
+    // -----------------------------------------------------------------------
+    let currentJet = 'stand';
+    let currentStance = 'ok';
+    let currentLayer = 'both';
+    let targetBodyPos = new THREE.Vector3();
+    let targetBodyQuat = new THREE.Quaternion();
+    let camAnim = null;
+
+    function computeBodyQuat(st) {
+      if (st.isSupine) {
+        const qX = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), st.bodyRot[0]);
+        const qY = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), st.bodyRot[1]);
+        return qY.multiply(qX);
+      }
+      return new THREE.Quaternion().setFromEuler(new THREE.Euler(st.bodyRot[0], st.bodyRot[1], st.bodyRot[2], 'YXZ'));
+    }
+
+    function applySimulatorState(instant = false) {
+      const preset = JET_PRESETS[currentJet];
+      const st = preset[currentStance];
+      waterPlane.position.y = preset.waterY;
+      benchMesh.visible = preset.benchVis;
+      pillowMesh.visible = preset.pillowVis;
+      rebuildJetVisuals(preset);
+
+      targetBodyPos.set(...st.bodyPos);
+      targetBodyQuat.copy(computeBodyQuat(st));
+      if (instant) {
+        bodyGroup.position.copy(targetBodyPos);
+        bodyGroup.quaternion.copy(targetBodyQuat);
+      }
+
+      sharedUniforms.uZone1Pos.value.set(...st.z1Pos);
+      sharedUniforms.uZone1Rad.value = st.z1Rad;
+      sharedUniforms.uZone1Col.value.setHex(st.z1Col);
+      sharedUniforms.uZone1Str.value = st.z1Str;
+      if (st.z2Str > 0) {
+        sharedUniforms.uZone2Pos.value.set(...st.z2Pos);
+        sharedUniforms.uZone2Rad.value = st.z2Rad;
+        sharedUniforms.uZone2Str.value = st.z2Str;
+      } else {
+        sharedUniforms.uZone2Str.value = 0.0;
+      }
+
+      // Auto-expand distance on narrow mobile viewports so full body & supine pose always fit cleanly
+      const aspect = (wrap.clientWidth || 500) / (wrap.clientHeight || 420);
+      const distBoost = aspect < 0.98 ? 1.38 : 1.12;
+      const toTgt = new THREE.Vector3(...st.camTgt);
+      const toPos = new THREE.Vector3(...st.camPos).sub(toTgt).multiplyScalar(distBoost).add(toTgt);
+      if (instant) {
+        camera.position.copy(toPos);
+        controls.target.copy(toTgt);
+        controls.update();
+      } else {
+        camAnim = { t0: performance.now(), dur: 520, fromP: camera.position.clone(), toP: toPos, fromT: controls.target.clone(), toT: toTgt };
+      }
+
+      document.getElementById('sim-badge').textContent = `${preset.label}｜${currentStance === 'ok' ? '⭕ カイロ式' : '❌ やりがちNG'}`;
+      const abox = document.getElementById('advice-box');
+      abox.classList.toggle('is-ng', currentStance === 'ng');
+      document.getElementById('adv-title').textContent = st.title;
+      document.getElementById('adv-desc').textContent = st.desc;
+      document.getElementById('adv-chips').innerHTML = st.chips.map((c) => `<span class="spec-chip">${c}</span>`).join('');
+    }
+
+    document.querySelectorAll('[data-jet]').forEach((b) => {
+      b.addEventListener('click', () => {
+        currentJet = b.dataset.jet;
+        document.querySelectorAll('[data-jet]').forEach((x) => x.classList.toggle('is-active', x === b));
+        applySimulatorState(false);
+      });
+    });
+    document.querySelectorAll('[data-stance]').forEach((b) => {
+      b.addEventListener('click', () => {
+        currentStance = b.dataset.stance;
+        document.querySelectorAll('[data-stance]').forEach((x) => x.classList.toggle('is-active', x === b));
+        applySimulatorState(false);
+      });
+    });
+    document.querySelectorAll('[data-layer]').forEach((b) => {
+      b.addEventListener('click', () => {
+        currentLayer = b.dataset.layer;
+        document.querySelectorAll('[data-layer]').forEach((x) => x.classList.toggle('is-active', x === b));
+        if (muscMesh) muscMesh.visible = (currentLayer === 'both' || currentLayer === 'muscle');
+        if (fasciaMesh) fasciaMesh.visible = (currentLayer === 'both' || currentLayer === 'fascia');
+        if (skelMesh) skelMesh.visible = true;
+        if (skullMesh) skullMesh.visible = true;
+        if (teethMesh) teethMesh.visible = true;
+        sharedUniforms.uFasciaOnly.value = currentLayer === 'fascia' ? 1.0 : 0.0;
+      });
+    });
+    document.getElementById('btn-reset-cam').addEventListener('click', () => applySimulatorState(false));
+    controls.addEventListener('start', () => { camAnim = null; });
+
+    function onResize() {
+      const w = wrap.clientWidth || 500;
+      const h = wrap.clientHeight || 420;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    }
+    window.addEventListener('resize', onResize);
+
+    const clock = new THREE.Clock();
+    let prevT = 0;
+    function animate() {
+      requestAnimationFrame(animate);
+      const t = clock.getElapsedTime();
+      const dt = Math.min(0.12, Math.max(0.008, t - prevT));
+      prevT = t;
+      const k = 1 - Math.exp(-9.0 * dt);
+
+      bodyGroup.position.lerp(targetBodyPos, k);
+      bodyGroup.quaternion.slerp(targetBodyQuat, k);
+
+      for (const st of activeStreamAnimators) {
+        for (const b of st.bubbles) {
+          const u = (t * 1.45 + b.phase) % 1.0;
+          const r = 0.012 + u * 0.068;
+          b.mesh.position.copy(st.p0).addScaledVector(st.unit, u * st.dist);
+          b.mesh.position.x += Math.cos(b.ang + t * 2.0) * r;
+          b.mesh.position.z += Math.sin(b.ang + t * 2.0) * r;
+          const sc = 0.6 + 0.7 * Math.sin(u * Math.PI);
+          b.mesh.scale.setScalar(sc);
+        }
+      }
+
+      if (camAnim) {
+        const u = Math.min(1, (performance.now() - camAnim.t0) / camAnim.dur);
+        const e = 1 - Math.pow(1 - u, 3);
+        camera.position.lerpVectors(camAnim.fromP, camAnim.toP, e);
+        controls.target.lerpVectors(camAnim.fromT, camAnim.toT, e);
+        if (u >= 1) camAnim = null;
+      }
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    applySimulatorState(true);
+    animate();
+
+    // -----------------------------------------------------------------------
+    // 5. Verified Tokyo Sento & Spa Jet Directory (21 Facilities)
+    // -----------------------------------------------------------------------
+    const FACILITIES = [
+      { name: '松の湯', area: '八王子市', cat: 'sento', strong: true, tier: '都内最強クラス', spec: '深い浴槽のスーパージェットは、手すりにつかまり足で踏ん張らないと押し戻されるほどの強烈な水圧。', tip: '斜め45度でお尻の横へ。背骨直撃は絶対避ける。' },
+      { name: '清春湯', area: '中野区', cat: 'sento', strong: true, tier: '強圧名物', spec: '昭和レトロとモダンが融合した名店。しっかり芯まで届く強圧ジェットバスがサウナーからも人気。', tip: '炭酸泉系で温めてから、お尻・ふくらはぎへ60秒。' },
+      { name: '月見湯温泉', area: '世田谷区・下高井戸', cat: 'sento', strong: true, tier: '強力・多彩', spec: '天然温泉銭湯。ハイパージェットやポイントマッサージャーなど、強い水流設備が充実。', tip: 'ポイント噴射は同じ所を止めず少し体を動かして当てる。' },
+      { name: '松本湯', area: '中野区・東中野', cat: 'sento', strong: true, tier: '強圧ホールド設計', spec: 'ボタン式の強力な座湯・寝湯に加えバイブラや深さ150cmの水風呂。体が流れにくい絶妙なホールド設計。', tip: '座湯で浅く座り背骨脇を緩めた後、深水風呂で交代浴。' },
+      { name: '堀田湯', area: '足立区・西新井', cat: 'sento', strong: true, tier: '勢いある噴流', spec: '勢いのある各種マッサージ風呂と160cmの深い水風呂、薬草サウナ・庭園外気浴まで完結。', tip: 'ジェットで巡りを上げてから水風呂・庭園外気浴へ。' },
+      { name: 'スパジアムジャポン', area: '東久留米市', cat: 'spa', strong: true, tier: '圧倒的水圧・最新型', spec: 'MIX JET SPA やお腹用6連噴射＋低周波の SIXPACK ELECTRIC SPA などノズル位置の図解も親切。', tip: '部位パネルを確認し、まず下半身や肩甲骨内側から試す。' },
+      { name: 'タイムズ スパ・レスタ', area: '豊島区・池袋', cat: 'spa', strong: true, tier: '立湯・寝湯完備', spec: '水深約1mの立湯マッサージバス（手かざしセンサー起動）と寝湯ジェット、女性用露天ジェットを完備。', tip: '立湯は斜め向きで股関節と腰の横へ当てると極楽。' },
+      { name: 'スパ ラクーア', area: '文京区・水道橋', cat: 'spa', strong: true, tier: '強力バブルピット', spec: '内湯「バブルピット」の強力な肩・背中ジェットと天然塩温泉が人気。', tip: '肩は少し距離を取って鎖骨下・肩甲骨内側へ逃がす。' },
+      { name: '新宿天然温泉 テルマー湯', area: '新宿区・歌舞伎町', cat: 'spa', strong: false, tier: '立ち・座り・寝湯', spec: '手前に強力な座り・立ちジェット、奥に全身を伸ばせる寝湯ジェットを配置。', tip: 'まず寝湯で浮力脱力→仕上げに立ちジェットで60秒。' },
+      { name: '仙川 湯けむりの里', area: '調布市・仙川', cat: 'spa', strong: true, tier: '種類最多級・冷水枕', spec: 'スーパージェット、シェイプアップバス、座マッサージ、寝湯など強弱が揃い、多くの浴槽に冷水枕つき。', tip: '座マッサージで足裏・ふくらはぎから温めると腰が軽い。' },
+      { name: '楽天地スパ', area: '墨田区・錦糸町', cat: 'spa', strong: true, tier: '男性専用・強力系', spec: '錦糸町駅前の本格スパ。ハイパージェットとバイブラが揃い、強い水圧でほぐしたい日に最適。', tip: '強圧はお尻の横と太もも外側に短時間集中で。' },
+      { name: '南青山 清水湯', area: '港区・表参道', cat: 'sento', strong: false, tier: '軟水3種・高規格', spec: '軟水を使った3種のジェット（座風呂・寝風呂・エステ系）＋ミクロマット＋高濃度炭酸泉・黒湯。', tip: '炭酸泉で5分温まってからエステバスへ移る黄金ルート。' },
+      { name: '文化浴泉', area: '目黒区・池尻大橋', cat: 'sento', strong: true, tier: '深め強め・ナノ炭酸泉', spec: '深めの浴槽にあるしっかり強めのジェットと、短時間で温まるナノ炭酸泉が大人気。', tip: 'ナノ炭酸泉→深めジェット斜め45度→水風呂が鉄板。' },
+      { name: 'ひだまりの泉 萩の湯', area: '台東区・鶯谷', cat: 'sento', strong: false, tier: '都内最大級銭湯', spec: '広々した軟水炭酸泉、機能風呂（ジェット・電気風呂）、露天風呂まで低価格で揃う。', tip: '炭酸泉とジェットの合わせ技で全身の力みを抜く。' },
+      { name: '浅草 寿湯', area: '台東区・稲荷町', cat: 'sento', strong: false, tier: '王道ボディ＋座風呂', spec: 'ボディマッサージ、座風呂、バイブラが揃い、下町銭湯らしいしっかりした水流が楽しめる。', tip: '座風呂とバイブラを交互に使って背中全体を緩める。' },
+      { name: '久松湯', area: '練馬区・練馬春日町', cat: 'sento', strong: false, tier: 'モダン建築・寝風呂', spec: '主浴槽の心地よい寝風呂・座マッサージに加え、天然温泉の露天風呂も完備。', tip: '寝風呂で足先から背中への巡りをゆっくり促す。' },
+      { name: '改良湯', area: '渋谷区・渋谷', cat: 'sento', strong: false, tier: '全湯軟水・洗練', spec: 'すべての湯が軟水で肌当たりなめらか。都会的な落ち着いた照明の中で心地よい水流を満喫。', tip: '軟水のまろやかなジェットで胸の前と肩甲骨を優しく。' },
+      { name: '湯どんぶり栄湯', area: '台東区・三ノ輪', cat: 'sento', strong: false, tier: 'お風呂のデパート', spec: 'ナノファインバブルや天然温泉に加え、多彩なジェット・座風呂・バイブラが揃う。', tip: '弱めの泡で全身を温めてから座風呂へ。' },
+      { name: '前野原温泉 さやの湯処', area: '板橋区', cat: 'spa', strong: false, tier: 'にごり湯＋各種水流', spec: '本格天然温泉のほか、内湯のハイパージェット・寝湯・座り湯・腰掛湯のラインナップが充実。', tip: '寝湯と腰掛湯を使い分けて肩〜腰を無理なくケア。' },
+      { name: '天然温泉 平和島', area: '大田区', cat: 'spa', strong: false, tier: '濃厚塩温泉×泡湯', spec: '保湿力の高い食塩泉をベースに、圧注浴（ジェット・泡湯）やうたた寝湯を楽しめる。', tip: '食塩泉の保温効果を活かし、うたた寝湯で深い呼吸を。' },
+      { name: '高井戸天然温泉 美しの湯', area: '杉並区', cat: 'spa', strong: false, tier: '6種アトラクション風呂', spec: 'スーパー銭湯ならではの6種類の多彩なジェットバスで、部位別の使い分けがしやすい。', tip: '太もも外側とふくらはぎ用ノズルを順番に60秒ずつ。' },
+    ];
+
+    const dirGrid = document.getElementById('dir-grid');
+    function renderDir(filter) {
+      const list = FACILITIES.filter((f) => {
+        if (filter === 'all') return true;
+        if (filter === 'strong') return f.strong;
+        return f.cat === filter;
+      });
+      dirGrid.innerHTML = list.map((f) => `
+        <article class="fac-card">
+          <div class="fac-top">
+            <div>
+              <h3 class="fac-name">${f.name}</h3>
+              <div class="fac-area">${f.area}</div>
+            </div>
+            <span class="tier-badge ${f.strong ? 'is-strong' : ''}">${f.tier}</span>
+          </div>
+          <p class="fac-spec">${f.spec}</p>
+          <div class="fac-tip">💡 ${f.tip}</div>
+        </article>
+      `).join('');
+    }
+    renderDir('all');
+    document.querySelectorAll('[data-filter]').forEach((b) => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('[data-filter]').forEach((x) => x.classList.toggle('is-active', x === b));
+        renderDir(b.dataset.filter);
+      });
+    });
+  </script>
+</body>
+</html>
