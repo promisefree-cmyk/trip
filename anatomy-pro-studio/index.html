@@ -11,7 +11,7 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/png" href="./icons/icon-192.png" />
   <link rel="apple-touch-icon" href="./icons/icon-192.png" />
-  <title>Rooton 3D PRO Studio｜正常⇄異常 全18動作・現場説明スタジオ</title>
+  <title>Rooton 3D PRO Studio｜基本18＋PRO限定動作・現場説明スタジオ</title>
   <style>
     :root {
       --bg: #0C1411;
@@ -109,6 +109,8 @@
       color: var(--ink);
       white-space: nowrap;
       min-width: 0;
+      flex: 1;
+      overflow: hidden;
     }
     .brand-row {
       display: flex;
@@ -138,9 +140,12 @@
       display: block;
       font-family: var(--sans);
       font-size: 9.5px;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.02em;
       color: var(--gold);
       margin-top: 1px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
     .view-tabs {
       display: inline-flex;
@@ -201,6 +206,13 @@
       border-bottom: 1px solid var(--border);
       gap: 6px;
     }
+    .stage-name-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      flex: 1;
+    }
     .stage-name {
       font-size: 12.5px;
       font-weight: 700;
@@ -209,6 +221,23 @@
       overflow: hidden;
       text-overflow: ellipsis;
       min-width: 0;
+    }
+    .stage-pro-chip {
+      display: none;
+      flex: 0 0 auto;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      line-height: 1;
+      padding: 3px 6px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #EFE0B0 0%, #D9B768 100%);
+      color: #0C1411;
+      white-space: nowrap;
+    }
+    .stage-pro-chip.is-visible {
+      display: inline-flex;
+      align-items: center;
     }
     .stage-top-right {
       display: inline-flex;
@@ -566,10 +595,21 @@
       white-space: nowrap;
       transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
+    .cat-chip.is-pro-chip {
+      border-color: rgba(229, 200, 130, 0.38);
+      color: var(--gold);
+      background: rgba(229, 200, 130, 0.08);
+    }
     .cat-chip.is-active {
       background: var(--forest);
       border-color: rgba(229, 200, 130, 0.52);
       color: var(--gold);
+    }
+    .cat-chip.is-pro-chip.is-active {
+      background: linear-gradient(135deg, #214937 0%, #173427 100%);
+      border-color: var(--gold);
+      color: #FAF0D1;
+      box-shadow: 0 2px 10px rgba(229, 200, 130, 0.16);
     }
 
     .scenario-grid {
@@ -592,10 +632,31 @@
       transition: border-color 0.16s ease, background 0.16s ease, transform 0.1s ease;
     }
     .sc-btn:active { transform: scale(0.985); }
+    .sc-btn.is-pro-motion {
+      border-color: rgba(229, 200, 130, 0.30);
+      background: linear-gradient(180deg, rgba(26, 42, 35, 0.85) 0%, var(--surface) 100%);
+    }
+    .sc-btn.is-pro-locked {
+      border-style: dashed;
+      border-color: rgba(229, 200, 130, 0.32);
+      background: linear-gradient(180deg, rgba(20, 32, 27, 0.72) 0%, rgba(14, 22, 19, 0.90) 100%);
+    }
+    .sc-btn.is-pro-locked .sc-title {
+      color: #D7D1C5;
+    }
     .sc-btn.is-active {
       background: linear-gradient(180deg, #1A2D25 0%, #14221C 100%);
+      border-style: solid;
       border-color: var(--gold);
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+    .sc-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+      margin-bottom: 2px;
+      min-width: 0;
     }
     .sc-title {
       display: block;
@@ -605,7 +666,30 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      margin-bottom: 2px;
+      min-width: 0;
+      flex: 1;
+    }
+    .sc-pro-badge {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      line-height: 1;
+      padding: 3px 6px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #EFE0B0 0%, #D9B768 100%);
+      color: #0C1411;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+      white-space: nowrap;
+    }
+    .sc-btn.is-pro-locked .sc-pro-badge {
+      background: rgba(229, 200, 130, 0.14);
+      border: 1px solid rgba(229, 200, 130, 0.45);
+      color: var(--gold);
+      box-shadow: none;
     }
     .sc-btn.is-active .sc-title { color: var(--gold); }
     .sc-tags {
@@ -1131,12 +1215,16 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 5px;
-      max-height: 170px;
+      max-height: 205px;
       overflow-y: auto;
       padding-right: 2px;
     }
     .qr-motion-pill {
       appearance: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
       text-align: left;
       min-height: 36px;
       padding: 5px 8px;
@@ -1147,16 +1235,38 @@
       font-size: 11px;
       font-weight: 600;
       cursor: pointer;
-      white-space: nowrap;
+      min-width: 0;
+      transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
+    }
+    .qr-pill-label {
+      min-width: 0;
+      flex: 1;
       overflow: hidden;
       text-overflow: ellipsis;
-      transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
+      white-space: nowrap;
+    }
+    .qr-pill-pro {
+      flex: 0 0 auto;
+      font-size: 8.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      line-height: 1;
+      padding: 2px 5px;
+      border-radius: 999px;
+      background: rgba(229, 200, 130, 0.16);
+      border: 1px solid rgba(229, 200, 130, 0.45);
+      color: var(--gold);
     }
     .qr-motion-pill.is-selected {
       background: var(--forest);
       border-color: var(--gold);
       color: var(--gold);
       font-weight: 700;
+    }
+    .qr-motion-pill.is-selected .qr-pill-pro {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #0C1411;
     }
     .qr-picker-msg {
       margin-top: 6px;
@@ -1628,7 +1738,7 @@
           <span>Rooton 3D</span>
           <span class="tier-chip is-pro" id="tier-chip">PRO</span>
         </div>
-        <small>全18動作・現場説明スタジオ</small>
+        <small id="brand-sub">全23動作（基本18＋PRO5）</small>
       </div>
       <nav class="view-tabs" role="tablist" aria-label="表示切替">
         <button type="button" class="view-tab is-active" data-view="demo">動作アニメ</button>
@@ -1643,7 +1753,10 @@
         <div class="consult-left">
           <div class="stage-shell">
             <div class="stage-status-bar">
-              <span class="stage-name" id="stage-name">首・肩こり</span>
+              <div class="stage-name-wrap">
+                <span class="stage-name" id="stage-name">首・肩こり</span>
+                <span class="stage-pro-chip" id="stage-pro-chip">PRO</span>
+              </div>
               <div class="stage-top-right">
                 <span class="stage-pct" id="stage-pct">正常 0%</span>
                 <div class="jump-group">
@@ -1674,7 +1787,7 @@
                   webkit-playsinline
                   muted
                   preload="auto"
-                  poster="./videos/desk_poster.webp?v=20261214v12pro18"
+                  poster="./videos/desk_poster.webp?v=20261215v13pro23"
                   aria-label="正常から異常へ付着部が動いて伸縮する多層筋膜アニメーション"
                 ></video>
                 <div class="stage-fallback" id="stage-fallback" aria-live="polite">
@@ -1727,18 +1840,19 @@
           </div>
         </div>
 
-        <!-- RIGHT COLUMN: 6x3 Scenario Selector + Insight + Weapon 4 Clinical Layer + Banner -->
+        <!-- RIGHT COLUMN: Scenario Selector (Core 18 + PRO Exclusive) + Insight + Weapon 4 Clinical Layer + Banner -->
         <div class="consult-right">
           <div class="sec-head-row">
-            <span class="sec-kicker">全18動作を1タップ切替（6×3部位）</span>
-            <span class="sec-note" id="unlock-count">PRO指導版｜全18動作＋5大武器有効</span>
+            <span class="sec-kicker" id="sec-kicker">全23動作（基本18＋PRO5）</span>
+            <span class="sec-note" id="unlock-count">PRO指導版｜全23動作＋5大ツール</span>
           </div>
 
           <div class="cat-chips" role="tablist" aria-label="部位カテゴリ">
-            <button type="button" class="cat-chip is-active" data-cat="all">すべて (18)</button>
-            <button type="button" class="cat-chip" data-cat="upper">首・肩・腕 (6)</button>
-            <button type="button" class="cat-chip" data-cat="core">腰・骨盤 (6)</button>
-            <button type="button" class="cat-chip" data-cat="lower">股関節・足 (6)</button>
+            <button type="button" class="cat-chip is-active" data-cat="all">すべて (23)</button>
+            <button type="button" class="cat-chip is-pro-chip" data-cat="pro">PRO限定 (5)</button>
+            <button type="button" class="cat-chip" data-cat="upper">首・肩・呼吸 (10)</button>
+            <button type="button" class="cat-chip" data-cat="core">腰・骨盤 (7)</button>
+            <button type="button" class="cat-chip" data-cat="lower">股関節・膝・足 (6)</button>
           </div>
 
           <div class="scenario-grid" id="scenario-grid" role="group" aria-label="日常動作の切替"></div>
@@ -1779,7 +1893,7 @@
           <button type="button" class="biz-banner" id="go-buy">
             <div>
               <strong id="banner-title">PRO指導版 有効中｜ライセンス管理・法人案内</strong>
-              <span id="banner-sub">全18動作＋手描き矢印保存・2画面比較・最大3動作QR取扱説明書・臨床トーク有効</span>
+              <span id="banner-sub">全23動作（基本18＋PRO限定5・順次全30動作へ自動追加）＋5大現場ツール有効</span>
             </div>
             <span class="biz-arrow">→</span>
           </button>
@@ -1799,12 +1913,12 @@
       <div class="buy-wrap">
         <article class="biz-card is-hero">
           <div class="biz-kicker">ROOTON 3D PRO STUDIO · WEBアプリ直販（ホーム画面追加対応）</div>
-          <h2 class="biz-h2">全18動作のつながりを、現場の「伝わる武器」へ。<br />説明の説得力とリピート導線を1台で完結</h2>
-          <p class="biz-p">全18動作の基本視聴は公式HPで無料公開。PRO指導版では、施術室・スタジオ・指導現場でそのまま使える「5つのPRO武器」と商用説明・顧客配布ライセンスを解放します。</p>
+          <h2 class="biz-h2">基本18動作＋PRO限定動作のつながりを、現場の「伝わる武器」へ。<br />説明の説得力とリピート導線を1台で完結</h2>
+          <p class="biz-p">基本18動作の個人視聴は公式HPで無料公開。PRO指導版では、臨床・スポーツ特化のPRO限定動作（現在全23動作：基本18＋PRO限定5・順次全30動作へ自動追加）と、施術室・スタジオ・指導現場でそのまま使える「5大現場ツール」および商用説明・顧客配布ライセンスを解放します。</p>
           <div class="status-banner">
             <div>
-              <strong id="current-plan-label">現在：PRO指導版（全18動作＋5大PRO武器有効）</strong>
-              <span id="current-plan-detail">手描き矢印＆PNG保存・2画面比較・最大3動作まとめQR取扱説明書・臨床プロ解説がすべて利用可能です。</span>
+              <strong id="current-plan-label">現在：PRO指導版（全23動作＋5大現場ツール有効）</strong>
+              <span id="current-plan-detail">基本18動作＋PRO限定5動作（順次全30動作へ自動追加）と、手描き矢印＆PNG保存・2画面比較・最大3動作まとめQR取扱説明書・臨床プロ解説がすべて利用可能です。</span>
             </div>
           </div>
         </article>
@@ -1813,7 +1927,7 @@
         <article class="biz-card" id="license-card">
           <div class="biz-kicker">LICENSE ACTIVATION</div>
           <h2 class="biz-h2">購入済みPROライセンスキーを入力</h2>
-          <p class="biz-p">決済完了メールに届いたライセンスキー（例：<code>RBH-PRO-XXXXXXXX-XXXXXXXX</code>）を入力すると、この端末でPRO指導版の全機能が即座に解放されます。</p>
+          <p class="biz-p">決済完了メールに届いたライセンスキー（例：<code>RBH-PRO-XXXXXXXX-XXXXXXXX</code>）を入力すると、この端末でPRO指導版の全動作と5大現場ツールが即座に解放されます。</p>
           <form class="license-form" id="license-form" novalidate>
             <input
               type="text"
@@ -1836,27 +1950,27 @@
           <div class="tier-list">
             <div class="tier">
               <div class="tier-head">
-                <span class="tier-name">無料HP版（個人視聴用）</span>
+                <span class="tier-name">無料HP版（基本18動作・個人視聴用）</span>
                 <span class="tier-price">¥0</span>
               </div>
-              <p class="tier-desc">公式HPで全18動作の基本視聴＆30秒セルフケアを登録不要で利用できます（ご本人の学習用・店舗での顧客説明や配布は不可）。</p>
-              <button type="button" class="cta-btn is-subtle" id="btn-use-free">全18動作の視聴画面へ戻る</button>
+              <p class="tier-desc">公式HPで基本18動作の個人視聴＆30秒セルフケアを登録不要で利用できます（ご本人の学習用・PRO限定動作および店舗での顧客説明・配布は不可）。</p>
+              <button type="button" class="cta-btn is-subtle" id="btn-use-free">動作の視聴画面へ戻る</button>
             </div>
 
             <div class="tier is-gold">
               <span class="tier-badge">施術家・トレーナー・指導者におすすめ</span>
               <div class="tier-head">
-                <span class="tier-name">PRO指導版</span>
+                <span class="tier-name">PRO指導版（PRO限定動作＋5大現場ツール）</span>
                 <span class="tier-price">先行 ¥29,800<small style="font-size:10px;font-weight:500;"> 税込</small></span>
               </div>
               <div class="tier-subprice">※先行モニター枠＝初年度年額パス特別価格（2年目以降は年額 ¥49,800・税込）。年額更新時は更新日の前日までにマイページまたはメールでいつでも更新停止可能（次回課金停止）です。</div>
-              <p class="tier-desc">全18動作に加えて、対面説明・比較・お持ち帰り資料・臨床トーク・商用許諾の5大PRO武器をすべて解放します。</p>
+              <p class="tier-desc">基本18動作に加えて、PRO限定臨床・スポーツ動作（現在全23動作・順次全30動作へ自動追加）と対面説明・比較・お持ち帰り資料・臨床トーク・商用許諾の5大現場ツールをすべて解放します。</p>
               <ul class="tier-points">
-                <li>全18動作の正常⇄異常アニメ＆伸縮ガイド（iPad 2カラム対応）</li>
+                <li>全23動作（基本18＋PRO限定5・順次全30動作へ自動追加）の正常⇄異常アニメ＆伸縮ガイド（iPad 2カラム対応）</li>
                 <li>【武器①】大画面・手描き説明（自由線／矢印／丸囲み＋注釈PNG保存）</li>
                 <li>【武器②】正常 0% ⇄ 異常 100% 並べて対比「2画面比較」</li>
                 <li>【武器③】自院名入り「本日の体の取扱説明書」QRシート（1〜3動作マルチ収録）</li>
-                <li>【武器④】全18動作「臨床プロ解説＆30秒説明トーク」レイヤー</li>
+                <li>【武器④】全動作対応「臨床プロ解説＆30秒説明トーク」レイヤー</li>
                 <li>【武器⑤】施術・指導現場での商用説明＆顧客配布ライセンス</li>
               </ul>
               <div class="cta-stack">
@@ -1878,9 +1992,13 @@
 
         <!-- 5 PRO Clinical Weapons Overview -->
         <article class="biz-card">
-          <div class="biz-kicker">5 PRO CLINICAL WEAPONS</div>
-          <h2 class="biz-h2">PRO指導版で解放される5つの現場武器</h2>
+          <div class="biz-kicker">PRO EXCLUSIVE MOTIONS + 5 CLINICAL TOOLS</div>
+          <h2 class="biz-h2">PRO指導版で解放されるPRO限定動作＆5つの現場ツール</h2>
           <div class="pro-weapon-grid">
+            <div class="pro-weapon">
+              <strong>PRO限定動作（現在5動作・順次全30動作へ自動追加）</strong>
+              <p>後ろ手・肋骨の開き・バンザイ反り腰・横向き丸まり寝・重い物持ち上げなど、現場で要望の多い臨床・スポーツ特化動作を追加収録します。</p>
+            </div>
             <div class="pro-weapon">
               <strong>武器①：大画面・手描き＆矢印説明＋画像保存</strong>
               <p>自由線・矢印・丸囲みと4色ペンで画面に直接書き込み、院名・動作名・変化率入りの注釈スナップショットPNGを即保存できます。</p>
@@ -1894,7 +2012,7 @@
               <p>お客様のお悩みに合わせて1〜3動作を選び、院名・担当者・お客様名・本物のオフラインQRコード入りPNGを即時発行できます。</p>
             </div>
             <div class="pro-weapon">
-              <strong>武器④：全18動作「臨床プロ解説＆30秒説明トーク」</strong>
+              <strong>武器④：全動作対応「臨床プロ解説＆30秒説明トーク」</strong>
               <p>筋膜ライン・主要筋バランス・問診で聞く一言・30秒説明トーク例・ケアの優先順を必要な時だけサッと開けます。</p>
             </div>
             <div class="pro-weapon">
@@ -1912,7 +2030,7 @@
         <button type="button" class="biz-banner" id="back-demo">
           <div>
             <strong>← 動作アニメーションへ戻る</strong>
-            <span>全18動作の正常 ⇄ 異常を1タップで切り替えて確認</span>
+            <span id="back-demo-sub">全23動作（基本18＋PRO限定5）の正常 ⇄ 異常を1タップで切り替えて確認</span>
           </div>
           <span class="biz-arrow">↺</span>
         </button>
@@ -1922,12 +2040,12 @@
           <a href="./legal.html#terms">利用規約</a>
           <a href="./legal.html#privacy">プライバシーポリシー</a>
         </div>
-        <p class="disclaimer">※デジタル商品の性質上、決済完了後の返品・キャンセルはお受けできません。ご購入前に公式HP上の無料版（全18動作）で動作をご確認ください。本アプリは姿勢と動作の仕組みを学ぶ視覚ガイド・指導支援ツールです。</p>
+        <p class="disclaimer">※デジタル商品の性質上、決済完了後の返品・キャンセルはお受けできません。ご購入前に公式HP上の無料HP版（基本18動作）で動作をご確認ください。本アプリは姿勢と動作の仕組みを学ぶ視覚ガイド・指導支援ツールです。</p>
       </div>
     </section>
   </main>
 
-  <!-- === MODAL 1: PRO WEAPON UPGRADE PROMPT === -->
+  <!-- === MODAL 1: PRO WEAPON & PRO MOTION UPGRADE PROMPT === -->
   <div class="modal-backdrop" id="modal-upgrade" role="dialog" aria-modal="true" aria-labelledby="upg-title">
     <div class="modal-box">
       <div class="modal-head">
@@ -1936,8 +2054,8 @@
       </div>
       <p class="biz-p" id="upg-preview" style="margin-bottom:10px;"></p>
       <div class="pro-weapon" style="margin-bottom:12px;">
-        <strong>PRO指導版で解放される5つの現場武器</strong>
-        <p>・大画面の手描き／矢印／丸囲み＆注釈スナップショットPNG保存<br />・正常 0% ⇄ 異常 100% リアルタイム2画面比較<br />・最大3動作まとめ自院名入り「本日の体の取扱説明書」QRシート<br />・全18動作の「臨床プロ解説＆30秒説明トーク」＋商用利用許諾</p>
+        <strong>PRO限定動作＋5大現場ツールを解放</strong>
+        <p>・PRO限定臨床・スポーツ動作（現在全23動作・順次全30動作へ自動追加）<br />・大画面の手描き／矢印／丸囲み＆注釈スナップショットPNG保存<br />・正常 0% ⇄ 異常 100% リアルタイム2画面比較<br />・最大3動作まとめ自院名入り「本日の体の取扱説明書」QRシート<br />・全動作対応の「臨床プロ解説＆30秒説明トーク」＋商用利用許諾</p>
       </div>
       <div class="cta-stack">
         <button type="button" class="cta-btn is-gold" id="upg-go-buy">PRO指導版の案内を見る（先行 ¥29,800）</button>
@@ -2084,7 +2202,7 @@
           <span class="cmp-sub-metric">基準 100%</span>
         </div>
         <div class="cmp-media">
-          <img id="cmp-normal-img" src="./videos/desk_poster.webp?v=20261214v12pro18" alt="正常0%の基準姿勢" />
+          <img id="cmp-normal-img" src="./videos/desk_poster.webp?v=20261215v13pro23" alt="正常0%の基準姿勢" />
         </div>
       </section>
 
@@ -2124,7 +2242,7 @@
     const ENABLE_PREVIEW_SWITCHER = true; // Set false on public launch to hide owner switcher bar
 
     const APP_CONFIG = {
-      assetVersion: '20261214v12pro18',
+      assetVersion: '20261215v13pro23',
       enablePreviewSwitcher: ENABLE_PREVIEW_SWITCHER,
       // Set PHP verify-license.php URL when php-backend is uploaded to your server
       verifyApiUrl: '',
@@ -2146,20 +2264,25 @@
     };
 
     /* =========================================================================
-       2. ALL 18 SCENARIOS (6 Upper + 6 Core + 6 Lower) + CLINICAL PRO DATA
+       2. ALL 23 SCENARIOS (18 Core + 5 PRO Exclusive; Expandable to 30)
+          Add future #24-#30 keys to SCENARIO_ORDER & SCENARIOS to auto-update
+          all category counts, numbering, filters, and QR motion picker.
        ========================================================================= */
     const SCENARIO_ORDER = [
-      // 首・肩・腕 (6)
+      // 首・肩・呼吸 (10: 基本6 + PRO限定4)
       'desk', 'rounded_shoulder', 'neck_crick', 'frozen_shoulder', 'jaw_breath', 'wrist_forearm',
-      // 腰・骨盤 (6)
+      'back_hand', 'rib_flare', 'overhead_arch', 'side_sleep',
+      // 腰・骨盤 (7: 基本6 + PRO限定1 ※今後 chair_stand, supine_gap, golf_swing を末尾追加)
       'swayback', 'forward_bend', 'sofa_slouch', 'sitting', 'side_carry', 'trunk_twist',
-      // 股関節・足 (6)
+      'heavy_lift',
+      // 股関節・膝・足 (6: 基本6 + PRO限定0 ※今後 squat_valgus, runner_knee, o_x_leg, heel_toe を末尾追加)
       'sciatica', 'hip_pinch', 'agura_hip', 'knee_in', 'cramp', 'flat_foot',
     ];
 
     const SCENARIOS = {
       desk: {
         num: 1,
+        tier: 'free',
         name: '首・肩こり',
         tags: 'PC・スマホ・ストレートネック',
         cat: 'upper',
@@ -2186,6 +2309,7 @@
       },
       rounded_shoulder: {
         num: 2,
+        tier: 'free',
         name: '巻き肩・猫背',
         tags: '胸筋の引き込み・背中丸み',
         cat: 'upper',
@@ -2212,6 +2336,7 @@
       },
       neck_crick: {
         num: 3,
+        tier: 'free',
         name: '寝違え・首のひねり',
         tags: '枕・朝起き・振り向き',
         cat: 'upper',
@@ -2238,6 +2363,7 @@
       },
       frozen_shoulder: {
         num: 4,
+        tier: 'free',
         name: '腕が上がりにくい・肩',
         tags: 'わき縮み・肩づまり',
         cat: 'upper',
@@ -2264,6 +2390,7 @@
       },
       jaw_breath: {
         num: 5,
+        tier: 'free',
         name: '呼吸浅い・食いしばり',
         tags: 'あご・胸〜腕の前側',
         cat: 'upper',
@@ -2290,6 +2417,7 @@
       },
       wrist_forearm: {
         num: 6,
+        tier: 'free',
         name: '手首・ひじ・前腕',
         tags: 'PCマウス・スマホ・抱っこ手首',
         cat: 'upper',
@@ -2314,8 +2442,121 @@
           careOrder: '①小胸筋・上腕二頭筋など肩付け根の詰まりをゆるめる → ②母指球・前腕屈筋群と円回内筋をほどく → ③外側上顆・前腕伸筋群を最後に整える',
         },
       },
-      swayback: {
+      back_hand: {
         num: 7,
+        tier: 'pro',
+        name: '後ろ手・結帯動作',
+        tags: '腕が後ろに回らない・肩前の詰まり',
+        shortTitle: '後ろ手',
+        cat: 'upper',
+        shortSide: 'right',
+        shortDelta: -23,
+        longDelta: +24,
+        activeEndSec: 5.8,
+        catchText: '腕が後ろに回らないのは、肩のうしろではなく「胸の前〜肩の付け根」が縮んで前へ詰まっているから。',
+        red: '胸の前〜鎖骨の下・肩の前側（短く縮んで肩を前へ引く側）',
+        gold: '鎖骨の下の奥〜肩の前付け根（一番かたく詰まる芯）',
+        blue: '肩のうしろ〜肩甲骨のあいだ（前に引っぱられ続ける側）',
+        careTitle: '鎖骨の下〜肩の前ゆるめケア',
+        careSteps: [
+          '鎖骨の下のくぼみに指先を添え、息を吐きながら肩先へやさしく30秒さすり流す。',
+          '脇の前側を軽くつまんだまま、肘をうしろへゆっくり5回大きく回して肩の前をひらく。',
+        ],
+        pro: {
+          fasciaLine: 'DFAL（深前腕線）＋ SFAL（浅前腕線）',
+          keyMuscles: '短縮核：小胸筋・大胸筋・上腕二頭筋長頭・烏口腕筋／伸張側：棘下筋・小円筋・菱形筋',
+          askClient: 'エプロンの紐を結ぶときや背中に手を回すとき、肩の前側が「コツン」と詰まる感じはありませんか？',
+          talkScript: '「後ろに手が回らないと肩のうしろを揉みたくなりますが、実は赤い胸の前〜金色の鎖骨の奥が縮んで肩を前へ引っ張っています。前側の詰まりをゆるめると、青い肩甲骨まわりもスッと動きやすくなりますよ。」',
+          careOrder: '①小胸筋・烏口突起周囲の解放 → ②大胸筋・上腕二頭筋前側と肩甲骨の滑走回復 → ③胸をひらいた状態で肘を後ろへ引く結帯動作の再学習',
+        },
+      },
+      rib_flare: {
+        num: 8,
+        tier: 'pro',
+        name: '肋骨の開き・浅い呼吸',
+        tags: '胸式呼吸・みぞおち突出・反り背中',
+        shortTitle: '肋骨の開き',
+        cat: 'upper',
+        shortSide: 'left',
+        shortDelta: -21,
+        longDelta: +23,
+        activeEndSec: 5.4,
+        catchText: '肋骨がパカッと開いて息が浅いのは、背中と首が縮んで胸を持ち上げ続け、お腹側が伸びきっているから。',
+        red: '背中の中ほど〜腰・首すじ（胸を引き上げ短く縮む側）',
+        gold: 'みぞおちの裏の背中〜首の付け根（肋骨を押し開く硬い芯）',
+        blue: '下の肋骨まわり〜わき腹・お腹（開いたまま伸びきる側）',
+        careTitle: '背中ゆるめ＆吐ききり呼吸ケア',
+        careSteps: [
+          '両手を下の肋骨の横に添え、口をすぼめて8秒かけて細く息を吐ききり、肋骨を内下へしめる。',
+          '四つんばいで息を吐きながら背中を丸め、みぞおちの裏側を3呼吸かけてふわりと広げる。',
+        ],
+        pro: {
+          fasciaLine: 'DFL（深前線）＋ SBL（浅後線）＋ SPL（ラセン線）',
+          keyMuscles: '短縮核：胸腰移行部の脊柱起立筋・広背筋・斜角筋・横隔膜後部／伸張側：内・外腹斜筋・腹横筋',
+          askClient: '仰向けや鏡の前で、下の肋骨がポコッと前に飛び出したり、ため息が増えたりしていませんか？',
+          talkScript: '「息が浅いと胸ばかり動かそうとしますが、赤い背中や首すじが縮んで肋骨を持ち上げ続けると、青いお腹側が伸びきって吐ききれなくなります。まずは金色の背中の緊張をゆるめて、しっかり息を吐くことから整えましょう。」',
+          careOrder: '①みぞおち裏（胸腰移行部）と斜角筋の緊張解放 → ②下部肋骨の動き出しと横隔膜の滑走回復 → ③完全呼気での内・外腹斜筋（肋骨引き下げ）再教育',
+        },
+      },
+      overhead_arch: {
+        num: 9,
+        tier: 'pro',
+        name: 'バンザイで腰が反る',
+        tags: '腕上げ制限・広背筋の突っ張り',
+        shortTitle: 'バンザイ反り腰',
+        cat: 'upper',
+        shortSide: 'left',
+        shortDelta: -24,
+        longDelta: +25,
+        activeEndSec: 5.4,
+        catchText: 'バンザイで腰が反ってしまうのは、脇のうしろ〜背中が縮んで腕を下に引っぱり、腰を反らせてかばっているから。',
+        red: '脇のうしろ〜背中・反った腰（腕と腰をつなぎ短く縮む側）',
+        gold: '脇のうしろ奥〜背中の端（腕を下へ引っぱり続ける硬い芯）',
+        blue: 'お腹の前〜わき腹・みぞおち（腰が反ってピンと伸びきる側）',
+        careTitle: '脇のうしろ解放＆バンザイケア',
+        careSteps: [
+          '横向きで脇のうしろ（背中の端）にボールかローラーを当て、深呼吸しながら30秒ゆるめる。',
+          '壁に背中と腰を軽くつけたまま、息を吐いてお腹を薄く保ちながら両腕をゆっくり上げる。',
+        ],
+        pro: {
+          fasciaLine: 'Back FL（後機能線）＋ SFAL（浅前腕線）＋ SBL（浅後線）',
+          keyMuscles: '短縮核：広背筋・大円筋・胸腰移行部の脊柱起立筋・小胸筋／伸張側：腹直筋・外腹斜筋・前鋸筋・僧帽筋下部',
+          askClient: '両腕を耳の横までバンザイしたとき、無意識にみぞおちが突き出て腰が反っていませんか？',
+          talkScript: '「腕が上がりにくい分を腰で反らせて補うクセがついています。金色の脇のうしろ〜赤い背中が縮んでいると、腕を上げるたびに腰が引っ張られ、青いお腹側が伸びきってしまいます。脇のうしろをゆるめると、腰を反らずにスッと腕が上がりやすくなりますよ。」',
+          careOrder: '①広背筋・大円筋（脇後方）と小胸筋の短縮解放 → ②胸椎伸展と肩甲骨の上方回旋の滑走回復 → ③体幹前面（腹斜筋）を保った頭上挙上の再学習',
+        },
+      },
+      side_sleep: {
+        num: 10,
+        tier: 'pro',
+        name: '横向き丸まり寝',
+        tags: '寝起きの肩重だるさ・胸潰し',
+        shortTitle: '横向き丸まり寝',
+        cat: 'upper',
+        shortSide: 'right',
+        shortDelta: -22,
+        longDelta: +24,
+        activeEndSec: 5.8,
+        catchText: '寝起きの肩や背中の重だるさは、横向きで丸まって「胸の前と肩」を一晩中押し潰しているから。',
+        red: '胸の前〜下側の肩前・脇・丸めたお腹（押し潰され縮む側）',
+        gold: '鎖骨の下の奥〜脇の前側（体重で圧迫され一番かたい芯）',
+        blue: '背中の丸み〜肩甲骨のあいだ・首のうしろ（一晩中引っぱられる側）',
+        careTitle: '朝の胸ひらき＆肩甲骨ほぐし',
+        careSteps: [
+          '仰向けで両ひざを立て、鎖骨の下を指でやさしくさすりながら両腕を大の字に30秒ひらく。',
+          '息を吸いながら両肩をうしろへ大きく回し、肩甲骨を背骨側へそっと5回寄せる。',
+        ],
+        pro: {
+          fasciaLine: 'DFAL（深前腕線）＋ SFAL（浅前腕線）＋ SFL（浅前線）',
+          keyMuscles: '短縮核：小胸筋・大胸筋・前鋸筋・肩甲下筋／伸張側：菱形筋・僧帽筋中部・脊柱起立筋上部・肩甲挙筋',
+          askClient: '朝起きたとき、下にしていた側の肩が前に入り込んで背中や首がガチガチになっていませんか？',
+          talkScript: '「一晩中、赤い胸の前や金色の鎖骨の奥を体重で押し潰して丸まると、反対側の青い背中や肩甲骨まわりが朝まで引っ張られ続けます。寝起きに背中を揉む前に、まずは潰れた胸と脇の前をひらいてあげましょう。」',
+          careOrder: '①小胸筋・大胸筋（圧迫短縮側）の解放 → ②胸郭回旋と肩甲骨の内転・下制の滑走回復 → ③抱き枕活用による肩の圧迫回避と寝姿勢の調整',
+        },
+      },
+      swayback: {
+        num: 11,
+        tier: 'free',
         name: '反り腰・腰',
         tags: '立ち仕事・仰向け腰浮き',
         cat: 'core',
@@ -2341,7 +2582,8 @@
         },
       },
       forward_bend: {
-        num: 8,
+        num: 12,
+        tier: 'free',
         name: '前かがみ腰・重だるさ',
         tags: '朝の洗顔・慢性腰痛',
         cat: 'core',
@@ -2367,7 +2609,8 @@
         },
       },
       sofa_slouch: {
-        num: 9,
+        num: 13,
+        tier: 'free',
         name: 'ずっこけ座り・ソファー腰',
         tags: '骨盤の後ろ倒れ・長距離移動',
         cat: 'core',
@@ -2393,7 +2636,8 @@
         },
       },
       sitting: {
-        num: 10,
+        num: 14,
+        tier: 'free',
         name: '足組み・骨盤',
         tags: '座り姿勢・脚組みねじれ',
         cat: 'core',
@@ -2419,7 +2663,8 @@
         },
       },
       side_carry: {
-        num: 11,
+        num: 15,
+        tier: 'free',
         name: '抱っこ・片側カバン',
         tags: '腰の横ズレ・産後/育児',
         cat: 'core',
@@ -2445,7 +2690,8 @@
         },
       },
       trunk_twist: {
-        num: 12,
+        num: 16,
+        tier: 'free',
         name: '体のひねり・背中',
         tags: 'ゴルフ・振り向き・寝返り',
         cat: 'core',
@@ -2470,8 +2716,37 @@
           careOrder: '①広背筋・わき腹の斜めの突っ張りをゆるめる → ②胸椎の回旋と股関節の内外旋の余白を広げる → ③骨盤と胸郭を連動させた回旋動作を確認',
         },
       },
+      heavy_lift: {
+        num: 17,
+        tier: 'pro',
+        name: '重い物持ち上げ・腰負荷',
+        tags: '中腰の腰抜け・ぎっくり腰の引き金',
+        shortTitle: '中腰持ち上げ',
+        cat: 'core',
+        shortSide: 'right',
+        shortDelta: -23,
+        longDelta: +27,
+        activeEndSec: 5.3,
+        catchText: '重い物を持ち上げると腰がギクッとするのは、中腰で折れた「脚の付け根の奥」が縮み、腰のうしろに負荷が集中するから。',
+        red: '脚の付け根の前〜お腹・脇腹（中腰で折れ曲がり縮む側）',
+        gold: '脚の付け根の奥〜腰の横奥（骨盤を前へ引っぱる硬い芯）',
+        blue: '腰のうしろ・背骨の際〜お尻・もも裏（急激に引っぱられ耐える側）',
+        careTitle: '脚の付け根＆脇腹ゆるめケア',
+        careSteps: [
+          'ひざを軽く曲げてお腹の力を抜き、骨盤の前の出っ張りから指2本内側を30秒やさしくゆるめる。',
+          '荷物を持ち上げるときは腰を丸めず、お尻を後ろへ引いて股関節から折る形を3回練習する。',
+        ],
+        pro: {
+          fasciaLine: 'DFL（深前線）＋ SBL（浅後線）＋ Back FL（後機能線）',
+          keyMuscles: '短縮核：腸腰筋（大腰筋・腸骨筋）・腰方形筋・大腿直筋／伸張側：多裂筋・脊柱起立筋・大殿筋・ハムストリングス',
+          askClient: '荷物を持ち上げる瞬間、腰を丸めたまま「腕と腰の力」だけで引き上げていませんか？',
+          talkScript: '「ギクッとなるのは腰のうしろですが、中腰で折りたたまれた赤い脚の付け根や金色の腸腰筋が固まったままだと、体を起こすたびに青い腰のうしろが強く引き伸ばされます。腰を強く揉む前に、前側の付け根と脇腹からゆるめて股関節の折れを取り戻しましょう。」',
+          careOrder: '①腸腰筋（股関節前面奥）と腰方形筋の緊張解放 → ②骨盤の前後傾・仙腸関節の滑走回復 → ③腹圧を保ちお尻を引く股関節折り（ヒップヒンジ）の再学習',
+        },
+      },
       sciatica: {
-        num: 13,
+        num: 18,
+        tier: 'free',
         name: '片足重心・お尻の張り',
         tags: '立ち疲れ・お尻の奥',
         cat: 'lower',
@@ -2497,7 +2772,8 @@
         },
       },
       hip_pinch: {
-        num: 14,
+        num: 19,
+        tier: 'free',
         name: '股関節の詰まり・もも上げ',
         tags: 'ラン・靴下・付け根の挟み込み',
         cat: 'lower',
@@ -2523,7 +2799,8 @@
         },
       },
       agura_hip: {
-        num: 15,
+        num: 20,
+        tier: 'free',
         name: 'あぐら・床座り',
         tags: '片ひざ浮き・内もも＆股関節',
         cat: 'lower',
@@ -2549,7 +2826,8 @@
         },
       },
       knee_in: {
-        num: 16,
+        num: 21,
+        tier: 'free',
         name: '階段の上り・前もも＆腰',
         tags: '腸腰筋とハムのバランス',
         cat: 'lower',
@@ -2575,7 +2853,8 @@
         },
       },
       cramp: {
-        num: 17,
+        num: 22,
+        tier: 'free',
         name: '足がつる',
         tags: '足裏〜ふくらはぎ〜もも裏',
         cat: 'lower',
@@ -2601,7 +2880,8 @@
         },
       },
       flat_foot: {
-        num: 18,
+        num: 23,
+        tier: 'free',
         name: '足首のねじれ・すね疲れ',
         tags: '過去の捻挫・立ち仕事',
         cat: 'lower',
@@ -2628,10 +2908,22 @@
       },
     };
 
-    SCENARIO_ORDER.forEach((k) => {
-      SCENARIOS[k].videoUrl = `./videos/${k}.mp4?v=${ASSET_V}`;
-      SCENARIOS[k].posterUrl = `./videos/${k}_poster.webp?v=${ASSET_V}`;
+    SCENARIO_ORDER.forEach((k, idx) => {
+      const sc = SCENARIOS[k];
+      sc.num = idx + 1;
+      sc.tier = sc.tier === 'pro' ? 'pro' : 'free';
+      sc.videoUrl = `./videos/${k}.mp4?v=${ASSET_V}`;
+      sc.posterUrl = `./videos/${k}_poster.webp?v=${ASSET_V}`;
     });
+
+    const SCENARIO_STATS = {
+      total: SCENARIO_ORDER.length,
+      free: SCENARIO_ORDER.filter((k) => SCENARIOS[k].tier !== 'pro').length,
+      pro: SCENARIO_ORDER.filter((k) => SCENARIOS[k].tier === 'pro').length,
+      upper: SCENARIO_ORDER.filter((k) => SCENARIOS[k].cat === 'upper').length,
+      core: SCENARIO_ORDER.filter((k) => SCENARIOS[k].cat === 'core').length,
+      lower: SCENARIO_ORDER.filter((k) => SCENARIOS[k].cat === 'lower').length,
+    };
 
     /* Deep-link mapping compatible with Rooton HP (?habit=... or ?s=...) */
     const HABIT_ALIAS = {
@@ -2653,6 +2945,11 @@
       'floor-sit-cross': 'agura_hip',
       'hiking-mountain-walk': 'knee_in',
       'heels-commute-walk': 'cramp',
+      'back-hand': 'back_hand',
+      'rib-flare': 'rib_flare',
+      'overhead-arch': 'overhead_arch',
+      'side-sleep': 'side_sleep',
+      'heavy-lift': 'heavy_lift',
     };
 
     /* =========================================================================
@@ -2991,11 +3288,12 @@
     })();
 
     /* =========================================================================
-       4. APP STATE & ACCESS CONTROL (free / pro — ALL 18 MOTIONS PLAYABLE!)
+       4. APP STATE & ACCESS CONTROL (free: 18 core / pro: all 23 + 5 tools)
        ========================================================================= */
     const video = document.getElementById('cinema-video');
     const stageRow = document.getElementById('stage-row');
     const stageNameEl = document.getElementById('stage-name');
+    const stageProChipEl = document.getElementById('stage-pro-chip');
     const stagePctEl = document.getElementById('stage-pct');
     const stageFallback = document.getElementById('stage-fallback');
     const fallbackTitle = document.getElementById('fallback-title');
@@ -3020,6 +3318,9 @@
     const scenarioGrid = document.getElementById('scenario-grid');
     const proToolsEl = document.getElementById('pro-tools');
     const tierChipEl = document.getElementById('tier-chip');
+    const brandSubEl = document.getElementById('brand-sub');
+    const secKickerEl = document.getElementById('sec-kicker');
+    const backDemoSubEl = document.getElementById('back-demo-sub');
     const unlockCountEl = document.getElementById('unlock-count');
     const previewBarEl = document.getElementById('preview-bar');
 
@@ -3038,6 +3339,34 @@
     const blobPromises = {};
     const blobLruOrder = [];
     const missingVideos = {};
+
+    function isScenarioLocked(key) {
+      const sc = SCENARIOS[key];
+      return Boolean(sc && sc.tier === 'pro' && currentTier !== 'pro');
+    }
+
+    function updateCategoryChipCounts() {
+      const labelMap = {
+        all: `すべて (${SCENARIO_STATS.total})`,
+        pro: `PRO限定 (${SCENARIO_STATS.pro})`,
+        upper: `首・肩・呼吸 (${SCENARIO_STATS.upper})`,
+        core: `腰・骨盤 (${SCENARIO_STATS.core})`,
+        lower: `股関節・膝・足 (${SCENARIO_STATS.lower})`,
+      };
+      document.querySelectorAll('.cat-chip').forEach((chip) => {
+        const cat = chip.dataset.cat;
+        if (labelMap[cat]) chip.textContent = labelMap[cat];
+      });
+      if (brandSubEl) {
+        brandSubEl.textContent = `全${SCENARIO_STATS.total}動作（基本${SCENARIO_STATS.free}＋PRO${SCENARIO_STATS.pro}）`;
+      }
+      if (secKickerEl) {
+        secKickerEl.textContent = `全${SCENARIO_STATS.total}動作（基本${SCENARIO_STATS.free}＋PRO${SCENARIO_STATS.pro}）`;
+      }
+      if (backDemoSubEl) {
+        backDemoSubEl.textContent = `全${SCENARIO_STATS.total}動作（基本${SCENARIO_STATS.free}＋PRO限定${SCENARIO_STATS.pro}）の正常 ⇄ 異常を1タップで切り替えて確認`;
+      }
+    }
 
     function formatDateYmd(d = new Date()) {
       const y = d.getFullYear();
@@ -3107,7 +3436,7 @@
       } else {
         proClinicalBody.innerHTML = `
           <div class="pro-lock-box">
-            <p>🔒 <strong>PRO指導版限定レイヤー</strong><br />全18動作の「筋膜ライン」「主要筋バランス」「問診で聞く一言」「30秒説明トーク例」「ケアの優先順」を現場でワンタップ確認できます。</p>
+            <p>🔒 <strong>PRO指導版限定レイヤー</strong><br />全${SCENARIO_STATS.total}動作（基本${SCENARIO_STATS.free}＋PRO限定${SCENARIO_STATS.pro}）の「筋膜ライン」「主要筋バランス」「問診で聞く一言」「30秒説明トーク例」「ケアの優先順」を現場でワンタップ確認できます。</p>
             <button type="button" class="cta-btn is-gold" id="btn-clinical-go-buy">PRO指導版のご案内を見る →</button>
           </div>
         `;
@@ -3142,39 +3471,67 @@
       const curDetail = document.getElementById('current-plan-detail');
 
       if (isPro) {
-        unlockCountEl.textContent = 'PRO指導版｜全18動作＋5大武器有効';
+        unlockCountEl.textContent = `PRO指導版｜全${SCENARIO_STATS.total}動作＋5大ツール`;
         bannerTitle.textContent = 'PRO指導版 有効中｜ライセンス管理・法人案内';
-        bannerSub.textContent = '全18動作＋手描き矢印保存・2画面比較・最大3動作QR取扱説明書・臨床トーク有効';
-        curLabel.textContent = '現在：PRO指導版（全18動作＋5大PRO武器有効）';
-        curDetail.textContent = '手描き矢印＆PNG保存・2画面比較・最大3動作まとめQR取扱説明書・臨床プロ解説がすべて利用可能です。';
+        bannerSub.textContent = `全${SCENARIO_STATS.total}動作（基本${SCENARIO_STATS.free}＋PRO限定${SCENARIO_STATS.pro}・順次全30動作へ自動追加）＋5大現場ツール有効`;
+        curLabel.textContent = `現在：PRO指導版（全${SCENARIO_STATS.total}動作＋5大現場ツール有効）`;
+        curDetail.textContent = `基本${SCENARIO_STATS.free}動作＋PRO限定${SCENARIO_STATS.pro}動作（順次全30動作へ自動追加）と、手描き矢印＆PNG保存・2画面比較・最大3動作まとめQR取扱説明書・臨床プロ解説がすべて利用可能です。`;
       } else {
-        unlockCountEl.textContent = '全18動作・視聴可能（PRO機能ロック中）';
-        bannerTitle.textContent = '施術家・指導者向け PRO指導版（5大現場武器）を見る';
-        bannerSub.textContent = '手描き矢印＆PNG保存・2画面比較・最大3動作QR取扱説明書・臨床トーク・商用利用許諾';
-        curLabel.textContent = '現在：無料体験モード（全18動作視聴可／PRO武器ロック）';
-        curDetail.textContent = '全18動作の基本視聴は自由に行えます。PROライセンス入力で5つの現場武器と商用利用が開きます。';
+        unlockCountEl.textContent = `基本${SCENARIO_STATS.free}動作可（PROロック中）`;
+        bannerTitle.textContent = '施術家・指導者向け PRO指導版（PRO限定動作＋5大現場ツール）を見る';
+        bannerSub.textContent = `PRO限定${SCENARIO_STATS.pro}動作（順次全30動作へ自動追加）＋手描き保存・2画面比較・QR説明書・臨床トーク・商用許諾`;
+        curLabel.textContent = `現在：無料体験モード（基本${SCENARIO_STATS.free}動作視聴可／PRO限定動作・5大ツールロック）`;
+        curDetail.textContent = `基本${SCENARIO_STATS.free}動作の視聴は自由に行えます。PROライセンス入力でPRO限定動作（順次全30動作へ自動追加）と5大現場ツール・商用利用が開きます。`;
       }
 
+      updateCategoryChipCounts();
+      if (!isPro && isScenarioLocked(currentKey)) {
+        const fallbackKey = SCENARIO_ORDER.find((k) => SCENARIOS[k].tier !== 'pro') || 'desk';
+        selectScenario(fallbackKey, true);
+      }
       renderScenarioGrid();
       renderProClinicalBox(currentKey);
     }
 
     function renderScenarioGrid() {
-      const keys = SCENARIO_ORDER.filter((k) => currentCat === 'all' || SCENARIOS[k].cat === currentCat);
+      const keys = SCENARIO_ORDER.filter((k) => {
+        if (currentCat === 'all') return true;
+        if (currentCat === 'pro') return SCENARIOS[k].tier === 'pro';
+        return SCENARIOS[k].cat === currentCat;
+      });
       scenarioGrid.innerHTML = keys.map((k) => {
         const sc = SCENARIOS[k];
         const active = k === currentKey;
+        const isProMotion = sc.tier === 'pro';
+        const locked = isProMotion && currentTier !== 'pro';
+        const classes = [
+          'sc-btn',
+          active ? 'is-active' : '',
+          isProMotion ? 'is-pro-motion' : '',
+          locked ? 'is-pro-locked' : '',
+        ].filter(Boolean).join(' ');
+        const proBadgeHtml = isProMotion
+          ? `<span class="sc-pro-badge" aria-label="${locked ? 'PRO指導版限定・ロック中' : 'PRO指導版限定'}">${locked ? '🔒 PRO' : 'PRO'}</span>`
+          : '';
         return `
-          <button type="button" class="sc-btn${active ? ' is-active' : ''}" data-sc="${k}">
-            <span class="sc-title">${sc.num}. ${sc.name}</span>
-            <span class="sc-tags">${sc.tags}</span>
+          <button type="button" class="${classes}" data-sc="${k}"${locked ? ' data-locked="true"' : ''}>
+            <span class="sc-head">
+              <span class="sc-title">${sc.num}. ${escapeHtml(sc.name)}</span>
+              ${proBadgeHtml}
+            </span>
+            <span class="sc-tags">${escapeHtml(sc.tags)}</span>
           </button>
         `;
       }).join('');
 
       scenarioGrid.querySelectorAll('.sc-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
-          selectScenario(btn.dataset.sc, true);
+          const key = btn.dataset.sc;
+          if (isScenarioLocked(key)) {
+            openProModal('pro_motion', SCENARIOS[key]);
+            return;
+          }
+          selectScenario(key, true);
         });
       });
     }
@@ -3308,6 +3665,7 @@
     function updateCopy(key) {
       const sc = SCENARIOS[key];
       stageNameEl.textContent = sc.name;
+      if (stageProChipEl) stageProChipEl.classList.toggle('is-visible', sc.tier === 'pro');
       fallbackTitle.textContent = `${sc.num}. ${sc.name}`;
       stageRow.classList.toggle('is-short-right', sc.shortSide === 'right');
       insCatch.textContent = sc.catchText;
@@ -3338,6 +3696,10 @@
 
     async function selectScenario(key, autoPlay = true) {
       if (!SCENARIOS[key]) return;
+      if (isScenarioLocked(key)) {
+        openProModal('pro_motion', SCENARIOS[key]);
+        return;
+      }
       clearHold();
       currentKey = key;
       const sc = SCENARIOS[key];
@@ -4330,7 +4692,8 @@
         const selIdx = qrSelectedKeys.indexOf(k);
         const isSel = selIdx !== -1;
         const badge = isSel ? `✓ ` : '';
-        return `<button type="button" class="qr-motion-pill${isSel ? ' is-selected' : ''}" data-qr-sc="${k}">${badge}${sc.num}. ${sc.name}</button>`;
+        const proMark = sc.tier === 'pro' ? `<span class="qr-pill-pro">PRO</span>` : '';
+        return `<button type="button" class="qr-motion-pill${isSel ? ' is-selected' : ''}" data-qr-sc="${k}"><span class="qr-pill-label">${badge}${sc.num}. ${escapeHtml(sc.name)}</span>${proMark}</button>`;
       }).join('');
 
       qrMotionPicker.querySelectorAll('.qr-motion-pill').forEach((btn) => {
@@ -4628,7 +4991,7 @@
           ctx.fillStyle = '#8D887E';
           ctx.font = '600 18px -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif';
           ctx.textAlign = 'right';
-          ctx.fillText(sc.tags, W - 94, cy + (isThree ? 40 : 50));
+          ctx.fillText(sc.tags, W - 94, cy + (isThree ? 40 : 50), 420);
           ctx.textAlign = 'left';
 
           // Catch summary
@@ -4771,13 +5134,28 @@
       document.querySelectorAll('.modal-backdrop').forEach((m) => m.classList.remove('is-open'));
     }
 
-    function openUpgradeModal(featureName) {
-      document.getElementById('upg-title').textContent = featureName
-        ? `🔒 ${featureName}（PRO指導版限定）`
-        : 'PRO指導版で5つの現場武器が解放されます';
-      document.getElementById('upg-preview').textContent =
-        '全18動作の視聴は無料のまま、PRO指導版で現場説明・比較・お持ち帰り資料・臨床トーク・商用利用がすべて解放されます。';
+    function openProModal(reason = 'pro_tool', targetScenario = null) {
+      const titleEl = document.getElementById('upg-title');
+      const previewEl = document.getElementById('upg-preview');
+      if (reason === 'pro_motion') {
+        titleEl.textContent = targetScenario
+          ? `🔒 ${targetScenario.name}（PRO指導版限定）`
+          : '🔒 この動作はPRO指導版限定です';
+        previewEl.textContent = targetScenario
+          ? `「${targetScenario.name}」はPRO指導版限定の動作です。無料HP版（基本${SCENARIO_STATS.free}動作）の視聴に加え、PRO指導版では全${SCENARIO_STATS.total}動作（基本${SCENARIO_STATS.free}＋PRO限定${SCENARIO_STATS.pro}・順次全30動作へ自動追加）と5大現場ツールがすべて解放されます。`
+          : `この動作はPRO指導版限定です。基本${SCENARIO_STATS.free}動作の視聴は無料のまま、PRO指導版ではPRO限定動作（順次全30動作へ自動追加）と5大現場ツールがすべて解放されます。`;
+      } else {
+        titleEl.textContent = reason && reason !== 'pro_tool'
+          ? `🔒 ${reason}（PRO指導版限定）`
+          : 'PRO指導版でPRO限定動作＋5大現場ツールが解放されます';
+        previewEl.textContent =
+          `基本${SCENARIO_STATS.free}動作の視聴は無料のまま、PRO指導版ではPRO限定動作（現在全${SCENARIO_STATS.total}動作・順次全30動作へ自動追加）と現場説明・比較・お持ち帰り資料・臨床トーク・商用利用がすべて解放されます。`;
+      }
       document.getElementById('modal-upgrade').classList.add('is-open');
+    }
+
+    function openUpgradeModal(featureName) {
+      openProModal(featureName || 'pro_tool', null);
     }
 
     function handleStripeClick(plan) {
@@ -4943,9 +5321,11 @@
     if (APP_CONFIG.enablePreviewSwitcher) {
       window.__cinemaQA = {
         keys: SCENARIO_ORDER.slice(),
+        stats: Object.assign({}, SCENARIO_STATS),
         setState: async (key, pct) => {
           clearHold();
           pausePlayback();
+          if (isScenarioLocked(key)) setTier('pro', false);
           if (currentKey !== key || (!missingVideos[key] && (!blobCache[key] || video.readyState < 2))) {
             await selectScenario(key, false);
           }
@@ -4963,7 +5343,13 @@
           updateTelemetry(pct);
         },
         setTier: (tier) => setTier(tier, true),
+        setCat: (cat) => {
+          currentCat = cat;
+          document.querySelectorAll('.cat-chip').forEach((c) => c.classList.toggle('is-active', c.dataset.cat === cat));
+          renderScenarioGrid();
+        },
         setTab: (tab) => setViewTab(tab),
+        openProModal: (reason = 'pro_motion', key = null) => openProModal(reason, key ? SCENARIOS[key] : null),
         openProDraw: async () => {
           if (currentTier !== 'pro') setTier('pro', false);
           await openProDraw();
@@ -4994,10 +5380,16 @@
        ========================================================================= */
     const qs = new URLSearchParams(window.location.search);
     const reqParam = (qs.get('s') || qs.get('habit') || '').trim().toLowerCase();
-    const initialKey = SCENARIOS[reqParam] ? reqParam : (HABIT_ALIAS[reqParam] || 'desk');
+    const resolvedKey = SCENARIOS[reqParam] ? reqParam : (HABIT_ALIAS[reqParam] || 'desk');
+    const initialTier = loadSavedTier();
+    const requestedProLocked = Boolean(
+      SCENARIOS[resolvedKey] && SCENARIOS[resolvedKey].tier === 'pro' && initialTier !== 'pro'
+    );
+    const fallbackFreeKey = SCENARIO_ORDER.find((k) => SCENARIOS[k].tier !== 'pro') || 'desk';
+    const initialKey = requestedProLocked ? fallbackFreeKey : resolvedKey;
     currentKey = initialKey;
 
-    setTier(loadSavedTier(), false);
+    setTier(initialTier, false);
     const qsTab = qs.get('tab');
     if (qsTab === 'buy' || qsTab === 'biz') setViewTab('buy');
 
@@ -5009,6 +5401,9 @@
         if (k !== initialKey) getVideoBlobUrl(k).catch(() => {});
       });
     });
+    if (requestedProLocked && qsTab !== 'buy' && qsTab !== 'biz') {
+      openProModal('pro_motion', SCENARIOS[resolvedKey]);
+    }
     reverifySavedLicenseInBackground();
 
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {

@@ -1,4 +1,6 @@
-const CACHE_NAME = 'rooton-pro-studio-v12-18motions';
+const ASSET_VERSION = '20261215v13pro23';
+const CACHE_NAME = 'rooton-pro-studio-v13-23motions';
+
 const SHELL_ASSETS = [
   './',
   './index.html',
@@ -8,9 +10,49 @@ const SHELL_ASSETS = [
   './icons/icon-512.png',
 ];
 
+// Active 23 motions (18 core + 5 PRO-exclusive; append #24-#30 keys here when ready)
+const MOTION_KEYS = [
+  // 首・肩・呼吸 (10: 基本6 + PRO4)
+  'desk',
+  'rounded_shoulder',
+  'neck_crick',
+  'frozen_shoulder',
+  'jaw_breath',
+  'wrist_forearm',
+  'back_hand',
+  'rib_flare',
+  'overhead_arch',
+  'side_sleep',
+  // 腰・骨盤 (7: 基本6 + PRO1)
+  'swayback',
+  'forward_bend',
+  'sofa_slouch',
+  'sitting',
+  'side_carry',
+  'trunk_twist',
+  'heavy_lift',
+  // 股関節・膝・足 (6: 基本6)
+  'sciatica',
+  'hip_pinch',
+  'agura_hip',
+  'knee_in',
+  'cramp',
+  'flat_foot',
+];
+
+const POSTER_ASSETS = MOTION_KEYS.map((k) => `./videos/${k}_poster.webp?v=${ASSET_VERSION}`);
+const VIDEO_ASSETS = MOTION_KEYS.map((k) => `./videos/${k}.mp4?v=${ASSET_VERSION}`);
+
 self.addEventListener('install', (e) => {
   e.waitUntil(
-    caches.open(CACHE_NAME).then((c) => c.addAll(SHELL_ASSETS)).then(() => self.skipWaiting())
+    caches.open(CACHE_NAME).then(async (cache) => {
+      await cache.addAll([...SHELL_ASSETS, ...POSTER_ASSETS]);
+      await Promise.allSettled(
+        VIDEO_ASSETS.map((url) =>
+          cache.add(url).catch(() => {})
+        )
+      );
+    }).then(() => self.skipWaiting())
   );
 });
 
