@@ -329,22 +329,23 @@
 
       <div class="theater-card">
         <div class="theater-top">
-          <strong style="font-size:14px;">🎬 音声ナレーション付き解説動画（4タイプ切替）</strong>
-          <div class="seg-group">
-            <button type="button" class="pill-btn is-active" data-vid="beauty">美女・温泉CM</button>
+          <strong style="font-size:14px;">🎬 3D銭湯ガイド＆温泉CM（5タイプ切替）</strong>
+          <div class="seg-group" style="flex-wrap:wrap;">
+            <button type="button" class="pill-btn is-active" data-vid="aruaru">🔥 銭湯あるある3D</button>
+            <button type="button" class="pill-btn" data-vid="beauty">美女・温泉CM</button>
             <button type="button" class="pill-btn" data-vid="handsome">イケメン・温泉CM</button>
             <button type="button" class="pill-btn" data-vid="9x16">3D解剖 縦</button>
             <button type="button" class="pill-btn" data-vid="16x9">3D解剖 横</button>
           </div>
         </div>
         <div class="video-wrap is-portrait" id="video-wrap">
-          <video id="main-video" controls playsinline preload="metadata" poster="beauty_woman_cover.jpg?v=3">
-            <source id="video-src" src="beauty_woman_cm_web.mp4?v=3" type="video/mp4" />
+          <video id="main-video" controls playsinline preload="metadata" poster="aruaru_cover.jpg?v=4">
+            <source id="video-src" src="sento_jet_aruaru_9x16_web.mp4?v=4" type="video/mp4" />
           </video>
         </div>
         <div class="video-note">
-          <span id="video-caption">美女・温泉CM版（全編フル動画＋スタジオ音声＋透け3D骨格X線）</span>
-          <a id="video-dl" class="dl-link" href="beauty_woman_cm_web.mp4?v=3" download>動画を保存</a>
+          <span id="video-caption">銭湯あるある3D版（のれん〜エステ8本噴射・サウナ12分計・150cm水風呂・コーヒー牛乳まで完全攻略）</span>
+          <a id="video-dl" class="dl-link" href="sento_jet_aruaru_9x16_web.mp4?v=4" download>動画を保存</a>
         </div>
       </div>
     </section>
@@ -525,6 +526,12 @@
     const videoDl = document.getElementById('video-dl');
     const videoCaption = document.getElementById('video-caption');
     const VIDEO_CATALOG = {
+      aruaru: {
+        src: 'sento_jet_aruaru_9x16_web.mp4?v=4',
+        poster: 'aruaru_cover.jpg?v=4',
+        portrait: true,
+        caption: '銭湯あるある3D版（のれん〜エステ8本噴射・サウナ12分計・150cm水風呂・コーヒー牛乳まで完全攻略）',
+      },
       beauty: {
         src: 'beauty_woman_cm_web.mp4?v=3',
         poster: 'beauty_woman_cover.jpg?v=3',
