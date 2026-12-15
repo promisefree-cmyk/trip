@@ -1,5 +1,5 @@
-const ASSET_VERSION = '20261215v13pro23';
-const CACHE_NAME = 'rooton-pro-studio-v13-23motions';
+const ASSET_VERSION = '20261216v13pro30';
+const CACHE_NAME = 'rooton-pro-studio-v13-30motions';
 
 const SHELL_ASSETS = [
   './',
@@ -10,7 +10,7 @@ const SHELL_ASSETS = [
   './icons/icon-512.png',
 ];
 
-// Active 23 motions (18 core + 5 PRO-exclusive; append #24-#30 keys here when ready)
+// Complete 30 motions (18 core + 12 PRO-exclusive; balanced 10 x 3 categories)
 const MOTION_KEYS = [
   // 首・肩・呼吸 (10: 基本6 + PRO4)
   'desk',
@@ -23,7 +23,7 @@ const MOTION_KEYS = [
   'rib_flare',
   'overhead_arch',
   'side_sleep',
-  // 腰・骨盤 (7: 基本6 + PRO1)
+  // 腰・骨盤 (10: 基本6 + PRO4)
   'swayback',
   'forward_bend',
   'sofa_slouch',
@@ -31,13 +31,20 @@ const MOTION_KEYS = [
   'side_carry',
   'trunk_twist',
   'heavy_lift',
-  // 股関節・膝・足 (6: 基本6)
+  'chair_stand',
+  'supine_gap',
+  'golf_swing',
+  // 股関節・膝・足 (10: 基本6 + PRO4)
   'sciatica',
   'hip_pinch',
   'agura_hip',
   'knee_in',
   'cramp',
   'flat_foot',
+  'squat_valgus',
+  'runner_knee',
+  'o_x_leg',
+  'heel_toe',
 ];
 
 const POSTER_ASSETS = MOTION_KEYS.map((k) => `./videos/${k}_poster.webp?v=${ASSET_VERSION}`);
