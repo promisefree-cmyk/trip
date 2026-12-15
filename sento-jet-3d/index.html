@@ -338,13 +338,13 @@
           </div>
         </div>
         <div class="video-wrap is-portrait" id="video-wrap">
-          <video id="main-video" controls playsinline preload="metadata" poster="beauty_woman_cover.jpg?v=2">
-            <source id="video-src" src="beauty_woman_cm_web.mp4?v=2" type="video/mp4" />
+          <video id="main-video" controls playsinline preload="metadata" poster="beauty_woman_cover.jpg?v=3">
+            <source id="video-src" src="beauty_woman_cm_web.mp4?v=3" type="video/mp4" />
           </video>
         </div>
         <div class="video-note">
-          <span id="video-caption">美女・温泉CM版（スタジオ音声＋透け3D骨格X線）</span>
-          <a id="video-dl" class="dl-link" href="beauty_woman_cm_web.mp4?v=2" download>動画を保存</a>
+          <span id="video-caption">美女・温泉CM版（全編フル動画＋スタジオ音声＋透け3D骨格X線）</span>
+          <a id="video-dl" class="dl-link" href="beauty_woman_cm_web.mp4?v=3" download>動画を保存</a>
         </div>
       </div>
     </section>
@@ -526,16 +526,16 @@
     const videoCaption = document.getElementById('video-caption');
     const VIDEO_CATALOG = {
       beauty: {
-        src: 'beauty_woman_cm_web.mp4?v=2',
-        poster: 'beauty_woman_cover.jpg?v=2',
+        src: 'beauty_woman_cm_web.mp4?v=3',
+        poster: 'beauty_woman_cover.jpg?v=3',
         portrait: true,
-        caption: '美女・温泉CM版（スタジオ音声＋透け3D骨格X線）',
+        caption: '美女・温泉CM版（全編フル動画＋スタジオ音声＋透け3D骨格X線）',
       },
       handsome: {
-        src: 'handsome_man_cm_web.mp4?v=2',
-        poster: 'handsome_man_cover.jpg?v=2',
+        src: 'handsome_man_cm_web.mp4?v=3',
+        poster: 'handsome_man_cover.jpg?v=3',
         portrait: true,
-        caption: 'イケメン・温泉CM版（スタジオ音声＋透け3D骨格X線）',
+        caption: 'イケメン・温泉CM版（深い立ちジェット＋スタジオ音声＋透け3D骨格X線）',
       },
       '9x16': {
         src: 'sento_jet_chiro_9x16_web.mp4?v=2',
@@ -803,10 +803,40 @@
     waterPlane.renderOrder = 20;
     stageGroup.add(waterPlane);
 
+    const waterVolMesh = new THREE.Mesh(
+      new THREE.CylinderGeometry(1.48, 1.48, 1.0, 48, 1, true),
+      new THREE.MeshPhysicalMaterial({
+        color: 0x62C8DC, roughness: 0.12, metalness: 0.0,
+        transparent: true, opacity: 0.14, side: THREE.DoubleSide, depthWrite: false,
+      })
+    );
+    waterVolMesh.renderOrder = 19;
+    stageGroup.add(waterVolMesh);
+
+    const waterRimMesh = new THREE.Mesh(
+      new THREE.TorusGeometry(1.48, 0.014, 12, 64),
+      new THREE.MeshBasicMaterial({ color: 0xB8F3FA, transparent: true, opacity: 0.55 })
+    );
+    waterRimMesh.rotation.x = Math.PI * 0.5;
+    waterRimMesh.renderOrder = 21;
+    stageGroup.add(waterRimMesh);
+
     // Dynamic Jet Nozzles, Water Cones, & Flowing Bubbles
     const jetsGroup = new THREE.Group();
     scene.add(jetsGroup);
     const nozzleMat = new THREE.MeshStandardMaterial({ color: 0xD0D7DC, roughness: 0.22, metalness: 0.9 });
+
+    const railGroup = new THREE.Group();
+    const railBar = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.92, 16), nozzleMat);
+    railBar.rotation.z = Math.PI * 0.5;
+    railBar.position.set(0, 1.02, -0.44);
+    railGroup.add(railBar);
+    for (const rx of [-0.44, 0.44]) {
+      const post = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 1.02, 12), nozzleMat);
+      post.position.set(rx, 0.51, -0.44);
+      railGroup.add(post);
+    }
+    stageGroup.add(railGroup);
     const coneMat = new THREE.MeshBasicMaterial({
       color: 0x8DE8F5, transparent: true, opacity: 0.28, side: THREE.DoubleSide, depthWrite: false,
     });
@@ -993,8 +1023,12 @@
       const preset = JET_PRESETS[currentJet];
       const st = preset[currentStance];
       waterPlane.position.y = preset.waterY;
+      waterVolMesh.scale.y = Math.max(0.1, preset.waterY);
+      waterVolMesh.position.y = preset.waterY * 0.5;
+      waterRimMesh.position.y = preset.waterY;
       benchMesh.visible = preset.benchVis;
       pillowMesh.visible = preset.pillowVis;
+      railGroup.visible = (currentJet === 'stand' || currentJet === 'shoulder');
       rebuildJetVisuals(preset);
 
       targetBodyPos.set(...st.bodyPos);
