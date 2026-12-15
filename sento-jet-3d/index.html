@@ -314,7 +314,7 @@
 
     <section class="hero-grid">
       <div>
-        <span class="eyebrow">3D解剖CG × ジェット水流シミュレーション</span>
+        <span class="eyebrow">温泉CM映像 × 3D解剖CG × ジェット水流シミュレーション</span>
         <h1 class="hero-h1">「痛い所」を外して当てると、<br>腰も肩も、湯上がりまで軽い。</h1>
         <p class="hero-lead">
           都内の銭湯・スパのジェットバスは<strong>「立ち・座り・左右挟み・寝風呂」の4系統</strong>。
@@ -329,20 +329,22 @@
 
       <div class="theater-card">
         <div class="theater-top">
-          <strong style="font-size:14px;">🎬 3D解剖アニメ解説動画</strong>
+          <strong style="font-size:14px;">🎬 音声ナレーション付き解説動画（4タイプ切替）</strong>
           <div class="seg-group">
-            <button type="button" class="pill-btn is-active" data-vid="9x16">9:16 縦ショート</button>
-            <button type="button" class="pill-btn" data-vid="16x9">16:9 横解説</button>
+            <button type="button" class="pill-btn is-active" data-vid="beauty">美女・温泉CM</button>
+            <button type="button" class="pill-btn" data-vid="handsome">イケメン・温泉CM</button>
+            <button type="button" class="pill-btn" data-vid="9x16">3D解剖 縦</button>
+            <button type="button" class="pill-btn" data-vid="16x9">3D解剖 横</button>
           </div>
         </div>
         <div class="video-wrap is-portrait" id="video-wrap">
-          <video id="main-video" controls playsinline preload="metadata" poster="poster_16x9.jpg">
-            <source id="video-src" src="sento_jet_chiro_9x16_web.mp4" type="video/mp4" />
+          <video id="main-video" controls playsinline preload="metadata" poster="beauty_woman_cover.jpg?v=2">
+            <source id="video-src" src="beauty_woman_cm_web.mp4?v=2" type="video/mp4" />
           </video>
         </div>
         <div class="video-note">
-          <span>スタジオBGM＋字幕 先行試写版（24fps・3D物理水流）</span>
-          <a id="video-dl" class="dl-link" href="sento_jet_chiro_9x16_web.mp4" download>動画を保存</a>
+          <span id="video-caption">美女・温泉CM版（スタジオ音声＋透け3D骨格X線）</span>
+          <a id="video-dl" class="dl-link" href="beauty_woman_cm_web.mp4?v=2" download>動画を保存</a>
         </div>
       </div>
     </section>
@@ -521,14 +523,44 @@
     const videoEl = document.getElementById('main-video');
     const videoSrc = document.getElementById('video-src');
     const videoDl = document.getElementById('video-dl');
+    const videoCaption = document.getElementById('video-caption');
+    const VIDEO_CATALOG = {
+      beauty: {
+        src: 'beauty_woman_cm_web.mp4?v=2',
+        poster: 'beauty_woman_cover.jpg?v=2',
+        portrait: true,
+        caption: '美女・温泉CM版（スタジオ音声＋透け3D骨格X線）',
+      },
+      handsome: {
+        src: 'handsome_man_cm_web.mp4?v=2',
+        poster: 'handsome_man_cover.jpg?v=2',
+        portrait: true,
+        caption: 'イケメン・温泉CM版（スタジオ音声＋透け3D骨格X線）',
+      },
+      '9x16': {
+        src: 'sento_jet_chiro_9x16_web.mp4?v=2',
+        poster: 'poster_16x9.jpg?v=2',
+        portrait: true,
+        caption: '3D解剖 縦解説版（スタジオ音声＋物理水流シミュレーション）',
+      },
+      '16x9': {
+        src: 'sento_jet_chiro_16x9_web.mp4?v=2',
+        poster: 'poster_16x9.jpg?v=2',
+        portrait: false,
+        caption: '3D解剖 横解説版（スタジオ音声＋物理水流シミュレーション）',
+      },
+    };
     document.querySelectorAll('[data-vid]').forEach((b) => {
       b.addEventListener('click', () => {
-        const asp = b.dataset.vid;
+        const vid = b.dataset.vid;
+        const item = VIDEO_CATALOG[vid];
+        if (!item) return;
         document.querySelectorAll('[data-vid]').forEach((x) => x.classList.toggle('is-active', x === b));
-        const file = asp === '9x16' ? 'sento_jet_chiro_9x16_web.mp4' : 'sento_jet_chiro_16x9_web.mp4';
-        videoWrap.classList.toggle('is-portrait', asp === '9x16');
-        videoSrc.src = file;
-        videoDl.href = file;
+        videoWrap.classList.toggle('is-portrait', item.portrait);
+        videoEl.poster = item.poster;
+        videoSrc.src = item.src;
+        videoDl.href = item.src;
+        if (videoCaption) videoCaption.textContent = item.caption;
         videoEl.load();
       });
     });
