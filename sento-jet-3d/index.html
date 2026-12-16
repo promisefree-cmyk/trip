@@ -236,6 +236,34 @@
       background: var(--ok-bg);
     }
     .advice-box.is-ng { background: var(--ng-bg); }
+    .target-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      margin-bottom: 8px; padding: 5px 12px; border-radius: 999px;
+      font-size: 12.5px; font-weight: 800; line-height: 1.3;
+      background: rgba(16, 185, 129, 0.14); color: var(--ok);
+      border: 1px solid rgba(16, 185, 129, 0.42);
+    }
+    .advice-box.is-ng .target-pill {
+      background: rgba(224, 62, 62, 0.14); color: var(--ng);
+      border-color: rgba(224, 62, 62, 0.45);
+    }
+    .target-dot {
+      width: 10px; height: 10px; border-radius: 50%; flex: 0 0 10px;
+      background: #10B981; box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65);
+      animation: targetBlinkOk 1.15s ease-in-out infinite;
+    }
+    .advice-box.is-ng .target-dot {
+      background: #E03E3E; box-shadow: 0 0 0 0 rgba(224, 62, 62, 0.72);
+      animation: targetBlinkNg 0.75s ease-in-out infinite;
+    }
+    @keyframes targetBlinkOk {
+      0%, 100% { transform: scale(0.88); opacity: 0.55; box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); }
+      50% { transform: scale(1.22); opacity: 1.0; box-shadow: 0 0 0 8px rgba(16, 185, 129, 0.0); }
+    }
+    @keyframes targetBlinkNg {
+      0%, 100% { transform: scale(0.85); opacity: 0.45; box-shadow: 0 0 0 0 rgba(224, 62, 62, 0.75); }
+      50% { transform: scale(1.26); opacity: 1.0; box-shadow: 0 0 0 8px rgba(224, 62, 62, 0.0); }
+    }
     .advice-box h3 { margin: 0 0 6px; font-size: 16.5px; color: var(--ink); }
     .advice-box p { margin: 0 0 10px; font-size: 14px; color: var(--ink); }
     .spec-chips { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -336,13 +364,13 @@
           </div>
         </div>
         <div class="video-wrap is-portrait" id="video-wrap">
-          <video id="main-video" controls playsinline preload="metadata" poster="beauty_woman_cover.jpg?v=5">
-            <source id="video-src" src="beauty_woman_cm_web.mp4?v=5" type="video/mp4" />
+          <video id="main-video" controls playsinline preload="metadata" poster="beauty_woman_cover.jpg?v=6">
+            <source id="video-src" src="beauty_woman_cm_web.mp4?v=6" type="video/mp4" />
           </video>
         </div>
         <div class="video-note">
-          <span id="video-caption">美女・温泉CM版（全編フル動画＋専用BGM＋スタジオ音声＋透け3D骨格X線）</span>
-          <a id="video-dl" class="dl-link" href="beauty_woman_cm_web.mp4?v=5" download>動画を保存</a>
+          <span id="video-caption">美女・温泉CM版（全編フル動画＋専用BGM＋スタジオ音声＋透け3D骨格X線＋点滅ターゲット）</span>
+          <a id="video-dl" class="dl-link" href="beauty_woman_cm_web.mp4?v=6" download>動画を保存</a>
         </div>
       </div>
     </section>
@@ -409,6 +437,10 @@
           </div>
 
           <div class="advice-box" id="advice-box">
+            <div class="target-pill" id="target-pill">
+              <span class="target-dot"></span>
+              <span id="target-label">🎯 当てる場所：お尻の横・股関節まわり（斜め45度）</span>
+            </div>
             <h3 id="adv-title">斜め45度でお尻の横・股関節まわりへ</h3>
             <p id="adv-desc"></p>
             <div class="spec-chips" id="adv-chips"></div>
@@ -495,6 +527,17 @@
     const sharedUniforms = {
       uThemeDark: { value: 0.0 },
       uFasciaOnly: { value: 0.0 },
+      uTime: { value: 0.0 },
+      uIsNg: { value: 0.0 },
+      uHitCount: { value: 0.0 },
+      uHitPts: {
+        value: [
+          new THREE.Vector3(0, 0.9, 0),
+          new THREE.Vector3(0, 0.9, 0),
+          new THREE.Vector3(0, 0.9, 0),
+          new THREE.Vector3(0, 0.9, 0),
+        ],
+      },
       uZone1Pos: { value: new THREE.Vector3(0.11, 0.90, -0.02) },
       uZone1Rad: { value: 0.24 },
       uZone1Col: { value: new THREE.Color(0x10B981) },
@@ -524,16 +567,16 @@
     const videoCaption = document.getElementById('video-caption');
     const VIDEO_CATALOG = {
       beauty: {
-        src: 'beauty_woman_cm_web.mp4?v=5',
-        poster: 'beauty_woman_cover.jpg?v=5',
+        src: 'beauty_woman_cm_web.mp4?v=6',
+        poster: 'beauty_woman_cover.jpg?v=6',
         portrait: true,
-        caption: '美女・温泉CM版（全編フル動画＋専用BGM＋スタジオ音声＋透け3D骨格X線）',
+        caption: '美女・温泉CM版（全編フル動画＋専用BGM＋スタジオ音声＋透け3D骨格X線＋点滅ターゲット）',
       },
       handsome: {
-        src: 'handsome_man_cm_web.mp4?v=5',
-        poster: 'handsome_man_cover.jpg?v=5',
+        src: 'handsome_man_cm_web.mp4?v=6',
+        poster: 'handsome_man_cover.jpg?v=6',
         portrait: true,
-        caption: 'イケメン・温泉CM版（水圧物理改善・専用BGM＋スタジオ音声＋透け3D骨格X線）',
+        caption: 'イケメン・温泉CM版（水圧物理改善・専用BGM＋スタジオ音声＋透け3D骨格X線＋点滅ターゲット）',
       },
     };
     document.querySelectorAll('[data-vid]').forEach((b) => {
@@ -564,22 +607,24 @@
           { pos: [0, 0.92, -0.54], target: [0.04, 0.90, 0.12] },
         ],
         ok: {
+          targetLabel: '🎯 当てる場所：お尻の横・股関節まわり（斜め45度）',
           title: '⭕ 斜め45度でお尻の横・股関節まわりへ',
           desc: '手すりにつかまり体を斜め45度にひねると、強い水流が背骨を避けてお尻の横（中ほどの筋膜）と股関節まわりに当たります。骨盤の横が緩むと腰の張りも連動してスッと抜けます。',
           chips: ['向き：斜め45度', '高さ：腰〜お尻横 (約90cm)', '時間：左右各60秒', 'ポイント：手すりで踏ん張る'],
           bodyRot: [0, -0.78, 0], // -45 deg Y turn
           bodyPos: [0, 0, 0],
-          z1Pos: [-0.11, 0.90, -0.02], z1Rad: 0.24, z1Col: 0x10B981, z1Str: 0.82,
+          z1Pos: [-0.11, 0.90, -0.02], z1Rad: 0.24, z1Col: 0x10B981, z1Str: 0.86,
           z2Str: 0.0,
-          camPos: [-1.95, 1.36, 1.88], camTgt: [0, 0.90, -0.02],
+          camPos: [-1.25, 1.38, -2.02], camTgt: [0, 0.90, -0.04],
         },
         ng: {
+          targetLabel: '⚠️ 避ける場所：腰の背骨のど真ん中（力みやすい）',
           title: '❌ 腰のど真ん中へ直撃させない',
           desc: '腰が痛いからと背骨の真後ろから強い水圧を当て続けると、体が守ろうとして反射で無意識に力み、かえって腰まわりの筋肉がガチガチになりやすいです。',
           chips: ['NG：背骨の真上直撃', '危険：反射で力みが増える', '対策：斜め横にずらす'],
           bodyRot: [0, 0.25, 0],
           bodyPos: [0, 0, 0],
-          z1Pos: [0.0, 0.96, -0.05], z1Rad: 0.21, z1Col: 0xE03E3E, z1Str: 0.88,
+          z1Pos: [0.0, 0.96, -0.05], z1Rad: 0.21, z1Col: 0xE03E3E, z1Str: 0.90,
           z2Str: 0.0,
           camPos: [-1.55, 1.38, -2.08], camTgt: [0, 0.92, -0.02],
         },
@@ -592,26 +637,28 @@
         nozzles: [
           { pos: [-0.09, 0.96, -0.52], target: [-0.08, 0.94, 0.10] },
           { pos: [0.09, 0.96, -0.52], target: [0.08, 0.94, 0.10] },
-          { pos: [-0.09, 0.28, -0.34], target: [-0.09, 0.28, 0.16] },
-          { pos: [0.09, 0.28, -0.34], target: [0.09, 0.28, 0.16] },
+          { pos: [-0.09, 0.25, 0.00], target: [-0.09, 0.25, 0.28] },
+          { pos: [0.09, 0.25, 0.00], target: [0.09, 0.25, 0.28] },
         ],
         ok: {
+          targetLabel: '🎯 当てる場所：背骨の両脇＋ふくらはぎ・足裏',
           title: '⭕ 浅く座って骨盤を立て＋足裏・ふくらはぎも流す',
           desc: 'ベンチに少し浅く腰かけて骨盤を立てると、背中ノズルが背骨の両脇とお尻の上にきれいに当たります。同時に足元ノズルでふくらはぎと足裏の張りを抜くと、腰を支える土台が整います。',
           chips: ['姿勢：浅座り＆骨盤立て', '部位：背骨の両脇＋ふくらはぎ', '時間：2〜3分'],
-          bodyRot: [-0.14, -0.45, 0],
-          bodyPos: [0, 0, 0.08],
-          z1Pos: [0.0, 0.94, -0.06], z1Rad: 0.22, z1Col: 0x10B981, z1Str: 0.72,
-          z2Pos: [0.0, 0.26, -0.02], z2Rad: 0.24, z2Str: 0.72,
-          camPos: [-1.95, 1.25, 1.55], camTgt: [0, 0.74, -0.02],
+          bodyRot: [-0.14, -0.52, 0],
+          bodyPos: [0, 0, 0.11],
+          z1Pos: [0.0, 0.94, -0.06], z1Rad: 0.23, z1Col: 0x10B981, z1Str: 0.82,
+          z2Pos: [0.0, 0.25, 0.02], z2Rad: 0.26, z2Str: 0.84,
+          camPos: [-2.02, 1.24, -0.35], camTgt: [0, 0.65, 0.0],
         },
         ng: {
+          targetLabel: '⚠️ 避ける場所：丸まった背骨のカーブ一点',
           title: '❌ 深く沈み込んで腰を丸めたまま直撃',
           desc: '奥まで深くもたれて腰を丸めると、丸まった背骨のカーブの頂点に強い水流が一点集中しやすくなります。浅めに腰を浮かせて調整するのが通の入り方です。',
           chips: ['NG：猫背で深く沈む', '対策：拳1個ぶん前に座る'],
           bodyRot: [0.18, -0.35, 0],
           bodyPos: [0, 0, -0.04],
-          z1Pos: [0.0, 1.00, -0.06], z1Rad: 0.20, z1Col: 0xE03E3E, z1Str: 0.84,
+          z1Pos: [0.0, 1.00, -0.06], z1Rad: 0.20, z1Col: 0xE03E3E, z1Str: 0.88,
           z2Str: 0.0,
           camPos: [-1.90, 1.25, -1.65], camTgt: [0, 0.80, -0.05],
         },
@@ -625,22 +672,24 @@
           { pos: [0, 1.32, -0.54], target: [0, 1.31, 0.14] },
         ],
         ok: {
+          targetLabel: '🎯 当てる場所：肩甲骨の内側・鎖骨の下（胸の前側）',
           title: '⭕ 肩甲骨の内側 ＋ 前向きで鎖骨の下（胸の前側）',
           desc: '肩こりの原因の多くは肩の後ろだけでなく、スマホや仕事で前側が緊張して肩が内巻きになること。ノズルから18cmほど離れて前向きになり、鎖骨の下〜胸の前側をやさしく当てると肩がスッと開きます。',
           chips: ['向き：斜め後ろ→前向き', '部位：肩甲骨の内側・鎖骨下', 'コツ：強い圧は15〜20cm離す'],
           bodyRot: [0, 2.72, 0], // facing toward back wall nozzles (~156 deg)
           bodyPos: [0, 0, -0.04],
-          z1Pos: [0.0, 1.30, 0.09], z1Rad: 0.24, z1Col: 0x10B981, z1Str: 0.76,
+          z1Pos: [0.0, 1.30, 0.09], z1Rad: 0.24, z1Col: 0x10B981, z1Str: 0.82,
           z2Str: 0.0,
-          camPos: [-1.62, 1.48, 0.92], camTgt: [0, 1.28, -0.02],
+          camPos: [-1.42, 1.44, -1.32], camTgt: [0, 1.28, -0.05],
         },
         ng: {
+          targetLabel: '⚠️ 避ける場所：首の骨の真後ろ（強圧NG）',
           title: '❌ 首の骨の真後ろへ強圧を当てない',
           desc: '首の後ろには大切な神経と血管が集まっています。高い位置のハイパージェットを首の真後ろへ直撃させると、めまいや強い防衛緊張につながるので避けましょう。',
           chips: ['NG：首の真後ろへ強打', '危険：神経・血管への負担', '対策：胸側か肩甲骨内側へ'],
           bodyRot: [0, 0.30, 0],
           bodyPos: [0, 0, 0],
-          z1Pos: [0.0, 1.46, -0.04], z1Rad: 0.16, z1Col: 0xE03E3E, z1Str: 0.88,
+          z1Pos: [0.0, 1.46, -0.04], z1Rad: 0.16, z1Col: 0xE03E3E, z1Str: 0.90,
           z2Str: 0.0,
           camPos: [-1.45, 1.56, -1.35], camTgt: [0, 1.38, 0],
         },
@@ -651,28 +700,30 @@
         benchVis: false,
         pillowVis: false,
         nozzles: [
-          { pos: [-0.54, 0.88, 0.0], target: [-0.04, 0.88, 0.0] },
-          { pos: [0.54, 0.88, 0.0], target: [0.04, 0.88, 0.0] },
-          { pos: [-0.54, 0.65, 0.0], target: [-0.04, 0.65, 0.0] },
-          { pos: [0.54, 0.65, 0.0], target: [0.04, 0.65, 0.0] },
+          { pos: [-0.54, 0.92, -0.08], target: [-0.04, 0.92, -0.04] },
+          { pos: [0.54, 0.92, -0.08], target: [0.04, 0.92, -0.04] },
+          { pos: [-0.54, 0.68, -0.08], target: [-0.04, 0.68, -0.04] },
+          { pos: [0.54, 0.68, -0.08], target: [0.04, 0.68, -0.04] },
         ],
         ok: {
+          targetLabel: '🎯 当てる場所：お尻の横〜太ももの外側（両側挟み）',
           title: '⭕ 膝をわずかに緩めて立ち、脇腹と太もも外側をほぐす',
           desc: '横壁からの強圧ジェットに対抗して膝をピンと伸ばし切ると、腰が反ってしまいます。手すりを軽く握って膝を少し緩め、お腹を軽く引いて立つと、脇腹から太ももの外側（お尻横の筋膜）まで奥から緩みます。',
           chips: ['姿勢：膝を5〜10度緩める', '部位：お尻横・太もも外側', '時間：60〜90秒'],
           bodyRot: [0, 0.14, 0],
           bodyPos: [0, 0, 0],
-          z1Pos: [0.14, 0.78, 0.0], z1Rad: 0.25, z1Col: 0x10B981, z1Str: 0.74,
-          z2Pos: [-0.14, 0.78, 0.0], z2Rad: 0.25, z2Str: 0.74,
+          z1Pos: [0.14, 0.78, 0.0], z1Rad: 0.25, z1Col: 0x10B981, z1Str: 0.82,
+          z2Pos: [-0.14, 0.78, 0.0], z2Rad: 0.25, z2Str: 0.82,
           camPos: [0.35, 1.38, 2.38], camTgt: [0, 0.88, 0],
         },
         ng: {
+          targetLabel: '⚠️ 避ける場所：膝ピン張りで反り腰になった腰回り',
           title: '❌ 膝をロックして腰を反らせたまま踏ん張る',
           desc: '強い水圧で流されないよう全身を力ませると、太もも外側やお尻の筋肉がさらに固くなります。少し体を斜めに回して水流の当たりを逃がすのも有効です。',
           chips: ['NG：膝ピン張り・反り腰', '対策：膝を抜き脱力する'],
           bodyRot: [-0.08, 0.0, 0],
           bodyPos: [0, 0, 0],
-          z1Pos: [0.0, 0.95, -0.05], z1Rad: 0.22, z1Col: 0xE03E3E, z1Str: 0.82,
+          z1Pos: [0.0, 0.95, -0.05], z1Rad: 0.22, z1Col: 0xE03E3E, z1Str: 0.86,
           z2Str: 0.0,
           camPos: [-1.4, 1.35, 2.15], camTgt: [0, 0.90, 0],
         },
@@ -689,24 +740,26 @@
           { pos: [0.56, 0.04, 0.08], target: [0.56, 0.52, 0.08] },
         ],
         ok: {
+          targetLabel: '🎯 当てる場所：足裏→ふくらはぎ→お尻→背中全体',
           title: '⭕ 浮力に全身を預け、足先から背中へ巡りを押し戻す',
           desc: 'お湯の浮力で体重の負担を減らし、足裏→ふくらはぎ→お尻→背中の順に穏やかな水流を受けます。頭を冷たい水枕（冷水パイプ）に預けると、のぼせを防ぎながら全身が深く脱力します。',
           chips: ['姿勢：仰向け完全脱力', '向き：下から上向き噴射', '流れ：足先 → 心臓側'],
           bodyRot: [-Math.PI * 0.42, Math.PI * 0.5, 0], // lounge supine: qY * qX via helper
           isSupine: true,
           bodyPos: [0.80, 0.16, 0.0],
-          z1Pos: [0.0, 0.72, -0.04], z1Rad: 0.48, z1Col: 0x10B981, z1Str: 0.78,
-          z2Pos: [0.0, 0.24, -0.02], z2Rad: 0.32, z2Str: 0.72,
-          camPos: [-0.08, 1.85, 3.05], camTgt: [-0.02, 0.36, 0.0],
+          z1Pos: [0.0, 0.72, -0.04], z1Rad: 0.48, z1Col: 0x10B981, z1Str: 0.82,
+          z2Pos: [0.0, 0.24, -0.02], z2Rad: 0.32, z2Str: 0.78,
+          camPos: [0.22, 1.08, 2.95], camTgt: [0.0, 0.34, 0.0],
         },
         ng: {
+          targetLabel: '⚠️ 避ける場所：枕から浮いて力んだ首・肩の後ろ',
           title: '❌ 首・肩に力が入ったまま浮いてしまう',
           desc: '枕に頭を乗せずに首を浮かせて耐えていると、かえって首の前や肩に力が入ります。後頭部をしっかり水枕に預け、息を長く吐いて力を抜きましょう。',
           chips: ['NG：頭を浮かせ首に力み', '対策：水枕に預け長呼吸'],
           bodyRot: [-Math.PI * 0.39, Math.PI * 0.5, 0],
           isSupine: true,
           bodyPos: [0.80, 0.22, 0.0],
-          z1Pos: [0.0, 1.44, 0.02], z1Rad: 0.20, z1Col: 0xE03E3E, z1Str: 0.85,
+          z1Pos: [0.0, 1.44, 0.02], z1Rad: 0.20, z1Col: 0xE03E3E, z1Str: 0.88,
           z2Str: 0.0,
           camPos: [-0.20, 1.85, 2.95], camTgt: [-0.08, 0.40, 0.0],
         },
@@ -832,6 +885,9 @@
     });
     const unitConeGeom = new THREE.CylinderGeometry(0.056, 0.016, 1.0, 20, 1, true);
     const splashRingGeom = new THREE.RingGeometry(0.020, 0.072, 24);
+    const beaconCoreGeom = new THREE.CircleGeometry(0.024, 24);
+    const beaconRingGeom = new THREE.RingGeometry(0.028, 0.044, 32);
+    const beaconHaloGeom = new THREE.RingGeometry(0.058, 0.068, 32);
     const bubbleGeom = new THREE.SphereGeometry(0.011, 8, 8);
     const jetRaycaster = new THREE.Raycaster();
     let activeStreamAnimators = [];
@@ -846,10 +902,12 @@
 
     function updateJetCollisions() {
       bodyGroup.updateMatrixWorld(true);
-      const targets = [muscMesh, skelMesh].filter(Boolean);
+      const visTargets = [muscMesh, skelMesh].filter((m) => m && m.visible);
+      const targets = visTargets.length > 0 ? visTargets : [muscMesh, skelMesh].filter(Boolean);
       const coneProbeOffsets = [
         [0, 0], [0.022, 0], [-0.022, 0], [0, 0.022], [0, -0.022],
       ];
+      let hitIdx = 0;
       for (const st of activeStreamAnimators) {
         let hitDist = st.maxDist * 0.55;
         let hitPoint = st.p0.clone().addScaledVector(st.unit, hitDist);
@@ -891,16 +949,32 @@
         st.cone.scale.set(1, hitDist, 1);
         st.cone.position.copy(st.p0).addScaledVector(st.unit, hitDist * 0.5);
         st.splashRing.visible = hasHit;
+        st.beaconGroup.visible = hasHit;
         if (hasHit) {
           st.splashRing.position.copy(hitPoint).addScaledVector(hitNormal, 0.008);
           st.splashRing.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), hitNormal);
+          st.beaconGroup.position.copy(hitPoint).addScaledVector(hitNormal, 0.014);
+          st.beaconGroup.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), hitNormal);
+          if (muscMesh && hitIdx < 4) {
+            const localHit = muscMesh.worldToLocal(hitPoint.clone());
+            sharedUniforms.uHitPts.value[hitIdx].copy(localHit);
+            hitIdx++;
+          }
         }
       }
+      sharedUniforms.uHitCount.value = hitIdx;
     }
 
     function rebuildJetVisuals(preset) {
       while (jetsGroup.children.length) jetsGroup.remove(jetsGroup.children[0]);
       activeStreamAnimators = [];
+      const isNg = currentStance === 'ng';
+      const coreHex = isNg ? 0xFF4238 : 0xA8FFE6;
+      const ringHex = isNg ? 0xFF8C24 : 0x00F5A0;
+      const haloHex = isNg ? 0xFF3B30 : 0x24FFA8;
+      coneMat.color.setHex(isNg ? 0xFF9F96 : 0x8DE8F5);
+      coneMat.opacity = isNg ? 0.28 : 0.23;
+
       for (const nz of preset.nozzles) {
         const p0 = new THREE.Vector3(...nz.pos);
         const p1 = new THREE.Vector3(...nz.target);
@@ -925,6 +999,24 @@
         splashRing.visible = false;
         jetsGroup.add(splashRing);
 
+        const beaconGroup = new THREE.Group();
+        beaconGroup.visible = false;
+        const bCoreMat = new THREE.MeshBasicMaterial({ color: coreHex, transparent: true, opacity: 0.96, side: THREE.DoubleSide, depthWrite: false });
+        const bRingAMat = new THREE.MeshBasicMaterial({ color: ringHex, transparent: true, opacity: 0.85, side: THREE.DoubleSide, depthWrite: false });
+        const bRingBMat = new THREE.MeshBasicMaterial({ color: ringHex, transparent: true, opacity: 0.85, side: THREE.DoubleSide, depthWrite: false });
+        const bHaloMat = new THREE.MeshBasicMaterial({ color: haloHex, transparent: true, opacity: 0.72, side: THREE.DoubleSide, depthWrite: false });
+
+        const beaconCore = new THREE.Mesh(beaconCoreGeom, bCoreMat);
+        beaconCore.renderOrder = 22;
+        const beaconRingA = new THREE.Mesh(beaconRingGeom, bRingAMat);
+        beaconRingA.renderOrder = 23;
+        const beaconRingB = new THREE.Mesh(beaconRingGeom, bRingBMat);
+        beaconRingB.renderOrder = 23;
+        const beaconHalo = new THREE.Mesh(beaconHaloGeom, bHaloMat);
+        beaconHalo.renderOrder = 24;
+        beaconGroup.add(beaconCore, beaconRingA, beaconRingB, beaconHalo);
+        jetsGroup.add(beaconGroup);
+
         const bubbles = [];
         for (let i = 0; i < 10; i++) {
           const b = new THREE.Mesh(bubbleGeom, bubbleMat);
@@ -941,7 +1033,10 @@
           p0, unit, maxDist, quat,
           jU: basisJ.u, jV: basisJ.v,
           tU: basisJ.u.clone(), tV: basisJ.v.clone(),
-          cone, splashRing, bubbles, splashBubbles,
+          cone, splashRing, beaconGroup,
+          beaconCore, beaconRingA, beaconRingB, beaconHalo,
+          bCoreMat, bRingAMat, bRingBMat, bHaloMat,
+          bubbles, splashBubbles,
           hitDist: maxDist * 0.55,
           hitPoint: p0.clone().addScaledVector(unit, maxDist * 0.55),
           hitNormal: unit.clone().negate(),
@@ -971,7 +1066,9 @@
     `;
     const FASCIA_FRAG = /* glsl */ `
       precision highp float;
-      uniform float uThemeDark; uniform float uFasciaOnly;
+      uniform float uThemeDark; uniform float uFasciaOnly; uniform float uTime; uniform float uIsNg;
+      uniform vec3 uZone1Pos; uniform float uZone1Rad; uniform float uZone1Str;
+      uniform vec3 uZone2Pos; uniform float uZone2Rad; uniform float uZone2Str;
       varying vec4 vZone; varying vec3 vLocalPos; varying vec3 vWorldPos; varying vec3 vWorldNormal;
       void main() {
         float edgeFeather = clamp(vZone.b, 0.0, 1.0);
@@ -981,7 +1078,16 @@
         float fresnel = pow(1.0 - max(dot(N, V), 0.001), 2.3);
         float alpha = clamp(0.03 + fresnel * 0.34, 0.02, 0.55);
         alpha = mix(alpha, clamp(alpha * 2.1 + 0.12, 0.08, 0.80), uFasciaOnly) * smoothstep(0.02, 0.9, edgeFeather);
-        gl_FragColor = vec4(vec3(0.93, 0.89, 0.83), alpha);
+        float z1 = (1.0 - smoothstep(0.03, uZone1Rad, distance(vLocalPos, uZone1Pos))) * uZone1Str;
+        float z2 = (1.0 - smoothstep(0.03, uZone2Rad, distance(vLocalPos, uZone2Pos))) * uZone2Str;
+        float zAll = clamp(z1 + z2, 0.0, 1.0);
+        float wave = 0.5 + 0.5 * sin(distance(vLocalPos, uZone1Pos) * 42.0 - uTime * (uIsNg > 0.5 ? -7.5 : 5.5));
+        float pulse = 0.45 + 0.55 * sin(uTime * (uIsNg > 0.5 ? 7.5 : 4.0));
+        vec3 baseCol = vec3(0.93, 0.89, 0.83);
+        vec3 glowCol = uIsNg > 0.5 ? vec3(1.0, 0.32, 0.24) : vec3(0.18, 0.95, 0.68);
+        vec3 col = mix(baseCol, glowCol, clamp(zAll * (0.45 + 0.45 * wave * pulse), 0.0, 0.88));
+        alpha = clamp(alpha + zAll * (0.08 + 0.18 * pulse) * smoothstep(0.02, 0.8, edgeFeather), 0.02, 0.86);
+        gl_FragColor = vec4(col, alpha);
       }
     `;
 
@@ -1013,6 +1119,10 @@
               sheen: 0.30, sheenColor: new THREE.Color(0xD8B4A6),
             });
             mat.onBeforeCompile = (shader) => {
+              shader.uniforms.uTime = sharedUniforms.uTime;
+              shader.uniforms.uIsNg = sharedUniforms.uIsNg;
+              shader.uniforms.uHitCount = sharedUniforms.uHitCount;
+              shader.uniforms.uHitPts = sharedUniforms.uHitPts;
               shader.uniforms.uZone1Pos = sharedUniforms.uZone1Pos;
               shader.uniforms.uZone1Rad = sharedUniforms.uZone1Rad;
               shader.uniforms.uZone1Col = sharedUniforms.uZone1Col;
@@ -1025,6 +1135,7 @@
                 .replace('#include <begin_vertex>', '#include <begin_vertex>\nvLocalPos = position;');
               shader.fragmentShader = shader.fragmentShader
                 .replace('#include <common>', `#include <common>
+                  uniform float uTime; uniform float uIsNg; uniform float uHitCount; uniform vec3 uHitPts[4];
                   uniform vec3 uZone1Pos; uniform float uZone1Rad; uniform vec3 uZone1Col; uniform float uZone1Str;
                   uniform vec3 uZone2Pos; uniform float uZone2Rad; uniform float uZone2Str;
                   varying vec3 vLocalPos;`)
@@ -1038,9 +1149,54 @@
                   vec3 base = mix(vec3(0.41, 0.13, 0.085), vec3(0.75, 0.68, 0.58), tendon);
                   float m1 = (1.0 - smoothstep(0.03, uZone1Rad, distance(vLocalPos, uZone1Pos))) * uZone1Str;
                   float m2 = (1.0 - smoothstep(0.03, uZone2Rad, distance(vLocalPos, uZone2Pos))) * uZone2Str;
-                  base = mix(base, uZone1Col, clamp(m1, 0.0, 0.72));
-                  base = mix(base, vec3(0.06, 0.72, 0.50), clamp(m2, 0.0, 0.72));
+                  float mZone = clamp(m1 + m2, 0.0, 1.0);
+                  float minHitDist = 9.0;
+                  for (int i = 0; i < 4; i++) {
+                    if (float(i) < uHitCount - 0.5) {
+                      minHitDist = min(minHitDist, distance(vLocalPos, uHitPts[i]));
+                    }
+                  }
+                  float mHit = 1.0 - smoothstep(0.025, 0.165, minHitDist);
+                  float okPulse = 0.52 + 0.48 * sin(uTime * 4.2);
+                  float ngBlink = pow(0.5 + 0.5 * sin(uTime * 8.0), 1.3);
+                  float okWave = 0.5 + 0.5 * sin(min(minHitDist, distance(vLocalPos, uZone1Pos)) * 48.0 - uTime * 6.5);
+                  float ngWave = 0.5 + 0.5 * sin(min(minHitDist, distance(vLocalPos, uZone1Pos)) * 56.0 + uTime * 9.5);
+                  vec3 okHue = mix(vec3(0.08, 0.92, 0.62), vec3(0.38, 1.0, 0.84), clamp(0.45 * okWave + 0.35 * (1.0 - tendon), 0.0, 1.0));
+                  vec3 ngHue = mix(vec3(1.0, 0.22, 0.16), vec3(1.0, 0.62, 0.12), ngBlink * 0.82);
+                  vec3 fxHue = uIsNg > 0.5 ? ngHue : okHue;
+                  float fxPulse = uIsNg > 0.5 ? (0.45 + 0.55 * ngBlink) : (0.50 + 0.50 * okPulse);
+                  float fxWave = uIsNg > 0.5 ? ngWave : okWave;
+                  float blendAmt = clamp(mZone * (0.48 + 0.32 * fxPulse) + mHit * (0.52 + 0.36 * fxWave), 0.0, 0.88);
+                  base = mix(base, fxHue, blendAmt);
                   diffuseColor.rgb = base * mix(0.35, 1.0, ao);
+                `)
+                .replace('#include <emissivemap_fragment>', `
+                  #include <emissivemap_fragment>
+                  float emZone = clamp(
+                    (1.0 - smoothstep(0.03, uZone1Rad, distance(vLocalPos, uZone1Pos))) * uZone1Str +
+                    (1.0 - smoothstep(0.03, uZone2Rad, distance(vLocalPos, uZone2Pos))) * uZone2Str,
+                    0.0, 1.0
+                  );
+                  float emHitDist = 9.0;
+                  for (int i = 0; i < 4; i++) {
+                    if (float(i) < uHitCount - 0.5) {
+                      emHitDist = min(emHitDist, distance(vLocalPos, uHitPts[i]));
+                    }
+                  }
+                  float emHit = 1.0 - smoothstep(0.025, 0.165, emHitDist);
+                  float emPulse = uIsNg > 0.5
+                    ? pow(0.5 + 0.5 * sin(uTime * 8.0), 1.3)
+                    : (0.52 + 0.48 * sin(uTime * 4.2));
+                  float emWave = uIsNg > 0.5
+                    ? (0.5 + 0.5 * sin(emHitDist * 56.0 + uTime * 9.5))
+                    : (0.5 + 0.5 * sin(emHitDist * 48.0 - uTime * 6.5));
+                  vec3 emCol = uIsNg > 0.5
+                    ? mix(vec3(1.0, 0.22, 0.16), vec3(1.0, 0.62, 0.12), emPulse * 0.78)
+                    : mix(vec3(0.08, 0.92, 0.62), vec3(0.35, 1.0, 0.82), emWave * 0.65);
+                  float emStr = uIsNg > 0.5
+                    ? (emZone * (0.34 + 0.44 * emPulse) + emHit * (0.48 + 0.62 * emPulse))
+                    : (emZone * (0.24 + 0.30 * emPulse) + emHit * (0.42 + 0.50 * emWave * emPulse));
+                  totalEmissiveRadiance += emCol * emStr;
                 `);
             };
             obj.material = mat;
@@ -1059,7 +1215,18 @@
             if (cAttr) obj.geometry.deleteAttribute('color');
             obj.material = new THREE.ShaderMaterial({
               vertexShader: FASCIA_VERT, fragmentShader: FASCIA_FRAG,
-              uniforms: { uThemeDark: sharedUniforms.uThemeDark, uFasciaOnly: sharedUniforms.uFasciaOnly },
+              uniforms: {
+                uThemeDark: sharedUniforms.uThemeDark,
+                uFasciaOnly: sharedUniforms.uFasciaOnly,
+                uTime: sharedUniforms.uTime,
+                uIsNg: sharedUniforms.uIsNg,
+                uZone1Pos: sharedUniforms.uZone1Pos,
+                uZone1Rad: sharedUniforms.uZone1Rad,
+                uZone1Str: sharedUniforms.uZone1Str,
+                uZone2Pos: sharedUniforms.uZone2Pos,
+                uZone2Rad: sharedUniforms.uZone2Rad,
+                uZone2Str: sharedUniforms.uZone2Str,
+              },
               transparent: true, depthWrite: false, side: THREE.FrontSide,
             });
             obj.renderOrder = 12;
@@ -1118,6 +1285,7 @@
         jetCollisionSettled = false;
       }
 
+      sharedUniforms.uIsNg.value = currentStance === 'ng' ? 1.0 : 0.0;
       sharedUniforms.uZone1Pos.value.set(...st.z1Pos);
       sharedUniforms.uZone1Rad.value = st.z1Rad;
       sharedUniforms.uZone1Col.value.setHex(st.z1Col);
@@ -1146,6 +1314,7 @@
       document.getElementById('sim-badge').textContent = `${preset.label}｜${currentStance === 'ok' ? '⭕ カイロ式' : '❌ やりがちNG'}`;
       const abox = document.getElementById('advice-box');
       abox.classList.toggle('is-ng', currentStance === 'ng');
+      document.getElementById('target-label').textContent = st.targetLabel || '';
       document.getElementById('adv-title').textContent = st.title;
       document.getElementById('adv-desc').textContent = st.desc;
       document.getElementById('adv-chips').innerHTML = st.chips.map((c) => `<span class="spec-chip">${c}</span>`).join('');
@@ -1175,6 +1344,7 @@
         if (skullMesh) skullMesh.visible = true;
         if (teethMesh) teethMesh.visible = true;
         sharedUniforms.uFasciaOnly.value = currentLayer === 'fascia' ? 1.0 : 0.0;
+        updateJetCollisions();
       });
     });
     document.getElementById('btn-reset-cam').addEventListener('click', () => applySimulatorState(false));
@@ -1196,6 +1366,8 @@
       const t = clock.getElapsedTime();
       const dt = Math.min(0.12, Math.max(0.008, t - prevT));
       prevT = t;
+      sharedUniforms.uTime.value = t;
+      const isNg = currentStance === 'ng';
       const k = 1 - Math.exp(-9.0 * dt);
 
       bodyGroup.position.lerp(targetBodyPos, k);
@@ -1238,6 +1410,21 @@
         if (st.hasHit) {
           const pulse = 0.90 + 0.22 * Math.sin(t * 7.5);
           st.splashRing.scale.setScalar(pulse);
+          const blink = 0.5 + 0.5 * Math.sin(t * (isNg ? 10.5 : 6.2));
+          st.beaconCore.scale.setScalar(0.82 + 0.55 * blink);
+          st.bCoreMat.opacity = 0.45 + 0.55 * blink;
+          st.beaconHalo.scale.setScalar(0.95 + 0.28 * blink);
+          st.bHaloMat.opacity = 0.32 + 0.52 * blink;
+
+          const speed = isNg ? 1.55 : 1.05;
+          const pa = (t * speed) % 1.0;
+          const pb = (t * speed + 0.5) % 1.0;
+          const sA = 0.72 + pa * 2.05;
+          const sB = 0.72 + pb * 2.05;
+          st.beaconRingA.scale.setScalar(sA);
+          st.bRingAMat.opacity = (1.0 - pa) * (1.0 - pa) * 0.92;
+          st.beaconRingB.scale.setScalar(sB);
+          st.bRingBMat.opacity = (1.0 - pb) * (1.0 - pb) * 0.92;
         }
       }
 
