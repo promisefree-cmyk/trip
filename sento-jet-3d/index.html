@@ -350,7 +350,7 @@
         </p>
         <ul class="hero-points">
           <li><b>⭕ 腰・股関節</b>立ちジェットは背中正面を避け、手すりを持って<strong>斜め45度（お尻の横）</strong>へ。</li>
-          <li><b>⭕ 肩こり・首</b>首の骨を叩かず、肩甲骨の内側と<strong>前向き鎖骨の下（胸の前側）</strong>を開く。</li>
+          <li><b>⭕ 肩こり・首</b>首の骨を叩かず、肩甲骨高さのジェットなら<strong>前向きで胸の前側・上腕二頭筋</strong>を開く。</li>
           <li><b>⭕ 入浴の順番</b>いきなり強圧へ入らず、まず炭酸泉や泡風呂で5分温めてから60秒ずつ。</li>
         </ul>
       </div>
@@ -364,13 +364,13 @@
           </div>
         </div>
         <div class="video-wrap is-portrait" id="video-wrap">
-          <video id="main-video" controls playsinline preload="metadata" poster="beauty_woman_cover.jpg?v=6">
-            <source id="video-src" src="beauty_woman_cm_web.mp4?v=6" type="video/mp4" />
+          <video id="main-video" controls playsinline preload="metadata" poster="beauty_woman_cover.jpg?v=7">
+            <source id="video-src" src="beauty_woman_cm_web.mp4?v=7" type="video/mp4" />
           </video>
         </div>
         <div class="video-note">
           <span id="video-caption">美女・温泉CM版（全編フル動画＋専用BGM＋スタジオ音声＋透け3D骨格X線＋点滅ターゲット）</span>
-          <a id="video-dl" class="dl-link" href="beauty_woman_cm_web.mp4?v=6" download>動画を保存</a>
+          <a id="video-dl" class="dl-link" href="beauty_woman_cm_web.mp4?v=7" download>動画を保存</a>
         </div>
       </div>
     </section>
@@ -411,11 +411,11 @@
               </button>
               <button type="button" class="jet-tab" data-jet="seat">
                 2. 座風呂・座ジェット
-                <small>背中斜め＋足裏ノズル</small>
+                <small>背もたれ背中ノズル＋足裏ノズル</small>
               </button>
               <button type="button" class="jet-tab" data-jet="shoulder">
                 3. 肩・胸ほぐしジェット
-                <small>肩甲骨〜胸高さ（床から約120〜132cm）</small>
+                <small>立ったとき肩甲骨高さ（前向きで胸・上腕二頭筋へ）</small>
               </button>
               <button type="button" class="jet-tab" data-jet="estate">
                 4. エステバス（左右挟み）
@@ -468,7 +468,7 @@
         <article class="step-card">
           <span class="step-num">STEP 3</span>
           <h3>向き別ジェット（各60秒）</h3>
-          <p>1カ所60〜90秒（合計3〜5分）を目安に、腰は斜め45度・肩は胸の前側へ。当てすぎで肌や筋肉に負担をかけないのがコツです。</p>
+          <p>1カ所60〜90秒（合計3〜5分）を目安に、腰は斜め45度・肩甲骨高さのジェットは前向きで胸の前側と上腕二頭筋へ。当てすぎで肌や筋肉に負担をかけないのがコツです。</p>
         </article>
         <article class="step-card">
           <span class="step-num">STEP 4</span>
@@ -567,14 +567,14 @@
     const videoCaption = document.getElementById('video-caption');
     const VIDEO_CATALOG = {
       beauty: {
-        src: 'beauty_woman_cm_web.mp4?v=6',
-        poster: 'beauty_woman_cover.jpg?v=6',
+        src: 'beauty_woman_cm_web.mp4?v=7',
+        poster: 'beauty_woman_cover.jpg?v=7',
         portrait: true,
         caption: '美女・温泉CM版（全編フル動画＋専用BGM＋スタジオ音声＋透け3D骨格X線＋点滅ターゲット）',
       },
       handsome: {
-        src: 'handsome_man_cm_web.mp4?v=6',
-        poster: 'handsome_man_cover.jpg?v=6',
+        src: 'handsome_man_cm_web.mp4?v=7',
+        poster: 'handsome_man_cover.jpg?v=7',
         portrait: true,
         caption: 'イケメン・温泉CM版（水圧物理改善・専用BGM＋スタジオ音声＋透け3D骨格X線＋点滅ターゲット）',
       },
@@ -635,59 +635,60 @@
         benchVis: true,
         pillowVis: false,
         nozzles: [
-          { pos: [-0.09, 0.96, -0.52], target: [-0.08, 0.94, 0.10] },
-          { pos: [0.09, 0.96, -0.52], target: [0.08, 0.94, 0.10] },
-          { pos: [-0.09, 0.25, 0.00], target: [-0.09, 0.25, 0.28] },
-          { pos: [0.09, 0.25, 0.00], target: [0.09, 0.25, 0.28] },
+          { pos: [-0.09, 0.96, -0.45], target: [-0.08, 0.94, 0.12] },
+          { pos: [0.09, 0.96, -0.45], target: [0.08, 0.94, 0.12] },
+          { pos: [-0.09, 0.25, -0.01], target: [-0.09, 0.25, 0.28] },
+          { pos: [0.09, 0.25, -0.01], target: [0.09, 0.25, 0.28] },
         ],
         ok: {
           targetLabel: '🎯 当てる場所：背骨の両脇＋ふくらはぎ・足裏',
-          title: '⭕ 浅く座って骨盤を立て＋足裏・ふくらはぎも流す',
-          desc: 'ベンチに少し浅く腰かけて骨盤を立てると、背中ノズルが背骨の両脇とお尻の上にきれいに当たります。同時に足元ノズルでふくらはぎと足裏の張りを抜くと、腰を支える土台が整います。',
-          chips: ['姿勢：浅座り＆骨盤立て', '部位：背骨の両脇＋ふくらはぎ', '時間：2〜3分'],
+          title: '⭕ 背もたれ座風呂は浅めに座り、骨盤を立てて背中脇＋足元へ',
+          desc: '背もたれのある座風呂で少し浅く腰かけて骨盤を立てると、背もたれのノズルが背骨の両脇とお尻の上にきれいに当たります。足元水流でふくらはぎと足裏の張りを抜くと、腰を支える土台が整います。',
+          chips: ['姿勢：浅座り＆骨盤立て', '設備：背もたれ＋冷水枕＋足元噴射', '時間：2〜3分'],
           bodyRot: [-0.14, -0.52, 0],
           bodyPos: [0, 0, 0.11],
           z1Pos: [0.0, 0.94, -0.06], z1Rad: 0.23, z1Col: 0x10B981, z1Str: 0.82,
           z2Pos: [0.0, 0.25, 0.02], z2Rad: 0.26, z2Str: 0.84,
-          camPos: [-2.02, 1.24, -0.35], camTgt: [0, 0.65, 0.0],
+          camPos: [-2.35, 1.40, 0.50], camTgt: [0, 0.78, -0.10],
         },
         ng: {
-          targetLabel: '⚠️ 避ける場所：丸まった背骨のカーブ一点',
-          title: '❌ 深く沈み込んで腰を丸めたまま直撃',
-          desc: '奥まで深くもたれて腰を丸めると、丸まった背骨のカーブの頂点に強い水流が一点集中しやすくなります。浅めに腰を浮かせて調整するのが通の入り方です。',
+          targetLabel: '⚠️ 避ける場所：背もたれへ深くもたれて丸まった背骨一点',
+          title: '❌ 背もたれに深く沈み込んで腰を丸めたまま直撃',
+          desc: '背もたれに奥まで深くもたれて腰を丸めると、丸まった背骨のカーブの頂点に強い水流が一点集中しやすくなります。拳1個ぶん前に座って骨盤を立てるのが通の入り方です。',
           chips: ['NG：猫背で深く沈む', '対策：拳1個ぶん前に座る'],
           bodyRot: [0.18, -0.35, 0],
-          bodyPos: [0, 0, -0.04],
+          bodyPos: [0, 0, -0.06],
           z1Pos: [0.0, 1.00, -0.06], z1Rad: 0.20, z1Col: 0xE03E3E, z1Str: 0.88,
           z2Str: 0.0,
-          camPos: [-1.90, 1.25, -1.65], camTgt: [0, 0.80, -0.05],
+          camPos: [-1.95, 1.30, -1.35], camTgt: [0, 0.80, -0.08],
         },
       },
       shoulder: {
         label: '肩・胸ほぐしジェット',
-        waterY: 0.96,
+        waterY: 1.18,
         benchVis: false,
         pillowVis: false,
         nozzles: [
-          { pos: [0, 1.32, -0.54], target: [0, 1.31, 0.14] },
+          { pos: [-0.17, 1.23, -0.54], target: [-0.17, 1.23, 0.14] },
+          { pos: [0.17, 1.23, -0.54], target: [0.17, 1.23, 0.14] },
         ],
         ok: {
-          targetLabel: '🎯 当てる場所：肩甲骨の内側・鎖骨の下（胸の前側）',
-          title: '⭕ 肩甲骨の内側 ＋ 前向きで鎖骨の下（胸の前側）',
-          desc: '肩こりの原因の多くは肩の後ろだけでなく、スマホや仕事で前側が緊張して肩が内巻きになること。ノズルから18cmほど離れて前向きになり、鎖骨の下〜胸の前側をやさしく当てると肩がスッと開きます。',
-          chips: ['向き：斜め後ろ→前向き', '部位：肩甲骨の内側・鎖骨下', 'コツ：強い圧は15〜20cm離す'],
-          bodyRot: [0, 2.72, 0], // facing toward back wall nozzles (~156 deg)
+          targetLabel: '🎯 当てる場所：胸の前側・上腕二頭筋（ジェット向き）',
+          title: '⭕ 肩甲骨高さのジェットは前向きで「胸の前側・上腕二頭筋」へ',
+          desc: '立ったとき肩甲骨あたりにノズルがあるジェットでは、お腹ではなくジェットの方を向いて立ちます。鎖骨は当てにくいため、胸の前側と腕の前側（上腕二頭筋）にやさしく当てると、内巻きになった肩がスッと開きます。',
+          chips: ['条件：立位で肩甲骨高さにノズル', '向き：ジェットの方へ前向き', '部位：胸の前側・上腕二頭筋'],
+          bodyRot: [0, 2.94, 0],
           bodyPos: [0, 0, -0.04],
-          z1Pos: [0.0, 1.30, 0.09], z1Rad: 0.24, z1Col: 0x10B981, z1Str: 0.82,
-          z2Str: 0.0,
-          camPos: [-1.42, 1.44, -1.32], camTgt: [0, 1.28, -0.05],
+          z1Pos: [-0.12, 1.25, 0.08], z1Rad: 0.23, z1Col: 0x10B981, z1Str: 0.86,
+          z2Pos: [0.15, 1.21, 0.06], z2Rad: 0.23, z2Str: 0.86,
+          camPos: [-1.42, 1.42, -1.56], camTgt: [0, 1.24, -0.05],
         },
         ng: {
           targetLabel: '⚠️ 避ける場所：首の骨の真後ろ（強圧NG）',
           title: '❌ 首の骨の真後ろへ強圧を当てない',
           desc: '首の後ろには大切な神経と血管が集まっています。高い位置のハイパージェットを首の真後ろへ直撃させると、めまいや強い防衛緊張につながるので避けましょう。',
-          chips: ['NG：首の真後ろへ強打', '危険：神経・血管への負担', '対策：胸側か肩甲骨内側へ'],
-          bodyRot: [0, 0.30, 0],
+          chips: ['NG：首の真後ろへ強打', '危険：神経・血管への負担', '対策：前向きで胸・上腕二頭筋へ'],
+          bodyRot: [0, 0.26, 0],
           bodyPos: [0, 0, 0],
           z1Pos: [0.0, 1.46, -0.04], z1Rad: 0.16, z1Col: 0xE03E3E, z1Str: 0.90,
           z2Str: 0.0,
@@ -810,13 +811,41 @@
     floorMesh.position.y = -0.02;
     stageGroup.add(floorMesh);
 
-    const benchMesh = new THREE.Mesh(
-      new THREE.BoxGeometry(0.95, 0.42, 0.44),
-      new THREE.MeshStandardMaterial({ color: 0x33474D, roughness: 0.35 })
+    const seatBathGroup = new THREE.Group();
+    const benchStoneMat = new THREE.MeshStandardMaterial({ color: 0x2D3F46, roughness: 0.36 });
+    const benchSeat = new THREE.Mesh(new THREE.BoxGeometry(0.98, 0.42, 0.46), benchStoneMat);
+    benchSeat.position.set(0, 0.21, -0.24);
+    const backWall = new THREE.Mesh(
+      new THREE.BoxGeometry(0.98, 0.86, 0.14),
+      new THREE.MeshStandardMaterial({ color: 0x2A3B42, roughness: 0.38 })
     );
-    benchMesh.position.set(0, 0.21, -0.22);
-    benchMesh.visible = false;
-    stageGroup.add(benchMesh);
+    backWall.position.set(0, 0.78, -0.50);
+    backWall.rotation.x = -0.18;
+    const hinokiRim = new THREE.Mesh(
+      new THREE.BoxGeometry(1.04, 0.07, 0.20),
+      new THREE.MeshStandardMaterial({ color: 0x6E5238, roughness: 0.55 })
+    );
+    hinokiRim.position.set(0, 1.21, -0.58);
+    const seatPillow = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.036, 0.036, 0.54, 24),
+      new THREE.MeshStandardMaterial({ color: 0x8CD0E4, roughness: 0.22, metalness: 0.78 })
+    );
+    seatPillow.rotation.z = Math.PI * 0.5;
+    seatPillow.position.set(0, 1.15, -0.46);
+    seatBathGroup.add(benchSeat, backWall, hinokiRim, seatPillow);
+    for (const sx of [-0.49, 0.49]) {
+      const sideArm = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.48, 0.52), benchStoneMat);
+      sideArm.position.set(sx, 0.44, -0.26);
+      const sideGrip = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.014, 0.014, 0.46, 12),
+        new THREE.MeshStandardMaterial({ color: 0xD0D7DC, roughness: 0.22, metalness: 0.9 })
+      );
+      sideGrip.rotation.x = Math.PI * 0.5;
+      sideGrip.position.set(sx, 0.71, -0.24);
+      seatBathGroup.add(sideArm, sideGrip);
+    }
+    seatBathGroup.visible = false;
+    stageGroup.add(seatBathGroup);
 
     const pillowMesh = new THREE.Mesh(
       new THREE.CylinderGeometry(0.045, 0.045, 0.58, 24),
@@ -1269,7 +1298,7 @@
       waterVolMesh.scale.y = Math.max(0.1, preset.waterY);
       waterVolMesh.position.y = preset.waterY * 0.5;
       waterRimMesh.position.y = preset.waterY;
-      benchMesh.visible = preset.benchVis;
+      seatBathGroup.visible = preset.benchVis;
       pillowMesh.visible = preset.pillowVis;
       railGroup.visible = (currentJet === 'stand' || currentJet === 'shoulder');
       rebuildJetVisuals(preset);
@@ -1452,7 +1481,7 @@
       { name: '堀田湯', area: '足立区・西新井', cat: 'sento', strong: true, tier: '勢いある噴流', spec: '勢いのある各種マッサージ風呂と160cmの深い水風呂、薬草サウナ・庭園外気浴まで完結。', tip: 'ジェットで巡りを上げてから水風呂・庭園外気浴へ。' },
       { name: 'スパジアムジャポン', area: '東久留米市', cat: 'spa', strong: true, tier: '圧倒的水圧・最新型', spec: 'MIX JET SPA やお腹用6連噴射＋低周波の SIXPACK ELECTRIC SPA などノズル位置の図解も親切。', tip: '部位パネルを確認し、まず下半身や肩甲骨内側から試す。' },
       { name: 'タイムズ スパ・レスタ', area: '豊島区・池袋', cat: 'spa', strong: true, tier: '立湯・寝湯完備', spec: '水深約1mの立湯マッサージバス（手かざしセンサー起動）と寝湯ジェット、女性用露天ジェットを完備。', tip: '立湯は斜め向きで股関節と腰の横へ当てると極楽。' },
-      { name: 'スパ ラクーア', area: '文京区・水道橋', cat: 'spa', strong: true, tier: '強力バブルピット', spec: '内湯「バブルピット」の強力な肩・背中ジェットと天然塩温泉が人気。', tip: '肩は少し距離を取って鎖骨下・肩甲骨内側へ逃がす。' },
+      { name: 'スパ ラクーア', area: '文京区・水道橋', cat: 'spa', strong: true, tier: '強力バブルピット', spec: '内湯「バブルピット」の強力な肩・背中ジェットと天然塩温泉が人気。', tip: '肩甲骨高さのジェットは前向きで距離を取り、胸の前側・上腕二頭筋へ逃がす。' },
       { name: '新宿天然温泉 テルマー湯', area: '新宿区・歌舞伎町', cat: 'spa', strong: false, tier: '立ち・座り・寝湯', spec: '手前に強力な座り・立ちジェット、奥に全身を伸ばせる寝湯ジェットを配置。', tip: 'まず寝湯で浮力脱力→仕上げに立ちジェットで60秒。' },
       { name: '仙川 湯けむりの里', area: '調布市・仙川', cat: 'spa', strong: true, tier: '種類最多級・冷水枕', spec: 'スーパージェット、シェイプアップバス、座マッサージ、寝湯など強弱が揃い、多くの浴槽に冷水枕つき。', tip: '座マッサージで足裏・ふくらはぎから温めると腰が軽い。' },
       { name: '楽天地スパ', area: '墨田区・錦糸町', cat: 'spa', strong: true, tier: '男性専用・強力系', spec: '錦糸町駅前の本格スパ。ハイパージェットとバイブラが揃い、強い水圧でほぐしたい日に最適。', tip: '強圧はお尻の横と太もも外側に短時間集中で。' },
