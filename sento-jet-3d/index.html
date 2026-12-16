@@ -329,23 +329,20 @@
 
       <div class="theater-card">
         <div class="theater-top">
-          <strong style="font-size:14px;">🎬 3D銭湯ガイド＆温泉CM（5タイプ切替）</strong>
+          <strong style="font-size:14px;">🎬 音声ナレーション付き温泉CM解説（2タイプ切替）</strong>
           <div class="seg-group" style="flex-wrap:wrap;">
-            <button type="button" class="pill-btn is-active" data-vid="aruaru">🔥 銭湯あるある3D</button>
-            <button type="button" class="pill-btn" data-vid="beauty">美女・温泉CM</button>
+            <button type="button" class="pill-btn is-active" data-vid="beauty">美女・温泉CM</button>
             <button type="button" class="pill-btn" data-vid="handsome">イケメン・温泉CM</button>
-            <button type="button" class="pill-btn" data-vid="9x16">3D解剖 縦</button>
-            <button type="button" class="pill-btn" data-vid="16x9">3D解剖 横</button>
           </div>
         </div>
         <div class="video-wrap is-portrait" id="video-wrap">
-          <video id="main-video" controls playsinline preload="metadata" poster="aruaru_cover.jpg?v=4">
-            <source id="video-src" src="sento_jet_aruaru_9x16_web.mp4?v=4" type="video/mp4" />
+          <video id="main-video" controls playsinline preload="metadata" poster="beauty_woman_cover.jpg?v=5">
+            <source id="video-src" src="beauty_woman_cm_web.mp4?v=5" type="video/mp4" />
           </video>
         </div>
         <div class="video-note">
-          <span id="video-caption">銭湯あるある3D版（のれん〜エステ8本噴射・サウナ12分計・150cm水風呂・コーヒー牛乳まで完全攻略）</span>
-          <a id="video-dl" class="dl-link" href="sento_jet_aruaru_9x16_web.mp4?v=4" download>動画を保存</a>
+          <span id="video-caption">美女・温泉CM版（全編フル動画＋専用BGM＋スタジオ音声＋透け3D骨格X線）</span>
+          <a id="video-dl" class="dl-link" href="beauty_woman_cm_web.mp4?v=5" download>動画を保存</a>
         </div>
       </div>
     </section>
@@ -526,35 +523,17 @@
     const videoDl = document.getElementById('video-dl');
     const videoCaption = document.getElementById('video-caption');
     const VIDEO_CATALOG = {
-      aruaru: {
-        src: 'sento_jet_aruaru_9x16_web.mp4?v=4',
-        poster: 'aruaru_cover.jpg?v=4',
-        portrait: true,
-        caption: '銭湯あるある3D版（のれん〜エステ8本噴射・サウナ12分計・150cm水風呂・コーヒー牛乳まで完全攻略）',
-      },
       beauty: {
-        src: 'beauty_woman_cm_web.mp4?v=3',
-        poster: 'beauty_woman_cover.jpg?v=3',
+        src: 'beauty_woman_cm_web.mp4?v=5',
+        poster: 'beauty_woman_cover.jpg?v=5',
         portrait: true,
-        caption: '美女・温泉CM版（全編フル動画＋スタジオ音声＋透け3D骨格X線）',
+        caption: '美女・温泉CM版（全編フル動画＋専用BGM＋スタジオ音声＋透け3D骨格X線）',
       },
       handsome: {
-        src: 'handsome_man_cm_web.mp4?v=3',
-        poster: 'handsome_man_cover.jpg?v=3',
+        src: 'handsome_man_cm_web.mp4?v=5',
+        poster: 'handsome_man_cover.jpg?v=5',
         portrait: true,
-        caption: 'イケメン・温泉CM版（深い立ちジェット＋スタジオ音声＋透け3D骨格X線）',
-      },
-      '9x16': {
-        src: 'sento_jet_chiro_9x16_web.mp4?v=2',
-        poster: 'poster_16x9.jpg?v=2',
-        portrait: true,
-        caption: '3D解剖 縦解説版（スタジオ音声＋物理水流シミュレーション）',
-      },
-      '16x9': {
-        src: 'sento_jet_chiro_16x9_web.mp4?v=2',
-        poster: 'poster_16x9.jpg?v=2',
-        portrait: false,
-        caption: '3D解剖 横解説版（スタジオ音声＋物理水流シミュレーション）',
+        caption: 'イケメン・温泉CM版（水圧物理改善・専用BGM＋スタジオ音声＋透け3D骨格X線）',
       },
     };
     document.querySelectorAll('[data-vid]').forEach((b) => {
@@ -582,7 +561,7 @@
         benchVis: false,
         pillowVis: false,
         nozzles: [
-          { pos: [0, 0.93, -0.48], target: [0.09, 0.90, -0.02] },
+          { pos: [0, 0.92, -0.54], target: [0.04, 0.90, 0.12] },
         ],
         ok: {
           title: '⭕ 斜め45度でお尻の横・股関節まわりへ',
@@ -611,10 +590,10 @@
         benchVis: true,
         pillowVis: false,
         nozzles: [
-          { pos: [-0.09, 0.96, -0.46], target: [-0.08, 0.94, -0.08] },
-          { pos: [0.09, 0.96, -0.46], target: [0.08, 0.94, -0.08] },
-          { pos: [-0.09, 0.28, -0.22], target: [-0.09, 0.28, 0.04] },
-          { pos: [0.09, 0.28, -0.22], target: [0.09, 0.28, 0.04] },
+          { pos: [-0.09, 0.96, -0.52], target: [-0.08, 0.94, 0.10] },
+          { pos: [0.09, 0.96, -0.52], target: [0.08, 0.94, 0.10] },
+          { pos: [-0.09, 0.28, -0.34], target: [-0.09, 0.28, 0.16] },
+          { pos: [0.09, 0.28, -0.34], target: [0.09, 0.28, 0.16] },
         ],
         ok: {
           title: '⭕ 浅く座って骨盤を立て＋足裏・ふくらはぎも流す',
@@ -643,7 +622,7 @@
         benchVis: false,
         pillowVis: false,
         nozzles: [
-          { pos: [0, 1.32, -0.48], target: [0, 1.31, 0.04] },
+          { pos: [0, 1.32, -0.54], target: [0, 1.31, 0.14] },
         ],
         ok: {
           title: '⭕ 肩甲骨の内側 ＋ 前向きで鎖骨の下（胸の前側）',
@@ -672,10 +651,10 @@
         benchVis: false,
         pillowVis: false,
         nozzles: [
-          { pos: [-0.46, 0.88, 0.0], target: [-0.14, 0.88, 0.0] },
-          { pos: [0.46, 0.88, 0.0], target: [0.14, 0.88, 0.0] },
-          { pos: [-0.46, 0.65, 0.0], target: [-0.12, 0.65, 0.0] },
-          { pos: [0.46, 0.65, 0.0], target: [0.12, 0.65, 0.0] },
+          { pos: [-0.54, 0.88, 0.0], target: [-0.04, 0.88, 0.0] },
+          { pos: [0.54, 0.88, 0.0], target: [0.04, 0.88, 0.0] },
+          { pos: [-0.54, 0.65, 0.0], target: [-0.04, 0.65, 0.0] },
+          { pos: [0.54, 0.65, 0.0], target: [0.04, 0.65, 0.0] },
         ],
         ok: {
           title: '⭕ 膝をわずかに緩めて立ち、脇腹と太もも外側をほぐす',
@@ -704,10 +683,10 @@
         benchVis: false,
         pillowVis: true,
         nozzles: [
-          { pos: [-0.52, 0.06, 0.0], target: [-0.52, 0.34, 0.0] },
-          { pos: [-0.14, 0.06, 0.0], target: [-0.14, 0.34, 0.0] },
-          { pos: [0.24, 0.06, 0.0], target: [0.24, 0.34, 0.0] },
-          { pos: [0.62, 0.06, 0.0], target: [0.62, 0.34, 0.0] },
+          { pos: [-0.46, 0.04, 0.0], target: [-0.46, 0.52, 0.0] },
+          { pos: [-0.12, 0.04, 0.0], target: [-0.12, 0.52, 0.0] },
+          { pos: [0.22, 0.04, -0.08], target: [0.22, 0.52, -0.08] },
+          { pos: [0.56, 0.04, 0.08], target: [0.56, 0.52, 0.08] },
         ],
         ok: {
           title: '⭕ 浮力に全身を預け、足先から背中へ巡りを押し戻す',
@@ -845,11 +824,79 @@
     }
     stageGroup.add(railGroup);
     const coneMat = new THREE.MeshBasicMaterial({
-      color: 0x8DE8F5, transparent: true, opacity: 0.28, side: THREE.DoubleSide, depthWrite: false,
+      color: 0x8DE8F5, transparent: true, opacity: 0.30, side: THREE.DoubleSide, depthWrite: false,
     });
-    const bubbleMat = new THREE.MeshBasicMaterial({ color: 0xECFCFF, transparent: true, opacity: 0.82 });
-    const bubbleGeom = new THREE.SphereGeometry(0.012, 8, 8);
+    const bubbleMat = new THREE.MeshBasicMaterial({ color: 0xECFCFF, transparent: true, opacity: 0.86, depthWrite: false });
+    const splashRingMat = new THREE.MeshBasicMaterial({
+      color: 0xD8FAFF, transparent: true, opacity: 0.58, side: THREE.DoubleSide, depthWrite: false,
+    });
+    const unitConeGeom = new THREE.CylinderGeometry(0.056, 0.016, 1.0, 20, 1, true);
+    const splashRingGeom = new THREE.RingGeometry(0.020, 0.072, 24);
+    const bubbleGeom = new THREE.SphereGeometry(0.011, 8, 8);
+    const jetRaycaster = new THREE.Raycaster();
     let activeStreamAnimators = [];
+    let jetCollisionSettled = false;
+
+    function buildOrthoBasis(dir) {
+      const ref = Math.abs(dir.y) > 0.92 ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 1, 0);
+      const u = new THREE.Vector3().crossVectors(dir, ref).normalize();
+      const v = new THREE.Vector3().crossVectors(dir, u).normalize();
+      return { u, v };
+    }
+
+    function updateJetCollisions() {
+      bodyGroup.updateMatrixWorld(true);
+      const targets = [muscMesh, skelMesh].filter(Boolean);
+      const coneProbeOffsets = [
+        [0, 0], [0.022, 0], [-0.022, 0], [0, 0.022], [0, -0.022],
+      ];
+      for (const st of activeStreamAnimators) {
+        let hitDist = st.maxDist * 0.55;
+        let hitPoint = st.p0.clone().addScaledVector(st.unit, hitDist);
+        let hitNormal = st.unit.clone().negate();
+        let hasHit = false;
+
+        if (targets.length > 0) {
+          let bestDist = Infinity;
+          let bestHit = null;
+          for (const [ox, oy] of coneProbeOffsets) {
+            const origin = st.p0.clone().addScaledVector(st.jU, ox).addScaledVector(st.jV, oy);
+            jetRaycaster.set(origin, st.unit);
+            jetRaycaster.far = st.maxDist;
+            const hits = jetRaycaster.intersectObjects(targets, false);
+            if (hits.length > 0 && hits[0].distance > 0.04 && hits[0].distance < bestDist) {
+              bestDist = hits[0].distance;
+              bestHit = hits[0];
+            }
+          }
+          if (bestHit) {
+            hasHit = true;
+            hitDist = Math.max(0.06, bestDist - 0.015);
+            hitPoint = st.p0.clone().addScaledVector(st.unit, hitDist);
+            if (bestHit.face) {
+              hitNormal = bestHit.face.normal.clone().transformDirection(bestHit.object.matrixWorld).normalize();
+              if (hitNormal.dot(st.unit) > 0) hitNormal.negate();
+            }
+          }
+        }
+
+        st.hitDist = hitDist;
+        st.hitPoint.copy(hitPoint);
+        st.hitNormal.copy(hitNormal);
+        const basisT = buildOrthoBasis(st.hitNormal);
+        st.tU.copy(basisT.u);
+        st.tV.copy(basisT.v);
+        st.hasHit = hasHit;
+
+        st.cone.scale.set(1, hitDist, 1);
+        st.cone.position.copy(st.p0).addScaledVector(st.unit, hitDist * 0.5);
+        st.splashRing.visible = hasHit;
+        if (hasHit) {
+          st.splashRing.position.copy(hitPoint).addScaledVector(hitNormal, 0.008);
+          st.splashRing.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), hitNormal);
+        }
+      }
+    }
 
     function rebuildJetVisuals(preset) {
       while (jetsGroup.children.length) jetsGroup.remove(jetsGroup.children[0]);
@@ -858,29 +905,51 @@
         const p0 = new THREE.Vector3(...nz.pos);
         const p1 = new THREE.Vector3(...nz.target);
         const dir = p1.clone().sub(p0);
-        const dist = Math.max(0.08, dir.length());
+        const maxDist = Math.max(0.10, dir.length());
         const unit = dir.clone().normalize();
         const quat = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), unit);
+        const basisJ = buildOrthoBasis(unit);
 
         const housing = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.038, 0.03, 20), nozzleMat);
         housing.position.copy(p0);
         housing.quaternion.copy(quat);
         jetsGroup.add(housing);
 
-        const cone = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.020, dist, 20, 1, true), coneMat);
-        cone.position.copy(p0).addScaledVector(unit, dist * 0.5);
+        const cone = new THREE.Mesh(unitConeGeom, coneMat);
         cone.quaternion.copy(quat);
         cone.renderOrder = 18;
         jetsGroup.add(cone);
 
+        const splashRing = new THREE.Mesh(splashRingGeom, splashRingMat);
+        splashRing.renderOrder = 19;
+        splashRing.visible = false;
+        jetsGroup.add(splashRing);
+
         const bubbles = [];
-        for (let i = 0; i < 14; i++) {
+        for (let i = 0; i < 10; i++) {
           const b = new THREE.Mesh(bubbleGeom, bubbleMat);
           jetsGroup.add(b);
-          bubbles.push({ mesh: b, phase: i / 14, ang: i * 2.4 });
+          bubbles.push({ mesh: b, phase: i / 10, ang: i * 2.4 });
         }
-        activeStreamAnimators.push({ p0, unit, dist, bubbles });
+        const splashBubbles = [];
+        for (let i = 0; i < 8; i++) {
+          const sb = new THREE.Mesh(bubbleGeom, bubbleMat);
+          jetsGroup.add(sb);
+          splashBubbles.push({ mesh: sb, phase: i / 8, ang: (i / 8) * Math.PI * 2 });
+        }
+        activeStreamAnimators.push({
+          p0, unit, maxDist, quat,
+          jU: basisJ.u, jV: basisJ.v,
+          tU: basisJ.u.clone(), tV: basisJ.v.clone(),
+          cone, splashRing, bubbles, splashBubbles,
+          hitDist: maxDist * 0.55,
+          hitPoint: p0.clone().addScaledVector(unit, maxDist * 0.55),
+          hitNormal: unit.clone().negate(),
+          hasHit: false,
+        });
       }
+      jetCollisionSettled = false;
+      updateJetCollisions();
     }
 
     // Anatomy Body Root & Shaders
@@ -1043,6 +1112,10 @@
       if (instant) {
         bodyGroup.position.copy(targetBodyPos);
         bodyGroup.quaternion.copy(targetBodyQuat);
+        updateJetCollisions();
+        jetCollisionSettled = true;
+      } else {
+        jetCollisionSettled = false;
       }
 
       sharedUniforms.uZone1Pos.value.set(...st.z1Pos);
@@ -1127,16 +1200,44 @@
 
       bodyGroup.position.lerp(targetBodyPos, k);
       bodyGroup.quaternion.slerp(targetBodyQuat, k);
+      if (!jetCollisionSettled) {
+        updateJetCollisions();
+        if (bodyGroup.position.distanceTo(targetBodyPos) < 0.002 && bodyGroup.quaternion.angleTo(targetBodyQuat) < 0.005) {
+          bodyGroup.position.copy(targetBodyPos);
+          bodyGroup.quaternion.copy(targetBodyQuat);
+          updateJetCollisions();
+          jetCollisionSettled = true;
+        }
+      }
 
       for (const st of activeStreamAnimators) {
+        const effDist = st.hitDist;
         for (const b of st.bubbles) {
-          const u = (t * 1.45 + b.phase) % 1.0;
-          const r = 0.012 + u * 0.068;
-          b.mesh.position.copy(st.p0).addScaledVector(st.unit, u * st.dist);
-          b.mesh.position.x += Math.cos(b.ang + t * 2.0) * r;
-          b.mesh.position.z += Math.sin(b.ang + t * 2.0) * r;
-          const sc = 0.6 + 0.7 * Math.sin(u * Math.PI);
+          const u = (t * 1.65 + b.phase) % 1.0;
+          const uClip = u * 0.96;
+          const r = 0.008 + uClip * 0.036;
+          b.mesh.position.copy(st.p0).addScaledVector(st.unit, uClip * effDist);
+          b.mesh.position.addScaledVector(st.jU, Math.cos(b.ang + t * 2.4) * r);
+          b.mesh.position.addScaledVector(st.jV, Math.sin(b.ang + t * 2.4) * r);
+          const sc = 0.55 + 0.65 * Math.sin(u * Math.PI);
           b.mesh.scale.setScalar(sc);
+        }
+        for (const sb of st.splashBubbles) {
+          sb.mesh.visible = st.hasHit;
+          if (!st.hasHit) continue;
+          const v = (t * 2.1 + sb.phase) % 1.0;
+          const rOut = 0.015 + v * 0.095;
+          const bounce = 0.010 + 0.030 * Math.sin(v * Math.PI);
+          sb.mesh.position.copy(st.hitPoint)
+            .addScaledVector(st.hitNormal, bounce)
+            .addScaledVector(st.tU, Math.cos(sb.ang + t * 1.1) * rOut)
+            .addScaledVector(st.tV, Math.sin(sb.ang + t * 1.1) * rOut);
+          const sc = (1.0 - v * 0.6) * 0.82;
+          sb.mesh.scale.setScalar(Math.max(0.15, sc));
+        }
+        if (st.hasHit) {
+          const pulse = 0.90 + 0.22 * Math.sin(t * 7.5);
+          st.splashRing.scale.setScalar(pulse);
         }
       }
 
