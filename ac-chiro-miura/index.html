@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ACカイロプラクティック 専用試写室｜医療連携×新時代ドキュメンタリー</title>
+<style>
+  :root { --bg:#0b121c; --panel:#131f2e; --border:rgba(104,232,188,0.34); --mint:#7af0c4; --gold:#f3cd6c; --text:#f3f7fb; --muted:#9fb2c4; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:20px 14px 48px; background:radial-gradient(circle at top, #182b40 0%, var(--bg) 62%); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif; line-height:1.6; }
+  .wrap { max-width:960px; margin:0 auto; }
+  .badge { display:inline-block; padding:4px 12px; border-radius:999px; background:rgba(34,116,92,0.34); border:1px solid var(--mint); color:#d8fff0; font-size:12px; font-weight:700; }
+  h1 { font-size:clamp(20px,4.4vw,30px); margin:10px 0 6px; line-height:1.35; }
+  .sub { color:var(--muted); font-size:14px; margin:0 0 18px; }
+  .tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+  .tab { flex:1 1 200px; cursor:pointer; padding:12px 14px; border-radius:12px; background:var(--panel); border:1px solid var(--border); color:var(--text); font-weight:700; font-size:14px; text-align:center; }
+  .tab.active { background:linear-gradient(135deg,#1d4b46,#142e44); border-color:var(--mint); color:#e8fff6; }
+  .card { background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:16px; margin-bottom:18px; box-shadow:0 14px 36px rgba(0,0,0,0.35); }
+  .pbox { display:flex; justify-content:center; background:#000; border-radius:12px; overflow:hidden; }
+  video { width:100%; max-height:76vh; display:block; background:#000; }
+  video.vert { max-width:390px; }
+  .note { font-size:13px; color:var(--muted); margin-top:10px; }
+  .thumb { width:100%; max-width:640px; border-radius:12px; border:1px solid var(--border); display:block; margin-top:10px; }
+  ul { margin:0; padding-left:18px; font-size:14px; color:#dde7f0; }
+  li { margin-bottom:6px; }
+</style>
+</head>
+<body data-build="AC_MIURA_V_1797437089">
+<div class="wrap">
+  <span class="badge">ACカイロプラクティック専用・限定試写室（SNS未投稿）</span>
+  <h1>1991年「三浦レポート」を超えて──医療連携で新時代をつくるACカイロプラクティック</h1>
+  <p class="sub">同じビル1・2階「ロコクリニック中目黒」との医療連携（レントゲン・MRI精密検査依頼可）× WHO国際基準</p>
+
+  <div class="tabs">
+    <button class="tab active" data-k="v16">🎬 横長本編（16:9・YouTube / HP用）</button>
+    <button class="tab" data-k="v9">📱 縦ショート版（9:16・Instagram / TikTok用）</button>
+  </div>
+
+  <div class="card">
+    <div class="pbox" id="pbox"></div>
+    <p class="note" id="pnote"></p>
+  </div>
+
+  <div class="card">
+    <h2 style="margin:0 0 6px;font-size:17px;color:var(--gold);">ACカイロプラクティック専用サムネイル（16:9）</h2>
+    <img class="thumb" src="thumb_ac.jpg?v=1797437089" alt="ACカイロプラクティック専用サムネイル">
+  </div>
+
+  <div class="card">
+    <h2 style="margin:0 0 8px;font-size:17px;color:var(--mint);">AC公式出し向けチェック済みポイント</h2>
+    <ul>
+      <li><strong>完全ACカイロプラクティック専用</strong>：他院名・個人ブランド名は一切排除し、終盤にAC公式ロゴリボンを配置しています。</li>
+      <li><strong>医師法・医療広告ガイドライン完全準拠</strong>：「同じビルの1・2階ロコクリニックと連携し、医師のもとでレントゲン・MRI等の精密検査を依頼・相談できる安心体制」として正確に表現しています。</li>
+      <li><strong>公的記録ベース・批判ゼロ</strong>：特定団体への非難は一切なく、「医療と対立せず手を取り合う新時代の治療院」として信頼感を最大化する構成です。</li>
+    </ul>
+  </div>
+</div>
+<script>
+const ITEMS = {
+  v16: { src:"ac_16x9.mp4?v=1797437089", poster:"thumb_ac.jpg?v=1797437089", vtt:"ac_16x9.vtt?v=1797437089", vert:false, note:"16:9 横長本編（約106秒・公式HP埋め込み・YouTube公開向け）" },
+  v9:  { src:"ac_9x16.mp4?v=1797437089", poster:"", vtt:"", vert:true, note:"9:16 縦ショート版（Instagramリール・TikTok・YouTube Shorts向け）" }
+};
+function render(k) {
+  const it = ITEMS[k];
+  const tr = it.vtt ? `<track kind="subtitles" srclang="ja" label="日本語" src="${it.vtt}">` : "";
+  const po = it.poster ? `poster="${it.poster}"` : "";
+  document.getElementById("pbox").innerHTML = `<video controls playsinline preload="metadata" class="${it.vert ? "vert" : ""}" ${po}><source src="${it.src}" type="video/mp4">${tr}</video>`;
+  document.getElementById("pnote").textContent = it.note;
+  document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b.dataset.k === k));
+}
+document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => render(b.dataset.k)));
+render("v16");
+</script>
+</body>
+</html>
