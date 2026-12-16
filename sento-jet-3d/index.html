@@ -244,11 +244,12 @@
       background: var(--surface); border: 1px solid var(--border); color: var(--ink);
     }
 
-    /* 5-Step Golden Routine */
+    /* 5-Step Golden Routine & Chiropractor Sauna/Autonomic Guide */
+    .chiro-sec { margin-top: 42px; }
     .routine-grid {
-      display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px;
     }
-    @media (max-width: 920px) { .routine-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 720px) { .routine-grid { grid-template-columns: 1fr; } }
     .step-card {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: 16px; padding: 16px; box-shadow: var(--shadow);
@@ -260,6 +261,104 @@
     }
     .step-card h3 { margin: 0 0 6px; font-size: 15px; }
     .step-card p { margin: 0; font-size: 13px; color: var(--ink-soft); }
+
+    .auto-card, .course-panel {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 18px; box-shadow: var(--shadow);
+    }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .auto-panel {
+      padding: 16px; border-radius: 16px;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .auto-head h3 { margin: 0 0 6px; font-size: 17px; color: var(--ink); }
+    .auto-head p { margin: 0 0 14px; font-size: 14px; color: var(--ink-soft); }
+    .meter-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px;
+    }
+    @media (max-width: 720px) { .meter-grid { grid-template-columns: 1fr; } }
+    .meter-row {
+      padding: 11px 13px; border-radius: 12px;
+      background: var(--surface); border: 1px solid var(--border);
+    }
+    .meter-top {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 12.5px; font-weight: 700; margin-bottom: 7px; color: var(--ink);
+    }
+    .meter-track {
+      width: 100%; height: 9px; border-radius: 999px;
+      background: var(--bg-soft); overflow: hidden;
+    }
+    .meter-fill {
+      height: 100%; border-radius: 999px; transition: width 0.32s ease;
+    }
+    .meter-fill.is-symp { background: linear-gradient(90deg, #E28743, #C83737); }
+    .meter-fill.is-para { background: linear-gradient(90deg, #1E9E76, #0F8F6B); }
+    .auto-info-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+    }
+    @media (max-width: 860px) { .auto-info-grid { grid-template-columns: 1fr; } }
+    .spine-box {
+      padding: 13px 14px; border-radius: 14px;
+      background: var(--surface); border: 1px solid var(--border);
+    }
+    .spine-box h4 {
+      margin: 0 0 5px; font-size: 13px; font-weight: 800; color: var(--pine);
+    }
+    html.theme-dark .spine-box h4 { color: var(--gold); }
+    .spine-box p { margin: 0; font-size: 13.5px; color: var(--ink-soft); }
+
+    .limit-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 16px;
+    }
+    @media (max-width: 720px) { .limit-grid { grid-template-columns: 1fr; } }
+    .limit-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-left: 4px solid var(--ng); border-radius: 16px;
+      padding: 16px; box-shadow: var(--shadow);
+    }
+    .limit-card h3 { margin: 0 0 6px; font-size: 15.5px; color: var(--ink); }
+    .limit-card p { margin: 0; font-size: 13.5px; color: var(--ink-soft); }
+
+    .stop-signs {
+      background: var(--ok-bg); border: 1px solid rgba(15, 143, 107, 0.28);
+      border-radius: 18px; padding: 16px 18px;
+    }
+    .stop-signs-head {
+      margin: 0 0 12px; font-size: 15px; font-weight: 800; color: var(--ok);
+    }
+    .stop-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+    }
+    @media (max-width: 720px) { .stop-grid { grid-template-columns: 1fr; } }
+    .stop-item {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 13px; padding: 12px 14px;
+    }
+    .stop-item strong { display: block; font-size: 13.5px; margin-bottom: 4px; color: var(--ink); }
+    .stop-item span { display: block; font-size: 12.5px; color: var(--ink-soft); }
+
+    .course-head {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap; margin-bottom: 14px;
+      padding-bottom: 14px; border-bottom: 1px solid var(--border);
+    }
+    .course-head h3 { margin: 0 0 4px; font-size: 18px; color: var(--ink); }
+    .course-head p { margin: 0 0 10px; font-size: 14px; color: var(--ink-soft); }
+    .course-meta { display: flex; flex-wrap: wrap; gap: 6px; }
+    .course-jump-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      min-height: 44px; padding: 0 16px; border-radius: 999px;
+      border: 1px solid var(--pine); background: var(--pine); color: var(--pine-ink);
+      font-family: var(--sans); font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .course-jump-btn[hidden] { display: none; }
+    .course-ng {
+      margin-top: 14px; padding: 13px 16px; border-radius: 14px;
+      background: var(--ng-bg); border: 1px solid rgba(200, 55, 55, 0.30);
+      font-size: 13.5px; color: var(--ink);
+    }
+    .course-ng strong { color: var(--ng); margin-right: 4px; }
 
     .safety-note {
       margin-top: 14px; padding: 14px 18px; border-radius: 14px;
@@ -303,8 +402,8 @@
   <div class="container">
     <header class="site-head">
       <div>
-        <p class="brand-title">Mrボディハック｜3D 銭湯ジェットバス案内室</p>
-        <p class="brand-sub">WHO基準カイロプラクター視点 × 都内銭湯・スパ実地仕様ガイド</p>
+        <p class="brand-title">Mrボディハック｜3D 銭湯＆サウナ案内室</p>
+        <p class="brand-sub">WHO基準カイロプラクター視点 × 温泉・銭湯・サウナ・自律神経ガイド</p>
       </div>
       <div class="theme-pill" role="group" aria-label="表示切替">
         <button type="button" class="theme-btn is-active" data-theme="light">昼の湯</button>
@@ -314,7 +413,7 @@
 
     <section class="hero-grid">
       <div>
-        <span class="eyebrow">温泉CM映像 × 3D解剖CG × ジェット水流シミュレーション</span>
+        <span class="eyebrow">温泉CM映像 × 3D解剖CG × サウナ＆自律神経ケア</span>
         <h1 class="hero-h1">「痛い所」を外して当てると、<br>腰も肩も、湯上がりまで軽い。</h1>
         <p class="hero-lead">
           都内の銭湯・スパのジェットバスは<strong>「立ち・座り・左右挟み・寝風呂」の4系統</strong>。
@@ -417,44 +516,133 @@
       </div>
     </section>
 
-    <section>
+    <section id="autonomic-guide" class="chiro-sec">
       <div class="sec-head">
-        <h2>カイロプラクターが実践する「銭湯・スパ」黄金ルーティン</h2>
-        <p>筋肉をゆるめ、背骨を通る自律神経のスイッチまで整える安全な入り方の順番です。</p>
+        <h2>背骨と「自律神経スイッチ」の関わり（温め・水風呂・外気浴）</h2>
+        <p>温泉・銭湯・サウナは、背骨から出る自律神経に温度と浮力で働きかけるケアです。ボタンを押して体の中で起きている切り替えを確認してください。</p>
       </div>
-      <div class="routine-grid">
-        <article class="step-card">
-          <span class="step-num">STEP 1</span>
-          <h3>水分補給 ＆ かけ湯</h3>
-          <p>入浴前に水をコップ1杯。かけ湯は心臓から遠い足先・手先からゆっくりかけ、急な血圧変動を防ぎます。</p>
-        </article>
-        <article class="step-card">
-          <span class="step-num">STEP 2</span>
-          <h3>炭酸泉で5分下茹で</h3>
-          <p>いきなり強圧ジェットへ入らず、38〜40℃の炭酸泉や泡風呂で5〜8分。浮力で背骨の重みを抜き筋肉を温めます。</p>
-        </article>
-        <article class="step-card">
-          <span class="step-num">STEP 3</span>
-          <h3>向き別ジェット（各60秒）</h3>
-          <p>1カ所60〜90秒（合計3〜5分）を目安に、腰は斜め45度・肩甲骨高さのジェットは前向きで胸の前側と上腕二頭筋へ。当てすぎで肌や筋肉に負担をかけないのがコツです。</p>
-        </article>
-        <article class="step-card">
-          <span class="step-num">STEP 4</span>
-          <h3>温冷交代浴（2〜3周）</h3>
-          <p>湯船で3〜5分温まった後、水風呂またはぬる水シャワーを30〜60秒。血管の拡張と収縮を繰り返し巡りを高めます。</p>
-        </article>
-        <article class="step-card">
-          <span class="step-num">STEP 5</span>
-          <h3>外気浴・休憩（5〜10分）</h3>
-          <p>最後は水風呂のあとか温浴で終えてイスで静かに休憩。呼吸が深くなり副交感神経が優位になって夜まで脱力が続きます。</p>
-        </article>
-      </div>
-      <div class="safety-note">
-        <strong>安全のための確認：</strong>高血圧・心臓や脳血管の持病がある方、飲酒後、強い疲労がある時の冷水浴・交代浴・強圧ジェットの連続利用はお控えください。初めはぬるめの水シャワーから慣らすのが安心です。
+      <div class="auto-card">
+        <div class="pill-row" role="group" aria-label="自律神経の切り替え段階">
+          <button type="button" class="pill-btn is-active" data-auto="heat">🔥 温浴・サウナ（交感神経オン）</button>
+          <button type="button" class="pill-btn" data-auto="cold">💧 水風呂・交代浴（切替ポンプ）</button>
+          <button type="button" class="pill-btn" data-auto="rest">🌿 外気浴・ぬる湯（副交感神経オン）</button>
+          <button type="button" class="pill-btn" data-auto="over">⚠️ 入りすぎ・我慢（自律神経疲れ）</button>
+        </div>
+        <div class="auto-panel">
+          <div class="auto-head">
+            <h3 id="auto-title">温浴・サウナ中は「活動モード」の交感神経が働く</h3>
+            <p id="auto-desc">熱いお湯やサウナ室に入っている最中はリラックスの真逆で、体は心拍数を上げて汗を出し、体温を守ろうとフル回転しています。</p>
+          </div>
+          <div class="meter-grid">
+            <div class="meter-row">
+              <div class="meter-top">
+                <span>交感神経（活動・緊張）</span>
+                <span id="auto-symp-val">82%</span>
+              </div>
+              <div class="meter-track"><div class="meter-fill is-symp" id="meter-symp" style="width:82%"></div></div>
+            </div>
+            <div class="meter-row">
+              <div class="meter-top">
+                <span>副交感神経（回復・睡眠）</span>
+                <span id="auto-para-val">28%</span>
+              </div>
+              <div class="meter-track"><div class="meter-fill is-para" id="meter-para" style="width:28%"></div></div>
+            </div>
+          </div>
+          <div class="auto-info-grid">
+            <div class="spine-box">
+              <h4>関係する背骨エリア</h4>
+              <p id="auto-spine">胸椎まわり（背中の中ほど＝交感神経の出口）。ここが丸まって硬いと心拍・呼吸のリズムが切り替わりにくくなります。</p>
+            </div>
+            <div class="spine-box">
+              <h4>体の中で起きていること</h4>
+              <p id="auto-body">血管が広がり心拍が上がります。ただし長く我慢するほど胸の筋肉や横隔膜が浅くなり、肩が上がりやすくなります。</p>
+            </div>
+            <div class="spine-box">
+              <h4>カイロプラクターのコツ</h4>
+              <p id="auto-tip">背もたれに寄りかかりすぎず、鼻から吸って口から長く吐ける余裕が残る6〜8分で出ると、次の回復スイッチへスムーズに移れます。</p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section>
+    <section id="not-overdoing" class="chiro-sec">
+      <div class="sec-head">
+        <h2>なぜ「入りすぎない」引き算の入浴が大切なのか</h2>
+        <p>温泉やサウナは「たくさん入るほど元気になる」わけではありません。やりすぎると体を整えるどころか逆効果になる4つの理由があります。</p>
+      </div>
+      <div class="limit-grid">
+        <article class="limit-card">
+          <h3>🌙 交感神経の過覚醒（寝つきが悪くなる）</h3>
+          <p>42℃超の熱いお湯への長湯や4セット以上の我慢サウナは、上がった心拍と深部体温が夜まで下がり切らず、寝つきや眠りの深さが落ちやすくなります。</p>
+        </article>
+        <article class="limit-card">
+          <h3>😮‍💨 翌日の「ととのい疲れ・湯あたり」</h3>
+          <p>強い温冷差を何周も繰り返すと、血管の緊張とゆるみの切り替えと心臓がフル稼働し続け、上がった直後は気持ちよくても翌朝に強いだるさが残りやすくなります。</p>
+        </article>
+        <article class="limit-card">
+          <h3>💧 脱水で筋膜の滑りが低下する</h3>
+          <p>汗をかきすぎて体の水分が減ると、筋肉を包む筋膜のうるおいも落ちます。せっかく温めてゆるめても、水分不足のままでは翌朝またこわばりやすくなります。</p>
+        </article>
+        <article class="limit-card">
+          <h3>⚡ 強圧・極冷による防御の力み</h3>
+          <p>痛い場所へ強いジェットを当て続けたり、息が止まるほど冷たい水風呂で我慢したりすると、脳が体を守ろうとして筋肉を逆に固める反射を起こします。</p>
+        </article>
+      </div>
+      <div class="stop-signs">
+        <p class="stop-signs-head">⭕ カイロプラクターおすすめ「ここで出れば大正解」3つの引き際サイン</p>
+        <div class="stop-grid">
+          <div class="stop-item">
+            <strong>① 呼吸が浅く早くなってきた</strong>
+            <span>鼻から吸って口から長く吐けなくなったら出る合図。我慢比べは交感神経の疲れに直結します。</span>
+          </div>
+          <div class="stop-item">
+            <strong>②「あと1〜2分いけそう」の腹八分目</strong>
+            <span>少し物足りないくらいで外気浴へ移るほうが、副交感神経の回復スイッチがきれいに入ります。</span>
+          </div>
+          <div class="stop-item">
+            <strong>③ ジェット60秒・サウナ最大2〜3セット</strong>
+            <span>1カ所のジェットは60秒、サウナは最大2〜3周まで。入浴前後のコップ1〜2杯の水分補給を必ずセットに。</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="course-variations" class="chiro-sec">
+      <div class="sec-head">
+        <h2>目的・体調別「カイロ流・銭湯＆サウナ 5つの入り方バリエーション」</h2>
+        <p>その日の疲れ方や目的に合わせて、湯温・サウナ時間・ジェットの当て方を切り替えられます。</p>
+      </div>
+      <div class="course-panel">
+        <div class="pill-row" role="group" aria-label="入浴コース切替">
+          <button type="button" class="pill-btn is-active" data-course="work">💻 仕事終わり・肩腰リセット（王道）</button>
+          <button type="button" class="pill-btn" data-course="sleep">🌙 快眠・自律神経オフ</button>
+          <button type="button" class="pill-btn" data-course="sauna">🔥 疲れない「引き算サウナ」</button>
+          <button type="button" class="pill-btn" data-course="legs">🏃 立ち仕事・脚パンパン抜き</button>
+          <button type="button" class="pill-btn" data-course="tired">😮‍💨 限界疲労・寝不足の日（10分回復）</button>
+        </div>
+        <div class="course-head">
+          <div>
+            <h3 id="course-title">仕事終わり・肩腰リセット（王道バランスコース）</h3>
+            <p id="course-persona">デスクワークや運転で腰と胸まわりが固まった日に。浮力→向き別ジェット→短め交代浴で全身を整える基本形です。</p>
+            <div class="course-meta" id="course-chips">
+              <span class="spec-chip">所要目安：35〜45分</span>
+              <span class="spec-chip">湯温：炭酸泉38〜40℃＋交代浴2周</span>
+              <span class="spec-chip">狙い：背骨まわりの力み抜き</span>
+            </div>
+          </div>
+          <button type="button" class="course-jump-btn" id="course-jump-btn" data-jump-jet="stand">このコースの3Dジェットを見る ↑</button>
+        </div>
+        <div class="routine-grid" id="course-steps"></div>
+        <div class="course-ng" id="course-ng"><strong>❌ この日のNG：</strong><span id="course-ng-txt"></span></div>
+      </div>
+      <div class="safety-note">
+        <strong>安全のための確認：</strong>高血圧・心臓や脳血管の持病がある方、飲酒後、強い疲労や発熱感がある時のサウナ・冷水浴・交代浴・強圧ジェットのご利用はお控えください。初めはぬるめのシャワーから慣らすのが安心です。
+      </div>
+    </section>
+
+    <section class="chiro-sec">
       <div class="sec-head">
         <h2>都内の強圧ジェット・名設備 銭湯＆スパ一覧（21施設）</h2>
         <p>水圧の強さやノズル仕様が確認された東京都内の代表スポットを、強さ・施設タイプ別に絞り込めます。</p>
@@ -1363,6 +1551,182 @@
         document.querySelectorAll('[data-filter]').forEach((x) => x.classList.toggle('is-active', x === b));
         renderDir(b.dataset.filter);
       });
+    });
+
+    // -----------------------------------------------------------------------
+    // 6. Autonomic Nervous System Guide & 5 Chiropractor Course Variations
+    // -----------------------------------------------------------------------
+    const AUTONOMIC_MODES = {
+      heat: {
+        title: '温浴・サウナ中は「活動モード」の交感神経が働く',
+        desc: '熱いお湯やサウナ室に入っている最中はリラックスの真逆で、体は心拍数を上げて汗を出し、体温を守ろうとフル回転しています。',
+        symp: 82,
+        para: 28,
+        spine: '胸椎まわり（背中の中ほど＝交感神経の出口）。ここが丸まって硬いと心拍・呼吸のリズムが切り替わりにくくなります。',
+        body: '血管が広がり心拍が上がります。ただし長く我慢するほど胸の筋肉や横隔膜が浅くなり、肩が上がりやすくなります。',
+        tip: '背もたれに寄りかかりすぎず、鼻から吸って口から長く吐ける余裕が残る6〜8分で出ると、次の回復スイッチへスムーズに移れます。',
+      },
+      cold: {
+        title: '水風呂・交代浴は「自律神経を揺り動かすポンプ」',
+        desc: '温めた直後に冷たさを感じると血管がキュッと引き締まり、上がったあとに反動でゆるむ準備を整えてくれます。',
+        symp: 72,
+        para: 42,
+        spine: '首の上と胸椎の境目。冷たい水が首のうしろに急にかかると筋肉がすくむため、まず手足と胸から慣らします。',
+        body: '血管の収縮と拡張の振れ幅が大きくなります。冷たすぎる我慢や長時間は逆効果で、心臓と神経の負担だけが増えてしまいます。',
+        tip: 'かけ湯をしてから30〜60秒だけ。息を止めずにふぅーっと長く吐きながら入ると、肩の力みを防いで交代浴の効果が出ます。',
+      },
+      rest: {
+        title: '外気浴・ぬる湯こそが「副交感神経のゴールデンタイム」',
+        desc: '温めて切り替えたあと、静かに座って休む瞬間にようやく「回復・睡眠」のスイッチが深く入り始めます。',
+        symp: 20,
+        para: 88,
+        spine: '首の付け根（上部頸椎）と骨盤の真ん中（仙骨まわり＝副交感神経の出口）。ここがふっと脱力すると全身の巡りが整います。',
+        body: '心拍と血圧がゆるやかに落ち着き、内臓の働きや筋肉の修復が進みやすい深いお休みモードへ切り替わります。',
+        tip: 'サウナやジェットそのものより「休む時間」を長めに5〜10分とるのがカイロ式。足先を冷やさないよう腰掛けて目を閉じましょう。',
+      },
+      over: {
+        title: '⚠️ 入りすぎ・我慢は「交感神経疲れ」を残してしまう',
+        desc: '熱い湯への長湯・何周ものサウナ・痛気持ちいい強圧ジェットの連打は、回復ではなく「疲労の上塗り」になってしまいます。',
+        symp: 94,
+        para: 14,
+        spine: '胸椎から首まわり全体が緊張し続け、背骨のしなりが固まったまま湯上がりを迎えてしまいます。',
+        body: '深部体温と心拍が下がらず夜の寝つきが悪化。脱水で筋膜の滑りも落ち、翌朝のだるさや張り戻りにつながります。',
+        tip: '「もう少し入れそう」の腹八分目で引き上げるのが一番効きます。強い疲れや寝不足の日は10分の短時間入浴に切り替えましょう。',
+      },
+    };
+
+    function renderAutonomic(key) {
+      const m = AUTONOMIC_MODES[key] || AUTONOMIC_MODES.heat;
+      document.getElementById('auto-title').textContent = m.title;
+      document.getElementById('auto-desc').textContent = m.desc;
+      document.getElementById('auto-symp-val').textContent = `${m.symp}%`;
+      document.getElementById('auto-para-val').textContent = `${m.para}%`;
+      document.getElementById('meter-symp').style.width = `${m.symp}%`;
+      document.getElementById('meter-para').style.width = `${m.para}%`;
+      document.getElementById('auto-spine').textContent = m.spine;
+      document.getElementById('auto-body').textContent = m.body;
+      document.getElementById('auto-tip').textContent = m.tip;
+    }
+    document.querySelectorAll('[data-auto]').forEach((b) => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('[data-auto]').forEach((x) => x.classList.toggle('is-active', x === b));
+        renderAutonomic(b.dataset.auto);
+      });
+    });
+
+    const COURSE_PLANS = {
+      work: {
+        title: '仕事終わり・肩腰リセット（王道バランスコース）',
+        persona: 'デスクワークや運転で腰と胸まわりが固まった日に。浮力→向き別ジェット→短め交代浴で全身を整える基本形です。',
+        chips: ['所要目安：35〜45分', '湯温：炭酸泉38〜40℃＋交代浴2周', '狙い：背骨まわりの力み抜き'],
+        jetPreset: 'shoulder',
+        jumpLabel: '肩・腰の3Dジェットを確認 ↑',
+        steps: [
+          { num: 'STEP 1', title: '水分補給 ＆ かけ湯', body: '入浴前に水をコップ1杯。心臓から遠い足先・手先からゆっくりかけ湯して急な血圧変動を防ぎます。' },
+          { num: 'STEP 2', title: '炭酸泉で5分下茹で', body: 'いきなり強圧やサウナへ入らず38〜40℃の炭酸泉や泡風呂で5分。浮力で背骨の重みを先に抜きます。' },
+          { num: 'STEP 3', title: '向き別ジェット（各60秒）', body: '腰は斜め45度でお尻横へ、肩甲骨高さは前向きで胸の前側・上腕二頭筋へ。合計3〜5分で切り上げます。' },
+          { num: 'STEP 4', title: '短め交代浴（2周）', body: '湯船3分＋水シャワーか水風呂30秒を2周。追い込まずに巡りだけを一気に引き上げます。' },
+          { num: 'STEP 5', title: '外気浴 ＆ 水分補給', body: 'イスに5〜10分座ってゆっくり鼻呼吸。湯上がりにもコップ1〜2杯の水を飲んで完了です。' },
+        ],
+        ng: '疲れている日に熱い湯へ15分以上入り続けたり、痛い腰のど真ん中へ強圧ジェットを連続で当てること。',
+      },
+      sleep: {
+        title: '快眠・自律神経オフ（夜の寝つき重視コース）',
+        persona: '考えごとが止まらない夜や、布団に入ってから深く眠りたい夜に。交感神経を刺激しすぎないぬる湯中心の構成です。',
+        chips: ['所要目安：25〜30分', '湯温：38〜40℃のぬる湯中心', '狙い：副交感神経（睡眠）スイッチ'],
+        jetPreset: 'lounge',
+        jumpLabel: '寝風呂の3D姿勢を見る ↑',
+        steps: [
+          { num: 'STEP 1', title: '就寝90分前に入浴', body: '寝る直前の高温入浴は深部体温が下がりにくくなるため、布団に入る約90分前までに上がるのが理想です。' },
+          { num: 'STEP 2', title: 'ぬる湯・炭酸泉で10分', body: '38〜40℃のぬるめのお湯に肩までゆっくり浸かり、息を長く吐いて首の付け根と骨盤の緊張を抜きます。' },
+          { num: 'STEP 3', title: '寝風呂ジェット（2分）', body: '強い立ちジェットは控え、弱い泡の寝風呂と冷水枕だけで全身を浮かせて背骨を休ませます。' },
+          { num: 'STEP 4', title: 'ぬるめシャワー＋休憩', body: '冷たい水風呂や熱いサウナは使わず、ぬる水シャワーを手足にかけてから5分ほど静かに座って体温を落ち着かせます。' },
+        ],
+        ng: '寝る直前に42℃以上の熱いお湯へ長湯したり、何セットもサウナに入って心拍を高ぶらせたまま帰宅すること。',
+      },
+      sauna: {
+        title: '疲れない「引き算サウナ」（翌朝スッキリコース）',
+        persona: 'サウナ好きだけど「最近かえって翌日が重い…」と感じる方向け。ととのい疲れを防ぐカイロ流の控えめペースです。',
+        chips: ['所要目安：40〜50分', '上限：最大2〜3セットまで', '狙い：深部疲労を残さず巡り回復'],
+        jetPreset: 'stand',
+        jumpLabel: '事前ほぐしの3D姿勢を見る ↑',
+        steps: [
+          { num: 'STEP 1', title: '下茹で＆水分（3〜5分）', body: '乾いたままサウナへ入らず、まずぬる湯で3〜5分体を温めコップ1杯の水分をとってからスタートします。' },
+          { num: 'STEP 2', title: '中段で腹八分（6〜8分）', body: '1セット目から最上段で我慢せず中段へ。鼻呼吸ができ「あと2分いけそう」で余裕を持って室を出ます。' },
+          { num: 'STEP 3', title: '水風呂30〜60秒', body: '汗を流してから胸〜肩まで（寒ければみぞおちまででOK）。息を止めず長く吐きながら短時間で上がります。' },
+          { num: 'STEP 4', title: '外気浴8〜10分（長め）', body: '足を投げ出してイスに座り、目を閉じて呼吸を整えます。サウナ時間より休憩時間を長めにとるのが鍵です。' },
+          { num: 'STEP 5', title: '2周（最大3周）で終了', body: '「少し物足りない」で終了すると翌朝の軽さが変わります。合間と終了後の水分・塩分補給も忘れずに。' },
+        ],
+        ng: '時計と我慢比べをして12分粘ること、キンキンの水風呂へ限界まで入ること、4セット以上の過剰な繰り返し。',
+      },
+      legs: {
+        title: '立ち仕事・運動後の「脚パンパン抜き」交代浴',
+        persona: '1日立ちっぱなしやラン・歩き疲れで、ふくらはぎや太もも外側が張っている日に。心臓に負担をかけない脚集中ケアです。',
+        chips: ['所要目安：25〜35分', '範囲：ひざ下の温冷ポンプ', '狙い：ふくらはぎ・足裏の張り解消'],
+        jetPreset: 'seat',
+        jumpLabel: '背もたれ座風呂の3Dを見る ↑',
+        steps: [
+          { num: 'STEP 1', title: '足先かけ湯 ＆ 3分温め', body: 'まず足首からふくらはぎへ温かいかけ湯をし、湯船に3分ほど入って冷えた脚の巡りを起こします。' },
+          { num: 'STEP 2', title: '座風呂の足元ジェット', body: '背もたれ座風呂に浅く座り、足裏とふくらはぎを各60秒。背骨脇も一緒に軽くゆるめます。' },
+          { num: 'STEP 3', title: '立ちジェットでお尻横', body: '太もも外側の張りが強い場合は立ちジェット斜め45度でお尻の横〜股関節外側に30〜60秒だけ当てます。' },
+          { num: 'STEP 4', title: 'ひざ下だけ冷水シャワー', body: '全身を冷やさずひざ下だけ冷水シャワーを30秒→また湯船へ2分、を2〜3周。体力を奪わず脚が軽くなります。' },
+        ],
+        ng: 'パンパンに張った太ももの外側へ、強い水圧を2〜3分以上ずっと当て続けて揉み返しのようにすること。',
+      },
+      tired: {
+        title: '限界疲労・寝不足の日の「10分回復（入らない勇気）」',
+        persona: '睡眠不足・強いだるさ・長距離移動の直後に。「温めるだけ」でサッと上がることが翌日の回復を最大化します。',
+        chips: ['所要目安：10〜15分', 'サウナ＆強ジェット：休止', '狙い：体力を奪わず布団へ直行'],
+        jetPreset: null,
+        jumpLabel: '',
+        steps: [
+          { num: 'STEP 1', title: '今日は「抜く」と決める', body: '疲れ切っている日はお風呂も大きな体力消耗になります。長湯・サウナ・強圧ジェットはお休みする勇気が一番の回復法です。' },
+          { num: 'STEP 2', title: 'コップ1杯の水＋ぬる湯かけ湯', body: '脱衣所でしっかり水分をとってから、ぬるめのかけ湯で手足と体表の汚れ・冷えだけを落とします。' },
+          { num: 'STEP 3', title: 'ぬる湯に5分だけ浸かる', body: '38〜40℃の穏やかな湯船に5分だけ浸かり、肩まで力を抜いたらすぐ上がります（のぼせる前が正解）。' },
+          { num: 'STEP 4', title: '水分補給してすぐ横になる', body: '湯冷めしないうちに服を着て水を飲み、早めに横になって眠ることが筋肉と自律神経にとって最高のご褒美です。' },
+        ],
+        ng: '「せっかく銭湯に来たから元を取ろう」と眠気やだるさを押してサウナや水風呂・長湯をフルコースで行うこと。',
+      },
+    };
+
+    const courseJumpBtn = document.getElementById('course-jump-btn');
+    function renderCourse(key) {
+      const c = COURSE_PLANS[key] || COURSE_PLANS.work;
+      document.getElementById('course-title').textContent = c.title;
+      document.getElementById('course-persona').textContent = c.persona;
+      document.getElementById('course-chips').innerHTML = c.chips.map((ch) => `<span class="spec-chip">${ch}</span>`).join('');
+      document.getElementById('course-steps').innerHTML = c.steps.map((st) => `
+        <article class="step-card">
+          <span class="step-num">${st.num}</span>
+          <h3>${st.title}</h3>
+          <p>${st.body}</p>
+        </article>
+      `).join('');
+      document.getElementById('course-ng-txt').textContent = c.ng;
+      if (c.jetPreset) {
+        courseJumpBtn.hidden = false;
+        courseJumpBtn.dataset.jumpJet = c.jetPreset;
+        courseJumpBtn.textContent = c.jumpLabel;
+      } else {
+        courseJumpBtn.hidden = true;
+      }
+    }
+    renderCourse('work');
+    document.querySelectorAll('[data-course]').forEach((b) => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('[data-course]').forEach((x) => x.classList.toggle('is-active', x === b));
+        renderCourse(b.dataset.course);
+      });
+    });
+    courseJumpBtn.addEventListener('click', () => {
+      const targetJet = courseJumpBtn.dataset.jumpJet;
+      if (!targetJet || !JET_PRESETS[targetJet]) return;
+      currentJet = targetJet;
+      currentStance = 'ok';
+      document.querySelectorAll('[data-jet]').forEach((x) => x.classList.toggle('is-active', x.dataset.jet === currentJet));
+      document.querySelectorAll('[data-stance]').forEach((x) => x.classList.toggle('is-active', x.dataset.stance === 'ok'));
+      applySimulatorState(false);
+      document.getElementById('simulator')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   </script>
 </body>
