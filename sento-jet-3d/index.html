@@ -236,34 +236,6 @@
       background: var(--ok-bg);
     }
     .advice-box.is-ng { background: var(--ng-bg); }
-    .target-pill {
-      display: inline-flex; align-items: center; gap: 8px;
-      margin-bottom: 8px; padding: 5px 12px; border-radius: 999px;
-      font-size: 12.5px; font-weight: 800; line-height: 1.3;
-      background: rgba(16, 185, 129, 0.14); color: var(--ok);
-      border: 1px solid rgba(16, 185, 129, 0.42);
-    }
-    .advice-box.is-ng .target-pill {
-      background: rgba(224, 62, 62, 0.14); color: var(--ng);
-      border-color: rgba(224, 62, 62, 0.45);
-    }
-    .target-dot {
-      width: 10px; height: 10px; border-radius: 50%; flex: 0 0 10px;
-      background: #10B981; box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65);
-      animation: targetBlinkOk 1.15s ease-in-out infinite;
-    }
-    .advice-box.is-ng .target-dot {
-      background: #E03E3E; box-shadow: 0 0 0 0 rgba(224, 62, 62, 0.72);
-      animation: targetBlinkNg 0.75s ease-in-out infinite;
-    }
-    @keyframes targetBlinkOk {
-      0%, 100% { transform: scale(0.88); opacity: 0.55; box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); }
-      50% { transform: scale(1.22); opacity: 1.0; box-shadow: 0 0 0 8px rgba(16, 185, 129, 0.0); }
-    }
-    @keyframes targetBlinkNg {
-      0%, 100% { transform: scale(0.85); opacity: 0.45; box-shadow: 0 0 0 0 rgba(224, 62, 62, 0.75); }
-      50% { transform: scale(1.26); opacity: 1.0; box-shadow: 0 0 0 8px rgba(224, 62, 62, 0.0); }
-    }
     .advice-box h3 { margin: 0 0 6px; font-size: 16.5px; color: var(--ink); }
     .advice-box p { margin: 0 0 10px; font-size: 14px; color: var(--ink); }
     .spec-chips { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -364,13 +336,13 @@
           </div>
         </div>
         <div class="video-wrap is-portrait" id="video-wrap">
-          <video id="main-video" controls playsinline preload="metadata" poster="beauty_woman_cover.jpg?v=7">
-            <source id="video-src" src="beauty_woman_cm_web.mp4?v=7" type="video/mp4" />
+          <video id="main-video" controls playsinline preload="metadata" poster="beauty_woman_cover.jpg?v=8">
+            <source id="video-src" src="beauty_woman_cm_web.mp4?v=8" type="video/mp4" />
           </video>
         </div>
         <div class="video-note">
-          <span id="video-caption">美女・温泉CM版（全編フル動画＋専用BGM＋スタジオ音声＋透け3D骨格X線＋点滅ターゲット）</span>
-          <a id="video-dl" class="dl-link" href="beauty_woman_cm_web.mp4?v=7" download>動画を保存</a>
+          <span id="video-caption">美女・温泉CM版（全編フル動画＋専用BGM＋スタジオ音声＋透け3D骨格X線）</span>
+          <a id="video-dl" class="dl-link" href="beauty_woman_cm_web.mp4?v=8" download>動画を保存</a>
         </div>
       </div>
     </section>
@@ -437,10 +409,6 @@
           </div>
 
           <div class="advice-box" id="advice-box">
-            <div class="target-pill" id="target-pill">
-              <span class="target-dot"></span>
-              <span id="target-label">🎯 当てる場所：お尻の横・股関節まわり（斜め45度）</span>
-            </div>
             <h3 id="adv-title">斜め45度でお尻の横・股関節まわりへ</h3>
             <p id="adv-desc"></p>
             <div class="spec-chips" id="adv-chips"></div>
@@ -567,16 +535,16 @@
     const videoCaption = document.getElementById('video-caption');
     const VIDEO_CATALOG = {
       beauty: {
-        src: 'beauty_woman_cm_web.mp4?v=7',
-        poster: 'beauty_woman_cover.jpg?v=7',
+        src: 'beauty_woman_cm_web.mp4?v=8',
+        poster: 'beauty_woman_cover.jpg?v=8',
         portrait: true,
-        caption: '美女・温泉CM版（全編フル動画＋専用BGM＋スタジオ音声＋透け3D骨格X線＋点滅ターゲット）',
+        caption: '美女・温泉CM版（全編フル動画＋専用BGM＋スタジオ音声＋透け3D骨格X線）',
       },
       handsome: {
-        src: 'handsome_man_cm_web.mp4?v=7',
-        poster: 'handsome_man_cover.jpg?v=7',
+        src: 'handsome_man_cm_web.mp4?v=8',
+        poster: 'handsome_man_cover.jpg?v=8',
         portrait: true,
-        caption: 'イケメン・温泉CM版（水圧物理改善・専用BGM＋スタジオ音声＋透け3D骨格X線＋点滅ターゲット）',
+        caption: 'イケメン・温泉CM版（水圧物理改善・専用BGM＋スタジオ音声＋透け3D骨格X線）',
       },
     };
     document.querySelectorAll('[data-vid]').forEach((b) => {
@@ -914,9 +882,6 @@
     });
     const unitConeGeom = new THREE.CylinderGeometry(0.056, 0.016, 1.0, 20, 1, true);
     const splashRingGeom = new THREE.RingGeometry(0.020, 0.072, 24);
-    const beaconCoreGeom = new THREE.CircleGeometry(0.024, 24);
-    const beaconRingGeom = new THREE.RingGeometry(0.028, 0.044, 32);
-    const beaconHaloGeom = new THREE.RingGeometry(0.058, 0.068, 32);
     const bubbleGeom = new THREE.SphereGeometry(0.011, 8, 8);
     const jetRaycaster = new THREE.Raycaster();
     let activeStreamAnimators = [];
@@ -936,7 +901,6 @@
       const coneProbeOffsets = [
         [0, 0], [0.022, 0], [-0.022, 0], [0, 0.022], [0, -0.022],
       ];
-      let hitIdx = 0;
       for (const st of activeStreamAnimators) {
         let hitDist = st.maxDist * 0.55;
         let hitPoint = st.p0.clone().addScaledVector(st.unit, hitDist);
@@ -978,31 +942,19 @@
         st.cone.scale.set(1, hitDist, 1);
         st.cone.position.copy(st.p0).addScaledVector(st.unit, hitDist * 0.5);
         st.splashRing.visible = hasHit;
-        st.beaconGroup.visible = hasHit;
         if (hasHit) {
           st.splashRing.position.copy(hitPoint).addScaledVector(hitNormal, 0.008);
           st.splashRing.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), hitNormal);
-          st.beaconGroup.position.copy(hitPoint).addScaledVector(hitNormal, 0.014);
-          st.beaconGroup.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), hitNormal);
-          if (muscMesh && hitIdx < 4) {
-            const localHit = muscMesh.worldToLocal(hitPoint.clone());
-            sharedUniforms.uHitPts.value[hitIdx].copy(localHit);
-            hitIdx++;
-          }
         }
       }
-      sharedUniforms.uHitCount.value = hitIdx;
+      sharedUniforms.uHitCount.value = 0;
     }
 
     function rebuildJetVisuals(preset) {
       while (jetsGroup.children.length) jetsGroup.remove(jetsGroup.children[0]);
       activeStreamAnimators = [];
-      const isNg = currentStance === 'ng';
-      const coreHex = isNg ? 0xFF4238 : 0xA8FFE6;
-      const ringHex = isNg ? 0xFF8C24 : 0x00F5A0;
-      const haloHex = isNg ? 0xFF3B30 : 0x24FFA8;
-      coneMat.color.setHex(isNg ? 0xFF9F96 : 0x8DE8F5);
-      coneMat.opacity = isNg ? 0.28 : 0.23;
+      coneMat.color.setHex(0x8DE8F5);
+      coneMat.opacity = 0.24;
 
       for (const nz of preset.nozzles) {
         const p0 = new THREE.Vector3(...nz.pos);
@@ -1028,24 +980,6 @@
         splashRing.visible = false;
         jetsGroup.add(splashRing);
 
-        const beaconGroup = new THREE.Group();
-        beaconGroup.visible = false;
-        const bCoreMat = new THREE.MeshBasicMaterial({ color: coreHex, transparent: true, opacity: 0.96, side: THREE.DoubleSide, depthWrite: false });
-        const bRingAMat = new THREE.MeshBasicMaterial({ color: ringHex, transparent: true, opacity: 0.85, side: THREE.DoubleSide, depthWrite: false });
-        const bRingBMat = new THREE.MeshBasicMaterial({ color: ringHex, transparent: true, opacity: 0.85, side: THREE.DoubleSide, depthWrite: false });
-        const bHaloMat = new THREE.MeshBasicMaterial({ color: haloHex, transparent: true, opacity: 0.72, side: THREE.DoubleSide, depthWrite: false });
-
-        const beaconCore = new THREE.Mesh(beaconCoreGeom, bCoreMat);
-        beaconCore.renderOrder = 22;
-        const beaconRingA = new THREE.Mesh(beaconRingGeom, bRingAMat);
-        beaconRingA.renderOrder = 23;
-        const beaconRingB = new THREE.Mesh(beaconRingGeom, bRingBMat);
-        beaconRingB.renderOrder = 23;
-        const beaconHalo = new THREE.Mesh(beaconHaloGeom, bHaloMat);
-        beaconHalo.renderOrder = 24;
-        beaconGroup.add(beaconCore, beaconRingA, beaconRingB, beaconHalo);
-        jetsGroup.add(beaconGroup);
-
         const bubbles = [];
         for (let i = 0; i < 10; i++) {
           const b = new THREE.Mesh(bubbleGeom, bubbleMat);
@@ -1062,9 +996,7 @@
           p0, unit, maxDist, quat,
           jU: basisJ.u, jV: basisJ.v,
           tU: basisJ.u.clone(), tV: basisJ.v.clone(),
-          cone, splashRing, beaconGroup,
-          beaconCore, beaconRingA, beaconRingB, beaconHalo,
-          bCoreMat, bRingAMat, bRingBMat, bHaloMat,
+          cone, splashRing,
           bubbles, splashBubbles,
           hitDist: maxDist * 0.55,
           hitPoint: p0.clone().addScaledVector(unit, maxDist * 0.55),
@@ -1107,16 +1039,7 @@
         float fresnel = pow(1.0 - max(dot(N, V), 0.001), 2.3);
         float alpha = clamp(0.03 + fresnel * 0.34, 0.02, 0.55);
         alpha = mix(alpha, clamp(alpha * 2.1 + 0.12, 0.08, 0.80), uFasciaOnly) * smoothstep(0.02, 0.9, edgeFeather);
-        float z1 = (1.0 - smoothstep(0.03, uZone1Rad, distance(vLocalPos, uZone1Pos))) * uZone1Str;
-        float z2 = (1.0 - smoothstep(0.03, uZone2Rad, distance(vLocalPos, uZone2Pos))) * uZone2Str;
-        float zAll = clamp(z1 + z2, 0.0, 1.0);
-        float wave = 0.5 + 0.5 * sin(distance(vLocalPos, uZone1Pos) * 42.0 - uTime * (uIsNg > 0.5 ? -7.5 : 5.5));
-        float pulse = 0.45 + 0.55 * sin(uTime * (uIsNg > 0.5 ? 7.5 : 4.0));
-        vec3 baseCol = vec3(0.93, 0.89, 0.83);
-        vec3 glowCol = uIsNg > 0.5 ? vec3(1.0, 0.32, 0.24) : vec3(0.18, 0.95, 0.68);
-        vec3 col = mix(baseCol, glowCol, clamp(zAll * (0.45 + 0.45 * wave * pulse), 0.0, 0.88));
-        alpha = clamp(alpha + zAll * (0.08 + 0.18 * pulse) * smoothstep(0.02, 0.8, edgeFeather), 0.02, 0.86);
-        gl_FragColor = vec4(col, alpha);
+        gl_FragColor = vec4(vec3(0.93, 0.89, 0.83), alpha);
       }
     `;
 
@@ -1148,26 +1071,7 @@
               sheen: 0.30, sheenColor: new THREE.Color(0xD8B4A6),
             });
             mat.onBeforeCompile = (shader) => {
-              shader.uniforms.uTime = sharedUniforms.uTime;
-              shader.uniforms.uIsNg = sharedUniforms.uIsNg;
-              shader.uniforms.uHitCount = sharedUniforms.uHitCount;
-              shader.uniforms.uHitPts = sharedUniforms.uHitPts;
-              shader.uniforms.uZone1Pos = sharedUniforms.uZone1Pos;
-              shader.uniforms.uZone1Rad = sharedUniforms.uZone1Rad;
-              shader.uniforms.uZone1Col = sharedUniforms.uZone1Col;
-              shader.uniforms.uZone1Str = sharedUniforms.uZone1Str;
-              shader.uniforms.uZone2Pos = sharedUniforms.uZone2Pos;
-              shader.uniforms.uZone2Rad = sharedUniforms.uZone2Rad;
-              shader.uniforms.uZone2Str = sharedUniforms.uZone2Str;
-              shader.vertexShader = shader.vertexShader
-                .replace('#include <common>', '#include <common>\nvarying vec3 vLocalPos;')
-                .replace('#include <begin_vertex>', '#include <begin_vertex>\nvLocalPos = position;');
               shader.fragmentShader = shader.fragmentShader
-                .replace('#include <common>', `#include <common>
-                  uniform float uTime; uniform float uIsNg; uniform float uHitCount; uniform vec3 uHitPts[4];
-                  uniform vec3 uZone1Pos; uniform float uZone1Rad; uniform vec3 uZone1Col; uniform float uZone1Str;
-                  uniform vec3 uZone2Pos; uniform float uZone2Rad; uniform float uZone2Str;
-                  varying vec3 vLocalPos;`)
                 .replace('#include <map_fragment>', `
                   vec3 sData = vec3(0.85, 0.0, 0.50);
                   #ifdef USE_MAP
@@ -1176,56 +1080,7 @@
                   float ao = clamp(sData.r, 0.28, 1.0);
                   float tendon = smoothstep(0.24, 0.78, clamp(sData.g, 0.0, 1.0));
                   vec3 base = mix(vec3(0.41, 0.13, 0.085), vec3(0.75, 0.68, 0.58), tendon);
-                  float m1 = (1.0 - smoothstep(0.03, uZone1Rad, distance(vLocalPos, uZone1Pos))) * uZone1Str;
-                  float m2 = (1.0 - smoothstep(0.03, uZone2Rad, distance(vLocalPos, uZone2Pos))) * uZone2Str;
-                  float mZone = clamp(m1 + m2, 0.0, 1.0);
-                  float minHitDist = 9.0;
-                  for (int i = 0; i < 4; i++) {
-                    if (float(i) < uHitCount - 0.5) {
-                      minHitDist = min(minHitDist, distance(vLocalPos, uHitPts[i]));
-                    }
-                  }
-                  float mHit = 1.0 - smoothstep(0.025, 0.165, minHitDist);
-                  float okPulse = 0.52 + 0.48 * sin(uTime * 4.2);
-                  float ngBlink = pow(0.5 + 0.5 * sin(uTime * 8.0), 1.3);
-                  float okWave = 0.5 + 0.5 * sin(min(minHitDist, distance(vLocalPos, uZone1Pos)) * 48.0 - uTime * 6.5);
-                  float ngWave = 0.5 + 0.5 * sin(min(minHitDist, distance(vLocalPos, uZone1Pos)) * 56.0 + uTime * 9.5);
-                  vec3 okHue = mix(vec3(0.08, 0.92, 0.62), vec3(0.38, 1.0, 0.84), clamp(0.45 * okWave + 0.35 * (1.0 - tendon), 0.0, 1.0));
-                  vec3 ngHue = mix(vec3(1.0, 0.22, 0.16), vec3(1.0, 0.62, 0.12), ngBlink * 0.82);
-                  vec3 fxHue = uIsNg > 0.5 ? ngHue : okHue;
-                  float fxPulse = uIsNg > 0.5 ? (0.45 + 0.55 * ngBlink) : (0.50 + 0.50 * okPulse);
-                  float fxWave = uIsNg > 0.5 ? ngWave : okWave;
-                  float blendAmt = clamp(mZone * (0.48 + 0.32 * fxPulse) + mHit * (0.52 + 0.36 * fxWave), 0.0, 0.88);
-                  base = mix(base, fxHue, blendAmt);
                   diffuseColor.rgb = base * mix(0.35, 1.0, ao);
-                `)
-                .replace('#include <emissivemap_fragment>', `
-                  #include <emissivemap_fragment>
-                  float emZone = clamp(
-                    (1.0 - smoothstep(0.03, uZone1Rad, distance(vLocalPos, uZone1Pos))) * uZone1Str +
-                    (1.0 - smoothstep(0.03, uZone2Rad, distance(vLocalPos, uZone2Pos))) * uZone2Str,
-                    0.0, 1.0
-                  );
-                  float emHitDist = 9.0;
-                  for (int i = 0; i < 4; i++) {
-                    if (float(i) < uHitCount - 0.5) {
-                      emHitDist = min(emHitDist, distance(vLocalPos, uHitPts[i]));
-                    }
-                  }
-                  float emHit = 1.0 - smoothstep(0.025, 0.165, emHitDist);
-                  float emPulse = uIsNg > 0.5
-                    ? pow(0.5 + 0.5 * sin(uTime * 8.0), 1.3)
-                    : (0.52 + 0.48 * sin(uTime * 4.2));
-                  float emWave = uIsNg > 0.5
-                    ? (0.5 + 0.5 * sin(emHitDist * 56.0 + uTime * 9.5))
-                    : (0.5 + 0.5 * sin(emHitDist * 48.0 - uTime * 6.5));
-                  vec3 emCol = uIsNg > 0.5
-                    ? mix(vec3(1.0, 0.22, 0.16), vec3(1.0, 0.62, 0.12), emPulse * 0.78)
-                    : mix(vec3(0.08, 0.92, 0.62), vec3(0.35, 1.0, 0.82), emWave * 0.65);
-                  float emStr = uIsNg > 0.5
-                    ? (emZone * (0.34 + 0.44 * emPulse) + emHit * (0.48 + 0.62 * emPulse))
-                    : (emZone * (0.24 + 0.30 * emPulse) + emHit * (0.42 + 0.50 * emWave * emPulse));
-                  totalEmissiveRadiance += emCol * emStr;
                 `);
             };
             obj.material = mat;
@@ -1343,7 +1198,6 @@
       document.getElementById('sim-badge').textContent = `${preset.label}｜${currentStance === 'ok' ? '⭕ カイロ式' : '❌ やりがちNG'}`;
       const abox = document.getElementById('advice-box');
       abox.classList.toggle('is-ng', currentStance === 'ng');
-      document.getElementById('target-label').textContent = st.targetLabel || '';
       document.getElementById('adv-title').textContent = st.title;
       document.getElementById('adv-desc').textContent = st.desc;
       document.getElementById('adv-chips').innerHTML = st.chips.map((c) => `<span class="spec-chip">${c}</span>`).join('');
@@ -1439,21 +1293,6 @@
         if (st.hasHit) {
           const pulse = 0.90 + 0.22 * Math.sin(t * 7.5);
           st.splashRing.scale.setScalar(pulse);
-          const blink = 0.5 + 0.5 * Math.sin(t * (isNg ? 10.5 : 6.2));
-          st.beaconCore.scale.setScalar(0.82 + 0.55 * blink);
-          st.bCoreMat.opacity = 0.45 + 0.55 * blink;
-          st.beaconHalo.scale.setScalar(0.95 + 0.28 * blink);
-          st.bHaloMat.opacity = 0.32 + 0.52 * blink;
-
-          const speed = isNg ? 1.55 : 1.05;
-          const pa = (t * speed) % 1.0;
-          const pb = (t * speed + 0.5) % 1.0;
-          const sA = 0.72 + pa * 2.05;
-          const sB = 0.72 + pb * 2.05;
-          st.beaconRingA.scale.setScalar(sA);
-          st.bRingAMat.opacity = (1.0 - pa) * (1.0 - pa) * 0.92;
-          st.beaconRingB.scale.setScalar(sB);
-          st.bRingBMat.opacity = (1.0 - pb) * (1.0 - pb) * 0.92;
         }
       }
 
