@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ガチガチさんちの1週間｜第4話・第5話 試写室</title>
+<style>
+  :root { --bg:#12151a; --panel:#1a2029; --border:rgba(245,207,114,0.34); --gold:#f5cf72; --mint:#7af0c4; --text:#f4f7fb; --muted:#a6b4c4; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:20px 14px 48px; background:radial-gradient(circle at top,#222b38 0%,var(--bg) 62%); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif; line-height:1.6; }
+  .wrap { max-width:740px; margin:0 auto; }
+  .badge { display:inline-block; padding:4px 12px; border-radius:999px; background:rgba(36,116,88,0.32); border:1px solid var(--mint); color:#dcfff2; font-size:12px; font-weight:700; }
+  h1 { font-size:clamp(20px,4.5vw,28px); margin:10px 0 6px; line-height:1.35; }
+  .sub { color:var(--muted); font-size:14px; margin:0 0 16px; }
+  .tabs { display:flex; gap:8px; margin-bottom:16px; flex-wrap:wrap; }
+  .tab { flex:1 1 200px; cursor:pointer; padding:12px 14px; border-radius:12px; background:var(--panel); border:1px solid var(--border); color:var(--text); font-weight:700; font-size:14px; text-align:center; }
+  .tab.active { background:linear-gradient(135deg,#2a4a3d,#1e342d); border-color:var(--gold); color:#fff3c8; }
+  .card { background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:16px; margin-bottom:16px; box-shadow:0 14px 36px rgba(0,0,0,0.35); }
+  .pbox { display:flex; justify-content:center; background:#000; border-radius:12px; overflow:hidden; }
+  video { width:100%; max-width:390px; max-height:78vh; display:block; background:#000; }
+  .note { font-size:13px; color:var(--muted); margin-top:10px; }
+  ul { margin:0; padding-left:18px; font-size:14px; color:#dde5ee; }
+  li { margin-bottom:6px; }
+</style>
+</head>
+<body data-build="GG_EP04_05_V_1797482931">
+<div class="wrap">
+  <span class="badge">全編実視聴・逆再生ゼロ・法規チェック合格（公開前確認）</span>
+  <h1>ガチガチさんちの1週間｜第4話・第5話 試写室</h1>
+  <p class="sub">OKをいただき次第、一時停止を解除して週3回ペース（火・木・土）へ即時復帰させます。</p>
+
+  <div class="tabs">
+    <button class="tab active" data-k="ep4">🎄 第4話｜クリスマス買い出し＆料理の足腰パンパン（2分11秒）</button>
+    <button class="tab" data-k="ep5">🧹 第5話｜年末大掃除のぎっくり腰予防（1分45秒）</button>
+  </div>
+
+  <div class="card">
+    <div class="pbox" id="pbox"></div>
+    <p class="note" id="pnote"></p>
+  </div>
+
+  <div class="card">
+    <h2 style="margin:0 0 8px;font-size:16px;color:var(--gold);">OK後の週3回ペース復帰スケジュール案</h2>
+    <ul>
+      <li><strong>第4話（母・みほ／足裏〜すね〜腰）</strong>：明日 <strong>12/18（木）08:31</strong> に全5媒体へ自動公開</li>
+      <li><strong>第5話（父・けんじ／お尻・股関節の10秒予防）</strong>：<strong>12/20（土）08:31</strong> に全5媒体へ自動公開</li>
+      <li><strong>第6話以降</strong>：来週以降も <strong>火・木・土（週3回）</strong> のリズムで5日先ストックを維持します</li>
+    </ul>
+  </div>
+</div>
+<script>
+const ITEMS = {
+  ep4: { src:"gg_ep04.mp4?v=1797482931", note:"第4話（2分11秒）｜足裏・すね外側の緊張→足首ロック→腰のだるさを3D透視＆キッチン10秒ケアで解説" },
+  ep5: { src:"gg_ep05.mp4?v=1797482931", note:"第5話（1分45秒）｜お尻の奥・もも裏の緊張→股関節ストップ→腰集中を3D透視＆浅いお辞儀10秒予防で解説（医療機関相談の注意表記あり）" }
+};
+function render(k) {
+  const it = ITEMS[k];
+  document.getElementById("pbox").innerHTML = `<video controls playsinline preload="metadata"><source src="${it.src}" type="video/mp4"></video>`;
+  document.getElementById("pnote").textContent = it.note;
+  document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b.dataset.k === k));
+}
+document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => render(b.dataset.k)));
+render("ep4");
+</script>
+</body>
+</html>
