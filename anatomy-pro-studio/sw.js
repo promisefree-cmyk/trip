@@ -1,5 +1,5 @@
-const ASSET_VERSION = '20261216v13pro30';
-const CACHE_NAME = 'rooton-pro-studio-v13-30motions';
+const ASSET_VERSION = '20261218v14pro20';
+const CACHE_NAME = 'rooton-pro-studio-v14-pro20';
 
 const SHELL_ASSETS = [
   './',
@@ -8,6 +8,9 @@ const SHELL_ASSETS = [
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
+  `./js/brand-store.js?v=${ASSET_VERSION}`,
+  `./js/posture-studio.js?v=${ASSET_VERSION}`,
+  `./js/karte-counseling.js?v=${ASSET_VERSION}`,
 ];
 
 // Complete 30 motions (18 core + 12 PRO-exclusive; balanced 10 x 3 categories)

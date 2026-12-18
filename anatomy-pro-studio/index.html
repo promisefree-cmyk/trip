@@ -11,7 +11,7 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/png" href="./icons/icon-192.png" />
   <link rel="apple-touch-icon" href="./icons/icon-192.png" />
-  <title>Rooton 3D PRO Studio｜全30動作（基本18＋PRO限定12）・現場説明スタジオ</title>
+  <title>Rooton 3D PRO Studio 2.0｜全30動作・姿勢チェック比較・問診カルテ・自院ブランド対応</title>
   <style>
     :root {
       --bg: #0C1411;
@@ -93,18 +93,18 @@
       color: var(--gold);
     }
 
-    /* Ultra-Compact Top Bar (v5 inherited) */
+    /* Compact Top Bar + 4-Tab Studio Navigation */
     .topbar {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 9px;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 7px;
+      margin-bottom: 10px;
     }
     .brand {
       font-family: var(--serif);
-      font-size: 15px;
-      font-weight: 500;
+      font-size: 16px;
+      font-weight: 600;
       letter-spacing: 0.03em;
       color: var(--ink);
       white-space: nowrap;
@@ -115,7 +115,27 @@
     .brand-row {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
+      min-width: 0;
+    }
+    .brand-logo-img {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      object-fit: contain;
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      padding: 2px;
+    }
+    .brand-logo-img[hidden] {
+      display: none !important;
+    }
+    #brand-title-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
     }
     .tier-chip {
       display: inline-flex;
@@ -124,7 +144,7 @@
       font-size: 9.5px;
       font-weight: 700;
       letter-spacing: 0.04em;
-      padding: 2px 6px;
+      padding: 2px 7px;
       border-radius: 999px;
       border: 1px solid var(--border);
       color: var(--ink-soft);
@@ -139,41 +159,255 @@
     .brand small {
       display: block;
       font-family: var(--sans);
-      font-size: 9.5px;
+      font-size: 10px;
       letter-spacing: 0.02em;
       color: var(--gold);
-      margin-top: 1px;
+      margin-top: 2px;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
     .view-tabs {
-      display: inline-flex;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 2px;
-      gap: 2px;
-      flex-shrink: 0;
+      border-radius: 14px;
+      padding: 3px;
+      gap: 3px;
+      width: 100%;
     }
     .view-tab {
       appearance: none;
-      border: 0;
+      border: 1px solid transparent;
       background: transparent;
       color: var(--ink-soft);
-      font-size: 10.5px;
-      font-weight: 600;
-      padding: 6px 8px;
-      border-radius: 999px;
-      min-height: 32px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 3px;
+      border-radius: 11px;
+      min-height: 44px;
       cursor: pointer;
       white-space: nowrap;
-      transition: background 0.18s ease, color 0.18s ease;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-align: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
     }
     .view-tab.is-active {
       background: var(--forest);
       color: var(--ink);
-      box-shadow: inset 0 0 0 1px rgba(229, 200, 130, 0.28);
+      border-color: rgba(229, 200, 130, 0.36);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+    }
+
+    /* PRO 2.0 Active Client Microbar & Guided Counseling Bar (Tab 1) */
+    .active-client-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: var(--surface);
+      border: 1px solid rgba(229, 200, 130, 0.36);
+      border-radius: 14px;
+      padding: 7px 10px;
+      margin-bottom: 9px;
+    }
+    .active-client-bar[hidden] { display: none !important; }
+    .active-client-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      min-width: 0;
+    }
+    .active-client-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+    .active-client-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .micro-btn {
+      appearance: none;
+      min-height: 36px;
+      padding: 5px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .micro-btn.is-accent {
+      background: var(--forest);
+      border-color: rgba(229, 200, 130, 0.45);
+      color: var(--gold);
+    }
+
+    .guided-bar {
+      background: var(--surface);
+      border: 1.5px solid var(--gold);
+      border-radius: 16px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+    }
+    .guided-bar[hidden] { display: none !important; }
+    .guided-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 5px;
+    }
+    .guided-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--forest);
+      border: 1px solid rgba(229, 200, 130, 0.45);
+      color: var(--gold);
+    }
+    .guided-client {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-soft);
+    }
+    .guided-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+    .guided-reason {
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--ink-soft);
+      margin-bottom: 9px;
+    }
+    .guided-actions {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .guided-btn {
+      appearance: none;
+      min-height: 44px;
+      padding: 6px 5px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .guided-btn.is-primary {
+      background: var(--forest);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    .guided-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* Tab 4 Sub-tabs (Brand Customize vs PRO 2.0 Plan/License) */
+    .buy-subtabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 5px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 4px;
+      margin-bottom: 12px;
+    }
+    .buy-subtab {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-soft);
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+    .buy-subtab.is-active {
+      background: var(--forest);
+      border-color: rgba(229, 200, 130, 0.45);
+      color: var(--ink);
+    }
+    .buy-subpanel { display: none; }
+    .buy-subpanel.is-active { display: block; }
+
+    .value-callout {
+      margin-top: 10px;
+      padding: 11px 12px;
+      border-radius: 13px;
+      background: rgba(229, 200, 130, 0.09);
+      border: 1px solid rgba(229, 200, 130, 0.36);
+      font-size: 12px;
+      line-height: 1.62;
+      color: var(--ink);
+    }
+    .value-callout strong {
+      color: var(--gold);
+    }
+
+    /* Global App Toast */
+    .app-toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(18px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(14px);
+      z-index: 980;
+      max-width: calc(100vw - 24px);
+      background: var(--surface);
+      border: 1.5px solid var(--gold);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 14px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      text-align: center;
+    }
+    .app-toast.is-show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
 
     .panel-view { display: none; }
@@ -508,11 +742,11 @@
       color: var(--gold);
     }
 
-    /* PRO Studio 3-Weapon Action Row (Draw / Compare / QR Sheet) */
+    /* PRO Studio 4-Weapon Action Grid (Draw / Compare / QR Sheet / Karte Record) */
     .pro-tools {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 6px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
       margin-bottom: 10px;
     }
     .pro-tool-btn {
@@ -521,14 +755,14 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 5px;
       min-height: 46px;
-      padding: 7px 6px;
+      padding: 8px 8px;
       border-radius: 14px;
-      border: 1px solid rgba(229, 200, 130, 0.46);
-      background: linear-gradient(180deg, #1B3128 0%, #13211B 100%);
+      border: 1px solid rgba(229, 200, 130, 0.42);
+      background: var(--surface-2);
       color: var(--gold);
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
@@ -539,8 +773,8 @@
     .pro-tool-btn:active { transform: scale(0.985); }
     .pro-tools.is-locked-mode .pro-tool-btn {
       border-style: dashed;
-      border-color: rgba(229, 200, 130, 0.28);
-      background: rgba(18, 29, 25, 0.72);
+      border-color: var(--border);
+      background: var(--surface);
       color: var(--ink-soft);
     }
     .pro-tool-lock {
@@ -1690,8 +1924,29 @@
 
     @media (min-width: 880px) {
       .app {
-        max-width: 1020px;
+        max-width: 1060px;
         padding: calc(12px + env(safe-area-inset-top)) 20px calc(32px + env(safe-area-inset-bottom));
+      }
+      .topbar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        margin-bottom: 12px;
+      }
+      .view-tabs {
+        display: inline-flex;
+        width: auto;
+        border-radius: 999px;
+        padding: 3px;
+        gap: 3px;
+        flex-shrink: 0;
+      }
+      .view-tab {
+        border-radius: 999px;
+        padding: 8px 15px;
+        font-size: 12.5px;
+        min-height: 44px;
       }
       .consult-layout {
         display: grid;
@@ -1719,6 +1974,313 @@
         justify-content: space-between;
       }
     }
+
+    /* =========================================================================
+       4-SALON THEME HARMONY & WARM LINEN (IVORY) MUSEUM LIGHT THEME OVERRIDES
+       Note: 3D video viewport & edge-bars preserve dark gallery bezel (#0C1411)
+       ========================================================================= */
+    html[data-brand-theme="navy"] .stage-status-bar,
+    html[data-brand-theme="noir"] .stage-status-bar {
+      background: var(--surface-2);
+    }
+    html[data-brand-theme="navy"] .biz-banner,
+    html[data-brand-theme="noir"] .biz-banner,
+    html[data-brand-theme="navy"] .biz-card.is-hero,
+    html[data-brand-theme="noir"] .biz-card.is-hero,
+    html[data-brand-theme="navy"] .sc-btn.is-active,
+    html[data-brand-theme="noir"] .sc-btn.is-active {
+      background: var(--surface-2);
+    }
+    html[data-brand-theme="navy"] .pro-clinical summary,
+    html[data-brand-theme="noir"] .pro-clinical summary,
+    html[data-brand-theme="navy"] .pro-field,
+    html[data-brand-theme="noir"] .pro-field,
+    html[data-brand-theme="navy"] .pro-weapon,
+    html[data-brand-theme="noir"] .pro-weapon,
+    html[data-brand-theme="navy"] .status-banner,
+    html[data-brand-theme="noir"] .status-banner {
+      background: var(--surface-2);
+    }
+
+    /* === IVORY (WARM LINEN × BRASS GOLD × DEEP FOREST) LIGHT THEME === */
+    html[data-brand-theme="ivory"] .preview-bar {
+      background: #EFE9DE;
+      border-color: rgba(158, 118, 40, 0.34);
+      color: #4D5750;
+    }
+    html[data-brand-theme="ivory"] .preview-pill.is-active {
+      background: #1B3B2B;
+      color: #FFFFFF;
+      border-color: #9E7628;
+    }
+    html[data-brand-theme="ivory"] .tier-chip.is-pro {
+      background: #1B3B2B;
+      border-color: #9E7628;
+      color: #FFFFFF;
+    }
+    html[data-brand-theme="ivory"] .view-tabs,
+    html[data-brand-theme="ivory"] .buy-subtabs {
+      background: #EFE9DE;
+      border-color: rgba(27, 36, 31, 0.14);
+    }
+    html[data-brand-theme="ivory"] .view-tab,
+    html[data-brand-theme="ivory"] .buy-subtab {
+      color: #4D5750;
+    }
+    html[data-brand-theme="ivory"] .view-tab.is-active,
+    html[data-brand-theme="ivory"] .buy-subtab.is-active {
+      background: #1B3B2B;
+      color: #FFFFFF;
+      border-color: #9E7628;
+      box-shadow: 0 3px 10px rgba(27, 59, 43, 0.18);
+    }
+    html[data-brand-theme="ivory"] .stage-shell {
+      background: #0C1411;
+      border-color: rgba(27, 36, 31, 0.18);
+      box-shadow: 0 12px 30px rgba(27, 36, 31, 0.12);
+    }
+    html[data-brand-theme="ivory"] .stage-status-bar {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F3EDE2 100%);
+      border-bottom-color: rgba(27, 36, 31, 0.14);
+    }
+    html[data-brand-theme="ivory"] .jump-btn {
+      background: #FFFFFF;
+      border-color: rgba(27, 36, 31, 0.18);
+      color: #36403A;
+    }
+    html[data-brand-theme="ivory"] .jump-btn.is-active {
+      background: #1B3B2B;
+      border-color: #9E7628;
+      color: #FFFFFF;
+    }
+    /* Keep dark bezel typography high-contrast inside the 3D stage frame */
+    html[data-brand-theme="ivory"] .stage-row {
+      background: #0C1411;
+    }
+    html[data-brand-theme="ivory"] .stage-row .edge-num,
+    html[data-brand-theme="ivory"] .stage-row .fallback-title {
+      color: #F4EFE6;
+    }
+    html[data-brand-theme="ivory"] .stage-row .edge-lbl.is-red {
+      color: #F39AA0;
+    }
+    html[data-brand-theme="ivory"] .stage-row .edge-lbl.is-blue {
+      color: #A8CCE9;
+    }
+    html[data-brand-theme="ivory"] .stage-row .fallback-desc {
+      color: #B8B2A6;
+    }
+    html[data-brand-theme="ivory"] .stage-row .fallback-badge {
+      color: #E5C882;
+    }
+    html[data-brand-theme="ivory"] .control-card,
+    html[data-brand-theme="ivory"] .insight-card,
+    html[data-brand-theme="ivory"] .biz-card,
+    html[data-brand-theme="ivory"] .active-client-bar,
+    html[data-brand-theme="ivory"] .guided-bar,
+    html[data-brand-theme="ivory"] .modal-box {
+      background: #FFFFFF;
+      border-color: rgba(27, 36, 31, 0.14);
+      box-shadow: 0 8px 24px rgba(27, 36, 31, 0.06);
+    }
+    html[data-brand-theme="ivory"] .ctrl-btn.is-on,
+    html[data-brand-theme="ivory"] .cat-chip.is-active,
+    html[data-brand-theme="ivory"] .cat-chip.is-pro-chip.is-active,
+    html[data-brand-theme="ivory"] .micro-btn.is-accent,
+    html[data-brand-theme="ivory"] .guided-badge,
+    html[data-brand-theme="ivory"] .guided-btn.is-primary {
+      background: #1B3B2B;
+      border-color: #9E7628;
+      color: #FFFFFF;
+    }
+    html[data-brand-theme="ivory"] .cat-chip.is-pro-chip {
+      background: #FAF3E2;
+      border-color: rgba(158, 118, 40, 0.42);
+      color: #7D5B1A;
+    }
+    html[data-brand-theme="ivory"] .pro-tool-btn {
+      background: #FFFFFF;
+      border-color: rgba(158, 118, 40, 0.48);
+      color: #1B3B2B;
+      box-shadow: 0 4px 12px rgba(27, 36, 31, 0.06);
+    }
+    html[data-brand-theme="ivory"] .pro-tools.is-locked-mode .pro-tool-btn {
+      background: #F4EFE5;
+      color: #4D5750;
+      border-color: rgba(27, 36, 31, 0.22);
+    }
+    html[data-brand-theme="ivory"] .sc-btn {
+      background: #FFFFFF;
+      border-color: rgba(27, 36, 31, 0.14);
+    }
+    html[data-brand-theme="ivory"] .sc-btn.is-pro-motion {
+      background: linear-gradient(180deg, #FCF8EE 0%, #FFFFFF 100%);
+      border-color: rgba(158, 118, 40, 0.36);
+    }
+    html[data-brand-theme="ivory"] .sc-btn.is-pro-locked {
+      background: #F4EFE5;
+      border-color: rgba(158, 118, 40, 0.35);
+    }
+    html[data-brand-theme="ivory"] .sc-btn.is-pro-locked .sc-title {
+      color: #4D5750;
+    }
+    html[data-brand-theme="ivory"] .sc-btn.is-active {
+      background: #1B3B2B;
+      border-color: #9E7628;
+      box-shadow: 0 6px 16px rgba(27, 59, 43, 0.20);
+    }
+    html[data-brand-theme="ivory"] .sc-btn.is-active .sc-title {
+      color: #FFFFFF;
+    }
+    html[data-brand-theme="ivory"] .sc-btn.is-active .sc-tags {
+      color: rgba(255, 255, 255, 0.80);
+    }
+    html[data-brand-theme="ivory"] .sc-pro-badge,
+    html[data-brand-theme="ivory"] .stage-pro-chip,
+    html[data-brand-theme="ivory"] .pro-pill-badge,
+    html[data-brand-theme="ivory"] .tier-badge,
+    html[data-brand-theme="ivory"] .qr-picker-count {
+      background: #9E7628;
+      color: #FFFFFF;
+      box-shadow: none;
+    }
+    html[data-brand-theme="ivory"] .sc-btn.is-pro-locked .sc-pro-badge {
+      background: rgba(158, 118, 40, 0.14);
+      border-color: rgba(158, 118, 40, 0.45);
+      color: #7D5B1A;
+    }
+    html[data-brand-theme="ivory"] .layer-row {
+      background: #F8F4EC;
+      color: #36403A;
+    }
+    html[data-brand-theme="ivory"] .lb-red {
+      background: rgba(184, 51, 59, 0.12);
+      color: #9D2D34;
+      border-color: rgba(184, 51, 59, 0.34);
+    }
+    html[data-brand-theme="ivory"] .lb-gold {
+      background: rgba(158, 118, 40, 0.14);
+      color: #7D5B1A;
+      border-color: rgba(158, 118, 40, 0.40);
+    }
+    html[data-brand-theme="ivory"] .lb-blue {
+      background: rgba(58, 98, 136, 0.12);
+      color: #2E5172;
+      border-color: rgba(58, 98, 136, 0.34);
+    }
+    html[data-brand-theme="ivory"] .pro-clinical summary {
+      background: #F3EDE2;
+      border-color: rgba(158, 118, 40, 0.40);
+      color: #1B241F;
+    }
+    html[data-brand-theme="ivory"] .pro-field,
+    html[data-brand-theme="ivory"] .pro-lock-box,
+    html[data-brand-theme="ivory"] .pro-weapon,
+    html[data-brand-theme="ivory"] .status-banner,
+    html[data-brand-theme="ivory"] .qr-picker-box {
+      background: #FAF7F1;
+      border-color: rgba(27, 36, 31, 0.14);
+    }
+    html[data-brand-theme="ivory"] .pro-talk-quote {
+      background: #FBF5E6;
+      border-color: rgba(158, 118, 40, 0.45);
+      border-left-color: #9E7628;
+    }
+    html[data-brand-theme="ivory"] .pro-talk-quote .pro-field-val {
+      color: #1B241F;
+    }
+    html[data-brand-theme="ivory"] .biz-banner {
+      background: linear-gradient(135deg, #FBF6EA 0%, #FFFFFF 100%);
+      border-color: rgba(158, 118, 40, 0.42);
+      color: #1B241F;
+    }
+    html[data-brand-theme="ivory"] .biz-card.is-hero {
+      background: linear-gradient(180deg, #FCF8EE 0%, #FFFFFF 100%);
+      border-color: rgba(158, 118, 40, 0.45);
+    }
+    html[data-brand-theme="ivory"] .value-callout {
+      background: #FAF3E2;
+      border-color: rgba(158, 118, 40, 0.42);
+      color: #1B241F;
+    }
+    html[data-brand-theme="ivory"] .tier {
+      background: #FAF7F1;
+      border-color: rgba(27, 36, 31, 0.14);
+    }
+    html[data-brand-theme="ivory"] .tier.is-gold {
+      background: linear-gradient(180deg, #FBF5E6 0%, #FFFFFF 100%);
+      border-color: #9E7628;
+    }
+    html[data-brand-theme="ivory"] .cta-btn {
+      background: #1B3B2B;
+      border-color: #9E7628;
+      color: #FFFFFF;
+    }
+    html[data-brand-theme="ivory"] .cta-btn.is-gold {
+      background: linear-gradient(180deg, #254E3A 0%, #1B3B2B 100%);
+      border-color: #9E7628;
+      color: #FFFFFF;
+    }
+    html[data-brand-theme="ivory"] .cta-btn.is-subtle {
+      background: #EFE9DE;
+      border-color: rgba(27, 36, 31, 0.18);
+      color: #1B241F;
+    }
+    html[data-brand-theme="ivory"] .text-input {
+      background: #FAF7F1;
+      border-color: rgba(27, 36, 31, 0.22);
+      color: #1B241F;
+    }
+    html[data-brand-theme="ivory"] .form-msg.is-ok {
+      color: #1A6947;
+    }
+    html[data-brand-theme="ivory"] .qr-motion-pill {
+      background: #FFFFFF;
+      color: #36403A;
+      border-color: rgba(27, 36, 31, 0.16);
+    }
+    html[data-brand-theme="ivory"] .qr-motion-pill.is-selected {
+      background: #1B3B2B;
+      color: #FFFFFF;
+      border-color: #9E7628;
+    }
+    html[data-brand-theme="ivory"] .qr-preview-wrap {
+      background: #EFE9DE;
+    }
+    html[data-brand-theme="ivory"] .modal-backdrop {
+      background: rgba(27, 36, 31, 0.52);
+    }
+    html[data-brand-theme="ivory"] .draw-toolbar,
+    html[data-brand-theme="ivory"] .draw-footer,
+    html[data-brand-theme="ivory"] .cmp-topbar,
+    html[data-brand-theme="ivory"] .cmp-footer {
+      background: #FFFFFF;
+      border-color: rgba(27, 36, 31, 0.14);
+    }
+    html[data-brand-theme="ivory"] .draw-mode-group {
+      background: #EFE9DE;
+    }
+    html[data-brand-theme="ivory"] .draw-tool-pill.is-active,
+    html[data-brand-theme="ivory"] .draw-btn.is-active,
+    html[data-brand-theme="ivory"] .cmp-jump-btn.is-active {
+      background: #1B3B2B;
+      color: #FFFFFF;
+      border-color: #9E7628;
+    }
+    html[data-brand-theme="ivory"] .draw-btn.is-gold {
+      background: #1B3B2B;
+      color: #FFFFFF;
+      border-color: #9E7628;
+    }
+    html[data-brand-theme="ivory"] .draw-badge {
+      background: #1B3B2B;
+      color: #FFFFFF;
+    }
+    html[data-brand-theme="ivory"] .app-toast {
+      background: #1B3B2B;
+      color: #FFFFFF;
+      border-color: #E5C882;
+    }
   </style>
 </head>
 <body>
@@ -1735,21 +2297,52 @@
     <header class="topbar">
       <div class="brand">
         <div class="brand-row">
-          <span>Rooton 3D</span>
+          <img id="brand-logo-img" class="brand-logo-img" alt="院ロゴ" hidden />
+          <span id="brand-title-text">Rooton 3D</span>
           <span class="tier-chip is-pro" id="tier-chip">PRO</span>
         </div>
-        <small id="brand-sub">全30動作（基本18＋PRO12）</small>
+        <small id="brand-sub">全30動作・姿勢チェック・問診カルテ</small>
       </div>
       <nav class="view-tabs" role="tablist" aria-label="表示切替">
-        <button type="button" class="view-tab is-active" data-view="demo">動作アニメ</button>
-        <button type="button" class="view-tab" data-view="buy">PRO案内・ライセンス</button>
+        <button type="button" class="view-tab is-active" data-view="demo" role="tab" aria-selected="true">3D動作</button>
+        <button type="button" class="view-tab" data-view="posture" role="tab" aria-selected="false">姿勢チェック</button>
+        <button type="button" class="view-tab" data-view="karte" role="tab" aria-selected="false">問診・カルテ</button>
+        <button type="button" class="view-tab" data-view="buy" role="tab" aria-selected="false">自院化・プラン</button>
       </nav>
     </header>
 
     <!-- === TAB 1: WIDE CINEMA STAGE + 2-COL CONSULTATION LAYOUT ON IPAD/PC === -->
     <section class="panel-view is-active" id="view-demo">
+      <!-- Active Client Microbar (shown only when a client is selected) -->
+      <div class="active-client-bar" id="active-client-bar" hidden>
+        <div class="active-client-label">
+          <span class="active-client-dot" aria-hidden="true"></span>
+          <span id="active-client-name">担当中：—</span>
+        </div>
+        <div class="active-client-actions">
+          <button type="button" class="micro-btn is-accent" id="btn-active-client-open">カルテを開く</button>
+          <button type="button" class="micro-btn" id="btn-active-client-clear">解除</button>
+        </div>
+      </div>
+
+      <!-- Guided Counseling Bar (shown during 3-step guided explanation) -->
+      <div class="guided-bar" id="guided-counseling-bar" hidden aria-live="polite">
+        <div class="guided-top">
+          <span class="guided-badge" id="guided-step-badge">説明ガイド 1/3｜① 土台・引き金</span>
+          <span class="guided-client" id="guided-client-label"></span>
+        </div>
+        <div class="guided-title" id="guided-motion-title"></div>
+        <div class="guided-reason" id="guided-motion-reason"></div>
+        <div class="guided-actions">
+          <button type="button" class="guided-btn" id="btn-guided-prev">← 前へ</button>
+          <button type="button" class="guided-btn is-primary" id="btn-guided-next">次へ →</button>
+          <button type="button" class="guided-btn" id="btn-guided-qr">▦ QR説明書</button>
+          <button type="button" class="guided-btn" id="btn-guided-end">終了</button>
+        </div>
+      </div>
+
       <div class="consult-layout">
-        <!-- LEFT STICKY COLUMN (430px on iPad/PC): Stage + Scrubber + 3 PRO Weapons -->
+        <!-- LEFT STICKY COLUMN (430px on iPad/PC): Stage + Scrubber + 4 PRO Weapons -->
         <div class="consult-left">
           <div class="stage-shell">
             <div class="stage-status-bar">
@@ -1787,7 +2380,7 @@
                   webkit-playsinline
                   muted
                   preload="auto"
-                  poster="./videos/desk_poster.webp?v=20261216v13pro30"
+                  poster="./videos/desk_poster.webp?v=20261218v14pro20"
                   aria-label="正常から異常へ付着部が動いて伸縮する多層筋膜アニメーション"
                 ></video>
                 <div class="stage-fallback" id="stage-fallback" aria-live="polite">
@@ -1832,11 +2425,12 @@
             </div>
           </div>
 
-          <!-- PRO 3-Weapon Action Bar (Draw Studio / Split Compare / Multi-Motion QR Manual) -->
+          <!-- PRO 4-Weapon Action Grid (Draw Studio / Split Compare / Multi-Motion QR Manual / Karte Record) -->
           <div class="pro-tools" id="pro-tools" aria-label="PRO現場武器ツールバー">
             <button type="button" class="pro-tool-btn" id="btn-pro-draw"><span class="pro-tool-lock">🔒</span>✎ 手描き説明</button>
-            <button type="button" class="pro-tool-btn" id="btn-pro-compare"><span class="pro-tool-lock">🔒</span>◫ 2画面比較</button>
+            <button type="button" class="pro-tool-btn" id="btn-pro-compare"><span class="pro-tool-lock">🔒</span>⇄ 2画面比較</button>
             <button type="button" class="pro-tool-btn" id="btn-pro-qr"><span class="pro-tool-lock">🔒</span>▦ QR説明書</button>
+            <button type="button" class="pro-tool-btn" id="btn-pro-karte"><span class="pro-tool-lock">🔒</span>📋 カルテ記録</button>
           </div>
         </div>
 
@@ -1844,7 +2438,7 @@
         <div class="consult-right">
           <div class="sec-head-row">
             <span class="sec-kicker" id="sec-kicker">全30動作（基本18＋PRO12）</span>
-            <span class="sec-note" id="unlock-count">PRO指導版｜全30動作＋5大ツール</span>
+            <span class="sec-note" id="unlock-count">PRO指導版｜全30動作＋8大現場システム</span>
           </div>
 
           <div class="cat-chips" role="tablist" aria-label="部位カテゴリ">
@@ -1893,7 +2487,7 @@
           <button type="button" class="biz-banner" id="go-buy">
             <div>
               <strong id="banner-title">PRO指導版 有効中｜ライセンス管理・法人案内</strong>
-              <span id="banner-sub">全30動作（基本18動作＋PRO限定12動作）＋5大現場ツール有効</span>
+              <span id="banner-sub">全30動作（基本18動作＋PRO限定12動作）＋8大現場システム有効</span>
             </div>
             <span class="biz-arrow">→</span>
           </button>
@@ -1908,142 +2502,210 @@
       <p class="disclaimer">※本アプリは姿勢と動作の仕組みを学ぶための視覚ガイド・指導支援ツールです（医学的な判定や医療行為の代わりを目的としたものではありません）。監修：Mrボディハック（WHO基準カイロプラクター）</p>
     </section>
 
-    <!-- === TAB 2: PRO GUIDE & LICENSE (CLEAN 3-TIER STRUCTURE) === -->
+    <!-- === TAB 2: REAL PHOTO POSTURE CHECK & BEFORE/AFTER COMPARISON STUDIO === -->
+    <section class="panel-view" id="view-posture">
+      <div id="posture-studio-root"></div>
+    </section>
+
+    <!-- === TAB 3: 30-SEC COUNSELING AUTO-RECOMMENDATION & CLIENT KARTE === -->
+    <section class="panel-view" id="view-karte">
+      <div id="karte-counseling-root"></div>
+    </section>
+
+    <!-- === TAB 4: BRAND CUSTOMIZATION & PRO 2.0 GUIDE / LICENSE === -->
     <section class="panel-view" id="view-buy">
       <div class="buy-wrap">
-        <article class="biz-card is-hero">
-          <div class="biz-kicker">ROOTON 3D PRO STUDIO · WEBアプリ直販（ホーム画面追加対応）</div>
-          <h2 class="biz-h2">全30動作（基本18動作＋PRO限定12動作）のつながりを、現場の「伝わる武器」へ。<br />説明の説得力とリピート導線を1台で完結</h2>
-          <p class="biz-p">基本18動作の個人視聴は公式HPで無料公開。PRO指導版では、臨床・スポーツ特化のPRO限定12動作を含む全30動作（基本18動作＋PRO限定12動作）と、施術室・スタジオ・指導現場でそのまま使える「5大現場ツール」および商用説明・顧客配布ライセンスを解放します。</p>
-          <div class="status-banner">
-            <div>
-              <strong id="current-plan-label">現在：PRO指導版（全30動作＋5大現場ツール有効）</strong>
-              <span id="current-plan-detail">全30動作（基本18動作＋PRO限定12動作）と、手描き矢印＆PNG保存・2画面比較・最大3動作まとめQR取扱説明書・臨床プロ解説がすべて利用可能です。</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- License Key Activation Form -->
-        <article class="biz-card" id="license-card">
-          <div class="biz-kicker">LICENSE ACTIVATION</div>
-          <h2 class="biz-h2">購入済みPROライセンスキーを入力</h2>
-          <p class="biz-p">決済完了メールに届いたライセンスキー（例：<code>RBH-PRO-XXXXXXXX-XXXXXXXX</code>）を入力すると、この端末でPRO指導版の全動作と5大現場ツールが即座に解放されます。</p>
-          <form class="license-form" id="license-form" novalidate>
-            <input
-              type="text"
-              id="license-input"
-              class="text-input"
-              placeholder="例：RBH-PRO-XXXXXXXX-XXXXXXXX"
-              autocomplete="off"
-              spellcheck="false"
-              aria-label="ライセンスキー入力"
-            />
-            <button type="submit" class="cta-btn is-gold" id="btn-activate">PROライセンスを解放する</button>
-            <div class="form-msg" id="license-msg" aria-live="polite"></div>
-          </form>
-        </article>
-
-        <!-- Clean 3-Tier Pricing Structure (Matches legal.html 100%) -->
-        <article class="biz-card">
-          <div class="biz-kicker">PLANS · 選べる3つの利用区分</div>
-          <h2 class="biz-h2">個人視聴から施術・指導の現場導入まで</h2>
-          <div class="tier-list">
-            <div class="tier">
-              <div class="tier-head">
-                <span class="tier-name">無料HP版（基本18動作・個人視聴用）</span>
-                <span class="tier-price">¥0</span>
-              </div>
-              <p class="tier-desc">公式HPで基本18動作の個人視聴＆30秒セルフケアを登録不要で利用できます（ご本人の学習用・PRO限定動作および店舗での顧客説明・配布は不可）。</p>
-              <button type="button" class="cta-btn is-subtle" id="btn-use-free">動作の視聴画面へ戻る</button>
-            </div>
-
-            <div class="tier is-gold">
-              <span class="tier-badge">施術家・トレーナー・指導者におすすめ</span>
-              <div class="tier-head">
-                <span class="tier-name">PRO指導版（全30動作＋5大現場ツール）</span>
-                <span class="tier-price">先行 ¥29,800<small style="font-size:10px;font-weight:500;"> 税込</small></span>
-              </div>
-              <div class="tier-subprice">※先行モニター枠＝初年度年額パス特別価格（2年目以降は年額 ¥49,800・税込）。年額更新時は更新日の前日までにマイページまたはメールでいつでも更新停止可能（次回課金停止）です。</div>
-              <p class="tier-desc">基本18動作に加えて、PRO限定12動作の臨床・スポーツ動作を含む全30動作（基本18動作＋PRO限定12動作）と、対面説明・比較・お持ち帰り資料・臨床トーク・商用許諾の5大現場ツールをすべて解放します。</p>
-              <ul class="tier-points">
-                <li>全30動作（基本18動作＋PRO限定12動作）の正常⇄異常アニメ＆伸縮ガイド（iPad 2カラム対応）</li>
-                <li>【武器①】大画面・手描き説明（自由線／矢印／丸囲み＋注釈PNG保存）</li>
-                <li>【武器②】正常 0% ⇄ 異常 100% 並べて対比「2画面比較」</li>
-                <li>【武器③】自院名入り「本日の体の取扱説明書」QRシート（1〜3動作マルチ収録）</li>
-                <li>【武器④】全動作対応「臨床プロ解説＆30秒説明トーク」レイヤー</li>
-                <li>【武器⑤】施術・指導現場での商用説明＆顧客配布ライセンス</li>
-              </ul>
-              <div class="cta-stack">
-                <button type="button" class="cta-btn is-gold" data-stripe-plan="proEarly">PRO指導版・先行枠で申し込む（初年度 ¥29,800）</button>
-                <button type="button" class="cta-btn is-subtle" data-stripe-plan="proAnnual">PRO指導版・通常年額パス（¥49,800 / 年）</button>
-              </div>
-            </div>
-
-            <div class="tier">
-              <div class="tier-head">
-                <span class="tier-name">法人・院内ライセンス</span>
-                <span class="tier-price">年額 ¥148,000〜<small style="font-size:10px;font-weight:500;"> 税込</small></span>
-              </div>
-              <p class="tier-desc">複数スタッフ・複数店舗での端末共有、院内研修・教育導入向けの包括ライセンスです。</p>
-              <button type="button" class="cta-btn is-subtle" data-stripe-plan="clinic">法人・院内導入のお問い合わせ</button>
-            </div>
-          </div>
-        </article>
-
-        <!-- 5 PRO Clinical Weapons Overview -->
-        <article class="biz-card">
-          <div class="biz-kicker">PRO EXCLUSIVE MOTIONS + 5 CLINICAL TOOLS</div>
-          <h2 class="biz-h2">PRO指導版で解放されるPRO限定動作＆5つの現場ツール</h2>
-          <div class="pro-weapon-grid">
-            <div class="pro-weapon">
-              <strong>PRO限定12動作（全30動作：基本18動作＋PRO限定12動作）</strong>
-              <p>後ろ手・肋骨の開き・バンザイ反り腰・横向き丸まり寝・重い物持ち上げ・椅子立ち上がり・仰向け腰浮き・ゴルフ回旋・スクワット膝内入り・ラン着地・O脚・ハイヒール重心など、現場で要望の多い臨床・スポーツ特化12動作を完全収録します。</p>
-            </div>
-            <div class="pro-weapon">
-              <strong>武器①：大画面・手描き＆矢印説明＋画像保存</strong>
-              <p>自由線・矢印・丸囲みと4色ペンで画面に直接書き込み、院名・動作名・変化率入りの注釈スナップショットPNGを即保存できます。</p>
-            </div>
-            <div class="pro-weapon">
-              <strong>武器②：正常 0% ⇄ 異常 100% 2画面比較</strong>
-              <p>左に正常基準、右に動く異常モデルを並べて同時提示。0%・50%・100%のワンタップ切替で違いが一目で伝わります。</p>
-            </div>
-            <div class="pro-weapon">
-              <strong>武器③：最大3動作まとめ「本日の体の取扱説明書」QRカード</strong>
-              <p>お客様のお悩みに合わせて1〜3動作を選び、院名・担当者・お客様名・本物のオフラインQRコード入りPNGを即時発行できます。</p>
-            </div>
-            <div class="pro-weapon">
-              <strong>武器④：全動作対応「臨床プロ解説＆30秒説明トーク」</strong>
-              <p>筋膜ライン・主要筋バランス・問診で聞く一言・30秒説明トーク例・ケアの優先順を必要な時だけサッと開けます。</p>
-            </div>
-            <div class="pro-weapon">
-              <strong>武器⑤：商用説明＆顧客配布ライセンス</strong>
-              <p>施術室やパーソナル指導での画面提示、解説スナップショットのLINE共有、自院QR取扱説明書の印刷配布まで安心して使えます。</p>
-            </div>
-          </div>
-          <div class="cta-stack" id="buy-pro-launch" style="margin-top:11px; display:none;">
-            <button type="button" class="cta-btn" id="btn-buy-open-draw">✎ 手描き＆矢印説明を開く</button>
-            <button type="button" class="cta-btn" id="btn-buy-open-compare">◫ 正常⇄異常 2画面比較を開く</button>
-            <button type="button" class="cta-btn is-subtle" id="btn-buy-open-qr">▦ 本日の体の取扱説明書（QR）を発行</button>
-          </div>
-        </article>
-
-        <button type="button" class="biz-banner" id="back-demo">
-          <div>
-            <strong>← 動作アニメーションへ戻る</strong>
-            <span id="back-demo-sub">全30動作（基本18動作＋PRO限定12動作）の正常 ⇄ 異常を1タップで切り替えて確認</span>
-          </div>
-          <span class="biz-arrow">↺</span>
-        </button>
-
-        <div class="footer-links">
-          <a href="./legal.html#tokushoho">特定商取引法に基づく表記</a>
-          <a href="./legal.html#terms">利用規約</a>
-          <a href="./legal.html#privacy">プライバシーポリシー</a>
+        <!-- 2-Pill Sub-Navigation -->
+        <div class="buy-subtabs" role="tablist" aria-label="自院化・プラン切替">
+          <button type="button" class="buy-subtab is-active" data-buy-sub="brand" role="tab" aria-selected="true">自院カスタマイズ</button>
+          <button type="button" class="buy-subtab" data-buy-sub="plan" role="tab" aria-selected="false">PRO 2.0 料金・ライセンス</button>
         </div>
-        <p class="disclaimer">※デジタル商品の性質上、決済完了後の返品・キャンセルはお受けできません。ご購入前に公式HP上の無料HP版（基本18動作）で動作をご確認ください。本アプリは姿勢と動作の仕組みを学ぶ視覚ガイド・指導支援ツールです。</p>
+
+        <!-- SUB-TAB A: BRAND & SALON THEME CUSTOMIZATION -->
+        <div class="buy-subpanel is-active" id="buy-sub-brand">
+          <div id="brand-settings-root"></div>
+        </div>
+
+        <!-- SUB-TAB B: PRO 2.0 GUIDE, 8 SYSTEMS, PRICING & LICENSE -->
+        <div class="buy-subpanel" id="buy-sub-plan">
+          <article class="biz-card is-hero">
+            <div class="biz-kicker">ROOTON 3D PRO STUDIO 2.0 · WEBアプリ直販（ホーム画面追加対応）</div>
+            <h2 class="biz-h2">3,000円の勉強用解剖アプリではない。<br />姿勢分析・自院カルテ・30動作3D筋膜を1台に集約</h2>
+            <p class="biz-p">基本18動作の個人視聴は公式HPで無料公開。PRO Studio 2.0 では、月2〜3万円する姿勢分析ツール＋自院ブランドカルテ＋30動作3D筋膜の現場説明をまるごと1台に統合し、初回の納得感からリピート導線まで一気通貫で支えます。</p>
+            <div class="value-callout">
+              <strong>なぜ多くの施術家・トレーナーに選ばれるのか：</strong><br />
+              高額な姿勢分析専用システム・外部カルテ・解剖アプリを別々に契約する必要はありません。実写ビフォーアフター比較、30秒自動カウンセリング提案、自院ロゴ＆4テーマ完全カスタム、端末内お客様カルテまで、<strong>月額 ¥2,980</strong>（または年額先行 ¥29,800・2ヶ月分お得）で完結します。
+            </div>
+            <div class="status-banner">
+              <div>
+                <strong id="current-plan-label">現在：PRO指導版 2.0（全30動作＋8大現場システム有効）</strong>
+                <span id="current-plan-detail">全30動作・実写姿勢チェック比較・30秒自動カウンセリング・お客様カルテ・自院ロゴ＆4テーマ化・手描き保存・2画面比較・3動作QR説明書がすべて利用可能です。</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- License Key Activation Form -->
+          <article class="biz-card" id="license-card">
+            <div class="biz-kicker">LICENSE ACTIVATION</div>
+            <h2 class="biz-h2">購入済みPROライセンスキーを入力</h2>
+            <p class="biz-p">決済完了メールに届いたライセンスキー（例：<code>RBH-PRO-XXXXXXXX-XXXXXXXX</code>）を入力すると、この端末でPRO指導版 2.0 の全30動作と8大現場システムが即座に解放されます。</p>
+            <form class="license-form" id="license-form" novalidate>
+              <input
+                type="text"
+                id="license-input"
+                class="text-input"
+                placeholder="例：RBH-PRO-XXXXXXXX-XXXXXXXX"
+                autocomplete="off"
+                spellcheck="false"
+                aria-label="ライセンスキー入力"
+              />
+              <button type="submit" class="cta-btn is-gold" id="btn-activate">PROライセンスを解放する</button>
+              <div class="form-msg" id="license-msg" aria-live="polite"></div>
+            </form>
+          </article>
+
+          <!-- Clean 3-Tier Pricing Structure (Matches legal.html 100%) -->
+          <article class="biz-card">
+            <div class="biz-kicker">PLANS · 選べる3つの利用区分</div>
+            <h2 class="biz-h2">個人視聴から施術・指導の現場導入まで</h2>
+            <div class="tier-list">
+              <div class="tier">
+                <div class="tier-head">
+                  <span class="tier-name">無料HP版（基本18動作・個人視聴用）</span>
+                  <span class="tier-price">¥0</span>
+                </div>
+                <p class="tier-desc">公式HPで基本18動作の個人視聴＆30秒セルフケアを登録不要で利用できます（ご本人の学習用・PRO限定動作および姿勢シート書き出し・カルテ保存・自院カスタマイズ・店舗での顧客説明は不可）。</p>
+                <button type="button" class="cta-btn is-subtle" id="btn-use-free">3D動作画面へ戻る</button>
+              </div>
+
+              <div class="tier is-gold">
+                <span class="tier-badge">施術家・トレーナー・指導者におすすめ</span>
+                <div class="tier-head">
+                  <span class="tier-name">PRO指導版 2.0（全30動作＋8大現場システム）</span>
+                  <span class="tier-price">月額 ¥2,980<small style="font-size:10px;font-weight:500;"> 税込</small></span>
+                </div>
+                <div class="tier-subprice">
+                  または <strong>年額先行 ¥29,800（税込・2ヶ月分お得／2年目以降は年額 ¥49,800）</strong>。<br />
+                  ※月額・年額とも更新日前日までにマイページまたはメールでいつでも更新停止可能（次回課金停止）です。
+                </div>
+                <p class="tier-desc">全30動作（基本18＋PRO限定12）に加え、実写姿勢チェック＆比較、30秒自動カウンセリング、お客様カルテ、自院ロゴ＆4テーマ完全カスタマイズ、手描き保存・2画面比較・3動作QR説明書・商用許諾をすべて解放します。</p>
+                <ul class="tier-points">
+                  <li>全30動作（基本18＋PRO限定12）の正常⇄異常3D筋膜アニメ（iPad 2カラム対応）</li>
+                  <li>実写姿勢チェック（横5点・正面6点）＆前後比較＋1080×1620 LINE送付シートPNG</li>
+                  <li>30秒自動カウンセリング提案＆ガイド付き3ステップ連続説明</li>
+                  <li>端末内お客様カルテ履歴（外部送信ゼロ・JSONバックアップ＆復元対応）</li>
+                  <li>自院ロゴ＆4種サロンテーマ完全カスタマイズ（全書き出しPNG連動）</li>
+                  <li>手描き説明（自由線／矢印／丸囲み＋PNG保存）・2画面比較・最大3動作QR説明書・臨床トーク・商用利用許諾</li>
+                </ul>
+                <div class="cta-stack">
+                  <button type="button" class="cta-btn is-gold" data-stripe-plan="proEarly">年額先行枠で申し込む（初年度 ¥29,800・2ヶ月分お得）</button>
+                  <button type="button" class="cta-btn" data-stripe-plan="proMonthly">まずは月額プランで始める（月額 ¥2,980 / 税込）</button>
+                  <button type="button" class="cta-btn is-subtle" data-stripe-plan="proAnnual">PRO指導版・通常年額パス（¥49,800 / 年）</button>
+                </div>
+              </div>
+
+              <div class="tier">
+                <div class="tier-head">
+                  <span class="tier-name">法人・複数店舗ライセンス</span>
+                  <span class="tier-price">年額 ¥148,000〜<small style="font-size:10px;font-weight:500;"> 税込</small></span>
+                </div>
+                <p class="tier-desc">複数スタッフ・複数店舗での端末共有、院内研修・教育導入向けの包括ライセンスです。</p>
+                <button type="button" class="cta-btn is-subtle" data-stripe-plan="clinic">法人・複数店舗導入のお問い合わせ</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 8 PRO Field Systems Overview -->
+          <article class="biz-card">
+            <div class="biz-kicker">8 PRO STUDIO 2.0 FIELD SYSTEMS</div>
+            <h2 class="biz-h2">PRO Studio 2.0 で解放される8大現場システム</h2>
+            <div class="pro-weapon-grid">
+              <div class="pro-weapon">
+                <strong>① 全30動作（基本18＋PRO限定12）3D筋膜アニメ</strong>
+                <p>日常から臨床・スポーツ特化まで全30動作を網羅。付着部の伸縮と張力芯を0〜100%で自在に提示できます。</p>
+              </div>
+              <div class="pro-weapon">
+                <strong>② 実写姿勢チェック＆前後比較＋LINE送付シート</strong>
+                <p>横向き5点・正面6点を2.2倍拡大ルーペで正確調整。2画面並列・カーテン比較・3D連動・1080×1620比較PNGを端末内完結で作成します。</p>
+              </div>
+              <div class="pro-weapon">
+                <strong>③ 30秒自動カウンセリング提案＆連続ガイド説明</strong>
+                <p>気になる部位と日常クセを選ぶだけで、①土台→②連動→③つらさの3動作を自動提案。そのままガイドバーで迷わず説明できます。</p>
+              </div>
+              <div class="pro-weapon">
+                <strong>④ 端末内お客様カルテ履歴（外部送信ゼロ）</strong>
+                <p>お名前・姿勢の角度変化・説明した3D動作・施術メモを端末内に安全保存。前回比較ハイライトとJSONバックアップに対応します。</p>
+              </div>
+              <div class="pro-weapon">
+                <strong>⑤ 自院ロゴ＆4種サロンテーマ完全カスタマイズ</strong>
+                <p>深緑・ネイビー・ウォームリネン（明色）・漆黒の4テーマと自院ロゴを即時切替。画面もLINE送付シートもQR説明書も自院仕様に統一されます。</p>
+              </div>
+              <div class="pro-weapon">
+                <strong>⑥ フルスクリーン手描き説明＆注釈PNG保存</strong>
+                <p>自由線・矢印・丸囲みと4色ペンで3D画面へ直接書き込み、自院ロゴ・動作名・変化率入りの解説スナップショットを即保存できます。</p>
+              </div>
+              <div class="pro-weapon">
+                <strong>⑦ 正常 0% ⇄ 異常 100% リアルタイム2画面比較</strong>
+                <p>左に正常基準、右に動く異常モデルを並べて同時提示。0%・50%・100%の1タップ切替で違いが一目で伝わります。</p>
+              </div>
+              <div class="pro-weapon">
+                <strong>⑧ 最大3動作まとめ自院QR説明書＋臨床プロ解説</strong>
+                <p>1〜3動作をまとめたオフラインQR付き取扱説明書PNGを即時発行。全30動作の筋膜ライン・30秒説明トーク・商用許諾も標準装備です。</p>
+              </div>
+            </div>
+            <div class="cta-stack" id="buy-pro-launch" style="margin-top:11px; display:none;">
+              <button type="button" class="cta-btn" id="btn-buy-open-draw">✎ 手描き＆矢印説明を開く</button>
+              <button type="button" class="cta-btn" id="btn-buy-open-compare">⇄ 正常・異常 2画面比較を開く</button>
+              <button type="button" class="cta-btn is-subtle" id="btn-buy-open-qr">▦ 本日の体の取扱説明書（QR）を発行</button>
+            </div>
+          </article>
+
+          <button type="button" class="biz-banner" id="back-demo">
+            <div>
+              <strong>← 3D動作画面へ戻る</strong>
+              <span id="back-demo-sub">全30動作（基本18動作＋PRO限定12動作）の正常 ⇄ 異常を1タップで切り替えて確認</span>
+            </div>
+            <span class="biz-arrow">↺</span>
+          </button>
+
+          <div class="footer-links">
+            <a href="./legal.html#tokushoho">特定商取引法に基づく表記</a>
+            <a href="./legal.html#terms">利用規約</a>
+            <a href="./legal.html#privacy">プライバシーポリシー</a>
+          </div>
+          <p class="disclaimer">※デジタル商品の性質上、決済完了後の返品・キャンセルはお受けできません。ご購入前に公式HP上の無料HP版（基本18動作）で動作をご確認ください。本アプリは姿勢と動作の仕組みを学ぶ視覚ガイド・指導支援ツールです。</p>
+        </div>
       </div>
     </section>
   </main>
+
+  <!-- === MODAL 4: QUICK KARTE MOTION SAVE (Tab 1 Pro Toolbar) === -->
+  <div class="modal-backdrop" id="modal-quick-karte" role="dialog" aria-modal="true" aria-labelledby="qk-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 class="modal-title" id="qk-title">お客様カルテへ動作を記録</h3>
+        <button type="button" class="modal-close" data-close-modal aria-label="閉じる">✕</button>
+      </div>
+      <p class="biz-p" id="qk-motion-summary" style="margin-bottom:10px;"></p>
+      <form id="qk-form" novalidate>
+        <div class="field-group">
+          <label class="field-label" for="qk-client-name">お客様名（新規の方はそのまま入力）</label>
+          <input type="text" id="qk-client-name" class="text-input" placeholder="例：山田 花子" maxlength="40" required />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="qk-note">ひとことメモ（任意）</label>
+          <input type="text" id="qk-note" class="text-input" placeholder="例：鎖骨下ケアを宿題としてお伝えしました" maxlength="120" />
+        </div>
+        <div class="cta-stack" style="margin-top:10px;">
+          <button type="submit" class="cta-btn is-gold">この動作をカルテに保存する</button>
+          <button type="button" class="cta-btn is-subtle" data-close-modal>キャンセル</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Global Toast Notification -->
+  <div class="app-toast" id="app-toast" role="status" aria-live="polite"></div>
 
   <!-- === MODAL 1: PRO WEAPON & PRO MOTION UPGRADE PROMPT === -->
   <div class="modal-backdrop" id="modal-upgrade" role="dialog" aria-modal="true" aria-labelledby="upg-title">
@@ -2054,11 +2716,11 @@
       </div>
       <p class="biz-p" id="upg-preview" style="margin-bottom:10px;"></p>
       <div class="pro-weapon" style="margin-bottom:12px;">
-        <strong>PRO限定12動作＋5大現場ツールを解放</strong>
-        <p>・全30動作（基本18動作＋PRO限定12動作）の臨床・スポーツ特化アニメ<br />・大画面の手描き／矢印／丸囲み＆注釈スナップショットPNG保存<br />・正常 0% ⇄ 異常 100% リアルタイム2画面比較<br />・最大3動作まとめ自院名入り「本日の体の取扱説明書」QRシート<br />・全動作対応の「臨床プロ解説＆30秒説明トーク」＋商用利用許諾</p>
+        <strong>PRO Studio 2.0：全30動作＋8大現場システムを解放</strong>
+        <p>・全30動作（基本18＋PRO限定12）の3D筋膜アニメ<br />・実写姿勢チェック＆前後比較＋1080×1620 LINE送付シートPNG<br />・30秒自動カウンセリング提案＆端末内お客様カルテ履歴<br />・自院ロゴ＆4種サロンテーマ完全カスタマイズ<br />・手描き保存／2画面比較／最大3動作QR説明書／臨床トーク＆商用許諾</p>
       </div>
       <div class="cta-stack">
-        <button type="button" class="cta-btn is-gold" id="upg-go-buy">PRO指導版の案内を見る（先行 ¥29,800）</button>
+        <button type="button" class="cta-btn is-gold" id="upg-go-buy">PRO 2.0 プランを見る（月額 ¥2,980 / 先行年額 ¥29,800）</button>
         <button type="button" class="cta-btn is-subtle" id="upg-go-key">購入済みPROライセンスキーを入力する</button>
       </div>
     </div>
@@ -2202,7 +2864,7 @@
           <span class="cmp-sub-metric">基準 100%</span>
         </div>
         <div class="cmp-media">
-          <img id="cmp-normal-img" src="./videos/desk_poster.webp?v=20261216v13pro30" alt="正常0%の基準姿勢" />
+          <img id="cmp-normal-img" src="./videos/desk_poster.webp?v=20261218v14pro20" alt="正常0%の基準姿勢" />
         </div>
       </section>
 
@@ -2242,17 +2904,18 @@
     const ENABLE_PREVIEW_SWITCHER = true; // Set false on public launch to hide owner switcher bar
 
     const APP_CONFIG = {
-      assetVersion: '20261216v13pro30',
+      assetVersion: '20261218v14pro20',
       enablePreviewSwitcher: ENABLE_PREVIEW_SWITCHER,
       // Set PHP verify-license.php URL when php-backend is uploaded to your server
       verifyApiUrl: '',
       stripeLinks: {
-        proEarly: '',  // Stripe Payment Link: PRO指導版 先行 ¥29,800
-        proAnnual: '', // Stripe Payment Link: PRO指導版 年額 ¥49,800
-        clinic: '',    // 法人・院内ライセンス案内または決済URL
+        proMonthly: '', // Stripe Payment Link: PRO指導版 月額 ¥2,980
+        proEarly: '',   // Stripe Payment Link: PRO指導版 年額先行 ¥29,800
+        proAnnual: '',  // Stripe Payment Link: PRO指導版 通常年額 ¥49,800
+        clinic: '',     // 法人・複数店舗ライセンス案内または決済URL
       },
       inquiryUrl: 'https://rootonchiro.com/',
-      brandName: 'Rooton 3D PRO Studio',
+      brandName: 'Rooton 3D PRO Studio 2.0',
       supervisor: 'Mrボディハック（WHO基準カイロプラクター）監修',
     };
 
@@ -3543,6 +4206,113 @@
     let hasLoadedVideo = false;
     let holdTimer = null;
     let pendingStripePlan = 'proEarly';
+    let currentViewTab = 'demo';
+    let currentBuySubTab = 'brand';
+    let activeClient = null;
+    let guidedPlan = null;
+    const tierListeners = new Set();
+
+    let brandLogoImgCache = null;
+    let brandLogoSrcCache = '';
+
+    function syncBrandLogoImageCache() {
+      const b = (window.RootonBrand && typeof window.RootonBrand.get === 'function')
+        ? window.RootonBrand.get()
+        : null;
+      const src = (b && b.logoDataUrl) ? b.logoDataUrl : '';
+      if (src === brandLogoSrcCache) return;
+      brandLogoSrcCache = src;
+      if (!src) {
+        brandLogoImgCache = null;
+        return;
+      }
+      const img = new Image();
+      img.onload = () => {
+        if (brandLogoSrcCache === src) {
+          brandLogoImgCache = img;
+          const qrModalEl = document.getElementById('modal-qr');
+          if (qrModalEl && qrModalEl.classList.contains('is-open')) {
+            generateQrCareSheetPng();
+          }
+        }
+      };
+      img.onerror = () => {
+        if (brandLogoSrcCache === src) brandLogoImgCache = null;
+      };
+      img.src = src;
+    }
+
+    function getCanvasBrandTheme() {
+      const brand = (window.RootonBrand && typeof window.RootonBrand.get === 'function')
+        ? window.RootonBrand.get()
+        : {
+          clinicName: 'Rooton カイロプラクティック',
+          appTitle: 'Rooton 3D',
+          practitionerName: 'Mrボディハック（WHO基準カイロプラクター）',
+          bookingUrl: 'https://rootonchiro.com/',
+          bookingLabel: 'ご予約・LINE相談はQRから',
+          defaultMemo: 'お風呂あがりに1日1回、呼吸を止めずにやさしくお試しください。',
+          logoDataUrl: '',
+          theme: 'emerald',
+        };
+      const pal = (window.RootonBrand && typeof window.RootonBrand.getCanvasPalette === 'function')
+        ? window.RootonBrand.getCanvasPalette()
+        : {
+          bg: '#0C1411',
+          surface: '#121D19',
+          surface2: '#182621',
+          ink: '#F4EFE6',
+          inkSoft: '#B8B2A6',
+          inkDim: '#8D887E',
+          gold: '#E5C882',
+          forest: '#1E4433',
+          isLight: false,
+          canvasBgTop: '#10201A',
+          canvasBgMid: '#0C1411',
+          canvasBgBot: '#080E0C',
+          canvasCard: '#121E19',
+          redSoft: '#F59DA1',
+          blueSoft: '#AED0EE',
+          mutedLine: 'rgba(244,239,230,0.14)',
+          goldSoft: 'rgba(229,200,130,0.16)',
+          badgeInk: '#0C1411',
+        };
+      return { brand, pal };
+    }
+
+    function drawBrandLogoBox(ctx, img, x, y, boxSize, pal) {
+      if (!img) return false;
+      const lw = img.naturalWidth || img.width || 0;
+      const lh = img.naturalHeight || img.height || 0;
+      if (!lw || !lh) return false;
+      const pad = 6;
+      const avail = Math.max(1, boxSize - pad * 2);
+      const ratio = Math.min(avail / lw, avail / lh);
+      const dw = lw * ratio;
+      const dh = lh * ratio;
+      ctx.save();
+      ctx.fillStyle = pal.isLight ? 'rgba(255,255,255,0.92)' : 'rgba(255,255,255,0.08)';
+      ctx.strokeStyle = pal.isLight ? 'rgba(158,118,40,0.34)' : 'rgba(229,200,130,0.32)';
+      ctx.lineWidth = 1.5;
+      roundRectPath(ctx, x, y, boxSize, boxSize, 12);
+      ctx.fill();
+      ctx.stroke();
+      ctx.drawImage(img, x + (boxSize - dw) / 2, y + (boxSize - dh) / 2, dw, dh);
+      ctx.restore();
+      return true;
+    }
+
+    let appToastTimer = null;
+    function showAppToast(msg) {
+      const el = document.getElementById('app-toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('is-show');
+      if (appToastTimer) clearTimeout(appToastTimer);
+      appToastTimer = setTimeout(() => {
+        el.classList.remove('is-show');
+      }, 2800);
+    }
 
     const MAX_BLOB_CACHE = 6;
     const blobCache = {};
@@ -3568,7 +4338,7 @@
         if (labelMap[cat]) chip.textContent = labelMap[cat];
       });
       if (brandSubEl) {
-        brandSubEl.textContent = `全${SCENARIO_STATS.total}動作（基本${SCENARIO_STATS.free}＋PRO${SCENARIO_STATS.pro}）`;
+        brandSubEl.textContent = `全${SCENARIO_STATS.total}動作・姿勢チェック・問診カルテ`;
       }
       if (secKickerEl) {
         secKickerEl.textContent = `全${SCENARIO_STATS.total}動作（基本${SCENARIO_STATS.free}＋PRO${SCENARIO_STATS.pro}）`;
@@ -3652,7 +4422,7 @@
         `;
         const goBtn = document.getElementById('btn-clinical-go-buy');
         if (goBtn) {
-          goBtn.addEventListener('click', () => setViewTab('buy'));
+          goBtn.addEventListener('click', () => setViewTab('buy', 'plan'));
         }
       }
     }
@@ -3681,17 +4451,17 @@
       const curDetail = document.getElementById('current-plan-detail');
 
       if (isPro) {
-        unlockCountEl.textContent = `PRO指導版｜全${SCENARIO_STATS.total}動作＋5大ツール`;
-        bannerTitle.textContent = 'PRO指導版 有効中｜ライセンス管理・法人案内';
-        bannerSub.textContent = `全${SCENARIO_STATS.total}動作（基本${SCENARIO_STATS.free}動作＋PRO限定${SCENARIO_STATS.pro}動作）＋5大現場ツール有効`;
-        curLabel.textContent = `現在：PRO指導版（全${SCENARIO_STATS.total}動作＋5大現場ツール有効）`;
-        curDetail.textContent = `全${SCENARIO_STATS.total}動作（基本${SCENARIO_STATS.free}動作＋PRO限定${SCENARIO_STATS.pro}動作）と、手描き矢印＆PNG保存・2画面比較・最大3動作まとめQR取扱説明書・臨床プロ解説がすべて利用可能です。`;
+        unlockCountEl.textContent = `PRO 2.0｜全${SCENARIO_STATS.total}動作＋8大システム`;
+        bannerTitle.textContent = 'PRO Studio 2.0 有効中｜自院カスタマイズ・ライセンス管理';
+        bannerSub.textContent = `全${SCENARIO_STATS.total}動作＋姿勢チェック比較・問診カルテ・自院ロゴ＆4テーマ有効`;
+        curLabel.textContent = `現在：PRO指導版 2.0（全${SCENARIO_STATS.total}動作＋8大現場システム有効）`;
+        curDetail.textContent = `全${SCENARIO_STATS.total}動作・実写姿勢チェック比較・30秒自動カウンセリング・お客様カルテ・自院ロゴ＆4テーマ化・手描き保存・2画面比較・3動作QR説明書がすべて利用可能です。`;
       } else {
         unlockCountEl.textContent = `基本${SCENARIO_STATS.free}動作可（PROロック中）`;
-        bannerTitle.textContent = '施術家・指導者向け PRO指導版（全30動作＋5大現場ツール）を見る';
-        bannerSub.textContent = `全${SCENARIO_STATS.total}動作（基本${SCENARIO_STATS.free}動作＋PRO限定${SCENARIO_STATS.pro}動作）＋手描き保存・2画面比較・QR説明書・臨床トーク・商用許諾`;
-        curLabel.textContent = `現在：無料体験モード（基本${SCENARIO_STATS.free}動作視聴可／PRO限定${SCENARIO_STATS.pro}動作・5大ツールロック）`;
-        curDetail.textContent = `基本${SCENARIO_STATS.free}動作の視聴は自由に行えます。PROライセンス入力でPRO限定${SCENARIO_STATS.pro}動作（全${SCENARIO_STATS.total}動作）と5大現場ツール・商用利用が開きます。`;
+        bannerTitle.textContent = 'PRO Studio 2.0（月額 ¥2,980 / 先行年額 ¥29,800）を見る';
+        bannerSub.textContent = `全${SCENARIO_STATS.total}動作＋姿勢チェック比較・30秒自動提案・カルテ・自院化・手描き・2画面比較・QR説明書`;
+        curLabel.textContent = `現在：無料体験モード（基本${SCENARIO_STATS.free}動作視聴可／PRO限定${SCENARIO_STATS.pro}動作・8大システムロック）`;
+        curDetail.textContent = `基本${SCENARIO_STATS.free}動作の視聴は自由に行えます。PROライセンス入力で全${SCENARIO_STATS.total}動作と実写姿勢チェック比較・カルテ・自院カスタマイズ・商用利用が開きます。`;
       }
 
       updateCategoryChipCounts();
@@ -3701,6 +4471,9 @@
       }
       renderScenarioGrid();
       renderProClinicalBox(currentKey);
+      tierListeners.forEach((cb) => {
+        try { cb(normalized); } catch (_) {}
+      });
     }
 
     function renderScenarioGrid() {
@@ -4450,8 +5223,10 @@
 
     function exportDrawSnapshotPng(triggerDownload = true) {
       const sc = SCENARIOS[currentKey];
+      syncBrandLogoImageCache();
+      const { brand, pal } = getCanvasBrandTheme();
       const profile = loadClinicProfile();
-      const clinicName = (profile && profile.clinic) ? profile.clinic : 'Rooton 3D PRO';
+      const clinicName = (brand && brand.clinicName) || (profile && profile.clinic) || 'Rooton 3D PRO';
       const W = 1080;
       const H = 1560;
       const canvas = document.createElement('canvas');
@@ -4459,33 +5234,34 @@
       canvas.height = H;
       const ctx = canvas.getContext('2d');
 
-      // Deep dark emerald studio card background
+      // Theme-synced studio card background
       const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
-      bgGrad.addColorStop(0, '#10201A');
-      bgGrad.addColorStop(0.5, '#0C1411');
-      bgGrad.addColorStop(1, '#080E0C');
+      bgGrad.addColorStop(0, pal.canvasBgTop);
+      bgGrad.addColorStop(0.5, pal.canvasBgMid);
+      bgGrad.addColorStop(1, pal.canvasBgBot);
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, W, H);
 
-      ctx.strokeStyle = 'rgba(229, 200, 130, 0.36)';
+      ctx.strokeStyle = pal.isLight ? 'rgba(158, 118, 40, 0.38)' : 'rgba(229, 200, 130, 0.36)';
       ctx.lineWidth = 2;
       roundRectPath(ctx, 28, 28, W - 56, H - 56, 26);
       ctx.stroke();
 
-      // Top clinic header
-      ctx.fillStyle = '#E5C882';
-      ctx.font = '700 22px -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif';
-      ctx.fillText(clinicName.slice(0, 28), 64, 86);
+      // Top clinic header (+ optional brand logo with guaranteed 0px overlap)
+      let headX = 64;
+      if (brandLogoImgCache && drawBrandLogoBox(ctx, brandLogoImgCache, 64, 56, 68, pal)) {
+        headX = 148;
+      }
 
-      ctx.fillStyle = '#8D887E';
+      ctx.fillStyle = pal.gold;
+      ctx.font = '700 22px -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif';
+      ctx.fillText(wrapJapaneseLines(ctx, clinicName, W - headX - 240, 1)[0] || clinicName.slice(0, 24), headX, 86);
+
+      ctx.fillStyle = pal.inkDim;
       ctx.font = '600 21px -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif';
       ctx.textAlign = 'right';
       ctx.fillText(formatDateYmd(), W - 64, 86);
       ctx.textAlign = 'left';
-
-      ctx.fillStyle = '#F4EFE6';
-      ctx.font = '700 40px "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif';
-      ctx.fillText(`${sc.num}. ${sc.name}`, 64, 146);
 
       // Status pill badge on top right
       const statusTxt = formatPctStatus(drawCurrentPct);
@@ -4493,24 +5269,29 @@
       const pillW = Math.max(176, ctx.measureText(statusTxt).width + 48);
       const pillX = W - 64 - pillW;
       const pillY = 108;
-      ctx.fillStyle = 'rgba(229, 200, 130, 0.16)';
-      ctx.strokeStyle = '#E5C882';
+      ctx.fillStyle = pal.isLight ? pal.forest : pal.goldSoft;
+      ctx.strokeStyle = pal.gold;
       ctx.lineWidth = 2;
       roundRectPath(ctx, pillX, pillY, pillW, 50, 25);
       ctx.fill();
       ctx.stroke();
-      ctx.fillStyle = '#E5C882';
+      ctx.fillStyle = pal.isLight ? '#FFFFFF' : pal.gold;
       ctx.textAlign = 'center';
       ctx.fillText(statusTxt, pillX + pillW / 2, pillY + 33);
       ctx.textAlign = 'left';
 
-      // Main video + annotations stage frame
+      ctx.fillStyle = pal.ink;
+      ctx.font = '700 38px "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif';
+      const drawTitleFit = wrapJapaneseLines(ctx, `${sc.num}. ${sc.name}`, Math.max(240, pillX - headX - 20), 1)[0] || `${sc.num}. ${sc.name}`;
+      ctx.fillText(drawTitleFit, headX, 146);
+
+      // Main video + annotations stage frame (always dark gallery bezel for 3D clarity)
       const frameX = 60;
       const frameY = 186;
       const frameW = W - 120;
       const frameH = 1130;
       ctx.fillStyle = '#080E0C';
-      ctx.strokeStyle = 'rgba(244, 239, 230, 0.14)';
+      ctx.strokeStyle = pal.isLight ? 'rgba(27, 36, 31, 0.24)' : 'rgba(244, 239, 230, 0.14)';
       ctx.lineWidth = 1.5;
       roundRectPath(ctx, frameX, frameY, frameW, frameH, 20);
       ctx.fill();
@@ -4549,25 +5330,28 @@
       // Bottom summary strip
       const sumY = 1338;
       const sumH = 162;
-      ctx.fillStyle = '#121D19';
-      ctx.strokeStyle = 'rgba(229, 200, 130, 0.30)';
+      ctx.fillStyle = pal.canvasCard;
+      ctx.strokeStyle = pal.isLight ? 'rgba(158, 118, 40, 0.34)' : 'rgba(229, 200, 130, 0.30)';
       ctx.lineWidth = 1.5;
       roundRectPath(ctx, 60, sumY, W - 120, sumH, 18);
       ctx.fill();
       ctx.stroke();
 
-      ctx.fillStyle = '#F4EFE6';
+      ctx.fillStyle = pal.ink;
       ctx.font = '700 24px "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif';
       const catchLines = wrapJapaneseLines(ctx, sc.catchText, W - 180, 2);
       catchLines.forEach((ln, i) => {
         ctx.fillText(ln, 90, sumY + 48 + i * 34);
       });
 
-      ctx.fillStyle = '#E5C882';
+      ctx.fillStyle = pal.gold;
       ctx.font = '600 19px -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif';
-      ctx.fillText('監修：Mrボディハック（WHO基準カイロプラクター）', 90, sumY + 136);
+      const practitionerTxt = (brand && brand.practitionerName)
+        ? `担当：${brand.practitionerName}`
+        : '監修：Mrボディハック（WHO基準カイロプラクター）';
+      ctx.fillText(wrapJapaneseLines(ctx, practitionerTxt, 560, 1)[0] || practitionerTxt, 90, sumY + 136);
 
-      ctx.fillStyle = '#8D887E';
+      ctx.fillStyle = pal.inkDim;
       ctx.font = '400 17px -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif';
       ctx.textAlign = 'right';
       ctx.fillText('姿勢と動作の仕組みを学ぶ視覚ガイド', W - 90, sumY + 136);
@@ -4870,28 +5654,54 @@
     let latestQrDataUrl = '';
 
     function loadClinicProfile() {
+      let legacy = null;
       try {
         const raw = localStorage.getItem(STORAGE_KEYS.clinicProfile);
-        if (raw) return JSON.parse(raw);
+        if (raw) legacy = JSON.parse(raw);
       } catch (_) {}
+      if (window.RootonBrand && typeof window.RootonBrand.get === 'function') {
+        const b = window.RootonBrand.get();
+        return {
+          clinic: b.clinicName || 'Rooton カイロプラクティック',
+          staff: b.practitionerName || '',
+          client: (activeClient && activeClient.name) || (legacy && legacy.client) || '',
+          url: b.bookingUrl || 'https://rootonchiro.com/',
+          memo: b.defaultMemo || '',
+          bookingLabel: b.bookingLabel || 'ご予約・LINE相談はQRから',
+        };
+      }
+      if (legacy) return legacy;
       return {
         clinic: 'Rooton カイロプラクティック',
         staff: 'Mrボディハック（WHO基準カイロプラクター）',
-        client: '',
+        client: (activeClient && activeClient.name) || '',
         url: 'https://rootonchiro.com/',
         memo: 'お風呂あがりに1日1回、呼吸を止めずにやさしくお試しください。',
+        bookingLabel: 'ご予約・LINE相談はQRから',
       };
     }
 
-    function saveClinicProfile() {
+    function saveClinicProfile(syncToBrand = false) {
+      const b = (window.RootonBrand && typeof window.RootonBrand.get === 'function')
+        ? window.RootonBrand.get()
+        : null;
       const profile = {
-        clinic: qrClinicInput.value.trim() || 'Rooton 3D PRO',
+        clinic: qrClinicInput.value.trim() || (b && b.clinicName) || 'Rooton カイロプラクティック',
         staff: qrStaffInput.value.trim(),
         client: qrClientInput.value.trim(),
-        url: qrUrlInput.value.trim() || 'https://rootonchiro.com/',
+        url: qrUrlInput.value.trim() || (b && b.bookingUrl) || 'https://rootonchiro.com/',
         memo: qrMemoInput.value.trim(),
+        bookingLabel: (b && b.bookingLabel) || 'ご予約・LINE相談はQRから',
       };
       try { localStorage.setItem(STORAGE_KEYS.clinicProfile, JSON.stringify(profile)); } catch (_) {}
+      if (syncToBrand && window.RootonBrand && typeof window.RootonBrand.save === 'function' && currentTier === 'pro') {
+        window.RootonBrand.save({
+          clinicName: profile.clinic,
+          practitionerName: profile.staff,
+          bookingUrl: profile.url,
+          defaultMemo: profile.memo,
+        });
+      }
       return profile;
     }
 
@@ -4973,8 +5783,10 @@
       }
     }
 
-    function generateQrCareSheetPng() {
-      const profile = saveClinicProfile();
+    function generateQrCareSheetPng(syncToBrand = false) {
+      syncBrandLogoImageCache();
+      const { brand, pal } = getCanvasBrandTheme();
+      const profile = saveClinicProfile(syncToBrand);
       const selected = (qrSelectedKeys.length > 0 ? qrSelectedKeys : [currentKey])
         .filter((k) => Boolean(SCENARIOS[k]))
         .slice(0, 3);
@@ -4986,26 +5798,32 @@
       canvas.height = H;
       const ctx = canvas.getContext('2d');
 
-      // Luxury dark emerald gradient background
+      // Theme-synced studio gradient background (emerald / navy / ivory / noir)
       const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
-      bgGrad.addColorStop(0, '#10201A');
-      bgGrad.addColorStop(0.45, '#0C1411');
-      bgGrad.addColorStop(1, '#080E0C');
+      bgGrad.addColorStop(0, pal.canvasBgTop);
+      bgGrad.addColorStop(0.45, pal.canvasBgMid);
+      bgGrad.addColorStop(1, pal.canvasBgBot);
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, W, H);
 
-      // Champagne-gold outer frame
-      ctx.strokeStyle = 'rgba(229, 200, 130, 0.36)';
+      // Theme accent outer frame
+      ctx.strokeStyle = pal.isLight ? 'rgba(158, 118, 40, 0.38)' : 'rgba(229, 200, 130, 0.36)';
       ctx.lineWidth = 2;
       roundRectPath(ctx, 30, 30, W - 60, H - 60, 28);
       ctx.stroke();
 
-      // Header Top Row: Clinic Name + Date & Count
-      ctx.fillStyle = '#E5C882';
-      ctx.font = '700 22px -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif';
-      ctx.fillText(profile.clinic.slice(0, 28), 66, 84);
+      // Header Top Row: Optional Brand Logo + Clinic Name + Date & Count (0px overlap)
+      let headerLeftX = 66;
+      if (brandLogoImgCache && drawBrandLogoBox(ctx, brandLogoImgCache, 66, 56, 62, pal)) {
+        headerLeftX = 144;
+      }
 
-      ctx.fillStyle = '#B8B2A6';
+      ctx.fillStyle = pal.gold;
+      ctx.font = '700 22px -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif';
+      const clinicFit = wrapJapaneseLines(ctx, profile.clinic, W - headerLeftX - 300, 1)[0] || profile.clinic.slice(0, 24);
+      ctx.fillText(clinicFit, headerLeftX, 84);
+
+      ctx.fillStyle = pal.inkSoft;
       ctx.font = '600 20px -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif';
       ctx.textAlign = 'right';
       ctx.fillText(`${formatDateYmd()} ｜ 選択動作 ${count}件`, W - 66, 84);
@@ -5013,17 +5831,17 @@
 
       // Main Card Title
       const mainTitle = (profile.client ? `${profile.client} 専用｜` : '') + '本日の体の取扱説明書';
-      const titleFontSize = mainTitle.length > 20 ? 34 : 42;
-      ctx.fillStyle = '#F4EFE6';
+      const titleFontSize = mainTitle.length > 20 ? 34 : 40;
+      ctx.fillStyle = pal.ink;
       ctx.font = `700 ${titleFontSize}px "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif`;
-      ctx.fillText(wrapJapaneseLines(ctx, mainTitle, W - 132, 1)[0] || mainTitle, 66, 146);
+      ctx.fillText(wrapJapaneseLines(ctx, mainTitle, W - headerLeftX - 66, 1)[0] || mainTitle, headerLeftX, 146);
 
-      ctx.fillStyle = '#B8B2A6';
+      ctx.fillStyle = pal.inkSoft;
       ctx.font = '500 20px -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif';
       ctx.fillText('ご自宅で無理なく整えるための、あなた専用の30秒セルフケアガイド', 66, 184);
 
-      // Gold divider
-      ctx.strokeStyle = 'rgba(229, 200, 130, 0.28)';
+      // Divider
+      ctx.strokeStyle = pal.isLight ? 'rgba(158, 118, 40, 0.30)' : 'rgba(229, 200, 130, 0.28)';
       ctx.lineWidth = 1.5;
       ctx.beginPath();
       ctx.moveTo(66, 206);
@@ -5042,6 +5860,9 @@
       const cardsAvailH = cardsBottom - cardsTop;
 
       const circledNums = ['①', '②', '③'];
+      const cardBorder = pal.isLight ? 'rgba(27, 36, 31, 0.14)' : 'rgba(229, 200, 130, 0.32)';
+      const careCardBg = pal.isLight ? '#FFFFFF' : pal.surface2;
+      const stepInk = pal.isLight ? '#2C3630' : '#D8D3C8';
 
       if (count === 1) {
         // Rich 1-Motion Layout (includes visual frame + 3 layers + spacious 30s care)
@@ -5049,14 +5870,14 @@
 
         // Upper Visual + Mechanism Card
         const topCardH = Math.min(440, Math.round(cardsAvailH * 0.54));
-        ctx.fillStyle = '#121D19';
-        ctx.strokeStyle = 'rgba(229, 200, 130, 0.28)';
+        ctx.fillStyle = pal.canvasCard;
+        ctx.strokeStyle = cardBorder;
         ctx.lineWidth = 1.5;
         roundRectPath(ctx, 66, cardsTop, W - 132, topCardH, 22);
         ctx.fill();
         ctx.stroke();
 
-        // Left thumbnail preview
+        // Left thumbnail preview (dark bezel for dark-background 3D model)
         const thumbX = 88;
         const thumbY = cardsTop + 22;
         const thumbW = 280;
@@ -5110,11 +5931,11 @@
         // Right text column inside top card
         const tx = thumbX + thumbW + 28;
         const tw = (W - 92) - tx;
-        ctx.fillStyle = '#E5C882';
+        ctx.fillStyle = pal.gold;
         ctx.font = '700 28px "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif';
         ctx.fillText(`${circledNums[0]} ${sc.name}`, tx, cardsTop + 54);
 
-        ctx.fillStyle = '#F4EFE6';
+        ctx.fillStyle = pal.ink;
         ctx.font = '600 20px -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif';
         const cLines = wrapJapaneseLines(ctx, sc.catchText, tw, 2);
         let ty = cardsTop + 92;
@@ -5124,9 +5945,9 @@
         });
 
         const layers = [
-          { tag: '縮む（濃赤）', col: '#F59DA1', text: sc.red },
-          { tag: '張力芯（金）', col: '#F2DB9F', text: sc.gold },
-          { tag: '伸び（青灰）', col: '#AED0EE', text: sc.blue },
+          { tag: '縮む（濃赤）', col: pal.redSoft, text: sc.red },
+          { tag: '張力芯（金）', col: pal.gold, text: sc.gold },
+          { tag: '伸び（青灰）', col: pal.blueSoft, text: sc.blue },
         ];
         ty += 12;
         layers.forEach((ly) => {
@@ -5134,7 +5955,7 @@
           ctx.font = '700 17px -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif';
           ctx.fillText(`● ${ly.tag}`, tx, ty);
           ty += 22;
-          ctx.fillStyle = '#B8B2A6';
+          ctx.fillStyle = pal.inkSoft;
           ctx.font = '400 16.5px -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif';
           const lns = wrapJapaneseLines(ctx, ly.text, tw, 2);
           lns.forEach((ln) => {
@@ -5147,23 +5968,23 @@
         // Lower 30s Care Card
         const careY = cardsTop + topCardH + 18;
         const careH = cardsBottom - careY;
-        ctx.fillStyle = '#15241E';
-        ctx.strokeStyle = 'rgba(229, 200, 130, 0.36)';
+        ctx.fillStyle = careCardBg;
+        ctx.strokeStyle = pal.isLight ? 'rgba(158, 118, 40, 0.36)' : 'rgba(229, 200, 130, 0.36)';
         ctx.lineWidth = 1.5;
         roundRectPath(ctx, 66, careY, W - 132, careH, 22);
         ctx.fill();
         ctx.stroke();
 
-        ctx.fillStyle = '#E5C882';
+        ctx.fillStyle = pal.gold;
         ctx.font = '700 25px -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif';
         ctx.fillText(`自宅でできる 30秒セルフケア｜${sc.careTitle}`, 96, careY + 54);
 
         let sy = careY + 106;
         sc.careSteps.forEach((step, si) => {
-          ctx.fillStyle = '#E5C882';
+          ctx.fillStyle = pal.gold;
           ctx.font = '700 24px -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif';
           ctx.fillText(`${si + 1}.`, 96, sy);
-          ctx.fillStyle = '#F4EFE6';
+          ctx.fillStyle = pal.ink;
           ctx.font = '500 23px -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif';
           const lns = wrapJapaneseLines(ctx, step, W - 230, 3);
           lns.forEach((ln, li) => {
@@ -5181,31 +6002,31 @@
           const sc = SCENARIOS[key];
           const cy = cardsTop + idx * (cardH + cardGap);
 
-          ctx.fillStyle = '#14221C';
-          ctx.strokeStyle = 'rgba(229, 200, 130, 0.34)';
+          ctx.fillStyle = pal.canvasCard;
+          ctx.strokeStyle = cardBorder;
           ctx.lineWidth = 1.5;
           roundRectPath(ctx, 66, cy, W - 132, cardH, 20);
           ctx.fill();
           ctx.stroke();
 
-          // Gold left accent bar
-          ctx.fillStyle = '#E5C882';
+          // Left accent bar
+          ctx.fillStyle = pal.gold;
           roundRectPath(ctx, 66, cy + 18, 6, cardH - 36, 3);
           ctx.fill();
 
           // Numbered Motion Title + Tags
-          ctx.fillStyle = '#E5C882';
+          ctx.fillStyle = pal.gold;
           ctx.font = `700 ${isThree ? 26 : 30}px "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif`;
           ctx.fillText(`${circledNums[idx]} ${sc.name}`, 96, cy + (isThree ? 42 : 52));
 
-          ctx.fillStyle = '#8D887E';
+          ctx.fillStyle = pal.inkDim;
           ctx.font = '600 18px -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif';
           ctx.textAlign = 'right';
           ctx.fillText(sc.tags, W - 94, cy + (isThree ? 40 : 50), 420);
           ctx.textAlign = 'left';
 
           // Catch summary
-          ctx.fillStyle = '#F4EFE6';
+          ctx.fillStyle = pal.ink;
           ctx.font = `500 ${isThree ? 18.5 : 21}px -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif`;
           const catchLns = wrapJapaneseLines(ctx, sc.catchText, W - 190, 2);
           let curY = cy + (isThree ? 74 : 92);
@@ -5217,7 +6038,7 @@
 
           // Subtle separator
           const sepY = isThree ? (cy + 132) : (curY + 12);
-          ctx.strokeStyle = 'rgba(244, 239, 230, 0.10)';
+          ctx.strokeStyle = pal.mutedLine;
           ctx.lineWidth = 1;
           ctx.beginPath();
           ctx.moveTo(96, sepY);
@@ -5226,7 +6047,7 @@
 
           // 30s Self-Care Steps
           const careLblY = sepY + (isThree ? 26 : 36);
-          ctx.fillStyle = '#E5C882';
+          ctx.fillStyle = pal.gold;
           ctx.font = `700 ${isThree ? 17.5 : 20}px -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif`;
           ctx.fillText(`30秒セルフケア｜${sc.careTitle}`, 96, careLblY);
 
@@ -5235,10 +6056,10 @@
           const stepLh = isThree ? 23 : 30;
           const stepGap = isThree ? 10 : 18;
           sc.careSteps.forEach((step, si) => {
-            ctx.fillStyle = '#E5C882';
+            ctx.fillStyle = pal.gold;
             ctx.font = `700 ${stepFont}px -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif`;
             ctx.fillText(`${si + 1}.`, 96, stepY);
-            ctx.fillStyle = '#D8D3C8';
+            ctx.fillStyle = stepInk;
             ctx.font = `500 ${stepFont}px -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif`;
             const lns = wrapJapaneseLines(ctx, step, W - 224, 2);
             lns.forEach((ln, li) => {
@@ -5251,18 +6072,18 @@
 
       // Optional Memo Banner
       if (hasMemo) {
-        ctx.fillStyle = 'rgba(229, 200, 130, 0.09)';
-        ctx.strokeStyle = 'rgba(229, 200, 130, 0.36)';
+        ctx.fillStyle = pal.isLight ? 'rgba(158, 118, 40, 0.10)' : 'rgba(229, 200, 130, 0.09)';
+        ctx.strokeStyle = pal.isLight ? 'rgba(158, 118, 40, 0.36)' : 'rgba(229, 200, 130, 0.36)';
         ctx.lineWidth = 1.5;
         roundRectPath(ctx, 66, memoY, W - 132, memoH, 16);
         ctx.fill();
         ctx.stroke();
 
-        ctx.fillStyle = '#E5C882';
+        ctx.fillStyle = pal.gold;
         ctx.font = '700 18px -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif';
         ctx.fillText('担当からのひとこと', 92, memoY + 30);
 
-        ctx.fillStyle = '#F4EFE6';
+        ctx.fillStyle = pal.ink;
         ctx.font = '500 19px -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif';
         const memoLns = wrapJapaneseLines(ctx, profile.memo, W - 188, 2);
         memoLns.forEach((ln, li) => {
@@ -5271,8 +6092,8 @@
       }
 
       // Bottom QR Footer Card (Real Scannable Offline ISO/IEC 18004 QR Code!)
-      ctx.fillStyle = '#121D19';
-      ctx.strokeStyle = 'rgba(229, 200, 130, 0.40)';
+      ctx.fillStyle = pal.canvasCard;
+      ctx.strokeStyle = pal.isLight ? 'rgba(158, 118, 40, 0.42)' : 'rgba(229, 200, 130, 0.40)';
       ctx.lineWidth = 1.5;
       roundRectPath(ctx, 66, footY, W - 132, footH, 22);
       ctx.fill();
@@ -5282,32 +6103,39 @@
       const qrX = 88;
       const qrY = footY + 20;
       drawOfflineQrBlock(ctx, profile.url, qrX, qrY, qrBoxSize);
+      if (pal.isLight) {
+        ctx.strokeStyle = 'rgba(27, 36, 31, 0.14)';
+        ctx.lineWidth = 1.5;
+        roundRectPath(ctx, qrX, qrY, qrBoxSize, qrBoxSize, 14);
+        ctx.stroke();
+      }
 
       const qrTextX = qrX + qrBoxSize + 30;
       const qrTextW = (W - 92) - qrTextX;
 
-      ctx.fillStyle = '#E5C882';
+      ctx.fillStyle = pal.gold;
       ctx.font = '700 22px -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif';
-      ctx.fillText('ご予約・ご相談はQRから', qrTextX, footY + 56);
+      const bookingHeading = (brand && brand.bookingLabel) || profile.bookingLabel || 'ご予約・LINE相談はQRから';
+      ctx.fillText(wrapJapaneseLines(ctx, bookingHeading, qrTextW, 1)[0] || bookingHeading, qrTextX, footY + 56);
 
-      ctx.fillStyle = '#F4EFE6';
+      ctx.fillStyle = pal.ink;
       ctx.font = '700 25px "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif';
       const staffLine = profile.staff || profile.clinic;
       ctx.fillText(wrapJapaneseLines(ctx, staffLine, qrTextW, 1)[0] || staffLine, qrTextX, footY + 96);
 
-      ctx.fillStyle = '#B8B2A6';
+      ctx.fillStyle = pal.inkSoft;
       ctx.font = '400 19px -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif';
       const urlLines = wrapJapaneseLines(ctx, profile.url, qrTextW, 2);
       urlLines.forEach((ln, i) => {
         ctx.fillText(ln, qrTextX, footY + 132 + i * 26);
       });
 
-      ctx.fillStyle = '#8D887E';
+      ctx.fillStyle = pal.inkDim;
       ctx.font = '400 16.5px -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif';
       ctx.fillText('監修：Mrボディハック（WHO基準カイロプラクター）', qrTextX, footY + 202);
 
-      // Safe Educational Disclaimer at bottom edge (fits cleanly inside gold border)
-      ctx.fillStyle = '#8D887E';
+      // Safe Educational Disclaimer at bottom edge (fits cleanly inside border)
+      ctx.fillStyle = pal.inkDim;
       ctx.font = '400 14.5px -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText('※本シートは姿勢と動作の仕組みを学ぶ視覚ガイドです（医療行為の代わりではありません）。強い痛みがある場合はお休みください。', W / 2, H - 46, W - 110);
@@ -5318,22 +6146,29 @@
       return latestQrDataUrl;
     }
 
-    function openQrModal() {
+    function openQrModal(presetKeys = null, presetClientName = null) {
       if (currentTier !== 'pro') {
-        openUpgradeModal('本日の体の取扱説明書（QRカード発行）');
+        openProModal('pro_qr');
         return;
       }
       pausePlayback();
       const profile = loadClinicProfile();
       qrClinicInput.value = profile.clinic || '';
       qrStaffInput.value = profile.staff || '';
-      qrClientInput.value = profile.client || '';
+      qrClientInput.value = (typeof presetClientName === 'string' && presetClientName.trim())
+        ? presetClientName.trim()
+        : ((activeClient && activeClient.name) || profile.client || '');
       qrUrlInput.value = profile.url || '';
       qrMemoInput.value = profile.memo || '';
-      qrSelectedKeys = [currentKey];
+      if (Array.isArray(presetKeys) && presetKeys.length > 0) {
+        const cleaned = presetKeys.filter((k) => Boolean(SCENARIOS[k])).slice(0, 3);
+        qrSelectedKeys = cleaned.length > 0 ? cleaned : [currentKey];
+      } else {
+        qrSelectedKeys = [currentKey];
+      }
       qrPickerMsg.textContent = '';
       renderQrMotionPicker();
-      generateQrCareSheetPng();
+      generateQrCareSheetPng(false);
       document.getElementById('modal-qr').classList.add('is-open');
     }
 
@@ -5347,19 +6182,45 @@
     function openProModal(reason = 'pro_tool', targetScenario = null) {
       const titleEl = document.getElementById('upg-title');
       const previewEl = document.getElementById('upg-preview');
+      const reasonMessages = {
+        pro_posture: {
+          title: '🔒 実写姿勢チェック出力＆保存（PRO指導版限定）',
+          body: '実写ビフォーアフター比較シート（1080×1620 PNG）の作成・ダウンロード、姿勢データのカルテ保存、QR説明書への連携は PRO Studio 2.0 でご利用いただけます。',
+        },
+        pro_counseling: {
+          title: '🔒 30秒カウンセリング連動説明＆保存（PRO指導版限定）',
+          body: '提案された3動作のガイド連続説明、まとめQR説明書の作成、お客様カルテへのワンタップ保存は PRO Studio 2.0 で解放されます。',
+        },
+        pro_karte: {
+          title: '🔒 お客様カルテ履歴の保存・管理（PRO指導版限定）',
+          body: '端末内お客様カルテへの動作・姿勢チェック履歴の保存、前回比較ハイライト、JSONバックアップは PRO Studio 2.0 で解放されます（外部送信ゼロ）。',
+        },
+        pro_brand: {
+          title: '🔒 自院ロゴ＆4種サロンテーマ設定（PRO指導版限定）',
+          body: '院名・自院ロゴ・担当名・予約URL・4つの空間テーマ（深緑／ネイビー／ウォームリネン明色／漆黒）の変更と全PNGシート自動反映は PRO Studio 2.0 でご利用いただけます。',
+        },
+        pro_qr: {
+          title: '🔒 最大3動作まとめQR説明書の発行（PRO指導版限定）',
+          body: '自院名・自院ロゴ・予約QRコード入りの「本日の体の取扱説明書（1〜3動作まとめ）」高解像度PNG発行は PRO Studio 2.0 で解放されます。',
+        },
+      };
+
       if (reason === 'pro_motion') {
         titleEl.textContent = targetScenario
           ? `🔒 ${targetScenario.name}（PRO指導版限定）`
           : '🔒 この動作はPRO指導版限定です';
         previewEl.textContent = targetScenario
-          ? `「${targetScenario.name}」はPRO指導版限定の動作です。無料HP版（基本${SCENARIO_STATS.free}動作）の視聴に加え、PRO指導版では全${SCENARIO_STATS.total}動作（基本${SCENARIO_STATS.free}動作＋PRO限定${SCENARIO_STATS.pro}動作）と5大現場ツールがすべて解放されます。`
-          : `この動作はPRO指導版限定です。基本${SCENARIO_STATS.free}動作の視聴は無料のまま、PRO指導版では全${SCENARIO_STATS.total}動作（基本${SCENARIO_STATS.free}動作＋PRO限定${SCENARIO_STATS.pro}動作）と5大現場ツールがすべて解放されます。`;
+          ? `「${targetScenario.name}」はPRO指導版限定の動作です。無料HP版（基本${SCENARIO_STATS.free}動作）の視聴に加え、PRO Studio 2.0 では全${SCENARIO_STATS.total}動作と姿勢チェック比較・問診カルテ・自院ブランド化まで解放されます。`
+          : `この動作はPRO指導版限定です。基本${SCENARIO_STATS.free}動作の視聴は無料のまま、PRO Studio 2.0 では全${SCENARIO_STATS.total}動作と8大現場システムがすべて解放されます。`;
+      } else if (reasonMessages[reason]) {
+        titleEl.textContent = reasonMessages[reason].title;
+        previewEl.textContent = reasonMessages[reason].body;
       } else {
         titleEl.textContent = reason && reason !== 'pro_tool'
           ? `🔒 ${reason}（PRO指導版限定）`
-          : 'PRO指導版で全30動作＋5大現場ツールが解放されます';
+          : 'PRO Studio 2.0 で全30動作＋8大現場システムが解放されます';
         previewEl.textContent =
-          `基本${SCENARIO_STATS.free}動作の視聴は無料のまま、PRO指導版では全${SCENARIO_STATS.total}動作（基本${SCENARIO_STATS.free}動作＋PRO限定${SCENARIO_STATS.pro}動作）と現場説明・比較・お持ち帰り資料・臨床トーク・商用利用がすべて解放されます。`;
+          `基本${SCENARIO_STATS.free}動作の視聴は無料のまま、PRO Studio 2.0 では全${SCENARIO_STATS.total}動作・実写姿勢チェック比較・30秒自動提案＆お客様カルテ・自院ロゴ＆4テーマ化・手描き保存・2画面比較・QR説明書がすべて解放されます。`;
       }
       document.getElementById('modal-upgrade').classList.add('is-open');
     }
@@ -5376,9 +6237,10 @@
         return;
       }
       const planNames = {
-        proEarly: 'PRO指導版・先行枠（初年度 ¥29,800）',
-        proAnnual: 'PRO指導版・通常年額パス（¥49,800 / 年）',
-        clinic: '法人・院内ライセンス（年額 ¥148,000〜）',
+        proMonthly: 'PRO指導版 2.0・月額プラン（月額 ¥2,980 / 税込）',
+        proEarly: 'PRO指導版 2.0・年額先行枠（初年度 ¥29,800・2ヶ月分お得）',
+        proAnnual: 'PRO指導版 2.0・通常年額パス（¥49,800 / 年）',
+        clinic: '法人・複数店舗ライセンス（年額 ¥148,000〜）',
       };
       document.getElementById('stripe-modal-title').textContent = `${planNames[plan] || 'PROプラン'} のご案内`;
       document.getElementById('stripe-modal-body').textContent =
@@ -5388,14 +6250,185 @@
       document.getElementById('modal-stripe').classList.add('is-open');
     }
 
-    function setViewTab(view) {
-      const normalized = (view === 'biz' || view === 'buy') ? 'buy' : 'demo';
-      document.querySelectorAll('.view-tab').forEach((b) => {
-        b.classList.toggle('is-active', b.dataset.view === normalized);
+    function setBuySubTab(sub) {
+      const normalized = sub === 'plan' ? 'plan' : 'brand';
+      currentBuySubTab = normalized;
+      document.querySelectorAll('[data-buy-sub]').forEach((b) => {
+        const active = b.dataset.buySub === normalized;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', active ? 'true' : 'false');
       });
-      document.getElementById('view-demo').classList.toggle('is-active', normalized === 'demo');
-      document.getElementById('view-buy').classList.toggle('is-active', normalized === 'buy');
+      const brandPanel = document.getElementById('buy-sub-brand');
+      const planPanel = document.getElementById('buy-sub-plan');
+      if (brandPanel) brandPanel.classList.toggle('is-active', normalized === 'brand');
+      if (planPanel) planPanel.classList.toggle('is-active', normalized === 'plan');
+    }
+
+    function setViewTab(view, buySubOverride = null) {
+      let normalized = 'demo';
+      let nextBuySub = buySubOverride;
+      if (view === 'posture') normalized = 'posture';
+      else if (view === 'karte') normalized = 'karte';
+      else if (view === 'brand') {
+        normalized = 'buy';
+        nextBuySub = 'brand';
+      } else if (view === 'buy' || view === 'biz' || view === 'plan') {
+        normalized = 'buy';
+        if (view === 'plan' && !nextBuySub) nextBuySub = 'plan';
+      }
+
+      if (normalized !== 'demo' && currentViewTab === 'demo') {
+        pausePlayback();
+      }
+      currentViewTab = normalized;
+
+      document.querySelectorAll('.view-tab').forEach((b) => {
+        const active = b.dataset.view === normalized;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      ['demo', 'posture', 'karte', 'buy'].forEach((id) => {
+        const el = document.getElementById(`view-${id}`);
+        if (el) el.classList.toggle('is-active', id === normalized);
+      });
+
+      if (normalized === 'buy' && nextBuySub) {
+        setBuySubTab(nextBuySub);
+      }
+
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* =========================================================================
+       11B. PRO 2.0 ACTIVE CLIENT, GUIDED COUNSELING & QUICK KARTE SAVE
+       ========================================================================= */
+    const activeClientBarEl = document.getElementById('active-client-bar');
+    const activeClientNameEl = document.getElementById('active-client-name');
+    const guidedBarEl = document.getElementById('guided-counseling-bar');
+    const guidedStepBadgeEl = document.getElementById('guided-step-badge');
+    const guidedClientLabelEl = document.getElementById('guided-client-label');
+    const guidedMotionTitleEl = document.getElementById('guided-motion-title');
+    const guidedMotionReasonEl = document.getElementById('guided-motion-reason');
+    const btnGuidedPrev = document.getElementById('btn-guided-prev');
+    const btnGuidedNext = document.getElementById('btn-guided-next');
+
+    const GUIDED_STEP_LABELS = ['① 土台・引き金', '② 連動・かばい合い', '③ 負担が集まる場所'];
+
+    function renderActiveClientBar() {
+      if (!activeClientBarEl || !activeClientNameEl) return;
+      if (activeClient && activeClient.name) {
+        const clean = String(activeClient.name).replace(/\s*様$/, '').trim();
+        activeClientNameEl.textContent = `担当中：${clean} 様`;
+        activeClientBarEl.hidden = false;
+      } else {
+        activeClientBarEl.hidden = true;
+      }
+    }
+
+    function setActiveClient(clientOrNull) {
+      activeClient = (clientOrNull && clientOrNull.name) ? { ...clientOrNull } : null;
+      renderActiveClientBar();
+    }
+
+    function renderGuidedBar() {
+      if (!guidedBarEl) return;
+      if (!guidedPlan || !Array.isArray(guidedPlan.keys) || guidedPlan.keys.length === 0) {
+        guidedBarEl.hidden = true;
+        return;
+      }
+      const total = guidedPlan.keys.length;
+      const idx = Math.max(0, Math.min(total - 1, Number(guidedPlan.index) || 0));
+      guidedPlan.index = idx;
+      const key = guidedPlan.keys[idx];
+      const sc = SCENARIOS[key];
+      const stepLabel = GUIDED_STEP_LABELS[idx] || `ステップ ${idx + 1}`;
+      const reason = (Array.isArray(guidedPlan.reasons) && guidedPlan.reasons[idx])
+        ? guidedPlan.reasons[idx]
+        : (sc ? sc.catchText : '');
+
+      guidedStepBadgeEl.textContent = `説明ガイド ${idx + 1}/${total}｜${stepLabel}`;
+      guidedClientLabelEl.textContent = guidedPlan.clientName ? `${guidedPlan.clientName} 様向け` : (guidedPlan.chainLabel || '');
+      guidedMotionTitleEl.textContent = sc ? `${sc.num}. ${sc.name}` : key;
+      guidedMotionReasonEl.textContent = reason;
+      if (btnGuidedPrev) btnGuidedPrev.disabled = idx <= 0;
+      if (btnGuidedNext) btnGuidedNext.textContent = idx >= total - 1 ? '完了 ✓' : '次へ →';
+      guidedBarEl.hidden = false;
+    }
+
+    async function goToGuidedStep(nextIdx) {
+      if (!guidedPlan || !Array.isArray(guidedPlan.keys) || !guidedPlan.keys.length) return;
+      if (nextIdx >= guidedPlan.keys.length) {
+        guidedPlan = null;
+        renderGuidedBar();
+        showAppToast('✓ 3ステップ説明ガイドを完了しました');
+        return;
+      }
+      const clamped = Math.max(0, Math.min(guidedPlan.keys.length - 1, nextIdx));
+      guidedPlan.index = clamped;
+      renderGuidedBar();
+      const targetKey = guidedPlan.keys[clamped];
+      if (SCENARIOS[targetKey]) {
+        await selectScenario(targetKey, true);
+        if (proClinicalDetails && currentTier === 'pro') {
+          proClinicalDetails.open = true;
+          if (proClinicalToggleLbl) proClinicalToggleLbl.textContent = '閉じる';
+        }
+      }
+    }
+
+    function setGuidedCounselingPlan(planOrNull) {
+      if (!planOrNull || !Array.isArray(planOrNull.keys) || planOrNull.keys.length === 0) {
+        guidedPlan = null;
+        renderGuidedBar();
+        return;
+      }
+      const validKeys = planOrNull.keys.filter((k) => Boolean(SCENARIOS[k])).slice(0, 3);
+      if (!validKeys.length) {
+        guidedPlan = null;
+        renderGuidedBar();
+        return;
+      }
+      guidedPlan = {
+        clientName: String(planOrNull.clientName || '').trim(),
+        keys: validKeys,
+        reasons: Array.isArray(planOrNull.reasons) ? planOrNull.reasons.slice(0, 3) : [],
+        chainLabel: String(planOrNull.chainLabel || '').trim(),
+        index: Math.max(0, Math.min(validKeys.length - 1, Number(planOrNull.index) || 0)),
+      };
+      renderGuidedBar();
+      if (proClinicalDetails && currentTier === 'pro') {
+        proClinicalDetails.open = true;
+        if (proClinicalToggleLbl) proClinicalToggleLbl.textContent = '閉じる';
+      }
+    }
+
+    function openQuickKarteSave() {
+      if (currentTier !== 'pro') {
+        openProModal('pro_karte');
+        return;
+      }
+      const sc = SCENARIOS[currentKey];
+      if (activeClient && activeClient.id && window.RootonKarte && typeof window.RootonKarte.saveMotionVisit === 'function') {
+        const note = `3D動作「${sc ? sc.name : currentKey}」を使って体の連動を確認しました。`;
+        window.RootonKarte.saveMotionVisit(activeClient.id, [currentKey], note).then((res) => {
+          const nm = (res && res.client && res.client.name) ? res.client.name : activeClient.name;
+          showAppToast(`✓ ${nm} 様のカルテへ「${sc ? sc.name : currentKey}」を記録しました`);
+        }).catch(() => {
+          showAppToast('カルテ保存時にエラーが発生しました');
+        });
+        return;
+      }
+
+      const sumEl = document.getElementById('qk-motion-summary');
+      const nameInput = document.getElementById('qk-client-name');
+      const noteInput = document.getElementById('qk-note');
+      if (sumEl) {
+        sumEl.textContent = `記録する3D動作：${sc ? `${sc.num}. ${sc.name}` : currentKey}（端末内カルテに保存・外部送信ゼロ）`;
+      }
+      if (nameInput) nameInput.value = (activeClient && activeClient.name) || '';
+      if (noteInput) noteInput.value = '';
+      document.getElementById('modal-quick-karte').classList.add('is-open');
+      if (nameInput) setTimeout(() => nameInput.focus(), 120);
     }
 
     if (APP_CONFIG.enablePreviewSwitcher) {
@@ -5408,9 +6441,66 @@
     document.querySelectorAll('.view-tab').forEach((b) => {
       b.addEventListener('click', () => setViewTab(b.dataset.view));
     });
-    document.getElementById('go-buy').addEventListener('click', () => setViewTab('buy'));
+    document.querySelectorAll('[data-buy-sub]').forEach((b) => {
+      b.addEventListener('click', () => setBuySubTab(b.dataset.buySub));
+    });
+    document.getElementById('go-buy').addEventListener('click', () => setViewTab('buy', currentTier === 'pro' ? 'brand' : 'plan'));
     document.getElementById('back-demo').addEventListener('click', () => setViewTab('demo'));
     document.getElementById('btn-use-free').addEventListener('click', () => setViewTab('demo'));
+
+    document.getElementById('btn-active-client-open').addEventListener('click', () => {
+      if (window.RootonKarte && typeof window.RootonKarte.openSubTab === 'function') {
+        window.RootonKarte.openSubTab('clients');
+      }
+      setViewTab('karte');
+    });
+    document.getElementById('btn-active-client-clear').addEventListener('click', () => {
+      setActiveClient(null);
+      if (window.RootonKarte && typeof window.RootonKarte.setActiveClient === 'function') {
+        window.RootonKarte.setActiveClient(null);
+      }
+      showAppToast('お客様の選択を解除しました');
+    });
+
+    if (btnGuidedPrev) {
+      btnGuidedPrev.addEventListener('click', () => {
+        if (guidedPlan) goToGuidedStep(guidedPlan.index - 1);
+      });
+    }
+    if (btnGuidedNext) {
+      btnGuidedNext.addEventListener('click', () => {
+        if (guidedPlan) goToGuidedStep(guidedPlan.index + 1);
+      });
+    }
+    document.getElementById('btn-guided-qr').addEventListener('click', () => {
+      if (guidedPlan) openQrModal(guidedPlan.keys, guidedPlan.clientName);
+    });
+    document.getElementById('btn-guided-end').addEventListener('click', () => {
+      setGuidedCounselingPlan(null);
+    });
+
+    document.getElementById('qk-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nameInput = document.getElementById('qk-client-name');
+      const noteInput = document.getElementById('qk-note');
+      const clientName = nameInput ? nameInput.value.trim() : '';
+      if (!clientName) {
+        showAppToast('お客様のお名前を入力してください');
+        if (nameInput) nameInput.focus();
+        return;
+      }
+      const sc = SCENARIOS[currentKey];
+      const note = (noteInput && noteInput.value.trim()) || `3D動作「${sc ? sc.name : currentKey}」を使って体の連動を確認しました。`;
+      if (window.RootonKarte && typeof window.RootonKarte.saveMotionVisit === 'function') {
+        window.RootonKarte.saveMotionVisit(clientName, [currentKey], note).then((res) => {
+          closeAllModals();
+          if (res && res.client) setActiveClient(res.client);
+          showAppToast(`✓ ${clientName} 様のカルテへ記録しました`);
+        }).catch(() => {
+          showAppToast('カルテ保存時にエラーが発生しました');
+        });
+      }
+    });
 
     document.querySelectorAll('.cat-chip').forEach((b) => {
       b.addEventListener('click', () => {
@@ -5439,25 +6529,26 @@
       });
     });
 
-    // Wire PRO 3-Weapon Action Bar + Tab 2 quick launchers
+    // Wire PRO 4-Weapon Action Bar + Tab 4 quick launchers
     document.getElementById('btn-pro-draw').addEventListener('click', openProDraw);
     document.getElementById('btn-pro-compare').addEventListener('click', openCompare);
-    document.getElementById('btn-pro-qr').addEventListener('click', openQrModal);
+    document.getElementById('btn-pro-qr').addEventListener('click', () => openQrModal());
+    document.getElementById('btn-pro-karte').addEventListener('click', openQuickKarteSave);
     document.getElementById('btn-buy-open-draw').addEventListener('click', openProDraw);
     document.getElementById('btn-buy-open-compare').addEventListener('click', openCompare);
-    document.getElementById('btn-buy-open-qr').addEventListener('click', openQrModal);
+    document.getElementById('btn-buy-open-qr').addEventListener('click', () => openQrModal());
 
     // Wire QR sheet actions
     const qrActionMsg = document.getElementById('qr-action-msg');
     document.getElementById('btn-qr-refresh').addEventListener('click', () => {
-      generateQrCareSheetPng();
+      generateQrCareSheetPng(true);
       if (qrActionMsg) {
         qrActionMsg.className = 'form-msg is-ok';
         qrActionMsg.textContent = '✓ 設定を保存し、最新の取扱説明書カードを反映しました。';
       }
     });
     document.getElementById('btn-qr-download').addEventListener('click', () => {
-      const url = latestQrDataUrl || generateQrCareSheetPng();
+      const url = latestQrDataUrl || generateQrCareSheetPng(false);
       const a = document.createElement('a');
       a.href = url;
       a.download = `rooton-manual-${qrSelectedKeys.join('-')}.png`;
@@ -5470,7 +6561,7 @@
       }
     });
     document.getElementById('btn-qr-print').addEventListener('click', () => {
-      const url = latestQrDataUrl || generateQrCareSheetPng();
+      const url = latestQrDataUrl || generateQrCareSheetPng(false);
       const w = window.open('', '_blank', 'width=800,height=1000');
       if (!w) {
         if (qrActionMsg) {
@@ -5511,11 +6602,11 @@
     });
     document.getElementById('upg-go-buy').addEventListener('click', () => {
       closeAllModals();
-      setViewTab('buy');
+      setViewTab('buy', 'plan');
     });
     document.getElementById('upg-go-key').addEventListener('click', () => {
       closeAllModals();
-      setViewTab('buy');
+      setViewTab('buy', 'plan');
       setTimeout(() => document.getElementById('license-input').focus(), 200);
     });
     document.getElementById('stripe-try-preview').addEventListener('click', () => {
@@ -5524,6 +6615,65 @@
       setTier('pro', true);
       setViewTab('demo');
     });
+
+    /* =========================================================================
+       11C. PUBLIC MODULE BRIDGE CONTRACT (window.RootonProBridge)
+       ========================================================================= */
+    window.RootonProBridge = {
+      getTier: () => currentTier,
+      onTierChange: (cb) => {
+        if (typeof cb !== 'function') return () => {};
+        tierListeners.add(cb);
+        return () => tierListeners.delete(cb);
+      },
+      requirePro: (reason = 'pro_tool', targetScenario = null) => {
+        if (currentTier === 'pro') return true;
+        openProModal(reason, targetScenario);
+        return false;
+      },
+      getScenarios: () => SCENARIOS,
+      getScenarioOrder: () => SCENARIO_ORDER.slice(),
+      getAssetVersion: () => ASSET_V,
+      escapeHtml,
+      formatDateYmd,
+      roundRectPath,
+      wrapJapaneseLines,
+      generateQR: (text) => OfflineQR.generate(text),
+      drawOfflineQrBlock,
+      setViewTab: (view, buySub) => setViewTab(view, buySub || null),
+      setBuySubTab,
+      selectScenarioAndShowDemo: async (key) => {
+        if (!SCENARIOS[key]) return;
+        if (isScenarioLocked(key)) {
+          openProModal('pro_motion', SCENARIOS[key]);
+          return;
+        }
+        setViewTab('demo');
+        await selectScenario(key, true);
+        if (guidedPlan && proClinicalDetails && currentTier === 'pro') {
+          proClinicalDetails.open = true;
+          if (proClinicalToggleLbl) proClinicalToggleLbl.textContent = '閉じる';
+        }
+      },
+      openQrWithMotions: (keysArray, clientName) => {
+        openQrModal(keysArray, clientName);
+      },
+      refreshQrPreview: () => {
+        syncBrandLogoImageCache();
+        const qrModalEl = document.getElementById('modal-qr');
+        if (qrModalEl && qrModalEl.classList.contains('is-open')) {
+          const profile = loadClinicProfile();
+          if (qrClinicInput) qrClinicInput.value = profile.clinic || '';
+          if (qrStaffInput) qrStaffInput.value = profile.staff || '';
+          if (qrUrlInput) qrUrlInput.value = profile.url || '';
+          if (qrMemoInput) qrMemoInput.value = profile.memo || '';
+          generateQrCareSheetPng(false);
+        }
+      },
+      getActiveClient: () => (activeClient ? { ...activeClient } : null),
+      setActiveClient: (clientOrNull) => setActiveClient(clientOrNull),
+      onGuidedCounselingChange: (planOrNull) => setGuidedCounselingPlan(planOrNull),
+    };
 
     /* =========================================================================
        12. AUTOMATED QA INTERFACE (Exposed ONLY when enablePreviewSwitcher === true)
@@ -5558,7 +6708,10 @@
           document.querySelectorAll('.cat-chip').forEach((c) => c.classList.toggle('is-active', c.dataset.cat === cat));
           renderScenarioGrid();
         },
-        setTab: (tab) => setViewTab(tab),
+        setTab: (tab, sub) => setViewTab(tab, sub || null),
+        setBuySubTab: (sub) => setBuySubTab(sub),
+        getActiveClient: () => (activeClient ? { ...activeClient } : null),
+        getGuidedPlan: () => (guidedPlan ? { ...guidedPlan } : null),
         openProModal: (reason = 'pro_motion', key = null) => openProModal(reason, key ? SCENARIOS[key] : null),
         openProDraw: async () => {
           if (currentTier !== 'pro') setTier('pro', false);
@@ -5571,9 +6724,9 @@
           await openCompare();
         },
         setComparePct: (pct) => setComparePct(pct),
-        openQrModal: () => {
+        openQrModal: (keys = null, clientName = null) => {
           if (currentTier !== 'pro') setTier('pro', false);
-          openQrModal();
+          openQrModal(keys, clientName);
         },
         setQrMotions: (keyArray) => setQrMotions(keyArray),
         closeModals: () => {
@@ -5600,18 +6753,21 @@
     currentKey = initialKey;
 
     setTier(initialTier, false);
-    const qsTab = qs.get('tab');
-    if (qsTab === 'buy' || qsTab === 'biz') setViewTab('buy');
+    const qsTab = (qs.get('tab') || '').trim().toLowerCase();
+    if (qsTab === 'posture') setViewTab('posture');
+    else if (qsTab === 'karte') setViewTab('karte');
+    else if (qsTab === 'brand') setViewTab('buy', 'brand');
+    else if (qsTab === 'buy' || qsTab === 'biz' || qsTab === 'plan') setViewTab('buy', 'plan');
 
     updateCopy(initialKey);
     updateTelemetry(0);
     requestAnimationFrame(tick);
-    selectScenario(initialKey, true).then(() => {
+    selectScenario(initialKey, qsTab === '' || qsTab === 'demo').then(() => {
       ['rounded_shoulder', 'swayback', 'neck_crick'].forEach((k) => {
         if (k !== initialKey) getVideoBlobUrl(k).catch(() => {});
       });
     });
-    if (requestedProLocked && qsTab !== 'buy' && qsTab !== 'biz') {
+    if (requestedProLocked && !['buy', 'biz', 'plan', 'brand', 'posture', 'karte'].includes(qsTab)) {
       openProModal('pro_motion', SCENARIOS[resolvedKey]);
     }
     reverifySavedLicenseInBackground();
@@ -5621,6 +6777,40 @@
         navigator.serviceWorker.register('./sw.js').catch(() => {});
       });
     }
+  </script>
+
+  <!-- PRO Studio 2.0 Independent Feature Modules -->
+  <script src="./js/brand-store.js?v=20261218v14pro20"></script>
+  <script src="./js/posture-studio.js?v=20261218v14pro20"></script>
+  <script src="./js/karte-counseling.js?v=20261218v14pro20"></script>
+  <script>
+    (function bootProStudio20Modules() {
+      const bridge = window.RootonProBridge;
+      if (window.RootonBrand) {
+        if (typeof window.RootonBrand.applyToDom === 'function') {
+          window.RootonBrand.applyToDom();
+        }
+        const brandRoot = document.getElementById('brand-settings-root');
+        if (brandRoot && typeof window.RootonBrand.mountSettingsUi === 'function') {
+          window.RootonBrand.mountSettingsUi(brandRoot, bridge);
+        }
+        if (typeof window.RootonBrand.onChange === 'function') {
+          window.RootonBrand.onChange(() => {
+            if (bridge && typeof bridge.refreshQrPreview === 'function') {
+              bridge.refreshQrPreview();
+            }
+          });
+        }
+      }
+      if (window.RootonPosture && typeof window.RootonPosture.mount === 'function') {
+        const postureRoot = document.getElementById('posture-studio-root');
+        if (postureRoot) window.RootonPosture.mount(postureRoot, bridge);
+      }
+      if (window.RootonKarte && typeof window.RootonKarte.mount === 'function') {
+        const karteRoot = document.getElementById('karte-counseling-root');
+        if (karteRoot) window.RootonKarte.mount(karteRoot, bridge);
+      }
+    })();
   </script>
 </body>
 </html>
