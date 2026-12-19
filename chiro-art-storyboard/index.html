@@ -1,0 +1,1324 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>治療アニメーション絵コンテ｜Mrボディハック</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --surface: #F4EFE6;
+      --card: #FDFBF8;
+      --ink: #1C2521;
+      --muted: #55615B;
+      --green: #1B3B2B;
+      --green-soft: #E8EFEA;
+      --gold: #B88E3E;
+      --gold-soft: #F5ECDA;
+      --tension: #B84A39;
+      --tension-soft: #F6E6E2;
+      --release: #254B7C;
+      --release-soft: #E5ECF4;
+      --line: rgba(28, 37, 33, 0.12);
+      --shadow: 0 10px 30px rgba(27, 59, 43, 0.06);
+      --radius: 14px;
+      --serif: "Shippori Mincho", "Hiragino Mincho ProN", serif;
+      --sans: "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.85;
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    .hero {
+      padding: 40px 0 32px;
+      border-bottom: 1px solid var(--line);
+      background:
+        radial-gradient(circle at 12% 18%, rgba(184, 142, 62, 0.08), transparent 46%),
+        radial-gradient(circle at 88% 12%, rgba(37, 75, 124, 0.07), transparent 42%),
+        var(--bg);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--green);
+      background: var(--green-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(26px, 4.6vw, 40px);
+      font-weight: 600;
+      line-height: 1.35;
+      letter-spacing: 0.02em;
+      margin: 0 0 14px;
+      color: var(--green);
+    }
+
+    .hero-lead {
+      max-width: 68ch;
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .meta-row strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Sections */
+    section {
+      padding: 36px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    .sec-head {
+      margin-bottom: 22px;
+    }
+
+    .sec-kicker {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      font-family: var(--serif);
+      font-size: clamp(21px, 3.2vw, 28px);
+      font-weight: 600;
+      line-height: 1.4;
+      margin: 0 0 8px;
+      color: var(--green);
+    }
+
+    .sec-desc {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 68ch;
+    }
+
+    /* Viral Pillars */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .pillars-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .pillar-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .pillar-num {
+      font-family: var(--serif);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+      margin-bottom: 4px;
+    }
+
+    .pillar-title {
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0 0 6px;
+      color: var(--ink);
+    }
+
+    .pillar-text {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Translation Band */
+    .palette-bridge {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .palette-bridge {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .bridge-card {
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      border: 1px solid var(--line);
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .bridge-card.tension {
+      background: var(--tension-soft);
+    }
+
+    .bridge-card.release {
+      background: var(--release-soft);
+    }
+
+    .swatch-pair {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex-shrink: 0;
+      padding-top: 4px;
+    }
+
+    .swatch {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid rgba(28, 37, 33, 0.14);
+    }
+
+    .bridge-card h3 {
+      margin: 0 0 4px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .bridge-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink);
+      opacity: 0.86;
+    }
+
+    /* Tabs */
+    .tablist {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 12px 18px;
+      min-height: 46px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--green);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--green);
+      color: #FAF8F5;
+      border-color: var(--green);
+    }
+
+    .ep-panel {
+      display: none;
+    }
+
+    .ep-panel.active {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .ep-header {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 24px;
+    }
+
+    .ep-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--green);
+      background: var(--gold-soft);
+      border: 1px solid rgba(184, 142, 62, 0.35);
+      border-radius: 999px;
+      padding: 3px 10px;
+      margin-bottom: 8px;
+    }
+
+    .ep-title {
+      font-family: var(--serif);
+      font-size: clamp(20px, 3vw, 26px);
+      font-weight: 600;
+      margin: 0 0 6px;
+      color: var(--ink);
+    }
+
+    .ep-sub {
+      margin: 0 0 14px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .ep-facts {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+    }
+
+    @media (max-width: 720px) {
+      .ep-facts {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .ep-fact-label {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      margin-bottom: 2px;
+    }
+
+    /* Gallery - Zero text overlay on images */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+
+    @media (max-width: 900px) {
+      .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 480px) {
+      .gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+    }
+
+    .frame-card {
+      margin: 0;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 12px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .frame-card:hover,
+    .frame-card.is-selected {
+      border-color: var(--green);
+      transform: translateY(-2px);
+    }
+
+    .frame-card.is-selected {
+      box-shadow: 0 12px 32px rgba(27, 59, 43, 0.14);
+    }
+
+    .art-mat {
+      background: var(--surface);
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(28, 37, 33, 0.08);
+      aspect-ratio: 9 / 16;
+    }
+
+    .art-mat img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .frame-caption {
+      padding: 12px 4px 2px;
+    }
+
+    .frame-time {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--release);
+      background: var(--release-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .frame-time.is-drop {
+      color: var(--tension);
+      background: var(--tension-soft);
+    }
+
+    .frame-time.is-gold {
+      color: #6B4E16;
+      background: var(--gold-soft);
+    }
+
+    .frame-name {
+      font-family: var(--serif);
+      font-size: 16px;
+      font-weight: 600;
+      margin: 0 0 4px;
+      color: var(--ink);
+    }
+
+    .frame-desc {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+
+    /* Audio Curve */
+    .curve-box {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .curve-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .curve-head h3 {
+      font-family: var(--serif);
+      font-size: 18px;
+      margin: 0;
+      color: var(--green);
+    }
+
+    .curve-meta {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .curve-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .beat-buttons {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .beat-buttons {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .beat-btn {
+      appearance: none;
+      min-height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 10px;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .beat-btn span {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .beat-btn.is-selected {
+      background: var(--green-soft);
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    /* Cuts List */
+    .cuts-stack {
+      display: grid;
+      gap: 14px;
+    }
+
+    .cut-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--green);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .cut-card.is-highlighted {
+      border-left-color: var(--gold);
+      background: #FFFCF4;
+    }
+
+    .cut-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .cut-label {
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--green);
+    }
+
+    .cut-range {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--surface);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .subbeat-list {
+      margin: 0 0 12px;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 8px;
+    }
+
+    .subbeat-list li {
+      font-size: 14px;
+      padding: 8px 12px;
+      background: var(--surface);
+      border-radius: 8px;
+    }
+
+    .subbeat-list strong {
+      color: var(--ink);
+      margin-right: 6px;
+    }
+
+    .cut-meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      font-size: 13px;
+      color: var(--muted);
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+    }
+
+    @media (max-width: 640px) {
+      .cut-meta {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .cut-meta b {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .safety-note {
+      margin-top: 18px;
+      background: var(--green-soft);
+      border: 1px solid rgba(27, 59, 43, 0.16);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      font-size: 13.5px;
+      color: var(--green);
+    }
+
+    .placeholder-banner {
+      background: var(--surface);
+      border: 1px dashed rgba(28, 37, 33, 0.25);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    /* Prompt Pack Accordion */
+    details.prompt-pack {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 4px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    details.prompt-pack > summary {
+      list-style: none;
+      cursor: pointer;
+      min-height: 52px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--green);
+      padding: 10px 0;
+    }
+
+    details.prompt-pack > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .summary-pill {
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--green);
+      background: var(--green-soft);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .prompt-group {
+      padding: 14px 0 20px;
+      border-top: 1px solid var(--line);
+    }
+
+    .prompt-group h4 {
+      margin: 0 0 12px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .prompt-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .prompt-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .prompt-item-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--green);
+    }
+
+    .copy-btn {
+      appearance: none;
+      min-height: 36px;
+      min-width: 82px;
+      border: 1px solid var(--green);
+      background: var(--card);
+      color: var(--green);
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 8px;
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+
+    .copy-btn.copied {
+      background: var(--green);
+      color: #FAF8F5;
+    }
+
+    .prompt-code {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: var(--ink);
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    /* Comments Notice */
+    .comments-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+
+    .comments-card h3 {
+      font-family: var(--serif);
+      font-size: 18px;
+      margin: 0 0 8px;
+      color: var(--ink);
+    }
+
+    .comments-card p {
+      margin: 0 0 12px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .comments-card ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+
+    /* Footer */
+    footer {
+      padding: 28px 0 48px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <span class="eyebrow">Mrボディハック 映像企画プレビュー</span>
+      <h1>「直線と曲線」が調和する<br>治療アニメーション絵コンテ</h1>
+      <p class="hero-lead">
+        参考動画（45秒・言葉ゼロで感情の曲線と秩序の直線が交差し、一瞬の無音から街全体が整う作品）の核を、カイロプラクティックの「緊張」と「脱力」の物語へ翻訳しました。まずは最初の試作（EP01：首・スマホ首）の主要画4枚と24秒構成をご確認いただけます。
+      </p>
+      <div class="meta-row">
+        <span>監修方針：<strong>Mrボディハック（WHO基準カイロプラクター）</strong></span>
+        <span>形式：<strong>縦型 9:16 ／ 20〜24秒</strong></span>
+        <span>表現統一：<strong>緊張 と 脱力</strong></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Section 1: Reference Mechanics -->
+    <section aria-labelledby="sec-why">
+      <div class="sec-head">
+        <span class="sec-kicker">Analysis</span>
+        <h2 id="sec-why">なぜあの動画は心をつかんだのか</h2>
+        <p class="sec-desc">言葉を使わずに最後まで見届けたくなる4つの仕掛けを、そのまま治療アニメの骨格に活かしています。</p>
+      </div>
+
+      <div class="pillars-grid">
+        <article class="pillar-card">
+          <div class="pillar-num">01</div>
+          <h3 class="pillar-title">言葉ゼロの対立</h3>
+          <p class="pillar-text">冒頭2秒で「しなやかな曲線」と「硬い直線」のぶつかり合いがひと目で分かり、説明なしでも目が離せなくなります。</p>
+        </article>
+        <article class="pillar-card">
+          <div class="pillar-num">02</div>
+          <h3 class="pillar-title">2秒ごとの展開</h3>
+          <p class="pillar-text">場面と距離が軽快に切り替わるため、スマホの縦画面でも途中で飽きにくく、くり返し再生へつながります。</p>
+        </article>
+        <article class="pillar-card">
+          <div class="pillar-num">03</div>
+          <h3 class="pillar-title">0.5秒の無音溜め</h3>
+          <p class="pillar-text">動きの最高潮で音をふっと消し、一点が触れた瞬間に音と動きがほどけます。この静と動の落差が記憶に残ります。</p>
+        </article>
+        <article class="pillar-card">
+          <div class="pillar-num">04</div>
+          <h3 class="pillar-title">調和で終える余韻</h3>
+          <p class="pillar-text">どちらかを倒すのではなく、直線と曲線が支え合う姿で閉じるため、観た後の気持ちがよく共有されやすくなります。</p>
+        </article>
+      </div>
+
+      <div class="palette-bridge">
+        <div class="bridge-card tension">
+          <div class="swatch-pair" aria-hidden="true">
+            <span class="swatch" style="background:#B84A39;"></span>
+            <span class="swatch" style="background:#1C2521;"></span>
+          </div>
+          <div>
+            <h3>緊張の造形（赤茶・墨の直線）</h3>
+            <p>固まりすぎた関節まわりのこわばりを、直角の石膏ブロックと端正な墨線で表現します。最後は壊さず「支える骨組み」へ整います。</p>
+          </div>
+        </div>
+        <div class="bridge-card release">
+          <div class="swatch-pair" aria-hidden="true">
+            <span class="swatch" style="background:#254B7C;"></span>
+            <span class="swatch" style="background:#B88E3E;"></span>
+          </div>
+          <div>
+            <h3>脱力の造形（群青・金の波と絹膜）</h3>
+            <p>めぐりとやわらかさを、厚塗り油彩の曲線と真珠色の薄い絹膜で描きます。ネオン発光や機械的な線は使いません。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: 3 Episode Storyboards -->
+    <section aria-labelledby="sec-eps">
+      <div class="sec-head">
+        <span class="sec-kicker">Storyboard</span>
+        <h2 id="sec-eps">治療アニメ 3本設計（切り替えて確認）</h2>
+        <p class="sec-desc">EP01を最初の試作として主要画4枚を制作済みです。画をタップすると、下の時間軸と場面説明が連動します。</p>
+      </div>
+
+      <div class="tablist" role="tablist" aria-label="企画エピソード切替">
+        <button class="tab-btn" role="tab" id="tab-ep01" aria-selected="true" aria-controls="panel-ep01" data-ep="ep01">EP01 首・スマホ首</button>
+        <button class="tab-btn" role="tab" id="tab-ep02" aria-selected="false" aria-controls="panel-ep02" data-ep="ep02">EP02 食いしばり・顎</button>
+        <button class="tab-btn" role="tab" id="tab-ep03" aria-selected="false" aria-controls="panel-ep03" data-ep="ep03">EP03 腰・綱引き</button>
+      </div>
+
+      <!-- EP01 Panel -->
+      <div id="panel-ep01" class="ep-panel active" role="tabpanel" aria-labelledby="tab-ep01">
+        <div class="ep-header">
+          <span class="ep-badge">最初の試作（24秒・主要画4枚完成）</span>
+          <h3 class="ep-title">首の「緊張ブロック」対「脱力の波」</h3>
+          <p class="ep-sub">見下ろす毎日で固まった直線が、一点のきっかけで支え合う形へ戻る24秒の無言ドラマ。</p>
+          <div class="ep-facts">
+            <div><span class="ep-fact-label">冒頭1.5秒のつかみ</span>スマホを見下ろす首に赤茶のブロックが静かにはまる</div>
+            <div><span class="ep-fact-label">音設計</span>G Major / 98 BPM・朝の長調・歌声なし</div>
+            <div><span class="ep-fact-label">無音溜め</span>16.5秒で完全無音0.5秒＋澄んだハープ一音</div>
+          </div>
+        </div>
+
+        <!-- 4 Gallery Keyframes (0px text overlay) -->
+        <div class="gallery-grid" id="ep01-gallery">
+          <figure class="frame-card is-selected" data-cut="cut1" data-frame="0">
+            <div class="art-mat">
+              <img src="./kf01_hook.jpg" alt="EP01 主要画1: 見下ろす首と肩に赤茶の直線ブロックが組み上がり、背中から群青と金の波が立ち上がる絵" loading="eager">
+            </div>
+            <figcaption class="frame-caption">
+              <span class="frame-time">0.0〜8.0秒</span>
+              <h4 class="frame-name">緊張の襲来</h4>
+              <p class="frame-desc">少し下を向く首元へ赤茶のブロックが寄り添い、背中から群青と金の波が動き始めます。</p>
+            </figcaption>
+          </figure>
+
+          <figure class="frame-card" data-cut="cut2" data-frame="1">
+            <div class="art-mat">
+              <img src="./kf02_clash.jpg" alt="EP01 主要画2: 背中と肩甲骨の上で直線ブロックと群青・金の油彩の波、真珠色の絹膜が交差する絵" loading="eager">
+            </div>
+            <figcaption class="frame-caption">
+              <span class="frame-time is-drop">8.0〜16.0秒</span>
+              <h4 class="frame-name">直線と波の衝突</h4>
+              <p class="frame-desc">肩甲骨の上で硬い角と厚塗り油彩が交差し、薄い絹膜が動きに合わせてしなります。</p>
+            </figcaption>
+          </figure>
+
+          <figure class="frame-card" data-cut="cut3" data-frame="2">
+            <div class="art-mat">
+              <img src="./kf03_silence.jpg" alt="EP01 主要画3: 画面中央で墨色の直線の角と金の筆先が向き合い、ひと雫の金の油滴が静止する絵" loading="eager">
+            </div>
+            <figcaption class="frame-caption">
+              <span class="frame-time is-gold">16.5秒・無音</span>
+              <h4 class="frame-name">一点のきっかけ</h4>
+              <p class="frame-desc">0.5秒の完全無音。墨の角と金の筆先のあいだで、ひと雫が朝の光を受け止めます。</p>
+            </figcaption>
+          </figure>
+
+          <figure class="frame-card" data-cut="cut3" data-frame="3">
+            <div class="art-mat">
+              <img src="./kf04_harmony.jpg" alt="EP01 主要画4: 朝の光を浴びてすっと立つ後ろ姿。背骨に沿った支えの線と群青・金の波、絹膜が穏やかに調和する絵" loading="eager">
+            </div>
+            <figcaption class="frame-caption">
+              <span class="frame-time">18.0〜24.0秒</span>
+              <h4 class="frame-name">支え合う調和</h4>
+              <p class="frame-desc">直線は壊れず穏やかな支えへ整い、肩がふっと落ちた立ち姿で明るく閉じます。</p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- 24s Audio Energy Curve -->
+        <div class="curve-box">
+          <div class="curve-head">
+            <h3>音と動きのうねり（24秒）</h3>
+            <span class="curve-meta">16.5秒の「0.5秒無音」で一気に静寂へ落とし、調和で開きます</span>
+          </div>
+          <svg class="curve-svg" viewBox="0 0 720 192" role="img" aria-label="24秒の音量と動きの推移グラフ。16.5秒で完全無音0.5秒になり、その後大きく広がります。">
+            <defs>
+              <linearGradient id="waveFill" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#B84A39" stop-opacity="0.22"></stop>
+                <stop offset="68%" stop-color="#1C2521" stop-opacity="0.16"></stop>
+                <stop offset="70%" stop-color="#B88E3E" stop-opacity="0.06"></stop>
+                <stop offset="100%" stop-color="#254B7C" stop-opacity="0.28"></stop>
+              </linearGradient>
+            </defs>
+            <!-- Grid lines -->
+            <line x1="32" y1="146" x2="696" y2="146" stroke="rgba(28,37,33,0.16)" stroke-width="1"></line>
+            <line x1="32" y1="96" x2="696" y2="96" stroke="rgba(28,37,33,0.08)" stroke-dasharray="4 4" stroke-width="1"></line>
+            <line x1="32" y1="46" x2="696" y2="46" stroke="rgba(28,37,33,0.08)" stroke-dasharray="4 4" stroke-width="1"></line>
+            <!-- Silence Drop Band (16.5s - 17.0s) -->
+            <rect x="488" y="28" width="16" height="118" fill="#F5ECDA" opacity="0.9"></rect>
+            <line x1="496" y1="28" x2="496" y2="146" stroke="#B88E3E" stroke-width="1.5" stroke-dasharray="3 3"></line>
+            <!-- Filled area -->
+            <path d="M32,146 L32,118 C80,104 140,94 210,90 C270,87 330,60 400,52 C442,48 468,70 486,136 L490,146 L504,146 L510,100 C530,46 566,36 608,50 C642,62 670,84 696,106 L696,146 Z" fill="url(#waveFill)"></path>
+            <!-- Main curve -->
+            <path d="M32,118 C80,104 140,94 210,90 C270,87 330,60 400,52 C442,48 468,70 486,136 L490,146 L504,146 L510,100 C530,46 566,36 608,50 C642,62 670,84 696,106" fill="none" stroke="#1B3B2B" stroke-width="3.2" stroke-linecap="round"></path>
+            <!-- Drop dot -->
+            <circle cx="496" cy="146" r="6" fill="#B88E3E" stroke="#FAF8F5" stroke-width="2"></circle>
+            <!-- Labels -->
+            <text x="32" y="176" font-size="18" font-weight="600" fill="#55615B" font-family="Noto Sans JP, sans-serif">0秒</text>
+            <text x="236" y="176" font-size="18" font-weight="600" fill="#55615B" font-family="Noto Sans JP, sans-serif">8秒</text>
+            <text x="496" y="176" text-anchor="middle" font-size="18" fill="#8C6720" font-weight="700" font-family="Noto Sans JP, sans-serif">16.5秒 無音</text>
+            <text x="696" y="176" text-anchor="end" font-size="18" font-weight="600" fill="#55615B" font-family="Noto Sans JP, sans-serif">24秒</text>
+            <text x="496" y="20" text-anchor="middle" font-size="18" fill="#8C6720" font-weight="700" font-family="Noto Sans JP, sans-serif">ひと雫の鐘音</text>
+          </svg>
+          <div class="beat-buttons" id="ep01-beats">
+            <button type="button" class="beat-btn is-selected" data-cut="cut1" data-frame="0">0〜8秒<span>緊張の襲来</span></button>
+            <button type="button" class="beat-btn" data-cut="cut2" data-frame="1">8〜16秒<span>直線と波の衝突</span></button>
+            <button type="button" class="beat-btn" data-cut="cut3" data-frame="2">16.5秒<span>0.5秒の無音溜め</span></button>
+            <button type="button" class="beat-btn" data-cut="cut3" data-frame="3">18〜24秒<span>支え合う調和</span></button>
+          </div>
+        </div>
+
+        <!-- EP01 Cuts -->
+        <div class="cuts-stack" id="ep01-cuts">
+          <article class="cut-card is-highlighted" data-cut-card="cut1">
+            <div class="cut-top">
+              <span class="cut-label">場面 1：つかみと対立の始まり</span>
+              <span class="cut-range">0.0〜8.0秒（開始画：主要画1）</span>
+            </div>
+            <ul class="subbeat-list">
+              <li><strong>0.0〜2.5秒</strong>少し下を向く大人の首〜肩へ、赤茶の直線ブロックと墨線が静かに組まれます。</li>
+              <li><strong>2.5〜5.5秒</strong>背中の下から群青と金の厚塗り油彩が立ち上がり、硬いブロックへ柔らかく触れます。</li>
+              <li><strong>5.5〜8.0秒</strong>波がひとまわり大きくうねり、カメラが静かに肩甲骨の奥へと近づきます。</li>
+            </ul>
+            <div class="cut-meta">
+              <div><b>音・効果音：</b>乾いた木と石膏の音 → 厚筆のすれ → 柔らかな布の揺れ</div>
+              <div><b>カメラ：</b>静かな横滑りから首元へゆっくり前進</div>
+            </div>
+          </article>
+
+          <article class="cut-card" data-cut-card="cut2">
+            <div class="cut-top">
+              <span class="cut-label">場面 2：衝突としなる筋膜</span>
+              <span class="cut-range">8.0〜16.0秒（開始画：主要画2）</span>
+            </div>
+            <ul class="subbeat-list">
+              <li><strong>8.0〜10.5秒</strong>首の後ろ〜肩甲骨の上で、直角の墨線・赤茶ブロックと群青の波が交差します。</li>
+              <li><strong>10.5〜13.5秒</strong>真珠色の薄い絹膜（筋膜の比喩）が波に連れて引き絞られ、角へふわりと寄り添います。</li>
+              <li><strong>13.5〜16.0秒</strong>尖った一角と金の筆先が中央一点へ近づき、動きが少しずつ緩やかになります。</li>
+            </ul>
+            <div class="cut-meta">
+              <div><b>音・効果音：</b>きしむ直線と水彩の飛沫 → 薄い絹の張り → 音が細くなる</div>
+              <div><b>カメラ：</b>背中中央へ寄る落ち着いた回り込み</div>
+            </div>
+          </article>
+
+          <article class="cut-card" data-cut-card="cut3">
+            <div class="cut-top">
+              <span class="cut-label">場面 3：無音溜めと全身調和</span>
+              <span class="cut-range">16.0〜24.0秒（主要画3 → 主要画4）</span>
+            </div>
+            <ul class="subbeat-list">
+              <li><strong>16.0〜17.0秒</strong>16.5秒で完全無音0.5秒。墨の角と金の筆先の間に浮かぶ「ひと雫の金」が光を受け止めます。</li>
+              <li><strong>17.0〜20.0秒</strong>雫がほどけた瞬間、ブロックは壊れず「支える骨組み」へ整い、群青と金の波が背中全体へ広がります。</li>
+              <li><strong>20.0〜24.0秒</strong>肩がすっと落ちた立ち姿。直線と曲線がともに支え合う温かな朝光で冒頭へ自然につながります。</li>
+            </ul>
+            <div class="cut-meta">
+              <div><b>音・効果音：</b>完全無音（0.5秒）→ 澄んだハープ一音 → 明るい室内弦楽の広がり</div>
+              <div><b>カメラ：</b>一点の寄りから、後ろ斜めの立ち姿へゆっくり開く</div>
+            </div>
+          </article>
+        </div>
+
+        <div class="safety-note">
+          <strong>表現の安心確認：</strong>「治る・歪みが消える」といった断定表現は使わず、首まわりの硬さ（緊張）とゆるみ（脱力）を美術比喩で描いた教育表現にしています。
+        </div>
+      </div>
+
+      <!-- EP02 Panel -->
+      <div id="panel-ep02" class="ep-panel" role="tabpanel" aria-labelledby="tab-ep02">
+        <div class="placeholder-banner">
+          主要画は現在 EP01（最初の試作）のみ制作済みです。EP01の方向性が決まり次第、同じ画風でEP02の4枚も展開できます。
+        </div>
+        <div class="ep-header">
+          <span class="ep-badge">第2弾候補（20秒）</span>
+          <h3 class="ep-title">奥歯の「万力（緊張）」対「ほどける絹波（脱力）」</h3>
+          <p class="ep-sub">無意識にかみしめる顎とこめかみが、ふっとほどけて呼吸が深まる夜のリラックス向け構成。</p>
+          <div class="ep-facts">
+            <div><span class="ep-fact-label">冒頭1.5秒のつかみ</span>横顔の頬に小さな黒い万力ラインが静かに締まる</div>
+            <div><span class="ep-fact-label">音設計</span>D Major / 90 BPM・穏やかな朝と清潔感・歌声なし</div>
+            <div><span class="ep-fact-label">無音溜め</span>13.0秒で完全無音0.5秒＋透明なピアノ高音</div>
+          </div>
+        </div>
+        <div class="cuts-stack">
+          <article class="cut-card">
+            <div class="cut-top"><span class="cut-label">場面 1：かみしめの緊張</span><span class="cut-range">0.0〜7.0秒</span></div>
+            <ul class="subbeat-list">
+              <li><strong>0.0〜2.0秒</strong>横顔の顎〜こめかみに、直角の墨線の万力が静かに寄り添います。</li>
+              <li><strong>2.0〜7.0秒</strong>奥歯のあたりで赤茶の細い格子がわずかに縮み、こめかみの絹膜が上へ引かれます。</li>
+            </ul>
+            <div class="cut-meta"><div><b>音・効果音：</b>控えめな木製の締まる音 → 絹が張る繊細な音</div><div><b>カメラ：</b>顎まわりへ静かに寄る</div></div>
+          </article>
+          <article class="cut-card">
+            <div class="cut-top"><span class="cut-label">場面 2：押し合いと静けさ</span><span class="cut-range">7.0〜13.0秒</span></div>
+            <ul class="subbeat-list">
+              <li><strong>7.0〜12.5秒</strong>鎖骨から上がった群青と金の波が頬の直線へ触れ、こめかみの緊張をやわらげるように回り込みます。</li>
+              <li><strong>12.5〜13.0秒</strong>すき間がひとつに絞られ、金のひと雫が静かに止まります。</li>
+            </ul>
+            <div class="cut-meta"><div><b>音・効果音：</b>柔らかな筆の音 → 音がすっと引く</div><div><b>カメラ：</b>耳の前〜こめかみの接点へ寄り</div></div>
+          </article>
+          <article class="cut-card">
+            <div class="cut-top"><span class="cut-label">場面 3：ほどける調和</span><span class="cut-range">13.0〜20.0秒</span></div>
+            <ul class="subbeat-list">
+              <li><strong>13.0〜13.5秒</strong>完全無音。金の雫が顎の角にとどまります。</li>
+              <li><strong>13.5〜20.0秒</strong>万力の線が穏やかな輪郭へ変わり、口元がわずかにゆるみ、首から肩へ絹の波がすっと下ります。</li>
+            </ul>
+            <div class="cut-meta"><div><b>音・効果音：</b>0.5秒無音 → 透明なピアノひと粒 → 穏やかな弦楽</div><div><b>カメラ：</b>肩まで入る柔らかな引き姿へ</div></div>
+          </article>
+        </div>
+        <div class="safety-note">
+          <strong>表現の安心確認：</strong>疾患や治療効果の断定はせず、日常のかみしめの緊張と脱力を芸術比喩として表現します。
+        </div>
+      </div>
+
+      <!-- EP03 Panel -->
+      <div id="panel-ep03" class="ep-panel" role="tabpanel" aria-labelledby="tab-ep03">
+        <div class="placeholder-banner">
+          主要画は現在 EP01（最初の試作）のみ制作済みです。EP01の方向性が決まり次第、同じ画風でEP03の4枚も展開できます。
+        </div>
+        <div class="ep-header">
+          <span class="ep-badge">第3弾候補（20秒）</span>
+          <h3 class="ep-title">お腹と腰の「綱引き（緊張）」→ 支え合う背骨（脱力）</h3>
+          <p class="ep-sub">Mrボディハック定番の「お腹と腰の綱引き」を、言葉ゼロの美術アニメーションへ翻訳した主力案。</p>
+          <div class="ep-facts">
+            <div><span class="ep-fact-label">冒頭1.5秒のつかみ</span>座る骨盤の前後から赤茶と群青の綱が引き合う</div>
+            <div><span class="ep-fact-label">音設計</span>C Major / 100 BPM・軽快で温かな解決・歌声なし</div>
+            <div><span class="ep-fact-label">無音溜め</span>13.0秒で完全無音0.5秒＋温かいハープ一音</div>
+          </div>
+        </div>
+        <div class="cuts-stack">
+          <article class="cut-card">
+            <div class="cut-top"><span class="cut-label">場面 1：前後の綱引き</span><span class="cut-range">0.0〜7.0秒</span></div>
+            <ul class="subbeat-list">
+              <li><strong>0.0〜2.0秒</strong>椅子に座る横シルエット。骨盤の前（お腹側）と後ろ（腰側）から逆向きに引き始めます。</li>
+              <li><strong>2.0〜7.0秒</strong>前後の緊張が交互に強まり、腰まわりの絹膜がねじれてしわを寄せます。</li>
+            </ul>
+            <div class="cut-meta"><div><b>音・効果音：</b>乾いた麻綱が張る低い音 → 小さな木片の傾き音</div><div><b>カメラ：</b>真横から骨盤を水平に捉える</div></div>
+          </article>
+          <article class="cut-card">
+            <div class="cut-top"><span class="cut-label">場面 2：中央の結び目</span><span class="cut-range">7.0〜13.0秒</span></div>
+            <ul class="subbeat-list">
+              <li><strong>7.0〜12.5秒</strong>お腹側の直線と腰側の群青・金の波が背骨の中心へ押し合い、渦を描きます。</li>
+              <li><strong>12.5〜13.0秒</strong>中央の結び目が、ひと雫の金として静止します。</li>
+            </ul>
+            <div class="cut-meta"><div><b>音・効果音：</b>弾む弦と筆の走り → 結び目への静けさ</div><div><b>カメラ：</b>背骨の中心へわずかに前進</div></div>
+          </article>
+          <article class="cut-card">
+            <div class="cut-top"><span class="cut-label">場面 3：水平に支え合う</span><span class="cut-range">13.0〜20.0秒</span></div>
+            <ul class="subbeat-list">
+              <li><strong>13.0〜13.5秒</strong>完全無音。引っ張る力が一瞬ふっとほどけます。</li>
+              <li><strong>13.5〜20.0秒</strong>前後の綱が「両脇から穏やかに支える柱と波」へ変わり、骨盤が落ち着いて背骨がすっと立ちます。</li>
+            </ul>
+            <div class="cut-meta"><div><b>音・効果音：</b>0.5秒無音 → 温かいハープ → 朝のギターと弦</div><div><b>カメラ：</b>座る姿勢全体の伸びやかさへ少し引く</div></div>
+          </article>
+        </div>
+        <div class="safety-note">
+          <strong>表現の安心確認：</strong>「腰痛が治る」等の断定はせず、お腹側と腰側の力のつり合いという仕組みを0.3秒で伝える日常比喩にしています。
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Collapsible Production Prompt Pack -->
+    <section aria-labelledby="sec-prompts">
+      <div class="sec-head">
+        <span class="sec-kicker">Production Ready</span>
+        <h2 id="sec-prompts">EP01 動画制作プロンプト一式</h2>
+        <p class="sec-desc">画風と構成にOKが出たら、下の指示文を使ってそのまま24秒の動画制作へ進めます（開いて1タップでコピー可能）。</p>
+      </div>
+
+      <details class="prompt-pack">
+        <summary>
+          <span>EP01 制作指示文を開く（画像4枚・映像3本・音楽1本）</span>
+          <span class="summary-pill">開閉</span>
+        </summary>
+
+        <div class="prompt-group">
+          <h4>Nano Banana 3（主要画 4枚）</h4>
+          <div class="prompt-item">
+            <div class="prompt-item-top">
+              <span class="prompt-item-label">主要画 1（0〜2.5秒 つかみ）</span>
+              <button type="button" class="copy-btn" data-copy="nb1">コピー</button>
+            </div>
+            <pre class="prompt-code" id="nb1">Vertical 9:16 editorial museum fine-art illustration. Side-three-quarter upper-body silhouette of a calm modern adult gently looking slightly downward (everyday subtle forward-head posture). Around the upper neck and shoulders, rigid matte ivory plaster and muted terracotta-red (#B84A39) architectural geometric blocks and crisp charcoal-ink (#1C2521) orthogonal lines grip tightly as a metaphor for tension. Organic deep cobalt-indigo (#254B7C) and warm brass-gold (#B88E3E) thick impasto oil-paint brushstrokes begin swirling upward from the lower spine. Sunlit warm linen museum gallery background (#F4EFE6), soft natural oblique 4600K morning daylight, matte shadows, 40%+ calm negative space. No text, no neon, no plastic 3D, no historical painter likeness.</pre>
+          </div>
+          <div class="prompt-item">
+            <div class="prompt-item-top">
+              <span class="prompt-item-label">主要画 2（8〜15秒 衝突）</span>
+              <button type="button" class="copy-btn" data-copy="nb2">コピー</button>
+            </div>
+            <pre class="prompt-code" id="nb2">Vertical 9:16 dynamic semi-abstract anatomical fine-art illustration focusing on the upper back, neck, and shoulder blades. Rigid matte terracotta-red (#B84A39) and dark charcoal-ink (#1C2521) rectilinear geometric bars collide mid-air with sweeping cobalt-indigo (#254B7C) and warm brass-gold (#B88E3E) thick impasto oil-paint brushstrokes and airy translucent pearl-silk fabric veils flowing like muscle fascia. Sunlit warm linen museum gallery background (#F4EFE6), natural oblique 4600K daylight, gentle grounded shadows, 40% breathing space. No text, no neon, no gore, no plastic 3D, no historical painter likeness.</pre>
+          </div>
+          <div class="prompt-item">
+            <div class="prompt-item-top">
+              <span class="prompt-item-label">主要画 3（16.5秒 無音の一点）</span>
+              <button type="button" class="copy-btn" data-copy="nb3">コピー</button>
+            </div>
+            <pre class="prompt-code" id="nb3">Vertical 9:16 minimalist museum macro close-up with 50% calm warm linen negative space (#F4EFE6). At dead center, the crisp corner of a slender dark charcoal-ink (#1C2521) geometric bar delicately meets the fine tapering tip of a brass-gold (#B88E3E) and cobalt-indigo (#254B7C) thick impasto oil-paint brush wave at a single calm point. Suspended right at the contact point is one small translucent warm-gold oil droplet catching soft morning window light. Extreme stillness and elegance. No text, no neon, no sparks, no human faces, no plastic 3D.</pre>
+          </div>
+          <div class="prompt-item">
+            <div class="prompt-item-top">
+              <span class="prompt-item-label">主要画 4（18〜24秒 全身調和）</span>
+              <button type="button" class="copy-btn" data-copy="nb4">コピー</button>
+            </div>
+            <pre class="prompt-code" id="nb4">Vertical 9:16 serene museum fine-art portrait, back-three-quarter view of a calm modern adult standing tall in effortless upright relaxed posture bathed in soft morning sunlight. Along the spine and shoulders, crisp charcoal-ink (#1C2521) architectural lines and matte ivory plaster geometry form balanced, open, supportive lattice lines seamlessly fused with luminous cobalt-indigo (#254B7C) and warm brass-gold (#B88E3E) impasto oil curves and airy translucent pearl-silk veils cascading softly. Uplifting unity rather than victory. Warm linen background (#F4EFE6), 40%+ negative space, zero text, zero neon, zero plastic 3D.</pre>
+          </div>
+        </div>
+
+        <div class="prompt-group">
+          <h4>Google Flow Omni 1.2 Flash（映像 3本 × 8秒）</h4>
+          <div class="prompt-item">
+            <div class="prompt-item-top">
+              <span class="prompt-item-label">映像 1（0〜8秒・開始画：主要画1）</span>
+              <button type="button" class="copy-btn" data-copy="om1">コピー</button>
+            </div>
+            <pre class="prompt-code" id="om1">Start from KF01. Natural sunlit museum editorial motion, smooth 24fps, warm 4600K oblique daylight on matte linen canvas background. 0-2.5s: the adult gently tilts their head slightly forward while matte terracotta plaster blocks and crisp charcoal-ink lines subtly lock around the upper neck. 2.5-5.5s: deep cobalt-indigo and warm brass-gold impasto oil-paint curves gracefully rise along the lower spine and curl softly toward the rigid blocks. 5.5-8.0s: the swirling paint wave expands calmly as the camera performs a slow gentle dolly-in toward the upper back. Subtle pearl-silk veil follow-through. No text, no neon, no random lip movement, no plastic reflections.</pre>
+          </div>
+          <div class="prompt-item">
+            <div class="prompt-item-top">
+              <span class="prompt-item-label">映像 2（8〜16秒・開始画：主要画2）</span>
+              <button type="button" class="copy-btn" data-copy="om2">コピー</button>
+            </div>
+            <pre class="prompt-code" id="om2">Start from KF02. Tactile painterly cinema motion, smooth 24fps on warm linen canvas (#F4EFE6). 0-2.5s: rigid matte terracotta geometric bars and dark ink planes sweep into gentle collision with thick cobalt-indigo and brass-gold oil-paint waves across the shoulder blades. 2.5-5.5s: translucent pearl-silk fascia veils billow and stretch gracefully around the sculptural upper back forms in realistic delayed follow-through. 5.5-8.0s: motion gradually decelerates into calm slow-motion as one sharp dark-ink corner and one fine gold-tipped brush stroke drift toward a single serene center point. No explosions, no neon, no gore, no camera shake, no text.</pre>
+          </div>
+          <div class="prompt-item">
+            <div class="prompt-item-top">
+              <span class="prompt-item-label">映像 3（16〜24秒・主要画3 → 主要画4）</span>
+              <button type="button" class="copy-btn" data-copy="om3">コピー</button>
+            </div>
+            <pre class="prompt-code" id="om3">Smooth museum cinema transition starting from KF03 and resolving harmoniously into KF04. 0-1.0s: complete serene stillness on the single contact point where the dark-ink corner meets the golden brush tip around a suspended translucent warm-gold oil droplet catching daylight. 1.0-4.0s: the droplet gently dissolves outward into flowing cobalt-gold impasto ripples that transform rigid blocking lines into open supportive lattice harmony while pearl-silk veils soften and fall calmly. 4.0-8.0s: slow graceful pull-back revealing the upright relaxed adult silhouette in calm morning window light, shoulders softly dropped, balanced unity. No neon, no halos, no text, no harsh cuts.</pre>
+          </div>
+        </div>
+
+        <div class="prompt-group">
+          <h4>Lyria 3.5（音楽 24秒・朝の長調と無音溜め）</h4>
+          <div class="prompt-item">
+            <div class="prompt-item-top">
+              <span class="prompt-item-label">BGM 指示文（歌声なし）</span>
+              <button type="button" class="copy-btn" data-copy="ly1">コピー</button>
+            </div>
+            <pre class="prompt-code" id="ly1">Instrumental only, strictly no vocals, no singing, no choir, no humming, no speech. Bright, sunlit, sophisticated modern acoustic chamber film score, Key of G major, 98 BPM, warm museum gallery acoustics. 0-8s: playful rhythmic dialogue between delicate dry wood percussion, gentle pizzicato strings, and airy acoustic harp. 8-15.5s: subtle uplifting crescendo with warm felt piano and cello ostinato weaving crisp tension and flowing warmth together. 16.0-16.5s: dramatic pull-back tapering smoothly. 16.5-17.0s: complete crisp half-second silence followed by one pure resonant high harp harmonic chime. 17.0-24.0s: blooming, joyful, serene full chamber strings, harp arpeggios, and bright major-9th piano resolving calmly at the end. Zero dark drones, zero eerie suspense, zero electronic synths.</pre>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- Section 4: Comments status -->
+    <section aria-labelledby="sec-comments">
+      <div class="comments-card">
+        <h3 id="sec-comments">Instagramコメント欄の分析枠（未確認）</h3>
+        <p>アカウント保護のため、Instagramのページは自動取得していません。上位コメントのスクリーンショットをお送りいただければ、実際の声に合わせて以下を追記・調整します。</p>
+        <ul>
+          <li>一番反応が集まった場面（0.5秒の無音溜めか、調和オチか）</li>
+          <li>「どう作ったの？」など技法への質問の割合</li>
+          <li>海外・国内それぞれのコメントで使われている言葉づかい</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      Mrボディハック（WHO基準カイロプラクター）｜社内・制作確認用プレビュー（検索非表示）
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // Episode tab switcher
+      var tabs = document.querySelectorAll('.tab-btn');
+      var panels = document.querySelectorAll('.ep-panel');
+
+      tabs.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var targetId = 'panel-' + btn.dataset.ep;
+          tabs.forEach(function (t) {
+            t.setAttribute('aria-selected', t === btn ? 'true' : 'false');
+          });
+          panels.forEach(function (p) {
+            p.classList.toggle('active', p.id === targetId);
+          });
+        });
+      });
+
+      // EP01 interactive gallery & timeline sync
+      var frames = document.querySelectorAll('#ep01-gallery .frame-card');
+      var beatBtns = document.querySelectorAll('#ep01-beats .beat-btn');
+      var cutCards = document.querySelectorAll('#ep01-cuts .cut-card');
+
+      function selectBeat(cutKey, frameIndex, scrollToCut) {
+        frames.forEach(function (el, idx) {
+          el.classList.toggle('is-selected', idx === Number(frameIndex));
+        });
+        beatBtns.forEach(function (btn) {
+          btn.classList.toggle('is-selected', Number(btn.dataset.frame) === Number(frameIndex));
+        });
+        var matchedCard = null;
+        cutCards.forEach(function (card) {
+          var match = card.dataset.cutCard === cutKey;
+          card.classList.toggle('is-highlighted', match);
+          if (match) matchedCard = card;
+        });
+        if (scrollToCut && matchedCard) {
+          matchedCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      }
+
+      frames.forEach(function (card) {
+        card.addEventListener('click', function () {
+          selectBeat(card.dataset.cut, card.dataset.frame, true);
+        });
+      });
+
+      beatBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectBeat(btn.dataset.cut, btn.dataset.frame, false);
+        });
+      });
+
+      // Copy-to-clipboard buttons
+      document.querySelectorAll('.copy-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = document.getElementById(btn.dataset.copy);
+          if (!target) return;
+          var text = target.textContent;
+          var done = function () {
+            btn.classList.add('copied');
+            btn.textContent = '完了';
+            setTimeout(function () {
+              btn.classList.remove('copied');
+              btn.textContent = 'コピー';
+            }, 1600);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done).catch(function () {
+              fallbackCopy(text, done);
+            });
+          } else {
+            fallbackCopy(text, done);
+          }
+        });
+      });
+
+      function fallbackCopy(text, cb) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        cb();
+      }
+    })();
+  </script>
+</body>
+</html>
