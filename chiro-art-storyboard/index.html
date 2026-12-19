@@ -899,6 +899,48 @@
       color: var(--muted);
     }
 
+    /* Video Switcher Tabs */
+    .vid-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .vid-tab-btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 11px 18px;
+      min-height: 46px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .vid-tab-btn:hover {
+      border-color: var(--green);
+    }
+
+    .vid-tab-btn[aria-selected="true"] {
+      background: var(--green);
+      color: #FAF8F5;
+      border-color: var(--green);
+    }
+
+    .vid-panel {
+      display: none;
+    }
+
+    .vid-panel.active {
+      display: block;
+      animation: fadeIn 0.22s ease;
+    }
+
     /* Chiropractic Battle Variations Grid */
     .variations-grid {
       display: grid;
@@ -1005,29 +1047,62 @@
   </header>
 
   <main class="wrap">
-    <!-- Section 0: Finished EP01 Screening Player -->
+    <!-- Section 0: Finished Videos A/B Switcher (Default: Variation D) -->
     <section aria-labelledby="sec-screening">
-      <div class="screening-grid">
-        <div class="video-frame">
-          <video controls playsinline preload="metadata" poster="./kf01_hook.jpg">
-            <source src="./MBH_chiro_art_ep01_v2_web.mp4" type="video/mp4">
-            お使いの環境では動画を再生できません。下のボタンから保存してご覧ください。
-          </video>
-        </div>
-        <div class="screening-info">
-          <span class="sec-kicker">EP01 Screening (BGM刷新版 v2)</span>
-          <h2 id="sec-screening">EP01 完成動画 試写プレイヤー</h2>
-          <p class="sec-desc">
-            BGMを一新しました。前半は勢いのある弦とピアノの対決調、15.7秒で0.5秒の完全無音に落とし、金の雫がほどける瞬間にハープと壮大なオーケストラへ一気に開きます。
-          </p>
-          <div class="video-specs">
-            <div class="video-spec-row"><span>長さ・画角</span><strong>23.7秒 ／ 縦型 9:16（1080p・24fps）</strong></div>
-            <div class="video-spec-row"><span>前半（0〜15.7秒）</span><strong>疾走する弦楽×ピアノの対決調</strong></div>
-            <div class="video-spec-row"><span>無音溜め</span><strong>15.68〜16.18秒（完全無音 0.5秒）</strong></div>
-            <div class="video-spec-row"><span>後半（16.2〜23.7秒）</span><strong>ハープ一閃 → 明るいオーケストラ解放</strong></div>
+      <div class="vid-tabs" role="tablist" aria-label="完成動画切替">
+        <button type="button" class="vid-tab-btn" role="tab" id="vtab-varD" aria-selected="true" aria-controls="vpanel-varD" data-vid="varD">NEW D案：ダ・ヴィンチ × クリムト</button>
+        <button type="button" class="vid-tab-btn" role="tab" id="vtab-ep01" aria-selected="false" aria-controls="vpanel-ep01" data-vid="ep01">EP01：美術館リネン版</button>
+      </div>
+
+      <div id="vpanel-varD" class="vid-panel active" role="tabpanel" aria-labelledby="vtab-varD">
+        <div class="screening-grid">
+          <div class="video-frame">
+            <video id="video-varD" controls playsinline preload="metadata" poster="./varD_davinci_klimt.jpg">
+              <source src="./MBH_chiro_art_varD_web.mp4" type="video/mp4">
+              お使いの環境では動画を再生できません。下のボタンから保存してご覧ください。
+            </video>
           </div>
-          <a class="dl-btn" href="./MBH_chiro_art_ep01_v2_web.mp4" download="MBH_chiro_art_ep01_neck_v2.mp4">動画を保存する（MP4）</a>
-          <span class="dl-note">スマホ再生向けの軽量試写版（8.0MB・言葉ゼロ・文字被り0px）です。</span>
+          <div class="screening-info">
+            <span class="sec-kicker">Variation D Screening (NEW)</span>
+            <h2 id="sec-screening">D案 完成動画：万力と金箔の調和バトル</h2>
+            <p class="sec-desc">
+              食いしばる顎と首の付け根（第1頸椎）を、赤い万力と黄金の神経螺旋で描いたダ・ヴィンチ × クリムト金箔版です。EP01とは完全別曲の2段階BGMを合わせています。
+            </p>
+            <div class="video-specs">
+              <div class="video-spec-row"><span>長さ・画角</span><strong>23.7秒 ／ 縦型 9:16（24fps・720p試写）</strong></div>
+              <div class="video-spec-row"><span>前半（0〜15.7秒）</span><strong>ルネサンス弦楽×古時計と万力の刻み音</strong></div>
+              <div class="video-spec-row"><span>無音溜め</span><strong>15.68〜16.18秒（首の付け根・完全無音0.5秒）</strong></div>
+              <div class="video-spec-row"><span>後半（16.2〜23.7秒）</span><strong>澄んだ鐘の一音 → 黄金のピアノ＆弦楽</strong></div>
+            </div>
+            <a class="dl-btn" href="./MBH_chiro_art_varD_web.mp4" download="MBH_chiro_art_varD_davinci_klimt.mp4">D案動画を保存する（MP4）</a>
+            <span class="dl-note">スマホ比較視聴向けの軽量試写版（4.7MB・言葉ゼロ・文字被り0px）です。</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="vpanel-ep01" class="vid-panel" role="tabpanel" aria-labelledby="vtab-ep01">
+        <div class="screening-grid">
+          <div class="video-frame">
+            <video id="video-ep01" controls playsinline preload="metadata" poster="./kf01_hook.jpg">
+              <source src="./MBH_chiro_art_ep01_v2_web.mp4" type="video/mp4">
+              お使いの環境では動画を再生できません。下のボタンから保存してご覧ください。
+            </video>
+          </div>
+          <div class="screening-info">
+            <span class="sec-kicker">EP01 Screening (BGM刷新版 v2)</span>
+            <h2>EP01 完成動画：首の「緊張ブロック」対「脱力の波」</h2>
+            <p class="sec-desc">
+              美術館リネン背景の初期試作です。前半は勢いのある弦とピアノの対決調、15.7秒の0.5秒無音溜めから、ハープと壮大なオーケストラへ一気に開きます。
+            </p>
+            <div class="video-specs">
+              <div class="video-spec-row"><span>長さ・画角</span><strong>23.7秒 ／ 縦型 9:16（24fps・720p試写）</strong></div>
+              <div class="video-spec-row"><span>前半（0〜15.7秒）</span><strong>疾走する弦楽×ピアノの対決調</strong></div>
+              <div class="video-spec-row"><span>無音溜め</span><strong>15.68〜16.18秒（完全無音 0.5秒）</strong></div>
+              <div class="video-spec-row"><span>後半（16.2〜23.7秒）</span><strong>ハープ一閃 → 明るいオーケストラ解放</strong></div>
+            </div>
+            <a class="dl-btn" href="./MBH_chiro_art_ep01_v2_web.mp4" download="MBH_chiro_art_ep01_neck_v2.mp4">EP01動画を保存する（MP4）</a>
+            <span class="dl-note">スマホ比較視聴向けの軽量試写版（4.7MB・言葉ゼロ・文字被り0px）です。</span>
+          </div>
         </div>
       </div>
     </section>
@@ -1530,6 +1605,26 @@
 
   <script>
     (function () {
+      // Video A/B switcher (pauses inactive video so audio never overlaps)
+      var vtabs = document.querySelectorAll('.vid-tab-btn');
+      var vpanels = document.querySelectorAll('.vid-panel');
+      vtabs.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var targetId = 'vpanel-' + btn.dataset.vid;
+          vtabs.forEach(function (t) {
+            t.setAttribute('aria-selected', t === btn ? 'true' : 'false');
+          });
+          vpanels.forEach(function (p) {
+            var active = p.id === targetId;
+            p.classList.toggle('active', active);
+            if (!active) {
+              var v = p.querySelector('video');
+              if (v && !v.paused) v.pause();
+            }
+          });
+        });
+      });
+
       // Episode tab switcher
       var tabs = document.querySelectorAll('.tab-btn');
       var panels = document.querySelectorAll('.ep-panel');
