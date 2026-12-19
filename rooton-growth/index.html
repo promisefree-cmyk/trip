@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Rooton HP成長ダッシュボード（1日1,000人計画）</title>
+  <style>
+    :root {
+      --bg: #f6f5f0;
+      --card: #ffffff;
+      --ink: #1a2420;
+      --muted: #5a6862;
+      --line: #dfe4e0;
+      --primary: #1d352a;
+      --accent: #2e6f50;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --red: #b91c1c;
+      --red-bg: #fef2f2;
+      --green-bg: #f0fdf4;
+      --slate-bg: #f1f5f9;
+      --r: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 16px 14px 56px; }
+    header {
+      background: linear-gradient(135deg, #1d352a 0%, #2a5340 100%);
+      color: #fff;
+      border-radius: var(--r);
+      padding: 18px 20px;
+      margin-bottom: 14px;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      background: rgba(255,255,255,.16);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 { margin: 0 0 4px; font-size: clamp(19px, 3.6vw, 25px); line-height: 1.3; }
+    .sub { margin: 0; font-size: 12.5px; opacity: .88; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .card h2 { margin: 0 0 10px; font-size: 15px; font-weight: 800; color: var(--primary); }
+    .goal-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .goal-big { font-size: 26px; font-weight: 800; color: var(--primary); }
+    .bar { background: #e6ece8; height: 11px; border-radius: 999px; overflow: hidden; margin-bottom: 12px; }
+    .bar > div { height: 100%; background: linear-gradient(90deg, #1d352a, #2e6f50); border-radius: 999px; }
+    .pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
+    .pillar { background: #f8faf8; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+    .pillar b { display: block; font-size: 12.5px; color: var(--primary); }
+    .pillar .num { font-size: 18px; font-weight: 800; color: var(--accent); }
+    .pillar span { display: block; font-size: 11px; color: var(--muted); }
+    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
+    .tab {
+      min-height: 40px; border: 1px solid var(--line); background: #fff; color: var(--ink);
+      border-radius: 10px; font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+    .tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 8px; }
+    .kpi { background: #f8faf8; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+    .kpi .k-lbl { font-size: 11px; color: var(--muted); font-weight: 700; }
+    .kpi .k-val { font-size: 21px; font-weight: 800; color: var(--primary); margin-top: 2px; }
+    .kpi .k-val.warn { color: var(--amber); }
+    .kpi .k-val.good { color: var(--accent); }
+    .scroll-x { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 580px; }
+    th, td { padding: 8px 6px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+    th:first-child, td:first-child { text-align: left; white-space: normal; word-break: break-all; }
+    th { font-size: 11px; color: var(--muted); font-weight: 700; background: #f8faf8; }
+    .badge { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 700; }
+    .b-fix { background: var(--red-bg); color: var(--red); }
+    .b-opp { background: var(--amber-bg); color: var(--amber); }
+    .b-ok { background: var(--green-bg); color: var(--accent); }
+    .b-col { background: var(--slate-bg); color: #475569; }
+    .dbar { display: grid; grid-template-columns: 92px 1fr 64px; gap: 6px; align-items: center; font-size: 12px; margin-bottom: 6px; }
+    .dbar .track { background: #e6ece8; height: 11px; border-radius: 4px; overflow: hidden; }
+    .dbar .fill { height: 100%; }
+    ul.clean { margin: 0; padding-left: 18px; font-size: 13px; }
+    ul.clean li { margin-bottom: 6px; }
+    svg.chart { width: 100%; height: 170px; display: block; }
+    .note-foot { font-size: 11px; color: var(--muted); text-align: center; margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="eyebrow">Rooton Chiropractic｜自律成長コックピット</span>
+      <h1>HPアクセス解析 ＆ 1日1,000人計画</h1>
+      <p class="sub" id="updated-line">データ読込中...</p>
+    </header>
+
+    <div class="card">
+      <h2>🎯 60日・1日1,000人ロードマップ（2026/12/20 → 2027/02/18）</h2>
+      <div class="goal-head">
+        <div class="goal-big" id="goal-now">— <span style="font-size:13px;font-weight:600;color:#5a6862;">人/日（7日平均）</span></div>
+        <div style="font-size:12px;font-weight:700;color:#5a6862;" id="goal-meta">—</div>
+      </div>
+      <div class="bar"><div id="goal-bar" style="width:1%;"></div></div>
+      <div class="pillars" id="pillars"></div>
+    </div>
+
+    <div class="card">
+      <h2>📊 詳細アクセス・直帰率・滞在時間</h2>
+      <div class="tabs">
+        <button class="tab" type="button" data-p="d1">本日</button>
+        <button class="tab active" type="button" data-p="d7">過去7日</button>
+        <button class="tab" type="button" data-p="d30">過去30日</button>
+      </div>
+      <div class="kpi-grid" id="kpi-grid"></div>
+    </div>
+
+    <div class="card">
+      <h2>📈 過去14日間の推移（UU・PV）</h2>
+      <svg class="chart" id="chart" viewBox="0 0 640 170" preserveAspectRatio="none"></svg>
+      <div style="font-size:11px;color:#5a6862;display:flex;gap:14px;margin-top:6px;">
+        <span><span style="display:inline-block;width:10px;height:10px;background:#cde0d5;border-radius:2px;margin-right:4px;"></span>PV</span>
+        <span><span style="display:inline-block;width:10px;height:3px;background:#1d352a;vertical-align:middle;margin-right:4px;"></span>訪問者数(UU)</span>
+      </div>
+    </div>
+
+    <div class="card" id="dwell-card">
+      <h2>⏱️ 滞在時間の4段階分布（過去30日）</h2>
+      <div id="dwell-bars"></div>
+    </div>
+
+    <div class="card">
+      <h2>🧭 流入チャネル別（PV・直帰率・滞在時間・予約）</h2>
+      <div class="scroll-x">
+        <table>
+          <thead><tr><th>チャネル</th><th>PV</th><th>直帰率</th><th>平均滞在</th><th>反応率</th><th>予約</th><th>CVR</th></tr></thead>
+          <tbody id="ch-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🏆 ページ別 診断ランキング（過去30日 上位35頁）</h2>
+      <div class="scroll-x">
+        <table>
+          <thead><tr><th>ページ</th><th>PV</th><th>直帰率</th><th>即離脱</th><th>滞在</th><th>熟読率</th><th>予約</th><th>判定</th></tr></thead>
+          <tbody id="pg-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🩺 自動診断・優先アクション Top 4</h2>
+      <ul class="clean" id="rx-list"></ul>
+    </div>
+
+    <div class="card">
+      <h2>⚙️ 毎日の自動運転ログ（直近10件）</h2>
+      <ul class="clean" id="log-list"></ul>
+    </div>
+
+    <p class="note-foot">Cookieレス匿名計測・個人特定データ非保存・毎日 07:15 JST 自動更新</p>
+  </div>
+
+  <script>
+    const fmt = (v, suffix = '') => (v === null || v === undefined || Number.isNaN(v)) ? '—' : `${v}${suffix}`;
+    const badgeMap = {
+      needs_fix: ['要改善', 'b-fix'],
+      opportunity: ['予約強化', 'b-opp'],
+      healthy: ['良好', 'b-ok'],
+      collecting: ['収集中', 'b-col']
+    };
+    let DATA = null;
+
+    function renderKPIs(period) {
+      if (!DATA) return;
+      const p = DATA[period] || {};
+      const ux = p.ux || (DATA.d30 && DATA.d30.ux) || {};
+      const items = [
+        ['訪問者数 (UU)', fmt(p.uu || 0, '人'), ''],
+        ['閲覧数 (PV)', fmt(p.pv || 0, ' PV'), ''],
+        ['予約遷移', fmt(p.booking || 0, '件'), 'warn'],
+        ['電話タップ', fmt(p.tel || 0, '件'), ''],
+      ];
+      if (period !== 'd1') {
+        items.push(
+          ['直帰率', fmt(ux.bounce_rate, '%'), (ux.bounce_rate >= 70 ? 'warn' : '')],
+          ['0-5秒即離脱率', fmt(ux.instant_bounce_rate, '%'), (ux.instant_bounce_rate >= 35 ? 'warn' : '')],
+          ['平均滞在時間', fmt(ux.avg_dwell, '秒'), ''],
+          ['30秒熟読率', fmt(ux.deep_read_rate, '%'), 'good'],
+          ['反応率(ENG)', fmt(ux.engagement_rate, '%'), 'good'],
+          ['平均スクロール', fmt(ux.avg_scroll, '%'), '']
+        );
+      }
+      document.getElementById('kpi-grid').innerHTML = items.map(([k, v, cls]) =>
+        `<div class="kpi"><div class="k-lbl">${k}</div><div class="k-val ${cls}">${v}</div></div>`
+      ).join('');
+    }
+
+    function renderChart(series) {
+      const svg = document.getElementById('chart');
+      if (!series || !series.length) return;
+      const W = 640, H = 170, padL = 8, padR = 8, padT = 16, padB = 22;
+      const maxVal = Math.max(5, ...series.map(d => Math.max(d.pv || 0, d.uu || 0)));
+      const bw = (W - padL - padR) / series.length;
+      let out = '';
+      const pts = [];
+      series.forEach((d, i) => {
+        const cx = padL + i * bw + bw / 2;
+        const ph = ((d.pv || 0) / maxVal) * (H - padT - padB);
+        out += `<rect x="${cx - bw * 0.28}" y="${H - padB - ph}" width="${bw * 0.56}" height="${Math.max(1, ph)}" rx="3" fill="#cde0d5"/>`;
+        const uy = H - padB - ((d.uu || 0) / maxVal) * (H - padT - padB);
+        pts.push(`${cx},${uy}`);
+        if (i % 2 === 0 || i === series.length - 1) {
+          out += `<text x="${cx}" y="${H - 6}" font-size="10" text-anchor="middle" fill="#5a6862">${(d.date || '').slice(5)}</text>`;
+        }
+      });
+      out += `<polyline fill="none" stroke="#1d352a" stroke-width="2.5" points="${pts.join(' ')}"/>`;
+      pts.forEach(pt => {
+        const [x, y] = pt.split(',');
+        out += `<circle cx="${x}" cy="${y}" r="3" fill="#1d352a"/>`;
+      });
+      svg.innerHTML = out;
+    }
+
+    fetch('./data.json?t=' + Date.now())
+      .then(r => r.json())
+      .then(d => {
+        DATA = d;
+        document.getElementById('updated-line').textContent =
+          `最終更新：${d.generated_at}｜テーマ v${d.theme_version || '—'}｜配線スコア ${d.room_audit?.wiring_readiness_score ?? '—'}点 / CRO ${d.room_audit?.cro_gate_score ?? '—'}点`;
+
+        const rm = d.roadmap || {};
+        document.getElementById('goal-now').innerHTML =
+          `${rm.current_d7_avg_uu ?? 0} <span style="font-size:13px;font-weight:600;color:#5a6862;">人/日（7日平均・目標1,000人）</span>`;
+        document.getElementById('goal-meta').textContent =
+          `残り ${rm.days_left ?? 60}日｜本日の標準ペース目安 ${rm.expected_uu_today ?? 10}人/日（達成 ${rm.achievement_pct ?? 0}%）`;
+        document.getElementById('goal-bar').style.width = `${Math.max(1.5, Math.min(100, rm.achievement_pct || 0))}%`;
+
+        document.getElementById('pillars').innerHTML = Object.values(rm.channel_goals || {}).map(p =>
+          `<div class="pillar"><b>${p.label}</b><div class="num">${p.target_uu_day}人/日</div><span>${p.desc}</span></div>`
+        ).join('');
+
+        renderKPIs('d7');
+        renderChart(d.daily_14d || []);
+
+        const buckets = (d.d30?.ux?.dwell_buckets) || [0,0,0,0];
+        const bTot = buckets.reduce((a,b)=>a+b,0);
+        const bMeta = [
+          ['0〜5秒(即離脱)', '#c05640'],
+          ['5〜15秒', '#d97706'],
+          ['15〜60秒', '#2e6f50'],
+          ['60秒以上(熟読)', '#166534'],
+        ];
+        document.getElementById('dwell-bars').innerHTML = bTot === 0
+          ? '<p style="margin:0;font-size:12.5px;color:#5a6862;">新計測が稼働開始しました。訪問が貯まり次第ここに4段階の滞在時間分布が表示されます。</p>'
+          : bMeta.map(([lbl, col], idx) => {
+              const cnt = buckets[idx] || 0;
+              const pct = Math.round((cnt / bTot) * 1000) / 10;
+              return `<div class="dbar"><span>${lbl}</span><div class="track"><div class="fill" style="width:${pct}%;background:${col};"></div></div><span style="text-align:right;font-weight:700;">${pct}% (${cnt})</span></div>`;
+            }).join('');
+
+        document.getElementById('ch-body').innerHTML = (d.channels_30d || []).filter(c => c.pv > 0 || c.cv > 0).map(c =>
+          `<tr><td><strong>${c.label}</strong></td><td>${c.pv}</td><td>${fmt(c.bounce_rate,'%')}</td><td>${fmt(c.avg_dwell,'秒')}</td><td>${fmt(c.engagement_rate,'%')}</td><td>${c.cv}</td><td>${c.cvr}%</td></tr>`
+        ).join('') || '<tr><td colspan="7" style="text-align:center;color:#5a6862;">まだ集計対象データがありません</td></tr>';
+
+        document.getElementById('pg-body').innerHTML = (d.page_diagnostics_30d || []).map(p => {
+          const [bl, bc] = badgeMap[p.status] || badgeMap.collecting;
+          return `<tr><td><code>${p.path}</code></td><td>${p.pv}</td><td>${fmt(p.bounce_rate,'%')}</td><td>${fmt(p.instant_bounce_rate,'%')}</td><td>${fmt(p.avg_dwell,'秒')}</td><td>${fmt(p.deep_read_rate,'%')}</td><td>${p.cv}</td><td><span class="badge ${bc}">${bl}</span></td></tr>`;
+        }).join('') || '<tr><td colspan="8" style="text-align:center;color:#5a6862;">まだ集計対象データがありません</td></tr>';
+
+        document.getElementById('rx-list').innerHTML = (rm.prescriptions || []).map(x => `<li>${x}</li>`).join('');
+        document.getElementById('log-list').innerHTML = (d.recent_actions || []).map(l =>
+          `<li><strong>${l.at}</strong>｜${l.summary}</li>`
+        ).join('') || '<li>初回実行済み</li>';
+      })
+      .catch(() => {
+        document.getElementById('updated-line').textContent = 'データ読み込みに失敗しました。少し待って再読み込みしてください。';
+      });
+
+    document.querySelectorAll('.tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b === btn));
+        renderKPIs(btn.dataset.p);
+      });
+    });
+  </script>
+</body>
+</html>
