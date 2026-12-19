@@ -785,6 +785,109 @@
       font-size: 12.5px;
       color: var(--muted);
     }
+
+    /* Screening Player */
+    .screening-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+      gap: 28px;
+      align-items: center;
+    }
+
+    @media (max-width: 820px) {
+      .screening-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+    }
+
+    .video-frame {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: 0 18px 42px rgba(27, 59, 43, 0.12);
+      max-width: 380px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .video-frame video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      border-radius: 10px;
+      background: #1C2521;
+      object-fit: cover;
+    }
+
+    .screening-info h2 {
+      margin-bottom: 10px;
+    }
+
+    .video-specs {
+      margin: 16px 0 22px;
+      padding: 16px 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      display: grid;
+      gap: 10px;
+      font-size: 14px;
+    }
+
+    .video-spec-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid rgba(28, 37, 33, 0.08);
+      padding-bottom: 8px;
+    }
+
+    .video-spec-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .video-spec-row span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .video-spec-row strong {
+      color: var(--ink);
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .dl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      background: var(--green);
+      color: #FAF8F5;
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      box-shadow: 0 8px 20px rgba(27, 59, 43, 0.16);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .dl-btn:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .dl-note {
+      display: block;
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
   </style>
 </head>
 <body>
@@ -793,7 +896,7 @@
       <span class="eyebrow">Mrボディハック 映像企画プレビュー</span>
       <h1>「直線と曲線」が調和する<br>治療アニメーション絵コンテ</h1>
       <p class="hero-lead">
-        参考動画（45秒・言葉ゼロで感情の曲線と秩序の直線が交差し、一瞬の無音から街全体が整う作品）の核を、カイロプラクティックの「緊張」と「脱力」の物語へ翻訳しました。まずは最初の試作（EP01：首・スマホ首）の主要画4枚と24秒構成をご確認いただけます。
+        参考動画（45秒・言葉ゼロで感情の曲線と秩序の直線が交差し、一瞬の無音から街全体が整う作品）の核を、カイロプラクティックの「緊張」と「脱力」の物語へ翻訳しました。最初の試作（EP01：首・スマホ首）の完成動画をすぐ下でご確認いただけます。
       </p>
       <div class="meta-row">
         <span>監修方針：<strong>Mrボディハック（WHO基準カイロプラクター）</strong></span>
@@ -804,6 +907,33 @@
   </header>
 
   <main class="wrap">
+    <!-- Section 0: Finished EP01 Screening Player -->
+    <section aria-labelledby="sec-screening">
+      <div class="screening-grid">
+        <div class="video-frame">
+          <video controls playsinline preload="metadata" poster="./kf01_hook.jpg">
+            <source src="./MBH_chiro_art_ep01_web.mp4" type="video/mp4">
+            お使いの環境では動画を再生できません。下のボタンから保存してご覧ください。
+          </video>
+        </div>
+        <div class="screening-info">
+          <span class="sec-kicker">EP01 Screening</span>
+          <h2 id="sec-screening">EP01 完成動画 試写プレイヤー</h2>
+          <p class="sec-desc">
+            絵コンテから制作した最初の試作映像（23.7秒・縦型 9:16）です。音を出してご覧いただくと、15.7秒付近の0.5秒無音溜めから、金の雫がほどけて調和へ開く瞬間までそのまま体感できます。
+          </p>
+          <div class="video-specs">
+            <div class="video-spec-row"><span>長さ・画角</span><strong>23.7秒 ／ 縦型 9:16（1080p・24fps）</strong></div>
+            <div class="video-spec-row"><span>無音溜め</span><strong>15.68〜16.18秒（完全無音 0.5秒）</strong></div>
+            <div class="video-spec-row"><span>音楽・音</span><strong>明るい長調アコースティック＋自然な効果音</strong></div>
+            <div class="video-spec-row"><span>表現統一</span><strong>緊張 と 脱力（言葉ゼロ・文字被り0px）</strong></div>
+          </div>
+          <a class="dl-btn" href="./MBH_chiro_art_ep01_web.mp4" download="MBH_chiro_art_ep01_neck.mp4">動画を保存する（MP4）</a>
+          <span class="dl-note">スマホ再生向けの軽量試写版（8.6MB）です。</span>
+        </div>
+      </div>
+    </section>
+
     <!-- Section 1: Reference Mechanics -->
     <section aria-labelledby="sec-why">
       <div class="sec-head">
