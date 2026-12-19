@@ -860,6 +860,16 @@
       text-align: right;
     }
 
+    @media (max-width: 520px) {
+      .video-spec-row {
+        flex-direction: column;
+        gap: 2px;
+      }
+      .video-spec-row strong {
+        text-align: left;
+      }
+    }
+
     .dl-btn {
       display: inline-flex;
       align-items: center;
@@ -888,6 +898,94 @@
       font-size: 12.5px;
       color: var(--muted);
     }
+
+    /* Chiropractic Battle Variations Grid */
+    .variations-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    @media (max-width: 720px) {
+      .variations-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+    }
+
+    .var-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .var-art {
+      background: var(--surface);
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(28, 37, 33, 0.08);
+      aspect-ratio: 9 / 16;
+    }
+
+    .var-art img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .var-body {
+      padding: 4px 4px 6px;
+    }
+
+    .var-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--green);
+      background: var(--gold-soft);
+      border: 1px solid rgba(184, 142, 62, 0.35);
+      border-radius: 999px;
+      padding: 3px 10px;
+      margin-bottom: 8px;
+    }
+
+    .var-title {
+      font-family: var(--serif);
+      font-size: 19px;
+      font-weight: 600;
+      line-height: 1.4;
+      margin: 0 0 10px;
+      color: var(--ink);
+    }
+
+    .var-points {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 7px;
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+
+    .var-points li {
+      background: var(--surface);
+      border-radius: 8px;
+      padding: 8px 11px;
+      color: var(--ink);
+    }
+
+    .var-points b {
+      color: var(--green);
+      font-weight: 700;
+      margin-right: 4px;
+    }
   </style>
 </head>
 <body>
@@ -912,25 +1010,96 @@
       <div class="screening-grid">
         <div class="video-frame">
           <video controls playsinline preload="metadata" poster="./kf01_hook.jpg">
-            <source src="./MBH_chiro_art_ep01_web.mp4" type="video/mp4">
+            <source src="./MBH_chiro_art_ep01_v2_web.mp4" type="video/mp4">
             お使いの環境では動画を再生できません。下のボタンから保存してご覧ください。
           </video>
         </div>
         <div class="screening-info">
-          <span class="sec-kicker">EP01 Screening</span>
+          <span class="sec-kicker">EP01 Screening (BGM刷新版 v2)</span>
           <h2 id="sec-screening">EP01 完成動画 試写プレイヤー</h2>
           <p class="sec-desc">
-            絵コンテから制作した最初の試作映像（23.7秒・縦型 9:16）です。音を出してご覧いただくと、15.7秒付近の0.5秒無音溜めから、金の雫がほどけて調和へ開く瞬間までそのまま体感できます。
+            BGMを一新しました。前半は勢いのある弦とピアノの対決調、15.7秒で0.5秒の完全無音に落とし、金の雫がほどける瞬間にハープと壮大なオーケストラへ一気に開きます。
           </p>
           <div class="video-specs">
             <div class="video-spec-row"><span>長さ・画角</span><strong>23.7秒 ／ 縦型 9:16（1080p・24fps）</strong></div>
+            <div class="video-spec-row"><span>前半（0〜15.7秒）</span><strong>疾走する弦楽×ピアノの対決調</strong></div>
             <div class="video-spec-row"><span>無音溜め</span><strong>15.68〜16.18秒（完全無音 0.5秒）</strong></div>
-            <div class="video-spec-row"><span>音楽・音</span><strong>明るい長調アコースティック＋自然な効果音</strong></div>
-            <div class="video-spec-row"><span>表現統一</span><strong>緊張 と 脱力（言葉ゼロ・文字被り0px）</strong></div>
+            <div class="video-spec-row"><span>後半（16.2〜23.7秒）</span><strong>ハープ一閃 → 明るいオーケストラ解放</strong></div>
           </div>
-          <a class="dl-btn" href="./MBH_chiro_art_ep01_web.mp4" download="MBH_chiro_art_ep01_neck.mp4">動画を保存する（MP4）</a>
-          <span class="dl-note">スマホ再生向けの軽量試写版（8.6MB）です。</span>
+          <a class="dl-btn" href="./MBH_chiro_art_ep01_v2_web.mp4" download="MBH_chiro_art_ep01_neck_v2.mp4">動画を保存する（MP4）</a>
+          <span class="dl-note">スマホ再生向けの軽量試写版（8.0MB・言葉ゼロ・文字被り0px）です。</span>
         </div>
+      </div>
+    </section>
+
+    <!-- Section 0.5: 4 Unmistakably-Chiropractic Battle-Anime Variations -->
+    <section aria-labelledby="sec-variations">
+      <div class="sec-head">
+        <span class="sec-kicker">Chiropractic Battle Variations</span>
+        <h2 id="sec-variations">カイロと一目でわかる バトルアニメ 4案比較</h2>
+        <p class="sec-desc">「アート寄りすぎて何の話か分かりにくい」弱点を解消するため、背骨・骨盤・顎・手技の記号を主役に据えた4方向の見本です。次に動画化したい案をお選びいただけます。</p>
+      </div>
+
+      <div class="variations-grid">
+        <article class="var-card">
+          <div class="var-art">
+            <img src="./varA_vangogh_spine.jpg" alt="バリエーションA: ゴッホ星月夜風の厚塗り油彩で、鎖と赤鉄に締められた背骨へ手技の手が触れ、群青と金の流れが解き放たれる絵" loading="lazy">
+          </div>
+          <div class="var-body">
+            <span class="var-tag">A案：ゴッホ厚塗り油彩</span>
+            <h3 class="var-title">星月夜 × 背骨アジャスト決戦</h3>
+            <ul class="var-points">
+              <li><b>一目でわかる核：</b>赤鉄の鎖で固まった背骨に、施術の手が一点そっと触れる象徴構図</li>
+              <li><b>対立 → 調和：</b>緊張の鎖がほどけ、群青と金のうねりが星月夜のように背中全体を駆け上がる</li>
+              <li><b>専用BGM案：</b>激しい弦のうねり → 0.5秒無音 → 壮大な弦楽とハープで夜明けの調和へ</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="var-card">
+          <div class="var-art">
+            <img src="./varB_spine_world_battle.jpg" alt="バリエーションB: 巨大な背骨の橋と骨盤の門の上で、硬直の赤い鎧の侍と流れの青い筆の術士が戦うアニメ調の絵" loading="lazy">
+          </div>
+          <div class="var-body">
+            <span class="var-tag">B案：ゴッホ対モンドリアン直系</span>
+            <h3 class="var-title">体内「背骨の橋」擬人化バトル</h3>
+            <ul class="var-points">
+              <li><b>一目でわかる核：</b>背骨の橋と骨盤の門を舞台に、「硬直の鎧」と「脱力の筆」が正面対決</li>
+              <li><b>対立 → 調和：</b>定規で歪みを固めようとする勢力と、筆の波でしなりを取り戻す勢力が共に橋を支える</li>
+              <li><b>専用BGM案：</b>和太鼓×速弾きの弦バトル → 0.5秒無音 → 明るい凱旋オーケストラで終結</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="var-card">
+          <div class="var-art">
+            <img src="./varC_ukiyoe_gravity.jpg" alt="バリエーションC: 浮世絵木版画風で、背骨を縄で縛る朱赤の鬼に、藍色の大波が立ち向かい朝の太陽へ向かう絵" loading="lazy">
+          </div>
+          <div class="var-body">
+            <span class="var-tag">C案：葛飾北斎・浮世絵木版画</span>
+            <h3 class="var-title">腰と首の「重力の鬼」一閃バトル</h3>
+            <ul class="var-points">
+              <li><b>一目でわかる核：</b>前かがみのデスク姿勢の背骨にしがみつく「重力の鬼」と縄格子の緊張</li>
+              <li><b>対立 → 調和：</b>下から巻き上がる藍色の大波が縄を洗い流し、朝の太陽へ背筋が伸びる</li>
+              <li><b>専用BGM案：</b>拍子木と軽快な和打楽器 → 0.5秒無音 → 澄んだ篠笛・琴・弦楽の晴れやかな調和</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="var-card">
+          <div class="var-art">
+            <img src="./varD_davinci_klimt.jpg" alt="バリエーションD: ダ・ヴィンチ風の解剖図譜の顎と首の骨に、赤い万力線とクリムト風の金箔・群青の螺旋が頭蓋の付け根で交わる絵" loading="lazy">
+          </div>
+          <div class="var-body">
+            <span class="var-tag">D案：ダ・ヴィンチ × クリムト金箔</span>
+            <h3 class="var-title">顎と首の「万力と金箔」調和バトル</h3>
+            <ul class="var-points">
+              <li><b>一目でわかる核：</b>食いしばる顎と首の一番上の骨に、赤い万力線が締まる精密な解剖図譜</li>
+              <li><b>対立 → 調和：</b>鎖骨から上る金箔と群青の螺旋が首の付け根の一点で触れ、黄金の整いへ開く</li>
+              <li><b>専用BGM案：</b>時計と弦の緻密な刻み → 0.5秒無音 → 澄んだハープと温かな弦楽の広がり</li>
+            </ul>
+          </div>
+        </article>
       </div>
     </section>
 
