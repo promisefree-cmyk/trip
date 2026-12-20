@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>物語バトルアニメ 2案絵コンテ｜Mrボディハック</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --surface: #F4EFE6;
+      --card: #FDFBF8;
+      --ink: #1C2521;
+      --muted: #55615B;
+      --green: #1B3B2B;
+      --green-soft: #E8EFEA;
+      --gold: #B88E3E;
+      --gold-soft: #F5ECDA;
+      --tension: #B84A39;
+      --tension-soft: #F6E6E2;
+      --release: #254B7C;
+      --release-soft: #E5ECF4;
+      --line: rgba(28, 37, 33, 0.12);
+      --shadow: 0 10px 30px rgba(27, 59, 43, 0.06);
+      --radius: 14px;
+      --serif: "Shippori Mincho", "Hiragino Mincho ProN", serif;
+      --sans: "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.85;
+      overflow-x: hidden;
+    }
+
+    img { display: block; max-width: 100%; height: auto; }
+
+    .wrap {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    .hero {
+      padding: 40px 0 32px;
+      border-bottom: 1px solid var(--line);
+      background:
+        radial-gradient(circle at 12% 18%, rgba(184, 142, 62, 0.09), transparent 46%),
+        radial-gradient(circle at 88% 12%, rgba(27, 59, 43, 0.06), transparent 42%),
+        var(--bg);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--green);
+      background: var(--green-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(25px, 4.4vw, 38px);
+      font-weight: 600;
+      line-height: 1.38;
+      letter-spacing: 0.02em;
+      margin: 0 0 14px;
+      color: var(--green);
+    }
+
+    .hero-lead {
+      max-width: 68ch;
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .meta-row strong { color: var(--ink); font-weight: 600; }
+
+    /* Sections */
+    section {
+      padding: 36px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    section:last-of-type { border-bottom: none; }
+
+    .sec-head { margin-bottom: 22px; }
+    .sec-kicker {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      font-family: var(--serif);
+      font-size: clamp(21px, 3.2vw, 27px);
+      font-weight: 600;
+      line-height: 1.4;
+      margin: 0 0 8px;
+      color: var(--green);
+    }
+
+    .sec-desc {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 68ch;
+    }
+
+    /* Switcher Tabs */
+    .tablist {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 12px 20px;
+      min-height: 48px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .tab-btn:hover { border-color: var(--green); }
+    .tab-btn[aria-selected="true"] {
+      background: var(--green);
+      color: #FAF8F5;
+      border-color: var(--green);
+    }
+
+    .concept-panel { display: none; }
+    .concept-panel.active {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Concept Summary Header */
+    .concept-head {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 24px;
+    }
+
+    .concept-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--green);
+      background: var(--gold-soft);
+      border: 1px solid rgba(184, 142, 62, 0.35);
+      border-radius: 999px;
+      padding: 3px 10px;
+      margin-bottom: 8px;
+    }
+
+    .concept-title {
+      font-family: var(--serif);
+      font-size: clamp(20px, 3vw, 25px);
+      font-weight: 600;
+      margin: 0 0 6px;
+      color: var(--ink);
+    }
+
+    .concept-sub {
+      margin: 0 0 14px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .facts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      font-size: 13.5px;
+    }
+
+    @media (max-width: 680px) {
+      .facts-grid { grid-template-columns: 1fr; }
+    }
+
+    .fact-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      margin-bottom: 2px;
+    }
+
+    /* 4-Frame Gallery (0px text overlay) */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 920px) {
+      .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 480px) {
+      .gallery-grid { grid-template-columns: 1fr; gap: 18px; }
+    }
+
+    .frame-card {
+      margin: 0;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 12px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .frame-card:hover,
+    .frame-card.is-selected {
+      border-color: var(--green);
+      transform: translateY(-2px);
+    }
+
+    .frame-card.is-selected {
+      box-shadow: 0 12px 30px rgba(27, 59, 43, 0.14);
+    }
+
+    .art-mat {
+      background: var(--surface);
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(28, 37, 33, 0.08);
+      aspect-ratio: 9 / 16;
+    }
+
+    .art-mat img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .frame-caption { padding: 12px 4px 2px; }
+
+    .frame-time {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--release);
+      background: var(--release-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .frame-time.is-drop {
+      color: var(--tension);
+      background: var(--tension-soft);
+    }
+
+    .frame-time.is-gold {
+      color: #6B4E16;
+      background: var(--gold-soft);
+    }
+
+    .frame-name {
+      font-family: var(--serif);
+      font-size: 15.5px;
+      font-weight: 600;
+      margin: 0 0 4px;
+      color: var(--ink);
+    }
+
+    .frame-desc {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+
+    /* Cut Breakdown */
+    .cuts-stack { display: grid; gap: 14px; }
+
+    .cut-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--green);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .cut-card.is-highlighted {
+      border-left-color: var(--gold);
+      background: #FFFCF4;
+    }
+
+    .cut-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .cut-label {
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--green);
+    }
+
+    .cut-range {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--surface);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .cut-body {
+      margin: 0 0 10px;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .cut-sound {
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .cut-sound b { color: var(--ink); font-weight: 600; }
+
+    .flashback-note {
+      margin-top: 18px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(184, 142, 62, 0.35);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      font-size: 13.5px;
+      color: #543D12;
+    }
+
+    /* Comparison Table */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 780px) {
+      .compare-grid { grid-template-columns: 1fr; }
+    }
+
+    .compare-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .compare-axis {
+      font-family: var(--serif);
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--green);
+      margin: 0 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .compare-row {
+      font-size: 13.5px;
+      line-height: 1.65;
+      padding: 8px 10px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+    }
+
+    .compare-row:last-child { margin-bottom: 0; }
+    .compare-row.ki { background: var(--tension-soft); }
+    .compare-row.wiz { background: var(--green-soft); }
+    .compare-row b { display: block; font-size: 12px; color: var(--ink); margin-bottom: 2px; }
+
+    /* Safety Checklist */
+    .safety-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--green);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+
+    .safety-box h3 {
+      font-family: var(--serif);
+      font-size: 18px;
+      margin: 0 0 10px;
+      color: var(--green);
+    }
+
+    .safety-box ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: var(--ink);
+      display: grid;
+      gap: 6px;
+    }
+
+    footer {
+      padding: 28px 0 48px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <span class="eyebrow">Mrボディハック 物語バトル企画</span>
+      <h1>デート待ちの猫背を救う<br>2つのカイロ物語絵コンテ</h1>
+      <p class="hero-lead">
+        「スマホ待ち合わせの猫背 → 気功波や杖の一振りで背骨が整い格好よくデートへ → 『今の何？』の回想に実際の手技が浮かび、メガネ・黒スクラブの先生が穏やかに会釈して去る」という2つの物語案を、各4枚の縦型見本にまとめました。
+      </p>
+      <div class="meta-row">
+        <span>先生像：<strong>メガネ・黒スクラブ・髭なし（統一）</strong></span>
+        <span>形式：<strong>縦型 9:16 ／ 22秒（4場面）</strong></span>
+        <span>表現統一：<strong>緊張 と 脱力</strong></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section aria-labelledby="sec-concepts">
+      <div class="sec-head">
+        <span class="sec-kicker">Storyboard Comparison</span>
+        <h2 id="sec-concepts">①気功波バトル版 ／ ②魔法使い（杖）版</h2>
+        <p class="sec-desc">上のタブで2案を切り替えできます。絵をタップすると、下の場面説明が対応して光ります。</p>
+      </div>
+
+      <div class="tablist" role="tablist" aria-label="企画2案切替">
+        <button type="button" class="tab-btn" role="tab" id="tab-ki" aria-selected="true" aria-controls="panel-ki" data-concept="ki">① 気功波バトル版（22秒）</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-wiz" aria-selected="false" aria-controls="panel-wiz" data-concept="wiz">② 魔法使い（杖）版（22秒）</button>
+      </div>
+
+      <!-- Concept 1: Ki-Wave Battle -->
+      <div id="panel-ki" class="concept-panel active" role="tabpanel" aria-labelledby="tab-ki">
+        <div class="concept-head">
+          <span class="concept-badge">迫力・拡散特化</span>
+          <h3 class="concept-title">待ち合わせ猫背を「黄金の気功波」で整えてデートへ</h3>
+          <p class="concept-sub">スマホ待ち合わせで丸まった首・腰の引っかかりへ、メガネ黒スクラブの先生が掌をかざして衝撃波を放つ爽快ストーリー。</p>
+          <div class="facts-grid">
+            <div><span class="fact-label">刺さりやすい層</span>20〜40代の男女全般・アニメ好き・コメントで盛り上がる層</div>
+            <div><span class="fact-label">専用2段階BGM</span>和太鼓と疾走弦楽 → 0.5秒無音＋木の『コッ』 → 晴れやかなオーケストラ解放</div>
+          </div>
+        </div>
+
+        <div class="gallery-grid" data-gallery="ki">
+          <figure class="frame-card is-selected" data-cut="ki-1">
+            <div class="art-mat">
+              <img src="./ki_kf01.jpg" alt="気功波版 場面1: 夕暮れのカフェ通りでスマホを見下ろし猫背になった男性と、首・腰の引っかかりを示す絵" loading="eager">
+            </div>
+            <figcaption class="frame-caption">
+              <span class="frame-time">0.0〜5.0秒</span>
+              <h4 class="frame-name">デート待ちの猫背</h4>
+              <p class="frame-desc">首と腰に赤茶の引っかかり（緊張）が噛み付いた待ち合わせ姿。</p>
+            </figcaption>
+          </figure>
+
+          <figure class="frame-card" data-cut="ki-2">
+            <div class="art-mat">
+              <img src="./ki_kf02.jpg" alt="気功波版 場面2: メガネと黒スクラブの先生が両掌を押し出し、黄金の気功波を放つ絵" loading="eager">
+            </div>
+            <figcaption class="frame-caption">
+              <span class="frame-time is-drop">5.0〜11.0秒</span>
+              <h4 class="frame-name">黄金の気功波！</h4>
+              <p class="frame-desc">メガネ・黒スクラブの先生が掌をかざし、琥珀色の波が一直線に走る。</p>
+            </figcaption>
+          </figure>
+
+          <figure class="frame-card" data-cut="ki-3">
+            <div class="art-mat">
+              <img src="./ki_kf03.jpg" alt="気功波版 場面3: 背骨の要に黄金の波が触れ、赤茶の止め具がほどけてS字に整う絵" loading="eager">
+            </div>
+            <figcaption class="frame-caption">
+              <span class="frame-time is-gold">11.0〜16.0秒・無音</span>
+              <h4 class="frame-name">背骨がすっと整う</h4>
+              <p class="frame-desc">0.5秒の完全無音。緊張が砕け、首と腰がしなやかなS字へ脱力。</p>
+            </figcaption>
+          </figure>
+
+          <figure class="frame-card" data-cut="ki-4">
+            <div class="art-mat">
+              <img src="./ki_kf04.jpg" alt="気功波版 場面4: 背筋シャキッと彼女と歩く男性の奥で、メガネ黒スクラブの先生が穏やかに会釈する絵" loading="eager">
+            </div>
+            <figcaption class="frame-caption">
+              <span class="frame-time">16.0〜22.0秒</span>
+              <h4 class="frame-name">会釈して去るオチ</h4>
+              <p class="frame-desc">凛としてデートへ。『今の何？』と振り返る先で先生が静かに一礼。</p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="cuts-stack" data-cuts="ki">
+          <article class="cut-card is-highlighted" data-cut-card="ki-1">
+            <div class="cut-top"><span class="cut-label">場面 1：デート待ちのスマホ猫背</span><span class="cut-range">0.0〜5.0秒</span></div>
+            <p class="cut-body">夕暮れの中目黒風カフェ通り。スマホをのぞき込む20代男性の首と腰が丸まり、透けて見える背骨に赤茶の引っかかり（緊張）がガチッと噛み付いています。</p>
+            <div class="cut-sound"><b>音：</b>街のやさしい空気 → 低く緊張を刻む鼓動リズム</div>
+          </article>
+          <article class="cut-card" data-cut-card="ki-2">
+            <div class="cut-top"><span class="cut-label">場面 2：掌から黄金の気功波！</span><span class="cut-range">5.0〜11.0秒</span></div>
+            <p class="cut-body">広場の向こう側で、メガネ・黒スクラブ・髭なしの先生が静かに構えます。両掌をすっと前へ押し出すと、黄金と琥珀の力強い波が風を巻いて駆け抜けます。</p>
+            <div class="cut-sound"><b>音：</b>服が翻る風音 → 勢いよく加速する和太鼓と弦楽</div>
+          </article>
+          <article class="cut-card" data-cut-card="ki-3">
+            <div class="cut-top"><span class="cut-label">場面 3：0.5秒無音 → 背骨が一気に脱力</span><span class="cut-range">11.0〜16.0秒</span></div>
+            <p class="cut-body">黄金の波が背骨の要（かなめ）へ触れた瞬間に完全無音0.5秒。赤茶の止め具が金粉へほどけ、曲がった首と腰の骨がしなやかなS字にすっと整います。</p>
+            <div class="cut-sound"><b>音：</b>0.5秒無音 → 乾いた木の小気味よい『コッ』 → 光の広がり</div>
+          </article>
+          <article class="cut-card" data-cut-card="ki-4">
+            <div class="cut-top"><span class="cut-label">場面 4：カッコよくデートへ＆会釈オチ</span><span class="cut-range">16.0〜22.0秒</span></div>
+            <p class="cut-body">背筋シャキッと格好よくなった彼が笑顔の彼女と合流。ふと「今の何だったんだろう？」と振り返る回想に、実際の手技調整が0.8秒差し込まれ、遠くで先生が穏やかに会釈して去ります。</p>
+            <div class="cut-sound"><b>音：</b>晴れやかなオーケストラ解放 → 爽やかな余韻和音</div>
+          </article>
+        </div>
+
+        <div class="flashback-note">
+          <strong>カイロと確実に伝わる工夫：</strong>場面4の「今の何？」の回想に、ベッド上で先生が両手を使い首・腰を優しく調整する実写風シーンを0.8秒だけ重ねると、「あ、カイロプラクティックの正確な調整だったんだ！」と一発で腹落ちします。
+        </div>
+      </div>
+
+      <!-- Concept 2: Wizard-Wand Magic -->
+      <div id="panel-wiz" class="concept-panel" role="tabpanel" aria-labelledby="tab-wiz">
+        <div class="concept-head">
+          <span class="concept-badge">共感・デート映え特化</span>
+          <h3 class="concept-title">だらしない猫背に「木の杖のひと振り」で魔法をかけてデートへ</h3>
+          <p class="concept-sub">デート待ちの彼氏へ、深い緑の外套を羽織ったメガネの先生がそっと杖をひと振り。光の絹糸で背骨が伸び、振り返ると黒スクラブへ戻って会釈する物語。</p>
+          <div class="facts-grid">
+            <div><span class="fact-label">刺さりやすい層</span>20〜50代の女性層・カフェ好き・温かな共感と保存を狙う層</div>
+            <div><span class="fact-label">専用2段階BGM</span>チェレスタと弦のワルツ調 → 0.5秒無音＋ハープ一音 → 温かく弾む弦楽とピアノ</div>
+          </div>
+        </div>
+
+        <div class="gallery-grid" data-gallery="wiz">
+          <figure class="frame-card is-selected" data-cut="wiz-1">
+            <div class="art-mat">
+              <img src="./wiz_kf01.jpg" alt="魔法使い版 場面1: レンガのカフェ通りでスマホを見て猫背になった彼氏と、背中の緊張糸を示す絵" loading="lazy">
+            </div>
+            <figcaption class="frame-caption">
+              <span class="frame-time">0.0〜5.0秒</span>
+              <h4 class="frame-name">だらしない待ち猫背</h4>
+              <p class="frame-desc">首と肩に赤茶のもつれた糸（緊張）が絡むカフェ前の待ち姿。</p>
+            </figcaption>
+          </figure>
+
+          <figure class="frame-card" data-cut="wiz-2">
+            <div class="art-mat">
+              <img src="./wiz_kf02.jpg" alt="魔法使い版 場面2: 深緑の外套とメガネの先生がくるみ材の杖を優しく振り、黄金の粉と絹糸を放つ絵" loading="lazy">
+            </div>
+            <figcaption class="frame-caption">
+              <span class="frame-time is-drop">5.0〜11.0秒</span>
+              <h4 class="frame-name">杖をそっとひと振り</h4>
+              <p class="frame-desc">深緑の外套の先生が杖を振ると、金粉と真珠の絹糸が宙を舞う。</p>
+            </figcaption>
+          </figure>
+
+          <figure class="frame-card" data-cut="wiz-3">
+            <div class="art-mat">
+              <img src="./wiz_kf03.jpg" alt="魔法使い版 場面3: 黄金の絹糸が背骨に寄り添い、丸まった背中がふわりと伸びて脱力する絵" loading="lazy">
+            </div>
+            <figcaption class="frame-caption">
+              <span class="frame-time is-gold">11.0〜16.0秒・無音</span>
+              <h4 class="frame-name">光糸で背骨が伸びる</h4>
+              <p class="frame-desc">0.5秒の完全無音。緊張の結び目がほどけ、背筋がすっと軽く。</p>
+            </figcaption>
+          </figure>
+
+          <figure class="frame-card" data-cut="wiz-4">
+            <div class="art-mat">
+              <img src="./wiz_kf04.jpg" alt="魔法使い版 場面4: 凛と立つ彼に彼女が腕を組み、奥で外套が黒スクラブへ戻った先生が会釈する絵" loading="lazy">
+            </div>
+            <figcaption class="frame-caption">
+              <span class="frame-time">16.0〜22.0秒</span>
+              <h4 class="frame-name">黒スクラブに戻り一礼</h4>
+              <p class="frame-desc">彼女と嬉しそうに歩き出す先で、先生の外套が黒スクラブへ戻る。</p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="cuts-stack" data-cuts="wiz">
+          <article class="cut-card is-highlighted" data-cut-card="wiz-1">
+            <div class="cut-top"><span class="cut-label">場面 1：カフェ前のだらしない待ち猫背</span><span class="cut-range">0.0〜5.0秒</span></div>
+            <p class="cut-body">ツタの絡まるレンガ造りの東京カフェ通り。スマホを見下ろす彼の背中に、赤茶のもつれた糸（首と肩の緊張）がそっと絡みついています。</p>
+            <div class="cut-sound"><b>音：</b>穏やかな街角の空気 → ちょっぴり楽しい弦のピチカート</div>
+          </article>
+          <article class="cut-card" data-cut-card="wiz-2">
+            <div class="cut-top"><span class="cut-label">場面 2：メガネの魔法使いが杖をひと振り</span><span class="cut-range">5.0〜11.0秒</span></div>
+            <p class="cut-body">深いボタニカルグリーンの外套を羽織ったメガネ・髭なしの先生が、優しく微笑んで手彫りのくるみ材の杖をひと振り。黄金の粉と真珠色の絹糸が静かに宙を舞います。</p>
+            <div class="cut-sound"><b>音：</b>木が風を切る柔らかな音 → キラめくチェレスタの階段音</div>
+          </article>
+          <article class="cut-card" data-cut-card="wiz-3">
+            <div class="cut-top"><span class="cut-label">場面 3：0.5秒無音 → 背骨がふわりと伸びる</span><span class="cut-range">11.0〜16.0秒</span></div>
+            <p class="cut-body">黄金のリボンと真珠色の絹糸が首〜背中の骨に優しく寄り添った瞬間、完全無音0.5秒。もつれた緊張が金粉へほどけ、背中がすっと軽く伸びます。</p>
+            <div class="cut-sound"><b>音：</b>0.5秒無音 → 透明なハープ一音 → ふんわり開く弦の和音</div>
+          </article>
+          <article class="cut-card" data-cut-card="wiz-4">
+            <div class="cut-top"><span class="cut-label">場面 4：黒スクラブへ戻った先生の会釈</span><span class="cut-range">16.0〜22.0秒</span></div>
+            <p class="cut-body">背筋が伸びて凛とした彼に、彼女が嬉しそうに腕を組みます。振り返る一瞬の回想に手技調整が浮かび、外套が黒スクラブへ戻った先生が穏やかに会釈して去ります。</p>
+            <div class="cut-sound"><b>音：</b>温かく心が弾む弦楽とピアノ → 心地よい余韻和音</div>
+          </article>
+        </div>
+
+        <div class="flashback-note">
+          <strong>「怖くない安心感」が予約に効く理由：</strong>ポキッという強そうな印象を避け、「魔法みたいにそっとほどける」優しいイメージで描くため、初めてカイロプラクティックを受けたい女性層やご家族への紹介に強くつながります。
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparison Matrix -->
+    <section aria-labelledby="sec-compare">
+      <div class="sec-head">
+        <span class="sec-kicker">Strategy</span>
+        <h2 id="sec-compare">2案の比較（どちらから動画化する？）</h2>
+      </div>
+      <div class="compare-grid">
+        <article class="compare-card">
+          <h3 class="compare-axis">狙える視聴者層</h3>
+          <div class="compare-row ki"><b>① 気功波バトル版</b>男女問わず幅広い層。SNSのタイムラインで一気に目を引く</div>
+          <div class="compare-row wiz"><b>② 魔法使い（杖）版</b>女性層・デート共感層。温かみがあり親しみやすさ抜群</div>
+        </article>
+        <article class="compare-card">
+          <h3 class="compare-axis">コメント欄の動き</h3>
+          <div class="compare-row ki"><b>① 気功波バトル版</b>「波の勢いすごい！」「自分も整えてほしい！」と盛り上がる</div>
+          <div class="compare-row wiz"><b>② 魔法使い（杖）版</b>「おしゃれ！」「彼氏にやってあげてほしい！」と共有されやすい</div>
+        </article>
+        <article class="compare-card">
+          <h3 class="compare-axis">予約へのつながり</h3>
+          <div class="compare-row ki"><b>① 気功波バトル版</b>爽快なイメージで指名認知・保存されやすい</div>
+          <div class="compare-row wiz"><b>② 魔法使い（杖）版</b>「怖くない・優しい調整」の安心感で初来院向き</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Safety & Brand Compliance -->
+    <section aria-labelledby="sec-safety">
+      <div class="safety-box">
+        <h3 id="sec-safety">著作権・医療広告ガイドラインの安心チェック</h3>
+        <ul>
+          <li>既存作品の名前・公式衣装（道着・紋章・マフラー・額の傷など）は一切使わない100%オリジナル演出です。</li>
+          <li>難しい専門用語は使わず「首・腰の引っかかり」「緊張」「脱力」など誰にでも伝わる言葉に統一しています。</li>
+          <li>「治る」といった断定表現は入れず、カイロプラクティックの正確な調整を楽しいイメージ表現として描きます。</li>
+          <li>先生像はすべて「メガネ・黒スクラブ・髭なし」で統一し、実際の印象とブレないように設計しています。</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      Mrボディハック（WHO基準カイロプラクター）｜社内・制作確認用絵コンテ（検索非表示）
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('.tab-btn');
+      var panels = document.querySelectorAll('.concept-panel');
+
+      tabs.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var targetId = 'panel-' + btn.dataset.concept;
+          tabs.forEach(function (t) {
+            t.setAttribute('aria-selected', t === btn ? 'true' : 'false');
+          });
+          panels.forEach(function (p) {
+            p.classList.toggle('active', p.id === targetId);
+          });
+        });
+      });
+
+      document.querySelectorAll('.gallery-grid').forEach(function (grid) {
+        var key = grid.dataset.gallery;
+        var frames = grid.querySelectorAll('.frame-card');
+        var cards = document.querySelectorAll('.cuts-stack[data-cuts="' + key + '"] .cut-card');
+        frames.forEach(function (frame) {
+          frame.addEventListener('click', function () {
+            var cutId = frame.dataset.cut;
+            frames.forEach(function (f) { f.classList.toggle('is-selected', f === frame); });
+            var hit = null;
+            cards.forEach(function (c) {
+              var m = c.dataset.cutCard === cutId;
+              c.classList.toggle('is-highlighted', m);
+              if (m) hit = c;
+            });
+            if (hit) hit.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
