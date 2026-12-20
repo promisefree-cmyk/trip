@@ -162,6 +162,11 @@
     </div>
 
     <div class="card">
+      <h2>📅 記事自動公開スケジュール（週2回：月・木 07:15）</h2>
+      <ul class="clean" id="sched-list"></ul>
+    </div>
+
+    <div class="card">
       <h2>🩺 自動診断・優先アクション Top 4</h2>
       <ul class="clean" id="rx-list"></ul>
     </div>
@@ -281,6 +286,13 @@
           return `<tr><td><code>${p.path}</code></td><td>${p.pv}</td><td>${fmt(p.bounce_rate,'%')}</td><td>${fmt(p.instant_bounce_rate,'%')}</td><td>${fmt(p.avg_dwell,'秒')}</td><td>${fmt(p.deep_read_rate,'%')}</td><td>${p.cv}</td><td><span class="badge ${bc}">${bl}</span></td></tr>`;
         }).join('') || '<tr><td colspan="8" style="text-align:center;color:#5a6862;">まだ集計対象データがありません</td></tr>';
 
+        const schedEl = document.getElementById('sched-list');
+        if (schedEl) {
+          const sched = d.publish_schedule || [];
+          schedEl.innerHTML = sched.length
+            ? sched.map(s => `<li><strong>${s.date || '順次'}</strong>｜${s.title} <span class="badge ${s.ready ? 'b-ok' : 'b-col'}">${s.ready ? '公開準備完了' : '画像確認中'}</span></li>`).join('')
+            : '<li>すべての下書きが公開済みです（次回ストック追加後に自動再開）</li>';
+        }
         document.getElementById('rx-list').innerHTML = (rm.prescriptions || []).map(x => `<li>${x}</li>`).join('');
         document.getElementById('log-list').innerHTML = (d.recent_actions || []).map(l =>
           `<li><strong>${l.at}</strong>｜${l.summary}</li>`
