@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
-  <title>物語バトルアニメ 2案絵コンテ｜Mrボディハック</title>
+  <title>物語バトルアニメ 2本完成試写室｜Mrボディハック</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
@@ -465,6 +465,58 @@
       gap: 6px;
     }
 
+    /* Screening Room */
+    .screening-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    @media (max-width: 720px) {
+      .screening-grid { grid-template-columns: 1fr; }
+    }
+
+    .screen-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .screen-stage {
+      background: #1C2521;
+      border-radius: 10px;
+      overflow: hidden;
+      aspect-ratio: 9 / 16;
+      max-width: 340px;
+      margin: 0 auto 14px;
+    }
+
+    .screen-stage video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .screen-meta { text-align: center; padding: 0 4px; }
+
+    .screen-title {
+      font-family: var(--serif);
+      font-size: 19px;
+      font-weight: 600;
+      margin: 6px 0 6px;
+      color: var(--green);
+    }
+
+    .screen-desc {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+
     footer {
       padding: 28px 0 48px;
       text-align: center;
@@ -477,19 +529,51 @@
   <header class="hero">
     <div class="wrap">
       <span class="eyebrow">Mrボディハック 物語バトル企画</span>
-      <h1>デート待ちの猫背を救う<br>2つのカイロ物語絵コンテ</h1>
+      <h1>デート待ちの猫背を救う<br>2本のカイロ物語アニメ試写室</h1>
       <p class="hero-lead">
-        「スマホ待ち合わせの猫背 → 気功波や杖の一振りで背骨が整い格好よくデートへ → 『今の何？』の回想に実際の手技が浮かび、メガネ・黒スクラブの先生が穏やかに会釈して去る」という2つの物語案を、各4枚の縦型見本にまとめました。
+        先生の公式アニメモデル（アップバング黒髪・丸メガネ・黒スクラブ・髭なし）を使い、①気功波バトル版と②魔法使い（杖）版の2本を動画化しました。それぞれ別の2段階BGM・0.5秒無音・手技調整の回想と会釈オチが入っています。
       </p>
       <div class="meta-row">
         <span>先生像：<strong>本人公式アニメモデル（アップバング黒髪・丸メガネ・黒スクラブ・髭なし）</strong></span>
-        <span>形式：<strong>縦型 9:16 ／ 22秒（4場面）</strong></span>
+        <span>形式：<strong>縦型 9:16 ／ 各22.8秒（2本完成）</strong></span>
         <span>表現統一：<strong>緊張 と 脱力</strong></span>
       </div>
     </div>
   </header>
 
   <main class="wrap">
+    <section aria-labelledby="sec-screening">
+      <div class="sec-head">
+        <span class="sec-kicker">Completed Films</span>
+        <h2 id="sec-screening">完成動画 試写室（2本同時比較）</h2>
+        <p class="sec-desc">音ありでお楽しみください。片方を再生すると、もう片方は自動で一時停止します。</p>
+      </div>
+
+      <div class="screening-grid">
+        <article class="screen-card">
+          <div class="screen-stage">
+            <video id="video-ki" src="./MBH_story_ki_web.mp4" poster="./ki_kf02.jpg" controls playsinline preload="metadata"></video>
+          </div>
+          <div class="screen-meta">
+            <span class="concept-badge">① 迫力・拡散特化 ／ 22.8秒</span>
+            <h3 class="screen-title">気功波バトル版</h3>
+            <p class="screen-desc">和太鼓と弦のバトル調 → 0.5秒無音＋木の『コッ』 → 晴れやかなピアノ＆弦楽解放。終盤に手技回想と会釈オチ入り。</p>
+          </div>
+        </article>
+
+        <article class="screen-card">
+          <div class="screen-stage">
+            <video id="video-wiz" src="./MBH_story_wiz_web.mp4" poster="./wiz_kf02.jpg" controls playsinline preload="metadata"></video>
+          </div>
+          <div class="screen-meta">
+            <span class="concept-badge">② 共感・デート映え ／ 22.8秒</span>
+            <h3 class="screen-title">魔法使い（杖）版</h3>
+            <p class="screen-desc">軽やかな魔法ワルツ → 0.5秒無音＋澄んだハープ一音 → 温かなピアノ＆弦楽。外套が金粉で黒スクラブに戻る会釈オチ入り。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <section aria-labelledby="sec-concepts">
       <div class="sec-head">
         <span class="sec-kicker">Storyboard Comparison</span>
@@ -722,6 +806,15 @@
 
   <script>
     (function () {
+      var videos = document.querySelectorAll('.screen-stage video');
+      videos.forEach(function (v) {
+        v.addEventListener('play', function () {
+          videos.forEach(function (other) {
+            if (other !== v && !other.paused) other.pause();
+          });
+        });
+      });
+
       var tabs = document.querySelectorAll('.tab-btn');
       var panels = document.querySelectorAll('.concept-panel');
 
