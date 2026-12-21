@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
-  <title>大嫌いだったクリスマスが、好きになる夜｜麦わらの一味 共同企画書</title>
+  <title>大嫌いだったクリスマスが、好きになる夜｜完成アニメ試写室</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
@@ -117,6 +117,102 @@
       margin: 0 0 8px;
     }
     .sec-desc { margin: 0 0 22px; font-size: 14px; color: var(--muted); max-width: 70ch; }
+
+    /* Screening Room (strictly 0px overlay inside .screen-stage!) */
+    .screening-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--crimson);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+      gap: 28px;
+      align-items: center;
+      justify-content: center;
+    }
+    @media (max-width: 780px) {
+      .screening-card {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding: 16px;
+      }
+    }
+    .screen-stage {
+      width: min(100%, 320px);
+      aspect-ratio: 9 / 16;
+      margin: 0 auto;
+      background: #1B241E;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(46, 38, 33, 0.16);
+      box-shadow: 0 14px 32px rgba(27, 59, 43, 0.16);
+    }
+    .screen-stage video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #1B241E;
+    }
+    .screen-meta h3 {
+      font-family: var(--serif);
+      font-size: clamp(19px, 2.6vw, 23px);
+      font-weight: 600;
+      color: var(--emerald);
+      margin: 0 0 10px;
+      line-height: 1.4;
+    }
+    .screen-meta p {
+      margin: 0 0 14px;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+    .screen-points {
+      margin: 0 0 14px;
+      padding-left: 1.25em;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+    .screen-points li { margin-bottom: 7px; }
+    .sound-tip {
+      background: var(--gold-soft);
+      border-left: 4px solid var(--gold);
+      border-radius: 6px;
+      padding: 10px 14px;
+      font-size: 13px;
+      color: #5C4212;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .screen-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--emerald);
+      color: var(--emerald);
+      background: var(--emerald-soft);
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+    .btn-link:hover { background: var(--emerald); color: #FAF8F5; }
+    .btn-link.is-subtle {
+      background: var(--surface);
+      border-color: var(--line);
+      color: var(--ink);
+    }
+    .btn-link.is-subtle:hover { background: var(--emerald-soft); color: var(--emerald); border-color: var(--emerald); }
 
     /* Framed Art Mat (strictly 0px overlay inside!) */
     .art-mat {
@@ -341,26 +437,52 @@
   <header class="hero">
     <div class="wrap">
       <div class="badge-row">
-        <span class="pill emerald">手描き水彩・白衣ケーシー正本 登録完了</span>
-        <span class="pill crimson">麦わらの一味 共同企画書 v1.0</span>
-        <span class="pill gold">動画枠 0 ・ 声枠 0 消費（企画承認待ち）</span>
+        <span class="pill crimson">完成アニメ公開 v2.0</span>
+        <span class="pill emerald">縦 9:16 ／ 45.0秒</span>
+        <span class="pill gold">全6カット（フルアニメ＆口パク）</span>
       </div>
       <h1>大嫌いだったクリスマスが、<span style="display:inline-block">好きになる夜</span></h1>
       <p class="hero-sub">〜ママの重たい肩と腰へ、サンタに届けた小さな手紙〜</p>
       <p class="hero-lead">
-        ご指定の手描き水彩キャラクターシートを第一正本として登録しました。毎年12月に肩や腰のつらさで笑顔が消えてしまうママを見つめた7歳の女の子の願いに、サンタ姿の杉山先生がそっと応える温かな物語を、5人のクルーで設計しました。
+        ご指定の手描き水彩キャラクターシートを第一正本として制作した、45.0秒のフルアニメーション完成版です。3話者・11行の自然な掛け合いと口パク、1曲通しの温かな音楽で、ママと7歳の女の子の聖夜の物語をお届けします。
       </p>
 
       <div class="spec-strip">
-        <div class="spec-item"><span class="spec-label">形式・想定尺</span><span class="spec-val">縦 9:16 ／ 35.8秒</span></div>
-        <div class="spec-item"><span class="spec-label">絵コンテ案</span><span class="spec-val">全5幕（2K水彩）</span></div>
-        <div class="spec-item"><span class="spec-label">声の編成</span><span class="spec-val">3話者・計11行</span></div>
-        <div class="spec-item"><span class="spec-label">今の消費枠</span><span class="spec-val">動画 0 ／ 声 0</span></div>
+        <div class="spec-item"><span class="spec-label">形式・本編尺</span><span class="spec-val">縦 9:16 ／ 45.0秒</span></div>
+        <div class="spec-item"><span class="spec-label">映像・動き</span><span class="spec-val">全6カット<span style="display:inline-block">（口パク）</span></span></div>
+        <div class="spec-item"><span class="spec-label">音声・音楽</span><span class="spec-val">3話者・11行・<span style="display:inline-block">1曲連続</span></span></div>
+        <div class="spec-item"><span class="spec-label">仕上がり仕様</span><span class="spec-val">4倍高画質 ／ <span style="display:inline-block">字幕付</span></span></div>
       </div>
     </div>
   </header>
 
   <main class="wrap">
+    <section id="screening">
+      <span class="sec-kicker">00 / Screening Room</span>
+      <h2>完成アニメ試写室</h2>
+      <p class="sec-desc">まずは音ありで全編（45.0秒）をご覧ください。スマホでもPCでもそのまま再生できます。</p>
+      <div class="screening-card">
+        <div class="screen-stage"><video id="christmas-video" src="./MBH_christmas_girl_santa_web.mp4" poster="./gs_kf04.jpg" controls playsinline preload="metadata"></video></div>
+        <div class="screen-meta">
+          <h3>ほどける灰色の毛糸玉と、金色の綿毛雪（A案・本編完成）</h3>
+          <p>
+            冒頭の女の子のアップから朝の抱擁まで、全6カットを滑らかな水彩フルアニメでつなぎました。セリフと口元の動きをぴったり合わせ、音楽・吐息・鐘の音がひと続きに重なる構成です。
+          </p>
+          <ul class="screen-points">
+            <li><strong>3話者の自然な演技</strong>：女の子・ママ・サンタ姿の杉山先生の11行を、表情と間（ま）に合わせて収録</li>
+            <li><strong>1曲連続の音楽設計</strong>：チェレスタと弦楽の1曲を通しで流し、毛糸玉がほどける瞬間に0.30秒の息継ぎを配置</li>
+            <li><strong>読みやすい字幕</strong>：黒箱を使わず、顔・手・手紙・毛糸玉に一切重ならない濃セピア×生成りの字幕</li>
+            <li><strong>静かな結び</strong>：翌朝の笑顔と笑い声の余韻に、小さく「Mrボディハック」の署名だけを残した温かな終わり方</li>
+          </ul>
+          <div class="sound-tip">再生時は音量を少し上げて、ママの「ふぅ」とラストの笑い声もあわせてお聞きください。</div>
+          <div class="screen-actions">
+            <a class="btn-link" href="./MBH_christmas_girl_santa_web.mp4" download>試写用MP4を保存（6.2MB）</a>
+            <a class="btn-link is-subtle" href="#storyboard">企画・絵コンテを見る</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="canon">
       <span class="sec-kicker">01 / Canon Character</span>
       <h2>正式登録モデル（手描き水彩・白衣ケーシー正本）</h2>
@@ -509,8 +631,8 @@
 
     <section id="script">
       <span class="sec-kicker">04 / Dialogue Table</span>
-      <h2>読み上げセリフ台本表（全3話者・11行 ／ 35.8秒）</h2>
-      <p class="sec-desc">収録時は話者ごとに1回×計3コールで完了する経済的な設計です。冒頭の「大嫌いだった」を最終行の「好きになった」で温かく反転させます。</p>
+      <h2>読み上げセリフ台本表（全3話者・11行）</h2>
+      <p class="sec-desc">冒頭の「大嫌いだった」を最終行の「好きになった」で温かく反転させる構成です。本編（45.0秒）はセリフの間と余韻をゆったり取った自然なテンポで収録しています。</p>
       <div class="table-wrap">
         <table>
           <thead>
@@ -540,9 +662,9 @@
     </section>
 
     <section id="team">
-      <span class="sec-kicker">05 / Crew Plan &amp; Production Budget</span>
-      <h2>麦わらの一味 担当計画と、承認後の制作コスト</h2>
-      <p class="sec-desc">本制作（動画化・音声収録）は、A / B / C 案のどれで進むかと着手のご承認をいただいてから開始します。</p>
+      <span class="sec-kicker">05 / Crew Plan &amp; Production Record</span>
+      <h2>麦わらの一味 担当記録と、完成版の制作仕様</h2>
+      <p class="sec-desc">A案「ほどける灰色の毛糸玉と、金色の綿毛雪」を採用し、5人のクルーの設計をもとに45.0秒のフルアニメーション完成版として仕上げました。</p>
 
       <div class="crew-grid">
         <div class="crew-card"><p class="crew-name">考古学者 ロビン</p><p class="crew-role">からだほどき視覚比喩</p><p class="crew-desc">関節・筋肉・薄い膜・神経の4要素を、子どもにも一目で伝わる温かな水彩比喩3案へ設計。</p></div>
@@ -554,12 +676,12 @@
 
       <div class="two-col">
         <div class="info-box">
-          <h3>本制作に進むときの消費枠（承認後のみ）</h3>
+          <h3>完成版の制作仕様</h3>
           <ul>
-            <li><strong>絵コンテ（5枚・2K）</strong>：0 cr（今回すでに制作・検品済）</li>
-            <li><strong>動画化（5カット）</strong>：120 cr（5×24cr ／ 月間クレジット枠内・追加課金 0円）</li>
-            <li><strong>音声収録（3話者）</strong>：3 コール（日次残枠上限に近いため、リテイク余白を残すなら翌日枠更新時の一発収録推奨）</li>
-            <li><strong>音楽・効果音・超解像</strong>：追加課金 0 円（スタジオ生録音厳選＋RTX 5060 Ti 4倍超解像）</li>
+            <li><strong>絵コンテ（2K手描き水彩）</strong>：先行5幕＋冒頭の女の子のアップを追加した全6カット構成</li>
+            <li><strong>フルアニメ動画化</strong>：全6カットに口パク・呼吸・毛糸玉ほどけ・雪粒の連続アニメーションを付与</li>
+            <li><strong>音声・音楽</strong>：3話者・11行の自然な掛け合い＋1曲通しの連続音楽と効果音を調和</li>
+            <li><strong>仕上げ画質</strong>：4倍高画質化（1080p正本 ／ 6.2MB 720p試写版）</li>
           </ul>
         </div>
         <div class="info-box">
@@ -576,7 +698,7 @@
   </main>
 
   <footer>
-    <div class="wrap">Mrボディハック（WHO基準カイロプラクター） 共同企画プレビュー ／ 検索非公開（noindex）</div>
+    <div class="wrap">Mrボディハック（WHO基準カイロプラクター） 完成アニメ試写室 ／ 検索非公開（noindex）</div>
   </footer>
 
   <script>
