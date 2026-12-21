@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
-  <title>物語バトルアニメ 2本完成試写室｜Mrボディハック</title>
+  <title>物語バトルアニメ 先行ディレクターズカット試写室｜Mrボディハック</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
@@ -31,12 +31,7 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-
-    html {
-      scroll-behavior: smooth;
-      -webkit-text-size-adjust: 100%;
-    }
-
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
     body {
       margin: 0;
       background: var(--bg);
@@ -46,17 +41,10 @@
       line-height: 1.85;
       overflow-x: hidden;
     }
-
     img { display: block; max-width: 100%; height: auto; }
 
-    .wrap {
-      width: 100%;
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
+    .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 20px; }
 
-    /* Header */
     .hero {
       padding: 40px 0 32px;
       border-bottom: 1px solid var(--line);
@@ -70,12 +58,29 @@
       display: inline-block;
       font-size: 12px;
       font-weight: 600;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
       color: var(--green);
       background: var(--green-soft);
       padding: 5px 12px;
       border-radius: 999px;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
+    }
+
+    .status-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #6B4E16;
+      background: var(--gold-soft);
+      border: 1px solid rgba(184, 142, 62, 0.45);
+      padding: 7px 14px;
+      border-radius: 999px;
+      margin: 0 0 14px 8px;
+    }
+    @media (max-width: 680px) {
+      .status-banner { margin-left: 0; border-radius: 12px; display: flex; }
     }
 
     h1 {
@@ -88,12 +93,7 @@
       color: var(--green);
     }
 
-    .hero-lead {
-      max-width: 68ch;
-      margin: 0;
-      color: var(--muted);
-      font-size: 15px;
-    }
+    .hero-lead { max-width: 68ch; margin: 0; color: var(--muted); font-size: 15px; }
 
     .meta-row {
       display: flex;
@@ -105,16 +105,10 @@
       font-size: 13px;
       color: var(--muted);
     }
-
     .meta-row strong { color: var(--ink); font-weight: 600; }
 
-    /* Sections */
-    section {
-      padding: 36px 0;
-      border-bottom: 1px solid var(--line);
-    }
+    section { padding: 36px 0; border-bottom: 1px solid var(--line); }
     section:last-of-type { border-bottom: none; }
-
     .sec-head { margin-bottom: 22px; }
     .sec-kicker {
       display: block;
@@ -125,7 +119,6 @@
       margin-bottom: 6px;
       text-transform: uppercase;
     }
-
     h2 {
       font-family: var(--serif);
       font-size: clamp(21px, 3.2vw, 27px);
@@ -134,22 +127,66 @@
       margin: 0 0 8px;
       color: var(--green);
     }
+    .sec-desc { margin: 0; font-size: 14px; color: var(--muted); max-width: 68ch; }
 
-    .sec-desc {
-      margin: 0;
-      font-size: 14px;
-      color: var(--muted);
-      max-width: 68ch;
+    /* Screening Room */
+    .screening-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
     }
+    @media (max-width: 760px) {
+      .screening-grid { grid-template-columns: 1fr; }
+    }
+    .screen-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .screen-stage {
+      background: #1C2521;
+      border-radius: 10px;
+      overflow: hidden;
+      aspect-ratio: 9 / 16;
+      max-width: 340px;
+      margin: 0 auto 14px;
+    }
+    .screen-stage video { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .screen-meta { text-align: center; padding: 0 4px; }
+    .screen-title {
+      font-family: var(--serif);
+      font-size: 19px;
+      font-weight: 600;
+      margin: 6px 0 6px;
+      color: var(--green);
+    }
+    .screen-desc { margin: 0; font-size: 13.5px; line-height: 1.7; color: var(--muted); }
+
+    /* Script Review Cards */
+    .script-grid { display: grid; gap: 10px; }
+    .script-row {
+      display: grid;
+      grid-template-columns: 190px 1fr;
+      gap: 10px 18px;
+      align-items: baseline;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--green);
+      border-radius: 10px;
+      padding: 12px 16px;
+    }
+    .script-row.is-sugi { border-left-color: var(--gold); background: #FFFDF7; }
+    @media (max-width: 640px) {
+      .script-row { grid-template-columns: 1fr; gap: 4px; }
+    }
+    .script-meta { font-size: 12px; font-weight: 700; color: var(--muted); }
+    .script-meta b { display: block; color: var(--green); font-size: 13px; }
+    .script-line { margin: 0; font-size: 15px; font-weight: 500; color: var(--ink); }
 
     /* Switcher Tabs */
-    .tablist {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 24px;
-    }
-
+    .tablist { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
     .tab-btn {
       appearance: none;
       border: 1px solid var(--line);
@@ -164,26 +201,12 @@
       cursor: pointer;
       transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
     }
-
     .tab-btn:hover { border-color: var(--green); }
-    .tab-btn[aria-selected="true"] {
-      background: var(--green);
-      color: #FAF8F5;
-      border-color: var(--green);
-    }
-
+    .tab-btn[aria-selected="true"] { background: var(--green); color: #FAF8F5; border-color: var(--green); }
     .concept-panel { display: none; }
-    .concept-panel.active {
-      display: block;
-      animation: fadeIn 0.25s ease;
-    }
+    .concept-panel.active { display: block; animation: fadeIn 0.25s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Concept Summary Header */
     .concept-head {
       background: var(--surface);
       border: 1px solid var(--line);
@@ -191,12 +214,11 @@
       padding: 20px 22px;
       margin-bottom: 24px;
     }
-
     .concept-badge {
       display: inline-block;
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       color: var(--green);
       background: var(--gold-soft);
       border: 1px solid rgba(184, 142, 62, 0.35);
@@ -204,21 +226,8 @@
       padding: 3px 10px;
       margin-bottom: 8px;
     }
-
-    .concept-title {
-      font-family: var(--serif);
-      font-size: clamp(20px, 3vw, 25px);
-      font-weight: 600;
-      margin: 0 0 6px;
-      color: var(--ink);
-    }
-
-    .concept-sub {
-      margin: 0 0 14px;
-      font-size: 14px;
-      color: var(--muted);
-    }
-
+    .concept-title { font-family: var(--serif); font-size: clamp(20px, 3vw, 25px); font-weight: 600; margin: 0 0 6px; color: var(--ink); }
+    .concept-sub { margin: 0 0 14px; font-size: 14px; color: var(--muted); }
     .facts-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -227,19 +236,8 @@
       border-top: 1px solid var(--line);
       font-size: 13.5px;
     }
-
-    @media (max-width: 680px) {
-      .facts-grid { grid-template-columns: 1fr; }
-    }
-
-    .fact-label {
-      display: block;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--muted);
-      letter-spacing: 0.06em;
-      margin-bottom: 2px;
-    }
+    @media (max-width: 680px) { .facts-grid { grid-template-columns: 1fr; } }
+    .fact-label { display: block; font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: 0.06em; margin-bottom: 2px; }
 
     /* 4-Frame Gallery (0px text overlay) */
     .gallery-grid {
@@ -248,15 +246,8 @@
       gap: 16px;
       margin-bottom: 24px;
     }
-
-    @media (max-width: 920px) {
-      .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-
-    @media (max-width: 480px) {
-      .gallery-grid { grid-template-columns: 1fr; gap: 18px; }
-    }
-
+    @media (max-width: 920px) { .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 480px) { .gallery-grid { grid-template-columns: 1fr; gap: 18px; } }
     .frame-card {
       margin: 0;
       background: var(--card);
@@ -267,73 +258,19 @@
       cursor: pointer;
       transition: border-color 0.2s ease, transform 0.2s ease;
     }
-
-    .frame-card:hover,
-    .frame-card.is-selected {
-      border-color: var(--green);
-      transform: translateY(-2px);
-    }
-
-    .frame-card.is-selected {
-      box-shadow: 0 12px 30px rgba(27, 59, 43, 0.14);
-    }
-
-    .art-mat {
-      background: var(--surface);
-      border-radius: 8px;
-      overflow: hidden;
-      border: 1px solid rgba(28, 37, 33, 0.08);
-      aspect-ratio: 9 / 16;
-    }
-
-    .art-mat img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
+    .frame-card:hover, .frame-card.is-selected { border-color: var(--green); transform: translateY(-2px); }
+    .frame-card.is-selected { box-shadow: 0 12px 30px rgba(27, 59, 43, 0.14); }
+    .art-mat { background: var(--surface); border-radius: 8px; overflow: hidden; border: 1px solid rgba(28, 37, 33, 0.08); aspect-ratio: 9 / 16; }
+    .art-mat img { width: 100%; height: 100%; object-fit: cover; }
     .frame-caption { padding: 12px 4px 2px; }
-
-    .frame-time {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      color: var(--release);
-      background: var(--release-soft);
-      padding: 2px 8px;
-      border-radius: 999px;
-      margin-bottom: 6px;
-    }
-
-    .frame-time.is-drop {
-      color: var(--tension);
-      background: var(--tension-soft);
-    }
-
-    .frame-time.is-gold {
-      color: #6B4E16;
-      background: var(--gold-soft);
-    }
-
-    .frame-name {
-      font-family: var(--serif);
-      font-size: 15.5px;
-      font-weight: 600;
-      margin: 0 0 4px;
-      color: var(--ink);
-    }
-
-    .frame-desc {
-      margin: 0;
-      font-size: 12.5px;
-      line-height: 1.65;
-      color: var(--muted);
-    }
+    .frame-time { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; color: var(--release); background: var(--release-soft); padding: 2px 8px; border-radius: 999px; margin-bottom: 6px; }
+    .frame-time.is-drop { color: var(--tension); background: var(--tension-soft); }
+    .frame-time.is-gold { color: #6B4E16; background: var(--gold-soft); }
+    .frame-name { font-family: var(--serif); font-size: 15.5px; font-weight: 600; margin: 0 0 4px; color: var(--ink); }
+    .frame-desc { margin: 0; font-size: 12.5px; line-height: 1.65; color: var(--muted); }
 
     /* Cut Breakdown */
     .cuts-stack { display: grid; gap: 14px; }
-
     .cut-card {
       background: var(--card);
       border: 1px solid var(--line);
@@ -342,200 +279,61 @@
       padding: 18px 20px;
       transition: border-color 0.2s ease, background 0.2s ease;
     }
+    .cut-card.is-highlighted { border-left-color: var(--gold); background: #FFFCF4; }
+    .cut-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .cut-label { font-family: var(--serif); font-size: 17px; font-weight: 600; color: var(--green); }
+    .cut-range { font-size: 12px; font-weight: 700; color: var(--muted); background: var(--surface); padding: 2px 10px; border-radius: 999px; }
+    .cut-body { margin: 0 0 8px; font-size: 14px; color: var(--ink); }
+    .cut-sound { font-size: 13px; color: var(--muted); }
+    .cut-sound b { color: var(--release); }
 
-    .cut-card.is-highlighted {
-      border-left-color: var(--gold);
-      background: #FFFCF4;
-    }
-
-    .cut-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .cut-label {
-      font-family: var(--serif);
-      font-size: 18px;
-      font-weight: 600;
-      color: var(--green);
-    }
-
-    .cut-range {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--muted);
-      background: var(--surface);
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
-
-    .cut-body {
-      margin: 0 0 10px;
-      font-size: 14px;
+    .flashback-note {
+      margin-top: 20px;
+      background: var(--green-soft);
+      border: 1px solid rgba(27, 59, 43, 0.16);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      font-size: 13.5px;
       color: var(--ink);
     }
 
-    .cut-sound {
-      padding-top: 10px;
-      border-top: 1px solid var(--line);
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .cut-sound b { color: var(--ink); font-weight: 600; }
-
-    .flashback-note {
-      margin-top: 18px;
-      background: var(--gold-soft);
-      border: 1px solid rgba(184, 142, 62, 0.35);
-      border-radius: var(--radius);
-      padding: 14px 18px;
-      font-size: 13.5px;
-      color: #543D12;
-    }
-
-    /* Comparison Table */
-    .compare-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    @media (max-width: 780px) {
-      .compare-grid { grid-template-columns: 1fr; }
-    }
-
-    .compare-card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 18px 20px;
-      box-shadow: var(--shadow);
-    }
-
-    .compare-axis {
-      font-family: var(--serif);
-      font-size: 17px;
-      font-weight: 600;
-      color: var(--green);
-      margin: 0 0 12px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .compare-row {
-      font-size: 13.5px;
-      line-height: 1.65;
-      padding: 8px 10px;
-      border-radius: 8px;
-      margin-bottom: 8px;
-    }
-
+    /* Comparison */
+    .compare-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    @media (max-width: 820px) { .compare-grid { grid-template-columns: 1fr; } }
+    .compare-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
+    .compare-axis { font-family: var(--serif); font-size: 17px; font-weight: 600; color: var(--green); margin: 0 0 12px; }
+    .compare-row { padding: 10px 12px; border-radius: 10px; font-size: 13.5px; line-height: 1.65; margin-bottom: 8px; }
     .compare-row:last-child { margin-bottom: 0; }
-    .compare-row.ki { background: var(--tension-soft); }
+    .compare-row.ki { background: var(--gold-soft); }
     .compare-row.wiz { background: var(--green-soft); }
-    .compare-row b { display: block; font-size: 12px; color: var(--ink); margin-bottom: 2px; }
+    .compare-row b { display: block; font-size: 12px; margin-bottom: 2px; color: var(--green); }
 
-    /* Safety Checklist */
+    /* Safety Box */
     .safety-box {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-left: 4px solid var(--green);
       border-radius: var(--radius);
-      padding: 20px 22px;
+      padding: 22px 24px;
     }
+    .safety-box h3 { font-family: var(--serif); font-size: 19px; font-weight: 600; margin: 0 0 12px; color: var(--green); }
+    .safety-box ul { margin: 0; padding-left: 1.25em; font-size: 14px; color: var(--ink); }
+    .safety-box li { margin-bottom: 6px; }
 
-    .safety-box h3 {
-      font-family: var(--serif);
-      font-size: 18px;
-      margin: 0 0 10px;
-      color: var(--green);
-    }
-
-    .safety-box ul {
-      margin: 0;
-      padding-left: 18px;
-      font-size: 13.5px;
-      color: var(--ink);
-      display: grid;
-      gap: 6px;
-    }
-
-    /* Screening Room */
-    .screening-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
-    }
-
-    @media (max-width: 720px) {
-      .screening-grid { grid-template-columns: 1fr; }
-    }
-
-    .screen-card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 16px;
-      box-shadow: var(--shadow);
-    }
-
-    .screen-stage {
-      background: #1C2521;
-      border-radius: 10px;
-      overflow: hidden;
-      aspect-ratio: 9 / 16;
-      max-width: 340px;
-      margin: 0 auto 14px;
-    }
-
-    .screen-stage video {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .screen-meta { text-align: center; padding: 0 4px; }
-
-    .screen-title {
-      font-family: var(--serif);
-      font-size: 19px;
-      font-weight: 600;
-      margin: 6px 0 6px;
-      color: var(--green);
-    }
-
-    .screen-desc {
-      margin: 0;
-      font-size: 13.5px;
-      line-height: 1.7;
-      color: var(--muted);
-    }
-
-    footer {
-      padding: 28px 0 48px;
-      text-align: center;
-      font-size: 12.5px;
-      color: var(--muted);
-    }
+    footer { padding: 28px 0 48px; text-align: center; font-size: 12.5px; color: var(--muted); }
   </style>
 </head>
 <body>
   <header class="hero">
     <div class="wrap">
-      <span class="eyebrow">Mrボディハック 物語バトル企画</span>
+      <span class="eyebrow">Mrボディハック 物語バトル企画 v2.5</span>
+      <span class="status-banner">先行ディレクターズカット公開中（連続音楽・SE・起承転結字幕 完成／17:02に声入り完全版へ自動更新）</span>
       <h1>デート待ちの猫背を救う<br>2本のカイロ物語アニメ試写室</h1>
       <p class="hero-lead">
-        先生の公式アニメモデル（アップバング黒髪・丸メガネ・黒スクラブ・髭なし）を使い、①気功波バトル版と②魔法使い（杖）版の2本を動画化しました。それぞれ別の2段階BGM・0.5秒無音・手技調整の回想と会釈オチが入っています。
+        1曲途切れないオーケストラと動作頂点の同期、5幕の色合い変化、黒箱ゼロの多層字幕まで磨き上げた先行ディレクターズカットです。17:02の声入れ前に、音楽のつながり・テンポ・下の台詞を確認いただけます。
       </p>
       <div class="meta-row">
         <span>先生像：<strong>本人公式アニメモデル（アップバング黒髪・丸メガネ・黒スクラブ・髭なし）</strong></span>
-        <span>形式：<strong>縦型 9:16 ／ 各22.8秒（2本完成）</strong></span>
+        <span>形式：<strong>縦型 9:16 ／ 気功波版 26.9秒・魔法使い版 27.2秒</strong></span>
         <span>表現統一：<strong>緊張 と 脱力</strong></span>
       </div>
     </div>
@@ -544,9 +342,9 @@
   <main class="wrap">
     <section aria-labelledby="sec-screening">
       <div class="sec-head">
-        <span class="sec-kicker">Completed Films</span>
-        <h2 id="sec-screening">完成動画 試写室（2本同時比較）</h2>
-        <p class="sec-desc">音ありでお楽しみください。片方を再生すると、もう片方は自動で一時停止します。</p>
+        <span class="sec-kicker">Director's Cut Preview</span>
+        <h2 id="sec-screening">先行ディレクターズカット 試写室（2本同時比較）</h2>
+        <p class="sec-desc">音ありでご覧ください。片方を再生すると、もう片方は自動で一時停止します。今は声なしの音楽・SE・字幕完成版です（17:02に自然な日本語ボイスが入ります）。</p>
       </div>
 
       <div class="screening-grid">
@@ -555,9 +353,9 @@
             <video id="video-ki" src="./MBH_story_ki_web.mp4" poster="./ki_kf02.jpg" controls playsinline preload="metadata"></video>
           </div>
           <div class="screen-meta">
-            <span class="concept-badge">① 迫力・拡散特化 ／ 22.8秒</span>
+            <span class="concept-badge">① 迫力・拡散特化 ／ 26.9秒</span>
             <h3 class="screen-title">気功波バトル版</h3>
-            <p class="screen-desc">和太鼓と弦のバトル調 → 0.5秒無音＋木の『コッ』 → 晴れやかなピアノ＆弦楽解放。終盤に手技回想と会釈オチ入り。</p>
+            <p class="screen-desc">1曲連続オーケストラの頂点（108.4秒）を12.68秒の解放へ完全同期。0.26秒の息継ぎ＋木の『コッ』＋手技回想と一礼の余韻。</p>
           </div>
         </article>
 
@@ -566,24 +364,42 @@
             <video id="video-wiz" src="./MBH_story_wiz_web.mp4" poster="./wiz_kf02.jpg" controls playsinline preload="metadata"></video>
           </div>
           <div class="screen-meta">
-            <span class="concept-badge">② 共感・デート映え ／ 22.8秒</span>
+            <span class="concept-badge">② 共感・デート映え ／ 27.2秒</span>
             <h3 class="screen-title">魔法使い（杖）版</h3>
-            <p class="screen-desc">軽やかな魔法ワルツ → 0.5秒無音＋澄んだハープ一音 → 温かなピアノ＆弦楽。外套が金粉で黒スクラブに戻る会釈オチ入り。</p>
+            <p class="screen-desc">1曲連続ピアノ＆弦楽の開花（16.0秒）を13.02秒の光糸へ完全同期。魔法の風音・ハープ・22.74秒の外套変化の煌めき音入り。</p>
           </div>
         </article>
       </div>
     </section>
 
+    <section aria-labelledby="sec-script">
+      <div class="sec-head">
+        <span class="sec-kicker">Voice Script (17:02 JST)</span>
+        <h2 id="sec-script">17:02に収録する台詞リスト（声入れ前チェック用）</h2>
+        <p class="sec-desc">CM調をなくし、アニメ映画の独り言のように自然で短い言葉に磨き上げました。変えたい言い回しがあれば、17:02前にお知らせください。</p>
+      </div>
+
+      <div class="script-grid">
+        <div class="script-row"><div class="script-meta"><b>場面 1（起）</b>彼氏の独り言①</div><p class="script-line">「うぅ…首も肩も、痛いなぁ…。」</p></div>
+        <div class="script-row"><div class="script-meta"><b>場面 1（起）</b>彼氏の独り言②</div><p class="script-line">「こんな猫背で彼女に会いたくない…待ち合わせ前に姿勢、整えたいな。」</p></div>
+        <div class="script-row is-sugi"><div class="script-meta"><b>場面 2（承・気功波版）</b>先生のひと声</div><p class="script-line">「よし…今のうちに、すっと整えておこう。」</p></div>
+        <div class="script-row is-sugi"><div class="script-meta"><b>場面 2（承・魔法使い版）</b>先生のひと声</div><p class="script-line">「大丈夫。そっと、魔法みたいに整えておきましょう。」</p></div>
+        <div class="script-row"><div class="script-meta"><b>場面 3（転①）</b>彼氏の驚き</div><p class="script-line">「えっ…なんだ今の！？ 首も肩も、ふっと軽い…！」</p></div>
+        <div class="script-row"><div class="script-meta"><b>場面 4（転②・回想）</b>彼氏の気づき</div><p class="script-line">「あ…さっきの、カイロの調整だったんだ…。」</p></div>
+        <div class="script-row"><div class="script-meta"><b>場面 5（結）</b>彼氏の笑顔</div><p class="script-line">「よし、これならカッコよく会える。やっぱり、カイロっていいな！」</p></div>
+      </div>
+    </section>
+
     <section aria-labelledby="sec-concepts">
       <div class="sec-head">
-        <span class="sec-kicker">Storyboard Comparison</span>
-        <h2 id="sec-concepts">①気功波バトル版 ／ ②魔法使い（杖）版</h2>
+        <span class="sec-kicker">Storyboard &amp; Sound Architecture</span>
+        <h2 id="sec-concepts">①気功波バトル版 ／ ②魔法使い（杖）版（5幕構成）</h2>
         <p class="sec-desc">上のタブで2案を切り替えできます。絵をタップすると、下の場面説明が対応して光ります。</p>
       </div>
 
       <div class="tablist" role="tablist" aria-label="企画2案切替">
-        <button type="button" class="tab-btn" role="tab" id="tab-ki" aria-selected="true" aria-controls="panel-ki" data-concept="ki">① 気功波バトル版（22秒）</button>
-        <button type="button" class="tab-btn" role="tab" id="tab-wiz" aria-selected="false" aria-controls="panel-wiz" data-concept="wiz">② 魔法使い（杖）版（22秒）</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-ki" aria-selected="true" aria-controls="panel-ki" data-concept="ki">① 気功波バトル版（26.9秒）</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-wiz" aria-selected="false" aria-controls="panel-wiz" data-concept="wiz">② 魔法使い（杖）版（27.2秒）</button>
       </div>
 
       <!-- Concept 1: Ki-Wave Battle -->
@@ -591,22 +407,22 @@
         <div class="concept-head">
           <span class="concept-badge">迫力・拡散特化</span>
           <h3 class="concept-title">待ち合わせ猫背を「黄金の気功波」で整えてデートへ</h3>
-          <p class="concept-sub">スマホ待ち合わせで丸まった首・腰の引っかかりへ、メガネ黒スクラブの先生が掌をかざして衝撃波を放つ爽快ストーリー。</p>
+          <p class="concept-sub">首・肩のつらさをつぶやく彼へ、黒スクラブの先生が掌から黄金の気功波を放つ5幕の物語。1曲途切れないオーケストラと完全同期しています。</p>
           <div class="facts-grid">
             <div><span class="fact-label">刺さりやすい層</span>20〜40代の男女全般・アニメ好き・コメントで盛り上がる層</div>
-            <div><span class="fact-label">専用2段階BGM</span>和太鼓と疾走弦楽 → 0.5秒無音＋木の『コッ』 → 晴れやかなオーケストラ解放</div>
+            <div><span class="fact-label">1曲連続サウンド</span>オーケストラ頂点（108.4秒）を12.68秒へ同期＋0.26秒息継ぎ＋木の『コッ』</div>
           </div>
         </div>
 
         <div class="gallery-grid" data-gallery="ki">
           <figure class="frame-card is-selected" data-cut="ki-1">
             <div class="art-mat">
-              <img src="./ki_kf01.jpg" alt="気功波版 場面1: 夕暮れのカフェ通りでスマホを見下ろし猫背になった男性と、首・腰の引っかかりを示す絵" loading="eager">
+              <img src="./ki_kf01.jpg" alt="気功波版 場面1: カフェ通りでスマホを見下ろし猫背になった男性と、首・腰の引っかかりを示す絵" loading="eager">
             </div>
             <figcaption class="frame-caption">
-              <span class="frame-time">0.0〜5.0秒</span>
+              <span class="frame-time">0.0〜7.4秒</span>
               <h4 class="frame-name">デート待ちの猫背</h4>
-              <p class="frame-desc">首と腰に赤茶の引っかかり（緊張）が噛み付いた待ち合わせ姿。</p>
+              <p class="frame-desc">猫背のまま立ち上がる前に切り、独り言2行の共感をしっかり届ける。</p>
             </figcaption>
           </figure>
 
@@ -615,9 +431,9 @@
               <img src="./ki_kf02.jpg" alt="気功波版 場面2: メガネと黒スクラブの先生が両掌を押し出し、黄金の気功波を放つ絵" loading="eager">
             </div>
             <figcaption class="frame-caption">
-              <span class="frame-time is-drop">5.0〜11.0秒</span>
+              <span class="frame-time is-drop">7.2〜11.4秒</span>
               <h4 class="frame-name">黄金の気功波！</h4>
-              <p class="frame-desc">メガネ・黒スクラブの先生が掌をかざし、琥珀色の波が一直線に走る。</p>
+              <p class="frame-desc">勢いが最大になる瞬間でカットを切り替え、画面の推進力を維持。</p>
             </figcaption>
           </figure>
 
@@ -626,49 +442,49 @@
               <img src="./ki_kf03.jpg" alt="気功波版 場面3: 背骨の要に黄金の波が触れ、赤茶の止め具がほどけてS字に整う絵" loading="eager">
             </div>
             <figcaption class="frame-caption">
-              <span class="frame-time is-gold">11.0〜16.0秒・無音</span>
-              <h4 class="frame-name">背骨がすっと整う</h4>
-              <p class="frame-desc">0.5秒の完全無音。緊張が砕け、首と腰がしなやかなS字へ脱力。</p>
+              <span class="frame-time is-gold">11.2〜16.4秒</span>
+              <h4 class="frame-name">背骨がすっと脱力</h4>
+              <p class="frame-desc">12.68秒で息継ぎ→『コッ』→音楽の頂点開花。字幕は上部余白へ。</p>
             </figcaption>
           </figure>
 
           <figure class="frame-card" data-cut="ki-4">
             <div class="art-mat">
-              <img src="./ki_kf04.jpg" alt="気功波版 場面4: 背筋シャキッと彼女と歩く男性の奥で、メガネ黒スクラブの先生が穏やかに会釈する絵" loading="eager">
+              <img src="./ki_kf04.jpg" alt="気功波版 場面5: 背筋シャキッと彼女と歩く男性の奥で、メガネ黒スクラブの先生が穏やかに会釈する絵" loading="eager">
             </div>
             <figcaption class="frame-caption">
-              <span class="frame-time">16.0〜22.0秒</span>
+              <span class="frame-time">20.3〜26.9秒</span>
               <h4 class="frame-name">会釈して去るオチ</h4>
-              <p class="frame-desc">凛としてデートへ。『今の何？』と振り返る先で先生が静かに一礼。</p>
+              <p class="frame-desc">手技回想（16.0〜20.6秒）の直後にデート合流。穏やかな一礼で余韻。</p>
             </figcaption>
           </figure>
         </div>
 
         <div class="cuts-stack" data-cuts="ki">
           <article class="cut-card is-highlighted" data-cut-card="ki-1">
-            <div class="cut-top"><span class="cut-label">場面 1：デート待ちのスマホ猫背</span><span class="cut-range">0.0〜5.0秒</span></div>
-            <p class="cut-body">夕暮れの中目黒風カフェ通り。スマホをのぞき込む20代男性の首と腰が丸まり、透けて見える背骨に赤茶の引っかかり（緊張）がガチッと噛み付いています。</p>
-            <div class="cut-sound"><b>音：</b>街のやさしい空気 → 低く緊張を刻む鼓動リズム</div>
+            <div class="cut-top"><span class="cut-label">場面 1（起）：デート待ちのスマホ猫背</span><span class="cut-range">0.0〜7.4秒</span></div>
+            <p class="cut-body">やや落ち着いた色味のカフェ通り。スマホをのぞき込む彼の首と腰の緊張を映しながら、2行の独り言で「こんな猫背で会いたくない」という状況をスッと伝えます。</p>
+            <div class="cut-sound"><b>音：</b>静かなピアノ構築＋クリーンな街の環境音（雑音なし）</div>
           </article>
           <article class="cut-card" data-cut-card="ki-2">
-            <div class="cut-top"><span class="cut-label">場面 2：掌から黄金の気功波！</span><span class="cut-range">5.0〜11.0秒</span></div>
-            <p class="cut-body">広場の向こう側で、メガネ・黒スクラブ・髭なしの先生が静かに構えます。両掌をすっと前へ押し出すと、黄金と琥珀の力強い波が風を巻いて駆け抜けます。</p>
-            <div class="cut-sound"><b>音：</b>服が翻る風音 → 勢いよく加速する和太鼓と弦楽</div>
+            <div class="cut-top"><span class="cut-label">場面 2（承）：掌から黄金の気功波！</span><span class="cut-range">7.2〜11.4秒</span></div>
+            <p class="cut-body">メガネ・黒スクラブ・髭なしの先生が静かに構え、両掌を前へ。衝撃波の勢いが落ちないうちに次カットへつなぎます。</p>
+            <div class="cut-sound"><b>音：</b>9.27秒で鋭い風音＋高揚していく弦楽</div>
           </article>
           <article class="cut-card" data-cut-card="ki-3">
-            <div class="cut-top"><span class="cut-label">場面 3：0.5秒無音 → 背骨が一気に脱力</span><span class="cut-range">11.0〜16.0秒</span></div>
-            <p class="cut-body">黄金の波が背骨の要（かなめ）へ触れた瞬間に完全無音0.5秒。赤茶の止め具が金粉へほどけ、曲がった首と腰の骨がしなやかなS字にすっと整います。</p>
-            <div class="cut-sound"><b>音：</b>0.5秒無音 → 乾いた木の小気味よい『コッ』 → 光の広がり</div>
+            <div class="cut-top"><span class="cut-label">場面 3（転①）：息継ぎ0.26秒 → 背骨が一気に脱力</span><span class="cut-range">11.2〜16.4秒</span></div>
+            <p class="cut-body">赤茶の止め具が黄金の粒へ砕け、背筋がすっと軽くなる瞬間。字幕は上部余白に配置し、背骨に1pxも重ねません。</p>
+            <div class="cut-sound"><b>音：</b>0.26秒の息継ぎ → 12.68秒で木の『コッ』＆オーケストラ頂点開花</div>
           </article>
           <article class="cut-card" data-cut-card="ki-4">
-            <div class="cut-top"><span class="cut-label">場面 4：カッコよくデートへ＆会釈オチ</span><span class="cut-range">16.0〜22.0秒</span></div>
-            <p class="cut-body">背筋シャキッと格好よくなった彼が笑顔の彼女と合流。ふと「今の何だったんだろう？」と振り返る回想に、実際の手技調整が0.8秒差し込まれ、遠くで先生が穏やかに会釈して去ります。</p>
-            <div class="cut-sound"><b>音：</b>晴れやかなオーケストラ解放 → 爽やかな余韻和音</div>
+            <div class="cut-top"><span class="cut-label">場面 4（転②）・場面 5（結）：手技調整の回想 → デート＆一礼</span><span class="cut-range">16.0〜26.9秒</span></div>
+            <p class="cut-body">16.0〜20.6秒にあたたかな記憶の色合いで実際の手技調整を差し込み、20.3秒から凛としたデート合流と先生の穏やかな会釈、最後に『Mrボディハック』の静かな余韻へつなぎます。</p>
+            <div class="cut-sound"><b>音：</b>室内風の滑らかな環境音減衰 → 誇らしいフィナーレ＆2.1秒フェードアウト</div>
           </article>
         </div>
 
         <div class="flashback-note">
-          <strong>カイロと確実に伝わる工夫：</strong>場面4の「今の何？」の回想に、ベッド上で先生が両手を使い首・腰を優しく調整する実写風シーンを0.8秒だけ重ねると、「あ、カイロプラクティックの正確な調整だったんだ！」と一発で腹落ちします。
+          <strong>カイロと確実に伝わる工夫：</strong>場面4（転②）に、ベッド上で先生が両手を添えて優しく整える回想をじっくり入れるため、「あ、カイロプラクティックの丁寧な調整だったんだ！」と自然に腹落ちします。
         </div>
       </div>
 
@@ -677,10 +493,10 @@
         <div class="concept-head">
           <span class="concept-badge">共感・デート映え特化</span>
           <h3 class="concept-title">だらしない猫背に「木の杖のひと振り」で魔法をかけてデートへ</h3>
-          <p class="concept-sub">デート待ちの彼氏へ、深い緑の外套を羽織ったメガネの先生がそっと杖をひと振り。光の絹糸で背骨が伸び、振り返ると黒スクラブへ戻って会釈する物語。</p>
+          <p class="concept-sub">首・肩に悩む彼へ、深緑の外套を羽織った先生が杖をひと振り。1曲連続のピアノ＆弦楽クライマックスを13.02秒の光糸開花に同期しています。</p>
           <div class="facts-grid">
             <div><span class="fact-label">刺さりやすい層</span>20〜50代の女性層・カフェ好き・温かな共感と保存を狙う層</div>
-            <div><span class="fact-label">専用2段階BGM</span>チェレスタと弦のワルツ調 → 0.5秒無音＋ハープ一音 → 温かく弾む弦楽とピアノ</div>
+            <div><span class="fact-label">1曲連続サウンド</span>弦楽の開花（16.0秒）を13.02秒へ同期＋魔法風音＋ハープ＋外套変化の煌めき音</div>
           </div>
         </div>
 
@@ -690,9 +506,9 @@
               <img src="./wiz_kf01.jpg" alt="魔法使い版 場面1: レンガのカフェ通りでスマホを見て猫背になった彼氏と、背中の緊張糸を示す絵" loading="lazy">
             </div>
             <figcaption class="frame-caption">
-              <span class="frame-time">0.0〜5.0秒</span>
+              <span class="frame-time">0.0〜7.1秒</span>
               <h4 class="frame-name">だらしない待ち猫背</h4>
-              <p class="frame-desc">首と肩に赤茶のもつれた糸（緊張）が絡むカフェ前の待ち姿。</p>
+              <p class="frame-desc">顔を上げる前の丸まった姿勢に絞り、首・肩のつらさへ共感を集める。</p>
             </figcaption>
           </figure>
 
@@ -701,9 +517,9 @@
               <img src="./wiz_kf02.jpg" alt="魔法使い版 場面2: 深緑の外套とメガネの先生がくるみ材の杖を優しく振り、黄金の粉と絹糸を放つ絵" loading="lazy">
             </div>
             <figcaption class="frame-caption">
-              <span class="frame-time is-drop">5.0〜11.0秒</span>
+              <span class="frame-time is-drop">6.9〜11.4秒</span>
               <h4 class="frame-name">杖をそっとひと振り</h4>
-              <p class="frame-desc">深緑の外套の先生が杖を振ると、金粉と真珠の絹糸が宙を舞う。</p>
+              <p class="frame-desc">光の絹糸が8の字を描く美しい流れのまま、次の背中カットへ橋渡し。</p>
             </figcaption>
           </figure>
 
@@ -712,58 +528,57 @@
               <img src="./wiz_kf03.jpg" alt="魔法使い版 場面3: 黄金の絹糸が背骨に寄り添い、丸まった背中がふわりと伸びて脱力する絵" loading="lazy">
             </div>
             <figcaption class="frame-caption">
-              <span class="frame-time is-gold">11.0〜16.0秒・無音</span>
-              <h4 class="frame-name">光糸で背骨が伸びる</h4>
-              <p class="frame-desc">0.5秒の完全無音。緊張の結び目がほどけ、背筋がすっと軽く。</p>
+              <span class="frame-time is-gold">11.2〜16.7秒</span>
+              <h4 class="frame-name">光糸で背骨が開花</h4>
+              <p class="frame-desc">13.02秒でハープと弦楽が一斉に開花。字幕は上部の空スペースへ。</p>
             </figcaption>
           </figure>
 
           <figure class="frame-card" data-cut="wiz-4">
             <div class="art-mat">
-              <img src="./wiz_kf04.jpg" alt="魔法使い版 場面4: 凛と立つ彼に彼女が腕を組み、奥で外套が黒スクラブへ戻った先生が会釈する絵" loading="lazy">
+              <img src="./wiz_kf04.jpg" alt="魔法使い版 場面5: 凛と立つ彼に彼女が腕を組み、奥で外套が黒スクラブへ戻った先生が会釈する絵" loading="lazy">
             </div>
             <figcaption class="frame-caption">
-              <span class="frame-time">16.0〜22.0秒</span>
+              <span class="frame-time">20.6〜27.2秒</span>
               <h4 class="frame-name">黒スクラブに戻り一礼</h4>
-              <p class="frame-desc">彼女と嬉しそうに歩き出す先で、先生の外套が黒スクラブへ戻る。</p>
+              <p class="frame-desc">手技回想（16.3〜20.9秒）の後、22.74秒で外套が金粉とともに変化。</p>
             </figcaption>
           </figure>
         </div>
 
         <div class="cuts-stack" data-cuts="wiz">
           <article class="cut-card is-highlighted" data-cut-card="wiz-1">
-            <div class="cut-top"><span class="cut-label">場面 1：カフェ前のだらしない待ち猫背</span><span class="cut-range">0.0〜5.0秒</span></div>
-            <p class="cut-body">ツタの絡まるレンガ造りの東京カフェ通り。スマホを見下ろす彼の背中に、赤茶のもつれた糸（首と肩の緊張）がそっと絡みついています。</p>
-            <div class="cut-sound"><b>音：</b>穏やかな街角の空気 → ちょっぴり楽しい弦のピチカート</div>
+            <div class="cut-top"><span class="cut-label">場面 1（起）：カフェ前のだらしない待ち猫背</span><span class="cut-range">0.0〜7.1秒</span></div>
+            <p class="cut-body">レンガ造りのカフェ通りでスマホを見下ろす彼の首・肩の緊張を、やや落ち着いた色調と2行の独り言で描きます。</p>
+            <div class="cut-sound"><b>音：</b>繊細なピアノ導入＋クリーンな街の環境音</div>
           </article>
           <article class="cut-card" data-cut-card="wiz-2">
-            <div class="cut-top"><span class="cut-label">場面 2：メガネの魔法使いが杖をひと振り</span><span class="cut-range">5.0〜11.0秒</span></div>
-            <p class="cut-body">深いボタニカルグリーンの外套を羽織ったメガネ・髭なしの先生が、優しく微笑んで手彫りのくるみ材の杖をひと振り。黄金の粉と真珠色の絹糸が静かに宙を舞います。</p>
-            <div class="cut-sound"><b>音：</b>木が風を切る柔らかな音 → キラめくチェレスタの階段音</div>
+            <div class="cut-top"><span class="cut-label">場面 2（承）：メガネの魔法使いが杖をひと振り</span><span class="cut-range">6.9〜11.4秒</span></div>
+            <p class="cut-body">深緑の外套を羽織った先生が微笑み、くるみ材の杖で光の絹糸を8の字に描く美しい瞬間に次カットへつなぎます。</p>
+            <div class="cut-sound"><b>音：</b>8.74秒で優しい魔法の風音＋弾むリズムの弦楽</div>
           </article>
           <article class="cut-card" data-cut-card="wiz-3">
-            <div class="cut-top"><span class="cut-label">場面 3：0.5秒無音 → 背骨がふわりと伸びる</span><span class="cut-range">11.0〜16.0秒</span></div>
-            <p class="cut-body">黄金のリボンと真珠色の絹糸が首〜背中の骨に優しく寄り添った瞬間、完全無音0.5秒。もつれた緊張が金粉へほどけ、背中がすっと軽く伸びます。</p>
-            <div class="cut-sound"><b>音：</b>0.5秒無音 → 透明なハープ一音 → ふんわり開く弦の和音</div>
+            <div class="cut-top"><span class="cut-label">場面 3（転①）：息継ぎ0.26秒 → 光糸がふわりと開花</span><span class="cut-range">11.2〜16.7秒</span></div>
+            <p class="cut-body">真珠色の絹糸と金粉が背骨に沿って華やかに開花。字幕は上部に配置し、背中や光糸を一切遮りません。</p>
+            <div class="cut-sound"><b>音：</b>0.26秒の息継ぎ → 13.02秒で透明なハープ＆弦楽クライマックス</div>
           </article>
           <article class="cut-card" data-cut-card="wiz-4">
-            <div class="cut-top"><span class="cut-label">場面 4：黒スクラブへ戻った先生の会釈</span><span class="cut-range">16.0〜22.0秒</span></div>
-            <p class="cut-body">背筋が伸びて凛とした彼に、彼女が嬉しそうに腕を組みます。振り返る一瞬の回想に手技調整が浮かび、外套が黒スクラブへ戻った先生が穏やかに会釈して去ります。</p>
-            <div class="cut-sound"><b>音：</b>温かく心が弾む弦楽とピアノ → 心地よい余韻和音</div>
+            <div class="cut-top"><span class="cut-label">場面 4（転②）・場面 5（結）：手技回想 → 黒スクラブ変化＆一礼</span><span class="cut-range">16.3〜27.2秒</span></div>
+            <p class="cut-body">16.3〜20.9秒で実際の手技調整を優しく振り返り、20.6秒から笑顔のデート歩き。22.74秒で外套が金粉とともに黒スクラブへ戻り、静かな余韻で閉じます。</p>
+            <div class="cut-sound"><b>音：</b>室内風の滑らかな環境音減衰 → 小さな煌めき音＆2.1秒フェードアウト</div>
           </article>
         </div>
 
         <div class="flashback-note">
-          <strong>「怖くない安心感」が予約に効く理由：</strong>ポキッという強そうな印象を避け、「魔法みたいにそっとほどける」優しいイメージで描くため、初めてカイロプラクティックを受けたい女性層やご家族への紹介に強くつながります。
+          <strong>「怖くない安心感」が予約に効く理由：</strong>強そうな印象を避け、「魔法みたいにそっとほどける」優しいイメージで描くため、初めてカイロプラクティックを受けたい女性層やご家族への紹介に強くつながります。
         </div>
       </div>
     </section>
 
-    <!-- Comparison Matrix -->
     <section aria-labelledby="sec-compare">
       <div class="sec-head">
         <span class="sec-kicker">Strategy</span>
-        <h2 id="sec-compare">2案の比較（どちらから動画化する？）</h2>
+        <h2 id="sec-compare">2案の比較（発信の使い分け）</h2>
       </div>
       <div class="compare-grid">
         <article class="compare-card">
@@ -784,14 +599,13 @@
       </div>
     </section>
 
-    <!-- Safety & Brand Compliance -->
     <section aria-labelledby="sec-safety">
       <div class="safety-box">
         <h3 id="sec-safety">著作権・医療広告ガイドラインの安心チェック</h3>
         <ul>
           <li>既存作品の名前・公式衣装（道着・紋章・マフラー・額の傷など）は一切使わない100%オリジナル演出です。</li>
           <li>難しい専門用語は使わず「首・腰の引っかかり」「緊張」「脱力」など誰にでも伝わる言葉に統一しています。</li>
-          <li>「治る」といった断定表現は入れず、カイロプラクティックの正確な調整を楽しいイメージ表現として描きます。</li>
+          <li>医学的な断定表現は一切入れず、カイロプラクティックの丁寧な調整を楽しい物語表現として描きます。</li>
           <li>先生像はすべて公式アニメモデル（アップバング黒髪・丸メガネ・黒スクラブ・髭なし）で統一し、実際の印象とブレないように設計しています。</li>
         </ul>
       </div>
@@ -800,7 +614,7 @@
 
   <footer>
     <div class="wrap">
-      Mrボディハック（WHO基準カイロプラクター）｜社内・制作確認用絵コンテ（検索非表示）
+      Mrボディハック（WHO基準カイロプラクター）｜社内・制作確認用試写室（検索非表示）
     </div>
   </footer>
 
