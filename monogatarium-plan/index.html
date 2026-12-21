@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- BUILD_ID: monogatarium-plan-v1-20261221 -->
+<!-- BUILD_ID: monogatarium-plan-v2-20261221 -->
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
@@ -662,6 +662,131 @@
       margin-top: 12px;
     }
 
+    /* Before/After & Script Tabs */
+    .ba-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .ba-card {
+      border-radius: 12px;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      font-size: 13.2px;
+      line-height: 1.65;
+    }
+    .ba-card.before {
+      background: #FCF8F8;
+      border-top: 3px solid var(--stamp);
+    }
+    .ba-card.after {
+      background: var(--sage-soft);
+      border-top: 3px solid var(--sage);
+    }
+    .ba-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+    .ba-card.before .ba-tag { color: var(--stamp); }
+    .ba-card.after .ba-tag { color: var(--sage); }
+    .ba-card ul { margin: 0; padding-left: 18px; }
+    .ba-card li { margin-bottom: 4px; }
+
+    .skill-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 10px 0 0;
+    }
+    .skill-chip {
+      font-size: 11.5px;
+      font-weight: 700;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      color: var(--navy);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .script-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 6px;
+      margin: 18px 0 12px;
+      scrollbar-width: none;
+    }
+    .script-tabs::-webkit-scrollbar { display: none; }
+    .script-tab {
+      flex: 0 0 auto;
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 12.8px;
+      font-weight: 700;
+      padding: 9px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .script-tab:hover { border-color: var(--navy); }
+    .script-tab.active {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+    .script-pane { display: none; }
+    .script-pane.active { display: block; }
+    .script-meta {
+      background: var(--paper-warm);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 15px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .script-meta strong { color: var(--navy); }
+    .stage-dir {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: #7C4D12;
+      background: var(--brass-soft);
+      border: 1px solid #E3CFA8;
+      border-radius: 4px;
+      padding: 1px 6px;
+      margin-bottom: 3px;
+    }
+    .subtext-note {
+      display: inline-block;
+      font-size: 12px;
+      color: var(--navy);
+      background: #EEF2F7;
+      border-left: 2px solid var(--navy);
+      padding: 2px 7px;
+      border-radius: 3px;
+      margin-top: 2px;
+    }
+    .audio-memo {
+      margin-top: 10px;
+      padding: 11px 14px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--navy);
+      border-radius: 8px;
+      font-size: 12.8px;
+      line-height: 1.65;
+    }
+
     footer {
       border-top: 1px solid var(--border);
       padding: 20px 16px 40px;
@@ -672,7 +797,7 @@
 
     @media (max-width: 820px) {
       .kpi-grid, .sim-results { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .two-col, .safezone-wrap { grid-template-columns: 1fr; }
+      .two-col, .safezone-wrap, .ba-grid { grid-template-columns: 1fr; }
       .flow-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 480px) {
@@ -721,7 +846,7 @@
       <a class="nav-pill" href="#audit">3回精査</a>
       <a class="nav-pill" href="#market">日本vs海外</a>
       <a class="nav-pill" href="#revenue">収益逆算</a>
-      <a class="nav-pill" href="#ip-script">IP＆第1話台本</a>
+      <a class="nav-pill" href="#ip-script">IP＆新台本3本</a>
       <a class="nav-pill" href="#ops-mvp">自動化＆30日MVP</a>
     </div>
   </nav>
@@ -984,48 +1109,81 @@
       </div>
     </section>
 
-    <!-- 5. IP＆第1話台本 -->
+    <!-- 5. IP＆プロ演出台本3本 -->
     <section id="ip-script">
       <div class="sec-head">
         <span class="sec-num">05</span>
-        <h2 class="sec-title serif">最終IP仕様 ＆ 第1話完成台本（全29秒）</h2>
+        <h2 class="sec-title serif">最終IP仕様 ＆ プロ演出台本3本（v2刷新）</h2>
+      </div>
+
+      <div class="panel-tint" style="margin-bottom:14px;">
+        <h3 class="subhead" style="margin-bottom:6px;">なぜ旧台本をボツにして作り直したか</h3>
+        <p style="margin:0; font-size:13.3px;">旧台本は「点数採点」「煽りフック」「説明セリフ」が重なり、AI通販臭が強すぎたため全面破棄。GitHubの高評価脚本・コメディ・脱AIスキルを導入し、日本の放送作家＆声優ナレーション演出（間・被せ・話速・字幕サブテキスト）を統合してゼロから書き直しました。</p>
+        <div class="skill-chips">
+          <span class="skill-chip">jtydhr88/screenwriting-skills</span>
+          <span class="skill-chip">artemnovitckii/content-skills</span>
+          <span class="skill-chip">talsraviv/comedy-writers-room</span>
+          <span class="skill-chip">tenfoldmarc/script-skill</span>
+          <span class="skill-chip">pro-script-narration-director</span>
+        </div>
+      </div>
+
+      <div class="ba-grid">
+        <div class="ba-card before">
+          <span class="ba-tag">BEFORE（ボツ：旧AI通販台本）</span>
+          <ul>
+            <li>「〜にコレ投げつけた結果…」「実物VTR出せ！」の書き言葉煽り</li>
+            <li>赤い採点ボード＆架空の点数増減ギミックで寒くなる</li>
+            <li>「シンク地獄」など抽象語＋声と字幕が同じ文の丸被り</li>
+            <li>演技ト書き・間の指定がなくTTS棒読みになりやすい</li>
+          </ul>
+        </div>
+        <div class="ba-card after">
+          <span class="ba-tag">AFTER（v2：プロ脚本＆声優演出）</span>
+          <ul>
+            <li>挨拶ゼロ、日常の言い訳の真っただ中から開始（Cold Open）</li>
+            <li>点数芸を全廃。真顔ボケ × 0.35秒無音 × 静かな一言で刺す</li>
+            <li>「卵焼き1個でボウル2個」の具体情景＋字幕の本音注釈で二重笑い</li>
+            <li>全行に話速（モーラ/秒）・<code>[間]</code>・<code>[被せ]</code>・伏線回収を明記</li>
+          </ul>
+        </div>
       </div>
 
       <div class="two-col" style="margin-bottom:16px;">
         <div class="char-card koala">
           <div class="char-head">
             <h3 class="char-name">コアラ夫（仮：ゴロ夫）</h3>
-            <span class="char-role">脱力・ズボラ代表</span>
+            <span class="char-role">真顔の大真面目ボケ</span>
           </div>
-          <p style="margin:0 0 8px; font-size:13.5px;">くすみグレーの丸体型＋ポッコリ腹＋半目ジト目＋ヨレ白T（<strong>胸元文字が毎話変わる小ネタ</strong>）。既婚者には「うちの夫」、独身には「休日の私」として二重投影。</p>
+          <p style="margin:0 0 8px; font-size:13.5px;">くすみグレー丸体型＋ポッコリ腹＋半目ジト目＋ヨレ白T（<strong>胸元文字が毎話変わる小ネタ</strong>）。<strong>誇張ゼロの真顔で自分の正論を100%信じ込む</strong>ため、既婚者にも独身にも刺さる。</p>
           <div>
-            <span class="quote-chip">「あとでやろうと思ってた」</span>
-            <span class="quote-chip">「それ俺のやり方がある」</span>
+            <span class="quote-chip">「放置じゃなくて熟成だから」</span>
+            <span class="quote-chip">「俺のやり方がある」</span>
             <span class="quote-chip">「今日はもう人間やめる」</span>
           </div>
         </div>
         <div class="char-card owl">
           <div class="char-head">
             <h3 class="char-name">フクロウ嫁（仮：キレ美）</h3>
-            <span class="char-role">毒舌コスパ警察</span>
+            <span class="char-role">静かな毒舌リアリスト</span>
           </div>
-          <p style="margin:0 0 8px; font-size:13.5px;">濃紺×白の鋭い羽角＋光る丸眼鏡＋赤い採点ボード。<strong>5本に1回は自身もズボラ落ち</strong>して男女双方を味方に。実名酷評を避け<strong>「50点スタート→実物加点→渋々合格」</strong>を徹底。</p>
+          <p style="margin:0 0 8px; font-size:13.5px;">濃紺×白の鋭い羽角＋丸眼鏡。怒鳴らず<strong>0.35秒の無音と淡々一言で刺す</strong>。<strong>5本に1回は自分もソファに溶けてズボラ落ち</strong>。実名酷評を避け「偏見→実物→素直に負けを認める」構成。</p>
           <div>
-            <span class="quote-chip">「言い訳1秒でマイナス20点」</span>
-            <span class="quote-chip">「どうせ3日でゴミでしょ」</span>
-            <span class="quote-chip">「……チッ、合格（88点）」</span>
+            <span class="quote-chip">「じゃあもう出汁とれてるね」</span>
+            <span class="quote-chip">「……それは今すぐ洗え」</span>
+            <span class="quote-chip">「くやしいけど普通に勝ち」</span>
           </div>
         </div>
       </div>
 
       <div class="panel">
-        <h3 class="subhead">後半14秒の画面セーフゾーン設計（文字被り・ボタン被り0px）</h3>
+        <h3 class="subhead">後半実写の画面セーフゾーン設計（文字被り・ボタン被り0px）</h3>
         <div class="safezone-wrap">
           <div class="phone-frame" aria-label="9:16 画面セーフゾーン図解">
             <div class="sz-photo">上65%：自前スマホ<br>手元実写映像<br>（白無地天板・真上固定）</div>
             <div class="sz-pr">#PR</div>
-            <div class="sz-wipe">2匹ワイプ<br>（上部25%内）<span class="score">88点 渋々合格</span></div>
-            <div class="sz-subtitle">水洗い3秒 → 88点！<br>（下から30%安全帯）</div>
+            <div class="sz-wipe">2匹ワイプ<br>（上部25%内）<span class="score">「…普通に焦げ目ついてる」</span></div>
+            <div class="sz-subtitle">（嫁、言葉を失う）<br>下から30%安全帯</div>
             <div class="sz-icons" aria-hidden="true"><span></span><span></span><span></span></div>
             <div class="sz-dead">UI・説明欄デッドゾーン（文字配置禁止）</div>
             <div class="sz-cart">TikTok Shop カート</div>
@@ -1034,9 +1192,9 @@
             <ul style="margin:0; padding-left:18px; font-size:13.5px; line-height:1.7;">
               <li><strong>左上常時 <code>#PR</code></strong>：0.0秒〜最後まで常時表示。キャプション冒頭とAI開示トグルもセットでON。</li>
               <li><strong>上65%＝自前実物手元映像</strong>：メーカー公式動画の流用は厳禁。オリジナル映像指紋でTikTok Shop不一致BANを完全回避。</li>
-              <li><strong>右上（上部25%内）＝ワイプ＆スコア</strong>：右側アイコン帯の上側に退避させ、0.2秒で表情と点数を視認可能に。</li>
-              <li><strong>下から30%＝極大メイン字幕</strong>：左下Shopカートや説明欄に1pxも被らせない。</li>
-              <li><strong>16:9横画面出力時</strong>：自動で「左＝実物映像／右＝キャラ解説＋採点表」へ切替し、週末8分長尺へ再利用。</li>
+              <li><strong>右上（上部25%内）＝ワイプ反応</strong>：右側アイコン帯の上側に退避させ、0.2秒で表情と本音リアクションを視認可能に。</li>
+              <li><strong>下から30%＝字幕サブテキスト</strong>：声と同じ文を繰り返さず、小さな本音ツッコミを左下カート外に配置。</li>
+              <li><strong>16:9横画面出力時</strong>：自動で「左＝実物映像／右＝キャラ解説＋比較まとめ」へ切替し、週末8分長尺へ再利用。</li>
             </ul>
             <div class="callout-sage">
               <strong>音源鉄則：</strong>TikTok／IGの一般トレンド曲は商用アフィ・PR利用不可。必ず<strong>100%商用許諾済みBGM・効果音</strong>だけを使用します。
@@ -1045,80 +1203,225 @@
         </div>
       </div>
 
-      <h3 class="subhead" style="margin-top:18px;">第1話 完成タイムライン台本（全29秒｜商材例：レンジ焼き目調理プレート・3,980円前後）</h3>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>秒数</th>
-              <th>映像構成</th>
-              <th>音声・台詞（抑揚＆間）</th>
-              <th>テロップ要点</th>
-              <th>狙い・規約</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="num">0.0〜1.5s</td>
-              <td>【アニメ】油フライパン山積みの前で寝転ぶ夫＋眼鏡キラリの嫁</td>
-              <td>嫁「『飯作ったよ』でシンクを地獄にする夫に、3,980円のコレ投げつけた結果…」</td>
-              <td><code>シンク地獄 / 3,980円で解決？</code></td>
-              <td>挨拶ゼロ・結果先出し・価格・未完ループ</td>
-            </tr>
-            <tr>
-              <td class="num">1.5〜5.5s</td>
-              <td>【アニメ】ポテチ夫（Tシャツ：<code>洗うのは明日の俺</code>）</td>
-              <td>夫「油冷まして洗うのが俺のやり方！」／嫁「言い訳1秒でマイナス30点」</td>
-              <td><code>俺のやり方（嘘）→ −30点</code></td>
-              <td>Tシャツ小ネタでコメント・再視聴誘発</td>
-            </tr>
-            <tr>
-              <td class="num">5.5〜10.5s</td>
-              <td>【アニメ】スマホ見せる夫→睨む嫁</td>
-              <td>夫「コレ買えばフライパンいらなくね？」／嫁「どうせベチャベチャでしょ。50点スタートでガチ審査するわ」</td>
-              <td><code>疑いの50点スタート</code></td>
-              <td>実名酷評ゼロで警戒心を即解除</td>
-            </tr>
-            <tr>
-              <td class="num">10.5〜15.0s</td>
-              <td>【転換・I2V】赤い採点ボードをドン！と叩きつける</td>
-              <td>嫁「はい実物VTR出せ！言い訳なしで判定するぞ！」</td>
-              <td><code>【実物ガチ審査スタート】</code></td>
-              <td>第2オープンループで15秒離脱を回避</td>
-            </tr>
-            <tr>
-              <td class="num">15.0〜19.0s</td>
-              <td>【自前実写①】食材乗せフタ→レンジへ（右上ワイプ50点）</td>
-              <td>嫁「準備3秒は認めるけど蒸し料理でしょ」／夫「開けてみろって」</td>
-              <td><code>準備3秒（55点）</code></td>
-              <td>Shop実物一致クリア＋独自映像ハッシュ</td>
-            </tr>
-            <tr>
-              <td class="num">19.0〜23.0s</td>
-              <td>【自前実写②】フタパカッ！湯気＆焼き目アップ（ジュ〜ッ！）</td>
-              <td>嫁「……は！？焼き目ついてるじゃん（+20点）…洗いにくいでしょ！」</td>
-              <td><code>マジで焼き目（75点）</code></td>
-              <td>0.5秒で欲しくなる視覚シズル</td>
-            </tr>
-            <tr>
-              <td class="num">23.0〜26.0s</td>
-              <td>【自前実写③】水＆スポンジ3秒洗浄→赤ハンコ『渋々合格 88点』</td>
-              <td>嫁「3秒で落ちた…チッ、88点、渋々合格！」／夫「皿洗い永久免除な！」</td>
-              <td><code>水洗い3秒 → 88点 渋々合格</code></td>
-              <td>毒舌嫁が認める快感でCVR最大化</td>
-            </tr>
-            <tr>
-              <td class="num">26.0〜29.0s</td>
-              <td>【実写引き＋ワイプ】左下カート矢印＋2択テロップ</td>
-              <td>嫁「左下カートかプロフの合格図鑑見とけ！家はどっち？ 1放置される 2やる側」</td>
-              <td><code>左下カート / 1放置 2やる側</code></td>
-              <td>片手1秒CTA（数字1文字）</td>
-            </tr>
-          </tbody>
-        </table>
+      <h3 class="subhead" style="margin-top:20px; margin-bottom:4px;">完成台本 3本（タップで切り替え比較）</h3>
+      <div class="script-tabs" role="tablist" aria-label="台本切り替え">
+        <button class="script-tab active" type="button" role="tab" aria-selected="true" data-target="ep1">第1話｜フライパン熟成夫（29.5s）</button>
+        <button class="script-tab" type="button" role="tab" aria-selected="false" data-target="ep2">第2話｜「何でもいい」定食（30.0s）</button>
+        <button class="script-tab" type="button" role="tab" aria-selected="false" data-target="ep3">第3話｜30分後の重力3倍嫁（28.0s）</button>
       </div>
-      <div class="panel-tint" style="margin-top:12px;">
-        <strong>投稿直後の公式固定コメント例：</strong>「※洗い物放置の罪は免除しません。みんなの家の『ズボラ事件』コメントで教えて（採用でアニメ化＆プロフのLINEでも起訴受付中・合格アイテムまとめはWeb図鑑へ↓）」
+
+      <!-- 第1話 -->
+      <div id="ep1" class="script-pane active" role="tabpanel">
+        <div class="script-meta">
+          <strong>商材・導線：</strong>電子レンジ焼き目調理プレート（3,980円前後）／ TikTok Shop左下カート＋プロフWeb図鑑<br>
+          <strong>因果（BUT / THEREFORE）：</strong>つけ置きと強弁 → <strong>しかし</strong>3日目で出汁が出てると刺される → <strong>だから</strong>レンジ器を提案 → <strong>しかし</strong>嫁は「どうせ蒸し肉」と疑う → <strong>だから</strong>実際に試す → <strong>しかし</strong>焼き目＆水洗い3秒 → <strong>だから</strong>もう1日「熟成」を延長しようとする（Callback）
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>秒数</th>
+                <th>映像・SE</th>
+                <th>声・演技ト書き（話速・間・被せ）</th>
+                <th>字幕サブテキスト</th>
+                <th>構造意図</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="num">0.0〜2.0s</td>
+                <td>【アニメ】油フライパンが沈むシンク前。腕組みドヤ顔の夫</td>
+                <td><span class="stage-dir">夫：真顔・誇らしげ 5.5m/s</span><br>「違うのよ。これ放置じゃなくて……<strong>つけ置き</strong>だから。」</td>
+                <td><span class="subtext-note">※今日で3日目</span><br>放置じゃなくて、つけ置き。</td>
+                <td>挨拶ゼロ・会話途中開き（Cold Open）</td>
+              </tr>
+              <tr>
+                <td class="num">2.0〜5.5s</td>
+                <td>【アニメ】無表情で覗く嫁 → 食い気味に返す夫</td>
+                <td><span class="stage-dir">間 0.35s → 嫁：超フラット 6.0m/s</span><br>「……へぇ。じゃあもう、出汁とれてるね。」<br><span class="stage-dir">夫：被せ -0.15s / 8.5m/s</span><br>「いや、卵焼き1個つくっただけだし！」<br><span class="stage-dir">嫁：さらに静か・語尾下げ</span><br>「卵焼き1個で、なんでボウル2個しずんでんの。」</td>
+                <td><span class="subtext-note">卵焼き1個 → 被害：ボウル2個</span></td>
+                <td>具体度Level 4＋間＋静かな一言</td>
+              </tr>
+              <tr>
+                <td class="num">5.5〜10.0s</td>
+                <td>【アニメ】スマホを見せる夫 → 一瞬カメラを見る嫁</td>
+                <td><span class="stage-dir">夫：開き直り 8.5m/s</span><br>「じゃあ俺もうフライパン使わないわ。レンジで焼き目つくヤツ買お。」<br><span class="stage-dir">嫁：吐息・カメラ目線独白 6.5m/s</span><br>「はいはい、どうせレンチンでしょ。べちゃべちゃの蒸し肉になって、3日で戸棚の奥いくやつね。」</td>
+                <td><span class="subtext-note">どうせべちゃべちゃ（偏見）</span></td>
+                <td>一般論への疑いでステマ警戒を解除</td>
+              </tr>
+              <tr>
+                <td class="num">10.0〜12.0s</td>
+                <td>【転換】レンジ音 <strong>「チンッ！」</strong> で一発実写切替</td>
+                <td><span class="stage-dir">嫁：淡々ナレーション 6.8m/s</span><br>「――で、ほんとに届いたんで、試させました。」</td>
+                <td>実際に届いた。</td>
+                <td>安い煽り廃止・音一発で跳躍</td>
+              </tr>
+              <tr>
+                <td class="num">12.0〜16.5s</td>
+                <td>【自前実写①】食材乗せ→フタ→レンジ投入（右上ワイプ）</td>
+                <td><span class="stage-dir">夫ワイプ：得意げ 7.8m/s</span><br>「ほら、油ひかない。フタする。ボタン押す。終わり。」<br><span class="stage-dir">嫁ワイプ：ジト目・小声 5.5m/s</span><br>「いや、それただの蒸し器じゃん……」</td>
+                <td><span class="subtext-note">乗せてチン（ここまで3秒）</span></td>
+                <td>Shop実物一致＋独自映像ハッシュ</td>
+              </tr>
+              <tr>
+                <td class="num">16.5〜21.5s</td>
+                <td>【自前実写②】フタパカッ！湯気＆焼き目（<strong>SE：ジュ〜ッ！</strong>）</td>
+                <td><span class="stage-dir">間 0.30s → 嫁ワイプ：素に戻る 4.8m/s</span><br>「……え、ちょっと待って。<strong>普通に焦げ目ついてない？</strong>」<br><span class="stage-dir">夫ワイプ：極小声 4.5m/s</span><br>「……うまそ。」</td>
+                <td><span class="subtext-note">（嫁、言葉を失う）</span></td>
+                <td>0.5秒視覚シズル＋素の驚き</td>
+              </tr>
+              <tr>
+                <td class="num">21.5〜25.5s</td>
+                <td>【自前実写③】シンクで水＆スポンジ3秒洗浄ツルン！</td>
+                <td><span class="stage-dir">嫁ワイプ：悔しそうにボソッ 6.2m/s</span><br>「しかも油、水だけで3秒で落ちるし……くやしいけど、<strong>これ普通に勝ちだわ</strong>。」</td>
+                <td><span class="subtext-note">油、水洗い3秒で終了</span></td>
+                <td>負けを素直に認める信頼演出</td>
+              </tr>
+              <tr>
+                <td class="num">25.5〜29.5s</td>
+                <td>【Last Dab】実写引き＋ワイプ2匹</td>
+                <td><span class="stage-dir">夫ワイプ：100%大真面目 5.5m/s</span><br>「よし！じゃあ3日目のフライパン、<strong>もう1日熟成しとくわ</strong>。」<br><span class="stage-dir">間 0.25s → 嫁ワイプ：極小声 4.8m/s</span><br>「……それは今すぐ洗え。」</td>
+                <td>左下カート／プロフ図鑑<br><strong>1:熟成しがち 2:即洗い</strong></td>
+                <td>冒頭ボケ回収（Callback）＋余韻</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="audio-memo">
+          <strong>音響・検閲メモ：</strong>前半はBGM極小で0.35秒の間を強調。16.5秒の「ジュ〜ッ！」だけ前に出し、ラストは音を抜いて小声で締める。<br>
+          <strong>固定コメント：</strong>「※3日目のフライパンはまだ赦していません。みんなの家の『言い訳ワード』教えて（採用でアニメ化・プロフのLINEでも受付中／商品まとめはWeb図鑑へ↓）」
+        </div>
+      </div>
+
+      <!-- 第2話 -->
+      <div id="ep2" class="script-pane" role="tabpanel">
+        <div class="script-meta">
+          <strong>商材・導線：</strong>冷凍宅食（高単価ホワイトASP：承認3,000〜6,000円クラス）／ 自社Web比較LP『フクロウ合格図鑑（<code>#PR</code>明記）』<br>
+          <strong>因果（BUT / THEREFORE）：</strong>何でもいいと言う → <strong>しかし</strong>カレーも魚も却下 → <strong>だから</strong>「何でもいい定食」発動 → <strong>しかし</strong>冷凍＝味うすいの思い込み → <strong>だから</strong>好物連発で夫が陥落 → <strong>しかし</strong>小遣いから引くと知り即カレーへ寝返る（Callback）
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>秒数</th>
+                <th>映像・SE</th>
+                <th>声・演技ト書き（話速・間・被せ）</th>
+                <th>字幕サブテキスト</th>
+                <th>構造意図</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="num">0.0〜2.5s</td>
+                <td>【アニメ】キッチンに立つ嫁と、スマホ見っぱなしの夫</td>
+                <td><span class="stage-dir">嫁：静かに 5.8m/s</span><br>「今日、夕飯なにがいい？」<br><span class="stage-dir">夫：真顔・画面見たまま 5.2m/s</span><br>「うーん、<strong>何でもいいよ</strong>。」</td>
+                <td><span class="subtext-note">※一番ダメなやつ</span></td>
+                <td>全家庭の共感地雷に0.5秒で刺す</td>
+              </tr>
+              <tr>
+                <td class="num">2.5〜7.0s</td>
+                <td>【アニメ】テンポの良い早めカット割（三段落ち）</td>
+                <td><span class="stage-dir">8.5m/s 軽快テンポ</span><br>嫁「じゃあカレー。」夫「昼ラーメンだったし重いな。」<br>嫁「じゃあ焼き魚。」夫「なんかガッツリいきたい気分。」<br><span class="stage-dir">嫁：語尾下げ 5.8m/s → 夫：真顔 5.0m/s</span><br>嫁「……じゃあ何ならいいの？」<br>夫「<strong>何でもいいって言ったじゃん</strong>。」<span class="stage-dir">間 0.35s</span></td>
+                <td><span class="subtext-note">こいつ「何でもいい」の意味しらない</span></td>
+                <td>3拍子リズム＋大真面目勘違い</td>
+              </tr>
+              <tr>
+                <td class="num">7.0〜11.5s</td>
+                <td>【アニメ→実写】微笑む嫁 → <strong>SE：冷凍庫バタンッ！</strong></td>
+                <td><span class="stage-dir">嫁：超穏やか微笑 6.0m/s</span><br>「わかった。じゃあ今日は<strong>『何でもいい定食』</strong>ね。」</td>
+                <td>強制解決へ。</td>
+                <td>怒鳴らず笑顔で静かに圧をかける</td>
+              </tr>
+              <tr>
+                <td class="num">11.5〜19.5s</td>
+                <td>【自前実写①】冷凍トレイをレンジ5分→フタ開け湯気＆おかず</td>
+                <td><span class="stage-dir">嫁：淡々ナレーション 6.8m/s</span><br>「献立考えるのやめて、冷凍庫に3種類だけ常備した。5分で出てきて、洗い物もゴミ箱ポイ。」<br><span class="stage-dir">夫ワイプ：目が光る 8.0m/s</span><br>「え、ハンバーグ？唐揚げもあるじゃん！」</td>
+                <td><span class="subtext-note">5分で完成・皿洗いゼロ</span></td>
+                <td>具体度Level 4で家事解放を即理解</td>
+              </tr>
+              <tr>
+                <td class="num">19.5〜25.5s</td>
+                <td>【自前実写②】箸上げアップ・湯気シズル</td>
+                <td><span class="stage-dir">嫁ワイプ：素直に 6.2m/s</span><br>「正直、冷凍弁当って味うすいと思ってたんだけど……」<br><span class="stage-dir">夫ワイプ：もぐもぐ 5.8m/s</span><br>「……これ俺の好物ぜんぶ入ってるわ。<strong>明日から毎日これでよくない？</strong>」</td>
+                <td><span class="subtext-note">（妻より夫がハマる）</span></td>
+                <td>広告臭ゼロの感想（健康断定なし）</td>
+              </tr>
+              <tr>
+                <td class="num">25.5〜30.0s</td>
+                <td>【Last Dab】実写引き＋ワイプ2匹</td>
+                <td><span class="stage-dir">嫁ワイプ：笑顔でボソッ 5.5m/s</span><br>「いいよ。<strong>1食600円、あんたの小遣いから引くけど。</strong>」<br><span class="stage-dir">間 0.25s → 夫ワイプ：即答 8.5m/s</span><br>「……あ、やっぱりカレーでもいいです。」</td>
+                <td>正直レビューはプロフ「合格図鑑」<br><strong>1:いる 2:自分が言う</strong></td>
+                <td>冒頭「カレー却下」を綺麗に回収</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="audio-memo">
+          <strong>音響・検閲メモ：</strong>2.5〜7.0秒は軽快テンポ、ラスト「1食600円〜」の前だけBPMを落として静かに言い切る。健康・栄養効能の断定表現ゼロ。<br>
+          <strong>固定コメント：</strong>「※ちなみに翌日ほんとにカレーになりました。正直な感想と試した3種類はプロフの図鑑にまとめてます（LINEはみんなの『何でもいい』事件募集中↓）」
+        </div>
+      </div>
+
+      <!-- 第3話 -->
+      <div id="ep3" class="script-pane" role="tabpanel">
+        <div class="script-meta">
+          <strong>商材・導線：</strong>センサー自動開閉ゴミ箱 ／ 左下Shopカート＋プロフWeb図鑑（<strong>5本に1回の嫁ズボラ落ち愛嬌回・独身拡張枠</strong>）<br>
+          <strong>因果（BUT / THEREFORE）：</strong>嫁が厳格宣言 → <strong>しかし</strong>30分後に自分がソファで完全停止 → <strong>だから</strong>歩かずに済むゴミ箱を導入 → <strong>しかし</strong>「一生出なくていい？」と夫が便乗 → 仲良く人間をやめる（Last Dab）
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>秒数</th>
+                <th>映像・SE</th>
+                <th>声・演技ト書き（話速・間・被せ）</th>
+                <th>字幕サブテキスト</th>
+                <th>構造意図</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="num">0.0〜2.5s</td>
+                <td>【アニメ】眼鏡キラリ・腕組みで説教する嫁</td>
+                <td><span class="stage-dir">嫁：威厳MAX 6.5m/s</span><br>「いい？床にモノ置いた瞬間、部屋の敗北なの。」</td>
+                <td><span class="subtext-note">※30分前の発言</span></td>
+                <td>強いフリを字幕1行で静かに裏切る</td>
+              </tr>
+              <tr>
+                <td class="num">2.5〜6.0s</td>
+                <td>【ジャンプカット：<code>30分後</code>】ソファに溶け眼鏡ズレた嫁</td>
+                <td><span class="stage-dir">夫：そっと覗き込み・小声 5.2m/s</span><br>「……あれ、さっきの鬼教官どこいった？」<br><span class="stage-dir">嫁：動かず・ボソッ 4.8m/s</span><br>「……今、重力3倍だから無理。<strong>ゴミ箱まで2メートルは海外旅行なのよ</strong>。」</td>
+                <td><span class="subtext-note">2メートル＝海外旅行</span></td>
+                <td>嫁の人間味＋記憶に残る日常比喩</td>
+              </tr>
+              <tr>
+                <td class="num">6.0〜11.0s</td>
+                <td>【アニメ】2人並んで動かない → <strong>SE：ウィーン・パカッ！</strong></td>
+                <td><span class="stage-dir">夫：共感 6.5m/s</span><br>「わかる。ティッシュ投げても入んないし。」<br><span class="stage-dir">嫁：開き直り 6.0m/s</span><br>「だから、<strong>歩かずに解決するやつ</strong>買った。」</td>
+                <td>「ズボラを直す」のを諦めた。</td>
+                <td>説教ゼロ・共犯関係で好感度UP</td>
+              </tr>
+              <tr>
+                <td class="num">11.0〜23.0s</td>
+                <td>【自前実写】手をかざし0.3秒自動開閉＆袋交換ワンタッチ</td>
+                <td><span class="stage-dir">夫ワイプ：感動 7.5m/s</span><br>「うわ、フタ触らなくていいのラクすぎん？」<br><span class="stage-dir">嫁ワイプ：少しドヤ 6.5m/s</span><br>「ソファ横に置けば0歩。フタ閉まるからニオイも出ない。……これ、ズボラを直すんじゃなくて<strong>『ズボラのまま勝つ』道具</strong>だわ。」</td>
+                <td><span class="subtext-note">ソファ横0歩／フタ触れず0.3秒</span></td>
+                <td>視認しやすい動き＋名フレーズ化</td>
+              </tr>
+              <tr>
+                <td class="num">23.0〜28.0s</td>
+                <td>【Last Dab】実写引き＋ワイプ2匹</td>
+                <td><span class="stage-dir">夫ワイプ：真顔 5.8m/s</span><br>「じゃあ俺、一生ソファから出なくていい？」<br><span class="stage-dir">嫁ワイプ：布団に潜りながら 5.0m/s</span><br>「うん、今日は2人とも人間やめよ。」</td>
+                <td><span class="subtext-note">※結局2人ともダメ</span><br>左下カート／<strong>1:重力3倍 2:10倍</strong></td>
+                <td>対立ゼロの仲良しオチでファン化</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="audio-memo">
+          <strong>音響・検閲メモ：</strong>2.5秒「30分後」カットでBGMを一瞬ミュートし、嫁のボソッを際立たせる。11秒「ウィーン・パカッ！」を快感SEとして配置。<br>
+          <strong>固定コメント：</strong>「※この日は結局ふたりとも夕食を布団の横で食べました。休日の重力は何倍か教えてください（商品詳細は左下カート／プロフ図鑑へ↓）」
+        </div>
       </div>
     </section>
 
@@ -1250,6 +1553,22 @@
       slider.addEventListener('input', update);
       prToggle.addEventListener('change', update);
       update();
+
+      const scriptTabs = Array.from(document.querySelectorAll('.script-tab'));
+      const scriptPanes = Array.from(document.querySelectorAll('.script-pane'));
+      scriptTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const targetId = tab.getAttribute('data-target');
+          scriptTabs.forEach(t => {
+            const active = t === tab;
+            t.classList.toggle('active', active);
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          scriptPanes.forEach(p => {
+            p.classList.toggle('active', p.id === targetId);
+          });
+        });
+      });
 
       const pills = Array.from(document.querySelectorAll('.nav-pill'));
       const sections = pills.map(p => document.querySelector(p.getAttribute('href'))).filter(Boolean);
