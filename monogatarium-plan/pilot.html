@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- BUILD_ID: monogatarium-pilot-shonen-v8-pure-share-20261221 -->
+<!-- BUILD_ID: monogatarium-pilot-series-ep01-ep02-v9-20261221 -->
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow, noarchive">
-  <title>ダメ夫コアラ #01 拡散・シリーズ特化版（v8）｜モノガタリウム事業計画室</title>
+  <title>ダメ夫コアラ #01・#02 試写室（v9）｜モノガタリウム事業計画室</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet">
@@ -41,10 +41,13 @@
     .btn-outline { color: var(--paper); border: 1px solid rgba(255, 255, 255, 0.35); background: rgba(255, 255, 255, 0.06); }
     .btn-navy { color: #FFFFFF; background: var(--navy); }
     main { max-width: 980px; margin: 0 auto; padding: 24px 16px 60px; }
-    section { margin-bottom: 40px; }
+    section { margin-bottom: 44px; }
     .sec-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 14px; padding-bottom: 8px; border-bottom: 2px solid var(--ink); }
     .sec-num { font-size: 12px; font-weight: 900; color: var(--brass); letter-spacing: 0.08em; }
     .sec-title { margin: 0; font-size: clamp(18px, 3.6vw, 23px); font-weight: 700; }
+    .ep-badge { display: inline-block; font-size: 11px; font-weight: 900; padding: 2px 10px; border-radius: 999px; margin-left: auto; }
+    .ep-badge.voiced { background: var(--sage-soft); color: var(--sage); border: 1px solid #B7D4C7; }
+    .ep-badge.preview { background: var(--brass-soft); color: #8A5E1B; border: 1px solid #DFC79C; }
 
     .player-grid { display: grid; grid-template-columns: minmax(0, 344px) 1fr; gap: 22px; align-items: start; }
     .phone-wrap { position: relative; background: #141820; border: 5px solid #2A313D; border-radius: 26px; padding: 6px; box-shadow: 0 14px 32px rgba(20, 24, 32, 0.20); max-width: 344px; width: 100%; margin: 0 auto; }
@@ -96,6 +99,13 @@
       font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer;
     }
     .safe-toggle.active { background: var(--stamp); border-color: var(--stamp); color: #FFFFFF; }
+    .copy-btn {
+      display: flex; align-items: center; justify-content: center;
+      width: 100%; margin-top: 8px;
+      padding: 10px 14px; min-height: 44px; border-radius: 999px;
+      border: 0; background: var(--sage); color: #FFFFFF;
+      font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
     .loop-note { text-align: center; font-size: 11.8px; color: var(--muted); margin-top: 6px; }
 
     .panel { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow); margin-bottom: 14px; }
@@ -104,6 +114,10 @@
     .panel li { margin-bottom: 6px; }
     .callout { background: var(--brass-soft); border-left: 4px solid var(--brass); border-radius: 8px; padding: 12px 15px; font-size: 13.2px; line-height: 1.65; }
     .callout-sage { background: var(--sage-soft); border-left: 4px solid var(--sage); border-radius: 8px; padding: 12px 15px; font-size: 13.2px; line-height: 1.65; margin-top: 12px; }
+    .sheet-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); margin-bottom: 16px; margin-top: 16px; }
+    .sheet-card img { display: block; width: 100%; height: auto; }
+    .sheet-caption { padding: 13px 16px; border-top: 1px solid var(--border); font-size: 13.2px; color: var(--muted); }
+    .sheet-caption strong { color: var(--ink); }
     .ba-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     .ba-card { border-radius: var(--radius); padding: 18px; border: 1px solid var(--border); box-shadow: var(--shadow); }
     .ba-card.before { background: var(--stamp-soft); border-top: 4px solid var(--stamp); }
@@ -114,32 +128,30 @@
     .ba-card h3 { margin: 0 0 8px; font-size: 15.5px; color: var(--ink); }
     .ba-card ul { margin: 0; padding-left: 18px; font-size: 13.3px; }
     .ba-card li { margin-bottom: 6px; }
-    .sheet-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); margin-bottom: 16px; }
-    .sheet-card img { display: block; width: 100%; height: auto; }
-    .sheet-caption { padding: 13px 16px; border-top: 1px solid var(--border); font-size: 13.2px; color: var(--muted); }
-    .sheet-caption strong { color: var(--ink); }
     footer { border-top: 1px solid var(--border); padding: 20px 16px 40px; text-align: center; font-size: 12px; color: var(--muted); }
-    @media (max-width: 780px) { .player-grid, .ba-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 780px) { .player-grid, .ba-grid { grid-template-columns: 1fr; } .ep-badge { display: none; } }
   </style>
 </head>
 <body>
   <header class="hero">
     <div class="hero-inner">
-      <div class="eyebrow">MONOGATARIUM PILOT v8 ｜ バズ前アフィ封印 × キャラ認知 × 夫婦シェア × シリーズ化</div>
-      <h1 class="serif">『ダメ夫コアラ #01』<br>拡散・シリーズ特化版（v8）</h1>
-      <p>バズるまでアフィリエイト・#PR表現を完全に封印。「またあのコアラバカやってんなー」のキャラ認知と、男女・家族間の「これあなたみたいだね」DMシェア、そして「#02へ」のシリーズ回遊に100%集中した29.6秒の純エンタメ版です。</p>
-      <div class="status-bar">v8 純エンタメ拡散特化｜#PR・広告誘導ゼロ｜29.6秒（#01→#02シリーズ連動）</div>
+      <div class="eyebrow">MONOGATARIUM PILOT v9 ｜ #01完成版 ＋ #02プレビュー（純エンタメ・広告ゼロ）</div>
+      <h1 class="serif">『ダメ夫コアラ』試写室<br>#01（AI音声完成）＆ #02（新作）</h1>
+      <p>バズるまでアフィリエイト・#PR表現を完全に封印。「またあのコアラバカやってんなー」のキャラ認知と、男女・家族間の「これあなたみたいだね」シェア、そして #01 → #02 → #03 のシリーズ回遊に100%集中しています。</p>
+      <div class="status-bar">v9｜#01 AI音声完成版（29.6秒）＋ #02 BGM・効果音プレビュー版（22.4秒）</div>
       <div class="hero-actions">
+        <a class="btn btn-outline" href="#ep02">#02 を見る ↓</a>
         <a class="btn btn-outline" href="./">← 事業計画書へ戻る</a>
       </div>
     </div>
   </header>
 
   <main>
-    <section>
+    <section id="ep01">
       <div class="sec-head">
         <span class="sec-num">01</span>
-        <h2 class="sec-title serif">ダメ夫コアラ #01 拡散特化版（自動ループ＆音声ON推奨・29.6秒）</h2>
+        <h2 class="sec-title serif">#01 未開封3年目の山を勝手に売却（AI音声・29.6秒）</h2>
+        <span class="ep-badge voiced">AI音声 完成</span>
       </div>
       <div class="player-grid">
         <div>
@@ -149,7 +161,7 @@
                 <source src="media/pilot_ep01_shonen.mp4?v=8" type="video/mp4">
                 お使いのブラウザでは動画を再生できません。
               </video>
-              <div class="ui-overlay" id="uiOverlay" aria-hidden="true">
+              <div class="ui-overlay" id="uiOverlay1" aria-hidden="true">
                 <div class="ov-top">上部UI（検索・戻る・カメラ）</div>
                 <div class="ov-right">
                   <div class="ov-dot">♥</div>
@@ -165,66 +177,124 @@
               </div>
             </div>
           </div>
-          <button type="button" class="safe-toggle" id="safeToggle">IG / YT Shorts のUI枠を重ねて確認する</button>
+          <button type="button" class="safe-toggle" data-target="uiOverlay1">IG / YT Shorts のUI枠を重ねて確認する</button>
           <div class="loop-note">※赤枠に文字が一切かからないことを確認できます</div>
         </div>
         <div>
           <div class="panel">
             <h3>バズとシリーズ認知を生む4つの仕掛け（v8）</h3>
             <ul>
-              <li><strong>#PR・営業感ゼロの純エンタメ</strong>：広告表記・アフィ誘導・査定案内の文言と音声をすべて外し、<strong>純粋に笑って送りたくなる29.6秒</strong>に集中しました。</li>
-              <li><strong>「またあのコアラだ！」キャラ固定化</strong>：冒頭0秒に<strong>『ダメ夫コアラ #01』</strong>のシリーズ番号を置き、言い訳→焦り→即掌返しの鉄板キャラで認知を積み上げます。</li>
-              <li><strong>オチ→次回シリーズ回遊</strong>：新品箱が届くオチの上部に<strong>『次もバカやります → #02へ』</strong>を配置し、余韻ゼロで0秒ループ＆フォローへ誘導します。</li>
-              <li><strong>3媒体UI完全回避</strong>：頭上の見出しも超デカ色分け吹き出しも、IG / YT Shorts / TikTok のボタンと完全0px干渉です。</li>
+              <li><strong>#PR・営業感ゼロの純エンタメ</strong>：広告表記・アフィ誘導を外し、<strong>純粋に笑って送りたくなる29.6秒</strong>に集中。</li>
+              <li><strong>「またあのコアラだ！」キャラ固定化</strong>：冒頭0秒に<strong>『ダメ夫コアラ #01』</strong>を置き、言い訳→焦り→即掌返しの鉄板キャラを定着。</li>
+              <li><strong>オチ→次回シリーズ回遊</strong>：新品箱のオチ上部に<strong>『次もバカやります → #02へ』</strong>を配置し、0秒ループ＆フォローへ誘導。</li>
+              <li><strong>3媒体UI完全回避</strong>：頭上の見出しも超デカ色分け吹き出しも、IG / YT Shorts / TikTok のボタンと完全0px干渉。</li>
             </ul>
           </div>
           <div class="callout">
-            <strong>シェア誘発・投稿キャプション／固定コメント（コピペ用）：</strong><br>
-            <span id="shareCopyText">「うちの旦那（彼氏）もコレｗ」って人がいたら送ってあげてね🐨 #ダメ夫コアラ #夫婦あるある</span>
-            <button type="button" class="safe-toggle" id="copyShareBtn" style="margin-top:8px; max-width:none; background:#2F6B55; border-color:#2F6B55; color:#FFFFFF;">シェア誘発文をコピーする</button>
+            <strong>シェア誘発・投稿キャプション（コピペ用）：</strong><br>
+            <span id="shareCopy1">「うちの旦那（彼氏）もコレｗ」って人がいたら送ってあげてね🐨 #ダメ夫コアラ #夫婦あるある</span>
+            <button type="button" class="copy-btn" data-copy="shareCopy1">シェア誘発文をコピーする</button>
           </div>
           <div class="callout-sage">
-            <strong>確認ポイント：</strong>左の赤い「IG / YT Shorts のUI枠」ボタンを押して、全カットで文字が隠れないか＆一瞬で読めるか見てみてください。
+            <strong>公開状態：</strong>#01はAI音声合成・1秒静止画・全編実視聴まで合格済み。ご指示があり次第、自動投稿ボックスへ投入できます。
           </div>
         </div>
       </div>
     </section>
 
-    <section>
+    <section id="ep02">
       <div class="sec-head">
         <span class="sec-num">02</span>
-        <h2 class="sec-title serif">拡散特化 Before / After</h2>
+        <h2 class="sec-title serif">#02 「10分だけ寝る」→4時間半後（新作・22.4秒）</h2>
+        <span class="ep-badge preview">音声前プレビュー</span>
       </div>
-      <div class="ba-grid">
-        <div class="ba-card before">
-          <span class="ba-tag">前回（v7）</span>
-          <h3>広告感があり、シリーズ性が弱かった</h3>
-          <ul>
-            <li>#PR表記や「無料査定・宅配買取」が入り、初見のシェア率が下がる懸念があった。</li>
-            <li>単発エピソードに見え、「次も見たい」の理由が薄かった。</li>
-            <li>32.2秒と少し長めだった。</li>
-          </ul>
+      <div class="player-grid">
+        <div>
+          <div class="phone-wrap">
+            <div class="video-stage">
+              <video controls loop playsinline preload="metadata" aria-label="ダメ夫コアラ #02 プレビュー版">
+                <source src="media/pilot_ep02_shonen.mp4?v=9" type="video/mp4">
+                お使いのブラウザでは動画を再生できません。
+              </video>
+              <div class="ui-overlay" id="uiOverlay2" aria-hidden="true">
+                <div class="ov-top">上部UI（検索・戻る・カメラ）</div>
+                <div class="ov-right">
+                  <div class="ov-dot">♥</div>
+                  <div class="ov-dot">💬</div>
+                  <div class="ov-dot">↗</div>
+                  <div class="ov-dot">⋯</div>
+                </div>
+                <div class="ov-bottom">
+                  下部UI（アカウント名・説明文・音源バー）
+                  <div class="ov-bar s"></div>
+                  <div class="ov-bar l"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="safe-toggle" data-target="uiOverlay2">IG / YT Shorts のUI枠を重ねて確認する</button>
+          <div class="loop-note">※赤枠・キャラ顔・タオル山すべて被り0px確認済</div>
         </div>
-        <div class="ba-card after">
-          <span class="ba-tag">今回（v8・採用）</span>
-          <h3>純エンタメ100%×コアラ認知×#02誘導</h3>
-          <ul>
-            <li><strong>広告表現ゼロ</strong>で「フリマで全部売りました／出品3分で完売！」の純コントへ。</li>
-            <li>冒頭<strong>『ダメ夫コアラ #01』</strong>×ラスト<strong>『次もバカやります → #02へ』</strong>でシリーズ定着。</li>
-            <li><strong>29.6秒</strong>のキレ味＋夫婦・家族間シェア文言つきで拡散力を最大化。</li>
-          </ul>
+        <div>
+          <div class="panel">
+            <h3>#02 の構成と拡散ポイント</h3>
+            <ul>
+              <li><strong>0.5秒で即理解フック</strong>：冒頭に<strong>「『10分だけ寝る』と言った旦那 4時間後に起こした結果w」</strong>と時計・ブラシ＆バケツ妻・爆睡コアラを同時配置。</li>
+              <li><strong>16ビート色分け字幕＆無音ボケ</strong>：「時空が歪んだんだ!!」「風呂も夕飯も終わったよ。」「……反省って知ってる？」とテンポ重視で22.4秒完走。</li>
+              <li><strong>全5枚の新規作画＋定番カット再利用</strong>：同じ和室・同じキャラ設定（コアラ夫×フクロウ妻）で制作効率と世界観の一貫性を両立。</li>
+              <li><strong>オチ→#03へ接続</strong>：またソファでリモコンを握るラストに<strong>『次もバカやります → #03へ』</strong>＋<strong>『【速報】また10分だけ開始』</strong>。</li>
+            </ul>
+          </div>
+          <div class="callout">
+            <strong>シェア誘発・投稿キャプション（コピペ用）：</strong><br>
+            <span id="shareCopy2">「10分だけ寝る」が半日になる旦那（彼氏）に送ってね🐨 #ダメ夫コアラ #夫婦あるある</span>
+            <button type="button" class="copy-btn" data-copy="shareCopy2">シェア誘発文をコピーする</button>
+          </div>
+          <div class="callout-sage">
+            <strong>AI音声について：</strong>現在はBGM＋効果音＋色分け字幕のプレビュー版です。AI音声（同じ声優ボイス2名）は、明日17時以降の生成枠回復後に自動で合成します。
+          </div>
         </div>
+      </div>
+
+      <div class="sheet-card">
+        <img src="media/storyboard_ep02_8cuts.jpg?v=9" alt="ダメ夫コアラ #02 全8カット絵コンテ">
+        <div class="sheet-caption"><strong>#02 全8カット絵コンテ（完全オリジナル作画・広告ゼロ）</strong>：10分だけ→4時間半 → 時空が歪んだ起床 → 斜め対峙 → 何時か見える？覇気 → 休日消失の魚眼絶叫 → 超速家事コンプ → 即掌返し＆反省確認 → また10分だけ（#03へ）。</div>
       </div>
     </section>
 
     <section>
       <div class="sec-head">
         <span class="sec-num">03</span>
-        <h2 class="sec-title serif">全9カット 王道バトル絵コンテ一覧</h2>
+        <h2 class="sec-title serif">#01 拡散特化 Before / After</h2>
+      </div>
+      <div class="ba-grid">
+        <div class="ba-card before">
+          <span class="ba-tag">以前（v7）</span>
+          <h3>広告感があり、シリーズ性が弱かった</h3>
+          <ul>
+            <li>#PR表記や「無料査定・宅配買取」が入り、初見のシェア率が下がる懸念があった。</li>
+            <li>単発エピソードに見え、「次も見たい」の理由が薄かった。</li>
+          </ul>
+        </div>
+        <div class="ba-card after">
+          <span class="ba-tag">現在（v8・v9）</span>
+          <h3>純エンタメ100%×キャラ定着×次回誘導</h3>
+          <ul>
+            <li><strong>広告表現ゼロ</strong>で、男女・家族間で気軽に送り合える純コントへ統一。</li>
+            <li><strong>#01 → #02 → #03</strong>の番号＆ループ設計でシリーズ視聴を強化。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head">
+        <span class="sec-num">04</span>
+        <h2 class="sec-title serif">#01 全9カット 王道バトル絵コンテ一覧</h2>
       </div>
       <div class="sheet-card">
         <img src="media/storyboard_shonen_9cuts.jpg?v=8" alt="ダメ夫コアラ #01 拡散・シリーズ特化版 全9カット絵コンテ">
-        <div class="sheet-caption"><strong>完全オリジナル作画・広告ゼロ</strong>：#01冒頭フック（3年放置の山×勝手に売却宣言） → 熟成弁解 → 斜め対峙 → 冷徹査定の覇気 → 魚眼パニック → フリマ即売却 → 18,400円完売 → 炎目勝利 → 新品箱＆#02へループ。</div>
+        <div class="sheet-caption"><strong>#01 全9カット絵コンテ（完全オリジナル作画・広告ゼロ）</strong>：3年放置の山×勝手に売却宣言 → 熟成弁解 → 斜め対峙 → 冷徹査定の覇気 → 魚眼パニック → フリマ即売却 → 18,400円完売 → 炎目勝利 → 新品箱＆#02へループ。</div>
       </div>
       <div style="margin-top:20px; text-align:center;">
         <a class="btn btn-navy" href="./">事業計画書へ戻る</a>
@@ -233,31 +303,33 @@
   </main>
 
   <footer>
-    モノガタリウム事業計画室 ｜ 本ページは検索エンジン非公開（noindex）・完全匿名共有版（v8・拡散特化）です。
+    モノガタリウム事業計画室 ｜ 本ページは検索エンジン非公開（noindex）・完全匿名共有版（v9）です。
   </footer>
 
   <script>
     (function () {
-      const btn = document.getElementById('safeToggle');
-      const ov = document.getElementById('uiOverlay');
-      btn.addEventListener('click', () => {
-        const active = ov.classList.toggle('show');
-        btn.classList.toggle('active', active);
-        btn.textContent = active ? 'UI枠を非表示にする（文字被り0px確認済）' : 'IG / YT Shorts のUI枠を重ねて確認する';
+      document.querySelectorAll('.safe-toggle[data-target]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const ov = document.getElementById(btn.dataset.target);
+          if (!ov) return;
+          const active = ov.classList.toggle('show');
+          btn.classList.toggle('active', active);
+          btn.textContent = active ? 'UI枠を非表示にする（被り0px確認済）' : 'IG / YT Shorts のUI枠を重ねて確認する';
+        });
       });
-      const copyBtn = document.getElementById('copyShareBtn');
-      const copyTxt = document.getElementById('shareCopyText');
-      if (copyBtn && copyTxt) {
-        copyBtn.addEventListener('click', async () => {
-          const t = copyTxt.textContent.trim();
+      document.querySelectorAll('.copy-btn[data-copy]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const el = document.getElementById(btn.dataset.copy);
+          if (!el) return;
+          const t = el.textContent.trim();
           try { await navigator.clipboard.writeText(t); } catch (e) {
             const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select();
             try { document.execCommand('copy'); } catch (_) {} document.body.removeChild(ta);
           }
-          copyBtn.textContent = 'コピーしました！';
-          setTimeout(() => { copyBtn.textContent = 'シェア誘発文をコピーする'; }, 1800);
+          btn.textContent = 'コピーしました！';
+          setTimeout(() => { btn.textContent = 'シェア誘発文をコピーする'; }, 1800);
         });
-      }
+      });
     })();
   </script>
 </body>
