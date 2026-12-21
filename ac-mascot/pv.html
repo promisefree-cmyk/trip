@@ -201,7 +201,7 @@ body {
       <span class="brand-logo"><img src="ac_official_logo_bar.png" alt="ACカイロプラクティック"></span>
       <span class="brand-txt">OFFICIAL BRAND FILM<br>NAKAMEGURO · TOKYO</span>
     </a>
-    <span class="badge">FULL HD 1080p · 116s</span>
+    <span class="badge">FULL HD 1080p · 122s</span>
   </div>
 </header>
 
@@ -263,7 +263,7 @@ body {
 </main>
 
 <script>
-const VER = "v10";
+const VER = "v11";
 const UI = {
   ja: {
     kicker: "AC CHIROPRACTIC NAKAMEGURO · 公式紹介PV（日本人向け）",
@@ -319,8 +319,8 @@ RMIT大学日本校（5年制）卒・国際スポーツカイロ（ICCSP）認�
   en: {
     kicker: "AC CHIROPRACTIC NAKAMEGURO · OFFICIAL BRAND FILM (ENGLISH)",
     titleHtml: "Trusted Chiropractic Care<br>in Nakameguro, Tokyo.",
-    sub: "Rated ★4.9 with 640+ verified Google reviews and 90,000+ treatment sessions since 2011 — featuring bold readability, sakura-veiled Meguro River arrival, 1F–2F Loco Clinic X-ray/MRI partnership, Director Sho Niwano, gentle manual & instrument-assisted options, and @acchiro_2011.",
-    proofs: ["★ 4.9 Google Reviews (640+)", "90,000+ Sessions Since 2011", "1F–2F Loco Clinic (X-Ray & MRI)", "Instagram @acchiro_2011"],
+    sub: "Rated ★4.9 with 640+ verified Google reviews and 90,000+ treatment sessions since 2011 — featuring English & real-time AI translation so every nuance of your symptoms is understood clearly in any language, sakura-veiled Meguro River arrival, 1F–2F Loco Clinic X-ray/MRI partnership, Director Sho Niwano, gentle manual & instrument-assisted options, and @acchiro_2011.",
+    proofs: ["★ 4.9 Google Reviews (640+)", "90,000+ Sessions Since 2011", "English & Real-Time AI Translation", "1F–2F Loco Clinic (X-Ray & MRI)"],
     btnWide: "🖥️ Widescreen Hero / YouTube (16:9)",
     btnVert: "📱 Mobile Hero / Reels (9:16)",
     tbTitle: "AC Chiropractic Nakameguro — Official Brand Film (English)",
@@ -330,7 +330,7 @@ RMIT大学日本校（5年制）卒・国際スポーツカイロ（ICCSP）認�
       ["SCENE 01–03", "★4.9 & 640+ Reviews + 5F Window Arrival", "Highlights one of Tokyo's highest-rated clinics (90,000+ sessions), gliding along Meguro River cherry blossoms straight into our sunlit 5th-floor clinic."],
       ["SCENE 04", "Chronic & Sudden Pain + 1F–2F Loco Clinic", "From stiff necks to sudden acute back pain — partnered with Loco Clinic right downstairs (1F–2F) for fast X-ray & MRI referrals whenever a fracture check is needed."],
       ["SCENE 05", "Director Sho Niwano & Tailored Methods", "Meet Director Sho Niwano (5-year RMIT University graduate, ICCSP certified sports chiropractor, 20+ years experience). Along with classic adjustments, gentle manual techniques and instrument-assisted methods are also available upon request."],
-      ["SCENE 06–08", "English Peace of Mind & @acchiro_2011", "Clear English consultations for travelers & international residents living in Japan, supported by our approach to Active Care, online booking, and @acchiro_2011."]
+      ["SCENE 06–08", "AI Translation in Any Language & @acchiro_2011", "Speak freely in English or your native language with real-time AI translation — every nuance is understood clearly for complete peace of mind during care, followed by Active Care, online booking, and @acchiro_2011."]
     ],
     packTitle: "📥 Download Videos & Social Caption (English Edition)",
     packBadge: "English Edition Selected",
@@ -354,7 +354,7 @@ Led by Director Sho Niwano (5-year RMIT University graduate, ICCSP certified spo
 🌿 From chronic neck, shoulder & lower back tension to sudden acute back pain or travel strain
 ✨ Tailored chiropractic adjustments for every body — and if you feel nervous about joint-cracking sounds, gentle manual techniques and instrument-assisted methods are also available upon request
 🏥 Medical partnership with Loco Clinic Nakameguro right downstairs on 1F & 2F — direct X-ray & MRI referrals and rapid coordination if a fracture or medical check is suspected
-✈️ Traveling in Tokyo or living in Japan? Speak freely in clear, natural English.
+🌐 Traveling in Tokyo or living in Japan? Speak freely in English or your native language — our real-time AI translation preserves every nuance so you can receive care with complete peace of mind.
 
 When body and mind feel at ease, you can step forward lightly again — supported by our approach to Active Care.
 
@@ -365,7 +365,8 @@ Book your visit via the link in bio.
   }
 };
 
-let curLang = "ja";
+const _ql = new URLSearchParams(window.location.search).get("lang");
+let curLang = (_ql === "en") ? "en" : "ja";
 let curFmt = (window.innerWidth <= 767) ? "vert" : "wide";
 
 function syncUI(keepPlaying) {
@@ -414,9 +415,9 @@ function syncUI(keepPlaying) {
   dlW.textContent = d.dlWide;
   dlV.textContent = d.dlVert;
   dlW.href = `ac_brand_pv_${curLang}_16x9.mp4?${VER}`;
-  dlW.download = `ac_chiro_pv_${curLang}_16x9_v10.mp4`;
+  dlW.download = `ac_chiro_pv_${curLang}_16x9_v11.mp4`;
   dlV.href = `ac_brand_pv_${curLang}_9x16.mp4?${VER}`;
-  dlV.download = `ac_chiro_pv_${curLang}_9x16_v10.mp4`;
+  dlV.download = `ac_chiro_pv_${curLang}_9x16_v11.mp4`;
 
   v.setAttribute("poster", `poster_ac_pv_${curLang}_${modeStr}.jpg?${VER}`);
   v.setAttribute("src", `ac_brand_pv_${curLang}_${modeStr}.mp4?${VER}`);
