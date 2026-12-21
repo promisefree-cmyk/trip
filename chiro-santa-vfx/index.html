@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
-  <title>聖夜のイルミネーション・アジャスト 台本確認室｜Mrボディハック</title>
+  <title>聖夜のイルミネーション・アジャスト 6幕絵コンテ｜Mrボディハック</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
@@ -39,8 +39,9 @@
       line-height: 1.8;
       overflow-x: hidden;
     }
+    img { display: block; max-width: 100%; height: auto; }
 
-    .wrap { width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+    .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 20px; }
 
     /* Hero */
     .hero {
@@ -53,13 +54,7 @@
         var(--bg);
     }
 
-    .badge-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
     .pill {
       display: inline-flex;
       align-items: center;
@@ -83,7 +78,6 @@
       margin: 0 0 12px;
       color: var(--emerald);
     }
-
     .hero-sub {
       font-family: var(--serif);
       font-size: clamp(16px, 2.3vw, 20px);
@@ -91,13 +85,7 @@
       margin: 0 0 14px;
       font-weight: 600;
     }
-
-    .hero-lead {
-      max-width: 68ch;
-      margin: 0;
-      color: var(--muted);
-      font-size: 14.5px;
-    }
+    .hero-lead { max-width: 68ch; margin: 0; color: var(--muted); font-size: 14.5px; }
 
     .spec-strip {
       display: grid;
@@ -107,22 +95,14 @@
       padding-top: 20px;
       border-top: 1px solid var(--line);
     }
-    @media (max-width: 720px) {
-      .spec-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    .spec-item {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 12px 14px;
-    }
+    @media (max-width: 720px) { .spec-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .spec-item { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
     .spec-label { display: block; font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: 0.08em; }
     .spec-val { display: block; font-family: var(--serif); font-size: 17px; font-weight: 600; color: var(--emerald); margin-top: 2px; }
 
     /* Sections */
     section { padding: 36px 0; border-bottom: 1px solid var(--line); }
     section:last-of-type { border-bottom: none; }
-
     .sec-kicker {
       display: block;
       font-size: 11px;
@@ -142,15 +122,60 @@
     }
     .sec-desc { margin: 0 0 20px; font-size: 14px; color: var(--muted); max-width: 68ch; }
 
-    /* Look & Direction Grid */
-    .look-grid {
+    /* 6-Frame Storyboard Gallery (0px overlay inside .art-mat) */
+    .gallery-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
     }
-    @media (max-width: 720px) {
-      .look-grid { grid-template-columns: 1fr; }
+    @media (max-width: 860px) { .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } }
+    @media (max-width: 480px) { .gallery-grid { grid-template-columns: 1fr; gap: 18px; } }
+
+    .frame-card {
+      margin: 0;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 12px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
     }
+    .frame-card:hover,
+    .frame-card.is-selected {
+      border-color: var(--burgundy);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(125, 46, 53, 0.12);
+    }
+    .art-mat {
+      background: var(--surface);
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(28, 37, 33, 0.08);
+      aspect-ratio: 9 / 16;
+    }
+    .art-mat img { width: 100%; height: 100%; object-fit: cover; }
+
+    .frame-caption { padding: 12px 4px 2px; }
+    .frame-time {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      margin-bottom: 6px;
+    }
+    .frame-time.is-peak { background: var(--burgundy-soft); color: var(--burgundy); }
+    .frame-time.is-gold { background: var(--gold-soft); color: #6E5017; }
+    .frame-name { font-family: var(--serif); font-size: 16px; font-weight: 600; margin: 0 0 4px; color: var(--ink); }
+    .frame-desc { margin: 0; font-size: 12.5px; line-height: 1.65; color: var(--muted); }
+
+    /* Look & Direction Grid */
+    .look-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    @media (max-width: 720px) { .look-grid { grid-template-columns: 1fr; } }
     .info-card {
       background: var(--card);
       border: 1px solid var(--line);
@@ -160,17 +185,9 @@
     }
     .info-card.is-accent { border-top: 4px solid var(--burgundy); }
     .info-card.is-emerald { border-top: 4px solid var(--emerald); }
-    .info-card h3 {
-      font-family: var(--serif);
-      font-size: 18px;
-      font-weight: 600;
-      color: var(--emerald);
-      margin: 0 0 10px;
-    }
-    .info-card p, .info-card li { font-size: 14px; color: var(--ink); }
-    .info-card ul { margin: 0; padding-left: 1.25em; }
+    .info-card h3 { font-family: var(--serif); font-size: 18px; font-weight: 600; color: var(--emerald); margin: 0 0 10px; }
+    .info-card ul { margin: 0; padding-left: 1.25em; font-size: 14px; color: var(--ink); }
     .info-card li { margin-bottom: 6px; }
-
     .swatch-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
     .swatch {
       display: inline-flex;
@@ -194,11 +211,7 @@
       overflow-x: auto;
       box-shadow: var(--shadow);
     }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 620px;
-    }
+    table { width: 100%; border-collapse: collapse; min-width: 620px; }
     th, td {
       padding: 13px 16px;
       text-align: left;
@@ -207,13 +220,7 @@
       font-size: 14px;
     }
     tr:last-child td { border-bottom: none; }
-    thead th {
-      background: var(--emerald);
-      color: #FAF8F5;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-    }
+    thead th { background: var(--emerald); color: #FAF8F5; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; }
     tr.is-citizen { background: #FFFBF5; }
     .t-cut { font-weight: 700; color: var(--emerald); white-space: nowrap; }
     .t-time { display: block; font-size: 12px; color: var(--muted); font-weight: 500; }
@@ -246,12 +253,7 @@
     }
 
     /* Act Filter Tabs */
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 20px;
-    }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
     .filter-btn {
       appearance: none;
       border: 1px solid var(--line);
@@ -267,11 +269,7 @@
       transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
     }
     .filter-btn:hover { border-color: var(--emerald); }
-    .filter-btn[aria-pressed="true"] {
-      background: var(--emerald);
-      color: #FAF8F5;
-      border-color: var(--emerald);
-    }
+    .filter-btn[aria-pressed="true"] { background: var(--emerald); color: #FAF8F5; border-color: var(--emerald); }
 
     /* Cut Breakdown Cards */
     .cuts-grid { display: grid; gap: 16px; }
@@ -282,116 +280,56 @@
       border-radius: var(--radius);
       padding: 20px 22px;
       box-shadow: var(--shadow);
+      transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
     }
     .cut-card.is-peak { border-left-color: var(--burgundy); background: #FFFDF9; }
     .cut-card.is-gold { border-left-color: var(--gold); background: #FFFCF4; }
+    .cut-card.is-highlighted {
+      outline: 2px solid var(--gold);
+      background: #FFFBF0;
+      box-shadow: 0 12px 32px rgba(184, 142, 62, 0.18);
+    }
     .cut-card.is-hidden { display: none; }
 
-    .cut-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
+    .cut-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
     .cut-title-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-    .act-chip {
-      font-size: 12px;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: var(--emerald-soft);
-      color: var(--emerald);
-    }
+    .act-chip { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--emerald-soft); color: var(--emerald); }
     .cut-card.is-peak .act-chip { background: var(--burgundy-soft); color: var(--burgundy); }
     .cut-card.is-gold .act-chip { background: var(--gold-soft); color: #6E5017; }
-
-    .cut-title {
-      font-family: var(--serif);
-      font-size: 19px;
-      font-weight: 600;
-      color: var(--ink);
-      margin: 0;
-    }
-    .cut-time {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--muted);
-      background: var(--surface);
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
-
+    .cut-title { font-family: var(--serif); font-size: 19px; font-weight: 600; color: var(--ink); margin: 0; }
+    .cut-time { font-size: 12.5px; font-weight: 700; color: var(--muted); background: var(--surface); padding: 3px 10px; border-radius: 999px; }
     .cut-rows { display: grid; gap: 10px; margin-top: 12px; }
-    .cut-row {
-      display: grid;
-      grid-template-columns: 78px 1fr;
-      gap: 10px;
-      font-size: 14px;
-      align-items: baseline;
-    }
-    @media (max-width: 560px) {
-      .cut-row { grid-template-columns: 1fr; gap: 2px; }
-    }
-    .cut-tag {
-      display: inline-block;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--emerald);
-      letter-spacing: 0.04em;
-    }
-    .cut-sub {
-      display: inline-block;
-      background: var(--surface);
-      border-radius: 8px;
-      padding: 6px 12px;
-      font-weight: 600;
-      color: var(--ink);
-    }
+    .cut-row { display: grid; grid-template-columns: 78px 1fr; gap: 10px; font-size: 14px; align-items: baseline; }
+    @media (max-width: 560px) { .cut-row { grid-template-columns: 1fr; gap: 2px; } }
+    .cut-tag { display: inline-block; font-size: 11.5px; font-weight: 700; color: var(--emerald); letter-spacing: 0.04em; }
+    .cut-sub { display: inline-block; background: var(--surface); border-radius: 8px; padding: 6px 12px; font-weight: 600; color: var(--ink); }
 
     /* Compliance Box */
-    .compliance-box {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 22px 24px;
-    }
-    .compliance-box h3 {
-      font-family: var(--serif);
-      font-size: 19px;
-      font-weight: 600;
-      color: var(--emerald);
-      margin: 0 0 12px;
-    }
+    .compliance-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; }
+    .compliance-box h3 { font-family: var(--serif); font-size: 19px; font-weight: 600; color: var(--emerald); margin: 0 0 12px; }
     .compliance-box ul { margin: 0; padding-left: 1.25em; font-size: 14px; color: var(--ink); }
     .compliance-box li { margin-bottom: 6px; }
 
-    footer {
-      padding: 28px 0 48px;
-      text-align: center;
-      font-size: 12.5px;
-      color: var(--muted);
-    }
+    footer { padding: 28px 0 48px; text-align: center; font-size: 12.5px; color: var(--muted); }
   </style>
 </head>
 <body>
   <header class="hero">
     <div class="wrap">
       <div class="badge-row">
-        <span class="pill emerald">Mrボディハック クリスマス企画 v1.0</span>
-        <span class="pill gold">台本完成（動画枠・声枠 消費0）</span>
-        <span class="pill burgundy">28秒 ／ 6幕シネマ設計</span>
+        <span class="pill emerald">Mrボディハック クリスマス企画 v2.0</span>
+        <span class="pill gold">6幕ビジュアル絵コンテ完成（動画枠・声枠 消費0）</span>
+        <span class="pill burgundy">28秒 ／ 2K全6カット検品済み</span>
       </div>
       <h1>聖夜のイルミネーション・<span style="display:inline-block">アジャスト</span></h1>
       <p class="hero-sub">〜トナカイのソリで、日本の背中を灯す夜〜</p>
       <p class="hero-lead">
-        丸メガネ・髭なし・黒スクラブの杉山先生が、深緑×ボルドーの魔法使い風サンタマントを纏って表参道風のけやき並木を駆ける、映画品質のオリジナル聖夜ストーリー台本です。まずは台詞・テンポ・演出イメージをご確認ください。
+        丸メガネ・完全髭なし・黒スクラブの上から深緑×ボルドーの魔法使い風サンタマントを纏った杉山先生が、表参道風のけやき並木を駆ける全6幕のビジュアル絵コンテです。ここまでは無料の画像枠のみで制作しています。
       </p>
 
       <div class="spec-strip">
         <div class="spec-item"><span class="spec-label">形式・尺</span><span class="spec-val">縦 9:16 ／ 28.0秒</span></div>
-        <div class="spec-item"><span class="spec-label">構成</span><span class="spec-val">全6幕（起承転結）</span></div>
+        <div class="spec-item"><span class="spec-label">絵コンテ</span><span class="spec-val">全6枚（2K検品済）</span></div>
         <div class="spec-item"><span class="spec-label">声の編成</span><span class="spec-val">2話者・計7行</span></div>
         <div class="spec-item"><span class="spec-label">今の消費枠</span><span class="spec-val">動画 0 ／ 声 0</span></div>
       </div>
@@ -399,11 +337,86 @@
   </header>
 
   <main class="wrap">
+    <!-- 6-Frame Visual Storyboard Gallery -->
+    <section aria-labelledby="sec-gallery">
+      <span class="sec-kicker">6-Frame Visual Storyboard</span>
+      <h2 id="sec-gallery">全6幕ビジュアル絵コンテ（タップで下の演出へ連動）</h2>
+      <p class="sec-desc">絵をタップすると、下の対応するショット解説がハイライトされます。映像の上には文字を重ねないクリーン展示です。</p>
+
+      <div class="gallery-grid" id="storyboard-gallery">
+        <figure class="frame-card is-selected" data-cut="cut1">
+          <div class="art-mat">
+            <img src="./santa_kf01.jpg" alt="場面1: 雪の表参道風イルミネーション並木の下で肩と腰の緊張を抱える人々" loading="eager">
+          </div>
+          <figcaption class="frame-caption">
+            <span class="frame-time">場面 1・起 ／ 0.0〜4.8秒</span>
+            <h3 class="frame-name">輝く街と重たい背中</h3>
+            <p class="frame-desc">黄金の並木と、赤茶の緊張糸を背負う通勤帰りの対比。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="frame-card" data-cut="cut2">
+          <div class="art-mat">
+            <img src="./santa_kf02.jpg" alt="場面2: トナカイのソリ上で幾何学光輪を構える髭なし丸メガネの魔法使いサンタ杉山先生" loading="eager">
+          </div>
+          <figcaption class="frame-caption">
+            <span class="frame-time is-gold">場面 2・承① ／ 4.8〜9.2秒</span>
+            <h3 class="frame-name">魔法使いサンタ降臨</h3>
+            <p class="frame-desc">丸メガネ・髭なし・黒スクラブ×深緑マントで光輪を凝縮。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="frame-card" data-cut="cut3">
+          <div class="art-mat">
+            <img src="./santa_kf03.jpg" alt="場面3: イルミネーション並木上空を疾走しながら両掌から光のシャワーを放つ杉山サンタ" loading="eager">
+          </div>
+          <figcaption class="frame-caption">
+            <span class="frame-time is-peak">場面 3・承② ／ 9.2〜14.8秒</span>
+            <h3 class="frame-name">光のシャワーを並木道へ</h3>
+            <p class="frame-desc">両掌からシャンパンゴールドの光波が通り全体へ降り注ぐ山場。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="frame-card" data-cut="cut4">
+          <div class="art-mat">
+            <img src="./santa_kf04.jpg" alt="場面4: 光を受けて背筋が伸び笑顔が灯った人々と街のイルミネーションが一体に輝く様子" loading="lazy">
+          </div>
+          <figcaption class="frame-caption">
+            <span class="frame-time is-gold">場面 4・転① ／ 14.8〜20.0秒</span>
+            <h3 class="frame-name">人も街もキラキラ開花</h3>
+            <p class="frame-desc">緊張が黄金の雪結晶へほどけ、背筋が伸びて笑顔が灯る。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="frame-card" data-cut="cut5">
+          <div class="art-mat">
+            <img src="./santa_kf05.jpg" alt="場面5: 陽ざしの差す院内で黒スクラブ姿の杉山先生が両手を添えて丁寧に背骨を整える回想" loading="lazy">
+          </div>
+          <figcaption class="frame-caption">
+            <span class="frame-time">場面 5・転② ／ 20.0〜23.4秒</span>
+            <h3 class="frame-name">院内・確かな手技回想</h3>
+            <p class="frame-desc">いつもの黒スクラブへ戻り、両手でそっと整える誠実な種明かし。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="frame-card" data-cut="cut6">
+          <div class="art-mat">
+            <img src="./santa_kf06.jpg" alt="場面6: 輝く並木道を見下ろし胸に手を当てて一礼しながら夜空へ飛び去る杉山サンタ" loading="lazy">
+          </div>
+          <figcaption class="frame-caption">
+            <span class="frame-time is-gold">場面 6・結 ／ 23.4〜28.0秒</span>
+            <h3 class="frame-name">星降る夜空への一礼</h3>
+            <p class="frame-desc">笑顔で満ちた通りを振り返り、静かな一礼と光跡で聖夜を閉じる。</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
     <!-- Character & VFX Direction -->
     <section aria-labelledby="sec-look">
       <span class="sec-kicker">Character &amp; Visual Direction</span>
       <h2 id="sec-look">衣装・映画調VFXの設計</h2>
-      <p class="sec-desc">ご本人モデルと表参道らしい気品を活かし、派手すぎず心に残る大人の聖夜映像として設計しています。</p>
+      <p class="sec-desc">ご本人モデルと表参道らしい気品を活かし、派手すぎず心に残る大人の聖夜映像として統一しています。</p>
 
       <div class="look-grid">
         <article class="info-card is-accent">
@@ -511,7 +524,7 @@
       </div>
 
       <div class="cuts-grid" id="cuts-list">
-        <article class="cut-card" data-act="ki">
+        <article class="cut-card is-highlighted" data-act="ki" data-cut-card="cut1">
           <div class="cut-head">
             <div class="cut-title-wrap"><span class="act-chip">場面 1・起</span><h3 class="cut-title">雪の表参道、輝く街と重たい背中</h3></div>
             <span class="cut-time">0.0〜4.8秒</span>
@@ -524,7 +537,7 @@
           </div>
         </article>
 
-        <article class="cut-card" data-act="sho">
+        <article class="cut-card" data-act="sho" data-cut-card="cut2">
           <div class="cut-head">
             <div class="cut-title-wrap"><span class="act-chip">場面 2・承①</span><h3 class="cut-title">トナカイのソリ、魔法使いサンタ降臨</h3></div>
             <span class="cut-time">4.8〜9.2秒</span>
@@ -537,7 +550,7 @@
           </div>
         </article>
 
-        <article class="cut-card is-peak" data-act="sho">
+        <article class="cut-card is-peak" data-act="sho" data-cut-card="cut3">
           <div class="cut-head">
             <div class="cut-title-wrap"><span class="act-chip">場面 3・承②（VFX山場）</span><h3 class="cut-title">光のシャワーを並木道全体へ</h3></div>
             <span class="cut-time">9.2〜14.8秒</span>
@@ -550,7 +563,7 @@
           </div>
         </article>
 
-        <article class="cut-card is-gold" data-act="ten">
+        <article class="cut-card is-gold" data-act="ten" data-cut-card="cut4">
           <div class="cut-head">
             <div class="cut-title-wrap"><span class="act-chip">場面 4・転①</span><h3 class="cut-title">緊張が雪結晶に砕け、人も街もキラキラ開花</h3></div>
             <span class="cut-time">14.8〜20.0秒</span>
@@ -563,7 +576,7 @@
           </div>
         </article>
 
-        <article class="cut-card" data-act="ten">
+        <article class="cut-card" data-act="ten" data-cut-card="cut5">
           <div class="cut-head">
             <div class="cut-title-wrap"><span class="act-chip">場面 5・転②（種明かし）</span><h3 class="cut-title">冬の陽ざし差す院内・確かな手技</h3></div>
             <span class="cut-time">20.0〜23.4秒</span>
@@ -576,7 +589,7 @@
           </div>
         </article>
 
-        <article class="cut-card is-gold" data-act="ketsu">
+        <article class="cut-card is-gold" data-act="ketsu" data-cut-card="cut6">
           <div class="cut-head">
             <div class="cut-title-wrap"><span class="act-chip">場面 6・結</span><h3 class="cut-title">星降る夜空への一礼と聖夜の余韻</h3></div>
             <span class="cut-time">23.4〜28.0秒</span>
@@ -607,7 +620,7 @@
 
   <footer>
     <div class="wrap">
-      Mrボディハック（WHO基準カイロプラクター）｜クリスマスVFX台本確認室（検索非表示）
+      Mrボディハック（WHO基準カイロプラクター）｜クリスマスVFX 6幕絵コンテ確認室（検索非表示）
     </div>
   </footer>
 
@@ -615,16 +628,36 @@
     (function () {
       var buttons = document.querySelectorAll('.filter-btn');
       var cards = document.querySelectorAll('#cuts-list .cut-card');
+      var frames = document.querySelectorAll('#storyboard-gallery .frame-card');
+
+      function setFilter(key) {
+        buttons.forEach(function (b) {
+          b.setAttribute('aria-pressed', b.dataset.filter === key ? 'true' : 'false');
+        });
+        cards.forEach(function (c) {
+          var show = key === 'all' || c.dataset.act === key;
+          c.classList.toggle('is-hidden', !show);
+        });
+      }
+
       buttons.forEach(function (btn) {
         btn.addEventListener('click', function () {
-          var key = btn.dataset.filter;
-          buttons.forEach(function (b) {
-            b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
-          });
+          setFilter(btn.dataset.filter);
+        });
+      });
+
+      frames.forEach(function (frame) {
+        frame.addEventListener('click', function () {
+          var cutId = frame.dataset.cut;
+          frames.forEach(function (f) { f.classList.toggle('is-selected', f === frame); });
+          setFilter('all');
+          var hit = null;
           cards.forEach(function (c) {
-            var show = key === 'all' || c.dataset.act === key;
-            c.classList.toggle('is-hidden', !show);
+            var m = c.dataset.cutCard === cutId;
+            c.classList.toggle('is-highlighted', m);
+            if (m) hit = c;
           });
+          if (hit) hit.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         });
       });
     })();
