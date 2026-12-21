@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>手描き水彩アニメ風 既存キャラクターモデル確認室｜Mrボディハック</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --surface: #F4EFE6;
+      --card: #FDFBF8;
+      --ink: #1C2521;
+      --muted: #526059;
+      --emerald: #1B3B2B;
+      --emerald-soft: #E6EFEA;
+      --burgundy: #7D2E35;
+      --gold: #B88E3E;
+      --gold-soft: #F6EEDC;
+      --line: rgba(28, 37, 33, 0.12);
+      --shadow: 0 10px 28px rgba(27, 59, 43, 0.06);
+      --radius: 14px;
+      --serif: "Shippori Mincho", "Hiragino Mincho ProN", serif;
+      --sans: "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; height: auto; }
+    .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* Hero */
+    .hero {
+      padding: 36px 0 30px;
+      border-bottom: 1px solid var(--line);
+      background:
+        radial-gradient(circle at 12% 18%, rgba(184, 142, 62, 0.12), transparent 46%),
+        radial-gradient(circle at 88% 12%, rgba(27, 59, 43, 0.07), transparent 42%),
+        var(--bg);
+    }
+    .top-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 18px; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--emerald);
+      text-decoration: none;
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 8px 14px;
+      min-height: 40px;
+      border-radius: 999px;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+    .back-link:hover { border-color: var(--emerald); background: var(--emerald-soft); }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 5px 12px;
+      border-radius: 999px;
+      line-height: 1.3;
+    }
+    .pill.emerald { background: var(--emerald-soft); color: var(--emerald); }
+    .pill.gold { background: var(--gold-soft); color: #6E5017; border: 1px solid rgba(184, 142, 62, 0.42); }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(23px, 4.1vw, 35px);
+      font-weight: 600;
+      line-height: 1.38;
+      margin: 0 0 10px;
+      color: var(--emerald);
+    }
+    .hero-lead { max-width: 68ch; margin: 0; color: var(--muted); font-size: 14.5px; }
+
+    /* Sections */
+    section { padding: 34px 0; border-bottom: 1px solid var(--line); }
+    section:last-of-type { border-bottom: none; }
+    .sec-kicker {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    h2 {
+      font-family: var(--serif);
+      font-size: clamp(20px, 3vw, 26px);
+      font-weight: 600;
+      color: var(--emerald);
+      margin: 0 0 8px;
+      line-height: 1.4;
+    }
+    .sec-desc { margin: 0 0 20px; font-size: 14px; color: var(--muted); }
+
+    /* Landscape Model Sheets Grid */
+    .sheets-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    @media (max-width: 780px) { .sheets-grid { grid-template-columns: 1fr; } }
+
+    /* Portrait Coat Variations Grid */
+    .portraits-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    @media (max-width: 860px) { .portraits-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } }
+    @media (max-width: 520px) { .portraits-grid { grid-template-columns: 1fr; gap: 20px; } }
+
+    .model-card {
+      margin: 0;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .model-card:hover { border-color: var(--emerald); transform: translateY(-2px); }
+
+    .art-mat {
+      background: #FFFFFF;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(28, 37, 33, 0.08);
+      cursor: zoom-in;
+    }
+    .art-mat.is-wide { aspect-ratio: 16 / 9; }
+    .art-mat.is-tall { aspect-ratio: 9 / 16; }
+    .art-mat img { width: 100%; height: 100%; object-fit: contain; background: #FAF8F5; }
+    .art-mat.is-tall img { object-fit: cover; }
+
+    .card-body { padding: 14px 4px 2px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .num-badge {
+      align-self: flex-start;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+    }
+    .num-badge.is-gold { background: var(--gold-soft); color: #6E5017; }
+    .card-title { font-family: var(--serif); font-size: 17.5px; font-weight: 600; margin: 2px 0 0; color: var(--ink); line-height: 1.35; }
+    .card-desc { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.6; }
+
+    .zoom-btn {
+      appearance: none;
+      margin-top: auto;
+      padding: 10px 14px;
+      width: 100%;
+      min-height: 42px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--emerald);
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .zoom-btn:hover { background: var(--emerald-soft); border-color: var(--emerald); }
+
+    .note-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+    }
+    .note-box h2 { font-size: 19px; margin-bottom: 6px; }
+    .note-box p { margin: 0; font-size: 14px; color: var(--ink); }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(15, 22, 18, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .lightbox.is-open { display: flex; }
+    .lightbox-inner {
+      max-width: 960px;
+      width: 100%;
+      max-height: 94vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .lightbox-img { max-height: 82vh; max-width: 100%; width: auto; border-radius: 10px; background: #FAF8F5; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45); }
+    .lightbox-bar { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; color: #FAF8F5; font-size: 14px; font-weight: 600; }
+    .lightbox-close {
+      appearance: none;
+      border: 1px solid rgba(250, 248, 245, 0.4);
+      background: rgba(250, 248, 245, 0.14);
+      color: #FAF8F5;
+      font-family: var(--sans);
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 8px 16px;
+      min-height: 40px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    footer { padding: 26px 0 44px; text-align: center; font-size: 12.5px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="top-nav">
+        <div class="nav-links">
+          <a class="back-link" href="./heroes.html">← 先ほどの5案へ</a>
+          <a class="back-link" href="./index.html">← 6幕絵コンテへ</a>
+        </div>
+        <div class="badge-row">
+          <span class="pill emerald">Mrボディハック 既存モデル確認</span>
+          <span class="pill gold">新規生成ストップ中（消費0）</span>
+        </div>
+      </div>
+      <h1>手描き水彩アニメ風 <span style="display:inline-block">既存キャラクターモデル確認室</span></h1>
+      <p class="hero-lead">
+        以前お作りして保存していた、やわらかな手描き水彩アニメ風の既存モデル全7枚をまとめました。新しいサンタ衣装案を作る前に、この顔立ち・線の雰囲気で合っているかご確認ください（タップすると大きく拡大できます）。
+      </p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Wide Reference Sheets -->
+    <section aria-labelledby="sec-sheets">
+      <span class="sec-kicker">Character Model Sheets</span>
+      <h2 id="sec-sheets">設定画・4方向・6表情・太め線シート（4枚）</h2>
+      <p class="sec-desc">正面・横・後ろ姿と表情の基準シートです。①〜③がやさしい水彩タッチ、⑦が少し輪郭のしっかりしたアニメ線バージョンです。</p>
+
+      <div class="sheets-grid">
+        <article class="model-card">
+          <div class="art-mat is-wide" data-zoom-src="./wc_01_master_sheet.jpg" data-zoom-label="① 基本設定画（全身＋顔3アングル）">
+            <img src="./wc_01_master_sheet.jpg" alt="1番: 手描き水彩アニメ風の全身立ち姿と正面・斜め・横顔の3アングル設定画" loading="eager">
+          </div>
+          <div class="card-body">
+            <span class="num-badge">① 基本設定画</span>
+            <h3 class="card-title">全身立ち姿 ＋ 顔3アングル</h3>
+            <p class="card-desc">丸ボストン黒縁メガネ・アップバング・やさしい微笑みの基準モデル。</p>
+            <button type="button" class="zoom-btn" data-zoom-src="./wc_01_master_sheet.jpg" data-zoom-label="① 基本設定画（全身＋顔3アングル）">拡大して顔を確認</button>
+          </div>
+        </article>
+
+        <article class="model-card">
+          <div class="art-mat is-wide" data-zoom-src="./wc_02_4view.jpg" data-zoom-label="② 4方向ターンアラウンド">
+            <img src="./wc_02_4view.jpg" alt="2番: 正面・斜め・横・後ろの4方向ターンアラウンド設定画" loading="eager">
+          </div>
+          <div class="card-body">
+            <span class="num-badge">② 4方向図</span>
+            <h3 class="card-title">正面・斜め・横・後ろ姿</h3>
+            <p class="card-desc">横顔や後ろ姿まで一貫した頭身と髪型バランスを確認できます。</p>
+            <button type="button" class="zoom-btn" data-zoom-src="./wc_02_4view.jpg" data-zoom-label="② 4方向ターンアラウンド">拡大して確認</button>
+          </div>
+        </article>
+
+        <article class="model-card">
+          <div class="art-mat is-wide" data-zoom-src="./wc_03_expressions.jpg" data-zoom-label="③ 6表情シート">
+            <img src="./wc_03_expressions.jpg" alt="3番: 笑顔・解説・なるほど・注意・応援・お辞儀の6表情シート" loading="lazy">
+          </div>
+          <div class="card-body">
+            <span class="num-badge">③ 6表情シート</span>
+            <h3 class="card-title">表情・しぐさ6パターン</h3>
+            <p class="card-desc">笑顔から説明・困り顔・お辞儀まで、やさしい水彩タッチで統一。</p>
+            <button type="button" class="zoom-btn" data-zoom-src="./wc_03_expressions.jpg" data-zoom-label="③ 6表情シート">拡大して確認</button>
+          </div>
+        </article>
+
+        <article class="model-card">
+          <div class="art-mat is-wide" data-zoom-src="./wc_07_bold_cel.jpg" data-zoom-label="⑦ しっかり線アニメ・4面シート">
+            <img src="./wc_07_bold_cel.jpg" alt="7番: 輪郭を少し太めにした水彩アニメ風の4面シート" loading="lazy">
+          </div>
+          <div class="card-body">
+            <span class="num-badge is-gold">⑦ 太め線アニメ版</span>
+            <h3 class="card-title">しっかり輪郭 × 深緑襟コート</h3>
+            <p class="card-desc">①〜③より少し線をはっきりさせた、動画映えしやすい別タッチ。</p>
+            <button type="button" class="zoom-btn" data-zoom-src="./wc_07_bold_cel.jpg" data-zoom-label="⑦ しっかり線アニメ・4面シート">拡大して確認</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Portrait Coat Variations -->
+    <section aria-labelledby="sec-portraits">
+      <span class="sec-kicker">Existing Costume Variants</span>
+      <h2 id="sec-portraits">縦型コートバリエーション（3枚）</h2>
+      <p class="sec-desc">同じ顔・水彩タッチで、コートの色と中のスクラブを変えた3種類です。</p>
+
+      <div class="portraits-grid">
+        <article class="model-card">
+          <div class="art-mat is-tall" data-zoom-src="./wc_04_green_scrub.jpg" data-zoom-label="④ 深緑コート × 黒スクラブ">
+            <img src="./wc_04_green_scrub.jpg" alt="4番: 深緑コートに黒スクラブを合わせた手描き水彩モデル" loading="lazy">
+          </div>
+          <div class="card-body">
+            <span class="num-badge is-gold">④ 深緑 × 黒</span>
+            <h3 class="card-title">深緑コート × 黒スクラブ</h3>
+            <p class="card-desc">温かな水彩の深緑が、聖夜のイルミネーションにも自然になじむ雰囲気。</p>
+            <button type="button" class="zoom-btn" data-zoom-src="./wc_04_green_scrub.jpg" data-zoom-label="④ 深緑コート × 黒スクラブ">拡大して確認</button>
+          </div>
+        </article>
+
+        <article class="model-card">
+          <div class="art-mat is-tall" data-zoom-src="./wc_05_black_scrub.jpg" data-zoom-label="⑤ 黒コート × 黒スクラブ">
+            <img src="./wc_05_black_scrub.jpg" alt="5番: 黒コートに黒スクラブを合わせた手描き水彩モデル" loading="lazy">
+          </div>
+          <div class="card-body">
+            <span class="num-badge">⑤ 黒 × 黒</span>
+            <h3 class="card-title">黒コート × 黒スクラブ</h3>
+            <p class="card-desc">引き締まった都会的な印象。金の縁取りがアクセント。</p>
+            <button type="button" class="zoom-btn" data-zoom-src="./wc_05_black_scrub.jpg" data-zoom-label="⑤ 黒コート × 黒スクラブ">拡大して確認</button>
+          </div>
+        </article>
+
+        <article class="model-card">
+          <div class="art-mat is-tall" data-zoom-src="./wc_06_white_coat.jpg" data-zoom-label="⑥ 白コート版">
+            <img src="./wc_06_white_coat.jpg" alt="6番: 白コートを着た清潔感ある手描き水彩モデル" loading="lazy">
+          </div>
+          <div class="card-body">
+            <span class="num-badge">⑥ 白コート版</span>
+            <h3 class="card-title">白コート × やさしい清潔感</h3>
+            <p class="card-desc">雪景色と相性が良く、初見の方にも安心感が伝わる王道スタイル。</p>
+            <button type="button" class="zoom-btn" data-zoom-src="./wc_06_white_coat.jpg" data-zoom-label="⑥ 白コート版">拡大して確認</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section aria-label="次のステップ案内">
+      <div class="note-box">
+        <h2>ご確認後すぐにサンタ衣装案をお作りします</h2>
+        <p>
+          たとえば「<strong>①のやさしい水彩の顔 ＋ ④の深緑</strong>」や「<strong>⑦のしっかりした輪郭線</strong>」のように、番号で教えていただければ、その顔と画風を土台にしてかっこいいクリスマス衣装案をお作りします。
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      Mrボディハック（WHO基準カイロプラクター）｜既存キャラクターモデル確認室（検索非表示）
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="画像拡大表示">
+    <div class="lightbox-inner">
+      <img class="lightbox-img" id="lightbox-img" src="" alt="">
+      <div class="lightbox-bar">
+        <span id="lightbox-caption"></span>
+        <button type="button" class="lightbox-close" id="lightbox-close">閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var lb = document.getElementById('lightbox');
+      var lbImg = document.getElementById('lightbox-img');
+      var lbCap = document.getElementById('lightbox-caption');
+      var lbClose = document.getElementById('lightbox-close');
+      function openLb(src, label) {
+        lbImg.src = src;
+        lbImg.alt = label;
+        lbCap.textContent = label;
+        lb.classList.add('is-open');
+      }
+      function closeLb() {
+        lb.classList.remove('is-open');
+        lbImg.src = '';
+      }
+      document.querySelectorAll('[data-zoom-src]').forEach(function (el) {
+        el.addEventListener('click', function () { openLb(el.dataset.zoomSrc, el.dataset.zoomLabel || ''); });
+      });
+      lbClose.addEventListener('click', closeLb);
+      lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && lb.classList.contains('is-open')) closeLb(); });
+    })();
+  </script>
+</body>
+</html>
