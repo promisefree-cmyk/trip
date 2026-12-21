@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- BUILD_ID: monogatarium-pilot-ep01-v1-20261221 -->
+<!-- BUILD_ID: monogatarium-pilot-cinema-v2-20261221 -->
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow, noarchive">
-  <title>第1話 パイロット動画＆固定キャラ試写室｜モノガタリウム事業計画室</title>
+  <title>第1話 多視点8カット試作アニメ試写室｜モノガタリウム事業計画室</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet">
@@ -22,6 +22,7 @@
       --brass-soft: #F6EFE2;
       --sage: #2F6B55;
       --sage-soft: #EDF5F1;
+      --stamp: #B91C1C;
       --radius: 14px;
       --shadow: 0 10px 26px rgba(28, 31, 38, 0.06);
     }
@@ -45,10 +46,7 @@
       padding: 26px 16px 24px;
       border-bottom: 3px solid var(--brass);
     }
-    .hero-inner {
-      max-width: 960px;
-      margin: 0 auto;
-    }
+    .hero-inner { max-width: 980px; margin: 0 auto; }
     .eyebrow {
       display: inline-block;
       font-size: 11px;
@@ -60,35 +58,20 @@
       border-radius: 999px;
       margin-bottom: 10px;
     }
-    .hero h1 {
-      margin: 0 0 8px;
-      font-size: clamp(21px, 4.4vw, 31px);
-      line-height: 1.35;
-    }
-    .hero p {
-      margin: 0;
-      font-size: 14px;
-      color: #CBD5E1;
-      max-width: 680px;
-    }
+    .hero h1 { margin: 0 0 8px; font-size: clamp(21px, 4.4vw, 32px); line-height: 1.35; }
+    .hero p { margin: 0; font-size: 14px; color: #CBD5E1; max-width: 720px; }
     .status-bar {
       margin-top: 14px;
       display: inline-block;
-      background: rgba(184, 134, 59, 0.22);
-      border: 1px solid rgba(232, 201, 145, 0.65);
-      color: #F7DFB2;
+      background: rgba(47, 107, 85, 0.30);
+      border: 1px solid rgba(140, 210, 180, 0.55);
+      color: #DDF7EB;
       font-size: 12.5px;
       font-weight: 700;
       padding: 7px 14px;
       border-radius: 10px;
-      line-height: 1.5;
     }
-    .hero-actions {
-      margin-top: 16px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
+    .hero-actions { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px; }
     .btn {
       display: inline-flex;
       align-items: center;
@@ -98,55 +81,18 @@
       font-weight: 700;
       padding: 10px 18px;
       border-radius: 999px;
-      border: 1px solid transparent;
       min-height: 44px;
-      transition: opacity 0.15s ease;
     }
-    .btn:hover { opacity: 0.9; }
-    .btn-outline {
-      color: var(--paper);
-      border-color: rgba(255, 255, 255, 0.35);
-      background: rgba(255, 255, 255, 0.06);
-    }
-    .btn-navy {
-      color: #FFFFFF;
-      background: var(--navy);
-    }
+    .btn-outline { color: var(--paper); border: 1px solid rgba(255, 255, 255, 0.35); background: rgba(255, 255, 255, 0.06); }
+    .btn-navy { color: #FFFFFF; background: var(--navy); }
 
-    main {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 24px 16px 60px;
-    }
-    section {
-      margin-bottom: 38px;
-    }
-    .sec-head {
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
-      margin-bottom: 14px;
-      padding-bottom: 8px;
-      border-bottom: 2px solid var(--ink);
-    }
-    .sec-num {
-      font-size: 12px;
-      font-weight: 900;
-      color: var(--brass);
-      letter-spacing: 0.08em;
-    }
-    .sec-title {
-      margin: 0;
-      font-size: clamp(18px, 3.6vw, 23px);
-      font-weight: 700;
-    }
+    main { max-width: 980px; margin: 0 auto; padding: 24px 16px 60px; }
+    section { margin-bottom: 38px; }
+    .sec-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 14px; padding-bottom: 8px; border-bottom: 2px solid var(--ink); }
+    .sec-num { font-size: 12px; font-weight: 900; color: var(--brass); letter-spacing: 0.08em; }
+    .sec-title { margin: 0; font-size: clamp(18px, 3.6vw, 23px); font-weight: 700; }
 
-    .player-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 340px) 1fr;
-      gap: 22px;
-      align-items: start;
-    }
+    .player-grid { display: grid; grid-template-columns: minmax(0, 340px) 1fr; gap: 22px; align-items: start; }
     .phone-wrap {
       background: #141820;
       border: 5px solid #2A313D;
@@ -157,13 +103,8 @@
       width: 100%;
       margin: 0 auto;
     }
-    video {
-      display: block;
-      width: 100%;
-      aspect-ratio: 9 / 16;
-      border-radius: 20px;
-      background: #0F131A;
-    }
+    video { display: block; width: 100%; aspect-ratio: 9 / 16; border-radius: 20px; background: #0F131A; }
+
     .panel {
       background: var(--card);
       border: 1px solid var(--border);
@@ -172,100 +113,38 @@
       box-shadow: var(--shadow);
       margin-bottom: 14px;
     }
-    .panel h3 {
-      margin: 0 0 8px;
-      font-size: 15.5px;
-      color: var(--navy);
-    }
-    .panel ul {
-      margin: 0;
-      padding-left: 18px;
-      font-size: 13.5px;
-    }
+    .panel h3 { margin: 0 0 8px; font-size: 15.5px; color: var(--navy); }
+    .panel ul { margin: 0; padding-left: 18px; font-size: 13.5px; }
     .panel li { margin-bottom: 6px; }
-    .callout {
-      background: var(--brass-soft);
-      border-left: 4px solid var(--brass);
-      border-radius: 8px;
-      padding: 12px 15px;
-      font-size: 13.2px;
-      line-height: 1.65;
-    }
-    .callout-sage {
-      background: var(--sage-soft);
-      border-left: 4px solid var(--sage);
-      border-radius: 8px;
-      padding: 12px 15px;
-      font-size: 13.2px;
-      line-height: 1.65;
-      margin-top: 12px;
-    }
+    .callout { background: var(--brass-soft); border-left: 4px solid var(--brass); border-radius: 8px; padding: 12px 15px; font-size: 13.2px; line-height: 1.65; }
+    .callout-sage { background: var(--sage-soft); border-left: 4px solid var(--sage); border-radius: 8px; padding: 12px 15px; font-size: 13.2px; line-height: 1.65; margin-top: 12px; }
 
-    .char-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-    }
     .sheet-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       overflow: hidden;
       box-shadow: var(--shadow);
+      margin-bottom: 16px;
     }
-    .sheet-card img {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-    .sheet-caption {
-      padding: 13px 16px;
-      border-top: 1px solid var(--border);
-      font-size: 13.2px;
-      color: var(--muted);
-    }
+    .sheet-card img { display: block; width: 100%; height: auto; }
+    .sheet-caption { padding: 13px 16px; border-top: 1px solid var(--border); font-size: 13.2px; color: var(--muted); }
     .sheet-caption strong { color: var(--ink); }
 
-    .check-points {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-    .cp-box {
-      background: var(--paper-warm);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
-      font-size: 13.3px;
-    }
-    .cp-box strong {
-      display: block;
-      color: var(--navy);
-      margin-bottom: 4px;
-    }
+    footer { border-top: 1px solid var(--border); padding: 20px 16px 40px; text-align: center; font-size: 12px; color: var(--muted); }
 
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 20px 16px 40px;
-      text-align: center;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    @media (max-width: 780px) {
-      .player-grid, .check-points { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 780px) { .player-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
   <header class="hero">
     <div class="hero-inner">
-      <div class="eyebrow">MONOGATARIUM PILOT ROOM ｜ 検索非公開・試写専用</div>
-      <h1 class="serif">第1話 パイロット試作アニメ ＆<br>固定キャラ立ち絵シート</h1>
-      <p>『フライパンを「熟成」させる夫』（9:16 縦型・2.5D固定リグ演出）。スマホでそのまま再生し、キャラの見た目・テンポ・間の心地よさ・字幕の見やすさを確認できます。</p>
-      <div class="status-bar">先行試写版（BGM・効果音・3箇所の無音抜き・2重笑い字幕・2.5D動き実装済）｜ 最高品質AI掛け合い音声は本日17:00の枠リセット後にそのまま合体予定</div>
+      <div class="eyebrow">MONOGATARIUM CINEMA PILOT v2 ｜ 撮影ゼロ・多視点8カット</div>
+      <h1 class="serif">第1話『押入れの「熟成」段ボール』<br>多視点シネマ試作アニメ</h1>
+      <p>2体棒立ちPNG紙芝居を完全廃止。引き・寄り・嫁の主観見下ろし・眼鏡極アップ・斜め焦り・玄関アクション・スマホ査定画面・引きオチ回収の全8カットをフルシーン原画で描き下ろしました。</p>
+      <div class="status-bar">撮影ゼロ完全完結版（宅配買取・無料査定テーマ）｜ 先行試写：BGM・効果音4種・無音抜き3箇所・カメラ演出実装済</div>
       <div class="hero-actions">
-        <a class="btn btn-outline" href="./">← 3回精査・事業計画書へ戻る</a>
+        <a class="btn btn-outline" href="./">← 撮影ゼロ版の事業計画書（v4）へ戻る</a>
       </div>
     </div>
   </header>
@@ -274,32 +153,31 @@
     <section>
       <div class="sec-head">
         <span class="sec-num">01</span>
-        <h2 class="sec-title serif">第1話 試作アニメ（音声をONにして再生）</h2>
+        <h2 class="sec-title serif">新・多視点8カット試作アニメ（音声ON推奨）</h2>
       </div>
       <div class="player-grid">
         <div class="phone-wrap">
-          <video controls playsinline preload="metadata" aria-label="第1話 パイロット試作動画">
-            <source src="media/pilot_ep01.mp4" type="video/mp4">
+          <video controls playsinline preload="metadata" aria-label="第1話 多視点シネマ試作アニメ">
+            <source src="media/pilot_ep01_cinema.mp4" type="video/mp4">
             お使いのブラウザでは動画を再生できません。
           </video>
         </div>
         <div>
           <div class="panel">
-            <h3>この試作版で確認できること</h3>
+            <h3>前回（2体棒立ち）からの劇的アップグレード</h3>
             <ul>
-              <li><strong>前半アニメパート</strong>：朝のキッチン背景（フライパン1＋ボウル2）の上で、2体が会話リズムに合わせてバウンス＆表情切替。キレ美の静かな一言で軽いパンチズーム。</li>
-              <li><strong>3箇所のBGM完全無音抜き</strong>：①「つけ置き」直後の0.35秒無音、②焼き目に驚く直前、③ラスト「今すぐ洗え」の静寂オチ。</li>
-              <li><strong>効果音3種＆フラッシュ転換</strong>：レンジ「チンッ！」→ 焼き目湯気「ジュ〜ッ！」→ 流水3秒洗浄。</li>
-              <li><strong>2重笑い字幕＆安全帯配置</strong>：声と同じ文を繰り返さない本音注釈（<code>※今日で3日目</code> 等）と、右下アイコン帯・左下カートを避けた位置設計。</li>
+              <li><strong>キャラ＋背景一体型のフルシーン原画8枚</strong>：貼り付け感ゼロ。同じ和室・押入れ・箱・腹筋ローラーが全視点で完全連続。</li>
+              <li><strong>映画的な視点の切り返し</strong>：引き環境 → 夫アップ → 嫁POV見下ろしチルト → 眼鏡キラーン光スイープ → 8度傾き焦り振動＆集中線 → 玄関アクション横パン → スマホ査定UI → 同じ部屋へのループ引きオチ。</li>
+              <li><strong>効果音4種＋3箇所のBGM完全無音抜き</strong>：カメラ切替フッ音・眼鏡キラリ・ダンボール詰めリズム音・査定チャリーン！</li>
+              <li><strong>実物撮影ゼロ</strong>：宅配買取・無料体験・スマホアプリ等、「財布を開かせない商材」でアニメ内完結。</li>
             </ul>
           </div>
           <div class="callout">
-            <strong>本番運用時の差し替え予定（重要）：</strong><br>
-            ① <strong>後半の手元実演3カット</strong>は動きと構図確認用の試作サンプル映像です。TikTok Shop等の本番投稿時は、共同オーナーBが白無地テーブルでスマホ手元撮りした60秒実写映像へ差し替えます。<br>
-            ② <strong>掛け合い音声</strong>は品質を落とさず守るため、低品質ボイスへの妥協を避け、本日17:00の最高品質モデル枠リセット後にそのまま合成して上書き公開します。
+            <strong>本番（量産）化でのさらなる進化：</strong><br>
+            今回の試作は「カメラ演出×多視点原画」による先行絵コンテ動画です。本番ではこのうち<strong>決め4割（Cut 1・4・6・8）を定額動画枠でヌルッと動くネイティブ動画</strong>にし、声は<strong>先輩の生声アフレコ（ボイス変換可）または最高品質AI音声（17時以降リセット）</strong>を合体して完成させます。
           </div>
           <div class="callout-sage">
-            <strong>今のうちに見てほしいポイント：</strong>キャラ2体の可愛さと温度差／字幕の読みやすさと位置／レンジ音・湯気・水洗いのテンポ感。直し希望があればそのまま教えてください。
+            <strong>見てほしい点：</strong>「これなら紙芝居に見えず最後まで飽きずに見られるか？」「キャラの統一感と笑いの間はどうか？」を確認してください。
           </div>
         </div>
       </div>
@@ -308,45 +186,29 @@
     <section>
       <div class="sec-head">
         <span class="sec-num">02</span>
-        <h2 class="sec-title serif">固定キャラ立ち絵シート（各3表情・透過素材化済）</h2>
+        <h2 class="sec-title serif">全8カット 多視点絵コンテ一覧</h2>
       </div>
-      <div class="char-grid">
-        <article class="sheet-card">
-          <img src="media/goroo_sheet.png" alt="コアラ夫（仮：ゴロ夫）固定キャラ表情3種シート">
-          <div class="sheet-caption"><strong>コアラ夫（仮：ゴロ夫）</strong>｜くすみグレー丸体型・無地白Tシャツ（白抜き欠損ゼロで透過済）。誇張ゼロの真顔で自分の正論を信じ込む大真面目ボケ担当。</div>
-        </article>
-        <article class="sheet-card">
-          <img src="media/kiremi_sheet.png" alt="フクロウ嫁（仮：キレ美）固定キャラ表情3種シート">
-          <div class="sheet-caption"><strong>フクロウ嫁（仮：キレ美）</strong>｜濃紺×白の鋭い羽角・丸眼鏡・白エプロン（透過済）。怒鳴らず0.35秒の無音と淡々一言で刺し、実物の前では素直に負けを認めるリアリスト。</div>
-        </article>
+      <div class="sheet-card">
+        <img src="media/storyboard_8cuts.jpg" alt="第1話 熟成段ボール 多視点8カット絵コンテ一覧">
+        <div class="sheet-caption"><strong>全8カットのカメラ設計</strong>：Cut 1（汚い部屋・引き）と Cut 8（スッキリ片付いた同じ部屋・引き）の対比で爽快オチ＆再視聴ループ。Cut 7 のスマホ査定画面は参考例としてアニメーション内に鮮明合成しています。</div>
       </div>
     </section>
 
     <section>
       <div class="sec-head">
         <span class="sec-num">03</span>
-        <h2 class="sec-title serif">2人で確認するチェック項目</h2>
+        <h2 class="sec-title serif">固定キャラ基準シート（参照マスター）</h2>
       </div>
-      <div class="check-points">
-        <div class="cp-box">
-          <strong>見た目・画風の好み</strong>
-          「お文具／ちいかわ」系の柔らかな線と色合いは好みか？眼鏡や服、体型の微調整はあるか？
-        </div>
-        <div class="cp-box">
-          <strong>字幕の速さと間</strong>
-          先行試写で文字を追いながら見て、早すぎる／遅すぎる箇所、改行の違和感はないか？
-        </div>
-        <div class="cp-box">
-          <strong>商品実写の撮りやすさ</strong>
-          後半のような「白テーブル真上固定・顔と伝票なし」の手元撮りは週1回30分で回せそうか？
-        </div>
-        <div class="cp-box">
-          <strong>17:00以降の音声合体</strong>
-          OKが出次第、同じ動画枠へ男性（少し力の抜けた自然声）× 女性（落ち着いたクール声）を合体して完成版に更新。
-        </div>
+      <div class="sheet-card">
+        <img src="media/goroo_sheet.png" alt="コアラ夫（仮：ゴロ夫）固定キャラ表情3種シート">
+        <div class="sheet-caption"><strong>コアラ夫（仮：ゴロ夫）</strong>｜くすみグレー丸体型・無地白Tシャツ。全カットでこのシートを参照し、同一顔・体型をロックしています。</div>
+      </div>
+      <div class="sheet-card">
+        <img src="media/kiremi_sheet.png" alt="フクロウ嫁（仮：キレ美）固定キャラ表情3種シート">
+        <div class="sheet-caption"><strong>フクロウ嫁（仮：キレ美）</strong>｜濃紺×白の鋭い羽角・丸眼鏡・白エプロン。静かな圧と淡々ツッコミが持ち味。</div>
       </div>
       <div style="margin-top:20px; text-align:center;">
-        <a class="btn btn-navy" href="./">3回精査・事業計画書本体を見る</a>
+        <a class="btn btn-navy" href="./">撮影ゼロ版の事業計画書（v4）へ戻る</a>
       </div>
     </section>
   </main>
