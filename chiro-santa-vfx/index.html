@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>聖夜のイルミネーション・アジャスト 台本確認室｜Mrボディハック</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --surface: #F4EFE6;
+      --card: #FDFBF8;
+      --ink: #1C2521;
+      --muted: #526059;
+      --emerald: #1B3B2B;
+      --emerald-soft: #E6EFEA;
+      --burgundy: #7D2E35;
+      --burgundy-soft: #F6E9EA;
+      --gold: #B88E3E;
+      --gold-soft: #F6EEDC;
+      --line: rgba(28, 37, 33, 0.12);
+      --shadow: 0 10px 28px rgba(27, 59, 43, 0.06);
+      --radius: 14px;
+      --serif: "Shippori Mincho", "Hiragino Mincho ProN", serif;
+      --sans: "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    .wrap { width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+    /* Hero */
+    .hero {
+      padding: 44px 0 34px;
+      border-bottom: 1px solid var(--line);
+      background:
+        radial-gradient(circle at 14% 18%, rgba(184, 142, 62, 0.13), transparent 46%),
+        radial-gradient(circle at 86% 14%, rgba(125, 46, 53, 0.08), transparent 42%),
+        radial-gradient(circle at 52% 100%, rgba(27, 59, 43, 0.06), transparent 50%),
+        var(--bg);
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 5px 12px;
+      border-radius: 999px;
+      line-height: 1.3;
+    }
+    .pill.emerald { background: var(--emerald-soft); color: var(--emerald); }
+    .pill.gold { background: var(--gold-soft); color: #6E5017; border: 1px solid rgba(184, 142, 62, 0.42); }
+    .pill.burgundy { background: var(--burgundy-soft); color: var(--burgundy); }
+
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(24px, 4.3vw, 37px);
+      font-weight: 600;
+      line-height: 1.38;
+      letter-spacing: 0.02em;
+      margin: 0 0 12px;
+      color: var(--emerald);
+    }
+
+    .hero-sub {
+      font-family: var(--serif);
+      font-size: clamp(16px, 2.3vw, 20px);
+      color: var(--burgundy);
+      margin: 0 0 14px;
+      font-weight: 600;
+    }
+
+    .hero-lead {
+      max-width: 68ch;
+      margin: 0;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+
+    .spec-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+    @media (max-width: 720px) {
+      .spec-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .spec-item {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .spec-label { display: block; font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: 0.08em; }
+    .spec-val { display: block; font-family: var(--serif); font-size: 17px; font-weight: 600; color: var(--emerald); margin-top: 2px; }
+
+    /* Sections */
+    section { padding: 36px 0; border-bottom: 1px solid var(--line); }
+    section:last-of-type { border-bottom: none; }
+
+    .sec-kicker {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    h2 {
+      font-family: var(--serif);
+      font-size: clamp(21px, 3.1vw, 27px);
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--emerald);
+      margin: 0 0 8px;
+    }
+    .sec-desc { margin: 0 0 20px; font-size: 14px; color: var(--muted); max-width: 68ch; }
+
+    /* Look & Direction Grid */
+    .look-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 720px) {
+      .look-grid { grid-template-columns: 1fr; }
+    }
+    .info-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+    }
+    .info-card.is-accent { border-top: 4px solid var(--burgundy); }
+    .info-card.is-emerald { border-top: 4px solid var(--emerald); }
+    .info-card h3 {
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--emerald);
+      margin: 0 0 10px;
+    }
+    .info-card p, .info-card li { font-size: 14px; color: var(--ink); }
+    .info-card ul { margin: 0; padding-left: 1.25em; }
+    .info-card li { margin-bottom: 6px; }
+
+    .swatch-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .swatch {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--surface);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+    }
+    .dot { width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0; border: 1px solid rgba(0,0,0,0.12); }
+
+    /* Read-Aloud Dialogue Table */
+    .table-wrap {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow-x: auto;
+      box-shadow: var(--shadow);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 620px;
+    }
+    th, td {
+      padding: 13px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      font-size: 14px;
+    }
+    tr:last-child td { border-bottom: none; }
+    thead th {
+      background: var(--emerald);
+      color: #FAF8F5;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+    tr.is-citizen { background: #FFFBF5; }
+    .t-cut { font-weight: 700; color: var(--emerald); white-space: nowrap; }
+    .t-time { display: block; font-size: 12px; color: var(--muted); font-weight: 500; }
+    .t-speaker { font-size: 12.5px; font-weight: 700; color: var(--burgundy); white-space: nowrap; }
+    .t-line { font-weight: 600; color: var(--ink); font-size: 14.5px; }
+    .t-act { font-size: 12.5px; color: var(--muted); display: block; margin-top: 3px; }
+    .t-mora { text-align: right; white-space: nowrap; font-weight: 600; color: var(--muted); font-size: 13px; }
+    @media (max-width: 680px) {
+      .table-wrap { background: transparent; border: none; box-shadow: none; overflow-x: visible; }
+      table { min-width: 0; display: block; }
+      thead { display: none; }
+      tbody { display: grid; gap: 10px; }
+      tbody tr {
+        display: block;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-left: 4px solid var(--emerald);
+        border-radius: 10px;
+        padding: 12px 14px;
+        box-shadow: var(--shadow);
+      }
+      tbody tr.is-citizen { border-left-color: var(--gold); background: #FFFDF7; }
+      tbody td { display: block; padding: 2px 0; border-bottom: none; }
+      .t-cut { display: inline-block; margin-right: 8px; }
+      .t-time { display: inline; margin-left: 6px; }
+      .t-speaker { display: inline-block; }
+      .t-line { display: block; margin-top: 6px; font-size: 15px; }
+      .t-mora { text-align: left; font-size: 12px; margin-top: 4px; }
+      .spec-val { font-size: 15.5px; }
+    }
+
+    /* Act Filter Tabs */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .filter-btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 600;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+    .filter-btn:hover { border-color: var(--emerald); }
+    .filter-btn[aria-pressed="true"] {
+      background: var(--emerald);
+      color: #FAF8F5;
+      border-color: var(--emerald);
+    }
+
+    /* Cut Breakdown Cards */
+    .cuts-grid { display: grid; gap: 16px; }
+    .cut-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--emerald);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+    }
+    .cut-card.is-peak { border-left-color: var(--burgundy); background: #FFFDF9; }
+    .cut-card.is-gold { border-left-color: var(--gold); background: #FFFCF4; }
+    .cut-card.is-hidden { display: none; }
+
+    .cut-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .cut-title-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .act-chip {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+    }
+    .cut-card.is-peak .act-chip { background: var(--burgundy-soft); color: var(--burgundy); }
+    .cut-card.is-gold .act-chip { background: var(--gold-soft); color: #6E5017; }
+
+    .cut-title {
+      font-family: var(--serif);
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 0;
+    }
+    .cut-time {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--surface);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .cut-rows { display: grid; gap: 10px; margin-top: 12px; }
+    .cut-row {
+      display: grid;
+      grid-template-columns: 78px 1fr;
+      gap: 10px;
+      font-size: 14px;
+      align-items: baseline;
+    }
+    @media (max-width: 560px) {
+      .cut-row { grid-template-columns: 1fr; gap: 2px; }
+    }
+    .cut-tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--emerald);
+      letter-spacing: 0.04em;
+    }
+    .cut-sub {
+      display: inline-block;
+      background: var(--surface);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* Compliance Box */
+    .compliance-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+    }
+    .compliance-box h3 {
+      font-family: var(--serif);
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--emerald);
+      margin: 0 0 12px;
+    }
+    .compliance-box ul { margin: 0; padding-left: 1.25em; font-size: 14px; color: var(--ink); }
+    .compliance-box li { margin-bottom: 6px; }
+
+    footer {
+      padding: 28px 0 48px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="badge-row">
+        <span class="pill emerald">Mrボディハック クリスマス企画 v1.0</span>
+        <span class="pill gold">台本完成（動画枠・声枠 消費0）</span>
+        <span class="pill burgundy">28秒 ／ 6幕シネマ設計</span>
+      </div>
+      <h1>聖夜のイルミネーション・<span style="display:inline-block">アジャスト</span></h1>
+      <p class="hero-sub">〜トナカイのソリで、日本の背中を灯す夜〜</p>
+      <p class="hero-lead">
+        丸メガネ・髭なし・黒スクラブの杉山先生が、深緑×ボルドーの魔法使い風サンタマントを纏って表参道風のけやき並木を駆ける、映画品質のオリジナル聖夜ストーリー台本です。まずは台詞・テンポ・演出イメージをご確認ください。
+      </p>
+
+      <div class="spec-strip">
+        <div class="spec-item"><span class="spec-label">形式・尺</span><span class="spec-val">縦 9:16 ／ 28.0秒</span></div>
+        <div class="spec-item"><span class="spec-label">構成</span><span class="spec-val">全6幕（起承転結）</span></div>
+        <div class="spec-item"><span class="spec-label">声の編成</span><span class="spec-val">2話者・計7行</span></div>
+        <div class="spec-item"><span class="spec-label">今の消費枠</span><span class="spec-val">動画 0 ／ 声 0</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Character & VFX Direction -->
+    <section aria-labelledby="sec-look">
+      <span class="sec-kicker">Character &amp; Visual Direction</span>
+      <h2 id="sec-look">衣装・映画調VFXの設計</h2>
+      <p class="sec-desc">ご本人モデルと表参道らしい気品を活かし、派手すぎず心に残る大人の聖夜映像として設計しています。</p>
+
+      <div class="look-grid">
+        <article class="info-card is-accent">
+          <h3>魔法使い風サンタ・杉山先生</h3>
+          <ul>
+            <li>アップバング黒髪・丸ボストン黒縁メガネ・<strong>完全髭なし</strong>でご本人印象を統一。</li>
+            <li>黒Vネックスクラブ（左胸の銀ペン・左手首の黒時計）の上から、<strong>深緑×ボルドーベルベット・白ファー・金刺繍のマント</strong>を着用。</li>
+            <li>場面5（院内）ではマントを脱いだいつもの黒スクラブへ自然に戻り、カイロプラクターとしての誠実さをしっかり伝達。</li>
+          </ul>
+          <div class="swatch-row">
+            <span class="swatch"><span class="dot" style="background:#1B3B2B"></span>深緑ベルベット</span>
+            <span class="swatch"><span class="dot" style="background:#7D2E35"></span>ボルドー赤</span>
+            <span class="swatch"><span class="dot" style="background:#B88E3E"></span>シャンパン金</span>
+            <span class="swatch"><span class="dot" style="background:#FAF8F5"></span>雪の白ファー</span>
+          </div>
+        </article>
+
+        <article class="info-card is-emerald">
+          <h3>シネマVFX・1曲連続サウンド設計</h3>
+          <ul>
+            <li>超低空ドローン風の疾走カメラと、街灯に溶け込むボリューメトリックな雪ボケ。</li>
+            <li>両掌から生まれる幾何学光輪と、真珠色の絹糸みたいな光のシャワーが街並みを包む演出。</li>
+            <li>音楽は長調の壮大なオーケストラ1曲を最後まで途切れさせず、14.8秒の<strong>0.28秒息継ぎ → 鐘とハープ → 頂点開花</strong>へ同期。</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Full Read-Aloud Dialogue Table -->
+    <section aria-labelledby="sec-script">
+      <span class="sec-kicker">Read-Aloud Dialogue</span>
+      <h2 id="sec-script">全7行・読み上げ台詞一覧</h2>
+      <p class="sec-desc">声に出して自然に響く拍数（1秒あたり5〜7拍目安）で調整済みです。収録時は2話者まとめてわずか2コールで完結します。</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>場面・秒数</th>
+              <th>話者</th>
+              <th>台詞と演技メモ</th>
+              <th style="text-align:right">拍数</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="t-cut">場面 1（起）<span class="t-time">0.3〜4.6秒</span></td>
+              <td class="t-speaker">先生（Algieba）</td>
+              <td><span class="t-line">「イルミネーションは綺麗なのに……年末の背中、みんなガチガチだ。」</span><span class="t-act">静かな共感・寄り添う独り言</span></td>
+              <td class="t-mora">31拍</td>
+            </tr>
+            <tr>
+              <td class="t-cut">場面 2（承①）<span class="t-time">5.2〜8.4秒</span></td>
+              <td class="t-speaker">先生（Algieba）</td>
+              <td><span class="t-line">「今夜だけは、サンタの出番かな。」</span><span class="t-act">優しく頼もしい微笑み</span></td>
+              <td class="t-mora">15拍</td>
+            </tr>
+            <tr>
+              <td class="t-cut">場面 3（承②）<span class="t-time">9.8〜13.4秒</span></td>
+              <td class="t-speaker">先生（Algieba）</td>
+              <td><span class="t-line">「日本中の首と腰へ――そっと、届け！」</span><span class="t-act">力強く温かい呼びかけ</span></td>
+              <td class="t-mora">19拍</td>
+            </tr>
+            <tr class="is-citizen">
+              <td class="t-cut">場面 4（転①）<span class="t-time">15.2〜17.3秒</span></td>
+              <td class="t-speaker">街の人（Puck）</td>
+              <td><span class="t-line">「えっ……肩も腰も、ふっと軽い！」</span><span class="t-act">驚きから一気に晴れやかへ</span></td>
+              <td class="t-mora">14拍</td>
+            </tr>
+            <tr>
+              <td class="t-cut">場面 4（転①）<span class="t-time">17.4〜19.9秒</span></td>
+              <td class="t-speaker">先生（Algieba）</td>
+              <td><span class="t-line">「ほら、背筋が伸びると、景色まで明るい。」</span><span class="t-act">穏やかで誇らしい笑顔</span></td>
+              <td class="t-mora">19拍</td>
+            </tr>
+            <tr>
+              <td class="t-cut">場面 5（転②）<span class="t-time">20.2〜23.3秒</span></td>
+              <td class="t-speaker">先生（Algieba）</td>
+              <td><span class="t-line">「魔法みたいに軽い毎日を、ちゃんとした手技で。」</span><span class="t-act">誠実で地に足の着いた温度</span></td>
+              <td class="t-mora">24拍</td>
+            </tr>
+            <tr>
+              <td class="t-cut">場面 6（結）<span class="t-time">23.8〜26.3秒</span></td>
+              <td class="t-speaker">先生（Algieba）</td>
+              <td><span class="t-line">「メリークリスマス。良い年末を。」</span><span class="t-act">温かな余韻・静かな一礼</span></td>
+              <td class="t-mora">15拍</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6-Cut Shot & VFX Breakdown -->
+    <section aria-labelledby="sec-cuts">
+      <span class="sec-kicker">6-Cut Storyboard Blueprint</span>
+      <h2 id="sec-cuts">6幕シネマ・ショット＆VFX設計</h2>
+      <p class="sec-desc">上のボタンで幕ごとに絞り込んで確認できます。すべての字幕は顔・手・光る背骨に1pxも重ねない位置へ置きます。</p>
+
+      <div class="filter-bar" role="group" aria-label="幕で絞り込み">
+        <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">すべて（6幕）</button>
+        <button type="button" class="filter-btn" data-filter="ki" aria-pressed="false">起（1）</button>
+        <button type="button" class="filter-btn" data-filter="sho" aria-pressed="false">承（2）</button>
+        <button type="button" class="filter-btn" data-filter="ten" aria-pressed="false">転（2）</button>
+        <button type="button" class="filter-btn" data-filter="ketsu" aria-pressed="false">結（1）</button>
+      </div>
+
+      <div class="cuts-grid" id="cuts-list">
+        <article class="cut-card" data-act="ki">
+          <div class="cut-head">
+            <div class="cut-title-wrap"><span class="act-chip">場面 1・起</span><h3 class="cut-title">雪の表参道、輝く街と重たい背中</h3></div>
+            <span class="cut-time">0.0〜4.8秒</span>
+          </div>
+          <div class="cut-rows">
+            <div class="cut-row"><span class="cut-tag">映像VFX</span><div>雪舞う表参道風のけやき並木イルミネーション。街は黄金色に輝くのに、PCバッグや買い物袋を抱える人々の肩と腰にだけ赤茶の緊張影が重く絡む。視線が人波から光の並木の上空へ一気に駆け上がる。</div></div>
+            <div class="cut-row"><span class="cut-tag">声</span><div>先生（Algieba）：「イルミネーションは綺麗なのに……年末の背中、みんなガチガチだ。」</div></div>
+            <div class="cut-row"><span class="cut-tag">字幕</span><div><span class="cut-sub">街は輝いてるのに、／ 年末の背中、ガチガチだ。</span></div></div>
+            <div class="cut-row"><span class="cut-tag">音</span><div>澄んだ聖夜の鐘 → 静かなピアノ導入 → やわらかな冬の街の空気</div></div>
+          </div>
+        </article>
+
+        <article class="cut-card" data-act="sho">
+          <div class="cut-head">
+            <div class="cut-title-wrap"><span class="act-chip">場面 2・承①</span><h3 class="cut-title">トナカイのソリ、魔法使いサンタ降臨</h3></div>
+            <span class="cut-time">4.8〜9.2秒</span>
+          </div>
+          <div class="cut-rows">
+            <div class="cut-row"><span class="cut-tag">映像VFX</span><div>黄金の光跡を引くトナカイと真鍮装飾の空飛ぶソリが夜空から滑空。深緑×ボルドーのサンタマントを翻す、丸メガネ・髭なし・黒スクラブの杉山先生が両掌を構えると、手首の周りにシャンパンゴールドの幾何学光輪が回転して光を凝縮。</div></div>
+            <div class="cut-row"><span class="cut-tag">声</span><div>先生（Algieba）：「今夜だけは、サンタの出番かな。」</div></div>
+            <div class="cut-row"><span class="cut-tag">字幕</span><div><span class="cut-sub">今夜だけは、サンタの出番かな。</span></div></div>
+            <div class="cut-row"><span class="cut-tag">音</span><div>トナカイの鈴の繊細な響き → 風を切る低空滑空音 → 高鳴る弦楽</div></div>
+          </div>
+        </article>
+
+        <article class="cut-card is-peak" data-act="sho">
+          <div class="cut-head">
+            <div class="cut-title-wrap"><span class="act-chip">場面 3・承②（VFX山場）</span><h3 class="cut-title">光のシャワーを並木道全体へ</h3></div>
+            <span class="cut-time">9.2〜14.8秒</span>
+          </div>
+          <div class="cut-rows">
+            <div class="cut-row"><span class="cut-tag">映像VFX</span><div>イルミネーション並木すれすれをソリが疾走。両掌から放たれた黄金と真珠色のエネルギー波がリボンと光の雪片になって通り全体へ降り注ぐ。超低空ドローン風のカメラが光波と一緒に人々の背中へダイブ。</div></div>
+            <div class="cut-row"><span class="cut-tag">声</span><div>先生（Algieba）：「日本中の首と腰へ――そっと、届け！」</div></div>
+            <div class="cut-row"><span class="cut-tag">字幕</span><div><span class="cut-sub">日本中の首と腰へ――そっと、届け！</span></div></div>
+            <div class="cut-row"><span class="cut-tag">音</span><div>壮大な光のうねり → 駆け上がるブラスとティンパニ</div></div>
+          </div>
+        </article>
+
+        <article class="cut-card is-gold" data-act="ten">
+          <div class="cut-head">
+            <div class="cut-title-wrap"><span class="act-chip">場面 4・転①</span><h3 class="cut-title">緊張が雪結晶に砕け、人も街もキラキラ開花</h3></div>
+            <span class="cut-time">14.8〜20.0秒</span>
+          </div>
+          <div class="cut-rows">
+            <div class="cut-row"><span class="cut-tag">映像VFX</span><div>光が肩・首・腰へ触れた瞬間、0.28秒の音楽の息継ぎ。服越しにうっすら透ける背骨の赤茶の引っかかりが黄金の雪結晶へほどけ、人々の背筋がすっと伸びて笑顔が灯る。人々の周囲からも淡い光が広がり、街全体がイルミネーションと一体に輝く。</div></div>
+            <div class="cut-row"><span class="cut-tag">声</span><div>街の人（Puck）：「えっ……肩も腰も、ふっと軽い！」→ 先生（Algieba）：「ほら、背筋が伸びると、景色まで明るい。」</div></div>
+            <div class="cut-row"><span class="cut-tag">字幕</span><div><span class="cut-sub">「えっ…肩も腰も、ふっと軽い！」 ／ 背筋が伸びると、景色まで明るい。</span></div></div>
+            <div class="cut-row"><span class="cut-tag">音</span><div>0.28秒の息継ぎ → 澄んだ鐘とハープ一音 → オーケストラ頂点開花</div></div>
+          </div>
+        </article>
+
+        <article class="cut-card" data-act="ten">
+          <div class="cut-head">
+            <div class="cut-title-wrap"><span class="act-chip">場面 5・転②（種明かし）</span><h3 class="cut-title">冬の陽ざし差す院内・確かな手技</h3></div>
+            <span class="cut-time">20.0〜23.4秒</span>
+          </div>
+          <div class="cut-rows">
+            <div class="cut-row"><span class="cut-tag">映像VFX</span><div>暖色のディゾルブで静かな院内へ転換。マントを脱いだ黒スクラブ姿の杉山先生が、ベッド上の相手の背中に両手をそっと添えて丁寧に整える実直なシーン。顔と手に字幕を1pxも重ねない上部配置。</div></div>
+            <div class="cut-row"><span class="cut-tag">声</span><div>先生（Algieba）：「魔法みたいに軽い毎日を、ちゃんとした手技で。」</div></div>
+            <div class="cut-row"><span class="cut-tag">字幕</span><div><span class="cut-sub">魔法みたいに軽い毎日を、確かな手技で。</span></div></div>
+            <div class="cut-row"><span class="cut-tag">音</span><div>街の空気を室内風に滑らか減衰 → 温かな室内弦楽とチェロ</div></div>
+          </div>
+        </article>
+
+        <article class="cut-card is-gold" data-act="ketsu">
+          <div class="cut-head">
+            <div class="cut-title-wrap"><span class="act-chip">場面 6・結</span><h3 class="cut-title">星降る夜空への一礼と聖夜の余韻</h3></div>
+            <span class="cut-time">23.4〜28.0秒</span>
+          </div>
+          <div class="cut-rows">
+            <div class="cut-row"><span class="cut-tag">映像VFX</span><div>再び表参道の夜空。笑顔で背筋を伸ばして歩く人々で満ちた黄金の並木道を見下ろし、ソリ上のサンタ杉山が胸に手を当てて穏やかに一礼。そのまま黄金の光跡を残し星降る夜空へ飛び去る。ラスト1.8秒に静かなブランド余韻。</div></div>
+            <div class="cut-row"><span class="cut-tag">声</span><div>先生（Algieba）：「メリークリスマス。良い年末を。」</div></div>
+            <div class="cut-row"><span class="cut-tag">字幕</span><div><span class="cut-sub">メリークリスマス。 ／ Mrボディハック</span></div></div>
+            <div class="cut-row"><span class="cut-tag">音</span><div>優しい鐘の終止和音 → 2.1秒の滑らかなフェードアウト</div></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Compliance & Safety -->
+    <section aria-labelledby="sec-safety">
+      <div class="compliance-box">
+        <h3 id="sec-safety">安心・法規・オリジナル表現チェック</h3>
+        <ul>
+          <li>既存映画・作品名や既製のヒーロー衣装・紋章は一切使わない、100%オリジナルの聖夜デザインです。</li>
+          <li>難しい専門用語を使わず、「首と腰」「緊張」「脱力」「ふっと軽い」など誰にでも伝わるやさしい言葉に統一しています。</li>
+          <li>医学的な断定表現は入れず、カイロプラクティックの丁寧な手技を温かな物語イメージとして描きます。</li>
+          <li>ご本人モデル（丸ボストン黒縁メガネ・黒スクラブ・完全髭なし）と「Mrボディハック」の正式表記を全幕で統一しています。</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      Mrボディハック（WHO基準カイロプラクター）｜クリスマスVFX台本確認室（検索非表示）
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var buttons = document.querySelectorAll('.filter-btn');
+      var cards = document.querySelectorAll('#cuts-list .cut-card');
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.dataset.filter;
+          buttons.forEach(function (b) {
+            b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+          });
+          cards.forEach(function (c) {
+            var show = key === 'all' || c.dataset.act === key;
+            c.classList.toggle('is-hidden', !show);
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
