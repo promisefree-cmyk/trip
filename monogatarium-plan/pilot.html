@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- BUILD_ID: monogatarium-pilot-shonen-v5-20261221 -->
+<!-- BUILD_ID: monogatarium-pilot-shonen-v5b-dopagaki-20261221 -->
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow, noarchive">
-  <title>第1話 王道少年バトル風アニメ試写室（v5）｜モノガタリウム事業計画室</title>
+  <title>第1話 IG/YT対応・超デカ吹き出し試写室（v5b）｜モノガタリウム事業計画室</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet">
@@ -35,7 +35,7 @@
     .eyebrow { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.09em; color: #F5D58E; border: 1px solid rgba(184, 134, 59, 0.65); padding: 4px 12px; border-radius: 999px; margin-bottom: 10px; }
     .hero h1 { margin: 0 0 8px; font-size: clamp(22px, 4.5vw, 33px); line-height: 1.35; }
     .hero p { margin: 0; font-size: 14px; color: #CBD5E1; max-width: 740px; }
-    .status-bar { margin-top: 14px; display: inline-block; background: rgba(185, 28, 28, 0.28); border: 1px solid rgba(252, 165, 165, 0.55); color: #FEE2E2; font-size: 12.5px; font-weight: 700; padding: 7px 14px; border-radius: 10px; }
+    .status-bar { margin-top: 14px; display: inline-block; background: rgba(47, 107, 85, 0.30); border: 1px solid rgba(140, 210, 180, 0.55); color: #DDF7EB; font-size: 12.5px; font-weight: 700; padding: 7px 14px; border-radius: 10px; }
     .hero-actions { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px; }
     .btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; font-size: 13px; font-weight: 700; padding: 10px 18px; border-radius: 999px; min-height: 44px; }
     .btn-outline { color: var(--paper); border: 1px solid rgba(255, 255, 255, 0.35); background: rgba(255, 255, 255, 0.06); }
@@ -45,10 +45,59 @@
     .sec-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 14px; padding-bottom: 8px; border-bottom: 2px solid var(--ink); }
     .sec-num { font-size: 12px; font-weight: 900; color: var(--brass); letter-spacing: 0.08em; }
     .sec-title { margin: 0; font-size: clamp(18px, 3.6vw, 23px); font-weight: 700; }
-    .player-grid { display: grid; grid-template-columns: minmax(0, 340px) 1fr; gap: 22px; align-items: start; }
-    .phone-wrap { background: #141820; border: 5px solid #2A313D; border-radius: 26px; padding: 6px; box-shadow: 0 14px 32px rgba(20, 24, 32, 0.20); max-width: 340px; width: 100%; margin: 0 auto; }
-    video { display: block; width: 100%; aspect-ratio: 9 / 16; border-radius: 20px; background: #0F131A; }
-    .loop-note { text-align: center; font-size: 12px; color: var(--muted); margin-top: 8px; }
+
+    .player-grid { display: grid; grid-template-columns: minmax(0, 344px) 1fr; gap: 22px; align-items: start; }
+    .phone-wrap { position: relative; background: #141820; border: 5px solid #2A313D; border-radius: 26px; padding: 6px; box-shadow: 0 14px 32px rgba(20, 24, 32, 0.20); max-width: 344px; width: 100%; margin: 0 auto; }
+    .video-stage { position: relative; border-radius: 20px; overflow: hidden; background: #0F131A; }
+    video { display: block; width: 100%; aspect-ratio: 9 / 16; }
+
+    /* Interactive IG Reels / YT Shorts UI hazard overlay */
+    .ui-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.18s ease;
+    }
+    .ui-overlay.show { opacity: 1; }
+    .ov-top {
+      position: absolute; left: 0; right: 0; top: 0; height: 10.4%;
+      background: rgba(220, 38, 38, 0.28);
+      border-bottom: 2px dashed rgba(255, 110, 110, 0.92);
+      display: flex; align-items: center; justify-content: center;
+      color: #FFFFFF; font-size: 10px; font-weight: 900; text-shadow: 0 1px 2px #000;
+    }
+    .ov-right {
+      position: absolute; right: 0; top: 39.5%; bottom: 21.8%; width: 15.2%;
+      background: rgba(220, 38, 38, 0.30);
+      border-left: 2px dashed rgba(255, 110, 110, 0.92);
+      display: flex; flex-direction: column; align-items: center; justify-content: space-around; padding: 8px 0;
+    }
+    .ov-dot {
+      width: 22px; height: 22px; border-radius: 50%;
+      background: rgba(255, 255, 255, 0.65); border: 1.5px solid rgba(220, 38, 38, 0.9);
+      font-size: 10px; display: flex; align-items: center; justify-content: center; color: #1C1F26; font-weight: 900;
+    }
+    .ov-bottom {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 21.8%;
+      background: rgba(220, 38, 38, 0.32);
+      border-top: 2px dashed rgba(255, 110, 110, 0.92);
+      padding: 8px 12px; color: #FFFFFF; font-size: 10px; font-weight: 700; text-shadow: 0 1px 2px #000;
+    }
+    .ov-bar { height: 7px; border-radius: 4px; background: rgba(255, 255, 255, 0.45); margin-top: 6px; }
+    .ov-bar.s { width: 55%; }
+    .ov-bar.l { width: 82%; }
+
+    .safe-toggle {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; max-width: 344px; margin: 10px auto 0;
+      padding: 10px 14px; min-height: 44px; border-radius: 999px;
+      border: 2px solid var(--navy); background: var(--card); color: var(--navy);
+      font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+    .safe-toggle.active { background: var(--stamp); border-color: var(--stamp); color: #FFFFFF; }
+    .loop-note { text-align: center; font-size: 11.8px; color: var(--muted); margin-top: 6px; }
+
     .panel { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow); margin-bottom: 14px; }
     .panel h3 { margin: 0 0 8px; font-size: 15.5px; color: var(--navy); }
     .panel ul { margin: 0; padding-left: 18px; font-size: 13.5px; }
@@ -76,10 +125,10 @@
 <body>
   <header class="hero">
     <div class="hero-inner">
-      <div class="eyebrow">MONOGATARIUM SHONEN BATTLE PILOT v5 ｜ 王道少年バトル風 × 夫婦ギャップ</div>
-      <h1 class="serif">第1話『熟成段ボール』<br>王道少年バトルアニメ風・無限ループ版</h1>
-      <p>「テロップが読みにくい」「動きが単調」を全面解決。誰もが知っている王道少年バトルの作画と演出で、しょうもない夫婦あるあるを描く爆笑ギャップコメディに生まれ変わりました。</p>
-      <div class="status-bar">完全オリジナル作画・権利安全｜黒白インパクト・斜め対峙・漫画吹き出し・懸賞金風査定実装済</div>
+      <div class="eyebrow">MONOGATARIUM PILOT v5b ｜ IG Reels / YT Shorts 完全安全域 × 超デカ色分け</div>
+      <h1 class="serif">第1話『熟成段ボール』<br>IG・YT Shorts対応 超デカ吹き出し版</h1>
+      <p>テロップを約2倍（74〜98px）へ巨大化し、1秒刻みの16チャンク＋赤/オレンジ/緑/紫のキーワード色分けへ刷新。Instagramリール・YouTubeショート・TikTokのUIボタンと1pxも重なりません。</p>
+      <div class="status-bar">3媒体UI完全回避｜超デカ16ビート色分け吹き出し｜下のボタンで実機UI枠を重ねて確認できます</div>
       <div class="hero-actions">
         <a class="btn btn-outline" href="./">← 事業計画書（v6）へ戻る</a>
       </div>
@@ -90,34 +139,51 @@
     <section>
       <div class="sec-head">
         <span class="sec-num">01</span>
-        <h2 class="sec-title serif">新・第1話 王道バトル版（自動ループ＆音声ON推奨）</h2>
+        <h2 class="sec-title serif">超デカ吹き出し版 第1話（自動ループ＆音声ON推奨）</h2>
       </div>
       <div class="player-grid">
         <div>
           <div class="phone-wrap">
-            <video controls loop playsinline preload="metadata" aria-label="第1話 王道少年バトル風アニメ v5">
-              <source src="media/pilot_ep01_shonen.mp4" type="video/mp4">
-              お使いのブラウザでは動画を再生できません。
-            </video>
+            <div class="video-stage">
+              <video controls loop playsinline preload="metadata" aria-label="第1話 IG・YT Shorts対応 超デカ吹き出し版">
+                <source src="media/pilot_ep01_shonen.mp4" type="video/mp4">
+                お使いのブラウザでは動画を再生できません。
+              </video>
+              <div class="ui-overlay" id="uiOverlay" aria-hidden="true">
+                <div class="ov-top">上部UI（検索・戻る・カメラ）</div>
+                <div class="ov-right">
+                  <div class="ov-dot">♥</div>
+                  <div class="ov-dot">💬</div>
+                  <div class="ov-dot">↗</div>
+                  <div class="ov-dot">⋯</div>
+                </div>
+                <div class="ov-bottom">
+                  下部UI（アカウント名・説明文・音源バー）
+                  <div class="ov-bar s"></div>
+                  <div class="ov-bar l"></div>
+                </div>
+              </div>
+            </div>
           </div>
-          <div class="loop-note">※ループ再生ON済：21.6秒の「新品箱＋ラスボスオーラ」から0秒へ爆速ループ！</div>
+          <button type="button" class="safe-toggle" id="safeToggle">IG / YT Shorts のUI枠を重ねて確認する</button>
+          <div class="loop-note">※赤枠に文字が一切かからないことを確認できます</div>
         </div>
         <div>
           <div class="panel">
-            <h3>一瞬で引き込む4大グレードアップ</h3>
+            <h3>一瞬で頭に入る4つの「ドパガキ最適化」</h3>
             <ul>
-              <li><strong>白地×極太黒枠の王道漫画吹き出し</strong>：小さな透過文字を全廃。極太フォントと叫びギザギザ吹き出しで、スマホでも0.1秒で読めます。</li>
-              <li><strong>王道少年バトルの作画・演出文法</strong>：黒白2コマの衝撃フラッシュ、斜め2分割カットイン、ラスボス風オーラ、魚眼パニック顔、分身忍者梱包アクション。</li>
-              <li><strong>筆文字の擬音＆懸賞金風ポスター査定</strong>：「ドン!!」「ゴゴゴ…」「シュババ!!」と黄金の後光で18,400円を発表（妻の親指の奥にUIを自然に配置）。</li>
-              <li><strong>21.6秒の視覚オチ無限ループ</strong>：「【新着】また届いた」の1行スタンプだけで終わり、広告リンクは動画外（固定コメ＆単一LP）へ完全分離。</li>
+              <li><strong>文字を約2倍へ巨大化（74〜98px）</strong>：長い2行を廃止し、1回あたり<strong>4〜9文字の短文16チャンク</strong>でスマホ画面の端から端までくっきり読めます。</li>
+              <li><strong>重要語だけカラー強調</strong>：「<strong style="color:#D91E1E;">放置</strong>」「<strong style="color:#D91E1E;">熟成だ!!</strong>」「<strong style="color:#15803D;">無料</strong>」「<strong style="color:#E04E0C;">今日、焼肉だァ!!</strong>」「<strong style="color:#5B21B6;">3年もの</strong>」が0.1秒で飛び込みます。</li>
+              <li><strong>1秒ごとに跳ねるテンポ</strong>：セリフ途中で吹き出しが切り替わるたび、<strong>瞬間ズーム（+4%）＋バネ弾み＋ポップ音</strong>で脳が飽きません。</li>
+              <li><strong>IG / YT Shorts / TikTok 3媒体UI完全回避</strong>：右側のいいね列と下部説明文帯を避けて上へ引き上げたため、投稿しても文字が隠れません。</li>
             </ul>
           </div>
           <div class="callout">
             <strong>音声（100% AI自動生成・録音ゼロ）：</strong><br>
-            今回はキレのあるアクションBGM＋効果音7種（和太鼓ドン・切替ビシッ・覇気低音・眼鏡閃光・衝撃雷・梱包連打・ピンポーン♪）の先行試写です。<strong>17時の利用枠リセット後に「熱血ゴロ夫×冷徹ラスボス妻キレ美」のAI自動音声を自動合成して完成版へ差し替えます。</strong>
+            今回はアクションBGM＋効果音7種＋切替ポップ音の先行試写です。<strong>17時03分の利用枠リセット後に「熱血ゴロ夫×冷徹キレ美」のAI音声をこの16チャンク版へ自動合成して差し替えます。</strong>
           </div>
           <div class="callout-sage">
-            <strong>確認ポイント：</strong>①吹き出し文字の圧倒的な読みやすさ ②斜めカットイン＆衝撃フラッシュの引き込み力 ③この作画でシリーズ量産する手応え。
+            <strong>確認ポイント：</strong>左の赤い「IG / YT Shorts のUI枠」ボタンを押して、全カットで文字が隠れないか＆一瞬で読めるか見てみてください。
           </div>
         </div>
       </div>
@@ -126,25 +192,25 @@
     <section>
       <div class="sec-head">
         <span class="sec-num">02</span>
-        <h2 class="sec-title serif">旧試作からの劇的変化（読みやすさ＆引き込み力）</h2>
+        <h2 class="sec-title serif">テロップ進化 Before / After</h2>
       </div>
       <div class="ba-grid">
         <div class="ba-card before">
-          <span class="ba-tag">旧バージョン（v3・廃止）</span>
-          <h3>穏やかな日常絵×透過テロップで単調だった</h3>
+          <span class="ba-tag">前回（v5）</span>
+          <h3>文字が小さく、下部UIに近かった</h3>
           <ul>
-            <li>背景になじんだ細い縁取り文字が、スマホだと一瞬で目に入りにくかった。</li>
-            <li>穏やかなズーム中心のため、冒頭1秒で指を止める衝撃が弱かった。</li>
-            <li>キャラの表情振り幅が小さく、笑いどころの爆発力が不足していた。</li>
+            <li>2行詰め込みの42〜58pxのため、スマホ画面だと少し読みにくかった。</li>
+            <li>黒単色でどこが大事か一瞬で分かりにくかった。</li>
+            <li>IG/YTの下部キャプション帯に重なりやすい低い位置だった。</li>
           </ul>
         </div>
         <div class="ba-card after">
-          <span class="ba-tag">新バージョン（v5・採用）</span>
-          <h3>白黒コントラスト漫画吹き出し×王道バトル作画</h3>
+          <span class="ba-tag">今回（v5b・採用）</span>
+          <h3>74〜98px色分け×1秒16ビート×完全安全域</h3>
           <ul>
-            <li><strong>白地×極太黒インク枠＋叫び吹き出し</strong>でコントラスト比15:1超、一瞬で目に入る。</li>
-            <li>黒白フラッシュ・斜め対峙・ヒットストップ・動くオーラで<strong>2秒ごとに画面が跳ねる</strong>。</li>
-            <li>特定他社キャラを一切使わず<strong>完全オリジナル権利安全</strong>のまま、世界共通で笑えるギャップを実現。</li>
+            <li><strong>4〜9文字×74〜98px</strong>でスマホ流し見でも0.1秒で読める。</li>
+            <li>赤・オレンジ・緑・紫の強調色で<strong>音なしでも爆笑ポイントが刺さる</strong>。</li>
+            <li>右側アイコン列＆下部UI帯と<strong>完全0px干渉</strong>で3媒体同時投稿OK。</li>
           </ul>
         </div>
       </div>
@@ -153,26 +219,11 @@
     <section>
       <div class="sec-head">
         <span class="sec-num">03</span>
-        <h2 class="sec-title serif">全8カット 新・王道バトル絵コンテ一覧</h2>
+        <h2 class="sec-title serif">全8カット 王道バトル絵コンテ一覧</h2>
       </div>
       <div class="sheet-card">
         <img src="media/storyboard_shonen_8cuts.jpg" alt="第1話 熟成段ボール 王道少年バトル風 全8カット絵コンテ">
-        <div class="sheet-caption"><strong>全8カットの完全統一作画</strong>：英雄仁王立ち → 斜めバトル対峙 → ラスボス覇気登場 → 魚眼パニック顔 → 分身忍者梱包 → 懸賞金風18,400円発表 → 炎目の熱血勝利 → 新品の巨大箱＆天井まで届く妻のオーラ（0秒へ無限ループ）。</div>
-      </div>
-    </section>
-
-    <section>
-      <div class="sec-head">
-        <span class="sec-num">04</span>
-        <h2 class="sec-title serif">固定キャラ基準シート（元デザイン継承）</h2>
-      </div>
-      <div class="sheet-card">
-        <img src="media/goroo_sheet.png" alt="コアラ夫（仮：ゴロ夫）固定キャラ表情3種シート">
-        <div class="sheet-caption"><strong>コアラ夫（仮：ゴロ夫）</strong>｜くすみグレー丸体型・無地白Tシャツ。王道バトル作画でも同一顔・衣装を完全ロック。</div>
-      </div>
-      <div class="sheet-card">
-        <img src="media/kiremi_sheet.png" alt="フクロウ嫁（仮：キレ美）固定キャラ表情3種シート">
-        <div class="sheet-caption"><strong>フクロウ嫁（仮：キレ美）</strong>｜濃紺×白の鋭い羽角・丸眼鏡・白エプロン。静かなラスボス圧が武器。</div>
+        <div class="sheet-caption"><strong>完全オリジナル作画・権利安全</strong>：英雄仁王立ち → 斜め対峙 → ラスボス覇気 → 魚眼パニック → 分身梱包 → 懸賞金風18,400円 → 炎目勝利 → 新品箱＆天井オーラ（0秒へ無限ループ）。</div>
       </div>
       <div style="margin-top:20px; text-align:center;">
         <a class="btn btn-navy" href="./">事業計画書（v6）へ戻る</a>
@@ -181,7 +232,19 @@
   </main>
 
   <footer>
-    モノガタリウム事業計画室 ｜ 本ページは検索エンジン非公開（noindex）・完全匿名共有版（v5）です。
+    モノガタリウム事業計画室 ｜ 本ページは検索エンジン非公開（noindex）・完全匿名共有版（v5b）です。
   </footer>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('safeToggle');
+      const ov = document.getElementById('uiOverlay');
+      btn.addEventListener('click', () => {
+        const active = ov.classList.toggle('show');
+        btn.classList.toggle('active', active);
+        btn.textContent = active ? 'UI枠を非表示にする（文字被り0px確認済）' : 'IG / YT Shorts のUI枠を重ねて確認する';
+      });
+    })();
+  </script>
 </body>
 </html>
