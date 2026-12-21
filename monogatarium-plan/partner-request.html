@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<!-- BUILD_ID: monogatarium-partner-request-v1-20261221 -->
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>アフィリエイト依頼キット（送付文・固定コメント）｜モノガタリウム事業計画室</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #FAF7F2;
+      --paper-warm: #F1EBE0;
+      --card: #FFFFFF;
+      --ink: #1C1F26;
+      --navy: #1E293B;
+      --muted: #525B6B;
+      --border: #E2D9C8;
+      --brass: #B8863B;
+      --brass-soft: #F6EFE2;
+      --sage: #2F6B55;
+      --sage-soft: #EDF5F1;
+      --stamp: #B91C1C;
+      --stamp-soft: #FDF2F2;
+      --radius: 14px;
+      --shadow: 0 10px 26px rgba(28, 31, 38, 0.06);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--paper); color: var(--ink); font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.72; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    .serif { font-family: 'Shippori Mincho', Georgia, serif; }
+
+    .hero { background: var(--ink); color: var(--paper); padding: 26px 16px 22px; border-bottom: 4px solid var(--brass); }
+    .hero-inner { max-width: 820px; margin: 0 auto; }
+    .eyebrow { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.09em; color: #F5D58E; border: 1px solid rgba(184, 134, 59, 0.65); padding: 4px 12px; border-radius: 999px; margin-bottom: 10px; }
+    .hero h1 { margin: 0 0 8px; font-size: clamp(21px, 4.5vw, 29px); line-height: 1.38; }
+    .hero p { margin: 0; font-size: 13.5px; color: #CBD5E1; }
+    .hero-actions { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; font-size: 13px; font-weight: 700; padding: 10px 16px; border-radius: 999px; min-height: 44px; border: none; cursor: pointer; font-family: inherit; }
+    .btn-outline { color: var(--paper); border: 1px solid rgba(255, 255, 255, 0.35); background: rgba(255, 255, 255, 0.07); }
+    .btn-sage { color: #FFFFFF; background: var(--sage); }
+
+    main { max-width: 820px; margin: 0 auto; padding: 22px 16px 56px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 18px; box-shadow: var(--shadow); margin-bottom: 18px; }
+    .card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 2px solid var(--paper-warm); }
+    .tag { display: inline-block; font-size: 11px; font-weight: 900; padding: 3px 10px; border-radius: 999px; background: var(--brass-soft); color: #8A6224; border: 1px solid #DFC59B; margin-bottom: 4px; }
+    .card h2 { margin: 0; font-size: clamp(17px, 3.8vw, 20px); line-height: 1.38; color: var(--navy); }
+    .copy-box {
+      margin: 0 0 12px;
+      padding: 14px;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13.5px;
+      line-height: 1.72;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--ink);
+    }
+    .copy-btn {
+      width: 100%;
+      min-height: 48px;
+      border-radius: 999px;
+      border: 2px solid var(--sage);
+      background: var(--sage);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+    .copy-btn.copied { background: var(--ink); border-color: var(--ink); }
+
+    .check-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    .check-list li {
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--paper);
+      border-left: 4px solid var(--sage);
+      font-size: 13.5px;
+    }
+    .check-list li.warn { background: var(--stamp-soft); border-left-color: var(--stamp); }
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--ink);
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+      z-index: 20;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    footer { border-top: 1px solid var(--border); padding: 18px 16px 40px; text-align: center; font-size: 12px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">MONOGATARIUM｜依頼・運用コピペキット</div>
+      <h1 class="serif">第1話 アフィリエイト設定<br>依頼文 ＆ 投稿チェックキット</h1>
+      <p>ボタン1タップでそのままコピーして送れます。審査待ちをせずに第1話を先に投稿し、発行後にリンクを差し込めます。</p>
+      <div class="hero-actions">
+        <a class="btn btn-outline" href="./pilot.html">← 第1話試写室へ戻る</a>
+        <a class="btn btn-sage" href="https://promisefree-cmyk.github.io/trip/monogatarium-guide/" target="_blank" rel="noopener noreferrer">紹介1枚ページを開く ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <span class="tag">CARD 1 ｜ Telegram / LINE用</span>
+          <h2>先方へそのまま送れる依頼メッセージ</h2>
+        </div>
+      </div>
+      <div class="copy-box" id="msgPartner">お疲れさまです！第1話（冒頭フック刷新・AI音声入り）が完成しました。
+
+▼第1話 試写室（32.2秒）
+https://promisefree-cmyk.github.io/trip/monogatarium-plan/pilot.html
+
+▼審査・プロフ誘導用の紹介1枚ページ（仮）
+https://promisefree-cmyk.github.io/trip/monogatarium-guide/
+
+アフィリエイト登録（A8.net・もしもアフィリエイト等の宅配買取案件）とリンク発行をお願いしたいです！
+登録時のサイトURLには上の「紹介1枚ページ」を使ってもらえればOKです（審査後にリンクを1本送ってもらえれば、すぐボタンへ反映します）。
+※もしASP側からnoindex解除や独自ドメインの指定が出たら、1分で切り替え可能です。
+
+登録前に以下2点だけ決めておきたいです。
+① 報酬の振込口座の名義
+② 毎月の管理画面共有＆折半ルール
+
+※審査結果を待たず第1話は先に投稿OKです（発行後にプロフと固定コメントへ差し込みます）。よろしくお願いします！</div>
+      <button type="button" class="copy-btn" data-copy-target="msgPartner">依頼メッセージをコピーする</button>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <span class="tag">CARD 2 ｜ IG / YT Shorts / TikTok共通</span>
+          <h2>投稿時の固定コメント文（#PR）</h2>
+        </div>
+      </div>
+      <div class="copy-box" id="msgComment">箱に詰めて渡すだけの無料査定まとめは、プロフの図鑑に置いてます（#PR）</div>
+      <button type="button" class="copy-btn" data-copy-target="msgComment">固定コメントをコピーする</button>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <span class="tag">CARD 3 ｜ 差し替え手順 ＆ 禁止事項</span>
+          <h2>運用ルール4項目チェック</h2>
+        </div>
+      </div>
+      <ul class="check-list">
+        <li><strong>① リンク差し替えは1本送るだけ：</strong>発行されたアフィリエイトURLを受け取り次第、紹介1枚ページのボタン設定（1行）へ即時反映し、流入元計測も自動で付けます。</li>
+        <li><strong>② すべてに #PR を明記：</strong>動画・固定コメント・紹介1枚ページすべてでPR表記を維持します（景表法・ステマ規制対応）。</li>
+        <li class="warn"><strong>③ LINE内へのASP直リンクは禁止：</strong>規約違反やアカウント停止を防ぐため、必ず「紹介1枚ページ」を経由させます。</li>
+        <li class="warn"><strong>④ 返送料・査定条件の誇張禁止：</strong>「絶対無料」「必ず高く売れる」などの断定表現を使わず、公式条件の確認案内を添えます。</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    モノガタリウム事業計画室 ｜ 本ページは検索エンジン非公開（noindex）・完全匿名共有版です。
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">コピーしました！</div>
+
+  <script>
+    (function () {
+      const toast = document.getElementById("toast");
+      let timer = null;
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add("show");
+        if (timer) clearTimeout(timer);
+        timer = setTimeout(() => toast.classList.remove("show"), 1800);
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      document.querySelectorAll("[data-copy-target]").forEach((btn) => {
+        const origLabel = btn.textContent;
+        btn.addEventListener("click", async () => {
+          const el = document.getElementById(btn.getAttribute("data-copy-target"));
+          const text = el ? el.textContent.trim() : "";
+          let ok = false;
+          if (navigator.clipboard && window.isSecureContext) {
+            try {
+              await navigator.clipboard.writeText(text);
+              ok = true;
+            } catch (e) {
+              ok = fallbackCopy(text);
+            }
+          } else {
+            ok = fallbackCopy(text);
+          }
+          if (ok) {
+            btn.classList.add("copied");
+            btn.textContent = "コピーしました！";
+            showToast("コピーしました！");
+            setTimeout(() => {
+              btn.classList.remove("copied");
+              btn.textContent = origLabel;
+            }, 1800);
+          } else {
+            showToast("長押しまたは選択してコピーしてください");
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
