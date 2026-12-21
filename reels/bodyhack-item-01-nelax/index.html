@@ -39,8 +39,6 @@
   }
   h1 { font-size:clamp(22px,4.2vw,30px); margin:10px 0 6px; line-height:1.3; }
   .sub { color:var(--muted); font-size:14px; margin:0 0 22px; }
-  .grid-main { display:grid; grid-template-columns:1fr; gap:18px; }
-  @media (min-width:780px) { .grid-main { grid-template-columns:380px 1fr; align-items:start; } }
   .card {
     background:var(--card);
     border:1px solid var(--line);
@@ -50,8 +48,16 @@
     margin-bottom:18px;
   }
   .card h2 { font-size:16px; margin:0 0 12px; color:var(--gold); }
+  .cmp-grid { display:grid; grid-template-columns:1fr; gap:16px; }
+  @media (min-width:680px) { .cmp-grid { grid-template-columns:1fr 1fr; } }
+  .cmp-item { background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.1); border-radius:12px; padding:12px; }
+  .cmp-item.is-latest { border-color:rgba(229,194,125,0.55); }
+  .cmp-head { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
+  .cmp-title { font-size:15px; font-weight:700; margin:0; }
+  .cmp-tag { font-size:11px; font-weight:700; padding:3px 9px; border-radius:999px; border:1px solid rgba(255,255,255,0.22); color:var(--muted); }
+  .cmp-tag.latest { border-color:var(--gold); background:rgba(229,194,125,0.16); color:#FFF3D4; }
   .pbox { display:flex; justify-content:center; background:#000; border-radius:12px; overflow:hidden; }
-  video { width:100%; max-width:360px; max-height:76vh; display:block; background:#000; }
+  video { width:100%; max-width:360px; max-height:72vh; display:block; background:#000; }
   .pop-grid { display:grid; grid-template-columns:1fr; gap:16px; }
   @media (min-width:560px) { .pop-grid { grid-template-columns:1fr 1fr; } }
   .pop-item { background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.1); border-radius:12px; padding:12px; }
@@ -95,52 +101,75 @@
   .note { font-size:12px; color:var(--muted); }
 </style>
 </head>
-<body data-build="NELAX_ITEM01_1797825812">
+<body data-build="NELAX_ITEM01_1797833732">
 <div class="wrap">
   <span class="badge">ボディハックおすすめアイテム #01｜v2 映像プレビュー（PR対応）</span>
   <h1>NELAX 加重アイマスク®｜紹介動画 v2 ＆ A5受付POP</h1>
   <p class="sub">温めアニメ・日中デスクワークのアイシング・各種SNS汎用エンディングを反映済み（音声「つぶ状」＆イントネーション改善版は17:00枠回復後に自動収録・差し替え予定）。A5 POPは店名なしの受付用2案です。</p>
 
-  <div class="grid-main">
-    <section class="card">
-      <h2>縦型リール / ショート動画（9:16）</h2>
-      <div class="pbox">
-        <video controls playsinline preload="metadata" poster="cover.jpg?v=1797825812">
-          <source src="nelax_item01_9x16.mp4?v=1797825812" type="video/mp4">
-          <track kind="subtitles" srclang="ja" label="日本語" src="nelax_item01.ja.vtt?v=1797825812">
-        </video>
+  <section class="card">
+    <h2>縦型動画 比較（最新 v2 vs ひとつ前 v1）</h2>
+    <div class="cmp-grid">
+      <div class="cmp-item is-latest">
+        <div class="cmp-head">
+          <div class="cmp-title">最新 v2（温め・冷却・SNS汎用版）</div>
+          <span class="cmp-tag latest">映像プレビュー｜17:03音声自動差替予定</span>
+        </div>
+        <div class="pbox">
+          <video id="vidV2" controls playsinline preload="metadata" poster="cover.jpg?v=1797833732">
+            <source src="nelax_item01_9x16.mp4?v=1797833732" type="video/mp4">
+            <track kind="subtitles" srclang="ja" label="日本語" src="nelax_item01.ja.vtt?v=1797833732">
+          </video>
+        </div>
+        <div class="btn-row" style="margin-top:12px;justify-content:center;">
+          <a class="btn btn-solid" href="nelax_item01_9x16.mp4?v=1797833732" download>最新v2を保存</a>
+          <a class="btn" href="cover.jpg?v=1797833732" download>表紙画像を保存</a>
+        </div>
       </div>
-      <div class="btn-row" style="margin-top:12px;justify-content:center;">
-        <a class="btn btn-solid" href="nelax_item01_9x16.mp4?v=1797825812" download>動画MP4を保存</a>
-        <a class="btn" href="cover.jpg?v=1797825812" download>表紙画像を保存</a>
-      </div>
-      <p class="note" style="margin:10px 0 0;">※冒頭バッジ・左下・終盤にPR表記を入れています。一般のリラックス雑貨（非医療機器）として法規に配慮済みです。</p>
-    </section>
 
-    <section class="card">
-      <h2>A5 受付POP（148mm × 210mm・店名なし）</h2>
-      <div class="pop-grid">
-        <div class="pop-item">
-          <img src="nelax_a5_pop_clinic_ready.png?v=1797825812" alt="A5 受付POP 即印刷版">
-          <div class="pop-title">Ver.A｜即印刷版</div>
-          <p class="pop-desc">QR枠なしのすっきり仕様。そのまま印刷して受付へ設置できます。</p>
-          <div class="btn-row">
-            <a class="btn btn-solid" href="nelax_a5_pop_clinic_ready.pdf?v=1797825812" target="_blank">A5 PDF</a>
-            <a class="btn" href="nelax_a5_pop_clinic_ready.png?v=1797825812" target="_blank">高精細PNG</a>
-          </div>
+      <div class="cmp-item">
+        <div class="cmp-head">
+          <div class="cmp-title">ひとつ前 v1（初回・音声あり版）</div>
+          <span class="cmp-tag">比較用｜温冷演出なし・初回版</span>
         </div>
-        <div class="pop-item">
-          <img src="nelax_a5_pop_with_qr.png?v=1797825812" alt="A5 受付POP QR枠付き版">
-          <div class="pop-title">Ver.B｜QR差し込み枠付き版</div>
-          <p class="pop-desc">専用アフィリエイトURLをいただいたら、本物のQRへ即差し替えます。</p>
-          <div class="btn-row">
-            <a class="btn btn-solid" href="nelax_a5_pop_with_qr.pdf?v=1797825812" target="_blank">A5 PDF</a>
-            <a class="btn" href="nelax_a5_pop_with_qr.png?v=1797825812" target="_blank">高精細PNG</a>
-          </div>
+        <div class="pbox">
+          <video id="vidV1" controls playsinline preload="metadata" poster="cover_v1.jpg?v=1797833732">
+            <source src="nelax_item01_v1_9x16.mp4?v=1797833732" type="video/mp4">
+            <track kind="subtitles" srclang="ja" label="日本語" src="nelax_item01_v1.ja.vtt?v=1797833732">
+          </video>
+        </div>
+        <div class="btn-row" style="margin-top:12px;justify-content:center;">
+          <a class="btn" href="nelax_item01_v1_9x16.mp4?v=1797833732" download>ひとつ前v1を保存</a>
+          <a class="btn" href="cover_v1.jpg?v=1797833732" download>v1表紙を保存</a>
         </div>
       </div>
-    </section>
-  </div>
+    </div>
+    <p class="note" style="margin:12px 0 0;">※片方を再生するともう片方は自動で止まります。冒頭バッジ・左下・終盤にPR表記を入れています。一般のリラックス雑貨（非医療機器）として法規に配慮済みです。</p>
+  </section>
+
+  <section class="card">
+    <h2>A5 受付POP（148mm × 210mm・店名なし）</h2>
+    <div class="pop-grid">
+      <div class="pop-item">
+        <img src="nelax_a5_pop_clinic_ready.png?v=1797833732" alt="A5 受付POP 即印刷版">
+        <div class="pop-title">Ver.A｜即印刷版</div>
+        <p class="pop-desc">QR枠なしのすっきり仕様。そのまま印刷して受付へ設置できます。</p>
+        <div class="btn-row">
+          <a class="btn btn-solid" href="nelax_a5_pop_clinic_ready.pdf?v=1797833732" target="_blank">A5 PDF</a>
+          <a class="btn" href="nelax_a5_pop_clinic_ready.png?v=1797833732" target="_blank">高精細PNG</a>
+        </div>
+      </div>
+      <div class="pop-item">
+        <img src="nelax_a5_pop_with_qr.png?v=1797833732" alt="A5 受付POP QR枠付き版">
+        <div class="pop-title">Ver.B｜QR差し込み枠付き版</div>
+        <p class="pop-desc">専用アフィリエイトURLをいただいたら、本物のQRへ即差し替えます。</p>
+        <div class="btn-row">
+          <a class="btn btn-solid" href="nelax_a5_pop_with_qr.pdf?v=1797833732" target="_blank">A5 PDF</a>
+          <a class="btn" href="nelax_a5_pop_with_qr.png?v=1797833732" target="_blank">高精細PNG</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <section class="card">
     <h2>投稿文ワンタップコピー（PR明記・店名なし）</h2>
@@ -236,6 +265,14 @@ Mrボディハック（@mrbodyhack）
   </section>
 </div>
 <script>
+const allVideos = Array.from(document.querySelectorAll('video'));
+allVideos.forEach((v) => {
+  v.addEventListener('play', () => {
+    allVideos.forEach((other) => {
+      if (other !== v && !other.paused) other.pause();
+    });
+  });
+});
 function copyText(id, btn) {
   const el = document.getElementById(id);
   navigator.clipboard.writeText(el.innerText).then(() => {
