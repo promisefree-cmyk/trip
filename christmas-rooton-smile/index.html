@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>カイロプラクティックで、家庭に笑顔を。｜Rooton カイロプラクティック 中目黒 完成アニメ試写室</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --surface: #F4EFE6;
+      --card: #FDFBF8;
+      --ink: #2E2621;
+      --muted: #5C5048;
+      --emerald: #1B3B2B;
+      --emerald-soft: #E6EFEA;
+      --crimson: #7D2E35;
+      --crimson-soft: #F6E9EA;
+      --slate: #2A3852;
+      --slate-soft: #E8ECF2;
+      --gold: #B88E3E;
+      --gold-soft: #F6EEDC;
+      --line: rgba(46, 38, 33, 0.13);
+      --shadow: 0 10px 28px rgba(46, 38, 33, 0.06);
+      --radius: 14px;
+      --serif: "Shippori Mincho", "Hiragino Mincho ProN", serif;
+      --sans: "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; height: auto; }
+    .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+    /* Hero */
+    .hero {
+      padding: 44px 0 34px;
+      border-bottom: 1px solid var(--line);
+      background:
+        radial-gradient(circle at 12% 16%, rgba(184, 142, 62, 0.14), transparent 46%),
+        radial-gradient(circle at 88% 12%, rgba(125, 46, 53, 0.09), transparent 42%),
+        radial-gradient(circle at 50% 100%, rgba(27, 59, 43, 0.06), transparent 52%),
+        var(--bg);
+    }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 5px 12px;
+      border-radius: 999px;
+      line-height: 1.3;
+    }
+    .pill.emerald { background: var(--emerald-soft); color: var(--emerald); }
+    .pill.gold { background: var(--gold-soft); color: #6E5017; border: 1px solid rgba(184, 142, 62, 0.42); }
+    .pill.crimson { background: var(--crimson-soft); color: var(--crimson); }
+
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(23px, 4.1vw, 36px);
+      font-weight: 600;
+      line-height: 1.38;
+      margin: 0 0 10px;
+      color: var(--emerald);
+    }
+    .hero-sub {
+      font-family: var(--serif);
+      font-size: clamp(15.5px, 2.2vw, 19.5px);
+      color: var(--crimson);
+      font-weight: 600;
+      margin: 0 0 14px;
+    }
+    .hero-lead { max-width: 68ch; margin: 0; color: var(--muted); font-size: 14.5px; }
+
+    .spec-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+    @media (max-width: 720px) { .spec-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .spec-item { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+    .spec-label { display: block; font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: 0.08em; }
+    .spec-val { display: block; font-family: var(--serif); font-size: 16.5px; font-weight: 600; color: var(--emerald); margin-top: 2px; line-height: 1.35; }
+
+    /* Sections */
+    section { padding: 38px 0; border-bottom: 1px solid var(--line); }
+    section:last-of-type { border-bottom: none; }
+    .sec-kicker {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    h2 {
+      font-family: var(--serif);
+      font-size: clamp(21px, 3.1vw, 27px);
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--emerald);
+      margin: 0 0 8px;
+    }
+    .sec-desc { margin: 0 0 22px; font-size: 14px; color: var(--muted); max-width: 70ch; }
+
+    /* Screening Room (strictly 0px overlay inside .screen-stage!) */
+    .screening-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--crimson);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+      gap: 28px;
+      align-items: center;
+      justify-content: center;
+    }
+    @media (max-width: 780px) {
+      .screening-card { grid-template-columns: 1fr; gap: 18px; padding: 16px; }
+    }
+    .screen-stage {
+      width: min(100%, 320px);
+      aspect-ratio: 9 / 16;
+      margin: 0 auto;
+      background: #1B241E;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(46, 38, 33, 0.16);
+      box-shadow: 0 14px 32px rgba(27, 59, 43, 0.16);
+    }
+    .screen-stage video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #1B241E;
+    }
+    .screen-meta h3 {
+      font-family: var(--serif);
+      font-size: clamp(19px, 2.5vw, 22.5px);
+      font-weight: 600;
+      color: var(--emerald);
+      margin: 0 0 10px;
+      line-height: 1.4;
+    }
+    .screen-meta p { margin: 0 0 14px; font-size: 14px; color: var(--muted); line-height: 1.75; }
+    .screen-points { margin: 0 0 14px; padding-left: 1.25em; font-size: 13.5px; color: var(--ink); }
+    .screen-points li { margin-bottom: 7px; }
+    .sound-tip {
+      background: var(--gold-soft);
+      border-left: 4px solid var(--gold);
+      border-radius: 6px;
+      padding: 10px 14px;
+      font-size: 13px;
+      color: #5C4212;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .screen-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--emerald);
+      color: var(--emerald);
+      background: var(--emerald-soft);
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+    .btn-link:hover { background: var(--emerald); color: #FAF8F5; }
+    .btn-link.is-subtle { background: var(--surface); border-color: var(--line); color: var(--ink); }
+    .btn-link.is-subtle:hover { background: var(--emerald-soft); color: var(--emerald); border-color: var(--emerald); }
+
+    /* Framed Art Mat (strictly 0px overlay inside!) */
+    .art-mat {
+      background: var(--surface);
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(46, 38, 33, 0.10);
+      aspect-ratio: 9 / 16;
+    }
+    .art-mat.is-wide { aspect-ratio: 1376 / 768; background: #FAF7F0; }
+    .art-mat img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Canon Section */
+    .canon-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--emerald);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: 22px;
+      align-items: center;
+    }
+    @media (max-width: 820px) { .canon-card { grid-template-columns: 1fr; gap: 16px; } }
+    .canon-meta h3 { font-family: var(--serif); font-size: 19px; color: var(--emerald); margin: 0 0 10px; }
+    .canon-meta ul { margin: 0; padding-left: 1.25em; font-size: 14px; }
+    .canon-meta li { margin-bottom: 6px; }
+
+    /* 6-Cut Watercolor Gallery (3x2 Desktop, 2x3 Mobile) */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 640px) {
+      .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    }
+    .frame-card {
+      margin: 0;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 10px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .frame-card:hover,
+    .frame-card.is-selected {
+      border-color: var(--crimson);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(125, 46, 53, 0.14);
+    }
+    .frame-cap { padding: 10px 2px 2px; }
+    .frame-time {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      margin-bottom: 5px;
+    }
+    .frame-time.is-peak { background: var(--crimson-soft); color: var(--crimson); }
+    .frame-time.is-gold { background: var(--gold-soft); color: #6E5017; }
+    .frame-time.is-slate { background: var(--slate-soft); color: var(--slate); }
+    .frame-name { font-family: var(--serif); font-size: 15px; font-weight: 600; color: var(--ink); margin: 0 0 3px; line-height: 1.4; }
+    .frame-desc { font-size: 12.5px; color: var(--muted); margin: 0; line-height: 1.55; }
+
+    /* Cut Detail Cards */
+    .cuts-list { display: grid; gap: 14px; margin-top: 22px; }
+    .cut-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--emerald);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+    .cut-card.is-peak { border-left-color: var(--crimson); background: #FFFDF9; }
+    .cut-card.is-gold { border-left-color: var(--gold); background: #FFFCF4; }
+    .cut-card.is-slate { border-left-color: var(--slate); background: #FAFBFD; }
+    .cut-card.is-highlighted { outline: 2px solid var(--gold); background: #FFFBF0; }
+    .cut-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .cut-title { font-family: var(--serif); font-size: 18px; font-weight: 600; margin: 0; color: var(--ink); }
+    .cut-badge { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--surface); color: var(--muted); }
+    .cut-grid { display: grid; gap: 6px; font-size: 13.5px; }
+    .cut-row { display: grid; grid-template-columns: 74px 1fr; gap: 8px; align-items: baseline; }
+    @media (max-width: 560px) { .cut-row { grid-template-columns: 1fr; gap: 2px; } }
+    .cut-tag { font-size: 11.5px; font-weight: 700; color: var(--emerald); }
+
+    /* Dialogue Table */
+    .table-wrap {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow-x: auto;
+      box-shadow: var(--shadow);
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 600px; }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 13.5px; }
+    tr:last-child td { border-bottom: none; }
+    thead th { background: var(--emerald); color: #FAF8F5; font-size: 12px; font-weight: 700; letter-spacing: 0.05em; }
+    tr.is-girl { background: #FDFBF7; }
+    tr.is-mom { background: #FCF6F4; }
+    tr.is-dad { background: #F4F6FA; }
+    tr.is-sugi { background: #F4F8F5; }
+    .t-sp { font-weight: 700; white-space: nowrap; }
+    tr.is-girl .t-sp { color: #5C3D2E; }
+    tr.is-mom .t-sp { color: var(--crimson); }
+    tr.is-dad .t-sp { color: var(--slate); }
+    tr.is-sugi .t-sp { color: var(--emerald); }
+    .t-line { font-weight: 600; font-size: 14px; }
+    .t-act { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    @media (max-width: 680px) {
+      .table-wrap { background: transparent; border: none; box-shadow: none; overflow-x: visible; }
+      table { min-width: 0; display: block; }
+      thead { display: none; }
+      tbody { display: grid; gap: 10px; }
+      tbody tr {
+        display: block;
+        border: 1px solid var(--line);
+        border-left: 4px solid var(--emerald);
+        border-radius: 10px;
+        padding: 12px 14px;
+        box-shadow: var(--shadow);
+      }
+      tbody tr.is-girl { border-left-color: var(--gold); }
+      tbody tr.is-mom { border-left-color: var(--crimson); }
+      tbody tr.is-dad { border-left-color: var(--slate); }
+      tbody td { display: block; padding: 2px 0; border-bottom: none; }
+    }
+
+    footer { padding: 28px 0 46px; text-align: center; font-size: 12.5px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="badge-row">
+        <span class="pill crimson">完成アニメ公開</span>
+        <span class="pill emerald">縦 9:16 ／ 43.3秒</span>
+        <span class="pill gold">全6カット・4話者口パク＆1曲連続音楽</span>
+      </div>
+      <h1>カイロプラクティックで、<span style="display:inline-block">家庭に笑顔を。</span></h1>
+      <p class="hero-sub">〜Rooton カイロプラクティック 中目黒｜娘の願いと、聖夜のプレゼント〜</p>
+      <p class="hero-lead">
+        「クリスマスは、なにをサンタさんにお願いするの？」——無邪気な娘の答えに心を打たれたお父さんが、中目黒のルートンカイロへママを送り出す。肩が軽くなったママが娘へクリスマスプレゼントを手渡す、温かな手描き水彩フルアニメです。
+      </p>
+
+      <div class="spec-strip">
+        <div class="spec-item"><span class="spec-label">形式・本編尺</span><span class="spec-val">縦 9:16 ／ <span style="display:inline-block">43.3秒</span></span></div>
+        <div class="spec-item"><span class="spec-label">映像・動き</span><span class="spec-val">全6カット<span style="display:inline-block">（口パク）</span></span></div>
+        <div class="spec-item"><span class="spec-label">音声・音楽</span><span class="spec-val">4話者・11行・<span style="display:inline-block">1曲連続</span></span></div>
+        <div class="spec-item"><span class="spec-label">仕上がり仕様</span><span class="spec-val">4倍高画質 ／ <span style="display:inline-block">字幕付</span></span></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="screening">
+      <span class="sec-kicker">00 / Screening Room</span>
+      <h2>完成アニメ試写室</h2>
+      <p class="sec-desc">まずは音ありで全編（43.3秒）をご覧ください。スマホでもPCでもそのまま再生できます。</p>
+      <div class="screening-card">
+        <div class="screen-stage"><video id="rooton-video" src="./MBH_christmas_rooton_smile_web.mp4" poster="./rs_kf06.jpg" controls playsinline preload="metadata"></video></div>
+        <div class="screen-meta">
+          <h3>娘の純粋な願いがつなぐ、中目黒の聖夜ストーリー</h3>
+          <p>
+            ママ・娘・お父さん・杉山先生の4人の声と口元をぴったり合わせ、明るいチェレスタと弦楽の1曲通しでつなぎました。ラストは赤いプレゼント袋を抱きしめる家族の笑顔で温かく結びます。
+          </p>
+          <ul class="screen-points">
+            <li><strong>自然な会話劇</strong>：冒頭の「何をお願いするの？」から「ママ、ありがとう！」まで、唐突さのない起承転結</li>
+            <li><strong>4人の描き分け</strong>：お父さんはメガネなし・紺セーター、杉山先生は丸ボストンメガネ・白衣ケーシー正本</li>
+            <li><strong>1曲連続の音楽</strong>：肩の毛糸玉が金色の綿毛へほどける瞬間に、0.30秒の息継ぎから弦楽が開花</li>
+            <li><strong>読みやすい字幕</strong>：黒箱を使わず、顔・手・毛糸玉・プレゼント袋に一切重ならない4色セピア字幕</li>
+          </ul>
+          <div class="sound-tip">再生時は音量を少し上げて、娘の笑い声や「ルートンカイロへ、ようこそ」のセリフもお楽しみください。</div>
+          <div class="screen-actions">
+            <a class="btn-link" href="./MBH_christmas_rooton_smile_web.mp4" download>試写用MP4を保存</a>
+            <a class="btn-link is-subtle" href="#storyboard">全6カットを見る</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="canon">
+      <span class="sec-kicker">01 / Canon Character</span>
+      <h2>正式登録モデル（手描き水彩・白衣ケーシー正本）</h2>
+      <p class="sec-desc">ご指定の手描き水彩キャラクターシートをそのまま正本として採用し、中目黒の院の場面で一貫した造形に統一しています。</p>
+      <div class="canon-card">
+        <div class="art-mat is-wide">
+          <img src="./canon_watercolor_sheet.jpg" alt="杉山先生の手描き水彩キャラクター三面図と表情設定">
+        </div>
+        <div class="canon-meta">
+          <h3>統一したキャラクター造形</h3>
+          <ul>
+            <li><strong>杉山先生</strong>：丸ボストン黒縁メガネ・アップバング黒髪・完全髭なし・生成りスタンドカラー白衣チュニック＋白衣</li>
+            <li><strong>ママ・娘・お父さん</strong>：全6カットで髪型・衣装・色味を固定（お父さんはメガネなしで明確に区別）</li>
+            <li><strong>画調</strong>：荒目コットン水彩紙・セピア線・透明水彩のにじみ（純黒・硬いCG光沢なし）</li>
+            <li><strong>ブランド表記</strong>：<span style="white-space:nowrap">Rooton カイロプラクティック 中目黒</span> ／ <span style="white-space:nowrap">Mrボディハック</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="storyboard">
+      <span class="sec-kicker">02 / 6-Cut Watercolor Storyboard</span>
+      <h2>全6カット・水彩ストーリーボード</h2>
+      <p class="sec-desc">カードをタップすると下の場面説明がハイライトされます。</p>
+
+      <div class="gallery-grid" id="gallery">
+        <figure class="frame-card" data-cut="cut1">
+          <div class="art-mat"><img src="./rs_kf01.jpg" alt="場面1 ツリーのそばで娘に問いかけるママ"></div>
+          <figcaption class="frame-cap">
+            <span class="frame-time">起① ／ 0.0〜5.8秒</span>
+            <p class="frame-name">クリスマスのお願い</p>
+            <p class="frame-desc">肩にそっと手を添えながら、ママが娘へ優しく聞く。</p>
+          </figcaption>
+        </figure>
+        <figure class="frame-card" data-cut="cut2">
+          <div class="art-mat"><img src="./rs_kf02.jpg" alt="場面2 笑顔でママの肩こりを願う娘"></div>
+          <figcaption class="frame-cap">
+            <span class="frame-time is-gold">起② ／ 5.6〜11.3秒</span>
+            <p class="frame-name">娘のまっすぐな願い</p>
+            <p class="frame-desc">「ママの肩こり、ふわっと軽くしてもらう！」</p>
+          </figcaption>
+        </figure>
+        <figure class="frame-card" data-cut="cut3">
+          <div class="art-mat"><img src="./rs_kf03.jpg" alt="場面3 ママへ中目黒の先生をすすめるお父さん"></div>
+          <figcaption class="frame-cap">
+            <span class="frame-time is-slate">承 ／ 11.0〜18.5秒</span>
+            <p class="frame-name">お父さんの思いやり</p>
+            <p class="frame-desc">「いつもありがとう」と、中目黒の腕のいい先生を提案。</p>
+          </figcaption>
+        </figure>
+        <figure class="frame-card" data-cut="cut4">
+          <div class="art-mat"><img src="./rs_kf04.jpg" alt="場面4 明るい中目黒の院でママを迎える杉山先生"></div>
+          <figcaption class="frame-cap">
+            <span class="frame-time">転① ／ 18.2〜25.9秒</span>
+            <p class="frame-name">ルートンカイロへ到着</p>
+            <p class="frame-desc">陽光のさす木の空間で、杉山先生が温かくお迎え。</p>
+          </figcaption>
+        </figure>
+        <figure class="frame-card" data-cut="cut5">
+          <div class="art-mat"><img src="./rs_kf05.jpg" alt="場面5 灰色の毛糸玉が金色の綿毛雪にほどける施術場面"></div>
+          <figcaption class="frame-cap">
+            <span class="frame-time is-peak">転② ／ 25.6〜34.0秒</span>
+            <p class="frame-name">肩がほどける瞬間</p>
+            <p class="frame-desc">両手の優しいひと押しで、毛糸玉が金色の綿毛へ。</p>
+          </figcaption>
+        </figure>
+        <figure class="frame-card" data-cut="cut6">
+          <div class="art-mat"><img src="./rs_kf06.jpg" alt="場面6 軽くなったママが娘へ赤いプレゼント袋を渡す"></div>
+          <figcaption class="frame-cap">
+            <span class="frame-time is-gold">結 ／ 33.7〜43.3秒</span>
+            <p class="frame-name">笑顔のクリスマスプレゼント</p>
+            <p class="frame-desc">軽くなったママが赤い袋を手渡し、家族が笑顔に。</p>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="cuts-list" id="cuts-list">
+        <article class="cut-card" data-cut-card="cut1">
+          <div class="cut-head"><h3 class="cut-title">場面 1（起①）：クリスマスは、なにをお願いするの？</h3><span class="cut-badge">0.0〜5.8秒</span></div>
+          <div class="cut-grid">
+            <div class="cut-row"><span class="cut-tag">映像</span><span>雪が舞う夕暮れのリビング。ツリーの灯りのそばで、ママが肩を軽く押さえながら娘へ微笑みかける。</span></div>
+            <div class="cut-row"><span class="cut-tag">音設計</span><span>チェレスタの柔らかな導入音と、ママの穏やかな声、最後に娘の小さな笑い声。</span></div>
+          </div>
+        </article>
+        <article class="cut-card is-gold" data-cut-card="cut2">
+          <div class="cut-head"><h3 class="cut-title">場面 2（起②）：ママの肩こり、ふわっと軽くしてもらう！</h3><span class="cut-badge">5.6〜11.3秒</span></div>
+          <div class="cut-grid">
+            <div class="cut-row"><span class="cut-tag">映像</span><span>ツリーの丸い光ボケを背に、胸の前で手を組んだ娘が無邪気な笑顔で願いを口にする。</span></div>
+            <div class="cut-row"><span class="cut-tag">音設計</span><span>明るく澄んだ声と、言い終わったあとの微笑ましい息遣い。</span></div>
+          </div>
+        </article>
+        <article class="cut-card is-slate" data-cut-card="cut3">
+          <div class="cut-head"><h3 class="cut-title">場面 3（承）：お父さんの「いつもありがとう」</h3><span class="cut-badge">11.0〜18.5秒</span></div>
+          <div class="cut-grid">
+            <div class="cut-row"><span class="cut-tag">映像</span><span>紺セーターのお父さん（メガネなし）がママの肩にそっと手を添え、中目黒の腕のいい先生をすすめる。</span></div>
+            <div class="cut-row"><span class="cut-tag">音設計</span><span>温かく落ち着いた声に、ママの「うん」というほっとしたうなずき。</span></div>
+          </div>
+        </article>
+        <article class="cut-card" data-cut-card="cut4">
+          <div class="cut-head"><h3 class="cut-title">場面 4（転①）：中目黒のルートンカイロへようこそ</h3><span class="cut-badge">18.2〜25.9秒</span></div>
+          <div class="cut-grid">
+            <div class="cut-row"><span class="cut-tag">映像</span><span>朝の冬陽が差し込む中目黒の木の空間。白衣ケーシー正本の杉山先生が穏やかな笑顔でママを迎える。</span></div>
+            <div class="cut-row"><span class="cut-tag">音設計</span><span>穏やかで安心感のある低中音の声と、明るい場転チャイム。</span></div>
+          </div>
+        </article>
+        <article class="cut-card is-peak" data-cut-card="cut5">
+          <div class="cut-head"><h3 class="cut-title">場面 5（転②・山場）：毛糸玉がほどけ、金色の綿毛雪へ</h3><span class="cut-badge">25.6〜34.0秒</span></div>
+          <div class="cut-grid">
+            <div class="cut-row"><span class="cut-tag">映像</span><span>杉山先生の温かい両手が肩に触れると、3つの灰色の毛糸玉が蜂蜜色の光でほどけ、金色の綿毛が窓辺へ舞い上がる。</span></div>
+            <div class="cut-row"><span class="cut-tag">音設計</span><span>0.30秒の静かな息継ぎから弦楽が開花し、手鈴とハープに続いてママの驚きの笑顔が響く。</span></div>
+          </div>
+        </article>
+        <article class="cut-card is-gold" data-cut-card="cut6">
+          <div class="cut-head"><h3 class="cut-title">場面 6（結）：赤いプレゼント袋と、家庭の笑顔</h3><span class="cut-badge">33.7〜43.3秒</span></div>
+          <div class="cut-grid">
+            <div class="cut-row"><span class="cut-tag">映像</span><span>翌朝の光の中で背筋が伸びたママが、金リボンの赤いプレゼント袋を娘へ手渡し、お父さんが微笑みながら見守る。</span></div>
+            <div class="cut-row"><span class="cut-tag">音設計</span><span>弾む喜びの声のあと、1.9秒の余韻に「カイロプラクティックで、家庭に笑顔を。」「Rooton カイロプラクティック 中目黒」を静かに添えて結び。</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="script">
+      <span class="sec-kicker">03 / Dialogue Table</span>
+      <h2>セリフ台本表（全4話者・11行）</h2>
+      <p class="sec-desc">声の聞き分けと字幕の読みやすさをそろえるため、4人の話者ごとに字幕のフチ色を塗り分けています。</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>行／幕</th>
+              <th>話者</th>
+              <th>セリフ本文・演技メモ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="is-mom"><td><strong>1</strong> ／ 起①</td><td class="t-sp">ママ</td><td><span class="t-line">クリスマスは、なにをサンタさんにお願いするの？</span><span class="t-act">優しく微笑む問いかけ</span></td></tr>
+            <tr class="is-girl"><td><strong>2</strong> ／ 起②</td><td class="t-sp">娘</td><td><span class="t-line">ママの肩こり、ふわっと軽くしてもらう！</span><span class="t-act">明るく無邪気な願い</span></td></tr>
+            <tr class="is-dad"><td><strong>3</strong> ／ 承</td><td class="t-sp">お父さん</td><td><span class="t-line">いつもありがとう。</span><span class="t-act">ねぎらいの温かな間</span></td></tr>
+            <tr class="is-dad"><td><strong>4</strong> ／ 承</td><td class="t-sp">お父さん</td><td><span class="t-line">中目黒の腕のいい先生に、肩をみてもらっておいで。</span><span class="t-act">安心させる優しい提案</span></td></tr>
+            <tr class="is-sugi"><td><strong>5</strong> ／ 転①</td><td class="t-sp">杉山先生</td><td><span class="t-line">中目黒のルートンカイロへ、ようこそ。</span><span class="t-act">穏やかな歓迎の微笑み</span></td></tr>
+            <tr class="is-sugi"><td><strong>6</strong> ／ 転①</td><td class="t-sp">杉山先生</td><td><span class="t-line">がんばった肩、ゆっくり整えていきましょうね。</span><span class="t-act">寄り添う柔らかな語尾</span></td></tr>
+            <tr class="is-sugi"><td><strong>7</strong> ／ 転②</td><td class="t-sp">杉山先生</td><td><span class="t-line">力、ぬいてね。ゆっくり整えるよ。</span><span class="t-act">静かで安心感のある声</span></td></tr>
+            <tr class="is-mom"><td><strong>8</strong> ／ 転②</td><td class="t-sp">ママ</td><td><span class="t-line">……わぁ、すごく軽い！ 娘の願い、かなった。</span><span class="t-act">驚きから広がる安堵の笑顔</span></td></tr>
+            <tr class="is-mom"><td><strong>9</strong> ／ 結</td><td class="t-sp">ママ</td><td><span class="t-line">メリークリスマス！ ママの肩、軽くなったよ。</span><span class="t-act">翌朝の晴れやかな弾む声</span></td></tr>
+            <tr class="is-mom"><td><strong>10</strong> ／ 結</td><td class="t-sp">ママ</td><td><span class="t-line">はい、プレゼント！</span><span class="t-act">赤い袋を両手で差し出す瞬間</span></td></tr>
+            <tr class="is-girl"><td><strong>11</strong> ／ 結</td><td class="t-sp">娘</td><td><span class="t-line">わぁっ！ ママ、ありがとう！</span><span class="t-act">袋を抱きしめる満面の笑顔</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">Rooton カイロプラクティック 中目黒 ／ Mrボディハック（WHO基準カイロプラクター） 完成アニメ試写室 ／ 検索非公開（noindex）</div>
+  </footer>
+
+  <script>
+    const frames = [...document.querySelectorAll('#gallery .frame-card')];
+    const cards = [...document.querySelectorAll('#cuts-list .cut-card')];
+    frames.forEach(fr => {
+      fr.addEventListener('click', () => {
+        const id = fr.dataset.cut;
+        frames.forEach(f => f.classList.toggle('is-selected', f === fr));
+        cards.forEach(c => c.classList.toggle('is-highlighted', c.dataset.cutCard === id));
+        const target = document.querySelector(`.cut-card[data-cut-card="${id}"]`);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    });
+  </script>
+</body>
+</html>
