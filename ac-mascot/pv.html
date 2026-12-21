@@ -201,7 +201,7 @@ body {
       <span class="brand-logo"><img src="ac_official_logo_bar.png" alt="ACカイロプラクティック"></span>
       <span class="brand-txt">OFFICIAL BRAND FILM<br>NAKAMEGURO · TOKYO</span>
     </a>
-    <span class="badge">FULL HD 1080p · 122s</span>
+    <span class="badge">FULL HD 1080p · 124s</span>
   </div>
 </header>
 
@@ -243,11 +243,12 @@ body {
     </div>
     <p id="pack-sub" class="pack-sub"></p>
     <div class="dl-row">
-      <a id="dl-wide" class="btn btn-gold" href="#"></a>
-      <a id="dl-vert" class="btn btn-line" href="#"></a>
+      <button id="dl-wide" type="button" class="btn btn-gold" onclick="saveVideo('16x9')"></button>
+      <button id="dl-vert" type="button" class="btn btn-line" onclick="saveVideo('9x16')"></button>
       <button id="copy-btn" type="button" class="btn btn-gold" onclick="copyCap()"></button>
       <span id="copy-toast" class="toast"></span>
     </div>
+    <p id="save-hint" style="margin-top:10px;font-size:12px;color:var(--muted);line-height:1.55;"></p>
     <div class="cap-wrap">
       <div id="cap-label" class="cap-label"></div>
       <textarea id="cap-area" class="cap-area"></textarea>
@@ -263,13 +264,13 @@ body {
 </main>
 
 <script>
-const VER = "v11";
+const VER = "v12";
 const UI = {
   ja: {
     kicker: "AC CHIROPRACTIC NAKAMEGURO · 公式紹介PV（日本人向け）",
     titleHtml: "中目黒で選ばれ続ける、<br>WHO基準のカイロプラクティック。",
-    sub: "Googleクチコミ★4.9・640+α件・延べ9万回超の施術実績。スマホでも一目で読みやすい大きな文字と上品なゴールド光沢の視線誘導に刷新しました。目黒川の桜並木から5階への導入、1・2階ロコクリニック医療連携、庭野祥院長の経歴、異なる手技や器具を使う方法も選べる案内、公式Instagram（@acchiro_2011）まで網羅しています。",
-    proofs: ["★ 4.9 Googleクチコミ（640+α件）", "延べ 9万回超の施術実績", "1・2F ロコクリニック連携（レントゲン・MRI）", "公式Instagram @acchiro_2011"],
+    sub: "Googleクチコミ★4.9・640+α件・延べ9万回超の施術実績。目黒川の桜並木から5階への導入、1・2階ロコクリニック医療連携、庭野祥院長の経歴、異なる手技や器具を使う方法も選べる案内、英語＆70言語以上対応リアルタイムAI翻訳、公式Instagram（@acchiro_2011）まで網羅しています。",
+    proofs: ["★ 4.9 Googleクチコミ（640+α件）", "延べ 9万回超の施術実績", "英語・70言語以上AI翻訳対応", "1・2F ロコクリニック連携"],
     btnWide: "🖥️ PC・HPトップ横型（16:9）",
     btnVert: "📱 スマホHP・リール縦型（9:16）",
     tbTitle: "ACカイロプラクティック中目黒 公式紹介PV（日本人向け）",
@@ -279,13 +280,18 @@ const UI = {
       ["SCENE 01–03", "わかりやすい冒頭＆★4.9・延べ9万回超の演出", "冒頭の文字をすっきり整理し、★4.9・640+α件・「延べ9万回超の施術実績」「開院15周年」「WHO基準」へ順次ゴールド光沢演出を入れ、目黒川の桜並木から5階の窓へ導きます。"],
       ["SCENE 04", "慢性〜ぎっくり腰＆1・2Fロコクリニック連携", "慢性の肩こり・腰痛から急なぎっくり腰まで対応。1・2階ロコクリニック中目黒へレントゲン・MRI撮影を依頼でき、骨折疑いも即連携できます。"],
       ["SCENE 05", "庭野祥院長の経歴＆選べる施術方法", "RMIT大学日本校（5年制）卒業・国際スポーツカイロ（ICCSP）認定・臨床歴20年以上の庭野祥院長を紹介。アジャストメントに加え、怖い方・苦手な方・ご希望の方には、異なる手技や器具を使う方法などもお選びいただけることをお伝えします。"],
-      ["SCENE 06–08", "英語相談の安心＆アクティブケア・公式案内", "旅行者・日本にお住まいの外国の方々向けの英語相談体制と「私たちの考えるアクティブケアで応援します」に続き、公式HPと公式Instagram（@acchiro_2011）をご案内します。"]
+      ["SCENE 06–08", "70言語以上AI翻訳＆アクティブケア・公式案内", "英語でのご相談に加え、70言語以上に対応したリアルタイムAI翻訳で細かなニュアンスを変えずに理解し、安心して施術を受けられる体制をご紹介。「私たちの考えるアクティブケアで応援します」に続き、公式HPと公式Instagram（@acchiro_2011）をご案内します。"]
     ],
-    packTitle: "📥 動画保存 ＆ SNS投稿パック（日本人向け）",
+    packTitle: "📱 動画を保存 ＆ SNS投稿パック（日本人向け）",
     packBadge: "日本人向け 選択中",
     packSub: "HPトップ掲載用の横型（16:9）と、スマホ・Instagramリール用の縦型（9:16）をそのまま保存できます。",
-    dlWide: "⬇️ 横型（16:9）を保存",
-    dlVert: "⬇️ 縦型（9:16）を保存",
+    dlWide: "📱 横型（16:9）の動画を保存",
+    dlVert: "📱 縦型（9:16）の動画を保存",
+    loadingTxt: "動画を準備中...",
+    tapAgainTxt: "✅ 準備完了！もう一度タップして動画を保存",
+    savedToast: "動画を保存しました！",
+    saveErrToast: "保存に失敗しました。もう一度お試しください。",
+    saveHint: "※ iPhoneは表示されるメニューで「ビデオを保存」を選ぶと写真アプリに直接保存できます。",
     copyBtn: "📋 投稿文をコピー",
     toast: "コピーしました！",
     capLabel: "SNS用キャプション（日本人向け・そのまま貼り付けOK）",
@@ -306,7 +312,7 @@ RMIT大学日本校（5年制）卒・国際スポーツカイロ（ICCSP）認�
 🌿 慢性的な首・肩こり・腰痛・しびれから、急なぎっくり腰・寝違えまで幅広く対応
 ✨ お一人おひとりに合わせたアジャストメントに加え、怖い方・苦手な方・ご希望の方には、異なる手技や器具を使う方法などもお選びいただけます
 🏥 同じビル1・2階の「ロコクリニック中目黒」と医療連携。レントゲンやMRIの撮影依頼ができ、骨折などの疑いがある場合もすぐに医療機関へつなげます
-🌍 世界各国からの旅行者の急な不調や、日本にお住まいの外国の方々にも英語でそのままご相談いただけます
+🌐 世界各国からの旅行者の急な不調や、日本にお住まいの外国の方々にも。英語でのご相談はもちろん、70言語以上対応のリアルタイムAI翻訳で細かなニュアンスを変えずに理解し、安心して施術を受けていただけます
 
 からだと心がほどけ、また軽やかに歩き出せる。
 それを、私たちの考えるアクティブケアで応援します。
@@ -319,8 +325,8 @@ RMIT大学日本校（5年制）卒・国際スポーツカイロ（ICCSP）認�
   en: {
     kicker: "AC CHIROPRACTIC NAKAMEGURO · OFFICIAL BRAND FILM (ENGLISH)",
     titleHtml: "Trusted Chiropractic Care<br>in Nakameguro, Tokyo.",
-    sub: "Rated ★4.9 with 640+ verified Google reviews and 90,000+ treatment sessions since 2011 — featuring English & real-time AI translation so every nuance of your symptoms is understood clearly in any language, sakura-veiled Meguro River arrival, 1F–2F Loco Clinic X-ray/MRI partnership, Director Sho Niwano, gentle manual & instrument-assisted options, and @acchiro_2011.",
-    proofs: ["★ 4.9 Google Reviews (640+)", "90,000+ Sessions Since 2011", "English & Real-Time AI Translation", "1F–2F Loco Clinic (X-Ray & MRI)"],
+    sub: "Rated ★4.9 with 640+ verified Google reviews and 90,000+ treatment sessions since 2011 — featuring English & 70+ languages real-time AI translation so every nuance of your symptoms is understood clearly, sakura-veiled Meguro River arrival, 1F–2F Loco Clinic X-ray/MRI partnership, Director Sho Niwano, gentle manual & instrument-assisted options, and @acchiro_2011.",
+    proofs: ["★ 4.9 Google Reviews (640+)", "90,000+ Sessions Since 2011", "English & 70+ Languages AI Translation", "1F–2F Loco Clinic (X-Ray & MRI)"],
     btnWide: "🖥️ Widescreen Hero / YouTube (16:9)",
     btnVert: "📱 Mobile Hero / Reels (9:16)",
     tbTitle: "AC Chiropractic Nakameguro — Official Brand Film (English)",
@@ -330,13 +336,18 @@ RMIT大学日本校（5年制）卒・国際スポーツカイロ（ICCSP）認�
       ["SCENE 01–03", "★4.9 & 640+ Reviews + 5F Window Arrival", "Highlights one of Tokyo's highest-rated clinics (90,000+ sessions), gliding along Meguro River cherry blossoms straight into our sunlit 5th-floor clinic."],
       ["SCENE 04", "Chronic & Sudden Pain + 1F–2F Loco Clinic", "From stiff necks to sudden acute back pain — partnered with Loco Clinic right downstairs (1F–2F) for fast X-ray & MRI referrals whenever a fracture check is needed."],
       ["SCENE 05", "Director Sho Niwano & Tailored Methods", "Meet Director Sho Niwano (5-year RMIT University graduate, ICCSP certified sports chiropractor, 20+ years experience). Along with classic adjustments, gentle manual techniques and instrument-assisted methods are also available upon request."],
-      ["SCENE 06–08", "AI Translation in Any Language & @acchiro_2011", "Speak freely in English or your native language with real-time AI translation — every nuance is understood clearly for complete peace of mind during care, followed by Active Care, online booking, and @acchiro_2011."]
+      ["SCENE 06–08", "70+ Languages AI Translation & @acchiro_2011", "Speak freely in English or 70+ languages with real-time AI translation — every nuance is understood clearly for complete peace of mind during care, followed by Active Care, online booking, and @acchiro_2011."]
     ],
-    packTitle: "📥 Download Videos & Social Caption (English Edition)",
+    packTitle: "📱 Save Videos & Social Caption (English Edition)",
     packBadge: "English Edition Selected",
     packSub: "Save the 16:9 widescreen hero for the English website or 9:16 vertical reel for Instagram & YouTube Shorts.",
-    dlWide: "⬇️ Save Widescreen (16:9)",
-    dlVert: "⬇️ Save Vertical (9:16)",
+    dlWide: "📱 Save Widescreen Video (16:9)",
+    dlVert: "📱 Save Vertical Video (9:16)",
+    loadingTxt: "Preparing video...",
+    tapAgainTxt: "✅ Ready! Tap again to Save Video",
+    savedToast: "Video saved!",
+    saveErrToast: "Could not save video. Please try again.",
+    saveHint: 'On iPhone, select "Save Video" from the share sheet to save directly to Photos.',
     copyBtn: "📋 Copy English Caption",
     toast: "Copied!",
     capLabel: "Social Media Caption (English Edition · Ready to Paste)",
@@ -354,7 +365,7 @@ Led by Director Sho Niwano (5-year RMIT University graduate, ICCSP certified spo
 🌿 From chronic neck, shoulder & lower back tension to sudden acute back pain or travel strain
 ✨ Tailored chiropractic adjustments for every body — and if you feel nervous about joint-cracking sounds, gentle manual techniques and instrument-assisted methods are also available upon request
 🏥 Medical partnership with Loco Clinic Nakameguro right downstairs on 1F & 2F — direct X-ray & MRI referrals and rapid coordination if a fracture or medical check is suspected
-🌐 Traveling in Tokyo or living in Japan? Speak freely in English or your native language — our real-time AI translation preserves every nuance so you can receive care with complete peace of mind.
+🌐 Traveling in Tokyo or living in Japan? Speak freely in English or 70+ languages — our real-time AI translation preserves every nuance so you can receive care with complete peace of mind.
 
 When body and mind feel at ease, you can step forward lightly again — supported by our approach to Active Care.
 
@@ -414,14 +425,104 @@ function syncUI(keepPlaying) {
   const dlV = document.getElementById("dl-vert");
   dlW.textContent = d.dlWide;
   dlV.textContent = d.dlVert;
-  dlW.href = `ac_brand_pv_${curLang}_16x9.mp4?${VER}`;
-  dlW.download = `ac_chiro_pv_${curLang}_16x9_v11.mp4`;
-  dlV.href = `ac_brand_pv_${curLang}_9x16.mp4?${VER}`;
-  dlV.download = `ac_chiro_pv_${curLang}_9x16_v11.mp4`;
+  dlW.disabled = false;
+  dlV.disabled = false;
+  document.getElementById("save-hint").textContent = d.saveHint;
 
   v.setAttribute("poster", `poster_ac_pv_${curLang}_${modeStr}.jpg?${VER}`);
   v.setAttribute("src", `ac_brand_pv_${curLang}_${modeStr}.mp4?${VER}`);
   if (keepPlaying) v.play().catch(() => {});
+}
+
+window._vidCache = {};
+function showToast(msg) {
+  const t = document.getElementById("copy-toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(t._tm);
+  t._tm = setTimeout(() => t.classList.remove("show"), 2600);
+}
+
+async function saveVideo(modeStr) {
+  const d = UI[curLang];
+  const btn = document.getElementById(modeStr === "16x9" ? "dl-wide" : "dl-vert");
+  const baseLabel = (modeStr === "16x9") ? d.dlWide : d.dlVert;
+  const fname = `ac_chiro_pv_${curLang}_${modeStr}_v12.mp4`;
+  const url = `ac_brand_pv_${curLang}_${modeStr}.mp4?${VER}`;
+  const key = `${curLang}_${modeStr}`;
+
+  async function tryShareOrSave(file) {
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try {
+        await navigator.share({ files: [file], title: fname });
+        btn.textContent = baseLabel;
+        btn.disabled = false;
+        showToast(d.savedToast);
+        return true;
+      } catch (err) {
+        if (err && err.name === "AbortError") {
+          btn.textContent = baseLabel;
+          btn.disabled = false;
+          return true;
+        }
+        if (err && err.name === "NotAllowedError") {
+          btn.textContent = d.tapAgainTxt;
+          btn.disabled = false;
+          return false;
+        }
+      }
+    }
+    const objUrl = URL.createObjectURL(file);
+    const a = document.createElement("a");
+    a.href = objUrl;
+    a.download = fname;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(objUrl), 5000);
+    btn.textContent = baseLabel;
+    btn.disabled = false;
+    showToast(d.savedToast);
+    return true;
+  }
+
+  if (window._vidCache[key]) {
+    await tryShareOrSave(window._vidCache[key]);
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = d.loadingTxt + " 0%";
+  try {
+    const resp = await fetch(url);
+    if (!resp.ok) throw new Error("HTTP " + resp.status);
+    const total = Number(resp.headers.get("Content-Length") || 0);
+    let blob;
+    if (resp.body && total > 0) {
+      const reader = resp.body.getReader();
+      const chunks = [];
+      let loaded = 0;
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        chunks.push(value);
+        loaded += value.length;
+        const pct = Math.min(99, Math.round((loaded / total) * 100));
+        btn.textContent = `${d.loadingTxt} ${pct}%`;
+      }
+      blob = new Blob(chunks, { type: "video/mp4" });
+    } else {
+      const raw = await resp.blob();
+      blob = new Blob([raw], { type: "video/mp4" });
+    }
+    const file = new File([blob], fname, { type: "video/mp4" });
+    window._vidCache[key] = file;
+    await tryShareOrSave(file);
+  } catch (e) {
+    btn.textContent = baseLabel;
+    btn.disabled = false;
+    showToast(d.saveErrToast);
+  }
 }
 
 function setLang(l) {
