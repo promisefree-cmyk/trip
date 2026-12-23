@@ -1,0 +1,2119 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#050706" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23050706'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%233ed8f2'/%3E%3C/svg%3E" />
+  <title>Rooton 3D PRO Next｜リアル筋肉ラボ（院内説明 ⇄ 漆黒ラボ）</title>
+  <style>
+    :root {
+      --bg: #050706;
+      --surface: #0d1210;
+      --surface-2: #141c19;
+      --ink: #f4efe6;
+      --ink-soft: #b9b5aa;
+      --ink-dim: #7f8782;
+      --border: rgba(244, 239, 230, 0.14);
+      --accent: #3ed8f2;
+      --amber: #f5b342;
+      --rose: #ea5b65;
+      --emerald: #44cf8c;
+      --stage-bg: #050706;
+      --sans: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", "Segoe UI", sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --radius: 14px;
+    }
+
+    body[data-mode="clinical"] {
+      --bg: #f5f1e9;
+      --surface: #fffdf9;
+      --surface-2: #ede7dc;
+      --ink: #1e2421;
+      --ink-soft: #4e5652;
+      --ink-dim: #5e6661;
+      --border: rgba(30, 36, 33, 0.12);
+      --accent: #2c6e8f;
+      --amber: #b85c38;
+      --rose: #b83b3b;
+      --emerald: #206b4f;
+      --stage-bg: #efe9de;
+    }
+
+    body[data-mode="clinical"][data-clinical-tone="dark"] {
+      --bg: #0c1512;
+      --surface: #13201b;
+      --surface-2: #192923;
+      --ink: #f4efe6;
+      --ink-soft: #b9b4a8;
+      --ink-dim: #8a928c;
+      --border: rgba(244, 239, 230, 0.13);
+      --accent: #7ec4e8;
+      --amber: #e2a75c;
+      --stage-bg: #0f1a16;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      min-height: 100dvh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.24s ease, color 0.24s ease;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: calc(8px + env(safe-area-inset-top)) 10px calc(24px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Compact Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--ink-dim);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .pill-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      width: 100%;
+    }
+
+    .seg {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .seg button {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--ink-soft);
+      font-family: var(--sans);
+      font-size: 11.5px;
+      font-weight: 700;
+      min-height: 44px;
+      padding: 6px 5px;
+      border-radius: 9px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.16s ease, color 0.16s ease, transform 0.08s ease;
+    }
+
+    .seg button:active { transform: scale(0.97); }
+    .seg button.active {
+      background: var(--surface-2);
+      color: var(--ink);
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+
+    /* Main Workspace Layout */
+    .workspace {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 960px) {
+      .app { padding: 14px 18px 28px; gap: 10px; }
+      .pill-row { width: auto; grid-template-columns: auto auto; }
+      .seg button { padding: 6px 14px; font-size: 13px; }
+      .workspace {
+        grid-template-columns: minmax(0, 1.18fr) minmax(340px, 0.82fr);
+        align-items: start;
+        gap: 14px;
+      }
+    }
+
+    /* Lab Telemetry Strip */
+    .telemetry {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 5px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 7px 8px;
+    }
+
+    body[data-mode="clinical"] .telemetry {
+      display: none;
+    }
+
+    .tel-cell {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .tel-label {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.06em;
+      color: var(--ink-dim);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tel-val {
+      font-family: var(--mono);
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    .tel-val.cyan { color: var(--accent); }
+    .tel-val.amber { color: var(--amber); }
+    .tel-val.rose { color: var(--rose); }
+    .tel-val.emerald { color: var(--emerald); }
+
+    .mini-bar {
+      height: 4px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 2px;
+    }
+
+    .mini-bar > span {
+      display: block;
+      height: 100%;
+      border-radius: 99px;
+      background: var(--amber);
+      transition: width 0.08s linear;
+    }
+
+    /* Stage Card */
+    .stage-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .stage-shell {
+      position: relative;
+      background: var(--stage-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      max-height: 62dvh;
+      touch-action: none;
+      user-select: none;
+    }
+
+    @media (min-width: 960px) {
+      .stage-shell {
+        max-height: 76dvh;
+        margin: 0 auto;
+      }
+    }
+
+    body[data-mode="lab"] .stage-shell {
+      background: radial-gradient(circle at 50% 42%, #131917 0%, #050706 72%);
+    }
+
+    body[data-mode="clinical"] .stage-shell {
+      background: radial-gradient(circle at 50% 35%, #faf6ee 0%, #eae3d5 100%);
+    }
+
+    body[data-mode="clinical"][data-clinical-tone="dark"] .stage-shell {
+      background: radial-gradient(circle at 50% 35%, #172721 0%, #0b1310 100%);
+    }
+
+    canvas#stageCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+    }
+    canvas#stageCanvas.drawing { cursor: crosshair; }
+    canvas#stageCanvas:active { cursor: grabbing; }
+
+    /* Side Vertical Rulers (Slim, zero overlap over muscle center) */
+    .ruler {
+      position: absolute;
+      top: 44px;
+      bottom: 44px;
+      width: 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+      z-index: 4;
+    }
+    .ruler.left { left: 4px; }
+    .ruler.right { right: 4px; }
+    .ruler-tag {
+      font-family: var(--mono);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--ink-dim);
+      background: rgba(5, 7, 6, 0.55);
+      padding: 2px 4px;
+      border-radius: 4px;
+    }
+    body[data-mode="clinical"] .ruler-tag {
+      background: rgba(255, 253, 249, 0.78);
+      color: var(--ink-soft);
+    }
+    body[data-mode="clinical"][data-clinical-tone="dark"] .ruler-tag {
+      background: rgba(12, 21, 18, 0.72);
+      color: var(--ink-soft);
+    }
+
+    .ruler-track {
+      position: relative;
+      flex: 1;
+      width: 10px;
+      margin: 6px 0;
+      display: flex;
+      justify-content: center;
+    }
+    .ruler-line {
+      width: 2px;
+      height: 100%;
+      background: rgba(127, 135, 130, 0.35);
+      border-radius: 2px;
+    }
+    .ruler-fill {
+      position: absolute;
+      bottom: 0;
+      width: 2px;
+      border-radius: 2px;
+      background: var(--accent);
+    }
+    .ruler.right .ruler-fill { background: var(--amber); }
+    .ruler-knob {
+      position: absolute;
+      left: 50%;
+      width: 10px;
+      height: 6px;
+      border-radius: 3px;
+      border: 1.5px solid var(--accent);
+      background: var(--bg);
+      transform: translate(-50%, 50%);
+    }
+    .ruler.right .ruler-knob { border-color: var(--amber); }
+
+    .ruler-readout {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--accent);
+      background: rgba(5, 7, 6, 0.6);
+      padding: 1px 4px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .ruler.right .ruler-readout { color: var(--amber); }
+    body[data-mode="clinical"] .ruler-readout {
+      background: rgba(255, 253, 249, 0.85);
+    }
+    body[data-mode="clinical"][data-clinical-tone="dark"] .ruler-readout {
+      background: rgba(12, 21, 18, 0.78);
+    }
+
+    /* Split labels */
+    .split-badge {
+      position: absolute;
+      top: 10px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(5, 7, 6, 0.72);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      pointer-events: none;
+      z-index: 5;
+      display: none;
+    }
+    body[data-mode="clinical"] .split-badge {
+      background: rgba(255, 253, 249, 0.88);
+    }
+    body[data-mode="clinical"][data-clinical-tone="dark"] .split-badge {
+      background: rgba(12, 21, 18, 0.82);
+    }
+    .split-badge.a { left: 10px; }
+    .split-badge.b { right: 10px; border-color: var(--accent); color: var(--accent); }
+    .stage-shell.is-split .split-badge { display: block; }
+
+    /* Loading indicator */
+    .load-chip {
+      position: absolute;
+      left: 50%;
+      bottom: 8px;
+      transform: translateX(-50%);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: rgba(5, 7, 6, 0.7);
+      border: 1px solid var(--border);
+      color: var(--ink-soft);
+      pointer-events: none;
+      z-index: 6;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      white-space: nowrap;
+    }
+    .load-chip.show { opacity: 1; }
+    body[data-mode="clinical"] .load-chip {
+      background: rgba(255, 253, 249, 0.88);
+      color: var(--ink-soft);
+    }
+    body[data-mode="clinical"][data-clinical-tone="dark"] .load-chip {
+      background: rgba(12, 21, 18, 0.82);
+      color: var(--ink-soft);
+    }
+
+    /* Stage Top Quick Action Strip (outside center muscle!) */
+    .quick-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .qbtn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-soft);
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 700;
+      min-height: 44px;
+      padding: 6px 11px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+    }
+    .qbtn:active { transform: scale(0.96); }
+    .qbtn.active {
+      background: var(--surface-2);
+      color: var(--ink);
+      border-color: var(--accent);
+    }
+    .qbtn.primary {
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+    .qbtn.primary.active {
+      background: var(--amber);
+      color: #0b0c0c;
+    }
+
+    /* Side / Bottom Inspector Panel */
+    .panel-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-title {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .card-tag {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    /* Sliders */
+    .slider-block {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .slider-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .slider-num {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--amber);
+    }
+    .slider-num.cyan { color: var(--accent); }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 44px;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: 99px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 24px;
+      height: 24px;
+      margin-top: -10px;
+      border-radius: 50%;
+      background: var(--amber);
+      border: 2px solid var(--bg);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
+    input[type="range"].zoom-slider::-webkit-slider-thumb {
+      background: var(--accent);
+    }
+    input[type="range"]::-moz-range-track {
+      height: 6px;
+      border-radius: 99px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--amber);
+      border: 2px solid var(--bg);
+    }
+    input[type="range"].zoom-slider::-moz-range-thumb {
+      background: var(--accent);
+    }
+
+    /* Preset Zoom Row */
+    .preset-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .preset-row button {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink-soft);
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 700;
+      min-height: 44px;
+      padding: 6px 6px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .preset-row button.active {
+      color: var(--ink);
+      border-color: var(--accent);
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+
+    /* Mode-specific visibility */
+    .lab-only { display: flex; flex-direction: column; gap: 10px; }
+    .clinical-only { display: none; flex-direction: column; gap: 10px; }
+    body[data-mode="clinical"] .lab-only { display: none; }
+    body[data-mode="clinical"] .clinical-only { display: flex; }
+
+    /* Lab Waveform & Bars */
+    canvas#waveCanvas {
+      width: 100%;
+      height: 76px;
+      display: block;
+      border-radius: 8px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border);
+    }
+
+    .load-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .lbar-row {
+      display: grid;
+      grid-template-columns: 78px 1fr 44px;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .lbar-track {
+      height: 8px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+    .lbar-fill {
+      height: 100%;
+      border-radius: 99px;
+      transition: width 0.08s linear;
+    }
+    .lbar-fill.amber { background: linear-gradient(90deg, #d87b2b, #f5b342); }
+    .lbar-fill.cyan { background: linear-gradient(90deg, #278ca6, #3ed8f2); }
+    .lbar-fill.emerald { background: linear-gradient(90deg, #288a5e, #44cf8c); }
+    .lbar-val {
+      font-family: var(--mono);
+      text-align: right;
+      font-size: 11px;
+      color: var(--ink-soft);
+    }
+
+    .phase-pills {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 4px;
+    }
+    .phase-pills button {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink-dim);
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 800;
+      min-height: 44px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .phase-pills button.active {
+      color: #050706;
+      background: var(--emerald);
+      border-color: var(--emerald);
+    }
+
+    .phase-desc {
+      font-size: 12px;
+      color: var(--ink-soft);
+      line-height: 1.5;
+    }
+
+    /* Clinical Explanation */
+    .exp-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .exp-box {
+      border-radius: 10px;
+      padding: 9px 10px;
+      background: var(--surface-2);
+      border-left: 3px solid var(--amber);
+      font-size: 12px;
+      line-height: 1.48;
+    }
+    .exp-box.stretch { border-left-color: var(--accent); }
+    .exp-box strong {
+      display: block;
+      font-size: 11px;
+      color: var(--ink-dim);
+      margin-bottom: 2px;
+    }
+
+    .care-note {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 10px 11px;
+      font-size: 12.5px;
+      line-height: 1.58;
+    }
+    .care-note strong {
+      display: block;
+      color: var(--emerald);
+      font-size: 11.5px;
+      margin-bottom: 3px;
+    }
+
+    .pen-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .pen-row button {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 11.5px;
+      font-weight: 700;
+      min-height: 44px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .pen-row button.active {
+      border-color: var(--amber);
+      box-shadow: inset 0 0 0 1px var(--amber);
+    }
+
+    .save-btn {
+      appearance: none;
+      width: 100%;
+      border: 0;
+      background: var(--emerald);
+      color: #fff;
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 800;
+      min-height: 46px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+    body[data-mode="lab"] .save-btn {
+      color: #06120c;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 10.5px;
+      color: var(--ink-dim);
+      padding: 6px 4px 0;
+      line-height: 1.5;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body data-mode="lab" data-clinical-tone="light">
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <div>
+          <div class="brand-title">Rooton 3D PRO Next｜リアル筋肉ラボ</div>
+          <div class="brand-sub">動きと連動して縮み・膨らみ・伸びる筋線維＆腱モデル</div>
+        </div>
+      </div>
+
+      <div class="pill-row">
+        <div class="seg" role="group" aria-label="部位切替">
+          <button type="button" id="sceneElbowBtn" class="active">💪 肘・腕</button>
+          <button type="button" id="sceneNeckBtn">📱 スマホ首</button>
+        </div>
+        <div class="seg" role="group" aria-label="表示モード切替">
+          <button type="button" id="modeClinicalBtn">🏥 院内</button>
+          <button type="button" id="modeLabBtn" class="active">🔬 漆黒ラボ</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <!-- Left / Main Visual Stage -->
+      <div class="stage-wrap">
+        <div class="telemetry" aria-label="計測メーター">
+          <div class="tel-cell">
+            <span class="tel-label">ANGLE</span>
+            <span class="tel-val" id="telAngle">90.5°</span>
+          </div>
+          <div class="tel-cell">
+            <span class="tel-label">TENSION</span>
+            <span class="tel-val amber" id="telTension">86%</span>
+            <div class="mini-bar"><span id="telTensionBar" style="width:86%"></span></div>
+          </div>
+          <div class="tel-cell">
+            <span class="tel-label" id="telLeverLabel">LEVER r/L</span>
+            <span class="tel-val cyan" id="telLever">0.99</span>
+          </div>
+          <div class="tel-cell">
+            <span class="tel-label" id="telPhaseLabel">PHASE 03/05</span>
+            <span class="tel-val emerald" id="telSpeed">+0°/s</span>
+          </div>
+        </div>
+
+        <div class="stage-shell" id="stageShell">
+          <canvas id="stageCanvas" aria-label="リアル筋肉アニメーション表示画面"></canvas>
+
+          <div class="split-badge a" id="splitLabelA">A 基準（伸びた状態）</div>
+          <div class="split-badge b" id="splitLabelB">B 動き（現在）</div>
+
+          <div class="ruler left" aria-hidden="true">
+            <span class="ruler-tag">ZOOM</span>
+            <div class="ruler-track">
+              <div class="ruler-line"></div>
+              <div class="ruler-fill" id="rulerZoomFill" style="height:0%"></div>
+              <div class="ruler-knob" id="rulerZoomKnob" style="bottom:0%"></div>
+            </div>
+            <span class="ruler-readout" id="rulerZoomVal">1.0x</span>
+          </div>
+
+          <div class="ruler right" aria-hidden="true">
+            <span class="ruler-tag" id="rulerRightTag">ANGLE</span>
+            <div class="ruler-track">
+              <div class="ruler-line"></div>
+              <div class="ruler-fill" id="rulerAngleFill" style="height:76%"></div>
+              <div class="ruler-knob" id="rulerAngleKnob" style="bottom:76%"></div>
+            </div>
+            <span class="ruler-readout" id="rulerAngleVal">91°</span>
+          </div>
+
+          <div class="load-chip" id="loadChip">高精細フレーム読込中…</div>
+        </div>
+
+        <div class="quick-strip">
+          <button type="button" class="qbtn primary" id="demoBtn">▶ 自動デモ</button>
+          <button type="button" class="qbtn" id="splitBtn">A/B 並べて比較</button>
+          <button type="button" class="qbtn active" id="labelsBtn">ラベル ON</button>
+          <button type="button" class="qbtn active hidden" id="fasciaBtn">筋膜ベール ON</button>
+          <button type="button" class="qbtn hidden" id="clinicalToneBtn">背景：明色</button>
+        </div>
+      </div>
+
+      <!-- Right / Bottom Control & Insight Column -->
+      <div class="panel-col">
+        <!-- Interactive Sliders & Macro Presets -->
+        <section class="card">
+          <div class="card-head">
+            <span class="card-title" id="ctrlTitle">肘の曲げ伸ばし（指でなぞっても動きます）</span>
+            <span class="card-tag" id="ctrlTag">60 FPS</span>
+          </div>
+
+          <div class="slider-block">
+            <div class="slider-top">
+              <span id="angleSliderName">肘の角度</span>
+              <span class="slider-num" id="angleReadout">90.5°</span>
+            </div>
+            <input type="range" id="angleSlider" min="0" max="30" step="0.1" value="23" aria-label="関節角度スライダー" />
+          </div>
+
+          <div class="slider-block">
+            <div class="slider-top">
+              <span>拡大ズーム</span>
+              <span class="slider-num cyan" id="zoomReadout">1.0x</span>
+            </div>
+            <input type="range" id="zoomSlider" class="zoom-slider" min="1.0" max="2.7" step="0.02" value="1.0" aria-label="拡大ズームスライダー" />
+          </div>
+
+          <div class="preset-row" id="presetRow"></div>
+        </section>
+
+        <!-- LAB MODE: Waveform, Bars & 5-Phase Choreography -->
+        <section class="card lab-only">
+          <div class="card-head">
+            <span class="card-title">動きの波形 ＆ 力のバランス</span>
+            <span class="card-tag" id="labPhaseBadge">PHASE 03 / 05</span>
+          </div>
+          <canvas id="waveCanvas" width="600" height="152" aria-label="角度と張力の波形グラフ"></canvas>
+
+          <div class="load-bars">
+            <div class="lbar-row">
+              <span id="bar1Name">縮む力</span>
+              <div class="lbar-track"><div class="lbar-fill amber" id="bar1Fill" style="width:86%"></div></div>
+              <span class="lbar-val" id="bar1Val">86%</span>
+            </div>
+            <div class="lbar-row">
+              <span id="bar2Name">伸び・張り</span>
+              <div class="lbar-track"><div class="lbar-fill cyan" id="bar2Fill" style="width:74%"></div></div>
+              <span class="lbar-val" id="bar2Val">74%</span>
+            </div>
+            <div class="lbar-row">
+              <span id="bar3Name">てこ効率</span>
+              <div class="lbar-track"><div class="lbar-fill emerald" id="bar3Fill" style="width:99%"></div></div>
+              <span class="lbar-val" id="bar3Val">0.99</span>
+            </div>
+          </div>
+
+          <div class="phase-pills" role="group" aria-label="デモ5ステップ">
+            <button type="button" data-phase="0" class="active" aria-label="ステップ1">01</button>
+            <button type="button" data-phase="1" aria-label="ステップ2">02</button>
+            <button type="button" data-phase="2" aria-label="ステップ3">03</button>
+            <button type="button" data-phase="3" aria-label="ステップ4">04</button>
+            <button type="button" data-phase="4" aria-label="ステップ5">05</button>
+          </div>
+          <p class="phase-desc" id="phaseDesc">10°からゆっくり曲げて、腕全体の連動と角度メーターを確認します。</p>
+        </section>
+
+        <!-- CLINICAL MODE: Plain Japanese Explanation, Fascia Cue, Annotation Pen & PNG Export -->
+        <section class="card clinical-only">
+          <div class="card-head">
+            <span class="card-title">お客様へそのまま見せる解説</span>
+            <span class="card-tag" id="clinBadge">連動中</span>
+          </div>
+
+          <div class="exp-grid">
+            <div class="exp-box">
+              <strong id="expShortTitle">縮んで働く側</strong>
+              <span id="expShortBody">力こぶ（上腕二頭筋）がぐっと膨らみ、肘を曲げています。</span>
+            </div>
+            <div class="exp-box stretch">
+              <strong id="expStretchTitle">引っぱられる側</strong>
+              <span id="expStretchBody">二の腕の裏側がなめらかに引き伸ばされています。</span>
+            </div>
+          </div>
+
+          <div class="care-note">
+            <strong id="careTitle">今日のやさしいセルフケア</strong>
+            <span id="careBody">硬くなった前腕・二の腕の付け根を指の腹でしっかり押さえて固定したまま、ゆっくり深呼吸しながら肘を伸ばします。</span>
+          </div>
+
+          <div class="pen-row" role="group" aria-label="手描きメモツール">
+            <button type="button" id="penOffBtn" class="active">操作モード</button>
+            <button type="button" id="penRedBtn">🔴 赤ペン</button>
+            <button type="button" id="penBlueBtn">🔵 青ペン</button>
+            <button type="button" id="penClearBtn">消す</button>
+          </div>
+
+          <button type="button" class="save-btn" id="exportBtn">説明シートを画像で保存</button>
+        </section>
+      </div>
+    </div>
+
+    <p class="footer-note">
+      ※体の動きの仕組みをわかりやすく伝える解説モデルです（医療行為ではありません）。既存の本番版・PRO版とは独立した試作スタジオです。
+    </p>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const SCENES = {
+        elbow: {
+          id: 'elbow',
+          title: '肘・腕の曲げ伸ばし',
+          ctrlTitle: '肘の曲げ伸ばし（指でなぞっても動きます）',
+          angleSliderName: '肘の角度',
+          leverLabel: 'LEVER r/L',
+          splitA: 'A 基準（10°）',
+          splitB: 'B 動き',
+          bar1Name: '縮む力',
+          bar2Name: '裏の伸び',
+          bar3Name: 'てこ比 r/L',
+          dir: './assets/elbow/',
+          hasFascia: false,
+          presets: [
+            { id: 'full', label: '全体 1.0x', zoom: 1.0, fx: 0.50, fy: 0.50 },
+            { id: 'biceps', label: '力こぶ・腱 2.3x', zoom: 2.32, fxKey: 'biceps', fyKey: 'tendon', fyBias: -0.06 },
+            { id: 'forearm', label: '前腕・手首 2.2x', zoom: 2.20, fxKey: 'flexors', fyKey: 'flexors', fyBias: 0.02 }
+          ],
+          labels: [
+            { key: 'biceps', text: '力こぶ', sub: 'BICEPS', side: 'left', yBias: -28, color: '#f5b342', labOnly: false },
+            { key: 'brachialis', text: '上腕筋', sub: 'BRACHIALIS', side: 'left', yBias: 4, color: '#3ed8f2', labOnly: true },
+            { key: 'tendon', text: '白い腱', sub: 'TENDON', side: 'left', yBias: 30, color: '#e8dec8', labOnly: false },
+            { key: 'flexors', text: '前腕の筋', sub: 'FLEXORS', side: 'right', yBias: 34, color: '#3ed8f2', labOnly: false }
+          ],
+          paths: [
+            { from: 'shoulder', to: 'biceps', color: '#f5b342', role: 'tension' },
+            { from: 'biceps', to: 'tendon', color: '#f5b342', role: 'tension' },
+            { from: 'brachialis', to: 'tendon', color: '#3ed8f2', role: 'stretch' },
+            { from: 'elbow', to: 'flexors', color: '#3ed8f2', role: 'stretch' },
+            { from: 'flexors', to: 'wrist', color: '#f5b342', role: 'tension' }
+          ],
+          phases: [
+            { name: '01 全体動作', desc: '10°からゆっくり曲げて、腕全体の連動と角度メーターを確認します。', frameFrac: 0.18, zoom: 1.0, split: false, focus: 'full' },
+            { name: '02 A/B比較', desc: '左の基準（10°）と右の動きを並べて、力こぶの膨らみ差をひと目で比べます。', frameFrac: 0.78, zoom: 1.0, split: true, focus: 'full' },
+            { name: '03 力こぶ拡大', desc: '最もてこ比が高まる角度で、筋腹の膨らみと白い腱のつながりを2.3倍で観察します。', frameFrac: 0.80, zoom: 2.32, split: false, focus: 'biceps' },
+            { name: '04 前腕・手首', desc: '肘から前腕・手首へ力が伝わるラインを光の粒で追います。', frameFrac: 0.96, zoom: 2.20, split: false, focus: 'forearm' },
+            { name: '05 ゆっくり戻し', desc: '力を抜きながら元の位置へ戻し、二の腕と腱の張りをリセットします。', frameFrac: 0.04, zoom: 1.0, split: false, focus: 'full' }
+          ],
+          defaultFrame: 23
+        },
+        neck: {
+          id: 'neck',
+          title: 'スマホ首・巻き肩',
+          ctrlTitle: 'スマホ首・巻き肩（指でなぞっても動きます）',
+          angleSliderName: '頭の前傾角',
+          leverLabel: 'LOAD ×比',
+          splitA: 'A よい姿勢（0°）',
+          splitB: 'B 前傾（現在）',
+          bar1Name: '前の縮み',
+          bar2Name: '裏の張り',
+          bar3Name: '首負担比',
+          dir: './assets/neck/',
+          fasciaDir: './assets/neck_fascia/',
+          hasFascia: true,
+          presets: [
+            { id: 'full', label: '全体 1.0x', zoom: 1.0, fx: 0.48, fy: 0.50 },
+            { id: 'front', label: '首前・胸 2.1x', zoom: 2.12, fxKey: 'scm', fyKey: 'clavicle', fyBias: 0.03 },
+            { id: 'back', label: '首裏・肩甲骨 2.2x', zoom: 2.20, fxKey: 'trap', fyKey: 'levator', fyBias: 0.03 }
+          ],
+          labels: [
+            { key: 'scm', text: '首前の筋', sub: 'SCM', side: 'right', yBias: 0, color: '#f5b342', labOnly: false },
+            { key: 'pec', text: '胸の筋', sub: 'PEC MAJOR', side: 'right', yBias: 0, color: '#f5b342', labOnly: false },
+            { key: 'levator', text: '肩甲挙筋', sub: 'LEVATOR', side: 'left', yBias: -34, color: '#3ed8f2', labOnly: true },
+            { key: 'trap', text: '首裏・僧帽筋', clinText: '首裏の筋', sub: 'TRAPEZIUS', side: 'left', yBias: 10, color: '#3ed8f2', labOnly: false }
+          ],
+          paths: [
+            { from: 'ear', to: 'scm', color: '#f5b342', role: 'tension' },
+            { from: 'scm', to: 'clavicle', color: '#f5b342', role: 'tension' },
+            { from: 'clavicle', to: 'pec', color: '#f5b342', role: 'tension' },
+            { from: 'c7', to: 'trap', color: '#3ed8f2', role: 'stretch' },
+            { from: 'trap', to: 'levator', color: '#3ed8f2', role: 'stretch' },
+            { from: 'levator', to: 'ear', color: '#3ed8f2', role: 'stretch' }
+          ],
+          phases: [
+            { name: '01 よい姿勢', desc: '頭が背骨の上に自然に乗り、前後の筋膜バランスが整った基準姿勢です。', frameFrac: 0.04, zoom: 1.0, split: false, focus: 'full' },
+            { name: '02 姿勢A/B比較', desc: '左の基準姿勢と右の前傾姿勢を並べ、首が前へ出る変化を確認します。', frameFrac: 0.88, zoom: 1.0, split: true, focus: 'full' },
+            { name: '03 首前・胸拡大', desc: 'スマホ姿勢で縮みやすい首前・鎖骨・大胸筋（赤系）を拡大観察します。', frameFrac: 0.96, zoom: 2.12, split: false, focus: 'front' },
+            { name: '04 首裏・肩甲骨', desc: '引っぱられて張りやすい首裏・僧帽筋（青系）の伸びを確認します。', frameFrac: 0.96, zoom: 2.20, split: false, focus: 'back' },
+            { name: '05 元の位置へ', desc: 'あごを軽く引き戻し、首裏の張りがふっとゆるむ動きを見ます。', frameFrac: 0.0, zoom: 1.0, split: false, focus: 'full' }
+          ],
+          defaultFrame: 18
+        }
+      };
+
+      const state = {
+        sceneId: 'elbow',
+        mode: 'lab', // 'lab' | 'clinical'
+        clinicalTone: 'light', // 'light' | 'dark'
+        frameFloat: 23,
+        targetFrame: 23,
+        prevAngle: 90.5,
+        angleVel: 0,
+        zoom: 1.0,
+        targetZoom: 1.0,
+        focusPreset: 'full',
+        focusX: 0.5,
+        focusY: 0.5,
+        targetFocusX: 0.5,
+        targetFocusY: 0.5,
+        split: false,
+        labels: true,
+        fasciaOn: true,
+        fasciaAlpha: 1.0,
+        demoPlaying: false,
+        demoClock: 0,
+        activePhase: 0,
+        penMode: 'off', // 'off' | 'red' | 'blue'
+        strokes: [],
+        activeStroke: null,
+        dragging: false,
+        dragStartX: 0,
+        dragStartFrame: 0,
+        lastTickMs: performance.now(),
+        waveHistory: []
+      };
+
+      const cache = {
+        elbow: { meta: null, imgs: [], fascia: [], loaded: 0, loading: false, silent: false },
+        neck: { meta: null, imgs: [], fascia: [], loaded: 0, loading: false, silent: false }
+      };
+
+      const rootStyles = getComputedStyle(document.documentElement);
+      const FONT_MONO = rootStyles.getPropertyValue('--mono').trim() || 'ui-monospace, monospace';
+      const FONT_SANS = rootStyles.getPropertyValue('--sans').trim() || 'sans-serif';
+
+      // DOM refs
+      const stageCanvas = document.getElementById('stageCanvas');
+      const stageCtx = stageCanvas.getContext('2d');
+      const stageShell = document.getElementById('stageShell');
+      const waveCanvas = document.getElementById('waveCanvas');
+      const waveCtx = waveCanvas.getContext('2d');
+      const angleSlider = document.getElementById('angleSlider');
+      const zoomSlider = document.getElementById('zoomSlider');
+      const loadChip = document.getElementById('loadChip');
+      const fasciaBtn = document.getElementById('fasciaBtn');
+      const clinicalToneBtn = document.getElementById('clinicalToneBtn');
+      const demoBtn = document.getElementById('demoBtn');
+      const splitBtn = document.getElementById('splitBtn');
+      const labelsBtn = document.getElementById('labelsBtn');
+      const presetRow = document.getElementById('presetRow');
+
+      // Particles seeded deterministically
+      const particles = [];
+      for (let i = 0; i < 42; i++) {
+        particles.push({
+          pathIdx: i,
+          t: (i * 0.273) % 1,
+          speed: 0.28 + (i % 5) * 0.06,
+          jitter: ((i % 7) - 3) * 0.0022,
+          size: 1.7 + (i % 3) * 0.65
+        });
+      }
+
+      function loadImage(src) {
+        return new Promise((resolve) => {
+          const img = new Image();
+          img.decoding = 'async';
+          img.onload = () => resolve(img);
+          img.onerror = () => resolve(null);
+          img.src = src;
+        });
+      }
+
+      async function ensureSceneLoaded(sceneId, silent) {
+        const sc = SCENES[sceneId];
+        const bucket = cache[sceneId];
+        if (bucket.meta && bucket.loaded >= bucket.meta.frameCount) {
+          if (state.sceneId === sceneId) loadChip.classList.remove('show');
+          return;
+        }
+        if (bucket.loading) {
+          if (!silent) {
+            bucket.silent = false;
+            if (state.sceneId === sceneId) {
+              loadChip.classList.add('show');
+              const total = bucket.meta ? bucket.meta.frameCount : 0;
+              loadChip.textContent = total ? `フレーム読込 ${bucket.loaded}/${total}` : `${sc.title} を読込中…`;
+            }
+          }
+          return;
+        }
+        bucket.loading = true;
+        bucket.silent = !!silent;
+        if (!bucket.silent && state.sceneId === sceneId) {
+          loadChip.classList.add('show');
+          loadChip.textContent = `${sc.title} を読込中…`;
+        }
+
+        try {
+          if (!bucket.meta) {
+            const res = await fetch(sc.dir + 'metrics.json');
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            bucket.meta = await res.json();
+            bucket.imgs = new Array(bucket.meta.frameCount).fill(null);
+            if (sc.hasFascia) bucket.fascia = new Array(bucket.meta.frameCount).fill(null);
+            if (state.sceneId === sceneId && state.waveHistory.length < 4) seedWaveHistory(sceneId);
+          }
+
+          const n = bucket.meta.frameCount;
+          // Priority frames for instant first paint
+          const prio = Array.from(new Set([0, Math.min(n - 1, sc.defaultFrame), Math.floor(n / 2), n - 1]));
+          await Promise.all(prio.map(async (idx) => {
+            const f = bucket.meta.frames[idx];
+            if (!bucket.imgs[idx]) bucket.imgs[idx] = await loadImage(sc.dir + f.file);
+            if (sc.hasFascia && !bucket.fascia[idx]) bucket.fascia[idx] = await loadImage(sc.fasciaDir + f.fasciaFile);
+          }));
+          bucket.loaded = bucket.imgs.filter(Boolean).length;
+
+          // Progressive background stream in batches of 5
+          for (let i = 0; i < n; i += 5) {
+            const batch = [];
+            for (let j = i; j < Math.min(n, i + 5); j++) {
+              const f = bucket.meta.frames[j];
+              if (!bucket.imgs[j]) {
+                batch.push(loadImage(sc.dir + f.file).then((im) => { bucket.imgs[j] = im; }));
+              }
+              if (sc.hasFascia && !bucket.fascia[j]) {
+                batch.push(loadImage(sc.fasciaDir + f.fasciaFile).then((im) => { bucket.fascia[j] = im; }));
+              }
+            }
+            if (batch.length) await Promise.all(batch);
+            bucket.loaded = bucket.imgs.filter(Boolean).length;
+            if (!bucket.silent && state.sceneId === sceneId && bucket.loaded < n) {
+              loadChip.classList.add('show');
+              loadChip.textContent = `フレーム読込 ${bucket.loaded}/${n}`;
+            }
+          }
+          bucket.loading = false;
+          if (state.sceneId === sceneId) {
+            loadChip.classList.remove('show');
+          }
+        } catch (err) {
+          bucket.loading = false;
+          if (state.sceneId === sceneId) {
+            loadChip.classList.add('show');
+            loadChip.textContent = '読込に失敗しました（再切替で再試行）';
+          }
+        }
+      }
+
+      function seedWaveHistory(sceneId) {
+        const meta = cache[sceneId].meta;
+        if (!meta || !meta.frames.length) return;
+        const sc = SCENES[sceneId];
+        const end = Math.min(meta.frames.length - 1, sc.defaultFrame);
+        state.waveHistory = [];
+        for (let i = 0; i <= end; i++) {
+          const f = meta.frames[i];
+          state.waveHistory.push({ tension: f.tensionPct, stretch: f.stretchPct });
+        }
+      }
+
+      function getNearestLoaded(arr, idx) {
+        if (!arr || !arr.length) return null;
+        if (arr[idx]) return arr[idx];
+        for (let d = 1; d < arr.length; d++) {
+          if (idx - d >= 0 && arr[idx - d]) return arr[idx - d];
+          if (idx + d < arr.length && arr[idx + d]) return arr[idx + d];
+        }
+        return null;
+      }
+
+      function getInterpolatedFrameMeta(sceneId, frameFloat) {
+        const meta = cache[sceneId].meta;
+        if (!meta || !meta.frames.length) return null;
+        const maxI = meta.frames.length - 1;
+        const clamped = Math.max(0, Math.min(maxI, frameFloat));
+        const lo = Math.floor(clamped);
+        const hi = Math.min(maxI, lo + 1);
+        const frac = clamped - lo;
+        const a = meta.frames[lo];
+        const b = meta.frames[hi];
+        const pts = {};
+        for (const k of Object.keys(a.points)) {
+          pts[k] = [
+            a.points[k][0] + (b.points[k][0] - a.points[k][0]) * frac,
+            a.points[k][1] + (b.points[k][1] - a.points[k][1]) * frac
+          ];
+        }
+        return {
+          index: Math.round(clamped),
+          angleDeg: a.angleDeg + (b.angleDeg - a.angleDeg) * frac,
+          leverRatio: a.leverRatio + (b.leverRatio - a.leverRatio) * frac,
+          tensionPct: a.tensionPct + (b.tensionPct - a.tensionPct) * frac,
+          stretchPct: a.stretchPct + (b.stretchPct - a.stretchPct) * frac,
+          gripPct: a.gripPct + (b.gripPct - a.gripPct) * frac,
+          points: pts
+        };
+      }
+
+      function rebuildPresets() {
+        const sc = SCENES[state.sceneId];
+        presetRow.innerHTML = '';
+        sc.presets.forEach((pr) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = pr.label;
+          btn.className = state.focusPreset === pr.id ? 'active' : '';
+          btn.addEventListener('click', () => {
+            state.demoPlaying = false;
+            demoBtn.classList.remove('active');
+            demoBtn.textContent = '▶ 自動デモ';
+            state.focusPreset = pr.id;
+            state.targetZoom = pr.zoom;
+            zoomSlider.value = String(pr.zoom);
+            updatePresetActiveUI();
+          });
+          presetRow.appendChild(btn);
+        });
+      }
+
+      function updatePresetActiveUI() {
+        const sc = SCENES[state.sceneId];
+        Array.from(presetRow.children).forEach((el, idx) => {
+          el.classList.toggle('active', sc.presets[idx]?.id === state.focusPreset);
+        });
+      }
+
+      function syncPhaseUI() {
+        const sc = SCENES[state.sceneId];
+        document.getElementById('phaseDesc').textContent = sc.phases[state.activePhase].desc;
+        document.querySelectorAll('.phase-pills button').forEach((b, i) => {
+          const isActive = i === state.activePhase;
+          b.classList.toggle('active', isActive);
+          b.setAttribute('aria-pressed', String(isActive));
+        });
+      }
+
+      function syncSceneUI() {
+        const sc = SCENES[state.sceneId];
+        const maxFrame = cache[state.sceneId].meta ? cache[state.sceneId].meta.frameCount - 1 : (state.sceneId === 'elbow' ? 30 : 24);
+        angleSlider.max = String(maxFrame);
+        angleSlider.value = String(state.targetFrame);
+        document.getElementById('ctrlTitle').textContent = sc.ctrlTitle;
+        document.getElementById('angleSliderName').textContent = sc.angleSliderName;
+        document.getElementById('telLeverLabel').textContent = sc.leverLabel;
+        document.getElementById('bar1Name').textContent = sc.bar1Name;
+        document.getElementById('bar2Name').textContent = sc.bar2Name;
+        document.getElementById('bar3Name').textContent = sc.bar3Name;
+        document.getElementById('splitLabelA').textContent = sc.splitA;
+        document.getElementById('splitLabelB').textContent = sc.splitB;
+        const elbowBtn = document.getElementById('sceneElbowBtn');
+        const neckBtn = document.getElementById('sceneNeckBtn');
+        elbowBtn.classList.toggle('active', state.sceneId === 'elbow');
+        neckBtn.classList.toggle('active', state.sceneId === 'neck');
+        elbowBtn.setAttribute('aria-pressed', String(state.sceneId === 'elbow'));
+        neckBtn.setAttribute('aria-pressed', String(state.sceneId === 'neck'));
+        fasciaBtn.classList.toggle('hidden', !sc.hasFascia);
+        syncPhaseUI();
+        rebuildPresets();
+      }
+
+      function syncModeUI() {
+        document.body.dataset.mode = state.mode;
+        document.body.dataset.clinicalTone = state.clinicalTone;
+        const clinBtn = document.getElementById('modeClinicalBtn');
+        const labBtn = document.getElementById('modeLabBtn');
+        clinBtn.classList.toggle('active', state.mode === 'clinical');
+        labBtn.classList.toggle('active', state.mode === 'lab');
+        clinBtn.setAttribute('aria-pressed', String(state.mode === 'clinical'));
+        labBtn.setAttribute('aria-pressed', String(state.mode === 'lab'));
+        clinicalToneBtn.classList.toggle('hidden', state.mode !== 'clinical');
+        clinicalToneBtn.textContent = state.clinicalTone === 'light' ? '背景：明色' : '背景：濃色';
+        clinicalToneBtn.setAttribute('aria-pressed', String(state.clinicalTone === 'dark'));
+        if (state.mode === 'lab' && state.penMode !== 'off') {
+          state.penMode = 'off';
+          syncPenUI();
+        }
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) {
+          metaTheme.setAttribute('content', state.mode === 'lab' ? '#050706' : (state.clinicalTone === 'dark' ? '#0c1512' : '#f5f1e9'));
+        }
+      }
+
+      function syncPenUI() {
+        stageCanvas.classList.toggle('drawing', state.penMode !== 'off');
+        const offB = document.getElementById('penOffBtn');
+        const redB = document.getElementById('penRedBtn');
+        const blueB = document.getElementById('penBlueBtn');
+        offB.classList.toggle('active', state.penMode === 'off');
+        redB.classList.toggle('active', state.penMode === 'red');
+        blueB.classList.toggle('active', state.penMode === 'blue');
+        offB.setAttribute('aria-pressed', String(state.penMode === 'off'));
+        redB.setAttribute('aria-pressed', String(state.penMode === 'red'));
+        blueB.setAttribute('aria-pressed', String(state.penMode === 'blue'));
+      }
+
+      function syncSplitUI() {
+        splitBtn.classList.toggle('active', state.split);
+        splitBtn.setAttribute('aria-pressed', String(state.split));
+        stageShell.classList.toggle('is-split', state.split);
+        labelsBtn.disabled = state.split;
+        labelsBtn.style.opacity = state.split ? '0.45' : '';
+      }
+
+      function computeFocusTarget(fMeta) {
+        const sc = SCENES[state.sceneId];
+        const pr = sc.presets.find((p) => p.id === state.focusPreset) || sc.presets[0];
+        if (!fMeta || pr.id === 'full') {
+          return { x: pr.fx || 0.5, y: pr.fy || 0.5 };
+        }
+        const px = fMeta.points[pr.fxKey]?.[0] ?? 0.5;
+        const py = (fMeta.points[pr.fyKey]?.[1] ?? 0.5) + (pr.fyBias || 0);
+        return { x: Math.max(0.2, Math.min(0.8, px)), y: Math.max(0.2, Math.min(0.8, py)) };
+      }
+
+      function resizeCanvasToDisplay() {
+        const rect = stageShell.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = Math.max(100, Math.round(rect.width * dpr));
+        const h = Math.max(100, Math.round(rect.height * dpr));
+        if (stageCanvas.width !== w || stageCanvas.height !== h) {
+          stageCanvas.width = w;
+          stageCanvas.height = h;
+        }
+        return { w, h, dpr, cssW: rect.width, cssH: rect.height };
+      }
+
+      function drawImageFitTransformed(ctx, img, box, zoom, fx, fy, filterStr, extraAlpha) {
+        if (!img) return null;
+        const pad = Math.min(box.w, box.h) * 0.055;
+        const availW = Math.max(10, box.w - pad * 2);
+        const availH = Math.max(10, box.h - pad * 2);
+        const imgAspect = img.naturalWidth / img.naturalHeight;
+        const boxAspect = availW / availH;
+        let dw, dh;
+        if (imgAspect > boxAspect) {
+          dw = availW;
+          dh = dw / imgAspect;
+        } else {
+          dh = availH;
+          dw = dh * imgAspect;
+        }
+        const baseX = box.x + (box.w - dw) * 0.5;
+        const baseY = box.y + (box.h - dh) * 0.5;
+
+        const focusPxX = baseX + fx * dw;
+        const focusPxY = baseY + fy * dh;
+        const viewCx = box.x + box.w * 0.5;
+        const viewCy = box.y + box.h * 0.5;
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(box.x, box.y, box.w, box.h);
+        ctx.clip();
+        if (extraAlpha !== undefined) ctx.globalAlpha = extraAlpha;
+        if (filterStr) ctx.filter = filterStr;
+        ctx.translate(viewCx, viewCy);
+        ctx.scale(zoom, zoom);
+        ctx.translate(-focusPxX, -focusPxY);
+        ctx.drawImage(img, baseX, baseY, dw, dh);
+        ctx.restore();
+
+        return {
+          toScreen: (nx, ny) => ({
+            x: (baseX + nx * dw - focusPxX) * zoom + viewCx,
+            y: (baseY + ny * dh - focusPxY) * zoom + viewCy
+          })
+        };
+      }
+
+      function drawProtractorArc(ctx, toScreen, fMeta, dpr) {
+        const sc = SCENES[state.sceneId];
+        ctx.save();
+        if (sc.id === 'elbow') {
+          const e = toScreen(fMeta.points.elbow[0], fMeta.points.elbow[1]);
+          const s = toScreen(fMeta.points.shoulder[0], fMeta.points.shoulder[1]);
+          const w = toScreen(fMeta.points.wrist[0], fMeta.points.wrist[1]);
+          const a1 = Math.atan2(s.y - e.y, s.x - e.x);
+          const a2 = Math.atan2(w.y - e.y, w.x - e.x);
+          const r = 42 * dpr;
+
+          ctx.strokeStyle = 'rgba(62, 216, 242, 0.78)';
+          ctx.lineWidth = 1.6 * dpr;
+          ctx.beginPath();
+          // Draw interior flexion arc cleanly
+          const diff = ((a2 - a1 + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+          ctx.arc(e.x, e.y, r, a1, a1 + diff, diff < 0);
+          ctx.stroke();
+
+          // Small tick marks along arc
+          const steps = 6;
+          for (let i = 0; i <= steps; i++) {
+            const ang = a1 + diff * (i / steps);
+            ctx.beginPath();
+            ctx.moveTo(e.x + Math.cos(ang) * (r - 4 * dpr), e.y + Math.sin(ang) * (r - 4 * dpr));
+            ctx.lineTo(e.x + Math.cos(ang) * (r + 3 * dpr), e.y + Math.sin(ang) * (r + 3 * dpr));
+            ctx.stroke();
+          }
+
+          // Joint node + crisp angle badge outside arc
+          ctx.fillStyle = '#3ed8f2';
+          ctx.beginPath();
+          ctx.arc(e.x, e.y, 4 * dpr, 0, Math.PI * 2);
+          ctx.fill();
+
+          const midA = a1 + diff * 0.5;
+          const tx = e.x + Math.cos(midA) * (r + 22 * dpr);
+          const ty = e.y + Math.sin(midA) * (r + 22 * dpr);
+          const degTxt = `${Math.round(fMeta.angleDeg)}°`;
+          ctx.font = `800 ${11 * dpr}px ${FONT_MONO}`;
+          const dw = ctx.measureText(degTxt).width + 10 * dpr;
+          ctx.fillStyle = 'rgba(5, 7, 6, 0.78)';
+          ctx.beginPath();
+          ctx.roundRect(tx - dw * 0.5, ty - 9 * dpr, dw, 18 * dpr, 4 * dpr);
+          ctx.fill();
+          ctx.fillStyle = '#3ed8f2';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(degTxt, tx, ty + 0.5 * dpr);
+        } else {
+          const c7 = toScreen(fMeta.points.c7[0], fMeta.points.c7[1]);
+          const ear = toScreen(fMeta.points.ear[0], fMeta.points.ear[1]);
+          const r = 46 * dpr;
+          const vertA = -Math.PI / 2;
+          const curA = Math.atan2(ear.y - c7.y, ear.x - c7.x);
+          const diff = ((curA - vertA + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+
+          ctx.setLineDash([4 * dpr, 4 * dpr]);
+          ctx.strokeStyle = 'rgba(244, 239, 230, 0.35)';
+          ctx.lineWidth = 1.2 * dpr;
+          ctx.beginPath();
+          ctx.moveTo(c7.x, c7.y);
+          ctx.lineTo(c7.x, c7.y - r * 1.45);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          ctx.strokeStyle = 'rgba(62, 216, 242, 0.85)';
+          ctx.lineWidth = 1.8 * dpr;
+          ctx.beginPath();
+          ctx.arc(c7.x, c7.y, r, vertA, curA, diff < 0);
+          ctx.stroke();
+
+          ctx.fillStyle = '#3ed8f2';
+          ctx.beginPath();
+          ctx.arc(c7.x, c7.y, 4 * dpr, 0, Math.PI * 2);
+          ctx.fill();
+
+          const tx = c7.x + Math.cos(vertA + diff * 0.5) * (r + 18 * dpr);
+          const ty = c7.y + Math.sin(vertA + diff * 0.5) * (r + 18 * dpr);
+          const degTxt = `+${Math.round(fMeta.angleDeg)}°`;
+          ctx.font = `800 ${11 * dpr}px ${FONT_MONO}`;
+          const dw = ctx.measureText(degTxt).width + 10 * dpr;
+          ctx.fillStyle = 'rgba(5, 7, 6, 0.78)';
+          ctx.beginPath();
+          ctx.roundRect(tx - dw * 0.5, ty - 9 * dpr, dw, 18 * dpr, 4 * dpr);
+          ctx.fill();
+          ctx.fillStyle = '#3ed8f2';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(degTxt, tx, ty + 0.5 * dpr);
+        }
+        ctx.restore();
+      }
+
+      function drawParticles(ctx, toScreen, fMeta, dpr, dtSec) {
+        const sc = SCENES[state.sceneId];
+        const intensity = 0.45 + 0.55 * (fMeta.tensionPct / 100);
+        ctx.save();
+        for (const p of particles) {
+          const path = sc.paths[p.pathIdx % sc.paths.length];
+          p.t = (p.t + dtSec * p.speed * intensity) % 1;
+          const a = fMeta.points[path.from];
+          const b = fMeta.points[path.to];
+          if (!a || !b) continue;
+          const nx = a[0] + (b[0] - a[0]) * p.t + p.jitter;
+          const ny = a[1] + (b[1] - a[1]) * p.t;
+          const pt = toScreen(nx, ny);
+          const fade = Math.sin(p.t * Math.PI);
+
+          ctx.globalAlpha = fade * (0.45 + 0.50 * intensity);
+          ctx.fillStyle = path.color;
+          ctx.shadowColor = path.color;
+          ctx.shadowBlur = 9 * dpr;
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, p.size * dpr, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      function drawCallouts(ctx, toScreen, fMeta, dpr, cssW, cssH, isLab) {
+        const sc = SCENES[state.sceneId];
+        const items = sc.labels.filter((lb) => isLab || !lb.labOnly);
+        const padSide = 40 * dpr; // stays strictly clear of side rulers!
+        const occupiedLeft = [];
+        const occupiedRight = [];
+
+        function safeY(rawY, side) {
+          const arr = side === 'left' ? occupiedLeft : occupiedRight;
+          const minY = 50 * dpr;
+          const maxY = (cssH - 46) * dpr;
+          let y = Math.max(minY, Math.min(maxY, rawY));
+          for (let tries = 0; tries < 6; tries++) {
+            let bumped = false;
+            for (const oy of arr) {
+              if (Math.abs(y - oy) < 30 * dpr) {
+                y = Math.min(maxY, oy + 32 * dpr);
+                bumped = true;
+              }
+            }
+            if (!bumped) break;
+          }
+          arr.push(y);
+          return y;
+        }
+
+        ctx.save();
+        const fontSize = Math.max(9.5, Math.min(11.5, cssW * 0.029)) * dpr;
+        ctx.font = `700 ${fontSize}px ${FONT_SANS}`;
+
+        for (const lb of items) {
+          const np = fMeta.points[lb.key];
+          if (!np) continue;
+          const pt = toScreen(np[0], np[1]);
+          if (pt.x < 10 * dpr || pt.x > (cssW - 10) * dpr || pt.y < 10 * dpr || pt.y > (cssH - 10) * dpr) continue;
+
+          const text = (!isLab && lb.clinText) ? lb.clinText : lb.text;
+          const tw = ctx.measureText(text).width;
+          const bw = tw + 14 * dpr;
+          const bh = 21 * dpr;
+          const by = safeY(pt.y - 16 * dpr + (lb.yBias || 0) * dpr, lb.side);
+          const bx = lb.side === 'left' ? padSide : (cssW * dpr - padSide - bw);
+          const anchorX = lb.side === 'left' ? bx + bw : bx;
+          const anchorY = by + bh * 0.5;
+
+          // Thin elbow leader line
+          ctx.strokeStyle = isLab ? 'rgba(244, 239, 230, 0.55)' : (state.clinicalTone === 'dark' ? 'rgba(244, 239, 230, 0.5)' : 'rgba(30, 36, 33, 0.45)');
+          ctx.lineWidth = 1.15 * dpr;
+          ctx.beginPath();
+          ctx.moveTo(pt.x, pt.y);
+          const elbowX = (pt.x + anchorX) * 0.52;
+          ctx.lineTo(elbowX, anchorY);
+          ctx.lineTo(anchorX, anchorY);
+          ctx.stroke();
+
+          // Dot at muscle origin
+          ctx.fillStyle = lb.color;
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, 3.2 * dpr, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Clean badge
+          ctx.fillStyle = isLab
+            ? 'rgba(8, 12, 11, 0.86)'
+            : (state.clinicalTone === 'dark' ? 'rgba(18, 29, 25, 0.88)' : 'rgba(255, 253, 249, 0.92)');
+          ctx.strokeStyle = lb.color;
+          ctx.lineWidth = 1.1 * dpr;
+          ctx.beginPath();
+          ctx.roundRect(bx, by, bw, bh, 5 * dpr);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = isLab
+            ? '#f4efe6'
+            : (state.clinicalTone === 'dark' ? '#f4efe6' : '#1e2421');
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(text, bx + bw * 0.5, by + bh * 0.53);
+        }
+        ctx.restore();
+      }
+
+      function drawStrokes(ctx, w, h) {
+        if (!state.strokes.length && !state.activeStroke) return;
+        const all = state.activeStroke ? [...state.strokes, state.activeStroke] : state.strokes;
+        ctx.save();
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        for (const s of all) {
+          if (s.pts.length < 2) continue;
+          ctx.strokeStyle = s.color;
+          ctx.lineWidth = Math.max(2.5, w * 0.0075);
+          ctx.beginPath();
+          ctx.moveTo(s.pts[0].x * w, s.pts[0].y * h);
+          for (let i = 1; i < s.pts.length; i++) {
+            ctx.lineTo(s.pts[i].x * w, s.pts[i].y * h);
+          }
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      function updateTelemetryAndPanels(fMeta) {
+        const sc = SCENES[state.sceneId];
+        const angTxt = `${fMeta.angleDeg.toFixed(1)}°`;
+        const tens = Math.round(fMeta.tensionPct);
+        const str = Math.round(fMeta.stretchPct);
+        const lev = sc.id === 'elbow' ? fMeta.leverRatio.toFixed(2) : `×${fMeta.leverRatio.toFixed(2)}`;
+
+        document.getElementById('angleReadout').textContent = angTxt;
+        document.getElementById('zoomReadout').textContent = `${state.zoom.toFixed(1)}x`;
+        document.getElementById('telAngle').textContent = angTxt;
+        document.getElementById('telTension').textContent = `${tens}%`;
+        document.getElementById('telTensionBar').style.width = `${tens}%`;
+        document.getElementById('telLever').textContent = lev;
+        document.getElementById('telSpeed').textContent = `${state.angleVel >= 0 ? '+' : ''}${Math.round(state.angleVel)}°/s`;
+        document.getElementById('telPhaseLabel').textContent = `PHASE 0${state.activePhase + 1}/05`;
+        document.getElementById('labPhaseBadge').textContent = `PHASE 0${state.activePhase + 1} / 05`;
+
+        // Rulers
+        const zPct = Math.round(((state.zoom - 1.0) / 1.7) * 100);
+        const maxFrame = cache[state.sceneId].meta ? cache[state.sceneId].meta.frameCount - 1 : (sc.id === 'elbow' ? 30 : 24);
+        const aPct = Math.round((state.frameFloat / maxFrame) * 100);
+        document.getElementById('splitLabelB').textContent = `${sc.splitB}（${Math.round(fMeta.angleDeg)}°）`;
+        document.getElementById('rulerZoomFill').style.height = `${zPct}%`;
+        document.getElementById('rulerZoomKnob').style.bottom = `${zPct}%`;
+        document.getElementById('rulerZoomVal').textContent = `${state.zoom.toFixed(1)}x`;
+        document.getElementById('rulerAngleFill').style.height = `${aPct}%`;
+        document.getElementById('rulerAngleKnob').style.bottom = `${aPct}%`;
+        document.getElementById('rulerAngleVal').textContent = `${Math.round(fMeta.angleDeg)}°`;
+
+        // Lab bars
+        document.getElementById('bar1Fill').style.width = `${tens}%`;
+        document.getElementById('bar1Val').textContent = `${tens}%`;
+        document.getElementById('bar2Fill').style.width = `${str}%`;
+        document.getElementById('bar2Val').textContent = `${str}%`;
+        const levPct = sc.id === 'elbow' ? Math.round(fMeta.leverRatio * 100) : Math.round((fMeta.leverRatio / 3.1) * 100);
+        document.getElementById('bar3Fill').style.width = `${Math.min(100, levPct)}%`;
+        document.getElementById('bar3Val').textContent = lev;
+
+        // Clinical plain-Japanese dynamic insight
+        if (sc.id === 'elbow') {
+          if (fMeta.angleDeg < 35) {
+            document.getElementById('expShortBody').textContent = '力こぶ（上腕二頭筋）がゆったり伸び、肘まわりが休まった位置です。';
+            document.getElementById('expStretchBody').textContent = '二の腕の裏側も無理なく保たれています。';
+            document.getElementById('careBody').textContent = 'デスクワークで肘が曲がりっぱなしの時は、手のひらを上に向けてゆっくり伸ばしながら息を吐きましょう。';
+          } else if (fMeta.angleDeg < 85) {
+            document.getElementById('expShortBody').textContent = '力こぶが膨らみ始め、白い腱を通じて前腕を引き上げています。';
+            document.getElementById('expStretchBody').textContent = '二の腕の裏側が少しずつ引っぱられ、バランスを取っています。';
+            document.getElementById('careBody').textContent = '肘のすぐ上の内側を指でしっかり押さえ、呼吸に合わせて手首をゆっくり回すと動きがスムーズになりやすいです。';
+          } else {
+            document.getElementById('expShortBody').textContent = '力こぶがしっかり縮んで丸く盛り上がり、肘を曲げる力が最も高まっています。';
+            document.getElementById('expStretchBody').textContent = '二の腕の裏側と肘裏がしっかり引き伸ばされています。';
+            document.getElementById('careBody').textContent = '硬くなりやすい力こぶの中央を反対の手で押さえて固定したまま、ゆっくり肘を伸ばして筋膜のしわを伸ばしましょう。';
+          }
+        } else {
+          if (fMeta.angleDeg < 14) {
+            document.getElementById('expShortBody').textContent = '頭が体の真上に乗り、首前・胸の筋膜がやわらかく開いた基準姿勢です。';
+            document.getElementById('expStretchBody').textContent = '首裏や肩甲骨まわりへの引き伸ばし負担が少なく保たれています。';
+            document.getElementById('careBody').textContent = 'スマホを目線の高さ近くへ上げるだけでも、この楽な姿勢を保ちやすくなります。';
+          } else if (fMeta.angleDeg < 30) {
+            document.getElementById('expShortBody').textContent = '首の前側と鎖骨の下が少しずつ縮み、肩が内側へ入り始めています。';
+            document.getElementById('expStretchBody').textContent = '首の後ろ側（僧帽筋・肩甲挙筋）が前へ引っぱられ張り始めています。';
+            document.getElementById('careBody').textContent = '鎖骨の下を手のひらでしっかり押さえたまま、ゆっくり顎を引いて胸を開く深呼吸を3回やってみましょう。';
+          } else {
+            document.getElementById('expShortBody').textContent = '首前と大胸筋が強く縮んで硬くなり、筋膜がぎゅっと寄った状態です。';
+            document.getElementById('expStretchBody').textContent = '首裏〜肩甲骨にかけて引き伸ばされ続け、負担が2倍以上に増えやすくなります。';
+            document.getElementById('careBody').textContent = '首裏を強く揉む前に、まず縮んだ「鎖骨の下・胸」を指で押さえて固定し、ゆっくり首を後ろへ戻してしわを伸ばしましょう。';
+          }
+        }
+      }
+
+      function drawWaveform(fMeta) {
+        if (state.mode !== 'lab') return;
+        const w = waveCanvas.width;
+        const h = waveCanvas.height;
+        waveCtx.clearRect(0, 0, w, h);
+
+        // Subtle grid
+        waveCtx.strokeStyle = 'rgba(255,255,255,0.07)';
+        waveCtx.lineWidth = 1;
+        for (let i = 1; i < 4; i++) {
+          const y = (h / 4) * i;
+          waveCtx.beginPath();
+          waveCtx.moveTo(0, y);
+          waveCtx.lineTo(w, y);
+          waveCtx.stroke();
+        }
+
+        const hist = state.waveHistory;
+        if (hist.length < 2) return;
+        function plot(key, color) {
+          waveCtx.strokeStyle = color;
+          waveCtx.lineWidth = 3;
+          waveCtx.beginPath();
+          for (let i = 0; i < hist.length; i++) {
+            const x = (i / Math.max(1, hist.length - 1)) * w;
+            const y = h - 12 - (hist[i][key] / 100) * (h - 24);
+            if (i === 0) waveCtx.moveTo(x, y);
+            else waveCtx.lineTo(x, y);
+          }
+          waveCtx.stroke();
+        }
+        plot('tension', '#f5b342');
+        plot('stretch', '#3ed8f2');
+      }
+
+      function updateDemoChoreography(dtSec) {
+        if (!state.demoPlaying) return;
+        const sc = SCENES[state.sceneId];
+        const phaseLen = 3.2;
+        const total = sc.phases.length * phaseLen;
+        state.demoClock = (state.demoClock + dtSec) % total;
+        const pIdx = Math.floor(state.demoClock / phaseLen);
+        if (pIdx !== state.activePhase) {
+          state.activePhase = pIdx;
+          const ph = sc.phases[pIdx];
+          const maxF = cache[state.sceneId].meta ? cache[state.sceneId].meta.frameCount - 1 : 24;
+          state.targetFrame = ph.frameFrac * maxF;
+          state.targetZoom = ph.zoom;
+          state.focusPreset = ph.focus;
+          state.split = ph.split;
+          angleSlider.value = String(state.targetFrame.toFixed(1));
+          zoomSlider.value = String(ph.zoom);
+          splitBtn.classList.toggle('active', state.split);
+          stageShell.classList.toggle('is-split', state.split);
+          document.getElementById('phaseDesc').textContent = ph.desc;
+          updatePresetActiveUI();
+          document.querySelectorAll('.phase-pills button').forEach((b, i) => b.classList.toggle('active', i === pIdx));
+        }
+      }
+
+      function renderLoop(nowMs) {
+        const dtSec = Math.min(0.05, Math.max(0.001, (nowMs - state.lastTickMs) / 1000));
+        state.lastTickMs = nowMs;
+
+        updateDemoChoreography(dtSec);
+
+        const sc = SCENES[state.sceneId];
+        const bucket = cache[state.sceneId];
+        const prevFrame = state.frameFloat;
+        state.frameFloat += (state.targetFrame - state.frameFloat) * Math.min(1, dtSec * 8.5);
+        state.zoom += (state.targetZoom - state.zoom) * Math.min(1, dtSec * 6.5);
+        const tgtFascia = (sc.hasFascia && state.fasciaOn) ? 1.0 : 0.0;
+        state.fasciaAlpha += (tgtFascia - state.fasciaAlpha) * Math.min(1, dtSec * 7.0);
+
+        const fMeta = getInterpolatedFrameMeta(state.sceneId, state.frameFloat);
+        const fRefMeta = getInterpolatedFrameMeta(state.sceneId, 0);
+
+        if (fMeta) {
+          const ft = computeFocusTarget(fMeta);
+          state.focusX += (ft.x - state.focusX) * Math.min(1, dtSec * 5.8);
+          state.focusY += (ft.y - state.focusY) * Math.min(1, dtSec * 5.8);
+
+          const rawVel = (fMeta.angleDeg - state.prevAngle) / dtSec;
+          state.angleVel = state.angleVel * 0.78 + rawVel * 0.22;
+          state.prevAngle = fMeta.angleDeg;
+
+          if (Math.abs(state.frameFloat - prevFrame) > 0.002 || state.demoPlaying || state.waveHistory.length < 3) {
+            state.waveHistory.push({ tension: fMeta.tensionPct, stretch: fMeta.stretchPct });
+            if (state.waveHistory.length > 90) state.waveHistory.shift();
+          }
+        }
+
+        const { w, h, dpr, cssW, cssH } = resizeCanvasToDisplay();
+        stageCtx.clearRect(0, 0, w, h);
+
+        const isLab = state.mode === 'lab';
+        const filterStr = isLab
+          ? 'contrast(1.12) saturate(1.14) brightness(1.03)'
+          : (state.clinicalTone === 'dark'
+              ? 'contrast(1.02) saturate(0.94) brightness(1.02)'
+              : 'contrast(0.95) saturate(0.86) brightness(1.04)');
+        const fasciaFilter = isLab
+          ? 'brightness(1.05) contrast(1.12)'
+          : (state.clinicalTone === 'dark'
+              ? 'brightness(1.06) contrast(1.10)'
+              : 'brightness(0.76) sepia(0.18) contrast(1.25)');
+
+        const curIdx = fMeta ? fMeta.index : 0;
+        const curImg = getNearestLoaded(bucket.imgs, curIdx);
+        const curFascia = sc.hasFascia ? getNearestLoaded(bucket.fascia, curIdx) : null;
+        const refImg = getNearestLoaded(bucket.imgs, 0);
+        const refFascia = sc.hasFascia ? getNearestLoaded(bucket.fascia, 0) : null;
+
+        if (state.split && fMeta && fRefMeta) {
+          const halfW = w * 0.5;
+          const leftBox = { x: 0, y: 0, w: halfW, h };
+          const rightBox = { x: halfW, y: 0, w: halfW, h };
+          drawImageFitTransformed(stageCtx, refImg, leftBox, 1.0, 0.5, 0.5, filterStr, 0.92);
+          if (state.fasciaAlpha > 0.02 && refFascia) {
+            drawImageFitTransformed(stageCtx, refFascia, leftBox, 1.0, 0.5, 0.5, fasciaFilter, state.fasciaAlpha * 0.78);
+          }
+          const rightProj = drawImageFitTransformed(stageCtx, curImg, rightBox, state.zoom, state.focusX, state.focusY, filterStr, 1.0);
+          if (state.fasciaAlpha > 0.02 && curFascia) {
+            drawImageFitTransformed(stageCtx, curFascia, rightBox, state.zoom, state.focusX, state.focusY, fasciaFilter, state.fasciaAlpha * 0.85);
+          }
+          // Divider line
+          stageCtx.save();
+          stageCtx.strokeStyle = isLab ? 'rgba(62, 216, 242, 0.55)' : 'rgba(30, 36, 33, 0.25)';
+          stageCtx.lineWidth = 1.5 * dpr;
+          stageCtx.beginPath();
+          stageCtx.moveTo(halfW, 0);
+          stageCtx.lineTo(halfW, h);
+          stageCtx.stroke();
+          stageCtx.restore();
+
+          if (isLab && rightProj) {
+            drawParticles(stageCtx, rightProj.toScreen, fMeta, dpr, dtSec);
+            drawProtractorArc(stageCtx, rightProj.toScreen, fMeta, dpr);
+          }
+        } else {
+          const fullBox = { x: 0, y: 0, w, h };
+          const proj = drawImageFitTransformed(stageCtx, curImg, fullBox, state.zoom, state.focusX, state.focusY, filterStr, 1.0);
+          if (state.fasciaAlpha > 0.02 && curFascia) {
+            drawImageFitTransformed(stageCtx, curFascia, fullBox, state.zoom, state.focusX, state.focusY, fasciaFilter, state.fasciaAlpha * 0.88);
+          }
+          if (proj && fMeta) {
+            if (isLab) {
+              drawParticles(stageCtx, proj.toScreen, fMeta, dpr, dtSec);
+              drawProtractorArc(stageCtx, proj.toScreen, fMeta, dpr);
+            }
+            if (state.labels) {
+              drawCallouts(stageCtx, proj.toScreen, fMeta, dpr, cssW, cssH, isLab);
+            }
+          }
+        }
+
+        drawStrokes(stageCtx, w, h);
+
+        if (fMeta) {
+          updateTelemetryAndPanels(fMeta);
+          drawWaveform(fMeta);
+        }
+
+        requestAnimationFrame(renderLoop);
+      }
+
+      // Wire events
+      document.getElementById('sceneElbowBtn').addEventListener('click', () => switchScene('elbow'));
+      document.getElementById('sceneNeckBtn').addEventListener('click', () => switchScene('neck'));
+      document.getElementById('modeClinicalBtn').addEventListener('click', () => { state.mode = 'clinical'; syncModeUI(); });
+      document.getElementById('modeLabBtn').addEventListener('click', () => { state.mode = 'lab'; syncModeUI(); });
+
+      clinicalToneBtn.addEventListener('click', () => {
+        state.clinicalTone = state.clinicalTone === 'light' ? 'dark' : 'light';
+        syncModeUI();
+      });
+
+      demoBtn.addEventListener('click', () => {
+        state.demoPlaying = !state.demoPlaying;
+        demoBtn.classList.toggle('active', state.demoPlaying);
+        demoBtn.setAttribute('aria-pressed', String(state.demoPlaying));
+        demoBtn.textContent = state.demoPlaying ? '■ デモ停止' : '▶ 自動デモ';
+      });
+
+      splitBtn.addEventListener('click', () => {
+        state.demoPlaying = false;
+        demoBtn.classList.remove('active');
+        demoBtn.setAttribute('aria-pressed', 'false');
+        demoBtn.textContent = '▶ 自動デモ';
+        state.split = !state.split;
+        syncSplitUI();
+      });
+
+      labelsBtn.addEventListener('click', () => {
+        state.labels = !state.labels;
+        labelsBtn.classList.toggle('active', state.labels);
+        labelsBtn.setAttribute('aria-pressed', String(state.labels));
+        labelsBtn.textContent = state.labels ? 'ラベル ON' : 'ラベル OFF';
+      });
+
+      fasciaBtn.addEventListener('click', () => {
+        state.fasciaOn = !state.fasciaOn;
+        fasciaBtn.classList.toggle('active', state.fasciaOn);
+        fasciaBtn.setAttribute('aria-pressed', String(state.fasciaOn));
+        fasciaBtn.textContent = state.fasciaOn ? '筋膜ベール ON' : '筋膜ベール OFF';
+      });
+
+      angleSlider.addEventListener('input', () => {
+        state.demoPlaying = false;
+        demoBtn.classList.remove('active');
+        demoBtn.textContent = '▶ 自動デモ';
+        state.targetFrame = parseFloat(angleSlider.value);
+      });
+
+      zoomSlider.addEventListener('input', () => {
+        state.demoPlaying = false;
+        demoBtn.classList.remove('active');
+        demoBtn.textContent = '▶ 自動デモ';
+        state.targetZoom = parseFloat(zoomSlider.value);
+        if (state.targetZoom <= 1.05) state.focusPreset = 'full';
+        updatePresetActiveUI();
+      });
+
+      document.querySelectorAll('.phase-pills button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = parseInt(btn.getAttribute('data-phase'), 10);
+          const sc = SCENES[state.sceneId];
+          const ph = sc.phases[idx];
+          if (!ph) return;
+          state.demoPlaying = false;
+          demoBtn.classList.remove('active');
+          demoBtn.textContent = '▶ 自動デモ';
+          state.activePhase = idx;
+          const maxF = cache[state.sceneId].meta ? cache[state.sceneId].meta.frameCount - 1 : 24;
+          state.targetFrame = ph.frameFrac * maxF;
+          state.targetZoom = ph.zoom;
+          state.focusPreset = ph.focus;
+          state.split = ph.split;
+          angleSlider.value = String(state.targetFrame.toFixed(1));
+          zoomSlider.value = String(ph.zoom);
+          splitBtn.classList.toggle('active', state.split);
+          stageShell.classList.toggle('is-split', state.split);
+          syncSplitUI();
+          syncPhaseUI();
+          updatePresetActiveUI();
+        });
+      });
+
+      // Pen controls
+      document.getElementById('penOffBtn').addEventListener('click', () => { state.penMode = 'off'; syncPenUI(); });
+      document.getElementById('penRedBtn').addEventListener('click', () => { state.penMode = 'red'; syncPenUI(); });
+      document.getElementById('penBlueBtn').addEventListener('click', () => { state.penMode = 'blue'; syncPenUI(); });
+      document.getElementById('penClearBtn').addEventListener('click', () => { state.strokes = []; state.activeStroke = null; });
+
+      function drawWrappedText(ctx, text, x, y, maxW, lineH, maxLines) {
+        let line = '';
+        let curY = y;
+        let count = 0;
+        for (const ch of text) {
+          const test = line + ch;
+          if (ctx.measureText(test).width > maxW && line) {
+            ctx.fillText(line, x, curY);
+            curY += lineH;
+            count++;
+            if (count >= maxLines - 1) {
+              line = ch;
+              break;
+            }
+            line = ch;
+          } else {
+            line = test;
+          }
+        }
+        if (line && count < maxLines) {
+          ctx.fillText(line, x, curY);
+          curY += lineH;
+        }
+        return curY;
+      }
+
+      // Export PNG Explanation Sheet
+      document.getElementById('exportBtn').addEventListener('click', () => {
+        const sc = SCENES[state.sceneId];
+        const fMeta = getInterpolatedFrameMeta(state.sceneId, state.frameFloat);
+        const outW = 1080, outH = 1440;
+        const off = document.createElement('canvas');
+        off.width = outW;
+        off.height = outH;
+        const octx = off.getContext('2d');
+        octx.fillStyle = state.clinicalTone === 'dark' ? '#0c1512' : '#f5f1e9';
+        octx.fillRect(0, 0, outW, outH);
+        const ink = state.clinicalTone === 'dark' ? '#f4efe6' : '#1e2421';
+        octx.fillStyle = ink;
+        octx.font = '800 38px -apple-system, "Hiragino Sans", sans-serif';
+        octx.fillText(`Rooton 3D解説シート｜${sc.title}`, 48, 72);
+        octx.font = '600 24px -apple-system, "Hiragino Sans", sans-serif';
+        octx.fillStyle = state.clinicalTone === 'dark' ? '#b9b4a8' : '#4e5652';
+        octx.fillText(`現在の角度: ${fMeta ? fMeta.angleDeg.toFixed(1) : '--'}°`, 48, 114);
+
+        const scale = Math.min((outW - 96) / Math.max(1, stageCanvas.width), 880 / Math.max(1, stageCanvas.height));
+        const drawW = Math.round(stageCanvas.width * scale);
+        const drawH = Math.round(stageCanvas.height * scale);
+        octx.drawImage(stageCanvas, Math.round((outW - drawW) * 0.5), 140, drawW, drawH);
+
+        let ty = 140 + drawH + 54;
+        const maxW = outW - 96;
+        octx.fillStyle = '#b85c38';
+        octx.font = '700 23px -apple-system, "Hiragino Sans", sans-serif';
+        octx.fillText('● ' + document.getElementById('expShortTitle').textContent, 48, ty);
+        ty += 34;
+        octx.fillStyle = ink;
+        octx.font = '500 22px -apple-system, "Hiragino Sans", sans-serif';
+        ty = drawWrappedText(octx, document.getElementById('expShortBody').textContent, 48, ty, maxW, 32, 3);
+
+        ty += 20;
+        octx.fillStyle = '#206b4f';
+        octx.font = '700 23px -apple-system, "Hiragino Sans", sans-serif';
+        octx.fillText('● ' + document.getElementById('careTitle').textContent, 48, ty);
+        ty += 34;
+        octx.fillStyle = ink;
+        octx.font = '500 22px -apple-system, "Hiragino Sans", sans-serif';
+        drawWrappedText(octx, document.getElementById('careBody').textContent, 48, ty, maxW, 32, 3);
+
+        octx.fillStyle = state.clinicalTone === 'dark' ? '#8a928c' : '#5e6661';
+        octx.font = '500 18px -apple-system, "Hiragino Sans", sans-serif';
+        octx.fillText('※体の動きの仕組みを伝える解説モデルです（医療行為ではありません）。', 48, outH - 36);
+
+        const a = document.createElement('a');
+        a.download = `rooton_muscle_${state.sceneId}_${Math.round(fMeta?.angleDeg || 0)}deg.png`;
+        a.href = off.toDataURL('image/png');
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      });
+
+      // Pointer scrubbing & annotation drawing on canvas
+      stageCanvas.addEventListener('pointerdown', (e) => {
+        try { stageCanvas.setPointerCapture(e.pointerId); } catch {}
+        const rect = stageCanvas.getBoundingClientRect();
+        if (state.penMode !== 'off') {
+          state.activeStroke = {
+            color: state.penMode === 'red' ? '#e53935' : '#2563eb',
+            pts: [{ x: (e.clientX - rect.left) / rect.width, y: (e.clientY - rect.top) / rect.height }]
+          };
+          return;
+        }
+        state.demoPlaying = false;
+        demoBtn.classList.remove('active');
+        demoBtn.setAttribute('aria-pressed', 'false');
+        demoBtn.textContent = '▶ 自動デモ';
+        state.dragging = true;
+        state.dragStartX = e.clientX;
+        state.dragStartFrame = state.targetFrame;
+      });
+
+      stageCanvas.addEventListener('pointermove', (e) => {
+        const rect = stageCanvas.getBoundingClientRect();
+        if (state.activeStroke) {
+          state.activeStroke.pts.push({ x: (e.clientX - rect.left) / rect.width, y: (e.clientY - rect.top) / rect.height });
+          return;
+        }
+        if (!state.dragging) return;
+        const maxF = cache[state.sceneId].meta ? cache[state.sceneId].meta.frameCount - 1 : 24;
+        const dx = e.clientX - state.dragStartX;
+        const nextF = Math.max(0, Math.min(maxF, state.dragStartFrame + (dx / Math.max(180, rect.width * 0.72)) * maxF));
+        state.targetFrame = nextF;
+        angleSlider.value = String(nextF.toFixed(1));
+      });
+
+      const endPointer = () => {
+        if (state.activeStroke) {
+          if (state.activeStroke.pts.length >= 2) state.strokes.push(state.activeStroke);
+          state.activeStroke = null;
+        }
+        state.dragging = false;
+      };
+      stageCanvas.addEventListener('pointerup', endPointer);
+      stageCanvas.addEventListener('pointercancel', endPointer);
+
+      async function switchScene(nextId) {
+        if (nextId === state.sceneId) return;
+        state.sceneId = nextId;
+        const sc = SCENES[nextId];
+        state.demoPlaying = false;
+        demoBtn.classList.remove('active');
+        demoBtn.setAttribute('aria-pressed', 'false');
+        demoBtn.textContent = '▶ 自動デモ';
+        state.frameFloat = sc.defaultFrame;
+        state.targetFrame = sc.defaultFrame;
+        state.prevAngle = cache[nextId].meta?.frames[sc.defaultFrame]?.angleDeg ?? (nextId === 'elbow' ? 90.5 : 33.8);
+        state.angleVel = 0;
+        state.focusPreset = 'full';
+        state.zoom = 1.0;
+        state.targetZoom = 1.0;
+        state.focusX = 0.5;
+        state.focusY = 0.5;
+        state.strokes = [];
+        state.waveHistory = [];
+        if (cache[nextId].meta) seedWaveHistory(nextId);
+        state.activePhase = 0;
+        zoomSlider.value = '1.0';
+        syncSplitUI();
+        syncSceneUI();
+        await ensureSceneLoaded(nextId, false);
+      }
+
+      // Boot
+      syncModeUI();
+      syncPenUI();
+      syncSplitUI();
+      syncSceneUI();
+      ensureSceneLoaded('elbow', false).then(() => {
+        ensureSceneLoaded('neck', true); // warm neck silently without showing load chip over elbow
+      });
+      requestAnimationFrame(renderLoop);
+    })();
+  </script>
+</body>
+</html>
