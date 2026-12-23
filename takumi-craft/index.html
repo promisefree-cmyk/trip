@@ -4,14 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>匠の流儀｜TAKUMI CRAFT — 治療院のための紹介動画3本と初期装備</title>
-  <meta name="description" content="スマホの写真から、日本の手仕事の品格を映画の品質へ。1本分の料金で3パターンの紹介動画と治療院の広告ルール確認をセットにした先着10院モニターのご案内。" />
+  <title>匠の流儀｜TAKUMI CRAFT — 来院前から選ばれる治療院の紹介動画3本</title>
+  <meta name="description" content="ドアを開ける前から「ここに通いたい」と期待させる。スマホの院内写真から、PC版HP・スマホ版HP・眠っていたInstagramを動かす映画品質の紹介動画3本をお届けします。" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --indigo: #162436;
+      --indigo-deep: #0E1927;
       --indigo-soft: #21344D;
       --indigo-line: rgba(247, 246, 242, 0.16);
       --washi: #F7F6F2;
@@ -29,6 +30,13 @@
       --serif: "Shippori Mincho", "Yu Mincho", "Hiragino Mincho ProN", serif;
       --sans: "Noto Sans JP", "Yu Gothic UI", "Hiragino Kaku Gothic ProN", sans-serif;
       --max: 1120px;
+      --bar-h: 56px;
+
+      /* Simulator reactive mood defaults (和の上質) */
+      --sim-accent: #162436;
+      --sim-brass: #9C7838;
+      --sim-cta: #244F3C;
+      --sim-tint: #E6EFEA;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -40,24 +48,150 @@
       line-height: 1.75;
       color: var(--ink);
       background: var(--washi);
-      overflow-x: hidden;
+      overflow-x: clip;
       -webkit-font-smoothing: antialiased;
+      transition: background 0.2s ease;
+    }
+    body.view-mobile {
+      background: #0C1520;
     }
     img, video { max-width: 100%; display: block; }
     a { color: inherit; }
     button, input, select, textarea { font-family: inherit; }
 
+    /* Top Preview Bar (Desktop: full-page PC/Mobile toggle, Mobile: quick jump) */
+    .top-preview-bar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      min-height: var(--bar-h);
+      background: var(--indigo-deep);
+      color: var(--washi);
+      border-bottom: 1px solid rgba(199, 168, 106, 0.34);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 12px;
+    }
+    .preview-bar-inner {
+      width: 100%;
+      max-width: var(--max);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .bar-desktop, .bar-mobile {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+    }
+    .bar-desktop { display: none; }
+    .bar-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--brass-soft);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .bar-hint {
+      font-size: 12px;
+      color: rgba(247, 246, 242, 0.72);
+      white-space: nowrap;
+    }
+    .bar-seg {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(247, 246, 242, 0.18);
+      border-radius: 6px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .bar-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-height: 44px;
+      padding: 0 12px;
+      border: 0;
+      border-radius: 4px;
+      background: transparent;
+      color: rgba(247, 246, 242, 0.85);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .bar-btn:hover { color: #FFFFFF; background: rgba(255, 255, 255, 0.08); }
+    .bar-btn[aria-pressed="true"] {
+      background: var(--brass);
+      color: #FFFFFF;
+    }
+    .bar-mob-btn {
+      flex: 1 1 0;
+      min-width: 0;
+      padding: 0 8px;
+      font-size: 12px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(247, 246, 242, 0.18);
+    }
+    .bar-mob-btn.active {
+      background: var(--brass);
+      border-color: var(--brass);
+      color: #FFFFFF;
+    }
+    @media (min-width: 900px) {
+      .bar-desktop { display: flex; }
+      .bar-mobile { display: none; }
+      .bar-btn { padding: 0 16px; font-size: 13px; }
+    }
+
+    /* Page Viewport Container (switches smoothly to real 390px phone frame on desktop) */
+    .page-viewport {
+      container-type: inline-size;
+      container-name: page;
+      width: 100%;
+      background: var(--washi);
+      overflow-x: clip;
+      margin: 0 auto;
+      transition: width 0.25s ease, margin 0.25s ease, border-radius 0.25s ease;
+    }
+    @media (min-width: 900px) {
+      body.view-mobile .page-viewport {
+        box-sizing: content-box;
+        width: 390px;
+        max-width: calc(100vw - 48px);
+        margin: 20px auto 52px;
+        border: 8px solid #24364D;
+        border-radius: 30px;
+        box-shadow: 0 26px 70px rgba(0, 0, 0, 0.52);
+      }
+      body.view-mobile .site-header {
+        border-radius: 22px 22px 0 0;
+      }
+      body.view-mobile .site-footer {
+        border-radius: 0 0 22px 22px;
+      }
+    }
+
     .container {
       width: 100%;
       max-width: var(--max);
       margin: 0 auto;
-      padding: 0 20px;
+      padding: 0 18px;
+    }
+    @container page (min-width: 780px) {
+      .container { padding: 0 24px; }
     }
 
     /* Header */
     .site-header {
       position: sticky;
-      top: 0;
+      top: var(--bar-h);
       z-index: 40;
       background: rgba(22, 36, 54, 0.96);
       backdrop-filter: blur(8px);
@@ -68,13 +202,13 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       min-height: 64px;
     }
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       text-decoration: none;
       min-height: 44px;
       flex-shrink: 0;
@@ -87,18 +221,19 @@
     .header-nav {
       display: none;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
     }
     .header-nav a {
       text-decoration: none;
       font-size: 13px;
       font-weight: 500;
-      padding: 10px 14px;
+      padding: 10px 12px;
       min-height: 44px;
       display: inline-flex;
       align-items: center;
       color: rgba(247, 246, 242, 0.88);
       border-radius: 4px;
+      white-space: nowrap;
       transition: background 0.15s ease;
     }
     .header-nav a:hover { background: rgba(247, 246, 242, 0.08); color: var(--washi); }
@@ -107,7 +242,7 @@
       align-items: center;
       justify-content: center;
       min-height: 44px;
-      padding: 0 16px;
+      padding: 0 14px;
       border-radius: 4px;
       background: var(--brass);
       color: #FFFFFF;
@@ -118,95 +253,26 @@
       transition: background 0.15s ease;
     }
     .header-cta:hover { background: #8A692F; }
-    @media (min-width: 780px) {
+    @container page (min-width: 820px) {
       .header-nav { display: flex; }
-      .header-cta { padding: 0 20px; }
+      .header-cta { padding: 0 18px; }
     }
 
-    /* Hero */
-    .hero {
-      background: var(--indigo);
-      color: var(--washi);
-      padding: 44px 0 56px;
-      border-bottom: 3px solid var(--brass);
-    }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 32px;
-      align-items: center;
-    }
-    @media (min-width: 920px) {
-      .hero { padding: 64px 0 72px; }
-      .hero-grid { grid-template-columns: 1.05fr 1fr; gap: 44px; }
-    }
-    .hero-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--brass-soft);
-      margin-bottom: 14px;
-    }
-    .hero-kicker::before {
-      content: "";
-      width: 24px;
-      height: 1px;
-      background: var(--brass-soft);
-    }
-    .hero h1 {
-      font-family: var(--serif);
-      font-size: clamp(26px, 3.5vw, 39px);
-      line-height: 1.35;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      margin: 0 0 18px;
-      color: #FFFFFF;
-    }
-    .hero-lead {
-      font-size: 15px;
-      line-height: 1.85;
-      color: rgba(247, 246, 242, 0.86);
-      margin: 0 0 22px;
-      max-width: 520px;
-    }
-    .trust-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 26px;
-    }
-    .trust-tag {
-      font-size: 12px;
-      font-weight: 500;
-      padding: 6px 12px;
-      border-radius: 3px;
-      border: 1px solid var(--indigo-line);
-      background: var(--indigo-soft);
-      color: var(--washi);
-    }
-    .trust-tag.accent {
-      border-color: rgba(199, 168, 106, 0.55);
-      color: #F3E5C5;
-    }
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
+    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       min-height: 48px;
-      padding: 0 24px;
+      padding: 0 22px;
       border-radius: 4px;
       font-size: 15px;
       font-weight: 700;
       text-decoration: none;
       cursor: pointer;
       border: 1px solid transparent;
+      text-align: center;
+      line-height: 1.3;
       transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
     }
     .btn:active { transform: translateY(1px); }
@@ -215,7 +281,7 @@
     .btn-outline-light {
       background: transparent;
       color: var(--washi);
-      border-color: rgba(247, 246, 242, 0.4);
+      border-color: rgba(247, 246, 242, 0.42);
     }
     .btn-outline-light:hover { background: rgba(247, 246, 242, 0.08); border-color: var(--washi); }
     .btn-pine { background: var(--pine); color: #FFFFFF; }
@@ -227,7 +293,86 @@
     }
     .btn-outline-dark:hover { border-color: var(--indigo); }
 
-    /* Showcase player */
+    /* Hero */
+    .hero {
+      background: var(--indigo);
+      color: var(--washi);
+      padding: 36px 0 48px;
+      border-bottom: 3px solid var(--brass);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .hero-grid > * { min-width: 0; }
+    @container page (min-width: 920px) {
+      .hero { padding: 58px 0 68px; }
+      .hero-grid { grid-template-columns: 1.06fr 1fr; gap: 44px; }
+    }
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--brass-soft);
+      margin-bottom: 12px;
+    }
+    .hero-kicker::before {
+      content: "";
+      width: 22px;
+      height: 1px;
+      background: var(--brass-soft);
+      flex-shrink: 0;
+    }
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(19.5px, 4.9cqi, 31px);
+      line-height: 1.42;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      margin: 0 0 16px;
+      color: #FFFFFF;
+    }
+    .hero-lead {
+      font-size: 15px;
+      line-height: 1.85;
+      color: rgba(247, 246, 242, 0.87);
+      margin: 0 0 20px;
+      max-width: 540px;
+    }
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .trust-tag {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 11px;
+      border-radius: 3px;
+      border: 1px solid var(--indigo-line);
+      background: var(--indigo-soft);
+      color: var(--washi);
+    }
+    .trust-tag.accent {
+      border-color: rgba(199, 168, 106, 0.58);
+      color: #F3E5C5;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .hero-actions .btn { flex: 1 1 200px; }
+    @container page (min-width: 720px) {
+      .hero-actions .btn { flex: 0 0 auto; }
+    }
+
+    /* Showcase Player */
     .showcase-card {
       background: var(--indigo-soft);
       border: 1px solid var(--indigo-line);
@@ -243,10 +388,10 @@
       background: transparent;
       border: 0;
       border-bottom: 2px solid transparent;
-      color: rgba(247, 246, 242, 0.72);
+      color: rgba(247, 246, 242, 0.74);
       font-size: 12px;
       font-weight: 500;
-      padding: 10px 8px;
+      padding: 10px 6px;
       min-height: 48px;
       cursor: pointer;
       line-height: 1.3;
@@ -275,27 +420,39 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
       font-size: 13px;
       color: rgba(247, 246, 242, 0.85);
     }
     .showcase-caption strong { color: #FFFFFF; }
 
     /* Sections */
-    section[id], #showcase { scroll-margin-top: 84px; }
-    .section { padding: 64px 0; }
-    .section-kiri { background: var(--kiri); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
-    @media (min-width: 920px) { .section { padding: 80px 0; } }
+    section[id], #showcase { scroll-margin-top: calc(var(--bar-h) + 74px); }
+    .section { padding: 54px 0; }
+    .section-kiri {
+      background: var(--kiri);
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+    @container page (min-width: 920px) {
+      .section { padding: 76px 0; }
+    }
     .section-head {
-      max-width: 680px;
-      margin-bottom: 36px;
+      max-width: 700px;
+      margin-bottom: 30px;
+    }
+    .rule-short {
+      width: 44px;
+      height: 2px;
+      background: var(--brass);
+      margin-bottom: 14px;
     }
     .section-head h2 {
       font-family: var(--serif);
-      font-size: clamp(24px, 3.2vw, 34px);
+      font-size: clamp(22px, 5.2cqi, 33px);
       line-height: 1.38;
       font-weight: 700;
-      margin: 0 0 12px;
+      margin: 0 0 10px;
       color: var(--indigo);
     }
     .section-head p {
@@ -304,24 +461,711 @@
       color: var(--ink-muted);
       line-height: 1.8;
     }
-    .rule-short {
-      width: 44px;
-      height: 2px;
-      background: var(--brass);
-      margin-bottom: 14px;
+
+    /* Section 2: Interactive Live Clinic Simulator */
+    .sim-controls {
+      background: var(--washi-pure);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      padding: 16px;
+      display: grid;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    @container page (min-width: 780px) {
+      .sim-controls { padding: 20px 22px; }
+    }
+    .sim-device-tabs {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    @container page (min-width: 720px) {
+      .sim-device-tabs { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    }
+    .sim-device-tab {
+      min-height: 48px;
+      padding: 10px 14px;
+      border-radius: 5px;
+      border: 1px solid var(--rule);
+      background: var(--washi);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .sim-device-tab[aria-selected="true"] {
+      background: var(--indigo);
+      border-color: var(--indigo);
+      color: #FFFFFF;
     }
 
-    /* Empathy */
-    .empathy-grid {
+    .sim-subrow {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    @container page (min-width: 780px) {
+      .sim-subrow {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+    .sim-state-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--kiri);
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      padding: 3px;
+      gap: 3px;
+    }
+    @container page (min-width: 780px) {
+      .sim-state-toggle { display: inline-grid; min-width: 340px; }
+    }
+    .sim-state-btn {
+      min-height: 44px;
+      padding: 6px 12px;
+      border: 0;
+      border-radius: 4px;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .sim-state-btn[aria-pressed="true"][data-sim-state="after"] {
+      background: var(--pine);
+      color: #FFFFFF;
+    }
+    .sim-state-btn[aria-pressed="true"][data-sim-state="before"] {
+      background: #6B7280;
+      color: #FFFFFF;
+    }
+
+    .sim-personalize {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--kiri);
+    }
+    @container page (min-width: 820px) {
+      .sim-personalize {
+        grid-template-columns: 1.1fr 1.35fr auto;
+        align-items: end;
+      }
+    }
+    .sim-field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--indigo);
+      margin-bottom: 6px;
+    }
+    .sim-input {
+      width: 100%;
+      min-height: 46px;
+      padding: 8px 14px;
+      font-size: 16px;
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      background: var(--washi);
+      color: var(--ink);
+    }
+    .sim-input:focus {
+      outline: 2px solid var(--indigo);
+      outline-offset: 1px;
+      background: #FFFFFF;
+    }
+    .sim-mood-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .sim-mood-btn {
+      min-height: 46px;
+      padding: 6px 8px;
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      background: var(--washi);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .sim-mood-btn[aria-pressed="true"] {
+      background: var(--sim-accent);
+      border-color: var(--sim-accent);
+      color: #FFFFFF;
+    }
+    .sim-upload-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 16px;
+      border-radius: 4px;
+      border: 1px dashed var(--brass);
+      background: var(--washi);
+      color: var(--indigo);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .sim-upload-btn:hover { background: var(--kiri); }
+    .sim-photo-note {
+      font-size: 12px;
+      color: var(--pine);
+      font-weight: 500;
+      margin-top: -6px;
+      display: none;
+    }
+    .sim-photo-note.show { display: block; }
+
+    /* Simulator Stage & Device Mockups */
+    .sim-stage {
+      background: var(--kiri);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      padding: 22px 12px;
+      display: grid;
+      justify-items: center;
+      gap: 18px;
+    }
+    .sim-stage > * { min-width: 0; max-width: 100%; }
+    @container page (min-width: 780px) {
+      .sim-stage { padding: 32px 24px; }
+    }
+    .sim-panel { width: 100%; display: none; justify-items: center; gap: 16px; }
+    .sim-panel.active { display: grid; }
+
+    /* Phone Bezel Mockup */
+    .phone-frame {
+      width: 100%;
+      max-width: 344px;
+      background: #1B2430;
+      border-radius: 30px;
+      padding: 10px;
+      box-shadow: 0 16px 38px rgba(22, 36, 54, 0.22);
+    }
+    .phone-screen {
+      background: var(--washi-pure);
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .phone-statusbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 14px 5px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink);
+      background: #F4F3EE;
+    }
+    .phone-urlbar {
+      margin: 0 10px 8px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: #E4E2DA;
+      font-size: 11px;
+      color: var(--ink-muted);
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .mock-mob-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      background: var(--sim-accent);
+      color: #FFFFFF;
+    }
+    .mock-mob-name {
+      font-family: var(--serif);
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .mock-mob-reserve {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 3px;
+      background: var(--sim-brass);
+      color: #FFFFFF;
+      flex-shrink: 0;
+    }
+    .mock-video-9x16 {
+      background: #0D1622;
+      aspect-ratio: 9 / 12;
+      max-height: 360px;
+      width: 100%;
+    }
+    .mock-video-9x16 video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      background: #0D1622;
+    }
+    .mock-mob-body {
+      padding: 14px;
+      background: var(--washi);
+      display: grid;
+      gap: 10px;
+    }
+    .mock-mob-headline {
+      font-family: var(--serif);
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--sim-accent);
+      margin: 0;
+    }
+    .mock-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .mock-chip {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 3px;
+      background: var(--sim-tint);
+      color: var(--sim-cta);
+    }
+    .mock-cta-btn {
+      display: block;
+      text-align: center;
+      padding: 11px 12px;
+      border-radius: 4px;
+      background: var(--sim-cta);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .mock-user-photo-box {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      padding: 8px;
+      background: var(--washi-pure);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+    }
+    .mock-user-photo-box.show { display: flex; }
+    .mock-user-photo-box img {
+      width: 56px;
+      height: 56px;
+      object-fit: cover;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+    .mock-user-photo-box span {
+      font-size: 11px;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    /* Before raw look */
+    .before-banner {
+      padding: 14px;
+      background: #E5E7EB;
+      border-bottom: 1px solid #CBD5E1;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: #374151;
+    }
+    .before-body {
+      padding: 14px;
+      background: #FFFFFF;
+      display: grid;
+      gap: 10px;
+    }
+    .before-raw-photo {
+      height: 120px;
+      background: #D1D5DB;
+      border: 1px solid #9CA3AF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #4B5563;
+      font-size: 12px;
+      overflow: hidden;
+    }
+    .before-raw-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(0.7) contrast(0.95);
+    }
+    .before-wall {
+      font-size: 12px;
+      line-height: 1.65;
+      color: #4B5563;
+      margin: 0;
+    }
+    .before-tel-btn {
+      display: block;
+      text-align: center;
+      padding: 10px;
+      background: #6B7280;
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 3px;
+    }
+
+    /* PC Browser Mockup */
+    .pc-frame {
+      width: 100%;
+      max-width: 780px;
+      background: var(--washi-pure);
+      border: 1px solid #BFC5CE;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 14px 34px rgba(22, 36, 54, 0.14);
+    }
+    .pc-chrome {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      background: #E2E5EA;
+      border-bottom: 1px solid #CBD2DA;
+    }
+    .pc-dots { display: flex; gap: 5px; flex-shrink: 0; }
+    .pc-dots i { width: 9px; height: 9px; border-radius: 50%; background: #A3ADB9; display: block; }
+    .pc-addr {
+      flex: 1;
+      min-width: 0;
+      padding: 3px 10px;
+      border-radius: 4px;
+      background: #FFFFFF;
+      font-size: 11px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .pc-site-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 11px 16px;
+      background: var(--sim-accent);
+      color: #FFFFFF;
+    }
+    .pc-site-links {
+      display: none;
+      gap: 14px;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.8);
+    }
+    @container page (min-width: 680px) {
+      .pc-site-links { display: flex; }
+    }
+    .pc-hero-inner {
       display: grid;
       grid-template-columns: 1fr;
       gap: 16px;
+      padding: 18px 16px;
+      background: var(--washi);
+      align-items: center;
     }
-    @media (min-width: 780px) {
-      .empathy-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    @container page (min-width: 680px) {
+      .pc-hero-inner {
+        grid-template-columns: 0.92fr 1.08fr;
+        gap: 24px;
+        padding: 26px 24px;
+      }
+    }
+    .pc-hero-inner > * { min-width: 0; }
+    .pc-video-16x9 {
+      background: #0D1622;
+      aspect-ratio: 16 / 9;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+    .pc-video-16x9 video { width: 100%; height: 100%; object-fit: contain; }
+    .pc-hero-title {
+      font-family: var(--serif);
+      font-size: 20px;
+      line-height: 1.42;
+      font-weight: 700;
+      color: var(--sim-accent);
+      margin: 0 0 10px;
+    }
+    .pc-journey-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .pc-journey-pills span {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 3px;
+      background: var(--washi-pure);
+      border: 1px solid var(--rule);
+      color: var(--ink);
+    }
+    .pc-before-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      margin-top: 8px;
+    }
+    .pc-before-table th, .pc-before-table td {
+      border: 1px solid #D1D5DB;
+      padding: 8px 10px;
+      text-align: left;
+      color: #4B5563;
+    }
+    .pc-before-table th { background: #F3F4F6; width: 32%; }
+
+    /* Instagram Mockup */
+    .ig-frame {
+      width: 100%;
+      max-width: 356px;
+      background: #FFFFFF;
+      border: 1px solid #D1D5DB;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 14px 32px rgba(22, 36, 54, 0.16);
+    }
+    .ig-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-bottom: 1px solid #EFEFEF;
+      font-size: 13px;
+      font-weight: 700;
+      color: #111827;
+    }
+    .ig-profile { padding: 12px 14px; display: grid; gap: 10px; }
+    .ig-profile-top { display: flex; align-items: center; gap: 14px; }
+    .ig-avatar {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: var(--sim-accent);
+      color: #F3E5C5;
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 2px solid var(--sim-brass);
+    }
+    .ig-avatar.stale {
+      background: #9CA3AF;
+      color: #FFFFFF;
+      border-color: #CBD5E1;
+    }
+    .ig-stats {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      text-align: center;
+      gap: 4px;
+    }
+    .ig-stats strong { display: block; font-size: 15px; line-height: 1.2; color: #111827; }
+    .ig-stats span { font-size: 11px; color: #6B7280; }
+    .ig-bio { font-size: 12px; line-height: 1.6; color: #1F2937; }
+    .ig-bio strong { display: block; font-size: 13px; margin-bottom: 2px; }
+    .ig-link-pill {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 4px 10px;
+      border-radius: 4px;
+      background: var(--sim-tint);
+      color: var(--sim-cta);
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .ig-stale-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 3px;
+      background: #FEE2E2;
+      color: #991B1B;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .ig-grid-label {
+      padding: 6px 14px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--sim-accent);
+      background: #F9FAFB;
+      border-top: 1px solid #EFEFEF;
+      border-bottom: 1px solid #EFEFEF;
+    }
+    .ig-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      background: #EFEFEF;
+    }
+    .ig-pin-btn {
+      position: relative;
+      border: 0;
+      padding: 0;
+      aspect-ratio: 3 / 4;
+      background: #0D1622;
+      cursor: pointer;
+      overflow: hidden;
+      display: block;
+      text-align: left;
+    }
+    .ig-pin-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.92;
+      transition: transform 0.2s ease;
+    }
+    .ig-pin-btn:hover img { transform: scale(1.04); }
+    .ig-pin-btn.active { outline: 3px solid var(--brass); outline-offset: -3px; }
+    .ig-pin-badge {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      background: rgba(14, 25, 39, 0.85);
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 5px;
+      border-radius: 2px;
+    }
+    .ig-pin-title {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 14px 5px 5px;
+      background: linear-gradient(transparent, rgba(14, 25, 39, 0.92));
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .ig-player-box {
+      background: #0D1622;
+      padding: 10px;
+      display: grid;
+      gap: 6px;
+    }
+    .ig-player-box video {
+      width: 100%;
+      aspect-ratio: 9 / 15;
+      max-height: 360px;
+      object-fit: cover;
+      background: #0D1622;
+      border-radius: 4px;
+    }
+    .ig-player-box video.is-wide {
+      aspect-ratio: 16 / 9;
+      object-fit: contain;
+    }
+    .ig-player-cap {
+      font-size: 12px;
+      color: #F7F6F2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .ig-dull-tile {
+      aspect-ratio: 3 / 4;
+      background: #E5E7EB;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8px;
+      font-size: 11px;
+      color: #6B7280;
+      line-height: 1.4;
+    }
+    .ig-revive-note {
+      padding: 10px 14px;
+      background: var(--pine-tint);
+      color: var(--pine);
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.6;
+      border-top: 1px solid rgba(36, 79, 60, 0.22);
+    }
+
+    /* Patient Voice Bubble */
+    .voice-bubble {
+      width: 100%;
+      max-width: 720px;
+      padding: 14px 18px;
+      border-radius: 6px;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+    .voice-bubble.good {
+      background: var(--pine-tint);
+      border-left: 4px solid var(--pine);
+      color: var(--ink);
+    }
+    .voice-bubble.good strong { color: var(--pine); }
+    .voice-bubble.bad {
+      background: var(--err-bg);
+      border-left: 4px solid var(--err);
+      color: var(--ink);
+    }
+    .voice-bubble.bad strong { color: var(--err); }
+
+    .sim-bottom-cta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    /* Section 3: Psychology & 4-Stage Journey */
+    .empathy-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @container page (min-width: 780px) {
+      .empathy-grid { grid-template-columns: repeat(3, 1fr); gap: 18px; }
     }
     .empathy-item {
-      padding: 24px 22px;
+      padding: 22px 20px;
       background: var(--washi-pure);
       border: 1px solid var(--rule);
       border-top: 3px solid var(--indigo);
@@ -332,14 +1176,14 @@
       font-size: 22px;
       font-weight: 700;
       color: var(--brass);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       line-height: 1;
     }
     .empathy-item h3 {
       font-size: 16px;
       font-weight: 700;
       margin: 0 0 8px;
-      line-height: 1.5;
+      line-height: 1.48;
       color: var(--indigo);
     }
     .empathy-item p {
@@ -348,9 +1192,64 @@
       color: var(--ink-muted);
       line-height: 1.75;
     }
+
+    .journey-wrap {
+      margin-top: 32px;
+      padding: 24px 20px;
+      background: var(--indigo);
+      color: var(--washi);
+      border-radius: 6px;
+      border: 1px solid var(--brass);
+    }
+    @container page (min-width: 780px) {
+      .journey-wrap { padding: 30px 28px; }
+    }
+    .journey-title {
+      font-family: var(--serif);
+      font-size: clamp(19px, 4.4cqi, 24px);
+      font-weight: 700;
+      margin: 0 0 18px;
+      color: #F3E5C5;
+    }
+    .journey-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @container page (min-width: 680px) {
+      .journey-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @container page (min-width: 920px) {
+      .journey-grid { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    }
+    .journey-card {
+      background: var(--indigo-soft);
+      border: 1px solid var(--indigo-line);
+      border-radius: 5px;
+      padding: 16px;
+    }
+    .journey-step {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--brass-soft);
+      margin-bottom: 4px;
+    }
+    .journey-card h4 {
+      font-family: var(--serif);
+      font-size: 18px;
+      margin: 0 0 6px;
+      color: #FFFFFF;
+    }
+    .journey-card p {
+      margin: 0;
+      font-size: 13px;
+      color: rgba(247, 246, 242, 0.85);
+      line-height: 1.65;
+    }
+
     .empathy-answer {
-      margin-top: 24px;
-      padding: 18px 22px;
+      margin-top: 22px;
+      padding: 16px 20px;
       background: var(--pine-tint);
       border-left: 4px solid var(--pine);
       border-radius: 0 4px 4px 0;
@@ -360,14 +1259,14 @@
     }
     .empathy-answer strong { color: var(--pine); }
 
-    /* 3-Version Interactive Comparison */
+    /* Section 4: 3-Version Interactive Comparison */
     .trio-tabs {
       display: grid;
       grid-template-columns: 1fr;
       gap: 10px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
-    @media (min-width: 720px) {
+    @container page (min-width: 720px) {
       .trio-tabs { grid-template-columns: repeat(3, 1fr); gap: 14px; }
     }
     .trio-tab {
@@ -375,15 +1274,12 @@
       background: var(--washi-pure);
       border: 1px solid var(--rule);
       border-radius: 5px;
-      padding: 16px 18px;
-      min-height: 72px;
+      padding: 14px 16px;
+      min-height: 68px;
       cursor: pointer;
       transition: border-color 0.15s ease, background 0.15s ease;
     }
-    .trio-tab[aria-selected="true"] {
-      border: 2px solid var(--indigo);
-      background: #FFFFFF;
-    }
+    .trio-tab[aria-selected="true"] { border: 2px solid var(--indigo); background: #FFFFFF; }
     .trio-tab.recommend[aria-selected="true"] { border-color: var(--pine); }
     .trio-step {
       display: flex;
@@ -413,26 +1309,26 @@
       background: var(--washi-pure);
       border: 1px solid var(--rule);
       border-radius: 6px;
-      padding: 28px 24px;
+      padding: 24px 20px;
       display: grid;
       grid-template-columns: 1fr;
-      gap: 24px;
+      gap: 20px;
       align-items: start;
     }
-    @media (min-width: 780px) {
-      .trio-panel { grid-template-columns: 1.2fr 1fr; padding: 32px 32px; gap: 36px; }
+    @container page (min-width: 780px) {
+      .trio-panel { grid-template-columns: 1.15fr 1fr; padding: 30px 30px; gap: 32px; }
     }
     .trio-panel h3 {
       font-family: var(--serif);
-      font-size: 22px;
+      font-size: 21px;
       margin: 0 0 10px;
       color: var(--indigo);
       line-height: 1.4;
     }
-    .trio-panel p { margin: 0 0 14px; font-size: 15px; color: var(--ink-muted); line-height: 1.85; }
+    .trio-panel p { margin: 0; font-size: 15px; color: var(--ink-muted); line-height: 1.82; }
     .trio-points {
       margin: 0;
-      padding: 18px 20px;
+      padding: 16px 18px;
       list-style: none;
       background: var(--washi);
       border: 1px solid var(--rule);
@@ -457,6 +1353,51 @@
       background: var(--pine);
       border-radius: 1px;
     }
+
+    /* Comparison 3 Columns */
+    .compare-grid {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @container page (min-width: 780px) {
+      .compare-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    }
+    .compare-card {
+      padding: 18px;
+      background: var(--washi-pure);
+      border: 1px solid var(--rule);
+      border-radius: 5px;
+    }
+    .compare-card.ours {
+      background: var(--pine-tint);
+      border: 2px solid var(--pine);
+    }
+    .compare-card h4 {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 0 0 6px;
+      color: var(--ink-muted);
+    }
+    .compare-card.ours h4 { color: var(--pine); }
+    .compare-price {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--indigo);
+      margin-bottom: 8px;
+    }
+    .compare-card ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13px;
+      color: var(--ink);
+      display: grid;
+      gap: 4px;
+      line-height: 1.6;
+    }
+
     .trio-note {
       margin-top: 18px;
       font-size: 14px;
@@ -464,25 +1405,25 @@
       padding: 14px 18px;
       border-top: 1px solid var(--rule);
       border-bottom: 1px solid var(--rule);
-      background: rgba(255, 255, 255, 0.55);
+      background: rgba(255, 255, 255, 0.65);
     }
     .trio-note strong { color: var(--indigo); }
 
-    /* Pricing */
+    /* Section 5: Pricing + Bonuses + Risk Reversal */
     .monitor-banner {
       background: var(--indigo);
       color: var(--washi);
       border-radius: 6px;
       border: 2px solid var(--brass);
-      padding: 28px 24px;
+      padding: 24px 20px;
       display: grid;
       grid-template-columns: 1fr;
-      gap: 20px;
+      gap: 18px;
       align-items: center;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
-    @media (min-width: 820px) {
-      .monitor-banner { grid-template-columns: 1.35fr auto auto; gap: 28px; padding: 32px 34px; }
+    @container page (min-width: 820px) {
+      .monitor-banner { grid-template-columns: 1.35fr auto auto; gap: 28px; padding: 30px 32px; }
     }
     .monitor-label {
       display: inline-block;
@@ -496,7 +1437,7 @@
     }
     .monitor-banner h3 {
       font-family: var(--serif);
-      font-size: clamp(20px, 2.8vw, 26px);
+      font-size: clamp(20px, 4.4cqi, 26px);
       margin: 0 0 8px;
       color: #FFFFFF;
       line-height: 1.35;
@@ -508,11 +1449,11 @@
       line-height: 1.75;
     }
     .monitor-price-box { text-align: left; }
-    @media (min-width: 820px) { .monitor-price-box { text-align: right; } }
+    @container page (min-width: 820px) { .monitor-price-box { text-align: right; } }
     .monitor-regular { font-size: 13px; color: rgba(247, 246, 242, 0.72); text-decoration: line-through; }
     .monitor-price {
       font-family: var(--serif);
-      font-size: 38px;
+      font-size: 36px;
       font-weight: 700;
       line-height: 1.1;
       color: #F3E5C5;
@@ -521,39 +1462,59 @@
     }
     .monitor-tax { font-size: 12px; color: rgba(247, 246, 242, 0.78); }
 
+    .bonus-box {
+      margin-bottom: 22px;
+      padding: 20px;
+      background: var(--washi-pure);
+      border: 1px solid var(--brass);
+      border-radius: 6px;
+    }
+    .bonus-head {
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--indigo);
+      margin: 0 0 12px;
+    }
+    .bonus-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @container page (min-width: 780px) {
+      .bonus-grid { grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    }
+    .bonus-item {
+      padding: 12px 14px;
+      background: var(--washi);
+      border-radius: 4px;
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--ink);
+    }
+    .bonus-item strong { display: block; color: var(--pine); margin-bottom: 2px; font-size: 13px; }
+
     .price-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 16px;
     }
-    @media (min-width: 820px) {
+    @container page (min-width: 820px) {
       .price-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; }
     }
     .price-card {
       background: var(--washi-pure);
       border: 1px solid var(--rule);
       border-radius: 5px;
-      padding: 24px 22px;
+      padding: 22px 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
-    .price-card.featured {
-      border: 2px solid var(--indigo);
-    }
-    .price-tier {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--brass);
-      margin-bottom: 6px;
-    }
+    .price-card.featured { border: 2px solid var(--indigo); }
+    .price-tier { font-size: 12px; font-weight: 700; color: var(--brass); margin-bottom: 6px; }
     .price-card.featured .price-tier { color: var(--pine); }
-    .price-card h3 {
-      font-family: var(--serif);
-      font-size: 20px;
-      margin: 0 0 10px;
-      color: var(--indigo);
-    }
+    .price-card h3 { font-family: var(--serif); font-size: 20px; margin: 0 0 10px; color: var(--indigo); }
     .price-amount {
       font-family: var(--serif);
       font-size: 30px;
@@ -585,9 +1546,10 @@
       background: var(--brass);
       border-radius: 1px;
     }
+
     .sub-pack {
       margin-top: 20px;
-      padding: 20px 24px;
+      padding: 20px;
       background: var(--pine-tint);
       border: 1px solid rgba(36, 79, 60, 0.28);
       border-radius: 5px;
@@ -595,19 +1557,13 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
     }
-    .sub-pack-title {
-      font-family: var(--serif);
-      font-size: 19px;
-      font-weight: 700;
-      color: var(--pine);
-      margin-bottom: 4px;
-    }
+    .sub-pack-title { font-family: var(--serif); font-size: 19px; font-weight: 700; color: var(--pine); margin-bottom: 4px; }
     .sub-pack-desc { font-size: 14px; color: var(--ink); margin: 0; }
     .sub-pack-price {
       font-family: var(--serif);
-      font-size: 26px;
+      font-size: 25px;
       font-weight: 700;
       color: var(--pine);
       white-space: nowrap;
@@ -615,18 +1571,32 @@
     }
     .sub-pack-price span { font-family: var(--sans); font-size: 13px; font-weight: 400; color: var(--ink-muted); }
 
-    /* Application (5-tap) */
+    .promise-strip {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      padding: 16px 18px;
+      background: var(--washi-pure);
+      border: 1px solid var(--rule);
+      border-radius: 5px;
+      font-size: 13px;
+      color: var(--ink);
+    }
+    @container page (min-width: 780px) {
+      .promise-strip { grid-template-columns: repeat(3, 1fr); text-align: center; }
+    }
+    .promise-strip strong { color: var(--indigo); }
+
+    /* Section 6: Application (5-tap) */
     .apply-wrap {
       background: var(--washi-pure);
       border: 1px solid var(--rule);
       border-radius: 6px;
-      padding: 24px 20px;
+      padding: 22px 18px;
     }
-    @media (min-width: 780px) { .apply-wrap { padding: 36px 40px; } }
-    .field-block {
-      padding: 18px 0;
-      border-bottom: 1px solid var(--rule);
-    }
+    @container page (min-width: 780px) { .apply-wrap { padding: 34px 38px; } }
+    .field-block { padding: 18px 0; border-bottom: 1px solid var(--rule); }
     .field-block:first-of-type { padding-top: 0; }
     .field-label {
       display: flex;
@@ -648,11 +1618,12 @@
     }
     .choice-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: 1fr;
       gap: 10px;
     }
-    .choice-grid.stack-mob { grid-template-columns: 1fr; }
-    @media (min-width: 720px) {
+    .choice-grid.cols-2-mob { grid-template-columns: repeat(2, 1fr); }
+    @container page (min-width: 720px) {
+      .choice-grid { grid-template-columns: repeat(2, 1fr); }
       .choice-grid.cols-3,
       .choice-grid.stack-mob { grid-template-columns: repeat(3, 1fr); }
       .choice-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
@@ -681,13 +1652,13 @@
       color: #FFFFFF;
       font-weight: 700;
     }
-    .choice-btn[aria-pressed="true"] .sub { color: rgba(247, 246, 242, 0.8); }
+    .choice-btn[aria-pressed="true"] .sub { color: rgba(247, 246, 242, 0.82); }
 
     .upload-box {
       border: 1.5px dashed var(--brass);
       border-radius: 5px;
       background: var(--washi);
-      padding: 18px;
+      padding: 16px;
       text-align: center;
     }
     .upload-btn {
@@ -695,7 +1666,7 @@
       align-items: center;
       justify-content: center;
       min-height: 46px;
-      padding: 0 22px;
+      padding: 0 20px;
       border-radius: 4px;
       background: var(--washi-pure);
       border: 1px solid var(--indigo);
@@ -726,9 +1697,8 @@
       gap: 14px;
       margin-top: 16px;
     }
-    @media (min-width: 720px) {
+    @container page (min-width: 720px) {
       .inputs-grid { grid-template-columns: 1fr 1fr; }
-      .inputs-grid .full { grid-column: 1 / -1; }
     }
     .field-input-wrap label {
       display: block;
@@ -771,7 +1741,6 @@
       accent-color: var(--pine);
     }
     .consent-row span { font-size: 14px; color: var(--ink); line-height: 1.65; }
-
     .err-banner {
       margin-top: 16px;
       padding: 12px 16px;
@@ -784,31 +1753,25 @@
       display: none;
     }
     .err-banner.show { display: block; }
-
     .submit-row {
       margin-top: 22px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
     }
     .submit-note { font-size: 13px; color: var(--ink-muted); }
 
     .summary-card {
       display: none;
       margin-top: 24px;
-      padding: 24px 22px;
+      padding: 22px 18px;
       background: var(--pine-tint);
       border: 2px solid var(--pine);
       border-radius: 6px;
     }
     .summary-card.show { display: block; }
-    .summary-card h3 {
-      font-family: var(--serif);
-      font-size: 20px;
-      margin: 0 0 10px;
-      color: var(--pine);
-    }
+    .summary-card h3 { font-family: var(--serif); font-size: 20px; margin: 0 0 10px; color: var(--pine); }
     .summary-pre {
       margin: 0 0 16px;
       padding: 14px 16px;
@@ -832,7 +1795,7 @@
     }
     .faq-item summary {
       list-style: none;
-      padding: 16px 20px;
+      padding: 16px 18px;
       min-height: 52px;
       display: flex;
       align-items: center;
@@ -844,27 +1807,21 @@
       cursor: pointer;
     }
     .faq-item summary::-webkit-details-marker { display: none; }
-    .faq-plus {
-      font-size: 18px;
-      font-weight: 400;
-      color: var(--brass);
-      flex-shrink: 0;
-    }
+    .faq-plus { font-size: 18px; font-weight: 400; color: var(--brass); flex-shrink: 0; }
     .faq-item[open] .faq-plus { transform: rotate(45deg); }
     .faq-body {
-      padding: 0 20px 18px;
+      padding: 14px 18px 18px;
       font-size: 14px;
       color: var(--ink-muted);
       line-height: 1.85;
       border-top: 1px solid var(--kiri);
-      padding-top: 14px;
     }
 
     /* Footer */
     .site-footer {
       background: var(--indigo);
       color: rgba(247, 246, 242, 0.85);
-      padding: 44px 0 36px;
+      padding: 40px 0 34px;
       border-top: 2px solid var(--brass);
       font-size: 13px;
     }
@@ -886,19 +1843,15 @@
       list-style: none;
     }
     .legal-details summary::-webkit-details-marker { display: none; }
-    .legal-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-    }
+    .legal-table { width: 100%; border-collapse: collapse; font-size: 13px; }
     .legal-table th, .legal-table td {
-      padding: 10px 16px;
+      padding: 10px 14px;
       border-top: 1px solid var(--indigo-line);
       text-align: left;
       vertical-align: top;
       line-height: 1.65;
     }
-    .legal-table th { width: 30%; color: var(--brass-soft); font-weight: 500; }
+    .legal-table th { width: 32%; color: var(--brass-soft); font-weight: 500; }
     .footer-bottom {
       display: flex;
       flex-wrap: wrap;
@@ -910,7 +1863,6 @@
       font-size: 12px;
     }
 
-    /* Hidden file input */
     .sr-only {
       position: absolute;
       width: 1px;
@@ -924,473 +1876,1075 @@
 </head>
 <body>
 
-  <!-- Header -->
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="#top" class="brand" aria-label="匠の流儀 TAKUMI CRAFT トップへ">
-        <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-          <rect x="1.5" y="1.5" width="33" height="33" rx="3" stroke="#C7A86A" stroke-width="1.5" fill="#162436" />
-          <text x="18" y="25" text-anchor="middle" font-family="Shippori Mincho, serif" font-size="20" font-weight="700" fill="#F7F6F2">匠</text>
-        </svg>
-        <span class="brand-text">
-          <span class="brand-ja">匠の流儀</span>
-          <span class="brand-en">TAKUMI CRAFT</span>
-        </span>
-      </a>
-      <nav class="header-nav" aria-label="ページ内案内">
-        <a href="#showcase">実例映像</a>
-        <a href="#trio">3本納品</a>
-        <a href="#pricing">料金案内</a>
-        <a href="#faq">よくある質問</a>
-      </nav>
-      <a href="#apply" class="header-cta">先着10院に申し込む</a>
-    </div>
-  </header>
-
-  <main id="top">
-    <!-- Hero -->
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <div class="hero-kicker">治療院・整体院・鍼灸院のための紹介動画と3D説明</div>
-          <h1>手仕事の深みは、<br />写真だけでは伝わらない。</h1>
-          <p class="hero-lead">
-            スマホで撮った院内の写真から、日本の匠の技を映画の品質へ。<br />
-            1本分の料金で比較・使い分けができる「3パターンの紹介動画」をお届けします。出張撮影やむずかしいファイル送信はいりません。
-          </p>
-          <div class="trust-row">
-            <span class="trust-tag accent">先着10院モニター 29,800円（税込）</span>
-            <span class="trust-tag">あはき法・柔整法・景表法チェック済</span>
-            <span class="trust-tag">現役WHO基準カイロプラクター監修</span>
-          </div>
-          <div class="hero-actions">
-            <a href="#apply" class="btn btn-brass">先着10院モニターに申し込む</a>
-            <a href="#showcase" class="btn btn-outline-light">実例映像を見る</a>
-          </div>
+  <!-- Top Preview Bar: PC/Mobile whole-page switch on desktop, quick jump on mobile -->
+  <div class="top-preview-bar" role="region" aria-label="表示モード切替">
+    <div class="preview-bar-inner">
+      <div class="bar-desktop">
+        <span class="bar-label">表示プレビュー切替：</span>
+        <div class="bar-seg" role="group" aria-label="ページ全体の表示切替">
+          <button type="button" class="bar-btn" id="vp-pc-btn" aria-pressed="true">💻 PC版で見る</button>
+          <button type="button" class="bar-btn" id="vp-mob-btn" aria-pressed="false">📱 スマホ版で見る</button>
         </div>
-
-        <!-- 実再生シネマ試写プレイヤー -->
-        <div id="showcase" class="showcase-card">
-          <div class="showcase-tabs" role="tablist" aria-label="実例映像の切替">
-            <button type="button" role="tab" class="showcase-tab" data-video="ja" aria-selected="true">院紹介<br />日本語</button>
-            <button type="button" role="tab" class="showcase-tab" data-video="en" aria-selected="false">海外・訪日客<br />英語字幕</button>
-            <button type="button" role="tab" class="showcase-tab" data-video="3d" aria-selected="false">3D姿勢・筋膜<br />説明デモ</button>
-          </div>
-          <div class="video-stage">
-            <video id="hero-video" controls playsinline preload="metadata"></video>
-          </div>
-          <div class="showcase-caption">
-            <strong id="video-title">院ブランド紹介（日本語・横16:9）</strong>
-            <span id="video-note">空間の静けさと手元の丁寧さを伝える実例</span>
-          </div>
-        </div>
+        <span class="bar-hint">※押すとページ全体がスマホ幅（390px）に切り替わります</span>
       </div>
-    </section>
-
-    <!-- Empathy -->
-    <section class="section">
-      <div class="container">
-        <div class="section-head">
-          <div class="rule-short"></div>
-          <h2>腕に誇りを持つ先生ほど、<br />動画づくりで迷っています。</h2>
-          <p>安売りのテンプレートでは院の品格が損なわれ、かといって制作会社へ頼むと時間も費用も重くなりすぎます。</p>
-        </div>
-
-        <div class="empathy-grid">
-          <article class="empathy-item">
-            <div class="empathy-num">01</div>
-            <h3>安売りや派手な演出は、自分の流儀に合わない</h3>
-            <p>強い言葉や流行の踊りでは、本気で体を良くしたい患者様より、お試し目的の来店ばかり増えてしまいます。</p>
-          </article>
-          <article class="empathy-item">
-            <div class="empathy-num">02</div>
-            <h3>格安の編集は安っぽく、広告ルールの違反も怖い</h3>
-            <p>一般的な制作者は、整骨院・鍼灸院の決まりや景表法を知らないため、公開後に指摘を受ける恐れがあります。</p>
-          </article>
-          <article class="empathy-item">
-            <div class="empathy-num">03</div>
-            <h3>制作会社は30〜100万円。撮影の段取りも重い</h3>
-            <p>カメラマンの出張費や台本づくりが上乗せされ、地方の個人院が気軽に試せる価格ではありませんでした。</p>
-          </article>
-        </div>
-
-        <div class="empathy-answer">
-          <strong>匠の流儀の答え：</strong>実写写真の良さを損なわない落ち着いた映像演出と、治療院の広告ルール自動確認を組み合わせました。<strong>人物の顔を不自然に変えるAI加工は行いません。</strong>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3 Versions Interactive -->
-    <section id="trio" class="section section-kiri">
-      <div class="container">
-        <div class="section-head">
-          <div class="rule-short"></div>
-          <h2>1本分の料金で、「3本」お届けする理由。</h2>
-          <p>自分の好みだけで作ると伝わりにくく、プロ任せだけでは納得感が残らない。両方を叶えて比較できる仕組みです。</p>
-        </div>
-
-        <div class="trio-tabs" role="tablist" aria-label="3パターンの比較">
-          <button type="button" role="tab" class="trio-tab" data-trio="0" aria-selected="true">
-            <div class="trio-step"><span>01本目</span></div>
-            <div class="trio-title">初回ベース版</div>
-          </button>
-          <button type="button" role="tab" class="trio-tab" data-trio="1" aria-selected="false">
-            <div class="trio-step"><span>02本目</span><span>1回無料修正</span></div>
-            <div class="trio-title">ご希望反映版</div>
-          </button>
-          <button type="button" role="tab" class="trio-tab recommend" data-trio="2" aria-selected="false">
-            <div class="trio-step"><span>03本目</span><span class="trio-badge">おすすめ</span></div>
-            <div class="trio-title">プロ最善提案版</div>
-          </button>
-        </div>
-
-        <div class="trio-panel" role="tabpanel">
-          <div>
-            <h3 id="trio-heading">初回ベース版｜5つの選択と写真から自動最適化</h3>
-            <p id="trio-desc">
-              お送りいただいた院内の写真と、「院の種類・雰囲気・伝えたい技」の選択をもとに、落ち着いた音楽と整った文字組みで最初に仕上げる基準の一本です。
-            </p>
-          </div>
-          <ul id="trio-points" class="trio-points">
-            <li>写真そのままの自然光と、静かなカメラの寄りで品格を保持</li>
-            <li>整骨院・鍼灸院・整体院の広告ルール違反を事前に自動確認</li>
-            <li>ホームページやInstagramへすぐ貼れる形式で専用試写室に納品</li>
-          </ul>
-        </div>
-
-        <div class="trio-note">
-          <strong>もっとこだわりたくなったら：</strong>2回目以降の修正は <strong>1回 15,000円（税込）</strong>。毎月新作も欲しい先生には、月額 <strong>29,800円（税込）</strong> の『匠の初期装備パック』の方がずっとお得にお使いいただけます。
-        </div>
-      </div>
-    </section>
-
-    <!-- Pricing -->
-    <section id="pricing" class="section">
-      <div class="container">
-        <div class="section-head">
-          <div class="rule-short"></div>
-          <h2>料金案内と「先着10院モニター」</h2>
-          <p>制作会社に頼むと数十万円かかる品質を、地方の個人院でも決断できる金額に抑えました。</p>
-        </div>
-
-        <div class="monitor-banner">
-          <div>
-            <span class="monitor-label">先着10院限定モニター募集</span>
-            <h3>竹プラン相当（横＋縦 × 3本納品）</h3>
-            <p>
-              実績ページへの掲載と、納品後のご感想へのご協力が条件です。<br />
-              ※10院に達した時点で受付を終了し、正規料金（98,000円）へ切り替えます。
-            </p>
-          </div>
-          <div class="monitor-price-box">
-            <div class="monitor-regular">正規価格 98,000円</div>
-            <div class="monitor-price">29,800円</div>
-            <div class="monitor-tax">税込・追加請求なし</div>
-          </div>
-          <a href="#apply" class="btn btn-brass" data-select-plan="先着10院モニター（29,800円・税込）">モニターに応募</a>
-        </div>
-
-        <div class="price-grid">
-          <article class="price-card">
-            <div>
-              <div class="price-tier">梅｜SNS短尺特化</div>
-              <h3>ショート3本プラン</h3>
-              <div class="price-amount">49,800円<span>税込</span></div>
-              <ul class="price-list">
-                <li>縦9:16（30〜45秒）× 3バージョン</li>
-                <li>治療院の広告ルール自動確認</li>
-                <li>1回無料修正（4択ガイド付き）</li>
-              </ul>
-            </div>
-            <a href="#apply" class="btn btn-outline-dark" data-select-plan="梅｜ショート3本（49,800円・税込）">このプランで申し込む</a>
-          </article>
-
-          <article class="price-card featured">
-            <div>
-              <div class="price-tier">竹｜主力・一番人気</div>
-              <h3>院PV 完全版</h3>
-              <div class="price-amount">98,000円<span>税込</span></div>
-              <ul class="price-list">
-                <li>HP用横16:9 ＋ SNS用縦9:16 × 3バージョン</li>
-                <li>プロの自然なナレーション付き</li>
-                <li>予約につながる案内構成・広告ルール確認</li>
-                <li>1回無料修正（2回目以降15,000円/回）</li>
-              </ul>
-            </div>
-            <a href="#apply" class="btn btn-pine" data-select-plan="竹｜院PV完全版（98,000円・税込）">このプランで申し込む</a>
-          </article>
-
-          <article class="price-card">
-            <div>
-              <div class="price-tier">松｜匠の初期装備フルセット</div>
-              <h3>映像＋3D説明セット</h3>
-              <div class="price-amount">198,000円<span>税込</span></div>
-              <ul class="price-list">
-                <li>竹プラン内容すべて ＋ スタッフ紹介</li>
-                <li>訪日客向けの英語字幕バージョン付き</li>
-                <li>筋膜3D説明＆姿勢チェックアプリ 3ヶ月付</li>
-                <li>1回無料修正・優先サポート</li>
-              </ul>
-            </div>
-            <a href="#apply" class="btn btn-outline-dark" data-select-plan="松｜匠の初期装備フルセット（198,000円・税込）">このプランで申し込む</a>
-          </article>
-        </div>
-
-        <div class="sub-pack">
-          <div>
-            <div class="sub-pack-title">継続プラン｜匠の初期装備パック</div>
-            <p class="sub-pack-desc">毎月新作ショート2本 ＋ 季節ごとの差替 ＋ 修正優遇 ＋ 筋膜3D説明＆姿勢チェックアプリ同梱</p>
-          </div>
-          <div class="sub-pack-price">月額 29,800円<span>（税込）</span></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5-Tap Application -->
-    <section id="apply" class="section section-kiri">
-      <div class="container">
-        <div class="section-head">
-          <div class="rule-short"></div>
-          <h2>スマホで3分。5タップお申し込み</h2>
-          <p>ギガファイル便などのむずかしい操作はいりません。下のボタンを選んで写真を添付するだけで完了します。</p>
-        </div>
-
-        <form id="apply-form" class="apply-wrap" novalidate>
-          <!-- Step 1 Plan -->
-          <div class="field-block">
-            <div class="field-label"><span class="step-badge">1</span>ご希望のプラン</div>
-            <div class="choice-grid" data-group="plan" data-mode="single">
-              <button type="button" class="choice-btn" aria-pressed="true" data-value="先着10院モニター（29,800円・税込）">先着10院モニター<span class="sub">29,800円・税込（事例公開が条件）</span></button>
-              <button type="button" class="choice-btn" aria-pressed="false" data-value="梅｜ショート3本（49,800円・税込）">梅｜ショート3本<span class="sub">49,800円・税込（縦動画メイン）</span></button>
-              <button type="button" class="choice-btn" aria-pressed="false" data-value="竹｜院PV完全版（98,000円・税込）">竹｜院PV完全版<span class="sub">98,000円・税込（横＋縦 × 3本）</span></button>
-              <button type="button" class="choice-btn" aria-pressed="false" data-value="松｜匠の初期装備フルセット（198,000円・税込）">松｜匠の初期装備フルセット<span class="sub">198,000円・税込（動画＋3D＋英語）</span></button>
-            </div>
-          </div>
-
-          <!-- Step 2 Clinic Type -->
-          <div class="field-block">
-            <div class="field-label"><span class="step-badge">2</span>院の種類</div>
-            <div class="choice-grid cols-4" data-group="clinicType" data-mode="single">
-              <button type="button" class="choice-btn" aria-pressed="true" data-value="整骨・接骨院">整骨・接骨院</button>
-              <button type="button" class="choice-btn" aria-pressed="false" data-value="整体院">整体院</button>
-              <button type="button" class="choice-btn" aria-pressed="false" data-value="鍼灸院">鍼灸院</button>
-              <button type="button" class="choice-btn" aria-pressed="false" data-value="カイロプラクティック">カイロプラクティック</button>
-            </div>
-          </div>
-
-          <!-- Step 3 Atmosphere -->
-          <div class="field-block">
-            <div class="field-label"><span class="step-badge">3</span>伝えたい匠の雰囲気</div>
-            <div class="choice-grid stack-mob" data-group="mood" data-mode="single">
-              <button type="button" class="choice-btn" aria-pressed="true" data-value="和の上質">和の上質<span class="sub">落ち着き・木の温もり・信頼感</span></button>
-              <button type="button" class="choice-btn" aria-pressed="false" data-value="温もり・親しみ">温もり・親しみ<span class="sub">初めての方も安心できる明るさ</span></button>
-              <button type="button" class="choice-btn" aria-pressed="false" data-value="静謐・洗練">静謐・洗練<span class="sub">余白を活かした美術館のような調子</span></button>
-            </div>
-          </div>
-
-          <!-- Step 4 Focus (Multi) -->
-          <div class="field-block">
-            <div class="field-label"><span class="step-badge">4</span>伝えたい技・お悩み（複数選択OK）</div>
-            <div class="choice-grid cols-3" data-group="focus" data-mode="multi">
-              <button type="button" class="choice-btn" aria-pressed="true" data-value="手技の丁寧さ">手技の丁寧さ</button>
-              <button type="button" class="choice-btn" aria-pressed="false" data-value="首・肩のつらさ">首・肩のつらさ</button>
-              <button type="button" class="choice-btn" aria-pressed="false" data-value="腰の重さ">腰の重さ</button>
-              <button type="button" class="choice-btn" aria-pressed="false" data-value="産後・骨盤">産後・骨盤</button>
-              <button type="button" class="choice-btn" aria-pressed="false" data-value="姿勢のゆがみ">姿勢のゆがみ</button>
-              <button type="button" class="choice-btn" aria-pressed="false" data-value="スポーツケア">スポーツケア</button>
-            </div>
-          </div>
-
-          <!-- Step 5 Upload & Contact -->
-          <div class="field-block" style="border-bottom: 0; padding-bottom: 0;">
-            <div class="field-label"><span class="step-badge">5</span>写真・連絡先・権利のご確認</div>
-
-            <div class="upload-box">
-              <input id="photo-input" type="file" multiple accept="image/*" class="sr-only" />
-              <label for="photo-input" class="upload-btn">スマホ・PCから写真を選ぶ（目安10〜20枚）</label>
-              <div id="upload-status" class="upload-status">外観・院内・ベッド・手元・院長先生などの写真（プレビュー確認用・この画面から外部へ自動送信されません）</div>
-              <div id="thumb-grid" class="thumb-grid" aria-live="polite"></div>
-            </div>
-
-            <div class="inputs-grid">
-              <div class="field-input-wrap">
-                <label for="clinic-name">院名（必須）</label>
-                <input id="clinic-name" type="text" placeholder="例：〇〇整体院" autocomplete="organization" required />
-              </div>
-              <div class="field-input-wrap">
-                <label for="owner-name">お名前（必須）</label>
-                <input id="owner-name" type="text" placeholder="例：山田 太郎" autocomplete="name" required />
-              </div>
-              <div class="field-input-wrap">
-                <label for="owner-email">メールアドレス（必須）</label>
-                <input id="owner-email" type="email" placeholder="example@clinic.jp" autocomplete="email" required />
-              </div>
-              <div class="field-input-wrap">
-                <label for="clinic-url">ホームページ／Instagram URL（任意）</label>
-                <input id="clinic-url" type="url" placeholder="https://..." />
-              </div>
-            </div>
-
-            <label class="consent-row" for="rights-consent">
-              <input id="rights-consent" type="checkbox" />
-              <span>提出する写真・情報は自院が利用許可を持つものであり、映り込む方の同意も確認済みです（無断転載の素材は含みません）。</span>
-            </label>
-
-            <div id="err-banner" class="err-banner" role="alert"></div>
-
-            <div class="submit-row">
-              <button type="submit" class="btn btn-brass">入力内容を確認する</button>
-              <span class="submit-note">※カードお支払い画面の接続後、この確認ボタンからそのままお申し込みに進めるようになります。</span>
-            </div>
-
-            <div id="summary-card" class="summary-card" aria-live="polite">
-              <h3>お申し込み内容の確認（プレビュー）</h3>
-              <pre id="summary-pre" class="summary-pre"></pre>
-              <div class="hero-actions" style="align-items: center;">
-                <button type="button" id="copy-summary-btn" class="btn btn-pine">内容をコピーする</button>
-                <span id="copy-feedback" class="copy-feedback"></span>
-              </div>
-            </div>
-          </div>
-        </form>
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    <section id="faq" class="section">
-      <div class="container">
-        <div class="section-head">
-          <div class="rule-short"></div>
-          <h2>よくあるご質問</h2>
-        </div>
-
-        <div class="faq-list">
-          <details class="faq-item">
-            <summary>スマホで撮った写真だけでも本当に作れますか？<span class="faq-plus" aria-hidden="true">+</span></summary>
-            <div class="faq-body">はい、作れます。明るい時間に撮った外観・受付・施術室・手元の写真が10〜20枚あれば、光の調子を整えて落ち着いた映像に仕上げます。撮り方の簡単なコツもお申し込み後にお送りします。</div>
-          </details>
-          <details class="faq-item">
-            <summary>整骨院・鍼灸院の広告ルール（あはき法・柔整法）は大丈夫ですか？<span class="faq-plus" aria-hidden="true">+</span></summary>
-            <div class="faq-body">公開前に、効果の断定や過剰な表現、資格の誤認を招く表現がないかチェックします。そのうえで各地域の保健所や所属団体の確認基準が特に厳しい場合は、無料修正の枠内で文言を調整いたします。</div>
-          </details>
-          <details class="faq-item">
-            <summary>AIで先生の顔や院内が不自然に変わりませんか？<span class="faq-plus" aria-hidden="true">+</span></summary>
-            <div class="faq-body">ご安心ください。実写の顔や院内を別物に変えるAI生成は使わず、元の写真を活かした自然なカメラ移動・ピント送り・光の演出で仕上げます。実際の院の空気感を損ないません。</div>
-          </details>
-          <details class="faq-item">
-            <summary>納品までの日数と、修正の仕組みを教えてください。<span class="faq-plus" aria-hidden="true">+</span></summary>
-            <div class="faq-body">写真と選択内容を受け取ってから5営業日以内を目安に、専用試写室でお届けします。修正は1回まで無料（『テンポ・色の温かみ・強調したい言葉・話し方』の4択ガイド付き）。2回目以降は1回15,000円（税込）です。</div>
-          </details>
-          <details class="faq-item">
-            <summary>本当に先着10院でモニター価格は終わりますか？<span class="faq-plus" aria-hidden="true">+</span></summary>
-            <div class="faq-body">はい。実績公開とご感想へのご協力が条件の特別枠として、10院に達した時点で必ず受付を終了し、正規料金（竹プラン98,000円・税込）へ切り替えます。</div>
-          </details>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Footer -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="brand" style="margin-bottom: 10px;">
-        <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-          <rect x="1.5" y="1.5" width="33" height="33" rx="3" stroke="#C7A86A" stroke-width="1.5" fill="#162436" />
-          <text x="18" y="25" text-anchor="middle" font-family="Shippori Mincho, serif" font-size="20" font-weight="700" fill="#F7F6F2">匠</text>
-        </svg>
-        <span class="brand-text">
-          <span class="brand-ja">匠の流儀</span>
-          <span class="brand-en">TAKUMI CRAFT</span>
-        </span>
-      </div>
-      <p style="margin: 0; max-width: 600px; color: rgba(247, 246, 242, 0.78);">
-        現役WHO基準カイロプラクター監修。治療院を起点に、歯科・美容・和食・伝統工芸など日本の手仕事へ順次展開予定。
-      </p>
-
-      <details class="legal-details">
-        <summary>特定商取引法に基づく表記（クリックして開閉）<span aria-hidden="true">+</span></summary>
-        <table class="legal-table">
-          <tbody>
-            <tr><th>販売事業者</th><td>[公開前に確定記入]</td></tr>
-            <tr><th>運営責任者</th><td>[公開前に確定記入]</td></tr>
-            <tr><th>所在地・連絡先</th><td>[公開前に確定記入]</td></tr>
-            <tr><th>販売価格</th><td>各プラン欄に税込価格で表示（先着10院モニター 29,800円／梅 49,800円／竹 98,000円／松 198,000円／月額 29,800円）</td></tr>
-            <tr><th>お支払い方法</th><td>クレジットカード決済（事前払い）</td></tr>
-            <tr><th>お引き渡し時期</th><td>素材および選択内容の受領後、5営業日以内を目安に専用試写室にて納品</td></tr>
-            <tr><th>返品・キャンセル</th><td>制作開始前のお申し出は全額返金。制作開始後の性質上、原則としてキャンセル・返金はお受けできません（初回納品後の1回無料修正にて誠実に対応します）。</td></tr>
-          </tbody>
-        </table>
-      </details>
-
-      <div class="footer-bottom">
-        <span>© 2026 匠の流儀｜TAKUMI CRAFT</span>
-        <span>プレビュー版（検索エンジン非公開）</span>
+      <div class="bar-mobile">
+        <button type="button" class="bar-btn bar-mob-btn active" data-jump-device="mobile">📱 スマホHP</button>
+        <button type="button" class="bar-btn bar-mob-btn" data-jump-device="pc">💻 PC版HP</button>
+        <button type="button" class="bar-btn bar-mob-btn" data-jump-device="ig">📸 インスタ</button>
       </div>
     </div>
-  </footer>
+  </div>
+
+  <!-- Container-queried Page Viewport -->
+  <div class="page-viewport">
+    <!-- Header -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand" aria-label="匠の流儀 TAKUMI CRAFT トップへ">
+          <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="33" height="33" rx="3" stroke="#C7A86A" stroke-width="1.5" fill="#162436" />
+            <text x="18" y="25" text-anchor="middle" font-family="Shippori Mincho, serif" font-size="20" font-weight="700" fill="#F7F6F2">匠</text>
+          </svg>
+          <span class="brand-text">
+            <span class="brand-ja">匠の流儀</span>
+            <span class="brand-en">TAKUMI CRAFT</span>
+          </span>
+        </a>
+        <nav class="header-nav" aria-label="ページ内案内">
+          <a href="#simulator">自分の院で試す</a>
+          <a href="#psychology">来院前の設計</a>
+          <a href="#trio">3本納品</a>
+          <a href="#pricing">料金</a>
+          <a href="#faq">よくある質問</a>
+        </nav>
+        <a href="#apply" class="header-cta">先着10院に申し込む</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <div class="hero-kicker">治療院のための「来院前の期待感」動画制作</div>
+            <h1>ドアを開ける前から、<br />「ここに通いたい」と期待させる。</h1>
+            <p class="hero-lead">
+              腕に誇りがあるのに、文字だけのホームページや眠ったままのInstagramで損をしていませんか？<br />
+              スマホの院内写真から、来院前の不安を「早く行ってみたい」というわくわく感へ変える映画品質の予告編を3パターンお届けします。
+            </p>
+            <div class="trust-row">
+              <span class="trust-tag accent">先着10院モニター 29,800円（税込）</span>
+              <span class="trust-tag">あはき法・柔整法・景表法チェック済</span>
+              <span class="trust-tag">現役WHO基準カイロプラクター監修</span>
+            </div>
+            <div class="hero-actions">
+              <a href="#simulator" class="btn btn-brass">自分の院で試してみる</a>
+              <a href="#apply" class="btn btn-outline-light">先着10院モニターに応募</a>
+            </div>
+          </div>
+
+          <!-- Own-rights Cinema Showcase Player -->
+          <div id="showcase" class="showcase-card">
+            <div class="showcase-tabs" role="tablist" aria-label="実例映像の切替">
+              <button type="button" role="tab" class="showcase-tab" data-video="exp" aria-selected="true">来院の安心体験</button>
+              <button type="button" role="tab" class="showcase-tab" data-video="origin" aria-selected="false">院の予告編</button>
+              <button type="button" role="tab" class="showcase-tab" data-video="3d" aria-selected="false">3D姿勢・筋膜説明</button>
+            </div>
+            <div class="video-stage">
+              <video id="hero-video" controls playsinline preload="none"></video>
+            </div>
+            <div class="showcase-caption">
+              <strong id="video-title">来院の安心体験（横16:9）</strong>
+              <span id="video-note">初回に感じる緊張をやわらげる案内映像</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Interactive Live Clinic Simulator -->
+      <section id="simulator" class="section">
+        <div class="container">
+          <div class="section-head">
+            <div class="rule-short"></div>
+            <h2>あなたの院に置くと、どう変わる？</h2>
+            <p>スマホ版・PC版・眠っていたInstagramをボタンで切り替え、ご自身の院名を入れて「来院前のわくわく感」を体験できます。</p>
+          </div>
+
+          <div class="sim-controls">
+            <div class="sim-device-tabs" role="tablist" aria-label="表示先チャンネル切替">
+              <button type="button" role="tab" class="sim-device-tab" data-sim-device="mobile" aria-selected="true">📱 スマホ版ホームページ</button>
+              <button type="button" role="tab" class="sim-device-tab" data-sim-device="pc" aria-selected="false">💻 PC版ホームページ</button>
+              <button type="button" role="tab" class="sim-device-tab" data-sim-device="ig" aria-selected="false">📸 眠っていたInstagram</button>
+            </div>
+
+            <div class="sim-subrow">
+              <div class="sim-state-toggle" role="group" aria-label="導入前後の比較">
+                <button type="button" class="sim-state-btn" data-sim-state="after" aria-pressed="true">導入後（匠の流儀）</button>
+                <button type="button" class="sim-state-btn" data-sim-state="before" aria-pressed="false">導入前（今のまま）</button>
+              </div>
+              <span style="font-size: 13px; color: var(--ink-muted);">下の画面内の動画はそのまま再生して確かめられます。</span>
+            </div>
+
+            <div class="sim-personalize">
+              <div>
+                <label class="sim-field-label" for="sim-clinic-input">ご自身の院名を入れて試す</label>
+                <input id="sim-clinic-input" class="sim-input" type="text" placeholder="例：さくら整体院" maxlength="32" />
+              </div>
+              <div>
+                <span class="sim-field-label">院の雰囲気を切り替える</span>
+                <div class="sim-mood-row" role="group" aria-label="雰囲気の選択">
+                  <button type="button" class="sim-mood-btn" data-sim-mood="wa" aria-pressed="true">和の上質</button>
+                  <button type="button" class="sim-mood-btn" data-sim-mood="warm" aria-pressed="false">温もり・親しみ</button>
+                  <button type="button" class="sim-mood-btn" data-sim-mood="calm" aria-pressed="false">静謐・洗練</button>
+                </div>
+              </div>
+              <div>
+                <input id="sim-photo-input" type="file" accept="image/*" class="sr-only" />
+                <label for="sim-photo-input" class="sim-upload-btn">自院の写真を1枚試着</label>
+              </div>
+            </div>
+            <div id="sim-photo-note" class="sim-photo-note"></div>
+          </div>
+
+          <div class="sim-stage" id="sim-stage">
+            <!-- Panel 1: Mobile HP -->
+            <div class="sim-panel active" data-sim-panel="mobile">
+              <!-- Mobile AFTER -->
+              <div class="phone-frame" data-sim-view="after">
+                <div class="phone-screen">
+                  <div class="phone-statusbar"><span>9:41</span><span>5G 100%</span></div>
+                  <div class="phone-urlbar">your-clinic.jp</div>
+                  <div class="mock-mob-header">
+                    <span class="mock-mob-name" data-sim-name>さくら整体院</span>
+                    <span class="mock-mob-reserve">予約</span>
+                  </div>
+                  <div class="mock-video-9x16">
+                    <video id="sim-mobile-video" controls playsinline preload="none"></video>
+                  </div>
+                  <div class="mock-mob-body">
+                    <p class="mock-mob-headline" data-sim-headline>ドアを開ける前から、ほっと力が抜ける手仕事を。</p>
+                    <div class="mock-user-photo-box" data-sim-photo-after>
+                      <img alt="試着した自院の写真" />
+                      <span>ご自身の写真も、光の調子を整えて同じ品格で映像に組み込みます。</span>
+                    </div>
+                    <div class="mock-chips">
+                      <span class="mock-chip">完全予約制</span>
+                      <span class="mock-chip">初回カウンセリング重視</span>
+                    </div>
+                    <div class="mock-cta-btn">Webで空き状況を見る</div>
+                  </div>
+                </div>
+              </div>
+              <div class="voice-bubble good" data-sim-view="after">
+                <strong>患者様の心の声：</strong>「清潔で丁寧そうな先生！ 行くのが楽しみになった。このまま予約しよう」
+              </div>
+
+              <!-- Mobile BEFORE -->
+              <div class="phone-frame" data-sim-view="before" style="display:none;">
+                <div class="phone-screen">
+                  <div class="phone-statusbar"><span>9:41</span><span>5G 100%</span></div>
+                  <div class="phone-urlbar">your-clinic.jp</div>
+                  <div class="before-banner"><span data-sim-name>さくら整体院</span> ホームページ</div>
+                  <div class="before-body">
+                    <div class="before-raw-photo" data-sim-photo-before>
+                      <span>静止画1枚だけ（空気感が伝わりにくい）</span>
+                    </div>
+                    <p class="before-wall">
+                      肩こり・腰痛の方へ。当院では一人ひとりに合わせた施術を行っております。営業時間 9:00〜20:00／定休日 水曜。初めての方はまずお電話にてお問い合わせください。駐車場あり。保険適用外メニューあり。
+                    </p>
+                    <div class="before-tel-btn">お電話はこちら</div>
+                  </div>
+                </div>
+              </div>
+              <div class="voice-bubble bad" data-sim-view="before" style="display:none;">
+                <strong>患者様の心の声：</strong>「文字が多くて院の空気がわからない… 痛くないか不安だし、他の院も見てみよう」
+              </div>
+            </div>
+
+            <!-- Panel 2: PC HP -->
+            <div class="sim-panel" data-sim-panel="pc">
+              <!-- PC AFTER -->
+              <div class="pc-frame" data-sim-view="after">
+                <div class="pc-chrome">
+                  <div class="pc-dots"><i></i><i></i><i></i></div>
+                  <div class="pc-addr">https://your-clinic.jp（PC画面プレビュー・横16:9）</div>
+                </div>
+                <div class="pc-site-bar">
+                  <span class="mock-mob-name" data-sim-name>さくら整体院</span>
+                  <div class="pc-site-links">
+                    <span>初めての方へ</span>
+                    <span>施術の流れ</span>
+                    <span>料金案内</span>
+                    <span>アクセス</span>
+                  </div>
+                </div>
+                <div class="pc-hero-inner">
+                  <div>
+                    <h3 class="pc-hero-title" data-sim-headline-pc>来院する前から、安心と期待が高まる空間へ。</h3>
+                    <div class="pc-journey-pills">
+                      <span>① 静かな空間</span>
+                      <span>② 丁寧な問診</span>
+                      <span>③ 手仕事の施術</span>
+                    </div>
+                    <div class="mock-user-photo-box" data-sim-photo-after style="margin-bottom: 12px;">
+                      <img alt="試着した自院の写真" />
+                      <span>選んだ写真を映像の主役カットとして活かします。</span>
+                    </div>
+                    <div class="mock-cta-btn">Webで空き状況を見る</div>
+                  </div>
+                  <div class="pc-video-16x9">
+                    <video id="sim-pc-video" controls playsinline preload="none"></video>
+                  </div>
+                </div>
+              </div>
+              <div class="voice-bubble good" data-sim-view="after">
+                <strong>患者様の心の声：</strong>「パソコンの大きな画面で見ると安心感が全然ちがう。ここに任せたい」
+              </div>
+
+              <!-- PC BEFORE -->
+              <div class="pc-frame" data-sim-view="before" style="display:none;">
+                <div class="pc-chrome">
+                  <div class="pc-dots"><i></i><i></i><i></i></div>
+                  <div class="pc-addr">https://your-clinic.jp</div>
+                </div>
+                <div class="before-banner"><span data-sim-name>さくら整体院</span>｜肩こり・腰痛・骨盤矯正</div>
+                <div class="before-body">
+                  <p class="before-wall">
+                    地域に根ざした施術を心がけております。各種メニューをご用意しておりますので、ご不明な点はお電話にてご相談ください。
+                  </p>
+                  <table class="pc-before-table">
+                    <tr><th>営業時間</th><td>9:00〜20:00（水曜定休）</td></tr>
+                    <tr><th>メニュー</th><td>全身コース 60分／部分コース 30分</td></tr>
+                    <tr><th>予約方法</th><td>お電話にて受付</td></tr>
+                  </table>
+                </div>
+              </div>
+              <div class="voice-bubble bad" data-sim-view="before" style="display:none;">
+                <strong>患者様の心の声：</strong>「どこも同じに見える…。近いところか安いところで選ぼう」
+              </div>
+            </div>
+
+            <!-- Panel 3: Dormant Instagram -->
+            <div class="sim-panel" data-sim-panel="ig">
+              <!-- IG AFTER -->
+              <div class="ig-frame" data-sim-view="after">
+                <div class="ig-topbar">
+                  <span data-sim-handle>@sakura_seitai</span>
+                  <span>⋯</span>
+                </div>
+                <div class="ig-profile">
+                  <div class="ig-profile-top">
+                    <div class="ig-avatar" data-sim-initial>さ</div>
+                    <div class="ig-stats">
+                      <div><strong>3</strong><span>固定動画</span></div>
+                      <div><strong>24時間</strong><span>案内中</span></div>
+                      <div><strong>予約</strong><span>直通</span></div>
+                    </div>
+                  </div>
+                  <div class="ig-bio">
+                    <strong data-sim-name>さくら整体院</strong>
+                    はじめての方も安心できる手仕事。<br />
+                    まずは下の固定動画3本をご覧ください 👇
+                    <div><span class="ig-link-pill">🔗 Web予約・空き状況はこちら</span></div>
+                  </div>
+                </div>
+                <div class="ig-grid-label">▼ 押して再生できる「固定リール3本」</div>
+                <div class="ig-grid" id="sim-ig-grid">
+                  <button type="button" class="ig-pin-btn" data-ig-reel="0" aria-label="固定1本目 院の予告編を再生">
+                    <img data-ig-thumb="0" alt="固定1本目 院の予告編" />
+                    <span class="ig-pin-badge">📌 固定</span>
+                    <span class="ig-pin-title">① 院の予告編</span>
+                  </button>
+                  <button type="button" class="ig-pin-btn active" data-ig-reel="1" aria-label="固定2本目 初回の安心案内を再生">
+                    <img data-ig-thumb="1" alt="固定2本目 初回の安心案内" />
+                    <span class="ig-pin-badge">📌 固定</span>
+                    <span class="ig-pin-title">② 初回の流れ</span>
+                  </button>
+                  <button type="button" class="ig-pin-btn" data-ig-reel="2" aria-label="固定3本目 体の仕組み解説を再生">
+                    <img data-ig-thumb="2" alt="固定3本目 体の仕組み解説" />
+                    <span class="ig-pin-badge">📌 固定</span>
+                    <span class="ig-pin-title">③ 3D説明デモ</span>
+                  </button>
+                </div>
+                <div class="ig-player-box">
+                  <video id="sim-ig-video" controls playsinline preload="none"></video>
+                  <div class="ig-player-cap">
+                    <span id="sim-ig-cap-title">再生中：② 初回の流れ（縦9:16）</span>
+                    <span style="color: var(--brass-soft); font-size: 11px;">3本切替OK</span>
+                  </div>
+                </div>
+                <div class="ig-revive-note">
+                  毎日投稿しなくても大丈夫。トップに「映画級の固定3本」を置くだけで、24時間予約につながる看板に変わります。
+                </div>
+              </div>
+              <div class="voice-bubble good" data-sim-view="after">
+                <strong>患者様の心の声：</strong>「固定の3本を見るだけで院の雰囲気がすぐわかった！ 安心できるから予約しよう」
+              </div>
+
+              <!-- IG BEFORE -->
+              <div class="ig-frame" data-sim-view="before" style="display:none;">
+                <div class="ig-topbar">
+                  <span data-sim-handle>@sakura_seitai</span>
+                  <span>⋯</span>
+                </div>
+                <div class="ig-profile">
+                  <div class="ig-profile-top">
+                    <div class="ig-avatar stale" data-sim-initial>さ</div>
+                    <div class="ig-stats">
+                      <div><strong>4</strong><span>投稿</span></div>
+                      <div><strong>82</strong><span>フォロワー</span></div>
+                      <div><strong>11</strong><span>フォロー中</span></div>
+                    </div>
+                  </div>
+                  <div class="ig-bio">
+                    <span class="ig-stale-badge">最終更新：8ヶ月前</span>
+                    <strong data-sim-name>さくら整体院</strong>
+                    営業しています。予約は電話でお願いします。
+                  </div>
+                </div>
+                <div class="ig-grid">
+                  <div class="ig-dull-tile">夏季休業の<br />お知らせ</div>
+                  <div class="ig-dull-tile">年末の<br />お休み</div>
+                  <div class="ig-dull-tile">駐車場に<br />ついて</div>
+                </div>
+              </div>
+              <div class="voice-bubble bad" data-sim-view="before" style="display:none;">
+                <strong>患者様の心の声：</strong>「更新が止まっている… 今もちゃんとやってるのかな？ 予約はやめておこう」
+              </div>
+            </div>
+          </div>
+
+          <div class="sim-bottom-cta">
+            <a href="#apply" class="btn btn-brass" id="sim-to-apply-btn">この雰囲気で自院の3本を作る</a>
+            <a href="#pricing" class="btn btn-outline-dark">料金と特典を見る</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Pre-Arrival Psychology & Dormant IG Wake-Up -->
+      <section id="psychology" class="section section-kiri">
+        <div class="container">
+          <div class="section-head">
+            <div class="rule-short"></div>
+            <h2>技術は100点なのに、<br />予約前に「静かに」逃していませんか？</h2>
+            <p>患者様の信頼とわくわく感は、施術ベッドの上ではなく「検索して画面を開いた3秒後」から始まっています。</p>
+          </div>
+
+          <div class="empathy-grid">
+            <article class="empathy-item">
+              <div class="empathy-num">01</div>
+              <h3>眠ったままのInstagramが、機会を逃している</h3>
+              <p>アカウントを作ったまま更新が止まっていると、初めて見た方は「営業しているのかな？」と不安になって閉じてしまいます。</p>
+            </article>
+            <article class="empathy-item">
+              <div class="empathy-num">02</div>
+              <h3>文字だけのHPでは、来る前の不安が消えない</h3>
+              <p>どんな先生で、どんな空気の部屋なのかが伝わらないと、どれだけ良い技術でも予約のボタンが押されません。</p>
+            </article>
+            <article class="empathy-item">
+              <div class="empathy-num">03</div>
+              <h3>違いが伝わらず、近さや安さ比べに埋もれる</h3>
+              <p>安売りのテンプレートでは品格が落ち、かといって制作会社へ頼むと30〜100万円と重くなりすぎます。</p>
+            </article>
+          </div>
+
+          <div class="journey-wrap">
+            <h3 class="journey-title">患者様が予約を押すまでの「わくわく体験」4段階</h3>
+            <div class="journey-grid">
+              <div class="journey-card">
+                <div class="journey-step">段階 01</div>
+                <h4>発見</h4>
+                <p>検索や地図から開いた3秒で、清潔感と手元の丁寧さに指が止まります。</p>
+              </div>
+              <div class="journey-card">
+                <div class="journey-step">段階 02</div>
+                <h4>安心</h4>
+                <p>眠っていたInstagramの「固定動画3本」を見て、先生の空気感に緊張がほどけます。</p>
+              </div>
+              <div class="journey-card">
+                <div class="journey-step">段階 03</div>
+                <h4>期待</h4>
+                <p>ホームページの予告編を見て「ここなら任せられる、行くのが楽しみ」に変わります。</p>
+              </div>
+              <div class="journey-card">
+                <div class="journey-step">段階 04</div>
+                <h4>予約</h4>
+                <p>比較サイトに戻らずそのまま予約。初回来院の瞬間から信頼関係ができています。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="empathy-answer">
+            <strong>匠の流儀の約束：</strong>実写写真の自然さと温もりを活かし、<strong>人物の顔を不自然に変えるAI加工は一切行いません。</strong>治療院の広告ルールも公開前に確認します。
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: 3 Versions Interactive + Comparison -->
+      <section id="trio" class="section">
+        <div class="container">
+          <div class="section-head">
+            <div class="rule-short"></div>
+            <h2>1本分の料金で、「3本」お届けする理由。</h2>
+            <p>PC版HP・スマホ版HP・Instagramの「固定3本」が一度に揃い、自分の好みもプロの視点も両方比較できます。</p>
+          </div>
+
+          <div class="trio-tabs" role="tablist" aria-label="3パターンの比較">
+            <button type="button" role="tab" class="trio-tab" data-trio="0" aria-selected="true">
+              <div class="trio-step"><span>01本目</span></div>
+              <div class="trio-title">初回ベース版</div>
+            </button>
+            <button type="button" role="tab" class="trio-tab" data-trio="1" aria-selected="false">
+              <div class="trio-step"><span>02本目</span><span>1回無料修正</span></div>
+              <div class="trio-title">ご希望反映版</div>
+            </button>
+            <button type="button" role="tab" class="trio-tab recommend" data-trio="2" aria-selected="false">
+              <div class="trio-step"><span>03本目</span><span class="trio-badge">おすすめ</span></div>
+              <div class="trio-title">プロ最善提案版</div>
+            </button>
+          </div>
+
+          <div class="trio-panel" role="tabpanel">
+            <div>
+              <h3 id="trio-heading">初回ベース版｜5つの選択と写真から自動最適化</h3>
+              <p id="trio-desc">
+                お送りいただいた院内の写真と、「院の種類・雰囲気・伝えたい技」の選択をもとに、落ち着いた音楽と整った文字組みで最初に仕上げる基準の一本です。
+              </p>
+            </div>
+            <ul id="trio-points" class="trio-points">
+              <li>写真そのままの自然光と、静かなカメラの寄りで品格を保持</li>
+              <li>整骨院・鍼灸院・整体院の広告ルール違反を事前に自動確認</li>
+              <li>ホームページとInstagram固定欄へそのまま貼れる形式で納品</li>
+            </ul>
+          </div>
+
+          <div class="compare-grid">
+            <div class="compare-card">
+              <h4>一般的な映像制作会社</h4>
+              <div class="compare-price">30〜100万円</div>
+              <ul>
+                <li>出張撮影の段取りと立ち会いが重い</li>
+                <li>納品は基本1パターンのみ</li>
+                <li>治療院の広告ルール確認は別途</li>
+              </ul>
+            </div>
+            <div class="compare-card">
+              <h4>格安テンプレ動画</h4>
+              <div class="compare-price">1〜3万円</div>
+              <ul>
+                <li>他院と似た見た目になり安っぽい</li>
+                <li>来院前の安心感や品格が伝わりにくい</li>
+                <li>広告ルール違反の指摘リスクが残る</li>
+              </ul>
+            </div>
+            <div class="compare-card ours">
+              <h4>匠の流儀｜TAKUMI CRAFT</h4>
+              <div class="compare-price">モニター 29,800円</div>
+              <ul>
+                <li>正規98,000円（税込）の竹プラン相当</li>
+                <li>スマホ写真だけで3パターン納品</li>
+                <li>HP・スマホ・IG固定3本＆広告確認済</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="trio-note">
+            <strong>もっとこだわりたくなったら：</strong>2回目以降の修正は <strong>1回 15,000円（税込）</strong>。毎月新作も欲しい先生には、月額 <strong>29,800円（税込）</strong> の『匠の初期装備パック』の方がずっとお得にお使いいただけます。
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: Pricing + 3 Free Launch Guides + Risk Reversal -->
+      <section id="pricing" class="section section-kiri">
+        <div class="container">
+          <div class="section-head">
+            <div class="rule-short"></div>
+            <h2>料金案内と「先着10院モニター」</h2>
+            <p>制作会社に頼むと数十万円かかる品質を、地方の個人院でも決断できる金額に抑えました。</p>
+          </div>
+
+          <div class="monitor-banner">
+            <div>
+              <span class="monitor-label">先着10院限定モニター募集</span>
+              <h3>竹プラン相当（横＋縦 × 3本納品）</h3>
+              <p>
+                実績ページへの掲載と、納品後のご感想へのご協力が条件です。<br />
+                ※10院に達した時点で受付を終了し、正規料金（98,000円）へ切り替えます。
+              </p>
+            </div>
+            <div class="monitor-price-box">
+              <div class="monitor-regular">正規価格 98,000円</div>
+              <div class="monitor-price">29,800円</div>
+              <div class="monitor-tax">税込・追加請求なし</div>
+            </div>
+            <a href="#apply" class="btn btn-brass" data-select-plan="先着10院モニター（29,800円・税込）">モニターに応募</a>
+          </div>
+
+          <div class="bonus-box">
+            <h3 class="bonus-head">全プラン無料付属：すぐ結果につなげる「3つの実践ガイド」</h3>
+            <div class="bonus-grid">
+              <div class="bonus-item">
+                <strong>特典① 眠っていたInstagram再生シート</strong>
+                固定3本の並べ方と、予約につながるプロフィール文のひな形をお渡しします。
+              </div>
+              <div class="bonus-item">
+                <strong>特典② HPのわくわく感アップ配置ガイド</strong>
+                PC・スマホのどこへ動画を置き、どんなひと言を添えれば予約を押されやすいかをまとめました。
+              </div>
+              <div class="bonus-item">
+                <strong>特典③ 迷わない4択修正シート</strong>
+                「テンポ・色の温かみ・強調したい言葉・話し方」を選ぶだけで、的確に仕上がりを整えられます。
+              </div>
+            </div>
+          </div>
+
+          <div class="price-grid">
+            <article class="price-card">
+              <div>
+                <div class="price-tier">梅｜SNS短尺特化</div>
+                <h3>ショート3本プラン</h3>
+                <div class="price-amount">49,800円<span>税込</span></div>
+                <ul class="price-list">
+                  <li>縦9:16（30〜45秒）× 3バージョン</li>
+                  <li>Instagram固定3本にそのまま対応</li>
+                  <li>治療院の広告ルール確認・1回無料修正</li>
+                </ul>
+              </div>
+              <a href="#apply" class="btn btn-outline-dark" data-select-plan="梅｜ショート3本（49,800円・税込）">このプランで申し込む</a>
+            </article>
+
+            <article class="price-card featured">
+              <div>
+                <div class="price-tier">竹｜主力・一番人気</div>
+                <h3>院PV 完全版</h3>
+                <div class="price-amount">98,000円<span>税込</span></div>
+                <ul class="price-list">
+                  <li>HP用横16:9 ＋ SNS用縦9:16 × 3バージョン</li>
+                  <li>プロの自然なナレーション付き</li>
+                  <li>来院前の期待を高める構成・広告ルール確認</li>
+                  <li>1回無料修正（2回目以降15,000円/回）</li>
+                </ul>
+              </div>
+              <a href="#apply" class="btn btn-pine" data-select-plan="竹｜院PV完全版（98,000円・税込）">このプランで申し込む</a>
+            </article>
+
+            <article class="price-card">
+              <div>
+                <div class="price-tier">松｜匠の初期装備フルセット</div>
+                <h3>映像＋3D説明セット</h3>
+                <div class="price-amount">198,000円<span>税込</span></div>
+                <ul class="price-list">
+                  <li>竹プラン内容すべて ＋ スタッフ紹介</li>
+                  <li>訪日客向けの英語字幕バージョン付き</li>
+                  <li>筋膜3D説明＆姿勢チェックアプリ 3ヶ月付</li>
+                  <li>1回無料修正・優先サポート</li>
+                </ul>
+              </div>
+              <a href="#apply" class="btn btn-outline-dark" data-select-plan="松｜匠の初期装備フルセット（198,000円・税込）">このプランで申し込む</a>
+            </article>
+          </div>
+
+          <div class="sub-pack">
+            <div>
+              <div class="sub-pack-title">継続プラン｜匠の初期装備パック</div>
+              <p class="sub-pack-desc">毎月新作ショート2本 ＋ 季節ごとの差替 ＋ 修正優遇 ＋ 筋膜3D説明＆姿勢チェックアプリ同梱</p>
+            </div>
+            <div class="sub-pack-price">月額 29,800円<span>（税込）</span></div>
+          </div>
+
+          <div class="promise-strip">
+            <div><strong>制作開始前のキャンセル全額返金</strong></div>
+            <div><strong>あはき法・柔整法・景表法チェック済</strong></div>
+            <div><strong>強引な営業・追加請求は一切なし</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 6: 5-Tap Application -->
+      <section id="apply" class="section">
+        <div class="container">
+          <div class="section-head">
+            <div class="rule-short"></div>
+            <h2>スマホで3分。5タップお申し込み</h2>
+            <p>ギガファイル便などのむずかしい操作はいりません。下のボタンを選んで写真を添付するだけで完了します。</p>
+          </div>
+
+          <form id="apply-form" class="apply-wrap" novalidate>
+            <!-- Step 1 Plan -->
+            <div class="field-block">
+              <div class="field-label"><span class="step-badge">1</span>ご希望のプラン</div>
+              <div class="choice-grid" data-group="plan" data-mode="single">
+                <button type="button" class="choice-btn" aria-pressed="true" data-value="先着10院モニター（29,800円・税込）">先着10院モニター<span class="sub">29,800円・税込（事例公開が条件）</span></button>
+                <button type="button" class="choice-btn" aria-pressed="false" data-value="梅｜ショート3本（49,800円・税込）">梅｜ショート3本<span class="sub">49,800円・税込（縦動画メイン）</span></button>
+                <button type="button" class="choice-btn" aria-pressed="false" data-value="竹｜院PV完全版（98,000円・税込）">竹｜院PV完全版<span class="sub">98,000円・税込（横＋縦 × 3本）</span></button>
+                <button type="button" class="choice-btn" aria-pressed="false" data-value="松｜匠の初期装備フルセット（198,000円・税込）">松｜匠の初期装備フルセット<span class="sub">198,000円・税込（動画＋3D＋英語）</span></button>
+              </div>
+            </div>
+
+            <!-- Step 2 Clinic Type -->
+            <div class="field-block">
+              <div class="field-label"><span class="step-badge">2</span>院の種類</div>
+              <div class="choice-grid cols-2-mob cols-4" data-group="clinicType" data-mode="single">
+                <button type="button" class="choice-btn" aria-pressed="true" data-value="整骨・接骨院">整骨・接骨院</button>
+                <button type="button" class="choice-btn" aria-pressed="false" data-value="整体院">整体院</button>
+                <button type="button" class="choice-btn" aria-pressed="false" data-value="鍼灸院">鍼灸院</button>
+                <button type="button" class="choice-btn" aria-pressed="false" data-value="カイロプラクティック">カイロプラクティック</button>
+              </div>
+            </div>
+
+            <!-- Step 3 Atmosphere -->
+            <div class="field-block">
+              <div class="field-label"><span class="step-badge">3</span>伝えたい匠の雰囲気</div>
+              <div class="choice-grid stack-mob" data-group="mood" data-mode="single">
+                <button type="button" class="choice-btn" aria-pressed="true" data-value="和の上質">和の上質<span class="sub">落ち着き・木の温もり・信頼感</span></button>
+                <button type="button" class="choice-btn" aria-pressed="false" data-value="温もり・親しみ">温もり・親しみ<span class="sub">初めての方も安心できる明るさ</span></button>
+                <button type="button" class="choice-btn" aria-pressed="false" data-value="静謐・洗練">静謐・洗練<span class="sub">余白を活かした美術館のような調子</span></button>
+              </div>
+            </div>
+
+            <!-- Step 4 Focus (Multi) -->
+            <div class="field-block">
+              <div class="field-label"><span class="step-badge">4</span>強化したいこと・伝えたい技（複数選択OK）</div>
+              <div class="choice-grid cols-2-mob cols-3" data-group="focus" data-mode="multi">
+                <button type="button" class="choice-btn" aria-pressed="true" data-value="来院前の期待感づくり">来院前の期待感づくり</button>
+                <button type="button" class="choice-btn" aria-pressed="true" data-value="眠っていたInstagram復活">眠っていたInstagram復活</button>
+                <button type="button" class="choice-btn" aria-pressed="false" data-value="手技の丁寧さ">手技の丁寧さ</button>
+                <button type="button" class="choice-btn" aria-pressed="false" data-value="首・肩・腰のつらさ">首・肩・腰のつらさ</button>
+                <button type="button" class="choice-btn" aria-pressed="false" data-value="産後・骨盤ケア">産後・骨盤ケア</button>
+                <button type="button" class="choice-btn" aria-pressed="false" data-value="姿勢のゆがみ・スポーツ">姿勢のゆがみ・スポーツ</button>
+              </div>
+            </div>
+
+            <!-- Step 5 Upload & Contact -->
+            <div class="field-block" style="border-bottom: 0; padding-bottom: 0;">
+              <div class="field-label"><span class="step-badge">5</span>写真・連絡先・権利のご確認</div>
+
+              <div class="upload-box">
+                <input id="photo-input" type="file" multiple accept="image/*" class="sr-only" />
+                <label for="photo-input" class="upload-btn">スマホ・PCから写真を選ぶ（目安10〜20枚）</label>
+                <div id="upload-status" class="upload-status">外観・院内・ベッド・手元・先生などの写真（プレビュー確認用・この画面から外部へ自動送信されません）</div>
+                <div id="thumb-grid" class="thumb-grid" aria-live="polite"></div>
+              </div>
+
+              <div class="inputs-grid">
+                <div class="field-input-wrap">
+                  <label for="clinic-name">院名（必須）</label>
+                  <input id="clinic-name" type="text" placeholder="例：さくら整体院" autocomplete="organization" required />
+                </div>
+                <div class="field-input-wrap">
+                  <label for="owner-name">お名前（必須）</label>
+                  <input id="owner-name" type="text" placeholder="例：山田 太郎" autocomplete="name" required />
+                </div>
+                <div class="field-input-wrap">
+                  <label for="owner-email">メールアドレス（必須）</label>
+                  <input id="owner-email" type="email" placeholder="example@clinic.jp" autocomplete="email" required />
+                </div>
+                <div class="field-input-wrap">
+                  <label for="clinic-url">ホームページ／Instagram URL（任意）</label>
+                  <input id="clinic-url" type="url" placeholder="https://..." />
+                </div>
+              </div>
+
+              <label class="consent-row" for="rights-consent">
+                <input id="rights-consent" type="checkbox" />
+                <span>提出する写真・情報は自院が利用許可を持つものであり、映り込む方の同意も確認済みです（無断転載の素材は含みません）。</span>
+              </label>
+
+              <div id="err-banner" class="err-banner" role="alert"></div>
+
+              <div class="submit-row">
+                <button type="submit" class="btn btn-brass">入力内容を確認する</button>
+                <span class="submit-note">※カードお支払い画面の接続後、この確認ボタンからそのままお申し込みに進めるようになります。</span>
+              </div>
+
+              <div id="summary-card" class="summary-card" aria-live="polite">
+                <h3>お申し込み内容の確認（プレビュー）</h3>
+                <pre id="summary-pre" class="summary-pre"></pre>
+                <div class="hero-actions" style="align-items: center;">
+                  <button type="button" id="copy-summary-btn" class="btn btn-pine">内容をコピーする</button>
+                  <span id="copy-feedback" class="copy-feedback"></span>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Section 7: FAQ -->
+      <section id="faq" class="section section-kiri">
+        <div class="container">
+          <div class="section-head">
+            <div class="rule-short"></div>
+            <h2>よくあるご質問</h2>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>Instagramを作ったまま何ヶ月も放置していますが、本当に活かせますか？<span class="faq-plus" aria-hidden="true">+</span></summary>
+              <div class="faq-body">はい、十分に活かせます。毎日投稿を頑張る必要はありません。プロフィールの一番上に「①院の予告編 ②初回の流れ ③体の仕組み解説」の3本を固定するだけで、初めて開いた方が安心し、24時間予約につながる看板として働きます。</div>
+            </details>
+            <details class="faq-item">
+              <summary>スマホで撮った写真だけでも本当に作れますか？<span class="faq-plus" aria-hidden="true">+</span></summary>
+              <div class="faq-body">はい、作れます。明るい時間に撮った外観・受付・施術室・手元の写真が10〜20枚あれば、光の調子を整えて落ち着いた映像に仕上げます。撮り方の簡単なコツもお申し込み後にお送りします。</div>
+            </details>
+            <details class="faq-item">
+              <summary>整骨院・鍼灸院の広告ルール（あはき法・柔整法）は大丈夫ですか？<span class="faq-plus" aria-hidden="true">+</span></summary>
+              <div class="faq-body">公開前に、効果の断定や過剰な表現、資格の誤認を招く表現がないかチェックします。そのうえで各地域の保健所や所属団体の確認基準が特に厳しい場合は、無料修正の枠内で文言を調整いたします。</div>
+            </details>
+            <details class="faq-item">
+              <summary>AIで先生の顔や院内が不自然に変わりませんか？<span class="faq-plus" aria-hidden="true">+</span></summary>
+              <div class="faq-body">ご安心ください。実写の顔や院内を別物に変えるAI生成は使わず、元の写真を活かした自然なカメラ移動・ピント送り・光の演出で仕上げます。実際の院の空気感を損ないません。</div>
+            </details>
+            <details class="faq-item">
+              <summary>納品までの日数と、修正の仕組みを教えてください。<span class="faq-plus" aria-hidden="true">+</span></summary>
+              <div class="faq-body">写真と選択内容を受け取ってから5営業日以内を目安に、専用試写室でお届けします。修正は1回まで無料（『テンポ・色の温かみ・強調したい言葉・話し方』の4択ガイド付き）。2回目以降は1回15,000円（税込）です。</div>
+            </details>
+            <details class="faq-item">
+              <summary>本当に先着10院でモニター価格は終わりますか？<span class="faq-plus" aria-hidden="true">+</span></summary>
+              <div class="faq-body">はい。実績公開とご感想へのご協力が条件の特別枠として、10院に達した時点で必ず受付を終了し、正規料金（竹プラン98,000円・税込）へ切り替えます。</div>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="brand" style="margin-bottom: 10px;">
+          <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="33" height="33" rx="3" stroke="#C7A86A" stroke-width="1.5" fill="#162436" />
+            <text x="18" y="25" text-anchor="middle" font-family="Shippori Mincho, serif" font-size="20" font-weight="700" fill="#F7F6F2">匠</text>
+          </svg>
+          <span class="brand-text">
+            <span class="brand-ja">匠の流儀</span>
+            <span class="brand-en">TAKUMI CRAFT</span>
+          </span>
+        </div>
+        <p style="margin: 0; max-width: 600px; color: rgba(247, 246, 242, 0.78);">
+          現役WHO基準カイロプラクター監修。治療院を起点に、歯科・美容・和食・伝統工芸など日本の手仕事へ順次展開予定。
+        </p>
+
+        <details class="legal-details">
+          <summary>特定商取引法に基づく表記（クリックして開閉）<span aria-hidden="true">+</span></summary>
+          <table class="legal-table">
+            <tbody>
+              <tr><th>販売事業者</th><td>[公開前に確定記入]</td></tr>
+              <tr><th>運営責任者</th><td>[公開前に確定記入]</td></tr>
+              <tr><th>所在地・連絡先</th><td>[公開前に確定記入]</td></tr>
+              <tr><th>販売価格</th><td>各プラン欄に税込価格で表示（先着10院モニター 29,800円／梅 49,800円／竹 98,000円／松 198,000円／月額 29,800円）</td></tr>
+              <tr><th>お支払い方法</th><td>クレジットカード決済（事前払い）</td></tr>
+              <tr><th>お引き渡し時期</th><td>素材および選択内容の受領後、5営業日以内を目安に専用試写室にて納品</td></tr>
+              <tr><th>返品・キャンセル</th><td>制作開始前のお申し出は全額返金。制作開始後の性質上、原則としてキャンセル・返金はお受けできません（初回納品後の1回無料修正にて誠実に対応します）。</td></tr>
+            </tbody>
+          </table>
+        </details>
+
+        <div class="footer-bottom">
+          <span>© 2026 匠の流儀｜TAKUMI CRAFT</span>
+          <span>プレビュー版（検索エンジン非公開）</span>
+        </div>
+      </div>
+    </footer>
+  </div>
 
   <script>
     (function () {
-      // 公開前にカードお支払いページのURLをここへ設定する
       const PAYMENT_LINK_URL = '';
-
-      // 1. Showcase Video Switcher (with file:// fallback for local inspection)
       const isFile = location.protocol === 'file:';
       const BASE_REMOTE = 'https://promisefree-cmyk.github.io/trip/';
       function resolveMedia(rel) {
         return isFile ? BASE_REMOTE + rel.replace(/^\.\.\//, '') : rel;
       }
 
-      const VIDEOS = {
-        ja: {
-          src: '../ac-mascot/ac_brand_pv_ja_16x9.mp4',
-          poster: '',
-          title: '院ブランド紹介（日本語・横16:9）',
-          note: '空間の静けさと手元の丁寧さを伝える実例',
-          frag: '#t=3'
+      // 0. Verified own-rights media catalog (assigned exclusively via JS)
+      const MEDIA = {
+        origin16: {
+          src: '../brand-pilots/videos/master_origin_pv_16x9.mp4',
+          poster: '../brand-pilots/assets/poster_origin_pv_v10_16x9.webp',
+          title: '院の予告編（横16:9）',
+          note: '静かな空間と手仕事の丁寧さを伝える実例'
         },
-        en: {
-          src: '../ac-mascot/ac_brand_pv_en_16x9.mp4',
-          poster: '',
-          title: '海外・訪日客向け紹介（英語・横16:9）',
-          note: '英語字幕で外国人患者様へ安心感を伝える実例',
-          frag: '#t=3'
+        origin9: {
+          src: '../brand-pilots/videos/master_origin_pv_9x16.mp4',
+          poster: '../brand-pilots/assets/poster_origin_pv_v10_9x16.webp',
+          cap: '再生中：① 院の予告編（縦9:16）'
         },
-        '3d': {
+        exp16: {
+          src: '../brand-pilots/videos/master_experience_film_16x9.mp4',
+          poster: '../brand-pilots/assets/poster_experience_16x9.jpg',
+          title: '来院の安心体験（横16:9）',
+          note: '初回に感じる緊張をやわらげる案内映像'
+        },
+        exp9: {
+          src: '../brand-pilots/videos/master_experience_film_9x16.mp4',
+          poster: '../brand-pilots/assets/poster_experience_9x16.jpg',
+          cap: '再生中：② 初回の流れ（縦9:16）'
+        },
+        desk3d: {
           src: '../anatomy-pro-studio/videos/desk.mp4',
           poster: '../anatomy-pro-studio/videos/desk_poster.webp',
           title: '3D姿勢・筋膜説明デモ（初期装備アプリ）',
           note: '言葉だけで伝えにくい体の仕組みを画面で説明',
-          frag: ''
+          cap: '再生中：③ 3D説明デモ'
         }
       };
 
+      const SHOWCASE_MAP = {
+        origin: MEDIA.origin16,
+        exp: MEDIA.exp16,
+        '3d': MEDIA.desk3d
+      };
+
+      const IG_REELS = [MEDIA.origin9, MEDIA.exp9, MEDIA.desk3d];
+
+      function assignVideo(el, item, isWide, forceLoad = true) {
+        if (!el || !item) return;
+        el.pause();
+        if (typeof isWide === 'boolean') {
+          el.classList.toggle('is-wide', isWide);
+        }
+        el.setAttribute('src', resolveMedia(item.src));
+        if (item.poster) {
+          el.setAttribute('poster', resolveMedia(item.poster));
+        } else {
+          el.removeAttribute('poster');
+        }
+        if (forceLoad) {
+          el.load();
+        }
+      }
+
+      // Initialize Hero showcase video (warm sunlit experience film first)
       const heroVideo = document.getElementById('hero-video');
       const videoTitle = document.getElementById('video-title');
       const videoNote = document.getElementById('video-note');
       const videoTabs = Array.from(document.querySelectorAll('.showcase-tab'));
-
-      heroVideo.setAttribute('src', resolveMedia(VIDEOS.ja.src) + VIDEOS.ja.frag);
+      assignVideo(heroVideo, SHOWCASE_MAP.exp, undefined, false);
 
       videoTabs.forEach((tab) => {
         tab.addEventListener('click', () => {
-          const item = VIDEOS[tab.dataset.video];
+          const item = SHOWCASE_MAP[tab.dataset.video];
           if (!item) return;
           videoTabs.forEach((t) => t.setAttribute('aria-selected', t === tab ? 'true' : 'false'));
-          heroVideo.pause();
-          heroVideo.setAttribute('src', resolveMedia(item.src) + (item.frag || ''));
-          if (item.poster) {
-            heroVideo.setAttribute('poster', resolveMedia(item.poster));
-          } else {
-            heroVideo.removeAttribute('poster');
-          }
-          heroVideo.load();
+          assignVideo(heroVideo, item);
           videoTitle.textContent = item.title;
           videoNote.textContent = item.note;
         });
       });
 
-      // 2. 3-Version Interactive Switcher
+      // Initialize Simulator videos and IG thumbnails
+      const simMobileVideo = document.getElementById('sim-mobile-video');
+      const simPcVideo = document.getElementById('sim-pc-video');
+      const simIgVideo = document.getElementById('sim-ig-video');
+      const simIgCapTitle = document.getElementById('sim-ig-cap-title');
+      assignVideo(simMobileVideo, MEDIA.exp9, undefined, false);
+      assignVideo(simPcVideo, MEDIA.exp16, undefined, false);
+      assignVideo(simIgVideo, IG_REELS[1], false, false);
+
+      document.querySelectorAll('[data-ig-thumb]').forEach((img) => {
+        const idx = Number(img.getAttribute('data-ig-thumb'));
+        if (IG_REELS[idx]) {
+          img.setAttribute('src', resolveMedia(IG_REELS[idx].poster));
+        }
+      });
+
+      function pauseAllSimVideos() {
+        [simMobileVideo, simPcVideo, simIgVideo].forEach((v) => {
+          if (v && !v.paused) v.pause();
+        });
+      }
+
+      // Simulator state
+      let simDevice = 'mobile';
+      let simState = 'after';
+      let simMood = 'wa';
+
+      const MOODS = {
+        wa: {
+          label: '和の上質',
+          accent: '#162436',
+          brass: '#9C7838',
+          cta: '#244F3C',
+          tint: '#E6EFEA',
+          mobHead: 'ドアを開ける前から、ほっと力が抜ける手仕事を。',
+          pcHead: '来院する前から、安心と期待が高まる空間へ。'
+        },
+        warm: {
+          label: '温もり・親しみ',
+          accent: '#5A3928',
+          brass: '#B87A4B',
+          cta: '#3C5E44',
+          tint: '#F2EBE3',
+          mobHead: '初めての方も、笑顔で帰れるあたたかい空間へ。',
+          pcHead: '初めて訪れる不安が、行く楽しみへ変わる場所。'
+        },
+        calm: {
+          label: '静謐・洗練',
+          accent: '#1E2B33',
+          brass: '#8C7E66',
+          cta: '#274A4E',
+          tint: '#E7EFEF',
+          mobHead: '静かな空間で、ご自身の体と丁寧に向き合う時間。',
+          pcHead: '余白と光が整う場所で、本来の軽やかさへ。'
+        }
+      };
+
+      const simDeviceTabs = Array.from(document.querySelectorAll('[data-sim-device]'));
+      const simStateBtns = Array.from(document.querySelectorAll('[data-sim-state]'));
+      const simMoodBtns = Array.from(document.querySelectorAll('[data-sim-mood]'));
+      const simPanels = Array.from(document.querySelectorAll('[data-sim-panel]'));
+      const mobileJumpBtns = Array.from(document.querySelectorAll('[data-jump-device]'));
+
+      function applySimDevice(dev) {
+        simDevice = dev;
+        pauseAllSimVideos();
+        simDeviceTabs.forEach((t) => {
+          t.setAttribute('aria-selected', t.dataset.simDevice === dev ? 'true' : 'false');
+        });
+        mobileJumpBtns.forEach((b) => {
+          b.classList.toggle('active', b.dataset.jumpDevice === dev);
+        });
+        simPanels.forEach((p) => {
+          p.classList.toggle('active', p.dataset.simPanel === dev);
+        });
+        applySimState(simState);
+      }
+
+      function applySimState(st) {
+        simState = st;
+        pauseAllSimVideos();
+        simStateBtns.forEach((b) => {
+          b.setAttribute('aria-pressed', b.dataset.simState === st ? 'true' : 'false');
+        });
+        simPanels.forEach((p) => {
+          p.querySelectorAll('[data-sim-view]').forEach((el) => {
+            const match = el.getAttribute('data-sim-view') === st;
+            el.style.display = match ? '' : 'none';
+          });
+        });
+      }
+
+      function applySimMood(key) {
+        const m = MOODS[key];
+        if (!m) return;
+        simMood = key;
+        const root = document.documentElement;
+        root.style.setProperty('--sim-accent', m.accent);
+        root.style.setProperty('--sim-brass', m.brass);
+        root.style.setProperty('--sim-cta', m.cta);
+        root.style.setProperty('--sim-tint', m.tint);
+        simMoodBtns.forEach((b) => {
+          b.setAttribute('aria-pressed', b.dataset.simMood === key ? 'true' : 'false');
+        });
+        document.querySelectorAll('[data-sim-headline]').forEach((el) => { el.textContent = m.mobHead; });
+        document.querySelectorAll('[data-sim-headline-pc]').forEach((el) => { el.textContent = m.pcHead; });
+      }
+
+      simDeviceTabs.forEach((t) => t.addEventListener('click', () => applySimDevice(t.dataset.simDevice)));
+      simStateBtns.forEach((b) => b.addEventListener('click', () => applySimState(b.dataset.simState)));
+      simMoodBtns.forEach((b) => b.addEventListener('click', () => applySimMood(b.dataset.simMood)));
+
+      // Top bar: Desktop whole-page viewport switcher (PC <-> 390px Mobile frame)
+      const vpPcBtn = document.getElementById('vp-pc-btn');
+      const vpMobBtn = document.getElementById('vp-mob-btn');
+      function setViewportMode(mode) {
+        const isMob = mode === 'mobile';
+        document.body.classList.toggle('view-mobile', isMob);
+        vpPcBtn.setAttribute('aria-pressed', isMob ? 'false' : 'true');
+        vpMobBtn.setAttribute('aria-pressed', isMob ? 'true' : 'false');
+        applySimDevice(isMob ? 'mobile' : 'pc');
+      }
+      vpPcBtn.addEventListener('click', () => setViewportMode('pc'));
+      vpMobBtn.addEventListener('click', () => setViewportMode('mobile'));
+
+      // Top bar: Mobile quick jump switcher
+      mobileJumpBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          applySimDevice(btn.dataset.jumpDevice);
+          document.getElementById('simulator').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+
+      // IG 3 Pinned Reels switcher
+      const igPinBtns = Array.from(document.querySelectorAll('.ig-pin-btn'));
+      igPinBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.getAttribute('data-ig-reel'));
+          const item = IG_REELS[idx];
+          if (!item) return;
+          igPinBtns.forEach((b) => b.classList.toggle('active', b === btn));
+          assignVideo(simIgVideo, item, idx === 2);
+          simIgCapTitle.textContent = item.cap;
+        });
+      });
+
+      // Personalization: Live Clinic Name -> Mockups & Handle & Form prefill
+      const simClinicInput = document.getElementById('sim-clinic-input');
+      const formClinicInput = document.getElementById('clinic-name');
+      function deriveHandle(name) {
+        const cleaned = name.trim();
+        if (!cleaned) return '@sakura_seitai';
+        const ascii = cleaned.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+        if (ascii.length >= 3) return '@' + ascii.slice(0, 18);
+        if (cleaned.includes('整骨') || cleaned.includes('接骨')) return '@your_seikotsu';
+        if (cleaned.includes('鍼灸')) return '@your_shinkyu';
+        if (cleaned.includes('カイロ')) return '@your_chiro';
+        if (cleaned.includes('さくら')) return '@sakura_seitai';
+        return '@your_clinic_official';
+      }
+      simClinicInput.addEventListener('input', () => {
+        const val = simClinicInput.value.trim();
+        const displayName = val || 'さくら整体院';
+        document.querySelectorAll('[data-sim-name]').forEach((el) => { el.textContent = displayName; });
+        document.querySelectorAll('[data-sim-initial]').forEach((el) => { el.textContent = Array.from(displayName)[0] || '匠'; });
+        document.querySelectorAll('[data-sim-handle]').forEach((el) => { el.textContent = deriveHandle(val); });
+      });
+
+      // Personalization: Try-on 1 local photo in Simulator (client-side only)
+      const simPhotoInput = document.getElementById('sim-photo-input');
+      const simPhotoNote = document.getElementById('sim-photo-note');
+      let simPhotoUrl = '';
+      simPhotoInput.addEventListener('change', () => {
+        const file = Array.from(simPhotoInput.files || []).find((f) => f.type.startsWith('image/'));
+        if (!file) return;
+        if (simPhotoUrl) URL.revokeObjectURL(simPhotoUrl);
+        simPhotoUrl = URL.createObjectURL(file);
+        document.querySelectorAll('[data-sim-photo-after]').forEach((box) => {
+          box.querySelector('img').setAttribute('src', simPhotoUrl);
+          box.classList.add('show');
+        });
+        document.querySelectorAll('[data-sim-photo-before]').forEach((box) => {
+          box.innerHTML = '';
+          const img = document.createElement('img');
+          img.alt = '導入前プレビュー写真';
+          img.src = simPhotoUrl;
+          box.appendChild(img);
+        });
+        simPhotoNote.textContent = '「' + file.name + '」をプレビュー画面へ反映しました（端末内表示のみ・外部送信なし）。';
+        simPhotoNote.classList.add('show');
+      });
+
+      // Sync simulator choices gently when clicking apply link into form
+      const simToApplyBtn = document.getElementById('sim-to-apply-btn');
+      function selectGroupValue(groupName, value) {
+        const group = document.querySelector('.choice-grid[data-group="' + groupName + '"]');
+        if (!group) return;
+        Array.from(group.querySelectorAll('.choice-btn')).forEach((btn) => {
+          btn.setAttribute('aria-pressed', btn.dataset.value === value ? 'true' : 'false');
+        });
+      }
+      simToApplyBtn.addEventListener('click', () => {
+        const simVal = simClinicInput.value.trim();
+        if (simVal && !formClinicInput.value.trim()) {
+          formClinicInput.value = simVal;
+        }
+        if (MOODS[simMood]) {
+          selectGroupValue('mood', MOODS[simMood].label);
+        }
+      });
+
+      // 3-Version Interactive Switcher
       const TRIO = [
         {
           heading: '初回ベース版｜5つの選択と写真から自動最適化',
@@ -1398,7 +2952,7 @@
           points: [
             '写真そのままの自然光と、静かなカメラの寄りで品格を保持',
             '整骨院・鍼灸院・整体院の広告ルール違反を事前に自動確認',
-            'ホームページやInstagramへすぐ貼れる形式で専用試写室に納品'
+            'ホームページとInstagram固定欄へそのまま貼れる形式で納品'
           ]
         },
         {
@@ -1415,17 +2969,15 @@
           desc: '現役WHO基準カイロプラクターと映像監督の視点から、「初めてホームページを開いた患者様が安心して予約を押す順番」へと組み直した特別版です。',
           points: [
             '冒頭3秒で「自分の悩みをわかってくれる院」と即座に伝達',
-            '技術の説明だけでなく、来院時の安心感と予約案内を自然に配置',
-            '3本ともご自由にホームページ・SNS・院内案内へ活用可能'
+            '技術の説明だけでなく、来院前の安心感と予約案内を自然に配置',
+            '3本ともご自由にPC版HP・スマホ版HP・Instagram固定欄へ活用可能'
           ]
         }
       ];
-
       const trioTabs = Array.from(document.querySelectorAll('.trio-tab'));
       const trioHeading = document.getElementById('trio-heading');
       const trioDesc = document.getElementById('trio-desc');
       const trioPoints = document.getElementById('trio-points');
-
       trioTabs.forEach((tab) => {
         tab.addEventListener('click', () => {
           const data = TRIO[Number(tab.dataset.trio)];
@@ -1437,22 +2989,18 @@
         });
       });
 
-      // 3. Pricing card quick-select into Step 1
-      function selectGroupValue(groupName, value) {
-        const group = document.querySelector('.choice-grid[data-group="' + groupName + '"]');
-        if (!group) return;
-        Array.from(group.querySelectorAll('.choice-btn')).forEach((btn) => {
-          btn.setAttribute('aria-pressed', btn.dataset.value === value ? 'true' : 'false');
-        });
-      }
-
+      // Pricing quick-select into Step 1
       Array.from(document.querySelectorAll('[data-select-plan]')).forEach((link) => {
         link.addEventListener('click', () => {
           selectGroupValue('plan', link.getAttribute('data-select-plan'));
+          const simVal = simClinicInput.value.trim();
+          if (simVal && !formClinicInput.value.trim()) {
+            formClinicInput.value = simVal;
+          }
         });
       });
 
-      // 4. 5-Tap Choice Groups
+      // 5-Tap Choice Groups
       Array.from(document.querySelectorAll('.choice-grid')).forEach((group) => {
         const mode = group.dataset.mode;
         const buttons = Array.from(group.querySelectorAll('.choice-btn'));
@@ -1474,17 +3022,16 @@
         return Array.from(group.querySelectorAll('.choice-btn[aria-pressed="true"]')).map((b) => b.dataset.value);
       }
 
-      // 5. Photo Upload Preview
+      // Photo Upload Preview
       const photoInput = document.getElementById('photo-input');
       const uploadStatus = document.getElementById('upload-status');
       const thumbGrid = document.getElementById('thumb-grid');
       let selectedFiles = [];
-
       photoInput.addEventListener('change', () => {
         selectedFiles = Array.from(photoInput.files || []).filter((f) => f.type.startsWith('image/'));
         thumbGrid.innerHTML = '';
         if (selectedFiles.length === 0) {
-          uploadStatus.textContent = '外観・院内・ベッド・手元・院長先生などの写真（目安10〜20枚）';
+          uploadStatus.textContent = '外観・院内・ベッド・手元・先生などの写真（目安10〜20枚）';
           return;
         }
         uploadStatus.textContent = selectedFiles.length + '枚の写真を選択しました（確認プレビュー表示中）';
@@ -1496,7 +3043,7 @@
         });
       });
 
-      // 6. Form Validation & Summary
+      // Form Validation & Summary
       const form = document.getElementById('apply-form');
       const errBanner = document.getElementById('err-banner');
       const summaryCard = document.getElementById('summary-card');
@@ -1509,7 +3056,7 @@
         errBanner.classList.remove('show');
         copyFeedback.textContent = '';
 
-        const clinicName = document.getElementById('clinic-name').value.trim();
+        const clinicName = formClinicInput.value.trim();
         const ownerName = document.getElementById('owner-name').value.trim();
         const ownerEmail = document.getElementById('owner-email').value.trim();
         const clinicUrl = document.getElementById('clinic-url').value.trim();
@@ -1543,7 +3090,7 @@
           '希望プラン：' + plan,
           '院の種類：' + clinicType,
           '雰囲気：' + mood,
-          '伝えたい技・お悩み：' + focusText,
+          '強化したいこと・伝えたい技：' + focusText,
           '写真：' + fileNote,
           '院名：' + clinicName,
           'お名前：' + ownerName,
