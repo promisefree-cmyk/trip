@@ -464,37 +464,198 @@
     .sim-name-input::placeholder { color: #86868B; }
     .sim-name-input:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-ring); }
 
-    .sim-stage { max-width: 860px; margin: 0 auto; display: grid; justify-items: center; gap: 18px; }
-    .sim-stage > * { min-width: 0; max-width: 100%; }
+    .sim-stage {
+      position: relative;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px 0 6px;
+      display: grid;
+      justify-items: center;
+      gap: 22px;
+    }
+    .sim-stage::before {
+      content: "";
+      position: absolute;
+      inset: -24px -10px 30px;
+      background: radial-gradient(ellipse 65% 50% at 50% 40%, rgba(200, 169, 110, 0.14) 0%, rgba(0, 113, 227, 0.08) 45%, transparent 74%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .sim-stage > * { position: relative; z-index: 1; min-width: 0; max-width: 100%; }
     .sim-panel { width: 100%; display: none; justify-items: center; gap: 14px; }
     .sim-panel.active { display: grid; }
 
-    .phone-frame {
+    /* Machined Titanium iPhone 16 Pro Chassis */
+    .iphone-wrap { width: 100%; padding: 0 5px; display: flex; justify-content: center; }
+    .iphone-chassis {
+      position: relative;
       width: 100%;
-      max-width: 344px;
-      background: #1C1C20;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 38px;
-      padding: 10px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 28px 64px rgba(0, 0, 0, 0.65);
+      max-width: 350px;
+      border-radius: 52px;
+      padding: 3.5px;
+      background: linear-gradient(145deg, #9A948A 0%, #3E3B37 22%, #B5AFA5 48%, #2B2A28 74%, #827C73 100%);
+      box-shadow: 0 42px 92px rgba(0, 0, 0, 0.86), 0 12px 28px rgba(0, 0, 0, 0.62), inset 0 1px 1px rgba(255, 255, 255, 0.5);
     }
-    .phone-screen { background: var(--sim-bg); color: var(--sim-ink); border-radius: 28px; overflow: hidden; }
-    .phone-top { display: flex; justify-content: space-between; padding: 9px 18px 4px; font-size: 11px; font-weight: 600; background: var(--sim-bar); color: var(--sim-ink); }
-    .phone-addr { padding: 0 14px 8px; font-size: 11px; text-align: center; color: var(--sim-sub); background: var(--sim-bar); border-bottom: 1px solid rgba(128, 128, 128, 0.18); }
-    .mock-hdr { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 14px; background: var(--sim-surface); }
-    .mock-name { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--sim-ink); }
-    .mock-res-btn { font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--sim-btn); color: #FFFFFF; flex-shrink: 0; }
-    .mock-vid-vert { width: 100%; aspect-ratio: 4 / 5; overflow: hidden; background: #000000; }
-    .mock-vid-vert video { width: 100%; height: 100%; object-fit: cover; }
-    .mock-body { padding: 15px; display: grid; gap: 10px; background: var(--sim-bg); }
-    .mock-hl { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.45; letter-spacing: -0.02em; color: var(--sim-ink); }
-    .mock-meta-row { display: flex; flex-wrap: wrap; gap: 6px; }
-    .mock-tag { font-size: 11px; font-weight: 500; padding: 3px 9px; border-radius: 999px; border: 1px solid rgba(128, 128, 128, 0.35); color: var(--sim-sub); }
-    .mock-action-full { display: block; text-align: center; padding: 11px; border-radius: 999px; background: var(--sim-btn); color: #FFFFFF; font-size: 13px; font-weight: 600; }
+    .iphone-btn-action,
+    .iphone-btn-vol-up,
+    .iphone-btn-vol-dn,
+    .iphone-btn-pwr {
+      position: absolute;
+      width: 2.5px;
+      background: linear-gradient(to bottom, #B5AFA5, #5B5751 50%, #8E887E);
+      pointer-events: none;
+    }
+    .iphone-btn-action { left: -2.5px; top: 96px; height: 24px; border-radius: 2px 0 0 2px; }
+    .iphone-btn-vol-up { left: -2.5px; top: 136px; height: 42px; border-radius: 2px 0 0 2px; }
+    .iphone-btn-vol-dn { left: -2.5px; top: 188px; height: 42px; border-radius: 2px 0 0 2px; }
+    .iphone-btn-pwr { right: -2.5px; top: 148px; height: 64px; border-radius: 0 2px 2px 0; }
+    .iphone-bezel {
+      background: #050507;
+      border-radius: 48.5px;
+      padding: 10px;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+    }
+    .iphone-oled {
+      position: relative;
+      border-radius: 39px;
+      overflow: hidden;
+      background: var(--sim-bg);
+      color: var(--sim-ink);
+    }
+    .iphone-oled::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(128deg, rgba(255, 255, 255, 0.035) 0%, rgba(255, 255, 255, 0) 36%, rgba(255, 255, 255, 0.015) 70%, transparent 100%);
+      pointer-events: none;
+      z-index: 6;
+    }
+    .iphone-oled.is-light { background: #FFFFFF; color: #111113; }
+
+    /* Authentic iOS Status Bar + Dynamic Island */
+    .ios-status-bar {
+      position: relative;
+      z-index: 4;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 10px 18px 8px;
+      font-family: var(--en);
+    }
+    .ios-status-bar.on-dark { background: var(--sim-bar); color: var(--sim-ink); }
+    .ios-status-bar.on-light { background: #FFFFFF; color: #111113; }
+    .ios-time { font-size: 12px; font-weight: 700; letter-spacing: 0.01em; font-variant-numeric: tabular-nums; justify-self: start; }
+    .dynamic-island {
+      width: 84px;
+      height: 23px;
+      border-radius: 999px;
+      background: #000000;
+      position: relative;
+      box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.12);
+    }
+    .dynamic-island::after {
+      content: "";
+      position: absolute;
+      right: 9px;
+      top: 50%;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      transform: translateY(-50%);
+      background: radial-gradient(circle at 35% 35%, #2D4566 0%, #0B1220 55%, #000000 100%);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+    .ios-icons { justify-self: end; display: inline-flex; align-items: center; gap: 5px; }
+    .ios-icons svg { display: block; fill: currentColor; stroke: none; }
+    .ios-icons svg.ios-wifi { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
+
+    /* Flagship Mobile Clinic Website */
+    .mob-luxury-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 16px 11px;
+      background: var(--sim-bar);
+      border-bottom: 1px solid rgba(128, 128, 128, 0.22);
+    }
+    .mob-brand-stack { min-width: 0; display: grid; gap: 1px; }
+    .mock-name { font-size: 13.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--sim-ink); }
+    .mob-luxury-hdr .mock-name,
+    .pc-hdr .mock-name { font-family: var(--crest); letter-spacing: 0.05em; }
+    .mob-micro-sub { font-size: 9px; font-weight: 600; letter-spacing: 0.08em; color: var(--gold); }
+    .mock-res-btn { font-size: 11px; font-weight: 600; padding: 5px 12px; border-radius: 999px; background: var(--sim-btn); color: #FFFFFF; flex-shrink: 0; letter-spacing: 0.02em; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24); }
+    .mock-vid-vert { width: 100%; aspect-ratio: 4 / 5; overflow: hidden; background: #000000; border-bottom: 1px solid rgba(128, 128, 128, 0.22); }
+    .mock-vid-vert video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .mob-editorial { padding: 14px 15px 12px; display: grid; gap: 10px; background: var(--sim-bg); }
+    .mock-eyebrow { font-family: var(--en); font-size: 9.5px; font-weight: 600; letter-spacing: 0.14em; color: var(--gold); text-transform: uppercase; line-height: 1.2; }
+    .mock-hl { margin: 0; font-size: clamp(13.5px, 3.65vw, 15.5px); font-weight: 700; line-height: 1.4; letter-spacing: -0.025em; color: var(--sim-ink); }
+    .mob-proof-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid rgba(128, 128, 128, 0.24);
+      border-bottom: 1px solid rgba(128, 128, 128, 0.24);
+      padding: 8px 0;
+    }
+    .mob-proof-cell { text-align: center; padding: 0 4px; display: grid; gap: 1px; }
+    .mob-proof-cell + .mob-proof-cell { border-left: 1px solid rgba(128, 128, 128, 0.22); }
+    .mob-proof-cell em { font-style: normal; font-family: var(--en); font-size: 9px; font-weight: 600; color: var(--gold); font-variant-numeric: tabular-nums; }
+    .mob-proof-cell span { font-size: 10px; font-weight: 600; color: var(--sim-ink); line-height: 1.25; }
+    .mock-action-full {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 999px;
+      background: var(--sim-btn);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26), 0 8px 20px rgba(0, 0, 0, 0.22);
+    }
+    .mock-action-full .ico { width: 14px; height: 14px; }
     .mock-photo-try { display: none; align-items: center; gap: 10px; padding: 8px; border-radius: 12px; background: var(--sim-surface); border: 1px solid rgba(128, 128, 128, 0.25); }
     .mock-photo-try.show { display: flex; }
     .mock-photo-try img { width: 52px; height: 52px; object-fit: cover; border-radius: 8px; flex-shrink: 0; }
     .mock-photo-try span { font-size: 11px; color: var(--sim-sub); line-height: 1.45; }
+
+    /* iOS Safari Frosted Footer + Home Indicator */
+    .ios-safari-foot {
+      padding: 8px 14px 7px;
+      background: var(--sim-bar);
+      border-top: 1px solid rgba(128, 128, 128, 0.16);
+      display: grid;
+      gap: 8px;
+      justify-items: center;
+    }
+    .ios-safari-foot.on-light { background: #F5F5F7; border-top-color: #E5E7EB; }
+    .safari-pill {
+      width: 100%;
+      height: 30px;
+      border-radius: 10px;
+      padding: 0 12px;
+      background: rgba(128, 128, 128, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--en);
+      font-size: 10.5px;
+      font-weight: 500;
+      color: var(--sim-ink);
+    }
+    .ios-safari-foot.on-light .safari-pill { background: #E9EBEF; color: #374151; }
+    .safari-pill-mid { display: inline-flex; align-items: center; gap: 4px; }
+    .safari-pill svg { width: 11px; height: 11px; stroke: currentColor; fill: none; stroke-width: 1.8; opacity: 0.72; }
+    .ios-home-bar { width: 116px; height: 4px; border-radius: 999px; background: currentColor; opacity: 0.42; }
+    .ios-safari-foot.on-dark .ios-home-bar { color: var(--sim-ink); }
+    .ios-safari-foot.on-light .ios-home-bar { color: #111113; opacity: 0.85; }
+    .ig-foot-wrap { background: #FFFFFF; display: grid; justify-items: center; padding-bottom: 7px; border-top: 1px solid #EFEFEF; }
+    .ig-foot-nav { width: 100%; display: grid; grid-template-columns: repeat(4, 1fr); justify-items: center; padding: 9px 10px 7px; color: #111113; }
+    .ig-foot-nav svg { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .ig-foot-wrap .ios-home-bar { color: #111113; opacity: 0.85; }
 
     .before-screen { background: #FFFFFF; color: #333333; }
     .before-bar { padding: 12px 14px; background: #E5E7EB; border-bottom: 1px solid #D1D5DB; font-size: 13px; font-weight: 700; color: #374151; text-align: center; }
@@ -504,51 +665,119 @@
     .before-copy { margin: 0; font-size: 12px; line-height: 1.65; color: #4B5563; }
     .before-tel { display: block; text-align: center; padding: 10px; background: #6B7280; color: #FFFFFF; font-size: 12px; font-weight: 700; border-radius: 4px; }
 
-    .pc-frame { width: 100%; max-width: 780px; border-radius: 18px; overflow: hidden; border: 1px solid var(--dark-line-strong); background: var(--sim-bg); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 28px 64px rgba(0, 0, 0, 0.6); }
-    .pc-chrome { display: flex; align-items: center; gap: 10px; padding: 9px 14px; background: #1C1C20; border-bottom: 1px solid var(--dark-line); }
-    .pc-dots { display: flex; gap: 5px; flex-shrink: 0; }
-    .pc-dots i { width: 9px; height: 9px; border-radius: 50%; background: #48484D; display: block; }
-    .pc-addr { flex: 1; min-width: 0; padding: 3px 12px; border-radius: 999px; background: #0A0A0C; font-size: 11px; color: var(--dark-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .pc-hdr { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 18px; background: var(--sim-bar); color: var(--sim-ink); border-bottom: 1px solid rgba(128, 128, 128, 0.2); }
+    /* Photorealistic MacBook Pro Aluminum Chassis */
+    .mac-wrap { width: 100%; max-width: 820px; }
+    .mac-lid {
+      width: 94%;
+      margin: 0 auto;
+      border-radius: 20px 20px 6px 6px;
+      padding: 3px;
+      background: linear-gradient(145deg, #7C7974 0%, #2C2C30 35%, #5E5C58 70%, #242428 100%);
+      box-shadow: 0 34px 76px rgba(0, 0, 0, 0.72), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+    }
+    .mac-bezel {
+      position: relative;
+      background: #070709;
+      border-radius: 17px 17px 4px 4px;
+      padding: 13px 10px 12px;
+    }
+    .mac-bezel::before {
+      content: "";
+      position: absolute;
+      top: 4.5px;
+      left: 50%;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      transform: translateX(-50%);
+      background: radial-gradient(circle at 35% 35%, #2D4566 0%, #0A0E18 65%, #000000 100%);
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+    .mac-screen { border-radius: 8px; overflow: hidden; background: var(--sim-bg); }
+    .mac-base {
+      position: relative;
+      width: 100%;
+      height: 15px;
+      border-radius: 2px 2px 14px 14px;
+      background: linear-gradient(90deg, #4B4A48 0%, #8C8A85 12%, #686662 50%, #8C8A85 88%, #4B4A48 100%);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.75);
+    }
+    .mac-base::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 110px;
+      height: 5px;
+      transform: translateX(-50%);
+      border-radius: 0 0 6px 6px;
+      background: rgba(0, 0, 0, 0.38);
+    }
+    .pc-chrome { display: flex; align-items: center; gap: 10px; padding: 8px 14px; background: #1B1B1F; border-bottom: 1px solid var(--dark-line); }
+    .pc-dots { display: flex; gap: 6px; flex-shrink: 0; }
+    .pc-dots i { width: 9px; height: 9px; border-radius: 50%; display: block; }
+    .pc-dots i:nth-child(1) { background: #FF5F56; }
+    .pc-dots i:nth-child(2) { background: #FFBD2E; }
+    .pc-dots i:nth-child(3) { background: #27C93F; }
+    .pc-nav-ico { display: none; gap: 4px; color: #86868B; flex-shrink: 0; }
+    @media (min-width: 680px) { .pc-nav-ico { display: inline-flex; } }
+    .pc-nav-ico svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+    .pc-addr { flex: 1; min-width: 0; padding: 3px 12px; border-radius: 7px; background: rgba(255, 255, 255, 0.08); font-family: var(--en); font-size: 11px; color: #D1D1D6; display: flex; align-items: center; justify-content: center; gap: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pc-addr svg { width: 10px; height: 10px; stroke: currentColor; fill: none; stroke-width: 1.8; opacity: 0.72; flex-shrink: 0; }
+    .pc-hdr { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px; background: var(--sim-bar); color: var(--sim-ink); border-bottom: 1px solid rgba(128, 128, 128, 0.2); }
+    .pc-hdr-r { display: flex; align-items: center; gap: 16px; }
     .pc-links { display: none; gap: 16px; font-size: 11px; color: var(--sim-sub); }
     @media (min-width: 680px) { .pc-links { display: flex; } }
+    .pc-res-pill { font-size: 11px; font-weight: 600; padding: 4px 12px; border-radius: 999px; border: 1px solid rgba(200, 169, 110, 0.55); color: var(--gold); white-space: nowrap; }
     .pc-grid { display: grid; grid-template-columns: 1fr; gap: 16px; padding: 20px 18px; background: var(--sim-bg); align-items: center; }
-    @media (min-width: 680px) { .pc-grid { grid-template-columns: 0.9fr 1.1fr; gap: 24px; padding: 28px 26px; } }
+    @media (min-width: 680px) { .pc-grid { grid-template-columns: 0.88fr 1.12fr; gap: 26px; padding: 28px 26px; } }
     .pc-grid > * { min-width: 0; }
-    .pc-hl { margin: 0 0 12px; font-size: 20px; line-height: 1.38; font-weight: 700; letter-spacing: -0.025em; color: var(--sim-ink); }
-    .pc-vid { aspect-ratio: 16 / 9; background: #000000; border-radius: 12px; overflow: hidden; border: 1px solid rgba(128, 128, 128, 0.2); }
-    .pc-vid video { width: 100%; height: 100%; object-fit: cover; }
+    .pc-hl { margin: 6px 0 12px; font-size: 18.5px; line-height: 1.42; font-weight: 700; letter-spacing: -0.025em; color: var(--sim-ink); word-break: auto-phrase; text-wrap: balance; }
+    .pc-proof-list { display: grid; gap: 5px; margin: 0 0 14px; padding: 10px 0; border-top: 1px solid rgba(128, 128, 128, 0.22); border-bottom: 1px solid rgba(128, 128, 128, 0.22); font-size: 11.5px; color: var(--sim-ink); }
+    .pc-proof-item { display: flex; align-items: center; gap: 8px; }
+    .pc-proof-item em { font-style: normal; font-family: var(--en); font-size: 10px; font-weight: 600; color: var(--gold); font-variant-numeric: tabular-nums; }
+    .pc-vid { aspect-ratio: 16 / 9; background: #000000; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.12); box-shadow: 0 16px 36px rgba(0, 0, 0, 0.42); }
+    .pc-vid video { width: 100%; height: 100%; object-fit: cover; display: block; }
     .pc-before-tbl { width: 100%; border-collapse: collapse; font-size: 12px; }
     .pc-before-tbl th, .pc-before-tbl td { border: 1px solid #D1D5DB; padding: 8px 10px; text-align: left; color: #374151; }
     .pc-before-tbl th { background: #F3F4F6; width: 32%; }
 
-    .ig-frame { width: 100%; max-width: 356px; background: #FFFFFF; color: #111827; border-radius: 28px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.16); box-shadow: 0 28px 64px rgba(0, 0, 0, 0.65); }
-    .ig-top { display: flex; justify-content: space-between; padding: 11px 16px; border-bottom: 1px solid #EFEFEF; font-size: 13px; font-weight: 700; }
-    .ig-prof { padding: 14px 16px; display: grid; gap: 10px; }
+    /* Authentic Instagram App inside Titanium iPhone */
+    .ig-screen { background: #FFFFFF; color: #111827; }
+    .ig-top { display: flex; align-items: center; justify-content: space-between; padding: 6px 15px 10px; border-bottom: 1px solid #EFEFEF; font-size: 13px; font-weight: 700; }
+    .ig-handle-wrap { display: inline-flex; align-items: center; gap: 4px; }
+    .ig-handle-wrap svg { width: 12px; height: 12px; stroke: #111827; fill: none; stroke-width: 1.8; }
+    .ig-top-menu svg { width: 18px; height: 18px; stroke: #111827; fill: none; stroke-width: 1.8; }
+    .ig-prof { padding: 12px 15px 10px; display: grid; gap: 9px; }
     .ig-prof-row { display: flex; align-items: center; gap: 14px; }
-    .ig-ava { width: 56px; height: 56px; border-radius: 50%; background: #141417; color: #F5F5F7; font-family: var(--crest); font-size: 20px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; border: 2px solid var(--gold); }
-    .ig-ava.stale { background: #9CA3AF; border-color: #D1D5DB; }
+    .ig-ava-ring { width: 58px; height: 58px; padding: 2px; border-radius: 50%; background: linear-gradient(135deg, #E2C68C 0%, #B89352 50%, #F1DEC0 100%); flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+    .ig-ava-ring.stale { background: #D1D5DB; }
+    .ig-ava { width: 100%; height: 100%; border-radius: 50%; border: 2px solid #FFFFFF; background: #141417; color: #F5F5F7; font-family: var(--crest); font-size: 19px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+    .ig-ava.stale { background: #9CA3AF; }
     .ig-stats { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; gap: 4px; }
-    .ig-stats strong { display: block; font-size: 14px; line-height: 1.2; }
-    .ig-stats span { font-size: 11px; color: #6B7280; }
-    .ig-bio { font-size: 12px; line-height: 1.58; color: #1F2937; }
+    .ig-stats strong { display: block; font-size: 13.5px; line-height: 1.2; }
+    .ig-stats span { font-size: 10.5px; color: #6B7280; }
+    .ig-bio { font-size: 11.5px; line-height: 1.54; color: #1F2937; }
     .ig-bio strong { display: block; margin-bottom: 2px; }
-    .ig-link { display: inline-block; margin-top: 6px; padding: 4px 10px; border-radius: 6px; background: #F5F5F7; color: var(--blue); font-size: 11px; font-weight: 600; }
-    .ig-stale-lbl { display: inline-block; margin-bottom: 4px; padding: 2px 8px; border-radius: 4px; background: #FEE2E2; color: #991B1B; font-size: 11px; font-weight: 700; }
-    .ig-lbl-bar { padding: 6px 14px; font-size: 11px; font-weight: 600; color: #374151; background: #F9FAFB; border-top: 1px solid #EFEFEF; border-bottom: 1px solid #EFEFEF; }
-    .ig-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: #EFEFEF; }
+    .ig-link { display: inline-block; margin-top: 5px; padding: 3px 9px; border-radius: 6px; background: #F5F5F7; color: var(--blue); font-size: 10.5px; font-weight: 600; }
+    .ig-stale-lbl { display: inline-block; margin-bottom: 4px; padding: 2px 8px; border-radius: 4px; background: #FEE2E2; color: #991B1B; font-size: 10.5px; font-weight: 700; }
+    .ig-tabs { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid #EFEFEF; }
+    .ig-tab-ico { display: flex; align-items: center; justify-content: center; padding: 7px 0; color: #9CA3AF; border-bottom: 1.5px solid transparent; }
+    .ig-tab-ico.active { color: #111113; border-bottom-color: #111113; }
+    .ig-tab-ico svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+    .ig-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px; background: #FFFFFF; }
     .ig-pin { position: relative; border: 0; padding: 0; aspect-ratio: 3 / 4; background: #000000; cursor: pointer; overflow: hidden; display: block; text-align: left; }
     .ig-pin img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.25s var(--ease); }
     .ig-pin:hover img { transform: scale(1.05); }
     .ig-pin.active { outline: 2px solid var(--blue); outline-offset: -2px; }
-    .ig-pin-tag { position: absolute; top: 5px; left: 5px; background: rgba(0, 0, 0, 0.78); color: #FFFFFF; font-size: 10px; font-weight: 600; padding: 2px 6px; border-radius: 4px; }
-    .ig-pin-cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 5px 5px; background: linear-gradient(transparent, rgba(0, 0, 0, 0.88)); color: #FFFFFF; font-size: 10px; font-weight: 600; line-height: 1.25; }
-    .ig-player { background: #000000; padding: 10px; display: grid; gap: 6px; }
-    .ig-player video { width: 100%; aspect-ratio: 9 / 15; max-height: 340px; object-fit: cover; border-radius: 10px; background: #000000; }
+    .ig-pin-tag { position: absolute; top: 4px; left: 4px; background: rgba(0, 0, 0, 0.78); color: #FFFFFF; font-size: 9.5px; font-weight: 600; padding: 2px 5px; border-radius: 4px; }
+    .ig-pin-cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 5px 5px; background: linear-gradient(transparent, rgba(0, 0, 0, 0.88)); color: #FFFFFF; font-size: 9.5px; font-weight: 600; line-height: 1.25; }
+    .ig-player { background: #000000; padding: 8px; display: grid; gap: 5px; }
+    .ig-player video { width: 100%; aspect-ratio: 9 / 14; max-height: 280px; object-fit: cover; border-radius: 10px; background: #000000; display: block; }
     .ig-player video.is-wide { aspect-ratio: 16 / 9; object-fit: contain; }
-    .ig-player-meta { display: flex; justify-content: space-between; font-size: 11px; color: #F5F5F7; }
-    .ig-dull { aspect-ratio: 3 / 4; background: #E5E7EB; display: flex; align-items: center; justify-content: center; text-align: center; padding: 8px; font-size: 11px; color: #6B7280; }
-    .ig-note { padding: 10px 14px; background: #F5F5F7; color: #1D1D1F; font-size: 12px; line-height: 1.55; }
+    .ig-player-meta { display: flex; justify-content: space-between; font-size: 10.5px; color: #F5F5F7; }
+    .ig-dull { aspect-ratio: 3 / 4; background: #E5E7EB; display: flex; align-items: center; justify-content: center; text-align: center; padding: 8px; font-size: 10.5px; color: #6B7280; }
+    .ig-note { padding: 8px 14px; background: #F5F5F7; color: #1D1D1F; font-size: 11px; line-height: 1.5; }
 
     .preview-footer-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin-top: 8px; }
     .micro-toggle { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--dark-line-strong); background: var(--obs-2); color: var(--dark-text); font-size: 13px; font-weight: 600; cursor: pointer; }
@@ -796,7 +1025,8 @@
     }
     .drawer-stack { margin-top: 24px; display: grid; gap: 10px; }
     .info-drawer,
-    .prep-drawer {
+    .prep-drawer,
+    .biz-drawer {
       border: 1px solid var(--lit-line-strong);
       border-radius: 18px;
       background: var(--lit-0);
@@ -804,11 +1034,14 @@
       transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
     }
     .info-drawer:hover,
-    .prep-drawer:hover { border-color: rgba(0, 0, 0, 0.26); }
+    .prep-drawer:hover,
+    .biz-drawer:hover { border-color: rgba(0, 0, 0, 0.26); }
     .info-drawer[open],
-    .prep-drawer[open] { border-color: rgba(0, 113, 227, 0.35); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.04); }
+    .prep-drawer[open],
+    .biz-drawer[open] { border-color: rgba(0, 113, 227, 0.35); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.04); }
     .info-drawer summary,
-    .prep-drawer summary {
+    .prep-drawer summary,
+    .biz-drawer summary {
       list-style: none;
       min-height: 54px;
       padding: 14px 20px;
@@ -822,14 +1055,61 @@
       cursor: pointer;
     }
     .info-drawer summary::-webkit-details-marker,
-    .prep-drawer summary::-webkit-details-marker { display: none; }
+    .prep-drawer summary::-webkit-details-marker,
+    .biz-drawer summary::-webkit-details-marker { display: none; }
     .drawer-chev {
       flex-shrink: 0;
       color: var(--lit-muted);
       transition: transform 0.24s var(--ease), color 0.2s ease;
     }
     .info-drawer[open] .drawer-chev,
-    .prep-drawer[open] .drawer-chev { transform: rotate(180deg); color: var(--blue); }
+    .prep-drawer[open] .drawer-chev,
+    .biz-drawer[open] .drawer-chev { transform: rotate(180deg); color: var(--blue); }
+
+    /* Section 4: Business Growth Bridge + Deep-Reader ROI Drawer */
+    .biz-bridge-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    @media (min-width: 820px) { .biz-bridge-grid { grid-template-columns: repeat(3, 1fr); gap: 18px; } }
+    .biz-card {
+      background: var(--lit-0);
+      border: 1px solid var(--lit-line);
+      border-radius: 24px;
+      padding: 24px 22px;
+      display: grid;
+      gap: 10px;
+      align-content: start;
+    }
+    .biz-num { font-size: 11px; font-weight: 700; letter-spacing: 0.05em; color: var(--blue); font-variant-numeric: tabular-nums; }
+    .biz-card h3 { margin: 0; font-size: 18px; line-height: 1.38; letter-spacing: -0.025em; color: var(--lit-text); }
+    .biz-sub-lbl { font-size: 10.5px; font-weight: 700; letter-spacing: 0.04em; color: var(--lit-muted); margin-bottom: 2px; }
+    .biz-sub-lbl.is-effect { color: var(--blue); }
+    .biz-pain { margin: 0; font-size: 13px; line-height: 1.6; color: var(--lit-muted); padding: 10px 12px; border-radius: 12px; background: var(--lit-1); }
+    .biz-effect { margin: 0; font-size: 13.5px; line-height: 1.68; color: var(--lit-text); }
+    .biz-effect strong { color: var(--lit-text); font-weight: 700; }
+    .biz-drawer { margin-top: 18px; }
+    .biz-math-grid { margin-top: 16px; display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 780px) { .biz-math-grid { grid-template-columns: 1fr 1fr; gap: 16px; } }
+    .biz-math-card {
+      padding: 18px 18px 16px;
+      border-radius: 16px;
+      background: var(--lit-1);
+      border: 1px solid var(--lit-line);
+      display: grid;
+      gap: 10px;
+      align-content: start;
+    }
+    .biz-math-card h4 { margin: 0; font-size: 15px; font-weight: 700; color: var(--lit-text); }
+    .biz-math-card p { margin: 0; font-size: 13px; line-height: 1.75; color: var(--lit-text); }
+    .biz-math-note { font-size: 11.5px; color: var(--lit-muted); }
+    .biz-anxiety-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 13px; line-height: 1.6; color: var(--lit-text); }
+    .biz-anxiety-list li { display: grid; gap: 2px; padding-bottom: 8px; border-bottom: 1px solid rgba(0, 0, 0, 0.06); }
+    .biz-anxiety-list li:last-child { padding-bottom: 0; border-bottom: 0; }
+    .biz-anxiety-list strong { font-size: 12.5px; color: var(--lit-muted); font-weight: 600; }
+    .biz-anxiety-list span { color: var(--lit-text); font-weight: 600; }
     .drawer-body {
       padding: 0 20px 20px;
       border-top: 1px solid var(--lit-line);
@@ -1133,7 +1413,7 @@
         </h1>
         <p class="hero-lead" data-hero>
           院内と先生のスマホ写真から、ホームページとInstagram用の紹介動画を3本制作。<br />
-          来院前の不安を「ここに行きたい」に変えます。
+          来院前の不安を安心に変え、「価格ではなくあなたで選ばれる」導線を整えます。
         </p>
         <div class="hero-price-pill" data-hero>
           <span>先着10院モニター 29,800円（税込）</span>
@@ -1170,6 +1450,7 @@
         <div class="sec-head center" data-anim>
           <div class="eyebrow">導入前と導入後</div>
           <h2>見た目の差を、<br /><span class="muted">指一本で確かめる。</span></h2>
+          <p>初めて検索した患者さんが、3秒で「安心して任せられる」と感じるか「別の院へ戻る」かの分かれ目です。</p>
         </div>
 
         <div class="wipe-wrap" data-anim>
@@ -1212,7 +1493,7 @@
         <div class="sec-head center" data-anim>
           <div class="eyebrow">実機デモ</div>
           <h2>あなたの院だと、どう見える？</h2>
-          <p>下のタブで表示先を選び、院名を入れるだけでイメージを確認できます。</p>
+          <p>患者さんの手元のスマホで「怖くない・清潔・丁寧そう」が伝わった瞬間、予約までの迷いが消えます。院名を入れてお試しください。</p>
         </div>
 
         <div class="preview-controls" data-anim>
@@ -1235,160 +1516,319 @@
         </div>
 
         <div class="sim-stage" id="sim-stage" data-anim>
+          <!-- Mobile HP: Machined Titanium iPhone 16 Pro -->
           <div class="sim-panel active" data-sim-panel="mobile">
-            <div class="phone-frame" data-sim-view="after">
-              <div class="phone-screen">
-                <div class="phone-top"><span>9:41</span><span>5G</span></div>
-                <div class="phone-addr">your-clinic.jp</div>
-                <div class="mock-hdr">
-                  <span class="mock-name" data-sim-name>さくら整体院</span>
-                  <span class="mock-res-btn">予約</span>
-                </div>
-                <div class="mock-vid-vert">
-                  <video id="sim-mobile-video" controls playsinline preload="none"></video>
-                </div>
-                <div class="mock-body">
-                  <p class="mock-hl" data-sim-headline>ドアを開ける前から、安心と期待が整う。</p>
-                  <div class="mock-photo-try" data-sim-photo-after>
-                    <img alt="試着した自院の写真" />
-                    <span>ご自身の写真も、光の調子を整えて映像に組み込みます。</span>
+            <div class="iphone-wrap" data-sim-view="after">
+              <div class="iphone-chassis">
+                <i class="iphone-btn-action" aria-hidden="true"></i>
+                <i class="iphone-btn-vol-up" aria-hidden="true"></i>
+                <i class="iphone-btn-vol-dn" aria-hidden="true"></i>
+                <i class="iphone-btn-pwr" aria-hidden="true"></i>
+                <div class="iphone-bezel">
+                  <div class="iphone-oled">
+                    <div class="ios-status-bar on-dark" aria-hidden="true">
+                      <span class="ios-time">9:41</span>
+                      <span class="dynamic-island"></span>
+                      <span class="ios-icons">
+                        <svg width="15" height="10" viewBox="0 0 15 10"><rect x="0" y="6" width="2.4" height="4" rx="0.7"/><rect x="4" y="4" width="2.4" height="6" rx="0.7"/><rect x="8" y="2" width="2.4" height="8" rx="0.7"/><rect x="12" y="0" width="2.4" height="10" rx="0.7"/></svg>
+                        <svg class="ios-wifi" width="13" height="10" viewBox="0 0 16 12"><path d="M1.5 4.2a9.8 9.8 0 0 1 13 0"/><path d="M4.2 7a6 6 0 0 1 7.6 0"/><circle cx="8" cy="10" r="1.1" fill="currentColor" stroke="none"/></svg>
+                        <svg width="21" height="10" viewBox="0 0 24 12"><rect x="0.8" y="1" width="19.5" height="10" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.3" opacity="0.5"/><rect x="2.6" y="2.8" width="14.5" height="6.4" rx="1.4"/><path d="M22 4.2v3.6a1.6 1.6 0 0 0 0-3.6z" opacity="0.5"/></svg>
+                      </span>
+                    </div>
+                    <div class="mob-luxury-hdr">
+                      <div class="mob-brand-stack">
+                        <span class="mock-name" data-sim-name>さくら整体院</span>
+                        <span class="mob-micro-sub">完全予約制・初回問診重視</span>
+                      </div>
+                      <span class="mock-res-btn">Web予約</span>
+                    </div>
+                    <div class="mock-vid-vert">
+                      <video id="sim-mobile-video" controls playsinline preload="none"></video>
+                    </div>
+                    <div class="mob-editorial">
+                      <span class="mock-eyebrow">FIRST VISIT EXPERIENCE</span>
+                      <p class="mock-hl" data-sim-headline>ドアを開ける前から、安心と期待が整う。</p>
+                      <div class="mock-photo-try" data-sim-photo-after>
+                        <img alt="試着した自院の写真" />
+                        <span>ご自身の写真も、光の調子を整えて映像に組み込みます。</span>
+                      </div>
+                      <div class="mob-proof-strip">
+                        <div class="mob-proof-cell"><em>01</em><span>完全予約制</span></div>
+                        <div class="mob-proof-cell"><em>02</em><span>丁寧な初回問診</span></div>
+                        <div class="mob-proof-cell"><em>03</em><span>清潔な個室空間</span></div>
+                      </div>
+                      <div class="mock-action-full">
+                        <span>Webで空き状況を見る</span>
+                        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                      </div>
+                    </div>
+                    <div class="ios-safari-foot on-dark" aria-hidden="true">
+                      <div class="safari-pill">
+                        <span style="font-size:10px;opacity:0.7;">AA</span>
+                        <span class="safari-pill-mid"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>your-clinic.jp</span>
+                        <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                      </div>
+                      <span class="ios-home-bar"></span>
+                    </div>
                   </div>
-                  <div class="mock-meta-row">
-                    <span class="mock-tag">完全予約制</span>
-                    <span class="mock-tag">初回カウンセリング重視</span>
-                  </div>
-                  <div class="mock-action-full">Webで空き状況を見る</div>
                 </div>
               </div>
             </div>
 
-            <div class="phone-frame" data-sim-view="before" style="display:none;">
-              <div class="phone-screen before-screen">
-                <div class="before-bar"><span data-sim-name>さくら整体院</span> ホームページ</div>
-                <div class="before-body">
-                  <div class="before-raw-img" data-sim-photo-before><span>静止画1枚のみ</span></div>
-                  <p class="before-copy">肩こり・腰痛の方へ。当院では一人ひとりに合わせた施術を行っております。営業時間 9:00〜20:00／水曜定休。まずはお電話にてお問い合わせください。</p>
-                  <div class="before-tel">お電話はこちら</div>
+            <div class="iphone-wrap" data-sim-view="before" style="display:none;">
+              <div class="iphone-chassis">
+                <i class="iphone-btn-action" aria-hidden="true"></i>
+                <i class="iphone-btn-vol-up" aria-hidden="true"></i>
+                <i class="iphone-btn-vol-dn" aria-hidden="true"></i>
+                <i class="iphone-btn-pwr" aria-hidden="true"></i>
+                <div class="iphone-bezel">
+                  <div class="iphone-oled is-light before-screen">
+                    <div class="ios-status-bar on-light" aria-hidden="true">
+                      <span class="ios-time">9:41</span>
+                      <span class="dynamic-island"></span>
+                      <span class="ios-icons">
+                        <svg width="15" height="10" viewBox="0 0 15 10"><rect x="0" y="6" width="2.4" height="4" rx="0.7"/><rect x="4" y="4" width="2.4" height="6" rx="0.7"/><rect x="8" y="2" width="2.4" height="8" rx="0.7"/><rect x="12" y="0" width="2.4" height="10" rx="0.7"/></svg>
+                        <svg class="ios-wifi" width="13" height="10" viewBox="0 0 16 12"><path d="M1.5 4.2a9.8 9.8 0 0 1 13 0"/><path d="M4.2 7a6 6 0 0 1 7.6 0"/><circle cx="8" cy="10" r="1.1" fill="currentColor" stroke="none"/></svg>
+                        <svg width="21" height="10" viewBox="0 0 24 12"><rect x="0.8" y="1" width="19.5" height="10" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.3" opacity="0.5"/><rect x="2.6" y="2.8" width="14.5" height="6.4" rx="1.4"/><path d="M22 4.2v3.6a1.6 1.6 0 0 0 0-3.6z" opacity="0.5"/></svg>
+                      </span>
+                    </div>
+                    <div class="before-bar"><span data-sim-name>さくら整体院</span> ホームページ</div>
+                    <div class="before-body">
+                      <div class="before-raw-img" data-sim-photo-before><span>静止画1枚のみ</span></div>
+                      <p class="before-copy">肩こり・腰痛の方へ。当院では一人ひとりに合わせた施術を行っております。営業時間 9:00〜20:00／水曜定休。まずはお電話にてお問い合わせください。</p>
+                      <div class="before-tel">お電話はこちら</div>
+                    </div>
+                    <div class="ios-safari-foot on-light" aria-hidden="true">
+                      <div class="safari-pill">
+                        <span style="font-size:10px;opacity:0.7;">AA</span>
+                        <span class="safari-pill-mid"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>your-clinic.jp</span>
+                        <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                      </div>
+                      <span class="ios-home-bar"></span>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
 
+          <!-- PC HP: Machined Aluminum MacBook Pro -->
           <div class="sim-panel" data-sim-panel="pc">
-            <div class="pc-frame" data-sim-view="after">
-              <div class="pc-chrome">
-                <div class="pc-dots"><i></i><i></i><i></i></div>
-                <div class="pc-addr">https://your-clinic.jp</div>
-              </div>
-              <div class="pc-hdr">
-                <span class="mock-name" data-sim-name>さくら整体院</span>
-                <div class="pc-links"><span>初めての方へ</span><span>施術の流れ</span><span>料金</span><span>アクセス</span></div>
-              </div>
-              <div class="pc-grid">
-                <div>
-                  <h3 class="pc-hl" data-sim-headline-pc>来院する前から、安心と期待が高まる空間へ。</h3>
-                  <div class="mock-meta-row" style="margin-bottom: 12px;">
-                    <span class="mock-tag">01 静かな空間</span>
-                    <span class="mock-tag">02 丁寧な問診</span>
-                    <span class="mock-tag">03 手仕事の施術</span>
+            <div class="mac-wrap" data-sim-view="after">
+              <div class="mac-lid">
+                <div class="mac-bezel">
+                  <div class="mac-screen">
+                    <div class="pc-chrome">
+                      <div class="pc-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+                      <span class="pc-nav-ico" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+                        <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+                      </span>
+                      <div class="pc-addr"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>https://your-clinic.jp</div>
+                    </div>
+                    <div class="pc-hdr">
+                      <span class="mock-name" data-sim-name>さくら整体院</span>
+                      <div class="pc-hdr-r">
+                        <div class="pc-links"><span>初めての方へ</span><span>施術の流れ</span><span>料金</span><span>アクセス</span></div>
+                        <span class="pc-res-pill">ご予約</span>
+                      </div>
+                    </div>
+                    <div class="pc-grid">
+                      <div>
+                        <span class="mock-eyebrow">PRE-VISIT CINEMA</span>
+                        <h3 class="pc-hl" data-sim-headline-pc>来院する前から、安心と期待が高まる空間へ。</h3>
+                        <div class="pc-proof-list">
+                          <div class="pc-proof-item"><em>01</em><span>静かな空間と清潔な個室</span></div>
+                          <div class="pc-proof-item"><em>02</em><span>丁寧な初回問診と説明</span></div>
+                          <div class="pc-proof-item"><em>03</em><span>納得して任せられる手仕事</span></div>
+                        </div>
+                        <div class="mock-photo-try" data-sim-photo-after style="margin-bottom: 12px;">
+                          <img alt="試着した自院の写真" />
+                          <span>選んだ写真を主役カットとして活かします。</span>
+                        </div>
+                        <div class="mock-action-full">
+                          <span>Webで空き状況を見る</span>
+                          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        </div>
+                      </div>
+                      <div class="pc-vid">
+                        <video id="sim-pc-video" controls playsinline preload="none"></video>
+                      </div>
+                    </div>
                   </div>
-                  <div class="mock-photo-try" data-sim-photo-after style="margin-bottom: 12px;">
-                    <img alt="試着した自院の写真" />
-                    <span>選んだ写真を主役カットとして活かします。</span>
-                  </div>
-                  <div class="mock-action-full">Webで空き状況を見る</div>
-                </div>
-                <div class="pc-vid">
-                  <video id="sim-pc-video" controls playsinline preload="none"></video>
                 </div>
               </div>
+              <div class="mac-base" aria-hidden="true"></div>
             </div>
 
-            <div class="pc-frame" data-sim-view="before" style="display:none;">
-              <div class="pc-chrome">
-                <div class="pc-dots"><i></i><i></i><i></i></div>
-                <div class="pc-addr">https://your-clinic.jp</div>
+            <div class="mac-wrap" data-sim-view="before" style="display:none;">
+              <div class="mac-lid">
+                <div class="mac-bezel">
+                  <div class="mac-screen before-screen">
+                    <div class="pc-chrome">
+                      <div class="pc-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+                      <span class="pc-nav-ico" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+                        <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+                      </span>
+                      <div class="pc-addr"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>https://your-clinic.jp</div>
+                    </div>
+                    <div class="before-bar"><span data-sim-name>さくら整体院</span>｜肩こり・腰痛・骨盤矯正</div>
+                    <div class="before-body">
+                      <p class="before-copy">地域に根ざした施術を心がけております。各種メニューをご用意しておりますので、ご不明な点はお電話ください。</p>
+                      <table class="pc-before-tbl">
+                        <tr><th>営業時間</th><td>9:00〜20:00（水曜定休）</td></tr>
+                        <tr><th>コース</th><td>全身 60分／部分 30分</td></tr>
+                        <tr><th>予約</th><td>電話受付</td></tr>
+                      </table>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <div class="before-bar"><span data-sim-name>さくら整体院</span>｜肩こり・腰痛・骨盤矯正</div>
-              <div class="before-body">
-                <p class="before-copy">地域に根ざした施術を心がけております。各種メニューをご用意しておりますので、ご不明な点はお電話ください。</p>
-                <table class="pc-before-tbl">
-                  <tr><th>営業時間</th><td>9:00〜20:00（水曜定休）</td></tr>
-                  <tr><th>コース</th><td>全身 60分／部分 30分</td></tr>
-                  <tr><th>予約</th><td>電話受付</td></tr>
-                </table>
-              </div>
+              <div class="mac-base" aria-hidden="true"></div>
             </div>
           </div>
 
+          <!-- Instagram: Authentic App inside Machined Titanium iPhone -->
           <div class="sim-panel" data-sim-panel="ig">
-            <div class="ig-frame" data-sim-view="after">
-              <div class="ig-top"><span data-sim-handle>@sakura_seitai</span><span>...</span></div>
-              <div class="ig-prof">
-                <div class="ig-prof-row">
-                  <div class="ig-ava" data-sim-initial>さ</div>
-                  <div class="ig-stats">
-                    <div><strong>3</strong><span>固定映像</span></div>
-                    <div><strong>24h</strong><span>案内中</span></div>
-                    <div><strong>直通</strong><span>Web予約</span></div>
+            <div class="iphone-wrap" data-sim-view="after">
+              <div class="iphone-chassis">
+                <i class="iphone-btn-action" aria-hidden="true"></i>
+                <i class="iphone-btn-vol-up" aria-hidden="true"></i>
+                <i class="iphone-btn-vol-dn" aria-hidden="true"></i>
+                <i class="iphone-btn-pwr" aria-hidden="true"></i>
+                <div class="iphone-bezel">
+                  <div class="iphone-oled is-light ig-screen">
+                    <div class="ios-status-bar on-light" aria-hidden="true">
+                      <span class="ios-time">9:41</span>
+                      <span class="dynamic-island"></span>
+                      <span class="ios-icons">
+                        <svg width="15" height="10" viewBox="0 0 15 10"><rect x="0" y="6" width="2.4" height="4" rx="0.7"/><rect x="4" y="4" width="2.4" height="6" rx="0.7"/><rect x="8" y="2" width="2.4" height="8" rx="0.7"/><rect x="12" y="0" width="2.4" height="10" rx="0.7"/></svg>
+                        <svg class="ios-wifi" width="13" height="10" viewBox="0 0 16 12"><path d="M1.5 4.2a9.8 9.8 0 0 1 13 0"/><path d="M4.2 7a6 6 0 0 1 7.6 0"/><circle cx="8" cy="10" r="1.1" fill="currentColor" stroke="none"/></svg>
+                        <svg width="21" height="10" viewBox="0 0 24 12"><rect x="0.8" y="1" width="19.5" height="10" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.3" opacity="0.5"/><rect x="2.6" y="2.8" width="14.5" height="6.4" rx="1.4"/><path d="M22 4.2v3.6a1.6 1.6 0 0 0 0-3.6z" opacity="0.5"/></svg>
+                      </span>
+                    </div>
+                    <div class="ig-top">
+                      <span class="ig-handle-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span data-sim-handle>@sakura_seitai</span></span>
+                      <span class="ig-top-menu" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></span>
+                    </div>
+                    <div class="ig-prof">
+                      <div class="ig-prof-row">
+                        <div class="ig-ava-ring"><div class="ig-ava" data-sim-initial>さ</div></div>
+                        <div class="ig-stats">
+                          <div><strong>3</strong><span>固定映像</span></div>
+                          <div><strong>24h</strong><span>案内中</span></div>
+                          <div><strong>直通</strong><span>Web予約</span></div>
+                        </div>
+                      </div>
+                      <div class="ig-bio">
+                        <strong data-sim-name>さくら整体院</strong>
+                        はじめての方も安心できる手仕事。<br />
+                        まずは下の固定映像3本をご覧ください。
+                        <div><span class="ig-link">Web予約・空き状況</span></div>
+                      </div>
+                    </div>
+                    <div class="ig-tabs" aria-hidden="true">
+                      <span class="ig-tab-ico active"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></span>
+                      <span class="ig-tab-ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><polygon points="10 9 16 12 10 15 10 9"/></svg></span>
+                      <span class="ig-tab-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span>
+                    </div>
+                    <div class="ig-grid">
+                      <button type="button" class="ig-pin" data-ig-reel="0" aria-label="固定1本目 院の予告編を再生">
+                        <img data-ig-thumb="0" alt="固定1本目 院の予告編" />
+                        <span class="ig-pin-tag">固定 01</span>
+                        <span class="ig-pin-cap">院の予告編</span>
+                      </button>
+                      <button type="button" class="ig-pin active" data-ig-reel="1" aria-label="固定2本目 初回の流れを再生">
+                        <img data-ig-thumb="1" alt="固定2本目 初回の流れ" />
+                        <span class="ig-pin-tag">固定 02</span>
+                        <span class="ig-pin-cap">初回の流れ</span>
+                      </button>
+                      <button type="button" class="ig-pin" data-ig-reel="2" aria-label="固定3本目 3D説明デモを再生">
+                        <img data-ig-thumb="2" alt="固定3本目 3D説明デモ" />
+                        <span class="ig-pin-tag">固定 03</span>
+                        <span class="ig-pin-cap">3D説明デモ</span>
+                      </button>
+                    </div>
+                    <div class="ig-player">
+                      <video id="sim-ig-video" controls playsinline preload="none"></video>
+                      <div class="ig-player-meta">
+                        <span id="sim-ig-cap-title">再生中：02 初回の流れ（縦9:16）</span>
+                        <span style="color: var(--gold);">3本切替</span>
+                      </div>
+                    </div>
+                    <div class="ig-note">毎日投稿しなくても、上部に3本固定するだけで24時間働く看板へ変わります。</div>
+                    <div class="ig-foot-wrap" aria-hidden="true">
+                      <div class="ig-foot-nav">
+                        <svg viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+                        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+                        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><polygon points="10 9 16 12 10 15 10 9"/></svg>
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+                      </div>
+                      <span class="ios-home-bar"></span>
+                    </div>
                   </div>
                 </div>
-                <div class="ig-bio">
-                  <strong data-sim-name>さくら整体院</strong>
-                  はじめての方も安心できる手仕事。<br />
-                  まずは下の固定映像3本をご覧ください。
-                  <div><span class="ig-link">Web予約・空き状況</span></div>
-                </div>
               </div>
-              <div class="ig-lbl-bar">タップして再生できる固定リール3本</div>
-              <div class="ig-grid">
-                <button type="button" class="ig-pin" data-ig-reel="0" aria-label="固定1本目 院の予告編を再生">
-                  <img data-ig-thumb="0" alt="固定1本目 院の予告編" />
-                  <span class="ig-pin-tag">固定 01</span>
-                  <span class="ig-pin-cap">院の予告編</span>
-                </button>
-                <button type="button" class="ig-pin active" data-ig-reel="1" aria-label="固定2本目 初回の流れを再生">
-                  <img data-ig-thumb="1" alt="固定2本目 初回の流れ" />
-                  <span class="ig-pin-tag">固定 02</span>
-                  <span class="ig-pin-cap">初回の流れ</span>
-                </button>
-                <button type="button" class="ig-pin" data-ig-reel="2" aria-label="固定3本目 3D説明デモを再生">
-                  <img data-ig-thumb="2" alt="固定3本目 3D説明デモ" />
-                  <span class="ig-pin-tag">固定 03</span>
-                  <span class="ig-pin-cap">3D説明デモ</span>
-                </button>
-              </div>
-              <div class="ig-player">
-                <video id="sim-ig-video" controls playsinline preload="none"></video>
-                <div class="ig-player-meta">
-                  <span id="sim-ig-cap-title">再生中：02 初回の流れ（縦9:16）</span>
-                  <span style="color: var(--gold);">3本切替</span>
-                </div>
-              </div>
-              <div class="ig-note">毎日投稿しなくても、上部に3本固定するだけで24時間働く看板へ変わります。</div>
             </div>
 
-            <div class="ig-frame" data-sim-view="before" style="display:none;">
-              <div class="ig-top"><span data-sim-handle>@sakura_seitai</span><span>...</span></div>
-              <div class="ig-prof">
-                <div class="ig-prof-row">
-                  <div class="ig-ava stale" data-sim-initial>さ</div>
-                  <div class="ig-stats">
-                    <div><strong>4</strong><span>投稿</span></div>
-                    <div><strong>82</strong><span>フォロワー</span></div>
-                    <div><strong>11</strong><span>フォロー中</span></div>
+            <div class="iphone-wrap" data-sim-view="before" style="display:none;">
+              <div class="iphone-chassis">
+                <i class="iphone-btn-action" aria-hidden="true"></i>
+                <i class="iphone-btn-vol-up" aria-hidden="true"></i>
+                <i class="iphone-btn-vol-dn" aria-hidden="true"></i>
+                <i class="iphone-btn-pwr" aria-hidden="true"></i>
+                <div class="iphone-bezel">
+                  <div class="iphone-oled is-light ig-screen">
+                    <div class="ios-status-bar on-light" aria-hidden="true">
+                      <span class="ios-time">9:41</span>
+                      <span class="dynamic-island"></span>
+                      <span class="ios-icons">
+                        <svg width="15" height="10" viewBox="0 0 15 10"><rect x="0" y="6" width="2.4" height="4" rx="0.7"/><rect x="4" y="4" width="2.4" height="6" rx="0.7"/><rect x="8" y="2" width="2.4" height="8" rx="0.7"/><rect x="12" y="0" width="2.4" height="10" rx="0.7"/></svg>
+                        <svg class="ios-wifi" width="13" height="10" viewBox="0 0 16 12"><path d="M1.5 4.2a9.8 9.8 0 0 1 13 0"/><path d="M4.2 7a6 6 0 0 1 7.6 0"/><circle cx="8" cy="10" r="1.1" fill="currentColor" stroke="none"/></svg>
+                        <svg width="21" height="10" viewBox="0 0 24 12"><rect x="0.8" y="1" width="19.5" height="10" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.3" opacity="0.5"/><rect x="2.6" y="2.8" width="14.5" height="6.4" rx="1.4"/><path d="M22 4.2v3.6a1.6 1.6 0 0 0 0-3.6z" opacity="0.5"/></svg>
+                      </span>
+                    </div>
+                    <div class="ig-top">
+                      <span class="ig-handle-wrap"><span data-sim-handle>@sakura_seitai</span></span>
+                      <span class="ig-top-menu" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></span>
+                    </div>
+                    <div class="ig-prof">
+                      <div class="ig-prof-row">
+                        <div class="ig-ava-ring stale"><div class="ig-ava stale" data-sim-initial>さ</div></div>
+                        <div class="ig-stats">
+                          <div><strong>4</strong><span>投稿</span></div>
+                          <div><strong>82</strong><span>フォロワー</span></div>
+                          <div><strong>11</strong><span>フォロー中</span></div>
+                        </div>
+                      </div>
+                      <div class="ig-bio">
+                        <span class="ig-stale-lbl">最終更新：8ヶ月前</span>
+                        <strong data-sim-name>さくら整体院</strong>
+                        営業しています。予約は電話でお願いします。
+                      </div>
+                    </div>
+                    <div class="ig-tabs" aria-hidden="true">
+                      <span class="ig-tab-ico active"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></span>
+                      <span class="ig-tab-ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><polygon points="10 9 16 12 10 15 10 9"/></svg></span>
+                      <span class="ig-tab-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span>
+                    </div>
+                    <div class="ig-grid">
+                      <div class="ig-dull">夏季休業の<br />お知らせ</div>
+                      <div class="ig-dull">年末の<br />お休み</div>
+                      <div class="ig-dull">駐車場に<br />ついて</div>
+                    </div>
+                    <div class="ig-foot-wrap" aria-hidden="true">
+                      <div class="ig-foot-nav">
+                        <svg viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+                        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+                        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><polygon points="10 9 16 12 10 15 10 9"/></svg>
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+                      </div>
+                      <span class="ios-home-bar"></span>
+                    </div>
                   </div>
                 </div>
-                <div class="ig-bio">
-                  <span class="ig-stale-lbl">最終更新：8ヶ月前</span>
-                  <strong data-sim-name>さくら整体院</strong>
-                  営業しています。予約は電話でお願いします。
-                </div>
-              </div>
-              <div class="ig-grid">
-                <div class="ig-dull">夏季休業の<br />お知らせ</div>
-                <div class="ig-dull">年末の<br />お休み</div>
-                <div class="ig-dull">駐車場に<br />ついて</div>
               </div>
             </div>
           </div>
@@ -1425,9 +1865,50 @@
     <section id="architecture" class="sec-lit-1">
       <div class="container">
         <div class="sec-head" data-anim>
-          <div class="eyebrow light">選ばれる理由</div>
-          <h2>技術は100点。<br /><span class="muted">選ばれる前に、静かに逃しているだけ。</span></h2>
-          <p>小手先の煽りに頼らず、本物の技術を持つ先生に「ここなら任せたい」という信頼が先に届く設計です。</p>
+          <div class="eyebrow light">動画が経営を変える理由</div>
+          <h2>技術は100点。<br /><span class="muted">患者の「見えない不安」で、予約を逃しているだけ。</span></h2>
+          <p>初めて治療院を探す方は、技術より先に「怖くないか」「清潔か」「押し売りされないか」で迷います。動画がその不安を来院前に解くから、選ばれ方と利益構造が変わります。</p>
+        </div>
+
+        <div class="biz-bridge-grid" data-anim>
+          <article class="biz-card">
+            <span class="biz-num">01｜安さ比べから抜ける</span>
+            <h3>価格ではなく「あなた」で選ばれる。</h3>
+            <div>
+              <div class="biz-sub-lbl">患者の不安</div>
+              <p class="biz-pain">「どこも同じに見える。とりあえず安い院でいいか」</p>
+            </div>
+            <div>
+              <div class="biz-sub-lbl is-effect">動画の効果</div>
+              <p class="biz-effect">清潔感と手元の丁寧さが3秒で伝わり、<strong>「安いから」ではなく「この先生にお願いしたい」で選ばれる</strong>。</p>
+            </div>
+          </article>
+
+          <article class="biz-card">
+            <span class="biz-num">02｜初回の信頼がドアを開ける前に整う</span>
+            <h3>初診の緊張を、来院前に解いておく。</h3>
+            <div>
+              <div class="biz-sub-lbl">患者の不安</div>
+              <p class="biz-pain">「どんな先生？痛いことをされない？高額コースを勧められない？」</p>
+            </div>
+            <div>
+              <div class="biz-sub-lbl is-effect">動画の効果</div>
+              <p class="biz-effect">人柄・声・初回の流れを事前に知って来院するため、<strong>緊張が解けた状態で施術と提案に集中できる</strong>。</p>
+            </div>
+          </article>
+
+          <article class="biz-card">
+            <span class="biz-num">03｜24時間働く営業資産</span>
+            <h3>毎日投稿せず、紹介まで自動化する。</h3>
+            <div>
+              <div class="biz-sub-lbl">院の悩み</div>
+              <p class="biz-pain">「施術で忙しくSNSが続かない。広告費ばかり増える」</p>
+            </div>
+            <div>
+              <div class="biz-sub-lbl is-effect">動画の効果</div>
+              <p class="biz-effect">HPとInstagram上部に3本固定するだけで、<strong>夜間も休診日も初診の安心案内を自動で続け、紹介にもそのまま使える</strong>。</p>
+            </div>
+          </article>
         </div>
 
         <div class="bento-grid">
@@ -1447,13 +1928,13 @@
           <article class="bento-card dark sheen-card b-span-5" data-anim>
             <div class="bento-kicker">初診の判断速度</div>
             <div class="bento-num"><span class="count-num" data-target="3">3</span><span class="bento-unit">秒</span></div>
-            <p>検索からページを開いた方が、読む前に「予約するか戻るか」を決める時間。清潔感と手元の丁寧さが結論を出しています。</p>
+            <p>検索から開いた方が「予約するか、別の院へ戻るか」を決める時間。動画で清潔感と人柄が先に届けば、初診の取りこぼしを防げます。</p>
           </article>
 
           <article class="bento-card sheen-card b-span-5" data-anim>
             <div class="bento-kicker">同時納品の構成</div>
             <div class="bento-num"><span class="count-num" data-target="3">3</span><span class="bento-unit">本</span></div>
-            <p>1本分の料金で「初回基準」「ご希望反映」「プロ最善構成」を制作。PC・スマホ・Instagram固定枠が一度に揃います。</p>
+            <p>1本分の料金で「初回基準」「ご希望反映」「プロ最善構成」を同時納品。HP・Instagram・LINE案内まで使い回せる資産が一度に揃います。</p>
           </article>
 
           <article class="bento-card sheen-card b-span-7" data-anim>
@@ -1484,6 +1965,33 @@
             </div>
           </article>
         </div>
+
+        <details class="biz-drawer" data-anim>
+          <summary>
+            <span>「本当に元が取れる？」経営目線での回収イメージと患者の5大不安を見る</span>
+            <svg class="ico ico-lg drawer-chev" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div class="drawer-body">
+            <div class="biz-math-grid">
+              <div class="biz-math-card">
+                <h4>投資回収のシンプルな目安</h4>
+                <p>たとえば施術単価6,000〜8,000円の院なら、動画をきっかけに「ここなら安心」と選ばれ数回通ってくださる方が<strong>1〜2名増えるだけで、先着モニター費（29,800円）を十分に上回る計算</strong>です。</p>
+                <p>広告費のように毎月消えず、一度作ればHP・Instagram固定3本・Googleマップ・LINE初回案内・患者様からの紹介まで、<strong>固定費ゼロで何度でも働き続ける資産</strong>になります。</p>
+                <p class="biz-math-note">※実際の来院数や売上は地域・施術単価・運用状況により異なります。</p>
+              </div>
+              <div class="biz-math-card">
+                <h4>動画が来院前に補う「患者の5大不安」</h4>
+                <ul class="biz-anxiety-list">
+                  <li><strong>1. 先生の人柄・声のトーンがわからない</strong><span>実写と自然なナレーションで安心感</span></li>
+                  <li><strong>2. 院内が本当に清潔かわからない</strong><span>自然光を活かした空間カットで払拭</span></li>
+                  <li><strong>3. 何をされるか怖くて緊張する</strong><span>初回の流れを見せることで心理的ハードルを解消</span></li>
+                  <li><strong>4. 安い他院との違いが伝わらない</strong><span>手仕事の丁寧さと専門性（3D説明）で差別化</span></li>
+                  <li><strong>5. 押し売りされそうで踏み出せない</strong><span>静かで誠実な映像品格が信頼を先につくる</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </details>
       </div>
     </section>
 
