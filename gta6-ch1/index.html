@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>GTA6 第1章 全24ステップ完全攻略マップ（取りこぼし・隠し要素網羅）</title>
+  <title>GTA6 第1章 全23ステップ完全攻略マップ（取りこぼし・隠し要素網羅）</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" />
   <style>
     :root {
@@ -569,11 +569,11 @@
   <div class="app">
     <header class="topbar">
       <div class="topbar-left">
-        <div class="topbar-title">GTA6 第1章 完全攻略ナビ（全24手）</div>
+        <div class="topbar-title">GTA6 第1章 完全攻略ナビ（全23手）</div>
       </div>
       <div class="progress-wrap">
         <div class="progress-bar" aria-hidden="true"><div id="progressFill" class="progress-fill"></div></div>
-        <div id="progressPill" class="progress-pill">0 / 24 完了</div>
+        <div id="progressPill" class="progress-pill">0 / 23 完了</div>
       </div>
     </header>
 
@@ -581,7 +581,7 @@
       <aside id="sidebar" class="sidebar list-collapsed" aria-label="ステップナビ">
         <section class="active-card" aria-live="polite">
           <div class="step-meta">
-            <span id="stepCounter" class="step-counter">STEP 1 / 24</span>
+            <span id="stepCounter" class="step-counter">STEP 1 / 23</span>
             <span id="phaseBadge" class="phase-badge phase-prep">お迎え準備</span>
             <span id="stepDoneChip" class="step-done-chip" hidden>✓ 完了済</span>
           </div>
@@ -596,7 +596,7 @@
         </section>
 
         <div class="drawer-bar">
-          <button id="drawerToggle" class="drawer-toggle" type="button">📋 全24ステップ一覧を開く ▾</button>
+          <button id="drawerToggle" class="drawer-toggle" type="button">📋 全23ステップ一覧を開く ▾</button>
           <button id="btnResetProgress" class="btn-mini" type="button">リセット</button>
         </div>
 
@@ -623,7 +623,7 @@
   <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
     (function () {
-      const STORAGE_KEY = "gta6_ch1_step_v2";
+      const STORAGE_KEY = "gta6_ch1_step_v3";
       const PHASE_LABEL = {
         prep: "お迎え準備",
         weapon: "隠し武器",
@@ -631,7 +631,7 @@
         money: "金策・引継"
       };
 
-      // Complete 24-step ordered GTA 6 Chapter 1 route (starting from rings/flowers/groceries before Coming Home pickup)
+      // Complete 23-step natural GTA 6 Chapter 1 route (shopping & Lucia pickup FIRST, then weapons/missables)
       const STEPS = [
         {
           n: 1,
@@ -653,63 +653,19 @@
         },
         {
           n: 3,
-          cat: "weapon",
-          title: "W1 サプレッサー拳銃『アサシン・ニッパー.38』＋船スキャン",
-          lat: 0.37982,
-          lng: -0.77818,
-          short: "南端からボートで西へ！座礁木造船の床ハッチ",
-          desc: "今いる南端からボートで西のパーミット・キーズへ直行！座礁木造船を<strong>WAiNKスキャン（Derelict Spy Vessel）</strong>し、船上で<strong>L3+R3フォーカス→床ハッチ</strong>から回収（2章へ永久持ち越し）。"
+          cat: "prep",
+          title: "③ グロサリー（ミニマート食料品3点）＋すぐ隣W3無料SG＆クリスマスハウス",
+          lat: 0.39880,
+          lng: -0.66032,
+          short: "マーク品3点をトランクへ＋ついでに無料SG＆スキャン",
+          desc: "ミニマートでマーク品3点を取るだけで<strong>会計不要</strong>、車のトランクへ積みます。ついでに北西の民家2階浴室ドア裏の無料ショットガン（<strong>W3</strong>）と北東の<strong>クリスマスハウス</strong>もWAiNKスキャン！",
+          subs: [
+            { label: "W3 無料ショットガン(2階浴室)", lat: 0.40106, lng: -0.66228 },
+            { label: "クリスマスハウス", lat: 0.40508, lng: -0.65927 }
+          ]
         },
         {
           n: 4,
-          cat: "secret",
-          title: "S1 限定タトゥー＆海上バー限定サングラス（通り道！）",
-          lat: 0.40485,
-          lng: -0.79445,
-          short: "中央島北ビーチ雑誌＋東沖海上バーのサングラス",
-          desc: "W1→W2の途中！中央島北ビーチの木製台で雑誌スキャン（タトゥー<strong>『Freedom Raft』</strong>）＋東沖の海上バーのテーブルで<strong>『星条旗アビエーター』</strong>回収。",
-          subs: [{ label: "海上バー(星条旗サングラス)", lat: 0.41204, lng: -0.77704 }]
-        },
-        {
-          n: 5,
-          cat: "weapon",
-          title: "W2 ショットガン『スマグラー・ゴース425』＋謎の死骸スキャン",
-          lat: 0.41665,
-          lng: -0.80253,
-          short: "最北端小島の砂浜（無戦闘）＋西のグースキー北岸",
-          desc: "パーミット・キーズ最北端の小島・傾いた小舟横の砂浜で回収（無戦闘）。すぐ西のグースキー北岸にイースターエッグ<strong>『謎の死骸』</strong>があります。",
-          subs: [{ label: "謎の死骸(スキャン)", lat: 0.41984, lng: -0.82398 }]
-        },
-        {
-          n: 6,
-          cat: "weapon",
-          title: "W4 アサルトライフル『ドラッグミュール KZ-59』",
-          lat: 0.44204,
-          lng: -0.85770,
-          short: "リケザス・キーズ北端の海底（怪しい荷物の真下）",
-          desc: "リケザス・キーズ北端の海底。海面に浮く怪しい荷物の真下へ潜って回収（※急ぐならスキップして後回しOK）。"
-        },
-        {
-          n: 7,
-          cat: "prep",
-          title: "③ キーレント・ミニマート（グロサリー／食料品3点）",
-          lat: 0.39880,
-          lng: -0.66032,
-          short: "マーク品3点を取るだけ（会計不要）→トランクへ",
-          desc: "島へ戻ってミニマートへ。マーク品3点を取るだけで<strong>会計不要</strong>、そのまま車のトランクへ積みます。"
-        },
-        {
-          n: 8,
-          cat: "weapon",
-          title: "W3 無料コンバットSG『アンパックド・コムショット12』＋クリスマスハウス",
-          lat: 0.40106,
-          lng: -0.66228,
-          short: "ミニマートすぐ北西の民家2階浴室ドア裏",
-          desc: "ミニマートすぐ北西の民家！外階段から2階へ上がり<strong>浴室ドアの裏</strong>から無料回収（超穴場）。北東すぐの<strong>クリスマスハウス</strong>もWAiNKスキャン！",
-          subs: [{ label: "クリスマスハウス", lat: 0.40508, lng: -0.65927 }]
-        },
-        {
-          n: 9,
           cat: "prep",
           title: "① 自宅へ食料品搬入＋修理5箇所＋【時限】家の本全5冊！",
           lat: 0.43205,
@@ -718,7 +674,7 @@
           desc: "トランクの食料品を家の中へ＋修理5箇所（寝室壁→塗装→階段→屋根→裏手すり）。1章末で家が消えるため<strong>全5冊必読</strong>：①家下物置の作業台 ②裏2階パティオ ③リビング窓下 ④リビングガラス卓 ⑤寝室ドレッサー！"
         },
         {
-          n: 10,
+          n: 5,
           cat: "prep",
           title: "② ルシアの服（出ていれば）＋すぐ北の限定髪型スキャン",
           lat: 0.43274,
@@ -728,16 +684,16 @@
           subs: [{ label: "限定髪型(屋上)", lat: 0.43634, lng: -0.62037 }]
         },
         {
-          n: 11,
+          n: 6,
           cat: "prep",
-          title: "★ ハムレット矯正施設（ルシアお迎え・『帰宅』クリア）",
+          title: "★ ハムレット矯正施設（ルシアお迎え・『帰宅』クリア！）",
           lat: 0.54620,
           lng: -0.66450,
           short: "買い物が全部終わったら北上して刑務所へ",
           desc: "買い物が全部終わったらRoute 1Aを北上して刑務所へ！ルシアを迎えて<strong>『帰宅』</strong>をクリアしましょう。"
         },
         {
-          n: 12,
+          n: 7,
           cat: "secret",
           title: "【トロフィー必須】① 『現実の重み』直後にルシアと瞑想",
           lat: 0.43205,
@@ -746,9 +702,9 @@
           desc: "出所後ミッション<strong>『現実の重み』</strong>の直後、①自宅でルシアに話しかけて一緒に瞑想します（トロフィー18箇所の1つ）。"
         },
         {
-          n: 13,
+          n: 8,
           cat: "secret",
-          title: "【時限・泥沼前】E1 カルと飲む（限定シャツ＆帽）＋限定ヒゲ",
+          title: "【時限・泥沼前】E1 カルと飲む（限定シャツ＆帽）＋すぐ東の限定ヒゲ",
           lat: 0.44263,
           lng: -0.63695,
           short: "ラスティーアンカーで飲み→すぐ東でヒゲ雑誌",
@@ -756,7 +712,7 @@
           subs: [{ label: "限定ヒゲ(寝室)", lat: 0.44214, lng: -0.63344 }]
         },
         {
-          n: 14,
+          n: 9,
           cat: "money",
           title: "【時限・泥沼前】E2 ドニーの紛失ドラッグ全回収＆高値売却",
           lat: 0.40915,
@@ -765,7 +721,45 @@
           desc: "4エリア＋北の沈没船の紛失ドラッグを回収し、ブライアンではなく<strong>必ずここ（ドニーのトレーラー）</strong>へ高値売却（『泥沼』後に消滅）。"
         },
         {
-          n: 15,
+          n: 10,
+          cat: "weapon",
+          title: "W1 サプレッサー拳銃『アサシン・ニッパー.38』＋船スキャン",
+          lat: 0.37982,
+          lng: -0.77818,
+          short: "ボートで西のパーミット・キーズへ！座礁船の床ハッチ",
+          desc: "ボートで西のパーミット・キーズへ！南東の長い小島・南端の座礁木造船を<strong>WAiNKスキャン（Derelict Spy Vessel）</strong>し、船上で<strong>L3+R3フォーカス→床ハッチ</strong>から回収（2章へ永久持ち越し）。"
+        },
+        {
+          n: 11,
+          cat: "secret",
+          title: "S1 限定タトゥー＆海上バー限定サングラス（通り道！）",
+          lat: 0.40485,
+          lng: -0.79445,
+          short: "中央島北ビーチ雑誌＋東沖海上バーのサングラス",
+          desc: "W1→W2の途中！中央島北ビーチの木製台で雑誌スキャン（タトゥー<strong>『Freedom Raft』</strong>）＋東沖の海上バーのテーブルで<strong>『星条旗アビエーター』</strong>回収。",
+          subs: [{ label: "海上バー(星条旗サングラス)", lat: 0.41204, lng: -0.77704 }]
+        },
+        {
+          n: 12,
+          cat: "weapon",
+          title: "W2 ショットガン『スマグラー・ゴース425』＋謎の死骸スキャン",
+          lat: 0.41665,
+          lng: -0.80253,
+          short: "最北端小島の砂浜（無戦闘）＋西のグースキー北岸",
+          desc: "パーミット・キーズ最北端の小島・傾いた小舟横の砂浜で回収（無戦闘）。すぐ西のグースキー北岸にイースターエッグ<strong>『謎の死骸』</strong>があります。",
+          subs: [{ label: "謎の死骸(スキャン)", lat: 0.41984, lng: -0.82398 }]
+        },
+        {
+          n: 13,
+          cat: "weapon",
+          title: "W4 アサルトライフル『ドラッグミュール KZ-59』",
+          lat: 0.44204,
+          lng: -0.85770,
+          short: "リケザス・キーズ北端の海底（怪しい荷物の真下）",
+          desc: "リケザス・キーズ北端の海底。海面に浮く怪しい荷物の真下へ潜って回収（※急ぐならスキップして後回しOK）。"
+        },
+        {
+          n: 14,
           cat: "secret",
           title: "【泥沼クリア後出現】S2 ドニーのナイフ＆ドニーのキャップ",
           lat: 0.59123,
@@ -775,7 +769,7 @@
           subs: [{ label: "ドニーのキャップ", lat: 0.59221, lng: -0.76086 }]
         },
         {
-          n: 16,
+          n: 15,
           cat: "weapon",
           title: "W5 サプレッサー付きライフル『キングフィッシャーズ W-22』",
           lat: 0.47856,
@@ -784,7 +778,7 @@
           desc: "ウェットマンベイ中央島の釣り小屋（敵拠点）。最大建物の武器ケースから<strong>消音＆スコープ付きライフル</strong>を回収。"
         },
         {
-          n: 17,
+          n: 16,
           cat: "weapon",
           title: "W6 SMG『クラブシャック VF5』（暗証番号0212）",
           lat: 0.49157,
@@ -793,7 +787,7 @@
           desc: "ペリカンバレー廃研究拠点。外の発電機ON → PC（<strong>CLEAVES</strong>）→ 金庫（<strong>0072</strong>）→ ボートハウス暗証番号<strong>『0212』</strong>。"
         },
         {
-          n: 18,
+          n: 17,
           cat: "weapon",
           title: "W7 スナイパー『SM-69』＆ 重リボルバー（2丁同時！）",
           lat: 0.49359,
@@ -802,7 +796,7 @@
           desc: "ペリカンバレー湿地の廃狩猟小屋。木の通路で<strong>スナイパーSM-69</strong>、すぐ隣建物内で<strong>スワンプベイト重リボルバー</strong>の2丁を同時回収。"
         },
         {
-          n: 19,
+          n: 18,
           cat: "weapon",
           title: "W8 重リボルバー（RVパーク）＆ W9 スナイパー（モーテル）",
           lat: 0.47508,
@@ -812,7 +806,7 @@
           subs: [{ label: "W9 モーテル(SR)", lat: 0.49249, lng: -0.66986 }]
         },
         {
-          n: 20,
+          n: 19,
           cat: "weapon",
           title: "W10 バルセロ地下バンカー（ロケラン＋陰謀論者タイプ9 SMG）",
           lat: 0.71901,
@@ -821,7 +815,7 @@
           desc: "グリフィン射撃場の道路向かい南西。屋根がアンテナだらけの青白トレーラー床ハッチ（無戦闘・<strong>通常16,000ドル相当</strong>）。弾は1章補充不可なので温存推奨。"
         },
         {
-          n: 21,
+          n: 20,
           cat: "money",
           title: "E3 アポロ採石場で金策 → 家族貯蓄5,000ドル満額＆限定銃で全消費！",
           lat: 0.54521,
@@ -831,7 +825,7 @@
           subs: [{ label: "限定銃ショップ(Mahi Nipper)", lat: 0.43198, lng: -0.63246 }]
         },
         {
-          n: 22,
+          n: 21,
           cat: "weapon",
           title: "【永久時限・2点セット！】W11 ドニーのH&L .38＆サングラス",
           lat: 0.40869,
@@ -840,7 +834,7 @@
           desc: "『さらばドニー』中に<strong>①トレーラー内（浴室入口棚）で『ドニーのアビエーター』回収（殴り合いで落ちたら地面から拾う！）</strong>＋<strong>②赤い車を処分する前に必ずトランクから『ドニーのH&L .38』回収！</strong>（やり直し不可）"
         },
         {
-          n: 23,
+          n: 22,
           cat: "secret",
           title: "【引き返し不能前】シャーリー2種＆ヤードセール衣装＆手動セーブ！",
           lat: 0.43205,
@@ -849,7 +843,7 @@
           desc: "隣人<strong>シャーリーのお使い2種</strong>（ラム酒＝フォーカス強化／スクーター）＋キーレントのヤードセール限定服＋家族貯蓄5,000ドル＆現金使い切り確認 → <strong>必ず別スロットに手動セーブ</strong>してから『気をつけて観光を』へ！"
         },
         {
-          n: 24,
+          n: 23,
           cat: "secret",
           title: "【最終ミッション超時限！】『愛しの我が家』でアンディに電話！",
           lat: 0.43205,
@@ -1186,7 +1180,7 @@
 
       document.getElementById("btnOverview").addEventListener("click", () => {
         map.closePopup();
-        const bounds = currentStep === 20 ? ALL_BOUNDS : CH1_CORE_BOUNDS;
+        const bounds = currentStep === 19 ? ALL_BOUNDS : CH1_CORE_BOUNDS;
         map.flyToBounds(bounds, { padding: [26, 26], duration: 0.6 });
       });
 
@@ -1219,11 +1213,11 @@
         if (open) {
           sidebar.classList.remove("list-collapsed");
           sidebar.classList.add("list-open");
-          drawerToggle.textContent = "📋 全24ステップ一覧を閉じる ▴";
+          drawerToggle.textContent = "📋 全23ステップ一覧を閉じる ▴";
         } else {
           sidebar.classList.add("list-collapsed");
           sidebar.classList.remove("list-open");
-          drawerToggle.textContent = "📋 全24ステップ一覧を開く ▾";
+          drawerToggle.textContent = "📋 全23ステップ一覧を開く ▾";
         }
         setTimeout(() => map.invalidateSize(), 180);
       }
@@ -1237,14 +1231,14 @@
       if (window.innerWidth > 820) {
         sidebar.classList.remove("list-collapsed");
         sidebar.classList.add("list-open");
-        drawerToggle.textContent = "📋 全24ステップ一覧";
+        drawerToggle.textContent = "📋 全23ステップ一覧";
       }
 
       // Initialize without animation
       goToStep(currentStep, false);
 
       window.__gta6State = {
-        version: "gta6_ch1_step_v2",
+        version: "gta6_ch1_step_v3",
         getStep: () => currentStep,
         goToStep
       };
