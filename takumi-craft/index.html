@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
   <title>匠の流儀｜TAKUMI CRAFT — 治療院の紹介動画3本 制作サービス</title>
-  <meta name="description" content="ドアを開ける前から、もう選ばれている。院内の写真だけで、ホームページとInstagram用の紹介動画を3本制作します。" />
+  <meta name="description" content="ドアを開ける前から、もう選ばれている。スマホで撮った院内写真と先生の全身4方向・プロフィール写真から、ホームページとInstagram用の紹介動画を3本制作します。" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Shippori+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -134,13 +134,13 @@
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
     }
     .brand-ja { font-size: 15px; font-weight: 700; letter-spacing: -0.02em; color: #FFFFFF; }
-    .header-nav { display: none; align-items: center; gap: 4px; }
+    .header-nav { display: none; align-items: center; gap: 22px; }
     .header-nav a {
       text-decoration: none;
       font-size: 12px;
       font-weight: 500;
       color: var(--dark-muted);
-      padding: 0 12px;
+      padding: 0 2px;
       min-height: 44px;
       display: inline-flex;
       align-items: center;
@@ -262,7 +262,7 @@
       background-clip: text;
       color: transparent;
     }
-    .hero-lead { margin: 0 auto 14px; max-width: 560px; font-size: 15px; line-height: 1.8; color: var(--dark-muted); }
+    .hero-lead { margin: 0 auto 14px; max-width: 720px; font-size: 15px; line-height: 1.8; color: var(--dark-muted); }
     @media (min-width: 780px) { .hero-lead { font-size: 17px; } }
     .hero-price-pill {
       display: inline-flex;
@@ -789,8 +789,213 @@
     .promise-bar { margin-top: 16px; display: grid; grid-template-columns: 1fr; gap: 8px; padding: 16px 20px; border-radius: 16px; border: 1px solid var(--lit-line); background: var(--lit-1); font-size: 13px; font-weight: 600; }
     @media (min-width: 780px) { .promise-bar { grid-template-columns: repeat(3, 1fr); text-align: center; } }
 
+    /* Progressive Disclosure Drawers (Pricing / Prep / Inline Form Tip) */
+    @keyframes drawerReveal {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .drawer-stack { margin-top: 24px; display: grid; gap: 10px; }
+    .info-drawer,
+    .prep-drawer {
+      border: 1px solid var(--lit-line-strong);
+      border-radius: 18px;
+      background: var(--lit-0);
+      overflow: hidden;
+      transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    }
+    .info-drawer:hover,
+    .prep-drawer:hover { border-color: rgba(0, 0, 0, 0.26); }
+    .info-drawer[open],
+    .prep-drawer[open] { border-color: rgba(0, 113, 227, 0.35); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.04); }
+    .info-drawer summary,
+    .prep-drawer summary {
+      list-style: none;
+      min-height: 54px;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--lit-text);
+      cursor: pointer;
+    }
+    .info-drawer summary::-webkit-details-marker,
+    .prep-drawer summary::-webkit-details-marker { display: none; }
+    .drawer-chev {
+      flex-shrink: 0;
+      color: var(--lit-muted);
+      transition: transform 0.24s var(--ease), color 0.2s ease;
+    }
+    .info-drawer[open] .drawer-chev,
+    .prep-drawer[open] .drawer-chev { transform: rotate(180deg); color: var(--blue); }
+    .drawer-body {
+      padding: 0 20px 20px;
+      border-top: 1px solid var(--lit-line);
+      overflow-x: auto;
+      animation: drawerReveal 0.22s var(--ease);
+    }
+    .drawer-body .spec-table-wrap { margin-top: 16px; border-radius: 14px; overflow-x: auto; }
+    .drawer-body .sub-strip { margin-top: 16px; border-radius: 14px; }
+
+    /* Section 5.5: Prep & Photo Shooting Guide */
+    .prep-summary-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 780px) { .prep-summary-grid { grid-template-columns: 1.15fr 0.85fr; gap: 18px; } }
+    .prep-card {
+      background: var(--lit-0);
+      border: 1px solid var(--lit-line);
+      border-radius: 24px;
+      padding: 26px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    @media (min-width: 780px) { .prep-card { padding: 30px 28px; } }
+    .prep-card-head .prep-num {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--blue);
+      margin-bottom: 6px;
+    }
+    .prep-card h3 { margin: 0 0 10px; font-size: 20px; line-height: 1.35; letter-spacing: -0.025em; }
+    .prep-points { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 14px; line-height: 1.65; color: var(--lit-text); }
+    .prep-points li { display: flex; align-items: flex-start; gap: 8px; }
+    .prep-points .ico { color: var(--blue); margin-top: 4px; flex-shrink: 0; }
+    .prep-points strong { font-weight: 700; }
+
+    .dir-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      padding: 12px;
+      border-radius: 16px;
+      background: var(--lit-1);
+      border: 1px solid var(--lit-line);
+    }
+    .dir-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 4px;
+      border-radius: 12px;
+      background: #FFFFFF;
+      border: 1px solid var(--lit-line);
+    }
+    .dir-item svg { width: 32px; height: 42px; stroke: #1D1D1F; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .dir-item span { font-size: 11px; font-weight: 700; color: var(--lit-text); }
+
+    .bg-swatches { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    @media (min-width: 560px) { .bg-swatches { grid-template-columns: 1fr 1fr; } }
+    .bg-swatch-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: var(--lit-1);
+      border: 1px solid var(--lit-line);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--lit-text);
+    }
+    .swatch-pair { display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    .swatch-dot { width: 15px; height: 15px; border-radius: 999px; border: 1px solid rgba(0, 0, 0, 0.2); display: inline-block; }
+    .swatch-dot.dark { background: #141416; }
+    .swatch-dot.light { background: #FFFFFF; }
+    .swatch-arrow { width: 11px; height: 11px; stroke: var(--lit-muted); }
+
+    .clinic-shot-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .shot-tile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 12px;
+      border-radius: 14px;
+      background: var(--lit-1);
+      border: 1px solid var(--lit-line);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--lit-text);
+    }
+    .shot-tile .ico { color: var(--blue); flex-shrink: 0; }
+    .prep-foot-note {
+      margin: 0;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #F5F9FF;
+      border: 1px solid rgba(0, 113, 227, 0.18);
+      font-size: 12px;
+      line-height: 1.65;
+      color: var(--lit-text);
+    }
+
+    .prep-drawers { margin-top: 18px; display: grid; gap: 10px; }
+    .prep-detail-list { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; font-size: 14px; line-height: 1.75; color: var(--lit-text); }
+    .prep-detail-list li { display: flex; align-items: flex-start; gap: 9px; }
+    .prep-detail-list .ico { color: var(--blue); margin-top: 5px; flex-shrink: 0; }
+    .prep-detail-list strong { color: var(--lit-text); }
+    .ok-ng-grid { margin-top: 16px; display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 720px) {
+      .ok-ng-grid { grid-template-columns: repeat(2, 1fr); }
+      .ok-ng-card:last-child:nth-child(odd) { grid-column: span 2; }
+    }
+    .ok-ng-card {
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--lit-1);
+      border: 1px solid var(--lit-line);
+      display: grid;
+      gap: 6px;
+    }
+    .ok-ng-title { font-size: 13px; font-weight: 700; color: var(--lit-text); }
+    .ok-line, .ng-line { display: flex; align-items: flex-start; gap: 7px; font-size: 13px; line-height: 1.55; }
+    .ok-line { color: var(--lit-text); }
+    .ok-line .ico { color: var(--blue); margin-top: 3px; flex-shrink: 0; }
+    .ng-line { color: var(--lit-muted); }
+    .ng-line .ico { color: #991B1B; margin-top: 3px; flex-shrink: 0; }
+
+    /* Inline Form Photo Tip Drawer */
+    .inline-tip-drawer {
+      margin-bottom: 14px;
+      border: 1px solid rgba(0, 113, 227, 0.24);
+      border-radius: 14px;
+      background: #F5F9FF;
+      overflow: hidden;
+    }
+    .inline-tip-drawer summary {
+      list-style: none;
+      min-height: 48px;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--blue);
+      cursor: pointer;
+    }
+    .inline-tip-drawer summary::-webkit-details-marker { display: none; }
+    .inline-tip-drawer[open] .drawer-chev { transform: rotate(180deg); color: var(--blue); }
+    .inline-tip-body {
+      padding: 0 16px 14px;
+      border-top: 1px solid rgba(0, 113, 227, 0.14);
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--lit-text);
+      animation: drawerReveal 0.2s var(--ease);
+    }
+    .inline-tip-body ul { margin: 10px 0 8px; padding-left: 18px; display: grid; gap: 4px; }
+    .inline-tip-link { color: var(--blue); font-weight: 600; text-decoration: none; border-bottom: 1px solid rgba(0, 113, 227, 0.35); }
+
     /* Section 6: 5-Step Configurator Form + Live Checkout Strip */
-    .config-wrap { max-width: 860px; margin: 0 auto; background: var(--lit-0); border: 1px solid var(--lit-line); border-radius: 28px; padding: 26px 20px; }
+    .config-wrap { max-width: 860px; margin: 0 auto; background: var(--lit-0); border: 1px solid var(--lit-line-strong); border-radius: 28px; padding: 26px 20px; box-shadow: 0 18px 48px rgba(0, 0, 0, 0.05); }
     @media (min-width: 780px) { .config-wrap { padding: 38px 40px; } }
     .cfg-block { padding: 22px 0; border-bottom: 1px solid var(--lit-line); }
     .cfg-block:first-of-type { padding-top: 0; }
@@ -908,6 +1113,7 @@
         <a href="#preview">実機デモ</a>
         <a href="#architecture">選ばれる理由</a>
         <a href="#pricing">料金</a>
+        <a href="#prep">撮影ガイド</a>
         <a href="#faq">質問</a>
       </nav>
       <a href="#apply" class="nav-action">申し込む</a>
@@ -926,7 +1132,7 @@
           <span class="metal">もう選ばれている。</span>
         </h1>
         <p class="hero-lead" data-hero>
-          院内の写真だけで、ホームページとInstagram用の紹介動画を3本制作。<br />
+          院内と先生のスマホ写真から、ホームページとInstagram用の紹介動画を3本制作。<br />
           来院前の不安を「ここに行きたい」に変えます。
         </p>
         <div class="hero-price-pill" data-hero>
@@ -1308,7 +1514,7 @@
         <div class="trio-panel" id="trio-panel" role="tabpanel" data-anim>
           <div>
             <h3 id="trio-heading">初回ベース版｜選択内容と写真から自動最適化</h3>
-            <p id="trio-desc">院内写真と選択内容をもとに、落ち着いた音楽と整った文字組みで最初に仕上げる基準の一本です。</p>
+            <p id="trio-desc">院内・先生の写真と選択内容をもとに、落ち着いた音楽と整った文字組みで最初に仕上げる基準の一本です。</p>
           </div>
           <ul id="trio-points" class="trio-list">
             <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>写真そのままの自然光と静かなカメラ演出</span></li>
@@ -1386,57 +1592,75 @@
           </article>
         </div>
 
-        <div class="sub-strip" data-anim>
-          <div>
-            <h4>継続メンバーシップ｜匠の初期装備パック</h4>
-            <p>毎月新作ショート2本 ＋ 季節差替 ＋ 修正優遇 ＋ 筋膜3D説明＆姿勢チェック同梱</p>
-          </div>
-          <div class="sub-price">月額 29,800円<span>（税込）</span></div>
-        </div>
+        <div class="drawer-stack" data-anim>
+          <details class="info-drawer">
+            <summary>
+              <span>制作会社・格安テンプレとの違いを詳しく比較する</span>
+              <svg class="ico ico-lg drawer-chev" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="drawer-body">
+              <div class="spec-table-wrap">
+                <table class="spec-table">
+                  <thead>
+                    <tr>
+                      <th>比較項目</th>
+                      <th>一般の制作会社</th>
+                      <th>格安テンプレ</th>
+                      <th class="ours-col">匠の流儀</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th>費用</th>
+                      <td>30〜100万円</td>
+                      <td>1〜3万円</td>
+                      <td class="ours-col">モニター 29,800円<br /><span style="font-weight:400;font-size:11px;">正規 98,000円（税込）</span></td>
+                    </tr>
+                    <tr>
+                      <th>撮影の手間</th>
+                      <td>出張・立会い必須</td>
+                      <td>素材作成が必要</td>
+                      <td class="ours-col">スマホ写真（院内＋全身4方向）</td>
+                    </tr>
+                    <tr>
+                      <th>納品本数</th>
+                      <td>原則1パターン</td>
+                      <td>1本のみ</td>
+                      <td class="ours-col">3バージョン同時納品</td>
+                    </tr>
+                    <tr>
+                      <th>広告ルール確認</th>
+                      <td>原則対象外</td>
+                      <td>なし</td>
+                      <td class="ours-col">公開前に確認済</td>
+                    </tr>
+                    <tr>
+                      <th>Instagram固定活用</th>
+                      <td>別見積</td>
+                      <td>対象外</td>
+                      <td class="ours-col">縦9:16固定3本対応</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
 
-        <div class="spec-table-wrap" data-anim>
-          <table class="spec-table">
-            <thead>
-              <tr>
-                <th>比較項目</th>
-                <th>一般の制作会社</th>
-                <th>格安テンプレ</th>
-                <th class="ours-col">匠の流儀</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th>費用</th>
-                <td>30〜100万円</td>
-                <td>1〜3万円</td>
-                <td class="ours-col">モニター 29,800円<br /><span style="font-weight:400;font-size:11px;">正規 98,000円（税込）</span></td>
-              </tr>
-              <tr>
-                <th>撮影の手間</th>
-                <td>出張・立会い必須</td>
-                <td>素材作成が必要</td>
-                <td class="ours-col">スマホ写真10〜20枚</td>
-              </tr>
-              <tr>
-                <th>納品本数</th>
-                <td>原則1パターン</td>
-                <td>1本のみ</td>
-                <td class="ours-col">3バージョン同時納品</td>
-              </tr>
-              <tr>
-                <th>広告ルール確認</th>
-                <td>原則対象外</td>
-                <td>なし</td>
-                <td class="ours-col">公開前に確認済</td>
-              </tr>
-              <tr>
-                <th>Instagram固定活用</th>
-                <td>別見積</td>
-                <td>対象外</td>
-                <td class="ours-col">縦9:16固定3本対応</td>
-              </tr>
-            </tbody>
-          </table>
+          <details class="info-drawer">
+            <summary>
+              <span>毎月の動画更新・初期装備パック（月額29,800円・税込）の詳細</span>
+              <svg class="ico ico-lg drawer-chev" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="drawer-body">
+              <div class="sub-strip">
+                <div>
+                  <h4>継続メンバーシップ｜匠の初期装備パック</h4>
+                  <p>毎月新作ショート2本 ＋ 季節差替 ＋ 修正優遇 ＋ 筋膜3D説明＆姿勢チェック同梱</p>
+                </div>
+                <div class="sub-price">月額 29,800円<span>（税込）</span></div>
+              </div>
+            </div>
+          </details>
         </div>
 
         <div class="promise-bar" data-anim>
@@ -1447,8 +1671,174 @@
       </div>
     </section>
 
+    <!-- Section 5.5: Prep & Photo Shooting Guide (Skimmer + Deep-Reader Drawers) -->
+    <section id="prep" class="sec-lit-1">
+      <div class="container">
+        <div class="sec-head" data-anim>
+          <div class="eyebrow light">準備と撮影ガイド</div>
+          <h2>スマホ1台、5分で撮れる。<br /><span class="muted">必要な写真は、この2種類だけ。</span></h2>
+          <p>パッと要点だけ見たい方は下の2枠だけで十分です。詳しい撮り方や背景のコツはプルダウンから確認できます。</p>
+        </div>
+
+        <div class="prep-summary-grid" data-anim>
+          <article class="prep-card">
+            <div class="prep-card-head">
+              <span class="prep-num">01｜先生の写真</span>
+              <h3>プロフィール ＋ 全身4方向</h3>
+              <ul class="prep-points">
+                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>プロフィール写真（顔・上半身 2〜3枚）</span></li>
+                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span><strong>全身写真を4方向</strong>から（正面・右向き・左向き・後ろ姿）</span></li>
+                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span><strong>白や黒など服と色が被らない無地の背景</strong>を推奨（切り抜きがキレイになります）</span></li>
+              </ul>
+            </div>
+
+            <div class="dir-grid" aria-label="全身4方向の撮影イメージ">
+              <div class="dir-item">
+                <svg viewBox="0 0 32 42" aria-hidden="true">
+                  <circle cx="16" cy="7.5" r="4"/>
+                  <path d="M10.5 16.5c0-2.2 2.2-3.5 5.5-3.5s5.5 1.3 5.5 3.5v9.5h-2.5v12h-2.2v-10h-1.6v10h-2.2v-12h-2.5z"/>
+                  <line x1="14.5" y1="6.8" x2="14.5" y2="7.2"/>
+                  <line x1="17.5" y1="6.8" x2="17.5" y2="7.2"/>
+                </svg>
+                <span>正面</span>
+              </div>
+              <div class="dir-item">
+                <svg viewBox="0 0 32 42" aria-hidden="true">
+                  <circle cx="16" cy="7.5" r="4"/>
+                  <path d="M13 16c0-2 1.2-3 3-3s3 1 3 3v10h-1.4v12h-2.2v-12h-2.4z"/>
+                  <polyline points="22 7 25 7 23.5 5.5"/>
+                  <line x1="25" y1="7" x2="23.5" y2="8.5"/>
+                </svg>
+                <span>右向き</span>
+              </div>
+              <div class="dir-item">
+                <svg viewBox="0 0 32 42" aria-hidden="true">
+                  <circle cx="16" cy="7.5" r="4"/>
+                  <path d="M13 16c0-2 1.2-3 3-3s3 1 3 3v10h-2.4v12h-2.2v-12h-1.4z"/>
+                  <polyline points="10 7 7 7 8.5 5.5"/>
+                  <line x1="7" y1="7" x2="8.5" y2="8.5"/>
+                </svg>
+                <span>左向き</span>
+              </div>
+              <div class="dir-item">
+                <svg viewBox="0 0 32 42" aria-hidden="true">
+                  <circle cx="16" cy="7.5" r="4"/>
+                  <path d="M10.5 16.5c0-2.2 2.2-3.5 5.5-3.5s5.5 1.3 5.5 3.5v9.5h-2.5v12h-2.2v-10h-1.6v10h-2.2v-12h-2.5z"/>
+                  <line x1="16" y1="13" x2="16" y2="26" stroke-dasharray="2 2"/>
+                </svg>
+                <span>後ろ姿</span>
+              </div>
+            </div>
+
+            <div class="bg-swatches">
+              <div class="bg-swatch-pill">
+                <span class="swatch-pair" aria-hidden="true">
+                  <span class="swatch-dot dark"></span>
+                  <svg class="swatch-arrow" viewBox="0 0 12 12"><line x1="1" y1="6" x2="10" y2="6" stroke-width="1.4"/><polyline points="7 3 10 6 7 9" fill="none" stroke-width="1.4"/></svg>
+                  <span class="swatch-dot light"></span>
+                </span>
+                <span>黒・紺 → 白い壁が推奨</span>
+              </div>
+              <div class="bg-swatch-pill">
+                <span class="swatch-pair" aria-hidden="true">
+                  <span class="swatch-dot light"></span>
+                  <svg class="swatch-arrow" viewBox="0 0 12 12"><line x1="1" y1="6" x2="10" y2="6" stroke-width="1.4"/><polyline points="7 3 10 6 7 9" fill="none" stroke-width="1.4"/></svg>
+                  <span class="swatch-dot dark"></span>
+                </span>
+                <span>白衣 → 黒・暗い壁が推奨</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="prep-card">
+            <div class="prep-card-head">
+              <span class="prep-num">02｜院内・空間の写真</span>
+              <h3>外観・室内・手元のカット</h3>
+              <ul class="prep-points" style="margin-bottom: 16px;">
+                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>明るい時間にスマホ標準カメラで撮影</span></li>
+                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>少し引きの構図で空間の清潔感が伝わるように</span></li>
+              </ul>
+              <div class="clinic-shot-grid">
+                <div class="shot-tile"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-7 9 7v11a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>外観・看板</span></div>
+                <div class="shot-tile"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span>受付・待合</span></div>
+                <div class="shot-tile"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="10" width="20" height="8" rx="2"/><line x1="4" y1="18" x2="4" y2="21"/><line x1="20" y1="18" x2="20" y2="21"/><line x1="6" y1="10" x2="10" y2="10"/></svg><span>ベッド・室内</span></div>
+                <div class="shot-tile"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg><span>手元・道具</span></div>
+              </div>
+            </div>
+            <p class="prep-foot-note">合計目安10〜20枚・スマホ標準カメラでOK（申込時は未準備でもあとから提出できます）</p>
+          </article>
+        </div>
+
+        <div class="prep-drawers" data-anim>
+          <details class="prep-drawer">
+            <summary>
+              <span>全身4方向・プロフィール写真の撮り方と背景の選び方</span>
+              <svg class="ico ico-lg drawer-chev" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="drawer-body">
+              <ul class="prep-detail-list">
+                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span><strong>4方向の立ち方：</strong>正面・右向き・左向き・後ろ姿の4カット。壁から少し離れ、カメラから2〜3m下がって頭の上から足先まで切れない縦向き構図で撮ります。腕は自然に下ろすか軽く組むと整って見えます。</span></li>
+                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span><strong>背景選びの原則：</strong>服と同系色を避けて切り抜きやすくするのがポイントです。黒・紺のスクラブなら白〜明るい無地の壁、白衣や明るい服なら黒・濃グレーなど暗い無地の壁を推奨します。棚・ポスター・鏡への映り込み・柄の壁紙・他人の映り込みは避けてください。</span></li>
+                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span><strong>表情と身だしなみ：</strong>本番の施術着でシワ・名札・髪型を整え、自然な笑顔と落ち着いた表情の2パターンがあると映像の雰囲気に合わせて選べます。</span></li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="prep-drawer">
+            <summary>
+              <span>撮影時に気を付ける5つのポイント（OK例・NG例）</span>
+              <svg class="ico ico-lg drawer-chev" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="drawer-body">
+              <div class="ok-ng-grid">
+                <div class="ok-ng-card">
+                  <div class="ok-ng-title">1. 明るさ</div>
+                  <div class="ok-line"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>自然光が入る明るい時間に、光を正面から受ける順光</span></div>
+                  <div class="ng-line"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg><span>窓を背にした逆光で顔が暗い・強い影が落ちる</span></div>
+                </div>
+                <div class="ok-ng-card">
+                  <div class="ok-ng-title">2. カメラ設定</div>
+                  <div class="ok-line"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>レンズを軽く拭いて、スマホ標準カメラの元データで保存</span></div>
+                  <div class="ng-line"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg><span>加工アプリ・美肌フィルター・画面スクショ画像</span></div>
+                </div>
+                <div class="ok-ng-card">
+                  <div class="ok-ng-title">3. 構図の余白</div>
+                  <div class="ok-line"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>頭上・足元・看板の周りに少し余白を残して撮影</span></div>
+                  <div class="ng-line"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg><span>頭や足先・肩の端が画面のふちで切れている</span></div>
+                </div>
+                <div class="ok-ng-card">
+                  <div class="ok-ng-title">4. 空間の整理</div>
+                  <div class="ok-line"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>ベッドのタオル・配線・私物を整えて清潔感を出す</span></div>
+                  <div class="ng-line"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg><span>荷物やコード・ゴミ箱・他人の顔が雑然と映る</span></div>
+                </div>
+                <div class="ok-ng-card">
+                  <div class="ok-ng-title">5. 縦横の向き</div>
+                  <div class="ok-line"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>全身・院内は縦向き中心、外観や室内全体は横向きも1〜2枚</span></div>
+                  <div class="ng-line"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg><span>すべて極端なアップ写真だけで全体の雰囲気がわからない</span></div>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="prep-drawer">
+            <summary>
+              <span>今すぐ全部揃っていなくても大丈夫？提出の流れ</span>
+              <svg class="ico ico-lg drawer-chev" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="drawer-body">
+              <ul class="prep-detail-list">
+                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>お申し込みの時点では写真がまだ揃っていない状態（あとで提出）でも受付できます。</span></li>
+                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>受付確定後に、スマホ1台・約5分で撮れるチェックリスト付きの撮影ガイドをお送りし、足りないカットだけピンポイントでご案内します。</span></li>
+                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>既存ホームページやInstagramに掲載中の写真も、ご自身に利用権がある元データであればそのまま活用できます。</span></li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
     <!-- Section 6: 5-Step Configurator Form + Live Selection Summary -->
-    <section id="apply" class="sec-lit-1">
+    <section id="apply" class="sec-lit-0">
       <div class="container">
         <div class="sec-head center" data-anim>
           <div class="eyebrow light">お申し込み</div>
@@ -1501,13 +1891,28 @@
 
           <div class="cfg-block" style="border-bottom: 0; padding-bottom: 0;">
             <div class="cfg-lbl"><span class="cfg-num">05</span>写真とご連絡先</div>
+            <details class="inline-tip-drawer">
+              <summary>
+                <span>必要な写真の目安をパッと確認する</span>
+                <svg class="ico drawer-chev" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </summary>
+              <div class="inline-tip-body">
+                <ul>
+                  <li>先生のプロフィール写真（顔・上半身 2〜3枚）</li>
+                  <li>全身写真を4方向から（正面・右向き・左向き・後ろ姿）</li>
+                  <li>背景は服と色が被らない白・黒など無地の壁を推奨</li>
+                  <li>外観・受付・ベッド・手元など院内写真（あとから提出もOK）</li>
+                </ul>
+                <a href="#prep" class="inline-tip-link">詳しい撮り方・OK/NG例を見る</a>
+              </div>
+            </details>
             <div class="upload-zone">
               <input id="photo-input" type="file" multiple accept="image/*" class="sr-only" />
               <label for="photo-input" class="upload-lbl">
                 <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-                スマホ・PCから写真を選ぶ（目安10〜20枚）
+                スマホ・PCから写真を選ぶ（あとで提出もOK）
               </label>
-              <div id="upload-status" class="upload-status">外観・院内・ベッド・手元・先生などの写真（確認用・外部へ自動送信されません）</div>
+              <div id="upload-status" class="upload-status">院内写真＋先生の全身4方向・プロフィール写真（確認用・あとから提出もOK）</div>
               <div id="thumb-grid" class="thumb-grid" aria-live="polite"></div>
             </div>
 
@@ -1548,7 +1953,7 @@
     </section>
 
     <!-- FAQ -->
-    <section id="faq" class="sec-lit-0">
+    <section id="faq" class="sec-lit-1">
       <div class="container">
         <div class="sec-head center" data-anim><h2>よくあるご質問</h2></div>
         <div class="faq-list" data-anim>
@@ -1558,7 +1963,7 @@
           </details>
           <details class="faq-item">
             <summary>スマホで撮った写真だけでも作れますか？<svg class="ico ico-lg faq-plus" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
-            <div class="faq-body">はい。明るい時間に撮った外観・受付・施術室・手元の写真が10〜20枚あれば、光の調子を整えて映像に仕上げます。</div>
+            <div class="faq-body">はい。特別な機材は不要で、スマホ標準カメラで撮った「先生の全身4方向・プロフィール写真」と「外観・受付・施術室・手元の院内写真」があれば制作できます。詳しくは上の「撮影ガイド」のプルダウンもご覧ください。</div>
           </details>
           <details class="faq-item">
             <summary>整骨院・鍼灸院の広告ルールは大丈夫ですか？<svg class="ico ico-lg faq-plus" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
@@ -1864,7 +2269,7 @@
 
       // 3-Version switcher
       const TRIO = [
-        { heading: '初回ベース版｜選択内容と写真から自動最適化', desc: '院内写真と選択内容をもとに、落ち着いた音楽と整った文字組みで最初に仕上げる基準の一本です。', points: ['写真そのままの自然光と静かなカメラ演出', '整骨院・鍼灸院・整体院の広告ルール事前確認', 'HP・Instagram固定枠へそのまま掲載できる形式'] },
+        { heading: '初回ベース版｜選択内容と写真から自動最適化', desc: '院内・先生の写真と選択内容をもとに、落ち着いた音楽と整った文字組みで最初に仕上げる基準の一本です。', points: ['写真そのままの自然光と静かなカメラ演出', '整骨院・鍼灸院・整体院の広告ルール事前確認', 'HP・Instagram固定枠へそのまま掲載できる形式'] },
         { heading: 'ご希望反映版｜1回無料修正・4択の調整ガイド付き', desc: '「もう少し間を取りたい」「強調語を変えたい」といったご要望を反映した2本目です。', points: ['テンポ・色味・強調語・話し方の4項目で指示可能', '先生ご自身の言葉や院のこだわりを丁寧に反映', '初回ベース版と見比べながら確認可能'] },
         { heading: 'プロ最善提案版｜予約につながる順番へ再構成', desc: '現役WHO基準カイロプラクターと映像監督の視点から、安心して予約を押す順番へ組み直した推奨版です。', points: ['冒頭3秒で院の清潔感と専門性を明確に伝達', '来院前の安心と予約案内を自然な順序で配置', 'PC・スマホ・Instagram固定枠すべてで自由活用'] }
       ];
@@ -1935,7 +2340,7 @@
         selectedFiles = Array.from(photoInput.files || []).filter((f) => f.type.startsWith('image/'));
         thumbGrid.innerHTML = '';
         if (!selectedFiles.length) {
-          uploadStatus.textContent = '外観・院内・ベッド・手元・先生などの写真（目安10〜20枚）';
+          uploadStatus.textContent = '院内写真＋先生の全身4方向・プロフィール写真（確認用・あとから提出もOK）';
           return;
         }
         uploadStatus.textContent = selectedFiles.length + '枚を選択しました（確認プレビュー表示中）';
@@ -2043,6 +2448,14 @@
       }
 
       // GSAP + ScrollTrigger + Lenis choreography
+      let lenisInstance = null;
+      document.querySelectorAll('details').forEach((dt) => {
+        dt.addEventListener('toggle', () => {
+          if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+          if (lenisInstance && typeof lenisInstance.resize === 'function') lenisInstance.resize();
+        });
+      });
+
       const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       function initMotion() {
         updateHeroGlider();
@@ -2051,9 +2464,9 @@
 
         if (window.Lenis) {
           try {
-            const lenis = new window.Lenis({ duration: 1.0, smoothWheel: true, touchMultiplier: 1.4 });
+            lenisInstance = new window.Lenis({ duration: 1.0, smoothWheel: true, touchMultiplier: 1.4 });
             function raf(time) {
-              lenis.raf(time);
+              lenisInstance.raf(time);
               if (window.ScrollTrigger) window.ScrollTrigger.update();
               requestAnimationFrame(raf);
             }
