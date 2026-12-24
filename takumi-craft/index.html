@@ -111,6 +111,7 @@
     }
 
     .container { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 22px; }
+    @media (max-width: 420px) { .container { padding: 0 14px; } }
     @media (min-width: 780px) { .container { padding: 0 36px; } }
     section[id] { scroll-margin-top: calc(var(--hdr-h) + 18px); }
 
@@ -503,253 +504,138 @@
       color: var(--ivory);
     }
 
-    /* Chapter 4: Scroll-Driven Multi-Format Case Study */
-    .story-grid { display: grid; grid-template-columns: 1fr; gap: 40px; align-items: start; }
-    @media (min-width: 900px) {
-      .story-grid { grid-template-columns: 0.78fr 1.22fr; gap: 48px; align-items: start; }
-    }
-    .story-rail-col { position: relative; display: grid; gap: 48px; }
-    @media (min-width: 900px) { .story-rail-col { gap: 0; padding-left: 26px; } }
-    .story-rail { display: none; }
-    @media (min-width: 900px) {
-      .story-rail {
-        display: block;
-        position: absolute;
-        left: 0;
-        top: 12%;
-        bottom: 12%;
-        width: 2px;
-        background: rgba(246, 244, 239, 0.14);
-        border-radius: 999px;
-        overflow: hidden;
-      }
-      .story-rail-fill {
-        width: 100%;
-        height: 100%;
-        background: linear-gradient(180deg, var(--ivory) 0%, var(--brass) 100%);
-        transform-origin: top center;
-        transform: scaleY(0);
-      }
-    }
-    .story-step {
+    /* Chapter 4: Two Real Clinic Case Studies (16:9 & 9:16) */
+    .case-stack {
       display: grid;
-      gap: 12px;
-      align-content: center;
-      text-align: left;
-      transition: opacity 0.4s var(--ease);
+      grid-template-columns: 1fr;
+      gap: 32px;
     }
     @media (min-width: 900px) {
-      .story-step {
-        min-height: 62vh;
-        padding: 36px 8px 36px 16px;
-        opacity: 0.36;
-        border-left: 2px solid transparent;
-        cursor: pointer;
-      }
-      .story-step.is-active {
-        opacity: 1;
-        border-left-color: var(--brass);
-      }
+      .case-stack { gap: 40px; }
     }
-    .story-kicker {
+    .case-card {
+      position: relative;
+      overflow: hidden;
+      background: var(--sumi-0);
+      border: 1px solid var(--dark-line);
+      border-top: 2px solid rgba(212, 180, 117, 0.58);
+      border-radius: 16px;
+      padding: 24px 0 22px;
+      transition: border-color 0.25s var(--ease);
+    }
+    @media (min-width: 600px) {
+      .case-card { padding: 34px 32px 32px; }
+    }
+    @media (min-width: 900px) {
+      .case-card { padding: 40px 42px 38px; }
+    }
+    .case-card-head {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 24px;
+      padding: 0 20px;
+    }
+    @media (min-width: 600px) {
+      .case-card-head { padding: 0; margin-bottom: 28px; }
+    }
+    .case-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 14px;
+    }
+    .case-kicker {
       font-size: 12px;
       font-weight: 700;
       letter-spacing: 0.08em;
       color: var(--brass);
     }
-    .story-step h3 {
+    .case-clinic {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 180, 117, 0.36);
+      background: rgba(212, 180, 117, 0.08);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: var(--ivory);
+    }
+    .case-card h3 {
       margin: 0;
       font-family: var(--mincho);
-      font-size: clamp(22px, 2.5vw, 28px);
-      line-height: 1.38;
+      font-size: clamp(21px, 2.4vw, 27px);
+      line-height: 1.4;
       color: var(--ivory);
       word-break: auto-phrase;
     }
-    .story-step p {
+    .case-card p {
       margin: 0;
+      max-width: 740px;
       font-size: 14.5px;
       line-height: 1.82;
       color: var(--dark-muted);
     }
-
-    /* Mobile Full-Width Uncropped Video Cards */
-    .story-mob-media {
-      margin-top: 8px;
-      background: #050507;
-      border: 1px solid rgba(246, 244, 239, 0.16);
-      border-radius: 14px;
-      overflow: hidden;
-      width: 100%;
+    .case-media-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      align-items: start;
+      padding: 0 3px;
     }
-    .story-mob-media.is-vert { max-width: 344px; margin: 10px auto 0; }
-    .story-mob-frame { width: 100%; background: #000000; overflow: hidden; }
-    .story-mob-frame.ratio-9x16 { aspect-ratio: 9 / 16; }
-    .story-mob-frame.ratio-16x9 { aspect-ratio: 16 / 9; }
-    .story-mob-frame.ratio-4x5 { aspect-ratio: 4 / 5; }
-    .story-mob-cap {
-      padding: 10px 14px;
-      border-top: 1px solid var(--dark-line);
-      background: var(--sumi-2);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-      color: var(--dark-muted);
+    @media (min-width: 600px) {
+      .case-media-grid { padding: 0; }
     }
-    .story-mob-cap strong { color: var(--ivory); font-weight: 700; }
-    @media (min-width: 900px) { .story-mob-media { display: none; } }
-
-    /* Desktop Sticky Stage */
-    .story-sticky-col { display: none; }
     @media (min-width: 900px) {
-      .story-sticky-col {
-        display: block;
-        position: sticky;
-        top: calc(var(--hdr-h) + 28px);
+      .case-media-grid {
+        grid-template-columns: minmax(0, 256fr) minmax(0, 81fr);
+        gap: 24px;
+        align-items: start;
       }
     }
-    .story-stage {
-      position: relative;
-      min-height: min(670px, calc(100vh - 112px));
+    .case-media-item {
       display: grid;
-      align-items: center;
-      justify-items: center;
-      padding: 16px 12px;
-    }
-    .story-stage::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(ellipse 68% 60% at 50% 50%, rgba(212, 180, 117, 0.11) 0%, transparent 72%);
-      pointer-events: none;
-    }
-    .story-scene {
-      grid-area: 1 / 1;
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      opacity: 0;
-      visibility: hidden;
-      transform: translate3d(0, 18px, 0) scale(0.975);
-      transition: opacity 0.45s var(--ease), transform 0.55s var(--ease), visibility 0.45s;
-      pointer-events: none;
-      position: relative;
-      z-index: 1;
-    }
-    .story-scene.is-active {
-      opacity: 1;
-      visibility: visible;
-      transform: translate3d(0, 0, 0) scale(1);
-      pointer-events: auto;
-      z-index: 2;
-    }
-
-    /* Device 01: Titanium iPhone (9:16) */
-    .iphone-chassis {
-      position: relative;
-      border-radius: 42px;
-      padding: 3.5px;
-      background: linear-gradient(145deg, #9B958B 0%, #3E3B36 24%, #B5AEA4 48%, #2B2927 74%, #827B71 100%);
-      box-shadow: 0 38px 84px rgba(0, 0, 0, 0.8), inset 0 1px 1px rgba(255, 255, 255, 0.42);
-    }
-    .iphone-bezel {
-      background: #060608;
-      border-radius: 38.5px;
-      padding: 8px;
-    }
-    .iphone-oled { border-radius: 31px; overflow: hidden; background: #09090B; }
-    .ios-bar {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      padding: 8px 16px 6px;
-      color: var(--ivory);
-      font-family: var(--num);
-      font-size: 11px;
-      font-weight: 600;
-    }
-    .dynamic-island { width: 68px; height: 18px; border-radius: 999px; background: #000000; }
-    .story-phone-vid {
-      height: min(540px, calc(100vh - 210px));
-      aspect-ratio: 9 / 16;
-      background: #000000;
-    }
-    .ios-home-wrap { padding: 7px 0; display: flex; justify-content: center; }
-    .ios-home-bar { width: 92px; height: 3.5px; border-radius: 999px; background: rgba(255, 255, 255, 0.4); }
-
-    /* Device 02: Aluminum MacBook Pro (16:9) */
-    .mac-wrap { width: 100%; max-width: 670px; }
-    .mac-lid {
-      width: 94%;
-      margin: 0 auto;
-      border-radius: 18px 18px 6px 6px;
-      padding: 3px;
-      background: linear-gradient(145deg, #7C7974 0%, #2C2C30 35%, #5E5C58 70%, #242428 100%);
-      box-shadow: 0 34px 76px rgba(0, 0, 0, 0.72), inset 0 1px 1px rgba(255, 255, 255, 0.3);
-    }
-    .mac-bezel { background: #070709; border-radius: 15px 15px 4px 4px; padding: 12px 10px 10px; }
-    .mac-screen { border-radius: 6px; overflow: hidden; background: #0C0C0E; }
-    .mac-chrome {
-      display: flex;
-      align-items: center;
       gap: 10px;
-      padding: 7px 12px;
-      background: #1A1A1E;
-      border-bottom: 1px solid var(--dark-line);
-    }
-    .mac-dots { display: flex; gap: 5px; }
-    .mac-dots i { width: 8px; height: 8px; border-radius: 50%; display: block; background: rgba(255, 255, 255, 0.24); }
-    .mac-addr {
-      flex: 1;
-      text-align: center;
-      font-family: var(--num);
-      font-size: 10.5px;
-      color: var(--dark-muted);
-    }
-    .mac-vid { width: 100%; aspect-ratio: 16 / 9; background: #000000; }
-    .mac-base {
       width: 100%;
-      height: 14px;
-      border-radius: 2px 2px 12px 12px;
-      background: linear-gradient(90deg, #4B4A48 0%, #8C8A85 12%, #686662 50%, #8C8A85 88%, #4B4A48 100%);
-      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.72);
+      min-width: 0;
     }
-
-    /* Device 03: Editorial Feed Card (4:5) */
-    .feed-frame {
-      background: #08080A;
-      border: 1px solid rgba(246, 244, 239, 0.18);
-      border-radius: 18px;
-      overflow: hidden;
-      box-shadow: 0 38px 86px rgba(0, 0, 0, 0.78);
+    @media (max-width: 899px) {
+      .case-media-item.is-vert {
+        max-width: 344px;
+        margin: 0 auto;
+      }
     }
-    .feed-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 16px;
-      background: var(--sumi-2);
-      border-bottom: 1px solid var(--dark-line);
-      font-size: 12.5px;
-      color: var(--ivory);
-    }
-    .feed-head span { font-size: 11px; color: var(--brass); }
-    .feed-vid {
-      height: min(500px, calc(100vh - 240px));
-      aspect-ratio: 4 / 5;
+    .case-video-box {
+      position: relative;
+      width: 100%;
       background: #000000;
+      border-radius: 11px;
+      overflow: hidden;
+      box-shadow: 0 0 0 1px rgba(246, 244, 239, 0.16), 0 18px 42px rgba(0, 0, 0, 0.55);
     }
-    .feed-foot {
-      padding: 11px 16px;
-      background: var(--sumi-2);
-      border-top: 1px solid var(--dark-line);
+    .case-video-box.ratio-16x9 { aspect-ratio: 16 / 9; }
+    .case-video-box.ratio-9x16 { aspect-ratio: 9 / 16; }
+    .case-format-cap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 4px;
       font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
       color: var(--dark-muted);
     }
+    .cap-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--brass);
+      flex-shrink: 0;
+    }
 
-    .story-cta-wrap { margin-top: 52px; text-align: center; }
+    .story-cta-wrap { margin-top: 48px; text-align: center; }
 
     /* Chapter 5: Pricing */
     .monitor-card {
@@ -1321,11 +1207,11 @@
 
         <div class="hero-cinema" data-hero>
           <div class="cinema-frame">
-            <video id="hero-video" controls playsinline preload="none"></video>
+            <video id="hero-video" src="assets/takumi_hero_film_16x9.mp4" poster="assets/takumi_hero_poster_16x9.jpg" controls playsinline preload="none"></video>
           </div>
           <div class="cinema-credit">
-            <strong>制作実例｜Rooton Chiropractic（中目黒）</strong>
-            <span>※院の個性に合わせた一例</span>
+            <strong>導入後イメージ｜匠の流儀（約52秒）</strong>
+            <span>※経歴や空気感に合わせた構成例</span>
           </div>
         </div>
       </div>
@@ -1400,109 +1286,70 @@
         </div>
 
         <div class="strength-callout" data-anim>
-          Rootonの実例は一例。あなたの経歴・資格・想いだけの構成をゼロから設計します。
+          実例は一例。あなたの経歴・資格・想いだけの構成をゼロから設計します。
         </div>
       </div>
     </section>
 
-    <!-- Chapter 4: Scroll-Driven Multi-Format Case Study -->
+    <!-- Chapter 4: Two Real Clinic Case Studies (16:9 & 9:16) -->
     <section id="case-study" class="sec-charcoal">
       <div class="container">
         <div class="sec-head center" data-anim>
-          <div class="eyebrow">制作実例｜Rooton Chiropractic</div>
-          <h2>ひとつの世界観を、<br />すべての接点へ。</h2>
-          <p>HPからSNS、予約後の案内まで最適な比率で。</p>
+          <div class="eyebrow">制作実例｜2つのモデル</div>
+          <h2>院の個性に合わせた、<br />2つの制作実例。</h2>
+          <p>強みに合わせて、最適な構成で設計。</p>
         </div>
 
-        <div class="story-grid" id="story-grid">
-          <div class="story-rail-col">
-            <div class="story-rail" aria-hidden="true">
-              <div class="story-rail-fill" id="story-rail-fill"></div>
+        <div class="case-stack">
+          <article class="case-card sheen-card" data-anim>
+            <div class="case-card-head">
+              <div class="case-meta">
+                <span class="case-kicker">01｜総合院・医療連携・チーム力</span>
+                <span class="case-clinic">ACカイロプラクティック中目黒</span>
+              </div>
+              <h3>連携の安心と、チームの実績を映す。</h3>
+              <p>医療機関との連携、Googleクチコミ★4.9・640件超の実績、先生方のチーム力を16:9と9:16で表現。</p>
             </div>
-
-            <article class="story-step is-active" data-story-step="0">
-              <span class="story-kicker">01｜Instagramリール</span>
-              <h3>空気感で、心をつかむ。</h3>
-              <p>HPがなくても、固定するだけで初診の窓口に。</p>
-              <div class="story-mob-media is-vert">
-                <div class="story-mob-frame ratio-9x16">
-                  <video id="mob-story-vid-0" controls playsinline preload="none"></video>
+            <div class="case-media-grid">
+              <div class="case-media-item">
+                <div class="case-video-box ratio-16x9">
+                  <video id="case-ac-16x9" src="https://promisefree-cmyk.github.io/trip/ac-mascot/ac_brand_pv_ja_16x9.mp4" poster="assets/ac_case_poster_16x9.jpg" controls playsinline preload="none"></video>
                 </div>
-                <div class="story-mob-cap"><strong>Rooton</strong><span>9:16 リール</span></div>
+                <div class="case-format-cap"><span class="cap-dot" aria-hidden="true"></span><span>16:9 公式HP</span></div>
               </div>
-            </article>
-
-            <article class="story-step" data-story-step="1">
-              <span class="story-kicker">02｜HP・YouTube</span>
-              <h3>検索後の迷いを、解く。</h3>
-              <p>静止画を超える第一印象で、予約へ自然に導く。</p>
-              <div class="story-mob-media">
-                <div class="story-mob-frame ratio-16x9">
-                  <video id="mob-story-vid-1" controls playsinline preload="none"></video>
+              <div class="case-media-item is-vert">
+                <div class="case-video-box ratio-9x16">
+                  <video id="case-ac-9x16" src="https://promisefree-cmyk.github.io/trip/ac-mascot/ac_brand_pv_ja_9x16.mp4" poster="assets/ac_case_poster_9x16.jpg" controls playsinline preload="none"></video>
                 </div>
-                <div class="story-mob-cap"><strong>Rooton</strong><span>16:9 公式サイト</span></div>
-              </div>
-            </article>
-
-            <article class="story-step" data-story-step="2">
-              <span class="story-kicker">03｜フィード・LINE</span>
-              <h3>案内や紹介でも届く。</h3>
-              <p>予約後や紹介リンクに添え、期待と信頼を整える。</p>
-              <div class="story-mob-media is-vert">
-                <div class="story-mob-frame ratio-4x5">
-                  <video id="mob-story-vid-2" controls playsinline preload="none"></video>
-                </div>
-                <div class="story-mob-cap"><strong>Rooton</strong><span>4:5 フィード</span></div>
-              </div>
-            </article>
-          </div>
-
-          <div class="story-sticky-col">
-            <div class="story-stage">
-              <div class="story-scene is-active" data-story-scene="0">
-                <div class="iphone-chassis">
-                  <div class="iphone-bezel">
-                    <div class="iphone-oled">
-                      <div class="ios-bar" aria-hidden="true"><span>9:41</span><span class="dynamic-island"></span><span></span></div>
-                      <div class="story-phone-vid">
-                        <video id="pc-story-vid-0" controls playsinline preload="none"></video>
-                      </div>
-                      <div class="ios-home-wrap" aria-hidden="true"><span class="ios-home-bar"></span></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="story-scene" data-story-scene="1">
-                <div class="mac-wrap">
-                  <div class="mac-lid">
-                    <div class="mac-bezel">
-                      <div class="mac-screen">
-                        <div class="mac-chrome" aria-hidden="true">
-                          <div class="mac-dots"><i></i><i></i><i></i></div>
-                          <div class="mac-addr">your-clinic.jp</div>
-                        </div>
-                        <div class="mac-vid">
-                          <video id="pc-story-vid-1" controls playsinline preload="none"></video>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="mac-base" aria-hidden="true"></div>
-                </div>
-              </div>
-
-              <div class="story-scene" data-story-scene="2">
-                <div class="feed-frame">
-                  <div class="feed-head"><strong>Rooton</strong><span>Instagram・LINE</span></div>
-                  <div class="feed-vid">
-                    <video id="pc-story-vid-2" controls playsinline preload="none"></video>
-                  </div>
-                  <div class="feed-foot">予約後案内・紹介用</div>
-                </div>
+                <div class="case-format-cap"><span class="cap-dot" aria-hidden="true"></span><span>9:16 リール</span></div>
               </div>
             </div>
-          </div>
+          </article>
+
+          <article class="case-card sheen-card" data-anim>
+            <div class="case-card-head">
+              <div class="case-meta">
+                <span class="case-kicker">02｜個人院・自然光・専門性</span>
+                <span class="case-clinic">Rooton Chiropractic（中目黒）</span>
+              </div>
+              <h3>静かな光と人柄で、初診の不安をほどく。</h3>
+              <p>国内約3%のWHO基準カイロプラクター。穏やかな声と手仕事の丁寧さを16:9と9:16で表現。</p>
+            </div>
+            <div class="case-media-grid">
+              <div class="case-media-item">
+                <div class="case-video-box ratio-16x9">
+                  <video id="case-rooton-16x9" src="assets/rooton_case_16x9.mp4" poster="assets/rooton_case_poster_16x9.jpg" controls playsinline preload="none"></video>
+                </div>
+                <div class="case-format-cap"><span class="cap-dot" aria-hidden="true"></span><span>16:9 公式HP</span></div>
+              </div>
+              <div class="case-media-item is-vert">
+                <div class="case-video-box ratio-9x16">
+                  <video id="case-rooton-9x16" src="assets/rooton_case_9x16.mp4" poster="assets/rooton_case_poster_9x16.jpg" controls playsinline preload="none"></video>
+                </div>
+                <div class="case-format-cap"><span class="cap-dot" aria-hidden="true"></span><span>9:16 リール</span></div>
+              </div>
+            </div>
+          </article>
         </div>
 
         <div class="story-cta-wrap" data-anim>
@@ -1808,101 +1655,12 @@
 
   <script>
     (function () {
-      const isFile = location.protocol === 'file:';
-      const BASE_REMOTE = 'https://promisefree-cmyk.github.io/trip/';
-      function resolveMedia(rel) {
-        return isFile ? BASE_REMOTE + rel.replace(/^\.\.\//, '') : rel;
-      }
-
-      const MEDIA = {
-        hero16: {
-          src: '../brand-pilots/videos/master_origin_pv_16x9.mp4',
-          poster: '../brand-pilots/assets/poster_experience_16x9.jpg'
-        },
-        case9: {
-          src: '../brand-pilots/videos/master_origin_pv_9x16.mp4',
-          poster: '../brand-pilots/assets/poster_experience_9x16.jpg'
-        },
-        case16: {
-          src: '../brand-pilots/videos/master_origin_pv_16x9.mp4',
-          poster: '../brand-pilots/assets/preview_v10_scene06_16x9.jpg'
-        },
-        case45: {
-          src: '../brand-pilots/videos/master_origin_pv_4x5.mp4',
-          poster: '../brand-pilots/assets/poster_origin_pv_v10_4x5.webp'
-        }
-      };
-
       const allVideos = Array.from(document.querySelectorAll('video'));
       allVideos.forEach((v) => {
         v.addEventListener('play', () => {
           allVideos.forEach((other) => {
             if (other !== v && !other.paused) other.pause();
           });
-        });
-      });
-
-      function assignVideo(id, item) {
-        const el = document.getElementById(id);
-        if (!el || !item) return;
-        el.setAttribute('poster', resolveMedia(item.poster));
-        el.setAttribute('src', resolveMedia(item.src));
-      }
-
-      assignVideo('hero-video', MEDIA.hero16);
-      assignVideo('pc-story-vid-0', MEDIA.case9);
-      assignVideo('pc-story-vid-1', MEDIA.case16);
-      assignVideo('pc-story-vid-2', MEDIA.case45);
-      assignVideo('mob-story-vid-0', MEDIA.case9);
-      assignVideo('mob-story-vid-1', MEDIA.case16);
-      assignVideo('mob-story-vid-2', MEDIA.case45);
-
-      // Sticky scroll storytelling controller
-      const storySteps = Array.from(document.querySelectorAll('.story-step'));
-      const storyScenes = Array.from(document.querySelectorAll('.story-scene'));
-      const storyRailFill = document.getElementById('story-rail-fill');
-      let currentStoryIdx = 0;
-
-      function activateStory(idx) {
-        if (idx === currentStoryIdx) return;
-        currentStoryIdx = idx;
-        storySteps.forEach((st, i) => st.classList.toggle('is-active', i === idx));
-        storyScenes.forEach((sc, i) => sc.classList.toggle('is-active', i === idx));
-        allVideos.forEach((v) => {
-          if (v.id.startsWith('pc-story-vid-') && !v.paused) v.pause();
-        });
-      }
-
-      function syncStoryToViewport() {
-        if (window.innerWidth < 900 || !storySteps.length) return;
-        const centerY = window.innerHeight * 0.5;
-        let bestIdx = 0;
-        let bestDist = Infinity;
-        storySteps.forEach((st, i) => {
-          const r = st.getBoundingClientRect();
-          const mid = r.top + r.height * 0.5;
-          const d = Math.abs(mid - centerY);
-          if (d < bestDist) {
-            bestDist = d;
-            bestIdx = i;
-          }
-        });
-        activateStory(bestIdx);
-        if (storyRailFill) {
-          const firstR = storySteps[0].getBoundingClientRect();
-          const lastR = storySteps[storySteps.length - 1].getBoundingClientRect();
-          const span = Math.max(1, (lastR.top + lastR.height * 0.5) - (firstR.top + firstR.height * 0.5));
-          const prog = Math.max(0, Math.min(1, (centerY - (firstR.top + firstR.height * 0.5)) / span));
-          storyRailFill.style.transform = 'scaleY(' + prog.toFixed(3) + ')';
-        }
-      }
-
-      storySteps.forEach((st, i) => {
-        st.addEventListener('click', () => {
-          if (window.innerWidth >= 900) {
-            st.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            activateStory(i);
-          }
         });
       });
 
@@ -1916,7 +1674,6 @@
         const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
         const pct = Math.max(0, Math.min(1, window.scrollY / docH));
         if (scrollProgress) scrollProgress.style.transform = 'scaleX(' + pct.toFixed(4) + ')';
-        syncStoryToViewport();
         if (mobBar && heroSec && applySec) {
           const heroDone = heroSec.getBoundingClientRect().bottom < 80;
           const applyR = applySec.getBoundingClientRect();
