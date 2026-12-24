@@ -1323,7 +1323,7 @@
             <video id="hero-video" controls playsinline preload="none"></video>
           </div>
           <div class="showcase-meta">
-            <strong>来院の安心体験（横16:9・HD高画質・見切れなし）</strong>
+            <strong>ルートンカイロ公式PV（横16:9・Full HD 1920×1080・見切れなし）</strong>
             <span>現役WHO基準カイロプラクター監修・広告ルール確認済</span>
           </div>
         </div>
@@ -1398,25 +1398,25 @@
               <span class="story-kicker">SCENE 01｜スマホで開いた3秒</span>
               <h3>来院前の「怖くないかな」を、実写の安心感で解く。</h3>
               <p>縦9:16フル画面・見切れゼロ。先生の人柄・声のトーン・院内の明るさがそのまま届くから、ドアを開ける前から信頼が整います。</p>
-              <span class="story-spec-pill">縦9:16 HD（720×1280）・見切れなし</span>
+              <span class="story-spec-pill">縦9:16 Full HD（1080×1920）・見切れなし</span>
               <div class="story-mob-media is-vert" data-anim>
                 <div class="story-mob-frame ratio-9x16">
                   <video id="mob-story-vid-0" controls playsinline preload="none"></video>
                 </div>
-                <div class="story-mob-cap"><strong>来院の安心体験</strong><span>縦9:16 原寸再生</span></div>
+                <div class="story-mob-cap"><strong>ルートンカイロ公式PV</strong><span>縦9:16 Full HD</span></div>
               </div>
             </article>
 
             <article class="story-step" data-story-step="1">
               <span class="story-kicker">SCENE 02｜PCホームページの第一印象</span>
               <h3>安さ比べから抜け、価格ではなく「あなた」で選ばれる。</h3>
-              <p>フルHD 1920×1080の横16:9シネマが、院の品格と丁寧な手仕事を3秒で伝達。クーポン比較の土俵から自然と抜け出せます。</p>
-              <span class="story-spec-pill">横16:9 Full HD（1920×1080）</span>
+              <p>美術館のような静かな映像と横16:9の広がりが、院の品格と専門性を3秒で伝達。クーポン比較の土俵から自然と抜け出せます。</p>
+              <span class="story-spec-pill">横16:9 HD（1280×720）・品格ギャラリー構成</span>
               <div class="story-mob-media" data-anim>
                 <div class="story-mob-frame ratio-16x9">
                   <video id="mob-story-vid-1" controls playsinline preload="none"></video>
                 </div>
-                <div class="story-mob-cap"><strong>院の予告編</strong><span>横16:9 Full HD</span></div>
+                <div class="story-mob-cap"><strong>ギャラリー解説シネマ</strong><span>横16:9 HD</span></div>
               </div>
             </article>
 
@@ -2114,16 +2114,8 @@
         return isFile ? BASE_REMOTE + rel.replace(/^\.\.\//, '') : rel;
       }
 
-      // 100% HD / Full-HD own-rights media
+      // 100% HD / Full-HD own-rights media (official Rooton Chiro PV + gallery + 3D spine)
       const MEDIA = {
-        exp16: {
-          src: '../brand-pilots/videos/master_experience_film_16x9.mp4',
-          poster: '../brand-pilots/assets/poster_experience_16x9.jpg'
-        },
-        exp9: {
-          src: '../brand-pilots/videos/master_experience_film_9x16.mp4',
-          poster: '../brand-pilots/assets/poster_experience_9x16.jpg'
-        },
         origin16: {
           src: '../brand-pilots/videos/master_origin_pv_16x9.mp4',
           poster: '../brand-pilots/assets/poster_origin_pv_v10_16x9.webp'
@@ -2131,6 +2123,10 @@
         origin9: {
           src: '../brand-pilots/videos/master_origin_pv_9x16.mp4',
           poster: '../brand-pilots/assets/poster_origin_pv_v10_9x16.webp'
+        },
+        gallery16: {
+          src: '../brand-pilots/videos/pilot_G_gallery_editorial_16x9.mp4',
+          poster: '../brand-pilots/assets/poster_G.jpg'
         },
         spine16: {
           src: '../brand-pilots/videos/pilot_F_luxury_spine3d_16x9.mp4',
@@ -2158,19 +2154,19 @@
       }
 
       // Assign HD sources & posters (preload="none" keeps initial load light)
-      assignVideo(document.getElementById('hero-video'), MEDIA.exp16);
-      assignVideo(document.getElementById('pc-story-vid-0'), MEDIA.exp9);
-      assignVideo(document.getElementById('pc-story-vid-1'), MEDIA.origin16);
+      assignVideo(document.getElementById('hero-video'), MEDIA.origin16);
+      assignVideo(document.getElementById('pc-story-vid-0'), MEDIA.origin9);
+      assignVideo(document.getElementById('pc-story-vid-1'), MEDIA.gallery16);
       assignVideo(document.getElementById('pc-story-vid-2'), MEDIA.spine9);
-      assignVideo(document.getElementById('mob-story-vid-0'), MEDIA.exp9);
-      assignVideo(document.getElementById('mob-story-vid-1'), MEDIA.origin16);
+      assignVideo(document.getElementById('mob-story-vid-0'), MEDIA.origin9);
+      assignVideo(document.getElementById('mob-story-vid-1'), MEDIA.gallery16);
       assignVideo(document.getElementById('mob-story-vid-2'), MEDIA.spine9);
 
-      // Compare After image
-      document.getElementById('wipe-after-img').setAttribute('src', resolveMedia(MEDIA.exp16.poster));
+      // Compare After image (silent still photo only)
+      document.getElementById('wipe-after-img').setAttribute('src', resolveMedia('../brand-pilots/assets/poster_experience_16x9.jpg'));
 
       // HD 9:16 posters (>= 720px) for Bento Tile 1 & IG pinned stack
-      const HD_THUMBS = [MEDIA.origin9.poster, MEDIA.exp9.poster, MEDIA.spine9.poster];
+      const HD_THUMBS = [MEDIA.origin9.poster, '../brand-pilots/assets/poster_experience_9x16.jpg', MEDIA.spine9.poster];
       document.querySelectorAll('[data-bento-thumb], [data-pin-thumb]').forEach((img) => {
         const idx = Number(img.getAttribute('data-bento-thumb') ?? img.getAttribute('data-pin-thumb'));
         if (HD_THUMBS[idx]) img.setAttribute('src', resolveMedia(HD_THUMBS[idx]));
