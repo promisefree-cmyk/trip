@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>匠の流儀｜TAKUMI CRAFT — 治療院の紹介動画3本 制作サービス</title>
+  <title>匠の流儀｜TAKUMI CRAFT — 治療院の紹介動画 制作サービス</title>
   <meta name="description" content="ドアを開ける前から、もう選ばれている。思いが書かれたHP（またはInstagram）と手元の写真・映像を送るだけで、来院前の不安を安心に変える紹介動画を3本制作します。" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -40,17 +40,11 @@
       --err-soft: #FDECEA;
 
       --sans: "Inter", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", sans-serif;
+      --en: "Inter", sans-serif;
       --crest: "Shippori Mincho", "Yu Mincho", serif;
       --max: 1120px;
       --hdr-h: 52px;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
-
-      --sim-bg: #111316;
-      --sim-bar: #090A0C;
-      --sim-surface: #1A1D22;
-      --sim-ink: #F5F5F7;
-      --sim-sub: #A1A1A6;
-      --sim-btn: #0071E3;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -74,12 +68,40 @@
     img, video, svg { max-width: 100%; display: block; }
     a { color: inherit; }
     button, input, select, textarea { font-family: inherit; font-feature-settings: "palt" 1; }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
     .ico { width: 16px; height: 16px; flex-shrink: 0; stroke: currentColor; stroke-width: 1.6; fill: none; stroke-linecap: round; stroke-linejoin: round; }
     .ico-lg { width: 20px; height: 20px; }
+
+    /* Global strict zero-crop video rule */
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #000000;
+      display: block;
+    }
 
     @keyframes studioBreath {
       0%, 100% { transform: translate3d(-50%, 0, 0) scale(1); opacity: 0.78; }
       50% { transform: translate3d(-50%, -14px, 0) scale(1.06); opacity: 1; }
+    }
+    @keyframes cueFloat {
+      0%, 100% { transform: translateY(0); opacity: 0.65; }
+      50% { transform: translateY(5px); opacity: 1; }
+    }
+    @keyframes drawerReveal {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -92,14 +114,15 @@
     .container { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 20px; }
     @media (min-width: 780px) { .container { padding: 0 28px; } }
 
-    /* Single Clean Sticky Header (52px) + 2px Scroll Progress Hairline */
+    /* Single Sticky Header (52px) + Reading Progress Hairline */
     .site-header {
       position: sticky;
       top: 0;
-      z-index: 50;
+      z-index: 90;
       height: var(--hdr-h);
       background: rgba(10, 10, 12, 0.84);
       backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
       border-bottom: 1px solid var(--dark-line);
       color: var(--dark-text);
       display: flex;
@@ -148,6 +171,7 @@
       transition: color 0.18s ease;
     }
     .header-nav a:hover { color: #FFFFFF; }
+    @media (min-width: 820px) { .header-nav { display: flex; } }
     .nav-action {
       display: inline-flex;
       align-items: center;
@@ -164,7 +188,6 @@
       transition: background 0.18s ease;
     }
     .nav-action:hover { background: var(--blue-hover); }
-    @media (min-width: 820px) { .header-nav { display: flex; } }
 
     /* Buttons */
     .btn {
@@ -175,7 +198,7 @@
       min-height: 48px;
       padding: 0 24px;
       border-radius: 999px;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 600;
       text-decoration: none;
       cursor: pointer;
@@ -219,41 +242,41 @@
     .sec-head h2 .muted { color: var(--dark-muted); font-weight: 600; }
     .sec-lit-0 .sec-head h2 .muted,
     .sec-lit-1 .sec-head h2 .muted { color: var(--lit-muted); }
-    .sec-head p { margin: 0; font-size: 15px; line-height: 1.78; color: var(--dark-muted); max-width: 580px; }
+    .sec-head p { margin: 0; font-size: 15px; line-height: 1.78; color: var(--dark-muted); max-width: 620px; }
     .sec-head.center p { margin-left: auto; margin-right: auto; }
     .sec-lit-0 .sec-head p,
     .sec-lit-1 .sec-head p { color: var(--lit-muted); }
 
-    /* Section 1: Instant-Clarity Keynote Hero */
+    /* Section 1: Tab-Free Keynote Hero */
     .hero {
       position: relative;
-      overflow: hidden;
+      overflow-x: clip;
       background: var(--obs-0);
       color: var(--dark-text);
-      padding: 44px 0 60px;
+      padding: 48px 0 64px;
       text-align: center;
     }
     .hero-glow {
       position: absolute;
-      top: -120px;
       left: 50%;
-      width: min(920px, 140vw);
-      height: 520px;
-      background: radial-gradient(ellipse at center, rgba(200, 169, 110, 0.16) 0%, rgba(0, 113, 227, 0.06) 42%, transparent 72%);
+      top: -120px;
+      width: 980px;
+      max-width: 160vw;
+      height: 540px;
+      transform: translate3d(-50%, 0, 0);
+      background: radial-gradient(ellipse at center, rgba(200, 169, 110, 0.14) 0%, rgba(0, 113, 227, 0.09) 42%, transparent 72%);
       pointer-events: none;
       animation: studioBreath 9s ease-in-out infinite;
     }
-    .hero > .container { position: relative; z-index: 1; }
-    @media (min-width: 920px) { .hero { padding: 72px 0 84px; } }
+    .hero .container { position: relative; z-index: 1; }
+    @media (min-width: 920px) { .hero { padding: 72px 0 88px; } }
     .hero h1 {
-      font-size: clamp(28px, 6vw, 56px);
-      line-height: 1.2;
+      font-size: clamp(32px, 6.2vw, 64px);
+      line-height: 1.15;
       letter-spacing: -0.04em;
       font-weight: 700;
-      margin: 0 auto 18px;
+      margin: 0 auto 16px;
       max-width: 820px;
-      color: #F5F5F7;
-      font-feature-settings: "palt" 1;
     }
     .hero h1 .metal {
       display: block;
@@ -262,116 +285,96 @@
       background-clip: text;
       color: transparent;
     }
-    .hero-lead { margin: 0 auto 14px; max-width: 720px; font-size: 15px; line-height: 1.8; color: var(--dark-muted); }
+    .hero-lead { margin: 0 auto 18px; max-width: 720px; font-size: 15px; line-height: 1.8; color: var(--dark-muted); }
     @media (min-width: 780px) { .hero-lead { font-size: 17px; } }
     .hero-price-pill {
       display: inline-flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 6px 10px;
-      margin: 0 auto 26px;
-      padding: 6px 16px;
+      gap: 8px;
+      padding: 6px 14px;
       border-radius: 999px;
-      border: 1px solid rgba(200, 169, 110, 0.36);
+      border: 1px solid rgba(200, 169, 110, 0.35);
       background: rgba(200, 169, 110, 0.08);
       font-size: 13px;
       font-weight: 600;
-      color: #F3E5C8;
+      color: #F5F5F7;
+      margin-bottom: 24px;
       font-variant-numeric: tabular-nums;
     }
-    .hero-price-pill span.off {
+    .hero-price-pill .off {
       padding: 2px 8px;
       border-radius: 999px;
       background: var(--gold);
-      color: #0A0A0C;
+      color: #111113;
       font-size: 11px;
       font-weight: 700;
     }
-    .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 40px; }
-    .hero-actions .btn { flex: 1 1 200px; }
-    @media (min-width: 720px) { .hero-actions .btn { flex: 0 0 auto; } }
+    .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 34px; }
+    @media (max-width: 520px) {
+      .hero-actions { flex-direction: column; max-width: 340px; margin: 0 auto 30px; }
+      .hero-actions .btn { width: 100%; }
+    }
 
     .showcase-bezel {
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
       background: var(--obs-2);
-      border: 1px solid var(--dark-line);
-      border-radius: 24px;
-      padding: 12px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 36px 90px rgba(0, 0, 0, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 26px;
+      padding: 10px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 40px 92px rgba(0, 0, 0, 0.78);
+      transform-origin: center top;
     }
-    .showcase-bar { display: flex; justify-content: center; margin-bottom: 12px; }
-
-    /* Physical Gliding Pill Segmented Control */
-    .seg-tabs, .ch-seg {
-      position: relative;
-      display: inline-grid;
-      grid-template-columns: repeat(3, 1fr);
-      width: 100%;
-      padding: 4px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--dark-line);
-      border-radius: 999px;
-      gap: 2px;
-    }
-    .seg-tabs { max-width: 460px; }
-    .seg-glider {
-      position: absolute;
-      top: 4px;
-      bottom: 4px;
-      left: 0;
-      width: 0;
-      border-radius: 999px;
-      background: #F5F5F7;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
-      transform: translate3d(4px, 0, 0);
-      transition: transform 0.34s var(--ease), width 0.34s var(--ease);
-      pointer-events: none;
-      z-index: 0;
-    }
-    .seg-tab, .ch-btn {
-      position: relative;
-      z-index: 1;
-      border: 0;
-      background: transparent;
-      color: var(--dark-muted);
-      min-height: 44px;
-      padding: 0 8px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: color 0.22s var(--ease);
-    }
-    @media (min-width: 720px) { .seg-tab, .ch-btn { font-size: 13px; } }
-    .seg-tab:hover, .ch-btn:hover { color: #FFFFFF; }
-    .seg-tab[aria-selected="true"], .ch-btn[aria-selected="true"] { color: #000000; }
-
-    .video-stage { background: #000000; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; }
-    .video-stage video { width: 100%; height: 100%; object-fit: cover; }
-    .showcase-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 8px 4px; font-size: 12px; color: var(--dark-muted); text-align: left; }
-    .showcase-meta strong { color: #F5F5F7; font-weight: 600; }
-
-    /* Section 2: Standalone Draggable Wipe Comparison with Outdated HP Wireframe */
-    .wipe-wrap { max-width: 880px; margin: 0 auto; display: grid; gap: 14px; justify-items: center; }
-    .wipe-stage {
-      --wipe: 50%;
+    @media (min-width: 780px) { .showcase-bezel { padding: 14px; border-radius: 30px; } }
+    .video-stage {
       position: relative;
       width: 100%;
-      aspect-ratio: 4 / 5;
-      border-radius: 22px;
-      overflow: hidden;
-      border: 1px solid var(--dark-line-strong);
+      aspect-ratio: 16 / 9;
       background: #000000;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .showcase-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px 14px;
+      padding: 12px 8px 4px;
+      text-align: left;
+      font-size: 12px;
+      color: var(--dark-muted);
+    }
+    .showcase-meta strong { color: #FFFFFF; font-size: 13px; }
+    .scroll-cue {
+      margin-top: 28px;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: var(--dark-muted);
+      font-size: 12px;
+      letter-spacing: 0.02em;
+    }
+    .scroll-cue svg { animation: cueFloat 2.2s ease-in-out infinite; color: var(--gold); }
+
+    /* Section 2: Scroll-Driven Auto-Wipe Curtain */
+    .wipe-wrap { max-width: 900px; margin: 0 auto; display: grid; gap: 12px; }
+    .wipe-stage {
+      --wipe: 82%;
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 26px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: var(--obs-2);
       user-select: none;
       touch-action: pan-y;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 28px 64px rgba(0, 0, 0, 0.55);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 32px 72px rgba(0, 0, 0, 0.65);
     }
     @media (min-width: 680px) { .wipe-stage { aspect-ratio: 16 / 9; } }
     .wipe-layer { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -391,7 +394,7 @@
       inset: 0;
       background: linear-gradient(to top, rgba(0, 0, 0, 0.86) 0%, rgba(0, 0, 0, 0.1) 52%, rgba(0, 0, 0, 0.28) 100%);
     }
-    .wipe-after-copy { position: relative; z-index: 2; max-width: 340px; text-align: right; }
+    .wipe-after-copy { position: relative; z-index: 2; max-width: 360px; text-align: right; }
     .wipe-after-copy .w-clinic { font-size: 12px; font-weight: 600; color: var(--gold); margin-bottom: 4px; }
     .wipe-after-copy h3 { margin: 0 0 10px; font-size: clamp(18px, 3vw, 24px); line-height: 1.3; font-weight: 700; letter-spacing: -0.025em; }
     .wipe-after-copy span { display: inline-block; padding: 6px 14px; border-radius: 999px; background: var(--blue); font-size: 12px; font-weight: 600; }
@@ -446,227 +449,248 @@
     .wipe-range { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; z-index: 8; margin: 0; }
     .wipe-hint { font-size: 12px; color: var(--dark-muted); text-align: center; }
 
-    /* Section 3: Minimal 3-Tab Live Device Preview */
-    .preview-controls { max-width: 780px; margin: 0 auto 22px; display: grid; grid-template-columns: 1fr; gap: 12px; align-items: center; }
-    @media (min-width: 760px) { .preview-controls { grid-template-columns: 1.2fr 0.8fr; } }
-    .ch-seg { background: var(--obs-2); }
-    .sim-name-input {
-      width: 100%;
-      min-height: 52px;
-      padding: 0 18px;
-      font-size: 16px;
-      color: #FFFFFF;
-      background: var(--obs-2);
-      border: 1px solid var(--dark-line-strong);
-      border-radius: 999px;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-    .sim-name-input::placeholder { color: #86868B; }
-    .sim-name-input:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-ring); }
+    /* Section 3: Hands-Free Sticky Scroll-Storytelling Cinema */
+    .story-section { background: var(--obs-0); color: var(--dark-text); padding: 72px 0; border-top: 1px solid var(--dark-line); }
+    @media (min-width: 900px) { .story-section { padding: 104px 0; } }
 
-    .sim-stage {
-      position: relative;
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 20px 0 6px;
-      display: grid;
-      justify-items: center;
-      gap: 22px;
+    .story-grid { display: grid; grid-template-columns: 1fr; gap: 36px; align-items: start; }
+    @media (min-width: 900px) {
+      .story-grid { grid-template-columns: 0.78fr 1.22fr; gap: 44px; align-items: start; }
     }
-    .sim-stage::before {
+
+    .story-rail-col { position: relative; display: grid; gap: 40px; }
+    @media (min-width: 900px) {
+      .story-rail-col { gap: 0; padding-left: 26px; }
+    }
+    .story-rail { display: none; }
+    @media (min-width: 900px) {
+      .story-rail {
+        display: block;
+        position: absolute;
+        left: 0;
+        top: 12%;
+        bottom: 12%;
+        width: 2px;
+        background: rgba(255, 255, 255, 0.12);
+        border-radius: 999px;
+        overflow: hidden;
+      }
+      .story-rail-fill {
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(180deg, var(--blue) 0%, var(--gold) 100%);
+        transform-origin: top center;
+        transform: scaleY(0);
+      }
+    }
+
+    .story-step {
+      display: grid;
+      gap: 14px;
+      align-content: center;
+      text-align: left;
+      transition: opacity 0.42s var(--ease);
+    }
+    @media (min-width: 900px) {
+      .story-step {
+        min-height: 62vh;
+        padding: 36px 8px 36px 14px;
+        opacity: 0.36;
+        border-left: 2px solid transparent;
+        cursor: pointer;
+      }
+      .story-step.is-active {
+        opacity: 1;
+        border-left-color: var(--gold);
+      }
+    }
+    .story-kicker {
+      font-family: var(--en);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      font-variant-numeric: tabular-nums;
+    }
+    .story-step h3 {
+      margin: 0;
+      font-size: clamp(22px, 2.6vw, 28px);
+      line-height: 1.34;
+      letter-spacing: -0.03em;
+      color: #FFFFFF;
+      word-break: auto-phrase;
+      text-wrap: balance;
+    }
+    .story-step p {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.78;
+      color: var(--dark-muted);
+    }
+    .story-spec-pill {
+      justify-self: start;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--dark-line-strong);
+      background: var(--obs-2);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #F5F5F7;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Mobile Full-Width Uncropped Video Cards (zero nested fake phone bezels) */
+    .story-mob-media {
+      margin-top: 4px;
+      display: grid;
+      gap: 0;
+      background: #050507;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
+    }
+    .story-mob-media.is-vert {
+      width: 100%;
+      max-width: 340px;
+      margin: 6px auto 0;
+    }
+    .story-mob-frame { width: 100%; background: #000000; overflow: hidden; }
+    .story-mob-frame.ratio-9x16 { aspect-ratio: 9 / 16; }
+    .story-mob-frame.ratio-16x9 { aspect-ratio: 16 / 9; }
+    .story-mob-cap {
+      padding: 10px 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      background: var(--obs-2);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--dark-muted);
+    }
+    .story-mob-cap strong { color: #FFFFFF; }
+    @media (min-width: 900px) { .story-mob-media { display: none; } }
+
+    /* Desktop Sticky Studio Stage */
+    .story-sticky-col { display: none; }
+    @media (min-width: 900px) {
+      .story-sticky-col {
+        display: block;
+        position: sticky;
+        top: calc(var(--hdr-h) + 28px);
+      }
+    }
+    .story-stage {
+      position: relative;
+      min-height: min(690px, calc(100vh - 110px));
+      display: grid;
+      align-items: center;
+      justify-items: center;
+      padding: 18px 14px;
+    }
+    .story-stage::before {
       content: "";
       position: absolute;
-      inset: -24px -10px 30px;
-      background: radial-gradient(ellipse 65% 50% at 50% 40%, rgba(200, 169, 110, 0.14) 0%, rgba(0, 113, 227, 0.08) 45%, transparent 74%);
+      inset: 0;
+      background: radial-gradient(ellipse 70% 62% at 50% 50%, rgba(200, 169, 110, 0.14) 0%, rgba(0, 113, 227, 0.08) 46%, transparent 74%);
       pointer-events: none;
-      z-index: 0;
     }
-    .sim-stage > * { position: relative; z-index: 1; min-width: 0; max-width: 100%; }
-    .sim-panel { width: 100%; display: none; justify-items: center; gap: 14px; }
-    .sim-panel.active { display: grid; }
+    .story-scene {
+      grid-area: 1 / 1;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transform: translate3d(0, 18px, 0) scale(0.975);
+      transition: opacity 0.45s var(--ease), transform 0.55s var(--ease), visibility 0.45s;
+      pointer-events: none;
+      position: relative;
+      z-index: 1;
+    }
+    .story-scene.is-active {
+      opacity: 1;
+      visibility: visible;
+      transform: translate3d(0, 0, 0) scale(1);
+      pointer-events: auto;
+      z-index: 2;
+    }
 
-    /* Machined Titanium iPhone 16 Pro Chassis */
-    .iphone-wrap { width: 100%; padding: 0 5px; display: flex; justify-content: center; }
+    /* Desktop Scene 01: Titanium iPhone Frame sized for TRUE 9:16 uncropped HD video */
     .iphone-chassis {
       position: relative;
-      width: 100%;
-      max-width: 350px;
-      border-radius: 52px;
+      border-radius: 44px;
       padding: 3.5px;
       background: linear-gradient(145deg, #9A948A 0%, #3E3B37 22%, #B5AFA5 48%, #2B2A28 74%, #827C73 100%);
-      box-shadow: 0 42px 92px rgba(0, 0, 0, 0.86), 0 12px 28px rgba(0, 0, 0, 0.62), inset 0 1px 1px rgba(255, 255, 255, 0.5);
+      box-shadow: 0 40px 88px rgba(0, 0, 0, 0.85), inset 0 1px 1px rgba(255, 255, 255, 0.5);
     }
-    .iphone-btn-action,
-    .iphone-btn-vol-up,
-    .iphone-btn-vol-dn,
-    .iphone-btn-pwr {
+    .iphone-btn-l, .iphone-btn-r {
       position: absolute;
       width: 2.5px;
       background: linear-gradient(to bottom, #B5AFA5, #5B5751 50%, #8E887E);
       pointer-events: none;
     }
-    .iphone-btn-action { left: -2.5px; top: 96px; height: 24px; border-radius: 2px 0 0 2px; }
-    .iphone-btn-vol-up { left: -2.5px; top: 136px; height: 42px; border-radius: 2px 0 0 2px; }
-    .iphone-btn-vol-dn { left: -2.5px; top: 188px; height: 42px; border-radius: 2px 0 0 2px; }
-    .iphone-btn-pwr { right: -2.5px; top: 148px; height: 64px; border-radius: 0 2px 2px 0; }
+    .iphone-btn-l { left: -2.5px; top: 108px; height: 42px; border-radius: 2px 0 0 2px; }
+    .iphone-btn-r { right: -2.5px; top: 128px; height: 64px; border-radius: 0 2px 2px 0; }
     .iphone-bezel {
       background: #050507;
-      border-radius: 48.5px;
-      padding: 10px;
+      border-radius: 40.5px;
+      padding: 9px;
       box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09);
     }
     .iphone-oled {
-      position: relative;
-      border-radius: 39px;
+      border-radius: 32px;
       overflow: hidden;
-      background: var(--sim-bg);
-      color: var(--sim-ink);
+      background: #090A0C;
     }
-    .iphone-oled::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(128deg, rgba(255, 255, 255, 0.035) 0%, rgba(255, 255, 255, 0) 36%, rgba(255, 255, 255, 0.015) 70%, transparent 100%);
-      pointer-events: none;
-      z-index: 6;
-    }
-    .iphone-oled.is-light { background: #FFFFFF; color: #111113; }
-
-    /* Authentic iOS Status Bar + Dynamic Island */
     .ios-status-bar {
-      position: relative;
-      z-index: 4;
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      padding: 10px 18px 8px;
+      padding: 8px 16px 7px;
+      background: #090A0C;
+      color: #F5F5F7;
       font-family: var(--en);
     }
-    .ios-status-bar.on-dark { background: var(--sim-bar); color: var(--sim-ink); }
-    .ios-status-bar.on-light { background: #FFFFFF; color: #111113; }
-    .ios-time { font-size: 12px; font-weight: 700; letter-spacing: 0.01em; font-variant-numeric: tabular-nums; justify-self: start; }
+    .ios-time { font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums; justify-self: start; }
     .dynamic-island {
-      width: 84px;
-      height: 23px;
+      width: 72px;
+      height: 19px;
       border-radius: 999px;
       background: #000000;
       position: relative;
-      box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.12);
+      box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.14);
     }
     .dynamic-island::after {
       content: "";
       position: absolute;
-      right: 9px;
+      right: 7px;
       top: 50%;
-      width: 8px;
-      height: 8px;
+      width: 6.5px;
+      height: 6.5px;
       border-radius: 50%;
       transform: translateY(-50%);
       background: radial-gradient(circle at 35% 35%, #2D4566 0%, #0B1220 55%, #000000 100%);
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
     }
-    .ios-icons { justify-self: end; display: inline-flex; align-items: center; gap: 5px; }
-    .ios-icons svg { display: block; fill: currentColor; stroke: none; }
+    .ios-icons { justify-self: end; display: inline-flex; align-items: center; gap: 4px; }
+    .ios-icons svg { fill: currentColor; }
     .ios-icons svg.ios-wifi { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
+    .story-phone-vid {
+      height: min(550px, calc(100vh - 205px));
+      aspect-ratio: 9 / 16;
+      background: #000000;
+    }
+    .ios-home-bar-wrap { padding: 7px 0; display: flex; justify-content: center; background: #090A0C; }
+    .ios-home-bar { width: 98px; height: 3.5px; border-radius: 999px; background: rgba(255, 255, 255, 0.42); }
 
-    /* Flagship Mobile Clinic Website */
-    .mob-luxury-hdr {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 10px 16px 11px;
-      background: var(--sim-bar);
-      border-bottom: 1px solid rgba(128, 128, 128, 0.22);
-    }
-    .mob-brand-stack { min-width: 0; display: grid; gap: 1px; }
-    .mock-name { font-size: 13.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--sim-ink); }
-    .mob-luxury-hdr .mock-name,
-    .pc-hdr .mock-name { font-family: var(--crest); letter-spacing: 0.05em; }
-    .mob-micro-sub { font-size: 9px; font-weight: 600; letter-spacing: 0.08em; color: var(--gold); }
-    .mock-res-btn { font-size: 11px; font-weight: 600; padding: 5px 12px; border-radius: 999px; background: var(--sim-btn); color: #FFFFFF; flex-shrink: 0; letter-spacing: 0.02em; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24); }
-    .mock-vid-vert { width: 100%; aspect-ratio: 4 / 5; overflow: hidden; background: #000000; border-bottom: 1px solid rgba(128, 128, 128, 0.22); }
-    .mock-vid-vert video { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .mob-editorial { padding: 14px 15px 12px; display: grid; gap: 10px; background: var(--sim-bg); }
-    .mock-eyebrow { font-family: var(--en); font-size: 9.5px; font-weight: 600; letter-spacing: 0.14em; color: var(--gold); text-transform: uppercase; line-height: 1.2; }
-    .mock-hl { margin: 0; font-size: clamp(13.5px, 3.65vw, 15.5px); font-weight: 700; line-height: 1.4; letter-spacing: -0.025em; color: var(--sim-ink); }
-    .mob-proof-strip {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      border-top: 1px solid rgba(128, 128, 128, 0.24);
-      border-bottom: 1px solid rgba(128, 128, 128, 0.24);
-      padding: 8px 0;
-    }
-    .mob-proof-cell { text-align: center; padding: 0 4px; display: grid; gap: 1px; }
-    .mob-proof-cell + .mob-proof-cell { border-left: 1px solid rgba(128, 128, 128, 0.22); }
-    .mob-proof-cell em { font-style: normal; font-family: var(--en); font-size: 9px; font-weight: 600; color: var(--gold); font-variant-numeric: tabular-nums; }
-    .mob-proof-cell span { font-size: 10px; font-weight: 600; color: var(--sim-ink); line-height: 1.25; }
-    .mock-action-full {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: 999px;
-      background: var(--sim-btn);
-      color: #FFFFFF;
-      font-size: 12.5px;
-      font-weight: 700;
-      letter-spacing: 0.01em;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26), 0 8px 20px rgba(0, 0, 0, 0.22);
-    }
-    .mock-action-full .ico { width: 14px; height: 14px; }
-    .mock-photo-try { display: none; align-items: center; gap: 10px; padding: 8px; border-radius: 12px; background: var(--sim-surface); border: 1px solid rgba(128, 128, 128, 0.25); }
-    .mock-photo-try.show { display: flex; }
-    .mock-photo-try img { width: 52px; height: 52px; object-fit: cover; border-radius: 8px; flex-shrink: 0; }
-    .mock-photo-try span { font-size: 11px; color: var(--sim-sub); line-height: 1.45; }
-
-    /* iOS Safari Frosted Footer + Home Indicator */
-    .ios-safari-foot {
-      padding: 8px 14px 7px;
-      background: var(--sim-bar);
-      border-top: 1px solid rgba(128, 128, 128, 0.16);
-      display: grid;
-      gap: 8px;
-      justify-items: center;
-    }
-    .ios-safari-foot.on-light { background: #F5F5F7; border-top-color: #E5E7EB; }
-    .safari-pill {
-      width: 100%;
-      height: 30px;
-      border-radius: 10px;
-      padding: 0 12px;
-      background: rgba(128, 128, 128, 0.18);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-family: var(--en);
-      font-size: 10.5px;
-      font-weight: 500;
-      color: var(--sim-ink);
-    }
-    .ios-safari-foot.on-light .safari-pill { background: #E9EBEF; color: #374151; }
-    .safari-pill-mid { display: inline-flex; align-items: center; gap: 4px; }
-    .safari-pill svg { width: 11px; height: 11px; stroke: currentColor; fill: none; stroke-width: 1.8; opacity: 0.72; }
-    .ios-home-bar { width: 116px; height: 4px; border-radius: 999px; background: currentColor; opacity: 0.42; }
-    .ios-safari-foot.on-dark .ios-home-bar { color: var(--sim-ink); }
-    .ios-safari-foot.on-light .ios-home-bar { color: #111113; opacity: 0.85; }
-    .ig-foot-wrap { background: #FFFFFF; display: grid; justify-items: center; padding-bottom: 7px; border-top: 1px solid #EFEFEF; }
-    .ig-foot-nav { width: 100%; display: grid; grid-template-columns: repeat(4, 1fr); justify-items: center; padding: 9px 10px 7px; color: #111113; }
-    .ig-foot-nav svg { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-    .ig-foot-wrap .ios-home-bar { color: #111113; opacity: 0.85; }
-
-    .before-screen { background: #FFFFFF; color: #333333; }
-    .before-bar { padding: 12px 14px; background: #E5E7EB; border-bottom: 1px solid #D1D5DB; font-size: 13px; font-weight: 700; color: #374151; text-align: center; }
-    .before-body { padding: 14px; display: grid; gap: 10px; background: #FFFFFF; }
-    .before-raw-img { height: 120px; background: #D1D5DB; border: 1px solid #9CA3AF; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #4B5563; overflow: hidden; }
-    .before-raw-img img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(0.55) contrast(0.92); }
-    .before-copy { margin: 0; font-size: 12px; line-height: 1.65; color: #4B5563; }
-    .before-tel { display: block; text-align: center; padding: 10px; background: #6B7280; color: #FFFFFF; font-size: 12px; font-weight: 700; border-radius: 4px; }
-
-    /* Photorealistic MacBook Pro Aluminum Chassis */
-    .mac-wrap { width: 100%; max-width: 820px; }
+    /* Desktop Scene 02: Machined Aluminum MacBook Pro (Full-Width 16:9 Full-HD) */
+    .mac-wrap { width: 100%; max-width: 680px; }
     .mac-lid {
       width: 94%;
       margin: 0 auto;
@@ -679,7 +703,7 @@
       position: relative;
       background: #070709;
       border-radius: 17px 17px 4px 4px;
-      padding: 13px 10px 12px;
+      padding: 13px 10px 11px;
     }
     .mac-bezel::before {
       content: "";
@@ -691,9 +715,19 @@
       border-radius: 50%;
       transform: translateX(-50%);
       background: radial-gradient(circle at 35% 35%, #2D4566 0%, #0A0E18 65%, #000000 100%);
-      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
     }
-    .mac-screen { border-radius: 8px; overflow: hidden; background: var(--sim-bg); }
+    .mac-screen { border-radius: 8px; overflow: hidden; background: #0C0D10; }
+    .pc-chrome { display: flex; align-items: center; gap: 10px; padding: 7px 12px; background: #1B1B1F; border-bottom: 1px solid var(--dark-line); }
+    .pc-dots { display: flex; gap: 5px; }
+    .pc-dots i { width: 8px; height: 8px; border-radius: 50%; display: block; }
+    .pc-dots i:nth-child(1) { background: #FF5F56; }
+    .pc-dots i:nth-child(2) { background: #FFBD2E; }
+    .pc-dots i:nth-child(3) { background: #27C93F; }
+    .pc-addr { flex: 1; padding: 2px 10px; border-radius: 6px; background: rgba(255, 255, 255, 0.08); font-family: var(--en); font-size: 10.5px; color: #D1D1D6; text-align: center; }
+    .pc-luxury-bar { display: flex; align-items: center; justify-content: space-between; padding: 9px 14px; background: #101114; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+    .pc-luxury-bar strong { font-family: var(--crest); font-size: 13px; letter-spacing: 0.05em; color: #FFFFFF; }
+    .pc-luxury-bar span { font-size: 10.5px; padding: 3px 10px; border-radius: 999px; border: 1px solid rgba(200, 169, 110, 0.55); color: var(--gold); }
+    .mac-vid { width: 100%; aspect-ratio: 16 / 9; background: #000000; }
     .mac-base {
       position: relative;
       width: 100%;
@@ -713,89 +747,71 @@
       border-radius: 0 0 6px 6px;
       background: rgba(0, 0, 0, 0.38);
     }
-    .pc-chrome { display: flex; align-items: center; gap: 10px; padding: 8px 14px; background: #1B1B1F; border-bottom: 1px solid var(--dark-line); }
-    .pc-dots { display: flex; gap: 6px; flex-shrink: 0; }
-    .pc-dots i { width: 9px; height: 9px; border-radius: 50%; display: block; }
-    .pc-dots i:nth-child(1) { background: #FF5F56; }
-    .pc-dots i:nth-child(2) { background: #FFBD2E; }
-    .pc-dots i:nth-child(3) { background: #27C93F; }
-    .pc-nav-ico { display: none; gap: 4px; color: #86868B; flex-shrink: 0; }
-    @media (min-width: 680px) { .pc-nav-ico { display: inline-flex; } }
-    .pc-nav-ico svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 1.8; }
-    .pc-addr { flex: 1; min-width: 0; padding: 3px 12px; border-radius: 7px; background: rgba(255, 255, 255, 0.08); font-family: var(--en); font-size: 11px; color: #D1D1D6; display: flex; align-items: center; justify-content: center; gap: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .pc-addr svg { width: 10px; height: 10px; stroke: currentColor; fill: none; stroke-width: 1.8; opacity: 0.72; flex-shrink: 0; }
-    .pc-hdr { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px; background: var(--sim-bar); color: var(--sim-ink); border-bottom: 1px solid rgba(128, 128, 128, 0.2); }
-    .pc-hdr-r { display: flex; align-items: center; gap: 16px; }
-    .pc-links { display: none; gap: 16px; font-size: 11px; color: var(--sim-sub); }
-    @media (min-width: 680px) { .pc-links { display: flex; } }
-    .pc-res-pill { font-size: 11px; font-weight: 600; padding: 4px 12px; border-radius: 999px; border: 1px solid rgba(200, 169, 110, 0.55); color: var(--gold); white-space: nowrap; }
-    .pc-grid { display: grid; grid-template-columns: 1fr; gap: 16px; padding: 20px 18px; background: var(--sim-bg); align-items: center; }
-    @media (min-width: 680px) { .pc-grid { grid-template-columns: 0.88fr 1.12fr; gap: 26px; padding: 28px 26px; } }
-    .pc-grid > * { min-width: 0; }
-    .pc-hl { margin: 6px 0 12px; font-size: 18.5px; line-height: 1.42; font-weight: 700; letter-spacing: -0.025em; color: var(--sim-ink); word-break: auto-phrase; text-wrap: balance; }
-    .pc-proof-list { display: grid; gap: 5px; margin: 0 0 14px; padding: 10px 0; border-top: 1px solid rgba(128, 128, 128, 0.22); border-bottom: 1px solid rgba(128, 128, 128, 0.22); font-size: 11.5px; color: var(--sim-ink); }
-    .pc-proof-item { display: flex; align-items: center; gap: 8px; }
-    .pc-proof-item em { font-style: normal; font-family: var(--en); font-size: 10px; font-weight: 600; color: var(--gold); font-variant-numeric: tabular-nums; }
-    .pc-vid { aspect-ratio: 16 / 9; background: #000000; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.12); box-shadow: 0 16px 36px rgba(0, 0, 0, 0.42); }
-    .pc-vid video { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .pc-before-tbl { width: 100%; border-collapse: collapse; font-size: 12px; }
-    .pc-before-tbl th, .pc-before-tbl td { border: 1px solid #D1D5DB; padding: 8px 10px; text-align: left; color: #374151; }
-    .pc-before-tbl th { background: #F3F4F6; width: 32%; }
 
-    /* Authentic Instagram App inside Titanium iPhone */
-    .ig-screen { background: #FFFFFF; color: #111827; }
-    .ig-top { display: flex; align-items: center; justify-content: space-between; padding: 6px 15px 10px; border-bottom: 1px solid #EFEFEF; font-size: 13px; font-weight: 700; }
-    .ig-handle-wrap { display: inline-flex; align-items: center; gap: 4px; }
-    .ig-handle-wrap svg { width: 12px; height: 12px; stroke: #111827; fill: none; stroke-width: 1.8; }
-    .ig-top-menu svg { width: 18px; height: 18px; stroke: #111827; fill: none; stroke-width: 1.8; }
-    .ig-prof { padding: 12px 15px 10px; display: grid; gap: 9px; }
-    .ig-prof-row { display: flex; align-items: center; gap: 14px; }
-    .ig-ava-ring { width: 58px; height: 58px; padding: 2px; border-radius: 50%; background: linear-gradient(135deg, #E2C68C 0%, #B89352 50%, #F1DEC0 100%); flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
-    .ig-ava-ring.stale { background: #D1D5DB; }
-    .ig-ava { width: 100%; height: 100%; border-radius: 50%; border: 2px solid #FFFFFF; background: #141417; color: #F5F5F7; font-family: var(--crest); font-size: 19px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
-    .ig-ava.stale { background: #9CA3AF; }
-    .ig-stats { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; gap: 4px; }
-    .ig-stats strong { display: block; font-size: 13.5px; line-height: 1.2; }
-    .ig-stats span { font-size: 10.5px; color: #6B7280; }
-    .ig-bio { font-size: 11.5px; line-height: 1.54; color: #1F2937; }
-    .ig-bio strong { display: block; margin-bottom: 2px; }
-    .ig-link { display: inline-block; margin-top: 5px; padding: 3px 9px; border-radius: 6px; background: #F5F5F7; color: var(--blue); font-size: 10.5px; font-weight: 600; }
-    .ig-stale-lbl { display: inline-block; margin-bottom: 4px; padding: 2px 8px; border-radius: 4px; background: #FEE2E2; color: #991B1B; font-size: 10.5px; font-weight: 700; }
-    .ig-tabs { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid #EFEFEF; }
-    .ig-tab-ico { display: flex; align-items: center; justify-content: center; padding: 7px 0; color: #9CA3AF; border-bottom: 1.5px solid transparent; }
-    .ig-tab-ico.active { color: #111113; border-bottom-color: #111113; }
-    .ig-tab-ico svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.8; }
-    .ig-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px; background: #FFFFFF; }
-    .ig-pin { position: relative; border: 0; padding: 0; aspect-ratio: 3 / 4; background: #000000; cursor: pointer; overflow: hidden; display: block; text-align: left; }
-    .ig-pin img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.25s var(--ease); }
-    .ig-pin:hover img { transform: scale(1.05); }
-    .ig-pin.active { outline: 2px solid var(--blue); outline-offset: -2px; }
-    .ig-pin-tag { position: absolute; top: 4px; left: 4px; background: rgba(0, 0, 0, 0.78); color: #FFFFFF; font-size: 9.5px; font-weight: 600; padding: 2px 5px; border-radius: 4px; }
-    .ig-pin-cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 5px 5px; background: linear-gradient(transparent, rgba(0, 0, 0, 0.88)); color: #FFFFFF; font-size: 9.5px; font-weight: 600; line-height: 1.25; }
-    .ig-player { background: #000000; padding: 8px; display: grid; gap: 5px; }
-    .ig-player video { width: 100%; aspect-ratio: 9 / 14; max-height: 280px; object-fit: cover; border-radius: 10px; background: #000000; display: block; }
-    .ig-player video.is-wide { aspect-ratio: 16 / 9; object-fit: contain; }
-    .ig-player-meta { display: flex; justify-content: space-between; font-size: 10.5px; color: #F5F5F7; }
-    .ig-dull { aspect-ratio: 3 / 4; background: #E5E7EB; display: flex; align-items: center; justify-content: center; text-align: center; padding: 8px; font-size: 10.5px; color: #6B7280; }
-    .ig-note { padding: 8px 14px; background: #F5F5F7; color: #1D1D1F; font-size: 11px; line-height: 1.5; }
+    /* Desktop Scene 03: Luxury 3D Spine 9:16 + Pinned-Reel Stack */
+    .ig-showcase-wrap {
+      display: grid;
+      grid-template-columns: auto minmax(200px, 240px);
+      gap: 24px;
+      align-items: center;
+    }
+    .pin-stack { display: grid; gap: 10px; }
+    .pin-card {
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: var(--obs-2);
+      border: 1px solid var(--dark-line);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--dark-muted);
+    }
+    .pin-card.is-live {
+      border-color: rgba(200, 169, 110, 0.65);
+      background: rgba(200, 169, 110, 0.08);
+      color: #FFFFFF;
+    }
+    .pin-card img { width: 42px; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 7px; flex-shrink: 0; border: 1px solid rgba(255, 255, 255, 0.14); }
+    .pin-card span { display: block; font-size: 10px; font-weight: 700; color: var(--gold); letter-spacing: 0.04em; }
+    .pin-card strong { display: block; font-size: 13px; color: #FFFFFF; line-height: 1.3; }
+    .pin-card small { display: block; font-size: 11px; color: var(--dark-muted); line-height: 1.35; }
 
-    .preview-footer-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin-top: 8px; }
-    .micro-toggle { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--dark-line-strong); background: var(--obs-2); color: var(--dark-text); font-size: 13px; font-weight: 600; cursor: pointer; }
-    .micro-toggle:hover { border-color: #FFFFFF; }
-    .sim-more { width: 100%; max-width: 780px; margin: 14px auto 0; border: 1px solid var(--dark-line); border-radius: 18px; background: var(--obs-2); overflow: hidden; }
-    .sim-more summary { list-style: none; min-height: 48px; padding: 0 18px; display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 600; color: var(--dark-muted); cursor: pointer; }
-    .sim-more summary::-webkit-details-marker { display: none; }
-    .sim-more[open] summary { color: #FFFFFF; border-bottom: 1px solid var(--dark-line); }
-    .sim-more-body { padding: 16px 18px; display: grid; gap: 14px; }
-    .tone-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    @media (min-width: 680px) { .tone-row { grid-template-columns: repeat(4, 1fr); } }
-    .tone-btn { min-height: 44px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--dark-line); background: var(--obs-1); color: var(--dark-muted); font-size: 12px; font-weight: 600; cursor: pointer; }
-    .tone-btn[aria-pressed="true"] { border-color: var(--gold); color: #FFFFFF; background: rgba(200, 169, 110, 0.14); }
-    .sim-upload-btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; padding: 0 18px; border-radius: 12px; border: 1px solid var(--dark-line-strong); background: var(--obs-3); color: #F5F5F7; font-size: 13px; font-weight: 600; cursor: pointer; }
-    .sim-photo-note { font-size: 12px; color: var(--gold); display: none; }
-    .sim-photo-note.show { display: block; }
+    .story-cta-wrap { margin-top: 48px; text-align: center; }
 
-    /* Section 4: Bento Grid with Real Media & Specular Sheen */
+    /* Section 4: Scroll-Illuminated Kinetic Statement + Business Bridge + Bento */
+    .kinetic-statement {
+      max-width: 820px;
+      margin: 0 auto 48px;
+      display: grid;
+      gap: 8px;
+    }
+    .ks-line {
+      margin: 0;
+      font-size: clamp(23px, 4.2vw, 40px);
+      line-height: 1.34;
+      letter-spacing: -0.035em;
+      font-weight: 700;
+      color: var(--lit-text);
+    }
+    .biz-bridge-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 18px; }
+    @media (min-width: 820px) { .biz-bridge-grid { grid-template-columns: repeat(3, 1fr); gap: 18px; } }
+    .biz-card {
+      background: var(--lit-0);
+      border: 1px solid var(--lit-line);
+      border-radius: 24px;
+      padding: 24px 22px;
+      display: grid;
+      gap: 10px;
+      align-content: start;
+    }
+    .biz-num { font-size: 11px; font-weight: 700; letter-spacing: 0.05em; color: var(--blue); font-variant-numeric: tabular-nums; }
+    .biz-card h3 { margin: 0; font-size: 18px; line-height: 1.38; letter-spacing: -0.025em; color: var(--lit-text); }
+    .biz-sub-lbl { font-size: 10.5px; font-weight: 700; letter-spacing: 0.04em; color: var(--lit-muted); margin-bottom: 2px; }
+    .biz-sub-lbl.is-effect { color: var(--blue); }
+    .biz-pain { margin: 0; font-size: 13px; line-height: 1.6; color: var(--lit-muted); padding: 10px 12px; border-radius: 12px; background: var(--lit-1); }
+    .biz-effect { margin: 0; font-size: 13.5px; line-height: 1.68; color: var(--lit-text); }
+    .biz-effect strong { color: var(--lit-text); font-weight: 700; }
+
     .bento-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
     @media (min-width: 820px) {
       .bento-grid { grid-template-columns: repeat(12, 1fr); gap: 18px; }
@@ -815,7 +831,6 @@
       justify-content: space-between;
       gap: 18px;
       min-width: 0;
-      transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease);
     }
     .bento-card.dark {
       background: var(--obs-2);
@@ -833,27 +848,25 @@
         transition: opacity 0.25s ease;
         pointer-events: none;
       }
-      .sheen-card.dark::before, .sheen-card.vip::before {
-        background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(200, 169, 110, 0.14), transparent 60%);
+      .bento-card.dark.sheen-card::before,
+      .price-card.vip.sheen-card::before {
+        background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(200, 169, 110, 0.15), transparent 60%);
       }
       .sheen-card:hover::before { opacity: 1; }
-      .bento-card:hover, .price-card:hover { transform: translateY(-3px); }
     }
-    .bento-kicker { font-size: 12px; font-weight: 600; color: var(--lit-muted); display: inline-flex; align-items: center; gap: 6px; }
+    .bento-kicker { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--lit-muted); margin-bottom: 6px; }
     .bento-card.dark .bento-kicker { color: var(--gold); }
-    .bento-card h3 { font-size: clamp(20px, 3vw, 26px); line-height: 1.32; letter-spacing: -0.03em; font-weight: 700; margin: 6px 0 10px; }
-    .bento-card p { margin: 0; font-size: 14px; line-height: 1.78; color: var(--lit-muted); }
+    .bento-card h3 { margin: 0 0 8px; font-size: clamp(20px, 2.8vw, 26px); line-height: 1.3; letter-spacing: -0.03em; }
+    .bento-card p { margin: 0; font-size: 14px; line-height: 1.75; color: var(--lit-muted); }
     .bento-card.dark p { color: var(--dark-muted); }
-    .bento-num { font-family: "Inter", sans-serif; font-size: clamp(52px, 7vw, 84px); font-weight: 700; line-height: 0.95; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; color: var(--lit-text); }
-    .bento-card.dark .bento-num { background: var(--gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .bento-num { font-size: clamp(50px, 7.5vw, 72px); font-weight: 700; letter-spacing: -0.045em; line-height: 1; font-variant-numeric: tabular-nums; }
     .bento-unit { font-size: 20px; font-weight: 600; margin-left: 4px; color: var(--lit-muted); }
     .bento-card.dark .bento-unit { color: var(--dark-muted); }
 
-    /* Real Poster Thumbnails inside Bento Tile 1 */
     .reel-schema { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 12px; border-radius: 18px; background: var(--lit-1); border: 1px solid var(--lit-line); }
     .reel-slot {
       position: relative;
-      aspect-ratio: 3 / 4;
+      aspect-ratio: 9 / 16;
       border-radius: 12px;
       background: #0A0A0C;
       overflow: hidden;
@@ -863,12 +876,12 @@
       padding: 8px;
     }
     .reel-slot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s var(--ease); }
-    .reel-slot:hover img { transform: scale(1.06); }
+    .reel-slot:hover img { transform: scale(1.04); }
     .reel-slot::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.08) 55%, rgba(0, 0, 0, 0.38) 100%);
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.86) 0%, rgba(0, 0, 0, 0.05) 55%, rgba(0, 0, 0, 0.35) 100%);
       pointer-events: none;
     }
     .reel-slot span, .reel-slot strong { position: relative; z-index: 1; color: #FFFFFF; }
@@ -888,7 +901,10 @@
     }
     .reel-slot strong { font-size: 12px; line-height: 1.25; }
 
+    .bento-compliance-row { display: grid; grid-template-columns: 1fr; gap: 18px; align-items: center; }
+    @media (min-width: 820px) { .bento-compliance-row { grid-template-columns: 1.35fr 0.65fr; gap: 28px; } }
     .compliance-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    @media (min-width: 820px) { .bento-compliance-row .compliance-pills { justify-content: flex-end; } }
     .comp-pill {
       display: inline-flex;
       align-items: center;
@@ -911,118 +927,7 @@
     .flow-arrow { display: none; color: rgba(0, 0, 0, 0.25); }
     @media (min-width: 780px) { .flow-arrow { display: flex; align-items: center; justify-content: center; padding-top: 24px; } }
 
-    /* Section 5: 3-Version Studio, LITE/STANDARD/VIP Pricing & Spec Table */
-    .trio-seg { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 16px; }
-    @media (min-width: 720px) { .trio-seg { grid-template-columns: repeat(3, 1fr); gap: 12px; } }
-    .trio-btn { text-align: left; padding: 16px 20px; border-radius: 18px; border: 1px solid var(--lit-line-strong); background: var(--lit-1); color: var(--lit-text); min-height: 68px; cursor: pointer; transition: border-color 0.2s ease, background 0.2s ease; }
-    .trio-btn[aria-selected="true"] { border: 2px solid var(--blue); background: #FFFFFF; }
-    .trio-meta { display: flex; align-items: center; justify-content: space-between; font-size: 11px; font-weight: 600; color: var(--lit-muted); margin-bottom: 3px; }
-    .trio-rec { padding: 2px 8px; border-radius: 999px; background: var(--blue); color: #FFFFFF; font-size: 10px; }
-    .trio-title { font-size: 16px; font-weight: 700; }
-    .trio-panel { background: var(--lit-1); border-radius: 24px; padding: 26px 22px; display: grid; grid-template-columns: 1fr; gap: 18px; margin-bottom: 40px; }
-    @media (min-width: 780px) { .trio-panel { grid-template-columns: 1.15fr 1fr; padding: 32px; gap: 32px; } }
-    .trio-panel h3 { margin: 0 0 8px; font-size: 20px; letter-spacing: -0.025em; }
-    .trio-panel p { margin: 0; font-size: 14px; color: var(--lit-muted); line-height: 1.8; }
-    .trio-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 9px; }
-    .trio-list li { display: flex; align-items: flex-start; gap: 9px; font-size: 14px; line-height: 1.55; }
-
-    .monitor-card {
-      background:
-        radial-gradient(ellipse 60% 90% at 85% 50%, rgba(200, 169, 110, 0.16), transparent 65%),
-        var(--obs-2);
-      color: var(--dark-text);
-      border: 1px solid rgba(200, 169, 110, 0.48);
-      border-radius: 28px;
-      padding: 28px 24px;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 18px;
-      align-items: center;
-      margin-bottom: 20px;
-      box-shadow: inset 0 1px 0 rgba(234, 216, 184, 0.28), 0 24px 54px rgba(0, 0, 0, 0.16);
-    }
-    @media (min-width: 820px) { .monitor-card { grid-template-columns: 1.4fr auto auto; gap: 28px; padding: 34px 36px; } }
-    .monitor-tag { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; color: var(--gold); letter-spacing: 0.04em; margin-bottom: 6px; }
-    .monitor-off-pill { padding: 2px 8px; border-radius: 999px; background: var(--gold); color: #0A0A0C; font-size: 11px; font-weight: 700; }
-    .monitor-card h3 { margin: 0 0 6px; font-size: clamp(20px, 3.6vw, 25px); letter-spacing: -0.025em; }
-    .monitor-card p { margin: 0; font-size: 13px; color: var(--dark-muted); line-height: 1.72; }
-    .monitor-price { font-size: 38px; font-weight: 700; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; color: #FFFFFF; line-height: 1.05; white-space: nowrap; }
-    .monitor-reg { font-size: 12px; color: var(--dark-muted); text-decoration: line-through; }
-
-    .guides-row { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 24px; }
-    @media (min-width: 780px) { .guides-row { grid-template-columns: repeat(3, 1fr); gap: 14px; } }
-    .guide-tile { background: var(--lit-1); border: 1px solid var(--lit-line); border-radius: 20px; padding: 18px 20px; }
-    .guide-tile span { font-size: 11px; font-weight: 700; color: var(--gold); font-variant-numeric: tabular-nums; }
-    .guide-tile h4 { margin: 3px 0 5px; font-size: 15px; font-weight: 700; }
-    .guide-tile p { margin: 0; font-size: 13px; color: var(--lit-muted); line-height: 1.6; }
-
-    .price-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
-    @media (min-width: 820px) { .price-grid { grid-template-columns: repeat(3, 1fr); gap: 18px; } }
-    .price-card {
-      position: relative;
-      overflow: hidden;
-      background: var(--lit-0);
-      border: 1px solid var(--lit-line-strong);
-      border-radius: 24px;
-      padding: 28px 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease);
-    }
-    .price-card.featured {
-      border: 2px solid var(--blue);
-      box-shadow: 0 20px 46px rgba(0, 113, 227, 0.12);
-    }
-    .price-card.vip {
-      background:
-        radial-gradient(ellipse 80% 50% at 80% 0%, rgba(200, 169, 110, 0.18), transparent 65%),
-        #121316;
-      border: 1px solid rgba(200, 169, 110, 0.62);
-      color: var(--dark-text);
-      box-shadow: inset 0 1px 0 rgba(234, 216, 184, 0.35), 0 24px 52px rgba(0, 0, 0, 0.2);
-    }
-    .p-tier { display: inline-block; align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; color: var(--lit-muted); margin-bottom: 8px; }
-    .price-card.featured .p-tier { color: var(--blue); }
-    .price-card.vip .p-tier { padding: 3px 10px; border-radius: 999px; background: rgba(200, 169, 110, 0.18); border: 1px solid rgba(200, 169, 110, 0.5); color: #EAD8B8; }
-    .price-card h3 { margin: 0 0 4px; font-size: 21px; font-weight: 700; letter-spacing: -0.02em; }
-    .p-sub { margin: 0 0 14px; font-size: 12px; color: var(--lit-muted); }
-    .price-card.vip .p-sub { color: var(--dark-muted); }
-    .p-val { font-size: 34px; font-weight: 700; letter-spacing: -0.035em; font-variant-numeric: tabular-nums; margin-bottom: 16px; }
-    .p-val span { font-size: 13px; font-weight: 400; color: var(--lit-muted); margin-left: 4px; }
-    .price-card.vip .p-val span { color: var(--dark-muted); }
-    .p-list { margin: 0 0 24px; padding: 14px 0 0; border-top: 1px solid var(--lit-line); list-style: none; display: grid; gap: 9px; font-size: 14px; }
-    .price-card.vip .p-list { border-top-color: var(--dark-line); }
-    .p-list li { display: flex; align-items: flex-start; gap: 8px; line-height: 1.55; }
-    .price-card.vip .ico { stroke: var(--gold); }
-
-    .sub-strip { margin-top: 18px; padding: 20px 24px; border-radius: 20px; background: var(--lit-1); border: 1px solid var(--lit-line); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
-    .sub-strip h4 { margin: 0 0 3px; font-size: 16px; font-weight: 700; }
-    .sub-strip p { margin: 0; font-size: 13px; color: var(--lit-muted); }
-    .sub-price { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
-    .sub-price span { font-size: 12px; font-weight: 400; color: var(--lit-muted); }
-
-    .spec-table-wrap { margin-top: 28px; border: 1px solid var(--lit-line); border-radius: 20px; overflow: hidden; background: var(--lit-0); }
-    .spec-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    .spec-table th, .spec-table td { padding: 13px 12px; border-bottom: 1px solid var(--lit-line); text-align: left; vertical-align: top; }
-    .spec-table tr:last-child th, .spec-table tr:last-child td { border-bottom: 0; }
-    .spec-table thead th { background: var(--lit-1); font-weight: 700; font-size: 12px; }
-    .spec-table thead th.ours-col { background: var(--obs-2); color: #FFFFFF; }
-    .spec-table tbody th { font-weight: 600; color: var(--lit-muted); width: 22%; }
-    .spec-table td.ours-col { background: #F0F6FC; font-weight: 700; }
-    @media (max-width: 679px) {
-      .spec-table thead th { font-size: 11px; padding: 10px 6px; }
-      .spec-table tbody th, .spec-table tbody td { font-size: 11px; padding: 10px 6px; word-break: break-word; }
-    }
-
-    .promise-bar { margin-top: 16px; display: grid; grid-template-columns: 1fr; gap: 8px; padding: 16px 20px; border-radius: 16px; border: 1px solid var(--lit-line); background: var(--lit-1); font-size: 13px; font-weight: 600; }
-    @media (min-width: 780px) { .promise-bar { grid-template-columns: repeat(3, 1fr); text-align: center; } }
-
-    /* Progressive Disclosure Drawers (Pricing / Prep / Inline Form Tip) */
-    @keyframes drawerReveal {
-      from { opacity: 0; transform: translateY(-4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    /* Drawers (Shared Apple-Clean Accordion) */
     .drawer-stack { margin-top: 24px; display: grid; gap: 10px; }
     .info-drawer,
     .prep-drawer,
@@ -1033,15 +938,10 @@
       overflow: hidden;
       transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
     }
-    .info-drawer:hover,
-    .prep-drawer:hover,
-    .biz-drawer:hover { border-color: rgba(0, 0, 0, 0.26); }
-    .info-drawer[open],
-    .prep-drawer[open],
-    .biz-drawer[open] { border-color: rgba(0, 113, 227, 0.35); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.04); }
-    .info-drawer summary,
-    .prep-drawer summary,
-    .biz-drawer summary {
+    .biz-drawer { margin-top: 18px; }
+    .info-drawer:hover, .prep-drawer:hover, .biz-drawer:hover { border-color: rgba(0, 0, 0, 0.26); }
+    .info-drawer[open], .prep-drawer[open], .biz-drawer[open] { border-color: rgba(0, 113, 227, 0.35); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.04); }
+    .info-drawer summary, .prep-drawer summary, .biz-drawer summary {
       list-style: none;
       min-height: 54px;
       padding: 14px 20px;
@@ -1057,40 +957,17 @@
     .info-drawer summary::-webkit-details-marker,
     .prep-drawer summary::-webkit-details-marker,
     .biz-drawer summary::-webkit-details-marker { display: none; }
-    .drawer-chev {
-      flex-shrink: 0;
-      color: var(--lit-muted);
-      transition: transform 0.24s var(--ease), color 0.2s ease;
-    }
+    .drawer-chev { flex-shrink: 0; color: var(--lit-muted); transition: transform 0.24s var(--ease), color 0.2s ease; }
     .info-drawer[open] .drawer-chev,
     .prep-drawer[open] .drawer-chev,
     .biz-drawer[open] .drawer-chev { transform: rotate(180deg); color: var(--blue); }
+    .drawer-body {
+      padding: 0 20px 20px;
+      border-top: 1px solid var(--lit-line);
+      overflow-x: auto;
+      animation: drawerReveal 0.22s var(--ease);
+    }
 
-    /* Section 4: Business Growth Bridge + Deep-Reader ROI Drawer */
-    .biz-bridge-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-      margin-bottom: 18px;
-    }
-    @media (min-width: 820px) { .biz-bridge-grid { grid-template-columns: repeat(3, 1fr); gap: 18px; } }
-    .biz-card {
-      background: var(--lit-0);
-      border: 1px solid var(--lit-line);
-      border-radius: 24px;
-      padding: 24px 22px;
-      display: grid;
-      gap: 10px;
-      align-content: start;
-    }
-    .biz-num { font-size: 11px; font-weight: 700; letter-spacing: 0.05em; color: var(--blue); font-variant-numeric: tabular-nums; }
-    .biz-card h3 { margin: 0; font-size: 18px; line-height: 1.38; letter-spacing: -0.025em; color: var(--lit-text); }
-    .biz-sub-lbl { font-size: 10.5px; font-weight: 700; letter-spacing: 0.04em; color: var(--lit-muted); margin-bottom: 2px; }
-    .biz-sub-lbl.is-effect { color: var(--blue); }
-    .biz-pain { margin: 0; font-size: 13px; line-height: 1.6; color: var(--lit-muted); padding: 10px 12px; border-radius: 12px; background: var(--lit-1); }
-    .biz-effect { margin: 0; font-size: 13.5px; line-height: 1.68; color: var(--lit-text); }
-    .biz-effect strong { color: var(--lit-text); font-weight: 700; }
-    .biz-drawer { margin-top: 18px; }
     .biz-math-grid { margin-top: 16px; display: grid; grid-template-columns: 1fr; gap: 14px; }
     @media (min-width: 780px) { .biz-math-grid { grid-template-columns: 1fr 1fr; gap: 16px; } }
     .biz-math-card {
@@ -1105,30 +982,114 @@
     .biz-math-card h4 { margin: 0; font-size: 15px; font-weight: 700; color: var(--lit-text); }
     .biz-math-card p { margin: 0; font-size: 13px; line-height: 1.75; color: var(--lit-text); }
     .biz-math-note { font-size: 11.5px; color: var(--lit-muted); }
-    .biz-anxiety-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 13px; line-height: 1.6; color: var(--lit-text); }
+    .biz-anxiety-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 13px; line-height: 1.6; }
     .biz-anxiety-list li { display: grid; gap: 2px; padding-bottom: 8px; border-bottom: 1px solid rgba(0, 0, 0, 0.06); }
     .biz-anxiety-list li:last-child { padding-bottom: 0; border-bottom: 0; }
     .biz-anxiety-list strong { font-size: 12.5px; color: var(--lit-muted); font-weight: 600; }
     .biz-anxiety-list span { color: var(--lit-text); font-weight: 600; }
-    .drawer-body {
-      padding: 0 20px 20px;
-      border-top: 1px solid var(--lit-line);
-      overflow-x: auto;
-      animation: drawerReveal 0.22s var(--ease);
+
+    /* Section 5: Pricing (Monitor + LITE / STANDARD / VIP + Collapsed Details) */
+    .monitor-card {
+      background: linear-gradient(135deg, #111113 0%, #1B1813 100%);
+      color: #F5F5F7;
+      border: 1px solid rgba(200, 169, 110, 0.42);
+      border-radius: 26px;
+      padding: 28px 24px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: center;
+      margin-bottom: 24px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 24px 60px rgba(0, 0, 0, 0.12);
     }
-    .drawer-body .spec-table-wrap { margin-top: 16px; border-radius: 14px; overflow-x: auto; }
-    .drawer-body .sub-strip { margin-top: 16px; border-radius: 14px; }
-    .drawer-body .trio-seg { margin-top: 16px; margin-bottom: 12px; }
-    .drawer-body .trio-panel { padding: 20px; border-radius: 16px; }
-    .drawer-body .guides-row { margin-top: 14px; }
+    @media (min-width: 820px) { .monitor-card { grid-template-columns: 1.35fr 0.8fr auto; padding: 34px 36px; gap: 28px; } }
+    .monitor-tag { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; color: var(--gold); margin-bottom: 8px; }
+    .monitor-off-pill { padding: 2px 9px; border-radius: 999px; background: var(--gold); color: #111113; font-size: 11px; font-weight: 700; }
+    .monitor-card h3 { margin: 0 0 6px; font-size: clamp(20px, 2.8vw, 24px); letter-spacing: -0.025em; }
+    .monitor-card p { margin: 0; font-size: 13px; color: var(--dark-muted); line-height: 1.65; }
+    .monitor-reg { font-size: 12px; color: var(--dark-muted); text-decoration: line-through; font-variant-numeric: tabular-nums; }
+    .monitor-price { font-size: clamp(32px, 5vw, 42px); font-weight: 700; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; line-height: 1.1; }
 
-    /* Bento Compliance Horizontal Split */
-    .bento-compliance-row { display: grid; grid-template-columns: 1fr; gap: 18px; align-items: center; }
-    @media (min-width: 820px) { .bento-compliance-row { grid-template-columns: 1.35fr 0.65fr; gap: 28px; } }
-    .bento-compliance-row .compliance-pills { justify-content: flex-start; }
-    @media (min-width: 820px) { .bento-compliance-row .compliance-pills { justify-content: flex-end; } }
+    .price-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 820px) { .price-grid { grid-template-columns: repeat(3, 1fr); gap: 18px; } }
+    .price-card {
+      position: relative;
+      overflow: hidden;
+      background: var(--lit-0);
+      border: 1px solid var(--lit-line-strong);
+      border-radius: 26px;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .price-card.featured {
+      border: 2px solid var(--blue);
+      box-shadow: 0 22px 54px rgba(0, 113, 227, 0.14);
+    }
+    .price-card.vip {
+      background: linear-gradient(155deg, #0D0D0F 0%, #1C1812 100%);
+      border: 1px solid rgba(200, 169, 110, 0.52);
+      color: #F5F5F7;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 26px 64px rgba(0, 0, 0, 0.22);
+    }
+    .p-tier { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; color: var(--lit-muted); margin-bottom: 8px; }
+    .price-card.featured .p-tier { color: var(--blue); }
+    .price-card.vip .p-tier { padding: 3px 10px; border-radius: 999px; background: rgba(200, 169, 110, 0.18); border: 1px solid rgba(200, 169, 110, 0.5); color: #EAD8B8; }
+    .price-card h3 { margin: 0 0 4px; font-size: 21px; font-weight: 700; letter-spacing: -0.02em; }
+    .p-sub { margin: 0 0 14px; font-size: 12.5px; color: var(--lit-muted); }
+    .price-card.vip .p-sub { color: var(--dark-muted); }
+    .p-val { font-size: 34px; font-weight: 700; letter-spacing: -0.035em; font-variant-numeric: tabular-nums; margin-bottom: 16px; }
+    .p-val span { font-size: 13px; font-weight: 400; color: var(--lit-muted); margin-left: 4px; }
+    .price-card.vip .p-val span { color: var(--dark-muted); }
+    .p-list { margin: 0 0 24px; padding: 14px 0 0; border-top: 1px solid var(--lit-line); list-style: none; display: grid; gap: 9px; font-size: 14px; }
+    .price-card.vip .p-list { border-top-color: var(--dark-line); }
+    .p-list li { display: flex; align-items: flex-start; gap: 8px; line-height: 1.55; }
+    .price-card.vip .ico { stroke: var(--gold); }
 
-    /* Section 5.5: Effortless 3-Step Flow (Post-Application Shooting Guide) */
+    /* Trio Switcher & Spec Table inside Drawer */
+    .trio-seg { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 16px; margin-bottom: 12px; }
+    @media (min-width: 720px) { .trio-seg { grid-template-columns: repeat(3, 1fr); gap: 12px; } }
+    .trio-btn { text-align: left; padding: 14px 18px; border-radius: 16px; border: 1px solid var(--lit-line-strong); background: var(--lit-1); color: var(--lit-text); min-height: 64px; cursor: pointer; }
+    .trio-btn[aria-selected="true"] { border: 2px solid var(--blue); background: #FFFFFF; }
+    .trio-meta { display: flex; align-items: center; justify-content: space-between; font-size: 11px; font-weight: 600; color: var(--lit-muted); margin-bottom: 3px; }
+    .trio-rec { color: var(--blue); font-weight: 700; }
+    .trio-title { font-size: 15px; font-weight: 700; }
+    .trio-panel { background: var(--lit-1); border: 1px solid var(--lit-line); border-radius: 16px; padding: 20px; display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 780px) { .trio-panel { grid-template-columns: 1.15fr 0.85fr; align-items: center; } }
+    .trio-panel h3 { margin: 0 0 6px; font-size: 18px; }
+    .trio-panel p { margin: 0; font-size: 13.5px; color: var(--lit-muted); }
+    .trio-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 13.5px; }
+    .trio-list li { display: flex; align-items: flex-start; gap: 8px; }
+    .trio-list .ico { color: var(--blue); margin-top: 3px; }
+    .guides-row { margin-top: 14px; display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 780px) { .guides-row { grid-template-columns: repeat(3, 1fr); } }
+    .guide-tile { background: var(--lit-1); border: 1px solid var(--lit-line); border-radius: 14px; padding: 14px 16px; }
+    .guide-tile span { font-size: 11px; font-weight: 700; color: var(--gold); font-variant-numeric: tabular-nums; }
+    .guide-tile h4 { margin: 2px 0 4px; font-size: 14px; font-weight: 700; }
+    .guide-tile p { margin: 0; font-size: 12.5px; color: var(--lit-muted); line-height: 1.55; }
+
+    .spec-table-wrap { margin-top: 16px; border: 1px solid var(--lit-line); border-radius: 14px; overflow-x: auto; background: var(--lit-0); }
+    .spec-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .spec-table th, .spec-table td { padding: 12px 10px; border-bottom: 1px solid var(--lit-line); text-align: left; vertical-align: top; }
+    .spec-table tr:last-child th, .spec-table tr:last-child td { border-bottom: 0; }
+    .spec-table thead th { background: var(--lit-1); font-weight: 700; font-size: 12px; }
+    .spec-table thead th.ours-col { background: var(--obs-2); color: #FFFFFF; }
+    .spec-table tbody th { font-weight: 600; color: var(--lit-muted); width: 22%; }
+    .spec-table td.ours-col { background: #F0F6FC; font-weight: 700; }
+    @media (max-width: 679px) {
+      .spec-table thead th, .spec-table tbody th, .spec-table tbody td { font-size: 11px; padding: 9px 6px; word-break: break-word; }
+    }
+    .sub-strip { margin-top: 16px; padding: 18px 20px; border-radius: 14px; background: var(--lit-1); border: 1px solid var(--lit-line); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .sub-strip h4 { margin: 0 0 3px; font-size: 15px; font-weight: 700; }
+    .sub-strip p { margin: 0; font-size: 13px; color: var(--lit-muted); }
+    .sub-price { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .sub-price span { font-size: 12px; font-weight: 400; color: var(--lit-muted); }
+
+    .promise-bar { margin-top: 16px; display: grid; grid-template-columns: 1fr; gap: 8px; padding: 16px 20px; border-radius: 16px; border: 1px solid var(--lit-line); background: var(--lit-1); font-size: 13px; font-weight: 600; }
+    @media (min-width: 780px) { .promise-bar { grid-template-columns: repeat(3, 1fr); text-align: center; } }
+
+    /* Section 5.5: Effortless 3-Step Flow */
     .easy-flow-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
     @media (min-width: 820px) { .easy-flow-grid { grid-template-columns: repeat(3, 1fr); gap: 18px; } }
     .easy-step-card {
@@ -1144,176 +1105,14 @@
     .easy-step-card h3 { margin: 0; font-size: 19px; line-height: 1.35; letter-spacing: -0.025em; color: var(--lit-text); }
     .easy-step-card p { margin: 0; font-size: 14px; line-height: 1.72; color: var(--lit-muted); }
     .easy-step-card p strong { color: var(--lit-text); font-weight: 700; }
+    .prep-drawers { margin-top: 18px; display: grid; gap: 10px; }
     .post-guide-grid { margin-top: 16px; display: grid; grid-template-columns: 1fr; gap: 14px; }
     @media (min-width: 780px) { .post-guide-grid { grid-template-columns: 1fr 1fr; gap: 16px; } }
-    .post-guide-card {
-      padding: 16px 18px;
-      border-radius: 14px;
-      background: var(--lit-1);
-      border: 1px solid var(--lit-line);
-      display: grid;
-      gap: 6px;
-      align-content: start;
-    }
+    .post-guide-card { padding: 16px 18px; border-radius: 14px; background: var(--lit-1); border: 1px solid var(--lit-line); display: grid; gap: 6px; align-content: start; }
     .post-guide-card h4 { margin: 0; font-size: 14px; font-weight: 700; color: var(--lit-text); }
     .post-guide-card p { margin: 0; font-size: 13px; line-height: 1.7; color: var(--lit-muted); }
 
-    /* Section 5.5: Prep & Photo Shooting Guide */
-    .prep-summary-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
-    @media (min-width: 780px) { .prep-summary-grid { grid-template-columns: 1.15fr 0.85fr; gap: 18px; } }
-    .prep-card {
-      background: var(--lit-0);
-      border: 1px solid var(--lit-line);
-      border-radius: 24px;
-      padding: 26px 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 18px;
-    }
-    @media (min-width: 780px) { .prep-card { padding: 30px 28px; } }
-    .prep-card-head .prep-num {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      color: var(--blue);
-      margin-bottom: 6px;
-    }
-    .prep-card h3 { margin: 0 0 10px; font-size: 20px; line-height: 1.35; letter-spacing: -0.025em; }
-    .prep-points { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 14px; line-height: 1.65; color: var(--lit-text); }
-    .prep-points li { display: flex; align-items: flex-start; gap: 8px; }
-    .prep-points .ico { color: var(--blue); margin-top: 4px; flex-shrink: 0; }
-    .prep-points strong { font-weight: 700; }
-
-    .dir-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      padding: 12px;
-      border-radius: 16px;
-      background: var(--lit-1);
-      border: 1px solid var(--lit-line);
-    }
-    .dir-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 10px 4px;
-      border-radius: 12px;
-      background: #FFFFFF;
-      border: 1px solid var(--lit-line);
-    }
-    .dir-item svg { width: 32px; height: 42px; stroke: #1D1D1F; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-    .dir-item span { font-size: 11px; font-weight: 700; color: var(--lit-text); }
-
-    .bg-swatches { display: grid; grid-template-columns: 1fr; gap: 8px; }
-    @media (min-width: 560px) { .bg-swatches { grid-template-columns: 1fr 1fr; } }
-    .bg-swatch-pill {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 12px;
-      border-radius: 12px;
-      background: var(--lit-1);
-      border: 1px solid var(--lit-line);
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--lit-text);
-    }
-    .swatch-pair { display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; }
-    .swatch-dot { width: 15px; height: 15px; border-radius: 999px; border: 1px solid rgba(0, 0, 0, 0.2); display: inline-block; }
-    .swatch-dot.dark { background: #141416; }
-    .swatch-dot.light { background: #FFFFFF; }
-    .swatch-arrow { width: 11px; height: 11px; stroke: var(--lit-muted); }
-
-    .clinic-shot-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .shot-tile {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 14px 12px;
-      border-radius: 14px;
-      background: var(--lit-1);
-      border: 1px solid var(--lit-line);
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--lit-text);
-    }
-    .shot-tile .ico { color: var(--blue); flex-shrink: 0; }
-    .prep-foot-note {
-      margin: 0;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: #F5F9FF;
-      border: 1px solid rgba(0, 113, 227, 0.18);
-      font-size: 12px;
-      line-height: 1.65;
-      color: var(--lit-text);
-    }
-
-    .prep-drawers { margin-top: 18px; display: grid; gap: 10px; }
-    .prep-detail-list { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; font-size: 14px; line-height: 1.75; color: var(--lit-text); }
-    .prep-detail-list li { display: flex; align-items: flex-start; gap: 9px; }
-    .prep-detail-list .ico { color: var(--blue); margin-top: 5px; flex-shrink: 0; }
-    .prep-detail-list strong { color: var(--lit-text); }
-    .ok-ng-grid { margin-top: 16px; display: grid; grid-template-columns: 1fr; gap: 10px; }
-    @media (min-width: 720px) {
-      .ok-ng-grid { grid-template-columns: repeat(2, 1fr); }
-      .ok-ng-card:last-child:nth-child(odd) { grid-column: span 2; }
-    }
-    .ok-ng-card {
-      padding: 14px 16px;
-      border-radius: 14px;
-      background: var(--lit-1);
-      border: 1px solid var(--lit-line);
-      display: grid;
-      gap: 6px;
-    }
-    .ok-ng-title { font-size: 13px; font-weight: 700; color: var(--lit-text); }
-    .ok-line, .ng-line { display: flex; align-items: flex-start; gap: 7px; font-size: 13px; line-height: 1.55; }
-    .ok-line { color: var(--lit-text); }
-    .ok-line .ico { color: var(--blue); margin-top: 3px; flex-shrink: 0; }
-    .ng-line { color: var(--lit-muted); }
-    .ng-line .ico { color: #991B1B; margin-top: 3px; flex-shrink: 0; }
-
-    /* Inline Form Photo Tip Drawer */
-    .inline-tip-drawer {
-      margin-bottom: 14px;
-      border: 1px solid rgba(0, 113, 227, 0.24);
-      border-radius: 14px;
-      background: #F5F9FF;
-      overflow: hidden;
-    }
-    .inline-tip-drawer summary {
-      list-style: none;
-      min-height: 48px;
-      padding: 10px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--blue);
-      cursor: pointer;
-    }
-    .inline-tip-drawer summary::-webkit-details-marker { display: none; }
-    .inline-tip-drawer[open] .drawer-chev { transform: rotate(180deg); color: var(--blue); }
-    .inline-tip-body {
-      padding: 0 16px 14px;
-      border-top: 1px solid rgba(0, 113, 227, 0.14);
-      font-size: 13px;
-      line-height: 1.7;
-      color: var(--lit-text);
-      animation: drawerReveal 0.2s var(--ease);
-    }
-    .inline-tip-body ul { margin: 10px 0 8px; padding-left: 18px; display: grid; gap: 4px; }
-    .inline-tip-link { color: var(--blue); font-weight: 600; text-decoration: none; border-bottom: 1px solid rgba(0, 113, 227, 0.35); }
-
-    /* Section 6: 5-Step Configurator Form + Live Checkout Strip */
+    /* Section 6: Zero-Fatigue 2-Step Apply Form */
     .config-wrap { max-width: 860px; margin: 0 auto; background: var(--lit-0); border: 1px solid var(--lit-line-strong); border-radius: 28px; padding: 26px 20px; box-shadow: 0 18px 48px rgba(0, 0, 0, 0.05); }
     @media (min-width: 780px) { .config-wrap { padding: 38px 40px; } }
     .cfg-block { padding: 22px 0; border-bottom: 1px solid var(--lit-line); }
@@ -1331,52 +1130,73 @@
     .choice-btn .sub { font-size: 12px; color: var(--lit-muted); font-weight: 400; margin-top: 2px; }
     .choice-btn[aria-pressed="true"] { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue); background: #F5F9FF; }
 
+    .inline-tip-drawer,
+    .opt-prefs-drawer {
+      margin-bottom: 14px;
+      border: 1px solid rgba(0, 113, 227, 0.24);
+      border-radius: 14px;
+      background: #F5F9FF;
+      overflow: hidden;
+    }
+    .opt-prefs-drawer {
+      margin-top: 18px;
+      margin-bottom: 0;
+      border-color: var(--lit-line-strong);
+      background: var(--lit-1);
+    }
+    .inline-tip-drawer summary,
+    .opt-prefs-drawer summary {
+      list-style: none;
+      min-height: 48px;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--blue);
+      cursor: pointer;
+    }
+    .opt-prefs-drawer summary { color: var(--lit-text); }
+    .inline-tip-drawer summary::-webkit-details-marker,
+    .opt-prefs-drawer summary::-webkit-details-marker { display: none; }
+    .inline-tip-drawer[open] .drawer-chev,
+    .opt-prefs-drawer[open] .drawer-chev { transform: rotate(180deg); color: var(--blue); }
+    .inline-tip-body,
+    .opt-prefs-body {
+      padding: 12px 16px 16px;
+      border-top: 1px solid rgba(0, 113, 227, 0.14);
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--lit-text);
+      animation: drawerReveal 0.2s var(--ease);
+    }
+    .opt-prefs-body { border-top-color: var(--lit-line); display: grid; gap: 18px; }
+    .inline-tip-body ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+    .opt-sub-lbl { font-size: 12px; font-weight: 700; color: var(--lit-muted); margin-bottom: 8px; }
+
     .upload-zone { border: 1.5px dashed var(--lit-line-strong); border-radius: 18px; background: var(--lit-1); padding: 20px; text-align: center; }
     .upload-lbl { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 46px; padding: 0 20px; border-radius: 999px; background: #FFFFFF; border: 1px solid var(--lit-line-strong); color: var(--lit-text); font-size: 13px; font-weight: 600; cursor: pointer; }
     .upload-status { margin-top: 10px; font-size: 12px; color: var(--lit-muted); }
     .thumb-grid { margin-top: 14px; display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 8px; }
     .thumb-grid img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 10px; border: 1px solid var(--lit-line); }
-    .video-chip {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      padding: 6px;
-      aspect-ratio: 1 / 1;
-      border-radius: 10px;
-      background: #141417;
-      color: #F5F5F7;
-      font-size: 10px;
-      line-height: 1.25;
-      text-align: center;
-      overflow: hidden;
-      word-break: break-all;
-    }
+    .video-chip { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 6px; aspect-ratio: 1 / 1; border-radius: 10px; background: #141417; color: #F5F5F7; font-size: 10px; line-height: 1.25; text-align: center; overflow: hidden; word-break: break-all; }
     .video-chip svg { width: 16px; height: 16px; stroke: var(--gold); fill: none; stroke-width: 1.7; flex-shrink: 0; }
 
     .inputs-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 18px; }
     @media (min-width: 720px) { .inputs-grid { grid-template-columns: 1fr 1fr; } }
-    .inp-wrap.full { grid-column: 1 / -1; }
     .inp-wrap label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 6px; }
     .inp-wrap input,
     .inp-wrap textarea { width: 100%; min-height: 48px; padding: 0 14px; font-family: inherit; font-size: 16px; border: 1px solid var(--lit-line-strong); border-radius: 12px; background: var(--lit-0); color: var(--lit-text); }
     .inp-wrap textarea { min-height: 76px; padding: 12px 14px; line-height: 1.6; resize: vertical; }
     .inp-wrap input:focus,
     .inp-wrap textarea:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-ring); }
+
     .consent-row { margin-top: 18px; display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; background: var(--lit-1); border-radius: 14px; cursor: pointer; }
     .consent-row input[type="checkbox"] { width: 22px; height: 22px; margin-top: 2px; flex-shrink: 0; accent-color: var(--blue); }
     .consent-row span { font-size: 13px; line-height: 1.65; }
-    .cfg-live-summary {
-      margin-top: 18px;
-      padding: 13px 16px;
-      border-radius: 14px;
-      background: #F5F9FF;
-      border: 1px solid rgba(0, 113, 227, 0.25);
-      font-size: 13px;
-      color: var(--lit-text);
-      line-height: 1.6;
-    }
+    .cfg-live-summary { margin-top: 18px; padding: 13px 16px; border-radius: 14px; background: #F5F9FF; border: 1px solid rgba(0, 113, 227, 0.25); font-size: 13px; color: var(--lit-text); line-height: 1.6; }
     .cfg-live-summary strong { color: var(--blue); }
     .err-banner { margin-top: 14px; padding: 12px 16px; border-radius: 12px; background: var(--err-soft); color: var(--err); font-size: 13px; font-weight: 600; display: none; }
     .err-banner.show { display: block; }
@@ -1413,36 +1233,49 @@
       position: fixed;
       left: 12px;
       right: 12px;
-      bottom: 12px;
-      z-index: 45;
+      bottom: max(12px, env(safe-area-inset-bottom));
+      z-index: 80;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 8px 8px 8px 16px;
+      gap: 12px;
+      padding: 10px 14px 10px 18px;
       border-radius: 999px;
-      background: rgba(16, 16, 20, 0.9);
-      backdrop-filter: saturate(180%) blur(18px);
+      background: rgba(14, 14, 17, 0.92);
       border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      backdrop-filter: saturate(180%) blur(18px);
+      -webkit-backdrop-filter: saturate(180%) blur(18px);
       color: #FFFFFF;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.52);
       transform: translate3d(0, 120%, 0);
       opacity: 0;
       pointer-events: none;
-      transition: transform 0.3s var(--ease), opacity 0.25s ease;
+      transition: transform 0.34s var(--ease), opacity 0.28s ease;
     }
     .mob-sticky-bar.visible { transform: translate3d(0, 0, 0); opacity: 1; pointer-events: auto; }
-    .mob-sticky-info { font-size: 12px; line-height: 1.25; }
-    .mob-sticky-info strong { display: block; font-size: 13px; color: #F3E5C8; font-variant-numeric: tabular-nums; }
-    .mob-sticky-btn { min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--blue); color: #FFFFFF; font-size: 13px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; white-space: nowrap; }
-    @media (min-width: 780px) { .mob-sticky-bar { display: none; } }
-
-    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+    @media (min-width: 820px) { .mob-sticky-bar { display: none; } }
+    .mob-sticky-info { font-size: 12px; line-height: 1.3; font-variant-numeric: tabular-nums; }
+    .mob-sticky-info strong { display: block; font-size: 14px; color: #EAD8B8; }
+    .mob-sticky-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 999px;
+      background: var(--blue);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
   </style>
 </head>
 <body>
 
-  <!-- Single Clean Sticky Header (52px) + Scroll Progress Hairline -->
+  <!-- Single Sticky Header (52px) + Reading Progress Hairline -->
   <header class="site-header">
     <div class="container header-inner">
       <a href="#top" class="brand" aria-label="匠の流儀 トップへ">
@@ -1451,7 +1284,7 @@
       </a>
       <nav class="header-nav" aria-label="ページ内案内">
         <a href="#compare">比較</a>
-        <a href="#preview">実機デモ</a>
+        <a href="#preview">実例展開</a>
         <a href="#architecture">選ばれる理由</a>
         <a href="#pricing">料金</a>
         <a href="#prep">流れ</a>
@@ -1463,7 +1296,7 @@
   </header>
 
   <main id="top">
-    <!-- Section 1: Instant-Clarity Keynote Hero -->
+    <!-- Section 1: Tab-Free Keynote Hero -->
     <section class="hero">
       <div class="hero-glow" aria-hidden="true"></div>
       <div class="container">
@@ -1481,36 +1314,33 @@
           <span class="off">約70%OFF</span>
         </div>
         <div class="hero-actions" data-hero>
-          <a href="#preview" class="btn btn-blue">自分の院で試す</a>
+          <a href="#preview" class="btn btn-blue">実例映像を見る</a>
           <a href="#apply" class="btn btn-ghost-dark">先着10院に申し込む</a>
         </div>
 
         <div id="showcase" class="showcase-bezel" data-hero>
-          <div class="showcase-bar">
-            <div class="seg-tabs" id="hero-seg-tabs" role="tablist" aria-label="実例映像の切替">
-              <span class="seg-glider" aria-hidden="true"></span>
-              <button type="button" role="tab" class="seg-tab" data-video="exp" aria-selected="true">来院の安心体験</button>
-              <button type="button" role="tab" class="seg-tab" data-video="origin" aria-selected="false">院の予告編</button>
-              <button type="button" role="tab" class="seg-tab" data-video="3d" aria-selected="false">3D筋膜説明</button>
-            </div>
-          </div>
           <div class="video-stage">
             <video id="hero-video" controls playsinline preload="none"></video>
           </div>
           <div class="showcase-meta">
-            <strong id="video-title">来院の安心体験（横16:9）</strong>
-            <span id="video-note">現役WHO基準カイロプラクター監修・広告ルール確認済</span>
+            <strong>来院の安心体験（横16:9・HD高画質・見切れなし）</strong>
+            <span>現役WHO基準カイロプラクター監修・広告ルール確認済</span>
           </div>
+        </div>
+
+        <div class="scroll-cue" data-hero>
+          <span>スクロールすると導入前後の変化と実例が展開します</span>
+          <svg class="ico ico-lg" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
         </div>
       </div>
     </section>
 
-    <!-- Section 2: Standalone Draggable Before/After Wipe Comparison -->
+    <!-- Section 2: Scroll-Driven Auto-Wipe Curtain -->
     <section id="compare" class="sec-obs-1">
       <div class="container">
         <div class="sec-head center" data-anim>
           <div class="eyebrow">導入前と導入後</div>
-          <h2>見た目の差を、<br /><span class="muted">指一本で確かめる。</span></h2>
+          <h2>見た目の差が、<br /><span class="muted">スクロールだけで現れる。</span></h2>
           <p>初めて検索した患者さんが、3秒で「安心して任せられる」と感じるか「別の院へ戻る」かの分かれ目です。</p>
         </div>
 
@@ -1519,14 +1349,14 @@
             <div class="wipe-layer wipe-after">
               <img id="wipe-after-img" alt="導入後の動画トップページイメージ" />
               <div class="wipe-after-copy">
-                <div class="w-clinic" data-sim-name>さくら整体院</div>
-                <h3 data-sim-headline-pc>来院する前から、安心と期待が高まる空間へ。</h3>
+                <div class="w-clinic">さくら整体院</div>
+                <h3>来院する前から、安心と期待が高まる空間へ。</h3>
                 <span>Webで空き状況を見る</span>
               </div>
             </div>
             <div class="wipe-layer wipe-before">
               <div class="old-hp">
-                <div class="old-hp-bar"><span data-sim-name>さくら整体院</span> 公式サイト</div>
+                <div class="old-hp-bar">さくら整体院 公式サイト</div>
                 <div class="old-hp-body">
                   <div class="old-hp-box">静止画のみ</div>
                   <h3>肩こり・腰痛の方へ</h3>
@@ -1541,394 +1371,180 @@
             <div class="wipe-knob" aria-hidden="true">
               <svg class="ico" viewBox="0 0 24 24"><polyline points="18 8 22 12 18 16"/><polyline points="6 8 2 12 6 16"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
             </div>
-            <input type="range" class="wipe-range" id="wipe-range" min="0" max="100" value="50" aria-label="導入前と導入後の比較スライダー" />
+            <input type="range" class="wipe-range" id="wipe-range" min="0" max="100" value="82" aria-label="導入前と導入後の比較スライダー" />
           </div>
-          <div class="wipe-hint">中央のつまみを左右に動かして比較できます。</div>
+          <div class="wipe-hint">スクロールに合わせて導入前から導入後へ展開します（左右ドラッグでも比較可）。</div>
         </div>
       </div>
     </section>
 
-    <!-- Section 3: Minimal 3-Tab Live Device Preview -->
-    <section id="preview" class="sec-obs">
+    <!-- Section 3: Hands-Free Sticky Scroll-Storytelling Cinema -->
+    <section id="preview" class="story-section">
       <div class="container">
         <div class="sec-head center" data-anim>
-          <div class="eyebrow">実機デモ</div>
-          <h2>あなたの院だと、どう見える？</h2>
-          <p>患者さんの手元のスマホで「怖くない・清潔・丁寧そう」が伝わった瞬間、予約までの迷いが消えます。院名を入れてお試しください。</p>
+          <div class="eyebrow">スクロールで展開する3つの実例</div>
+          <h2>選択も操作も不要。<br /><span class="muted">高画質・見切れゼロで、そのまま体感。</span></h2>
+          <p>下にスクロールするだけで、スマホ・PC・Instagram固定枠それぞれの見え方が順番に展開します。</p>
         </div>
 
-        <div class="preview-controls" data-anim>
-          <div class="ch-seg" id="preview-ch-seg" role="tablist" aria-label="表示先チャンネル">
-            <span class="seg-glider" aria-hidden="true"></span>
-            <button type="button" role="tab" class="ch-btn" data-sim-device="mobile" aria-selected="true">
-              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-              スマホHP
-            </button>
-            <button type="button" role="tab" class="ch-btn" data-sim-device="pc" aria-selected="false">
-              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-              PC版HP
-            </button>
-            <button type="button" role="tab" class="ch-btn" data-sim-device="ig" aria-selected="false">
-              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8"/></svg>
-              Instagram
-            </button>
+        <div class="story-grid" id="story-grid">
+          <!-- Left: Narrative Chapters + Progress Rail -->
+          <div class="story-rail-col">
+            <div class="story-rail" aria-hidden="true">
+              <div class="story-rail-fill" id="story-rail-fill"></div>
+            </div>
+
+            <article class="story-step is-active" data-story-step="0">
+              <span class="story-kicker">SCENE 01｜スマホで開いた3秒</span>
+              <h3>来院前の「怖くないかな」を、実写の安心感で解く。</h3>
+              <p>縦9:16フル画面・見切れゼロ。先生の人柄・声のトーン・院内の明るさがそのまま届くから、ドアを開ける前から信頼が整います。</p>
+              <span class="story-spec-pill">縦9:16 HD（720×1280）・見切れなし</span>
+              <div class="story-mob-media is-vert" data-anim>
+                <div class="story-mob-frame ratio-9x16">
+                  <video id="mob-story-vid-0" controls playsinline preload="none"></video>
+                </div>
+                <div class="story-mob-cap"><strong>来院の安心体験</strong><span>縦9:16 原寸再生</span></div>
+              </div>
+            </article>
+
+            <article class="story-step" data-story-step="1">
+              <span class="story-kicker">SCENE 02｜PCホームページの第一印象</span>
+              <h3>安さ比べから抜け、価格ではなく「あなた」で選ばれる。</h3>
+              <p>フルHD 1920×1080の横16:9シネマが、院の品格と丁寧な手仕事を3秒で伝達。クーポン比較の土俵から自然と抜け出せます。</p>
+              <span class="story-spec-pill">横16:9 Full HD（1920×1080）</span>
+              <div class="story-mob-media" data-anim>
+                <div class="story-mob-frame ratio-16x9">
+                  <video id="mob-story-vid-1" controls playsinline preload="none"></video>
+                </div>
+                <div class="story-mob-cap"><strong>院の予告編</strong><span>横16:9 Full HD</span></div>
+              </div>
+            </article>
+
+            <article class="story-step" data-story-step="2">
+              <span class="story-kicker">SCENE 03｜HPなしでも働くInstagram固定3本</span>
+              <h3>毎日投稿せず、3D解説と案内動画が24時間働き続ける。</h3>
+              <p>ホームページがなくても、上部に「予告編・初回案内・3D解説」の3本を固定するだけで、初診の不安に答え続ける看板になります。</p>
+              <span class="story-spec-pill">縦9:16 HD 3D骨格・筋膜解説</span>
+              <div class="story-mob-media is-vert" data-anim>
+                <div class="story-mob-frame ratio-9x16">
+                  <video id="mob-story-vid-2" controls playsinline preload="none"></video>
+                </div>
+                <div class="story-mob-cap"><strong>3D骨格・筋膜解説</strong><span>縦9:16 原寸再生</span></div>
+              </div>
+            </article>
           </div>
-          <input id="sim-clinic-input" class="sim-name-input" type="text" placeholder="院名を入力（例：さくら整体院）" maxlength="32" aria-label="自分の院名を入れて試す" />
-        </div>
 
-        <div class="sim-stage" id="sim-stage" data-anim>
-          <!-- Mobile HP: Machined Titanium iPhone 16 Pro -->
-          <div class="sim-panel active" data-sim-panel="mobile">
-            <div class="iphone-wrap" data-sim-view="after">
-              <div class="iphone-chassis">
-                <i class="iphone-btn-action" aria-hidden="true"></i>
-                <i class="iphone-btn-vol-up" aria-hidden="true"></i>
-                <i class="iphone-btn-vol-dn" aria-hidden="true"></i>
-                <i class="iphone-btn-pwr" aria-hidden="true"></i>
-                <div class="iphone-bezel">
-                  <div class="iphone-oled">
-                    <div class="ios-status-bar on-dark" aria-hidden="true">
-                      <span class="ios-time">9:41</span>
-                      <span class="dynamic-island"></span>
-                      <span class="ios-icons">
-                        <svg width="15" height="10" viewBox="0 0 15 10"><rect x="0" y="6" width="2.4" height="4" rx="0.7"/><rect x="4" y="4" width="2.4" height="6" rx="0.7"/><rect x="8" y="2" width="2.4" height="8" rx="0.7"/><rect x="12" y="0" width="2.4" height="10" rx="0.7"/></svg>
-                        <svg class="ios-wifi" width="13" height="10" viewBox="0 0 16 12"><path d="M1.5 4.2a9.8 9.8 0 0 1 13 0"/><path d="M4.2 7a6 6 0 0 1 7.6 0"/><circle cx="8" cy="10" r="1.1" fill="currentColor" stroke="none"/></svg>
-                        <svg width="21" height="10" viewBox="0 0 24 12"><rect x="0.8" y="1" width="19.5" height="10" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.3" opacity="0.5"/><rect x="2.6" y="2.8" width="14.5" height="6.4" rx="1.4"/><path d="M22 4.2v3.6a1.6 1.6 0 0 0 0-3.6z" opacity="0.5"/></svg>
-                      </span>
-                    </div>
-                    <div class="mob-luxury-hdr">
-                      <div class="mob-brand-stack">
-                        <span class="mock-name" data-sim-name>さくら整体院</span>
-                        <span class="mob-micro-sub">完全予約制・初回問診重視</span>
+          <!-- Right: Desktop Sticky Studio Viewport -->
+          <div class="story-sticky-col">
+            <div class="story-stage">
+              <!-- Scene 01: Titanium iPhone Frame (True 9:16 HD) -->
+              <div class="story-scene is-active" data-story-scene="0">
+                <div class="iphone-chassis">
+                  <i class="iphone-btn-l" aria-hidden="true"></i>
+                  <i class="iphone-btn-r" aria-hidden="true"></i>
+                  <div class="iphone-bezel">
+                    <div class="iphone-oled">
+                      <div class="ios-status-bar" aria-hidden="true">
+                        <span class="ios-time">9:41</span>
+                        <span class="dynamic-island"></span>
+                        <span class="ios-icons">
+                          <svg width="14" height="9" viewBox="0 0 15 10"><rect x="0" y="6" width="2.4" height="4" rx="0.7"/><rect x="4" y="4" width="2.4" height="6" rx="0.7"/><rect x="8" y="2" width="2.4" height="8" rx="0.7"/><rect x="12" y="0" width="2.4" height="10" rx="0.7"/></svg>
+                          <svg class="ios-wifi" width="12" height="9" viewBox="0 0 16 12"><path d="M1.5 4.2a9.8 9.8 0 0 1 13 0"/><path d="M4.2 7a6 6 0 0 1 7.6 0"/><circle cx="8" cy="10" r="1.1" fill="currentColor" stroke="none"/></svg>
+                          <svg width="20" height="9" viewBox="0 0 24 12"><rect x="0.8" y="1" width="19.5" height="10" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.3" opacity="0.5"/><rect x="2.6" y="2.8" width="14.5" height="6.4" rx="1.4"/><path d="M22 4.2v3.6a1.6 1.6 0 0 0 0-3.6z" opacity="0.5"/></svg>
+                        </span>
                       </div>
-                      <span class="mock-res-btn">Web予約</span>
-                    </div>
-                    <div class="mock-vid-vert">
-                      <video id="sim-mobile-video" controls playsinline preload="none"></video>
-                    </div>
-                    <div class="mob-editorial">
-                      <span class="mock-eyebrow">FIRST VISIT EXPERIENCE</span>
-                      <p class="mock-hl" data-sim-headline>ドアを開ける前から、安心と期待が整う。</p>
-                      <div class="mock-photo-try" data-sim-photo-after>
-                        <img alt="試着した自院の写真" />
-                        <span>ご自身の写真も、光の調子を整えて映像に組み込みます。</span>
+                      <div class="story-phone-vid">
+                        <video id="pc-story-vid-0" controls playsinline preload="none"></video>
                       </div>
-                      <div class="mob-proof-strip">
-                        <div class="mob-proof-cell"><em>01</em><span>完全予約制</span></div>
-                        <div class="mob-proof-cell"><em>02</em><span>丁寧な初回問診</span></div>
-                        <div class="mob-proof-cell"><em>03</em><span>清潔な個室空間</span></div>
-                      </div>
-                      <div class="mock-action-full">
-                        <span>Webで空き状況を見る</span>
-                        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                      </div>
-                    </div>
-                    <div class="ios-safari-foot on-dark" aria-hidden="true">
-                      <div class="safari-pill">
-                        <span style="font-size:10px;opacity:0.7;">AA</span>
-                        <span class="safari-pill-mid"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>your-clinic.jp</span>
-                        <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
-                      </div>
-                      <span class="ios-home-bar"></span>
+                      <div class="ios-home-bar-wrap" aria-hidden="true"><span class="ios-home-bar"></span></div>
                     </div>
                   </div>
                 </div>
               </div>
-            </div>
 
-            <div class="iphone-wrap" data-sim-view="before" style="display:none;">
-              <div class="iphone-chassis">
-                <i class="iphone-btn-action" aria-hidden="true"></i>
-                <i class="iphone-btn-vol-up" aria-hidden="true"></i>
-                <i class="iphone-btn-vol-dn" aria-hidden="true"></i>
-                <i class="iphone-btn-pwr" aria-hidden="true"></i>
-                <div class="iphone-bezel">
-                  <div class="iphone-oled is-light before-screen">
-                    <div class="ios-status-bar on-light" aria-hidden="true">
-                      <span class="ios-time">9:41</span>
-                      <span class="dynamic-island"></span>
-                      <span class="ios-icons">
-                        <svg width="15" height="10" viewBox="0 0 15 10"><rect x="0" y="6" width="2.4" height="4" rx="0.7"/><rect x="4" y="4" width="2.4" height="6" rx="0.7"/><rect x="8" y="2" width="2.4" height="8" rx="0.7"/><rect x="12" y="0" width="2.4" height="10" rx="0.7"/></svg>
-                        <svg class="ios-wifi" width="13" height="10" viewBox="0 0 16 12"><path d="M1.5 4.2a9.8 9.8 0 0 1 13 0"/><path d="M4.2 7a6 6 0 0 1 7.6 0"/><circle cx="8" cy="10" r="1.1" fill="currentColor" stroke="none"/></svg>
-                        <svg width="21" height="10" viewBox="0 0 24 12"><rect x="0.8" y="1" width="19.5" height="10" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.3" opacity="0.5"/><rect x="2.6" y="2.8" width="14.5" height="6.4" rx="1.4"/><path d="M22 4.2v3.6a1.6 1.6 0 0 0 0-3.6z" opacity="0.5"/></svg>
-                      </span>
-                    </div>
-                    <div class="before-bar"><span data-sim-name>さくら整体院</span> ホームページ</div>
-                    <div class="before-body">
-                      <div class="before-raw-img" data-sim-photo-before><span>静止画1枚のみ</span></div>
-                      <p class="before-copy">肩こり・腰痛の方へ。当院では一人ひとりに合わせた施術を行っております。営業時間 9:00〜20:00／水曜定休。まずはお電話にてお問い合わせください。</p>
-                      <div class="before-tel">お電話はこちら</div>
-                    </div>
-                    <div class="ios-safari-foot on-light" aria-hidden="true">
-                      <div class="safari-pill">
-                        <span style="font-size:10px;opacity:0.7;">AA</span>
-                        <span class="safari-pill-mid"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>your-clinic.jp</span>
-                        <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
-                      </div>
-                      <span class="ios-home-bar"></span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- PC HP: Machined Aluminum MacBook Pro -->
-          <div class="sim-panel" data-sim-panel="pc">
-            <div class="mac-wrap" data-sim-view="after">
-              <div class="mac-lid">
-                <div class="mac-bezel">
-                  <div class="mac-screen">
-                    <div class="pc-chrome">
-                      <div class="pc-dots" aria-hidden="true"><i></i><i></i><i></i></div>
-                      <span class="pc-nav-ico" aria-hidden="true">
-                        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
-                        <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
-                      </span>
-                      <div class="pc-addr"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>https://your-clinic.jp</div>
-                    </div>
-                    <div class="pc-hdr">
-                      <span class="mock-name" data-sim-name>さくら整体院</span>
-                      <div class="pc-hdr-r">
-                        <div class="pc-links"><span>初めての方へ</span><span>施術の流れ</span><span>料金</span><span>アクセス</span></div>
-                        <span class="pc-res-pill">ご予約</span>
-                      </div>
-                    </div>
-                    <div class="pc-grid">
-                      <div>
-                        <span class="mock-eyebrow">PRE-VISIT CINEMA</span>
-                        <h3 class="pc-hl" data-sim-headline-pc>来院する前から、安心と期待が高まる空間へ。</h3>
-                        <div class="pc-proof-list">
-                          <div class="pc-proof-item"><em>01</em><span>静かな空間と清潔な個室</span></div>
-                          <div class="pc-proof-item"><em>02</em><span>丁寧な初回問診と説明</span></div>
-                          <div class="pc-proof-item"><em>03</em><span>納得して任せられる手仕事</span></div>
+              <!-- Scene 02: Machined Aluminum MacBook Pro (Full-HD 16:9) -->
+              <div class="story-scene" data-story-scene="1">
+                <div class="mac-wrap">
+                  <div class="mac-lid">
+                    <div class="mac-bezel">
+                      <div class="mac-screen">
+                        <div class="pc-chrome">
+                          <div class="pc-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+                          <div class="pc-addr">https://your-clinic.jp</div>
                         </div>
-                        <div class="mock-photo-try" data-sim-photo-after style="margin-bottom: 12px;">
-                          <img alt="試着した自院の写真" />
-                          <span>選んだ写真を主役カットとして活かします。</span>
-                        </div>
-                        <div class="mock-action-full">
+                        <div class="pc-luxury-bar">
+                          <strong>さくら整体院</strong>
                           <span>Webで空き状況を見る</span>
-                          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                         </div>
-                      </div>
-                      <div class="pc-vid">
-                        <video id="sim-pc-video" controls playsinline preload="none"></video>
+                        <div class="mac-vid">
+                          <video id="pc-story-vid-1" controls playsinline preload="none"></video>
+                        </div>
                       </div>
                     </div>
                   </div>
+                  <div class="mac-base" aria-hidden="true"></div>
                 </div>
               </div>
-              <div class="mac-base" aria-hidden="true"></div>
-            </div>
 
-            <div class="mac-wrap" data-sim-view="before" style="display:none;">
-              <div class="mac-lid">
-                <div class="mac-bezel">
-                  <div class="mac-screen before-screen">
-                    <div class="pc-chrome">
-                      <div class="pc-dots" aria-hidden="true"><i></i><i></i><i></i></div>
-                      <span class="pc-nav-ico" aria-hidden="true">
-                        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
-                        <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
-                      </span>
-                      <div class="pc-addr"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>https://your-clinic.jp</div>
-                    </div>
-                    <div class="before-bar"><span data-sim-name>さくら整体院</span>｜肩こり・腰痛・骨盤矯正</div>
-                    <div class="before-body">
-                      <p class="before-copy">地域に根ざした施術を心がけております。各種メニューをご用意しておりますので、ご不明な点はお電話ください。</p>
-                      <table class="pc-before-tbl">
-                        <tr><th>営業時間</th><td>9:00〜20:00（水曜定休）</td></tr>
-                        <tr><th>コース</th><td>全身 60分／部分 30分</td></tr>
-                        <tr><th>予約</th><td>電話受付</td></tr>
-                      </table>
+              <!-- Scene 03: Luxury 3D Spine 9:16 + Pinned-Reel Stack -->
+              <div class="story-scene" data-story-scene="2">
+                <div class="ig-showcase-wrap">
+                  <div class="iphone-chassis">
+                    <i class="iphone-btn-l" aria-hidden="true"></i>
+                    <i class="iphone-btn-r" aria-hidden="true"></i>
+                    <div class="iphone-bezel">
+                      <div class="iphone-oled">
+                        <div class="ios-status-bar" aria-hidden="true">
+                          <span class="ios-time">9:41</span>
+                          <span class="dynamic-island"></span>
+                          <span class="ios-icons">
+                            <svg width="14" height="9" viewBox="0 0 15 10"><rect x="0" y="6" width="2.4" height="4" rx="0.7"/><rect x="4" y="4" width="2.4" height="6" rx="0.7"/><rect x="8" y="2" width="2.4" height="8" rx="0.7"/><rect x="12" y="0" width="2.4" height="10" rx="0.7"/></svg>
+                            <svg class="ios-wifi" width="12" height="9" viewBox="0 0 16 12"><path d="M1.5 4.2a9.8 9.8 0 0 1 13 0"/><path d="M4.2 7a6 6 0 0 1 7.6 0"/><circle cx="8" cy="10" r="1.1" fill="currentColor" stroke="none"/></svg>
+                            <svg width="20" height="9" viewBox="0 0 24 12"><rect x="0.8" y="1" width="19.5" height="10" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.3" opacity="0.5"/><rect x="2.6" y="2.8" width="14.5" height="6.4" rx="1.4"/><path d="M22 4.2v3.6a1.6 1.6 0 0 0 0-3.6z" opacity="0.5"/></svg>
+                          </span>
+                        </div>
+                        <div class="story-phone-vid">
+                          <video id="pc-story-vid-2" controls playsinline preload="none"></video>
+                        </div>
+                        <div class="ios-home-bar-wrap" aria-hidden="true"><span class="ios-home-bar"></span></div>
+                      </div>
                     </div>
                   </div>
-                </div>
-              </div>
-              <div class="mac-base" aria-hidden="true"></div>
-            </div>
-          </div>
 
-          <!-- Instagram: Authentic App inside Machined Titanium iPhone -->
-          <div class="sim-panel" data-sim-panel="ig">
-            <div class="iphone-wrap" data-sim-view="after">
-              <div class="iphone-chassis">
-                <i class="iphone-btn-action" aria-hidden="true"></i>
-                <i class="iphone-btn-vol-up" aria-hidden="true"></i>
-                <i class="iphone-btn-vol-dn" aria-hidden="true"></i>
-                <i class="iphone-btn-pwr" aria-hidden="true"></i>
-                <div class="iphone-bezel">
-                  <div class="iphone-oled is-light ig-screen">
-                    <div class="ios-status-bar on-light" aria-hidden="true">
-                      <span class="ios-time">9:41</span>
-                      <span class="dynamic-island"></span>
-                      <span class="ios-icons">
-                        <svg width="15" height="10" viewBox="0 0 15 10"><rect x="0" y="6" width="2.4" height="4" rx="0.7"/><rect x="4" y="4" width="2.4" height="6" rx="0.7"/><rect x="8" y="2" width="2.4" height="8" rx="0.7"/><rect x="12" y="0" width="2.4" height="10" rx="0.7"/></svg>
-                        <svg class="ios-wifi" width="13" height="10" viewBox="0 0 16 12"><path d="M1.5 4.2a9.8 9.8 0 0 1 13 0"/><path d="M4.2 7a6 6 0 0 1 7.6 0"/><circle cx="8" cy="10" r="1.1" fill="currentColor" stroke="none"/></svg>
-                        <svg width="21" height="10" viewBox="0 0 24 12"><rect x="0.8" y="1" width="19.5" height="10" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.3" opacity="0.5"/><rect x="2.6" y="2.8" width="14.5" height="6.4" rx="1.4"/><path d="M22 4.2v3.6a1.6 1.6 0 0 0 0-3.6z" opacity="0.5"/></svg>
-                      </span>
+                  <div class="pin-stack" aria-label="Instagram上部固定3本の構成">
+                    <div class="pin-card">
+                      <img data-pin-thumb="0" alt="固定1本目 予告編" />
+                      <div><span>固定 01</span><strong>院の予告編</strong><small>世界観と品格を3秒で伝達</small></div>
                     </div>
-                    <div class="ig-top">
-                      <span class="ig-handle-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span data-sim-handle>@sakura_seitai</span></span>
-                      <span class="ig-top-menu" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></span>
+                    <div class="pin-card">
+                      <img data-pin-thumb="1" alt="固定2本目 初回案内" />
+                      <div><span>固定 02</span><strong>初回案内</strong><small>来院前の不安を安心へ変換</small></div>
                     </div>
-                    <div class="ig-prof">
-                      <div class="ig-prof-row">
-                        <div class="ig-ava-ring"><div class="ig-ava" data-sim-initial>さ</div></div>
-                        <div class="ig-stats">
-                          <div><strong>3</strong><span>固定映像</span></div>
-                          <div><strong>24h</strong><span>案内中</span></div>
-                          <div><strong>直通</strong><span>Web予約</span></div>
-                        </div>
-                      </div>
-                      <div class="ig-bio">
-                        <strong data-sim-name>さくら整体院</strong>
-                        はじめての方も安心できる手仕事。<br />
-                        まずは下の固定映像3本をご覧ください。
-                        <div><span class="ig-link">Web予約・空き状況</span></div>
-                      </div>
-                    </div>
-                    <div class="ig-tabs" aria-hidden="true">
-                      <span class="ig-tab-ico active"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></span>
-                      <span class="ig-tab-ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><polygon points="10 9 16 12 10 15 10 9"/></svg></span>
-                      <span class="ig-tab-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span>
-                    </div>
-                    <div class="ig-grid">
-                      <button type="button" class="ig-pin" data-ig-reel="0" aria-label="固定1本目 院の予告編を再生">
-                        <img data-ig-thumb="0" alt="固定1本目 院の予告編" />
-                        <span class="ig-pin-tag">固定 01</span>
-                        <span class="ig-pin-cap">院の予告編</span>
-                      </button>
-                      <button type="button" class="ig-pin active" data-ig-reel="1" aria-label="固定2本目 初回の流れを再生">
-                        <img data-ig-thumb="1" alt="固定2本目 初回の流れ" />
-                        <span class="ig-pin-tag">固定 02</span>
-                        <span class="ig-pin-cap">初回の流れ</span>
-                      </button>
-                      <button type="button" class="ig-pin" data-ig-reel="2" aria-label="固定3本目 3D説明デモを再生">
-                        <img data-ig-thumb="2" alt="固定3本目 3D説明デモ" />
-                        <span class="ig-pin-tag">固定 03</span>
-                        <span class="ig-pin-cap">3D説明デモ</span>
-                      </button>
-                    </div>
-                    <div class="ig-player">
-                      <video id="sim-ig-video" controls playsinline preload="none"></video>
-                      <div class="ig-player-meta">
-                        <span id="sim-ig-cap-title">再生中：02 初回の流れ（縦9:16）</span>
-                        <span style="color: var(--gold);">3本切替</span>
-                      </div>
-                    </div>
-                    <div class="ig-note">毎日投稿しなくても、上部に3本固定するだけで24時間働く看板へ変わります。</div>
-                    <div class="ig-foot-wrap" aria-hidden="true">
-                      <div class="ig-foot-nav">
-                        <svg viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
-                        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
-                        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><polygon points="10 9 16 12 10 15 10 9"/></svg>
-                        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
-                      </div>
-                      <span class="ios-home-bar"></span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="iphone-wrap" data-sim-view="before" style="display:none;">
-              <div class="iphone-chassis">
-                <i class="iphone-btn-action" aria-hidden="true"></i>
-                <i class="iphone-btn-vol-up" aria-hidden="true"></i>
-                <i class="iphone-btn-vol-dn" aria-hidden="true"></i>
-                <i class="iphone-btn-pwr" aria-hidden="true"></i>
-                <div class="iphone-bezel">
-                  <div class="iphone-oled is-light ig-screen">
-                    <div class="ios-status-bar on-light" aria-hidden="true">
-                      <span class="ios-time">9:41</span>
-                      <span class="dynamic-island"></span>
-                      <span class="ios-icons">
-                        <svg width="15" height="10" viewBox="0 0 15 10"><rect x="0" y="6" width="2.4" height="4" rx="0.7"/><rect x="4" y="4" width="2.4" height="6" rx="0.7"/><rect x="8" y="2" width="2.4" height="8" rx="0.7"/><rect x="12" y="0" width="2.4" height="10" rx="0.7"/></svg>
-                        <svg class="ios-wifi" width="13" height="10" viewBox="0 0 16 12"><path d="M1.5 4.2a9.8 9.8 0 0 1 13 0"/><path d="M4.2 7a6 6 0 0 1 7.6 0"/><circle cx="8" cy="10" r="1.1" fill="currentColor" stroke="none"/></svg>
-                        <svg width="21" height="10" viewBox="0 0 24 12"><rect x="0.8" y="1" width="19.5" height="10" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.3" opacity="0.5"/><rect x="2.6" y="2.8" width="14.5" height="6.4" rx="1.4"/><path d="M22 4.2v3.6a1.6 1.6 0 0 0 0-3.6z" opacity="0.5"/></svg>
-                      </span>
-                    </div>
-                    <div class="ig-top">
-                      <span class="ig-handle-wrap"><span data-sim-handle>@sakura_seitai</span></span>
-                      <span class="ig-top-menu" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></span>
-                    </div>
-                    <div class="ig-prof">
-                      <div class="ig-prof-row">
-                        <div class="ig-ava-ring stale"><div class="ig-ava stale" data-sim-initial>さ</div></div>
-                        <div class="ig-stats">
-                          <div><strong>4</strong><span>投稿</span></div>
-                          <div><strong>82</strong><span>フォロワー</span></div>
-                          <div><strong>11</strong><span>フォロー中</span></div>
-                        </div>
-                      </div>
-                      <div class="ig-bio">
-                        <span class="ig-stale-lbl">最終更新：8ヶ月前</span>
-                        <strong data-sim-name>さくら整体院</strong>
-                        営業しています。予約は電話でお願いします。
-                      </div>
-                    </div>
-                    <div class="ig-tabs" aria-hidden="true">
-                      <span class="ig-tab-ico active"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></span>
-                      <span class="ig-tab-ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><polygon points="10 9 16 12 10 15 10 9"/></svg></span>
-                      <span class="ig-tab-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span>
-                    </div>
-                    <div class="ig-grid">
-                      <div class="ig-dull">夏季休業の<br />お知らせ</div>
-                      <div class="ig-dull">年末の<br />お休み</div>
-                      <div class="ig-dull">駐車場に<br />ついて</div>
-                    </div>
-                    <div class="ig-foot-wrap" aria-hidden="true">
-                      <div class="ig-foot-nav">
-                        <svg viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
-                        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
-                        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><polygon points="10 9 16 12 10 15 10 9"/></svg>
-                        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
-                      </div>
-                      <span class="ios-home-bar"></span>
+                    <div class="pin-card is-live">
+                      <img data-pin-thumb="2" alt="固定3本目 3D解説" />
+                      <div><span>固定 03｜再生枠</span><strong>3D骨格・筋膜解説</strong><small>専門性と納得感を視覚化</small></div>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
+        </div>
 
-          <div class="preview-footer-bar">
-            <button type="button" class="micro-toggle" id="sim-state-toggle" aria-pressed="false">導入前を見る</button>
-            <a href="#apply" class="btn btn-blue" id="sim-to-apply-btn">この内容で申し込む</a>
-          </div>
-
-          <details class="sim-more">
-            <summary>色味・自院の写真でさらに試す<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
-            <div class="sim-more-body">
-              <div class="tone-row" role="group" aria-label="トーン選択">
-                <button type="button" class="tone-btn" data-sim-tone="wa" aria-pressed="true">和の静謐</button>
-                <button type="button" class="tone-btn" data-sim-tone="sun" aria-pressed="false">朝の自然光</button>
-                <button type="button" class="tone-btn" data-sim-tone="warm" aria-pressed="false">温かな木目</button>
-                <button type="button" class="tone-btn" data-sim-tone="calm" aria-pressed="false">洗練チタン</button>
-              </div>
-              <div>
-                <input id="sim-photo-input" type="file" accept="image/*" class="sr-only" />
-                <label for="sim-photo-input" class="sim-upload-btn">
-                  <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-                  自院の写真1枚を試着（端末内のみ）
-                </label>
-              </div>
-              <div id="sim-photo-note" class="sim-photo-note"></div>
-            </div>
-          </details>
+        <div class="story-cta-wrap" data-anim>
+          <a href="#apply" class="btn btn-blue">先着10院モニターを申し込む</a>
         </div>
       </div>
     </section>
 
-    <!-- Section 4: Bento Grid with Real Media & Specular Sheen -->
+    <!-- Section 4: Scroll-Illuminated Kinetic Statement + Business Bridge + Bento -->
     <section id="architecture" class="sec-lit-1">
       <div class="container">
-        <div class="sec-head" data-anim>
-          <div class="eyebrow light">動画が経営を変える理由</div>
-          <h2>技術は100点。<br /><span class="muted">患者の「見えない不安」で、予約を逃しているだけ。</span></h2>
-          <p>初めて治療院を探す方は、技術より先に「怖くないか」「清潔か」「押し売りされないか」で迷います。動画がその不安を来院前に解くから、選ばれ方と利益構造が変わります。</p>
+        <div class="eyebrow light">動画が経営を変える理由</div>
+        <div class="kinetic-statement" id="kinetic-statement">
+          <p class="ks-line">技術は100点。</p>
+          <p class="ks-line">患者の「見えない不安」で、予約を逃しているだけ。</p>
+          <p class="ks-line">動画が来院前の安心を補えば、価格ではなくあなたで選ばれる。</p>
         </div>
 
         <div class="biz-bridge-grid" data-anim>
@@ -2052,7 +1668,7 @@
       </div>
     </section>
 
-    <!-- Section 5: 3-Version Studio, LITE / STANDARD / VIP Pricing & Spec Matrix -->
+    <!-- Section 5: Pricing (Monitor + LITE / STANDARD / VIP + Collapsed Details) -->
     <section id="pricing" class="sec-lit-0">
       <div class="container">
         <div class="sec-head" data-anim>
@@ -2242,7 +1858,7 @@
       </div>
     </section>
 
-    <!-- Section 5.5: Effortless 3-Step Flow (Detailed Guide Sent After Application) -->
+    <!-- Section 5.5: Effortless 3-Step Flow -->
     <section id="prep" class="sec-lit-1">
       <div class="container">
         <div class="sec-head" data-anim>
@@ -2294,13 +1910,13 @@
       </div>
     </section>
 
-    <!-- Section 6: 5-Step Configurator Form + Live Selection Summary -->
+    <!-- Section 6: Zero-Fatigue 2-Step Apply Form -->
     <section id="apply" class="sec-lit-0">
       <div class="container">
         <div class="sec-head center" data-anim>
           <div class="eyebrow light">お申し込み</div>
-          <h2>5つの選択で、<span class="muted">3分で完了。</span></h2>
-          <p>写真や映像が今すぐ揃っていなくても大丈夫。URLと選択だけで3分で完了します。</p>
+          <h2>選ぶのはプランだけ。<span class="muted">1分で完了。</span></h2>
+          <p>細かな構成や色味はURLと写真・映像から自動で最適化します。最小限の入力だけで完了します。</p>
         </div>
 
         <form id="apply-form" class="config-wrap" novalidate data-anim>
@@ -2314,40 +1930,8 @@
             </div>
           </div>
 
-          <div class="cfg-block">
-            <div class="cfg-lbl"><span class="cfg-num">02</span>院の種類</div>
-            <div class="choice-grid cols-2-mob cols-4" data-group="clinicType" data-mode="single">
-              <button type="button" class="choice-btn" aria-pressed="true" data-value="整骨・接骨院">整骨・接骨院</button>
-              <button type="button" class="choice-btn" aria-pressed="false" data-value="整体院">整体院</button>
-              <button type="button" class="choice-btn" aria-pressed="false" data-value="鍼灸院">鍼灸院</button>
-              <button type="button" class="choice-btn" aria-pressed="false" data-value="カイロプラクティック">カイロプラクティック</button>
-            </div>
-          </div>
-
-          <div class="cfg-block">
-            <div class="cfg-lbl"><span class="cfg-num">03</span>伝えたいトーン</div>
-            <div class="choice-grid cols-2-mob cols-4" data-group="mood" data-mode="single">
-              <button type="button" class="choice-btn" aria-pressed="true" data-value="和の静謐">和の静謐<span class="sub">落ち着きと重厚感</span></button>
-              <button type="button" class="choice-btn" aria-pressed="false" data-value="朝の自然光">朝の自然光<span class="sub">明るく清潔な印象</span></button>
-              <button type="button" class="choice-btn" aria-pressed="false" data-value="温かな木目">温かな木目<span class="sub">初めての安心感</span></button>
-              <button type="button" class="choice-btn" aria-pressed="false" data-value="洗練チタン">洗練チタン<span class="sub">端正なモダン調</span></button>
-            </div>
-          </div>
-
-          <div class="cfg-block">
-            <div class="cfg-lbl"><span class="cfg-num">04</span>強化したい領域（複数選択可）</div>
-            <div class="choice-grid cols-2-mob cols-3" data-group="focus" data-mode="multi">
-              <button type="button" class="choice-btn" aria-pressed="true" data-value="来院前の期待感づくり">来院前の期待感づくり</button>
-              <button type="button" class="choice-btn" aria-pressed="true" data-value="眠っていたInstagram復活">眠っていたInstagram復活</button>
-              <button type="button" class="choice-btn" aria-pressed="false" data-value="手技の丁寧さ">手技の丁寧さ</button>
-              <button type="button" class="choice-btn" aria-pressed="false" data-value="首・肩・腰のつらさ">首・肩・腰のつらさ</button>
-              <button type="button" class="choice-btn" aria-pressed="false" data-value="産後・骨盤ケア">産後・骨盤ケア</button>
-              <button type="button" class="choice-btn" aria-pressed="false" data-value="姿勢のゆがみ・スポーツ">姿勢のゆがみ・スポーツ</button>
-            </div>
-          </div>
-
           <div class="cfg-block" style="border-bottom: 0; padding-bottom: 0;">
-            <div class="cfg-lbl"><span class="cfg-num">05</span>思いのURL・写真/映像・ご連絡先</div>
+            <div class="cfg-lbl"><span class="cfg-num">02</span>送る情報とご連絡先</div>
             <details class="inline-tip-drawer">
               <summary>
                 <span>送るものの目安をパッと確認する（今は未準備でもOK）</span>
@@ -2355,12 +1939,13 @@
               </summary>
               <div class="inline-tip-body">
                 <ul>
-                  <li>思いが書かれたHPまたはInstagramのURL（HPなしの方は下のメモ欄でOK）</li>
+                  <li>思いが書かれたHPまたはInstagramのURL（HPなしの方は下の任意メモ欄でOK）</li>
                   <li>手元の写真・映像（院内・先生）</li>
                   <li>全身4方向や背景のコツなど詳しい撮り方は、お申し込み後に専用ガイドでご案内します。</li>
                 </ul>
               </div>
             </details>
+
             <div class="upload-zone">
               <input id="photo-input" type="file" multiple accept="image/*,video/*" class="sr-only" />
               <label for="photo-input" class="upload-lbl">
@@ -2376,8 +1961,51 @@
               <div class="inp-wrap"><label for="owner-name">お名前（必須）</label><input id="owner-name" type="text" placeholder="例：山田 太郎" autocomplete="name" required /></div>
               <div class="inp-wrap"><label for="owner-email">メールアドレス（必須）</label><input id="owner-email" type="email" placeholder="example@clinic.jp" autocomplete="email" required /></div>
               <div class="inp-wrap"><label for="clinic-url">思いが書かれたHP または Instagram URL</label><input id="clinic-url" type="url" placeholder="https://...（HPがない方はInstagramのURL・ID）" /></div>
-              <div class="inp-wrap full"><label for="clinic-story">HPがない方・特に伝えたい想い（任意）</label><textarea id="clinic-story" rows="2" placeholder="例：初めての不安をなくし、丁寧な手仕事で長く通える院にしたい"></textarea></div>
             </div>
+
+            <details class="opt-prefs-drawer">
+              <summary>
+                <span>院の種類・色味・こだわりを指定したい方だけ開く（任意・おまかせOK）</span>
+                <svg class="ico drawer-chev" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </summary>
+              <div class="opt-prefs-body">
+                <div>
+                  <div class="opt-sub-lbl">院の種類</div>
+                  <div class="choice-grid cols-2-mob cols-3" data-group="clinicType" data-mode="single">
+                    <button type="button" class="choice-btn" aria-pressed="true" data-value="おまかせ（URLから判定）">おまかせ</button>
+                    <button type="button" class="choice-btn" aria-pressed="false" data-value="整骨・接骨院">整骨・接骨院</button>
+                    <button type="button" class="choice-btn" aria-pressed="false" data-value="整体院">整体院</button>
+                    <button type="button" class="choice-btn" aria-pressed="false" data-value="鍼灸院">鍼灸院</button>
+                    <button type="button" class="choice-btn" aria-pressed="false" data-value="カイロプラクティック">カイロプラクティック</button>
+                  </div>
+                </div>
+                <div>
+                  <div class="opt-sub-lbl">伝えたいトーン</div>
+                  <div class="choice-grid cols-2-mob cols-3" data-group="mood" data-mode="single">
+                    <button type="button" class="choice-btn" aria-pressed="true" data-value="おまかせ（院の雰囲気に合わせる）">おまかせ</button>
+                    <button type="button" class="choice-btn" aria-pressed="false" data-value="和の静謐">和の静謐</button>
+                    <button type="button" class="choice-btn" aria-pressed="false" data-value="朝の自然光">朝の自然光</button>
+                    <button type="button" class="choice-btn" aria-pressed="false" data-value="温かな木目">温かな木目</button>
+                    <button type="button" class="choice-btn" aria-pressed="false" data-value="洗練チタン">洗練チタン</button>
+                  </div>
+                </div>
+                <div>
+                  <div class="opt-sub-lbl">強化したい領域（複数選択可）</div>
+                  <div class="choice-grid cols-2-mob cols-3" data-group="focus" data-mode="multi">
+                    <button type="button" class="choice-btn" aria-pressed="false" data-value="来院前の期待感づくり">来院前の期待感づくり</button>
+                    <button type="button" class="choice-btn" aria-pressed="false" data-value="眠っていたInstagram復活">Instagram固定3本</button>
+                    <button type="button" class="choice-btn" aria-pressed="false" data-value="手技の丁寧さ">手技の丁寧さ</button>
+                    <button type="button" class="choice-btn" aria-pressed="false" data-value="首・肩・腰のつらさ">首・肩・腰のつらさ</button>
+                    <button type="button" class="choice-btn" aria-pressed="false" data-value="産後・骨盤ケア">産後・骨盤ケア</button>
+                    <button type="button" class="choice-btn" aria-pressed="false" data-value="姿勢のゆがみ・スポーツ">姿勢・スポーツ</button>
+                  </div>
+                </div>
+                <div class="inp-wrap">
+                  <label for="clinic-story">HPがない方・特に伝えたい想い（任意）</label>
+                  <textarea id="clinic-story" rows="2" placeholder="例：初めての不安をなくし、丁寧な手仕事で長く通える院にしたい"></textarea>
+                </div>
+              </div>
+            </details>
 
             <label class="consent-row" for="rights-consent">
               <input id="rights-consent" type="checkbox" />
@@ -2385,7 +2013,7 @@
             </label>
 
             <div class="cfg-live-summary" id="cfg-live-summary" aria-live="polite">
-              <strong>選択中：</strong>先着10院モニター（29,800円・税込）｜整骨・接骨院｜和の静謐
+              <strong>選択中：</strong>先着10院モニター（29,800円・税込）｜詳細設定：おまかせ
             </div>
 
             <div id="err-banner" class="err-banner" role="alert"></div>
@@ -2486,244 +2114,106 @@
         return isFile ? BASE_REMOTE + rel.replace(/^\.\.\//, '') : rel;
       }
 
+      // 100% HD / Full-HD own-rights media
       const MEDIA = {
         exp16: {
           src: '../brand-pilots/videos/master_experience_film_16x9.mp4',
-          poster: '../brand-pilots/assets/poster_experience_16x9.jpg',
-          title: '来院の安心体験（横16:9）',
-          note: '現役WHO基準カイロプラクター監修・広告ルール確認済'
+          poster: '../brand-pilots/assets/poster_experience_16x9.jpg'
         },
         exp9: {
           src: '../brand-pilots/videos/master_experience_film_9x16.mp4',
-          poster: '../brand-pilots/assets/poster_experience_9x16.jpg',
-          cap: '再生中：02 初回の流れ（縦9:16）'
+          poster: '../brand-pilots/assets/poster_experience_9x16.jpg'
         },
         origin16: {
           src: '../brand-pilots/videos/master_origin_pv_16x9.mp4',
-          poster: '../brand-pilots/assets/poster_origin_pv_v10_16x9.webp',
-          title: '院の予告編（横16:9）',
-          note: '静かな空間と手仕事の丁寧さを伝える構成'
+          poster: '../brand-pilots/assets/poster_origin_pv_v10_16x9.webp'
         },
         origin9: {
           src: '../brand-pilots/videos/master_origin_pv_9x16.mp4',
-          poster: '../brand-pilots/assets/poster_origin_pv_v10_9x16.webp',
-          cap: '再生中：01 院の予告編（縦9:16）'
+          poster: '../brand-pilots/assets/poster_origin_pv_v10_9x16.webp'
         },
-        desk3d: {
-          src: '../anatomy-pro-studio/videos/desk.mp4',
-          poster: '../anatomy-pro-studio/videos/desk_poster.webp',
-          title: '3D筋膜説明デモ（初期装備アプリ）',
-          note: '言葉だけで伝えにくい体の仕組みを画面で説明',
-          cap: '再生中：03 3D説明デモ'
+        spine16: {
+          src: '../brand-pilots/videos/pilot_F_luxury_spine3d_16x9.mp4',
+          poster: '../brand-pilots/assets/poster_F.jpg'
+        },
+        spine9: {
+          src: '../brand-pilots/videos/pilot_F_luxury_spine3d_9x16.mp4',
+          poster: '../brand-pilots/assets/poster_F_9x16.jpg'
         }
       };
 
-      const SHOWCASE_MAP = { exp: MEDIA.exp16, origin: MEDIA.origin16, '3d': MEDIA.desk3d };
-      const IG_REELS = [MEDIA.origin9, MEDIA.exp9, MEDIA.desk3d];
-
-      function assignVideo(el, item, isWide, forceLoad) {
-        if (!el || !item) return;
-        el.pause();
-        if (typeof isWide === 'boolean') el.classList.toggle('is-wide', isWide);
-        el.setAttribute('src', resolveMedia(item.src));
-        if (item.poster) el.setAttribute('poster', resolveMedia(item.poster));
-        else el.removeAttribute('poster');
-        if (forceLoad) el.load();
-      }
-
-      // Physical Gliding Pill helper
-      function bindGlider(container) {
-        if (!container) return () => {};
-        const glider = container.querySelector('.seg-glider');
-        const update = () => {
-          const active = container.querySelector('[aria-selected="true"]');
-          if (!glider || !active) return;
-          glider.style.width = active.offsetWidth + 'px';
-          glider.style.transform = 'translate3d(' + active.offsetLeft + 'px, 0, 0)';
-        };
-        update();
-        window.addEventListener('resize', update, { passive: true });
-        if (document.fonts && document.fonts.ready) {
-          document.fonts.ready.then(update);
-        }
-        return update;
-      }
-
-      const updateHeroGlider = bindGlider(document.getElementById('hero-seg-tabs'));
-      const updatePreviewGlider = bindGlider(document.getElementById('preview-ch-seg'));
-
-      // Hero video switcher
-      const heroVideo = document.getElementById('hero-video');
-      const videoTitle = document.getElementById('video-title');
-      const videoNote = document.getElementById('video-note');
-      const videoTabs = Array.from(document.querySelectorAll('.seg-tab'));
-      assignVideo(heroVideo, SHOWCASE_MAP.exp, undefined, false);
-      videoTabs.forEach((tab) => {
-        tab.addEventListener('click', () => {
-          const item = SHOWCASE_MAP[tab.dataset.video];
-          if (!item) return;
-          videoTabs.forEach((t) => t.setAttribute('aria-selected', t === tab ? 'true' : 'false'));
-          updateHeroGlider();
-          assignVideo(heroVideo, item, undefined, true);
-          videoTitle.textContent = item.title;
-          videoNote.textContent = item.note;
+      const allVideos = Array.from(document.querySelectorAll('video'));
+      allVideos.forEach((v) => {
+        v.addEventListener('play', () => {
+          allVideos.forEach((other) => {
+            if (other !== v && !other.paused) other.pause();
+          });
         });
       });
 
-      // Standalone Wipe Slider (+ cancel auto-nudge immediately on user interaction)
+      function assignVideo(el, item) {
+        if (!el || !item) return;
+        el.setAttribute('poster', resolveMedia(item.poster));
+        el.setAttribute('src', resolveMedia(item.src));
+      }
+
+      // Assign HD sources & posters (preload="none" keeps initial load light)
+      assignVideo(document.getElementById('hero-video'), MEDIA.exp16);
+      assignVideo(document.getElementById('pc-story-vid-0'), MEDIA.exp9);
+      assignVideo(document.getElementById('pc-story-vid-1'), MEDIA.origin16);
+      assignVideo(document.getElementById('pc-story-vid-2'), MEDIA.spine9);
+      assignVideo(document.getElementById('mob-story-vid-0'), MEDIA.exp9);
+      assignVideo(document.getElementById('mob-story-vid-1'), MEDIA.origin16);
+      assignVideo(document.getElementById('mob-story-vid-2'), MEDIA.spine9);
+
+      // Compare After image
+      document.getElementById('wipe-after-img').setAttribute('src', resolveMedia(MEDIA.exp16.poster));
+
+      // HD 9:16 posters (>= 720px) for Bento Tile 1 & IG pinned stack
+      const HD_THUMBS = [MEDIA.origin9.poster, MEDIA.exp9.poster, MEDIA.spine9.poster];
+      document.querySelectorAll('[data-bento-thumb], [data-pin-thumb]').forEach((img) => {
+        const idx = Number(img.getAttribute('data-bento-thumb') ?? img.getAttribute('data-pin-thumb'));
+        if (HD_THUMBS[idx]) img.setAttribute('src', resolveMedia(HD_THUMBS[idx]));
+      });
+
+      // Scroll-Driven Auto-Wipe Curtain (manual drag overrides smoothly)
       const wipeStage = document.getElementById('wipe-stage');
       const wipeRange = document.getElementById('wipe-range');
-      const wipeAfterImg = document.getElementById('wipe-after-img');
-      wipeAfterImg.setAttribute('src', resolveMedia(MEDIA.exp16.poster));
-      let wipeNudgeTween = null;
-      function killWipeNudge() {
-        if (wipeNudgeTween) { wipeNudgeTween.kill(); wipeNudgeTween = null; }
+      let manualWipe = false;
+      function setWipePct(pct) {
+        const clamped = Math.max(0, Math.min(100, pct));
+        wipeStage.style.setProperty('--wipe', clamped + '%');
+        wipeRange.value = Math.round(clamped);
       }
-      wipeRange.addEventListener('pointerdown', killWipeNudge, { passive: true });
+      wipeRange.addEventListener('pointerdown', () => { manualWipe = true; }, { passive: true });
       wipeRange.addEventListener('input', () => {
-        killWipeNudge();
-        wipeStage.style.setProperty('--wipe', wipeRange.value + '%');
+        manualWipe = true;
+        setWipePct(Number(wipeRange.value));
       });
 
-      // Assign real poster images to Instagram & Bento Tile 1
-      document.querySelectorAll('[data-ig-thumb], [data-bento-thumb]').forEach((img) => {
-        const idx = Number(img.getAttribute('data-ig-thumb') ?? img.getAttribute('data-bento-thumb'));
-        if (IG_REELS[idx]) img.setAttribute('src', resolveMedia(IG_REELS[idx].poster));
-      });
-
-      // Minimal 3-tab preview
-      const simMobileVideo = document.getElementById('sim-mobile-video');
-      const simPcVideo = document.getElementById('sim-pc-video');
-      const simIgVideo = document.getElementById('sim-ig-video');
-      const simIgCapTitle = document.getElementById('sim-ig-cap-title');
-      assignVideo(simMobileVideo, MEDIA.exp9, undefined, false);
-      assignVideo(simPcVideo, MEDIA.exp16, undefined, false);
-      assignVideo(simIgVideo, IG_REELS[1], false, false);
-
-      function pauseAllSimVideos() {
-        [simMobileVideo, simPcVideo, simIgVideo].forEach((v) => { if (v && !v.paused) v.pause(); });
+      // Sticky Scroll-Story Scene Controller
+      const storySteps = Array.from(document.querySelectorAll('.story-step'));
+      const storyScenes = Array.from(document.querySelectorAll('.story-scene'));
+      let currentStoryIdx = 0;
+      function activateStory(idx) {
+        if (idx === currentStoryIdx) return;
+        currentStoryIdx = idx;
+        storySteps.forEach((st, i) => st.classList.toggle('is-active', i === idx));
+        storyScenes.forEach((sc, i) => sc.classList.toggle('is-active', i === idx));
+        allVideos.forEach((v) => {
+          if (v.id.startsWith('pc-story-vid-') && !v.paused) v.pause();
+        });
       }
-
-      let simDevice = 'mobile';
-      let simState = 'after';
-      let simTone = 'wa';
-
-      const TONES = {
-        wa: { label: '和の静謐', bg: '#111316', bar: '#090A0C', surface: '#1A1D22', ink: '#F5F5F7', sub: '#A1A1A6', btn: '#0071E3', mobHead: 'ドアを開ける前から、安心と期待が整う。', pcHead: '来院する前から、安心と期待が高まる空間へ。' },
-        sun: { label: '朝の自然光', bg: '#FAF8F4', bar: '#FFFFFF', surface: '#F0ECE4', ink: '#1D1D1F', sub: '#6E6E73', btn: '#1D1D1F', mobHead: '朝の光みたいに、ほっと力が抜ける時間。', pcHead: '清潔で明るい空間と、丁寧な手仕事。' },
-        warm: { label: '温かな木目', bg: '#1D1815', bar: '#120F0D', surface: '#28211C', ink: '#F7F1EB', sub: '#C2B3A7', btn: '#C8A96E', mobHead: '初めての方も落ち着く、静かで温かな空間。', pcHead: '初めて訪れる不安が、信頼へ変わる場所。' },
-        calm: { label: '洗練チタン', bg: '#13161B', bar: '#0B0D10', surface: '#1D222A', ink: '#F5F5F7', sub: '#9CA6B5', btn: '#0071E3', mobHead: '余白と光が整う場所で、体と向き合う。', pcHead: '静謐なデザインと確かな手仕事を一つに。' }
-      };
-
-      const chBtns = Array.from(document.querySelectorAll('[data-sim-device]'));
-      const simPanels = Array.from(document.querySelectorAll('[data-sim-panel]'));
-      const stateToggleBtn = document.getElementById('sim-state-toggle');
-      const toneBtns = Array.from(document.querySelectorAll('[data-sim-tone]'));
-
-      function animateSwap(el) {
-        if (window.gsap && el) {
-          window.gsap.fromTo(el, { opacity: 0.4, y: 10 }, { opacity: 1, y: 0, duration: 0.34, ease: 'power3.out', clearProps: 'transform,opacity' });
-        }
-      }
-
-      function renderSim() {
-        pauseAllSimVideos();
-        chBtns.forEach((b) => b.setAttribute('aria-selected', b.dataset.simDevice === simDevice ? 'true' : 'false'));
-        updatePreviewGlider();
-        simPanels.forEach((p) => {
-          const isDev = p.dataset.simPanel === simDevice;
-          p.classList.toggle('active', isDev);
-          p.querySelectorAll('[data-sim-view]').forEach((el) => {
-            el.style.display = el.getAttribute('data-sim-view') === simState ? '' : 'none';
-          });
-          if (isDev) animateSwap(p);
-        });
-        const isBefore = simState === 'before';
-        stateToggleBtn.setAttribute('aria-pressed', isBefore ? 'true' : 'false');
-        stateToggleBtn.textContent = isBefore ? '導入後に戻す' : '導入前を見る';
-      }
-
-      chBtns.forEach((b) => b.addEventListener('click', () => { simDevice = b.dataset.simDevice; renderSim(); }));
-      stateToggleBtn.addEventListener('click', () => { simState = simState === 'after' ? 'before' : 'after'; renderSim(); });
-
-      toneBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const t = TONES[btn.dataset.simTone];
-          if (!t) return;
-          simTone = btn.dataset.simTone;
-          const r = document.documentElement;
-          r.style.setProperty('--sim-bg', t.bg);
-          r.style.setProperty('--sim-bar', t.bar);
-          r.style.setProperty('--sim-surface', t.surface);
-          r.style.setProperty('--sim-ink', t.ink);
-          r.style.setProperty('--sim-sub', t.sub);
-          r.style.setProperty('--sim-btn', t.btn);
-          toneBtns.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
-          document.querySelectorAll('[data-sim-headline]').forEach((el) => { el.textContent = t.mobHead; });
-          document.querySelectorAll('[data-sim-headline-pc]').forEach((el) => { el.textContent = t.pcHead; });
+      storySteps.forEach((st, i) => {
+        st.addEventListener('click', () => {
+          if (window.innerWidth >= 900) {
+            st.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            activateStory(i);
+          }
         });
       });
 
-      const igPins = Array.from(document.querySelectorAll('.ig-pin'));
-      igPins.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const idx = Number(btn.getAttribute('data-ig-reel'));
-          const item = IG_REELS[idx];
-          if (!item) return;
-          igPins.forEach((b) => b.classList.toggle('active', b === btn));
-          assignVideo(simIgVideo, item, idx === 2, true);
-          simIgCapTitle.textContent = item.cap;
-        });
-      });
-
-      // Live clinic name update
-      const simClinicInput = document.getElementById('sim-clinic-input');
-      const formClinicInput = document.getElementById('clinic-name');
-      function deriveHandle(name) {
-        const cleaned = name.trim();
-        if (!cleaned) return '@sakura_seitai';
-        const ascii = cleaned.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
-        if (ascii.length >= 3) return '@' + ascii.slice(0, 18);
-        if (cleaned.includes('整骨') || cleaned.includes('接骨')) return '@your_seikotsu';
-        if (cleaned.includes('鍼灸')) return '@your_shinkyu';
-        if (cleaned.includes('カイロ')) return '@your_chiro';
-        if (cleaned.includes('さくら')) return '@sakura_seitai';
-        return '@your_clinic_official';
-      }
-      simClinicInput.addEventListener('input', () => {
-        const val = simClinicInput.value.trim();
-        const display = val || 'さくら整体院';
-        document.querySelectorAll('[data-sim-name]').forEach((el) => { el.textContent = display; });
-        document.querySelectorAll('[data-sim-initial]').forEach((el) => { el.textContent = Array.from(display)[0] || '匠'; });
-        document.querySelectorAll('[data-sim-handle]').forEach((el) => { el.textContent = deriveHandle(val); });
-      });
-
-      // Optional local photo try-on
-      const simPhotoInput = document.getElementById('sim-photo-input');
-      const simPhotoNote = document.getElementById('sim-photo-note');
-      let simPhotoUrl = '';
-      simPhotoInput.addEventListener('change', () => {
-        const file = Array.from(simPhotoInput.files || []).find((f) => f.type.startsWith('image/'));
-        if (!file) return;
-        if (simPhotoUrl) URL.revokeObjectURL(simPhotoUrl);
-        simPhotoUrl = URL.createObjectURL(file);
-        wipeAfterImg.setAttribute('src', simPhotoUrl);
-        document.querySelectorAll('[data-sim-photo-after]').forEach((box) => {
-          box.querySelector('img').setAttribute('src', simPhotoUrl);
-          box.classList.add('show');
-        });
-        document.querySelectorAll('[data-sim-photo-before]').forEach((box) => {
-          box.innerHTML = '';
-          const img = document.createElement('img');
-          img.alt = '導入前プレビュー写真';
-          img.src = simPhotoUrl;
-          box.appendChild(img);
-        });
-        simPhotoNote.textContent = '「' + file.name + '」を反映しました（端末内表示のみ）。';
-        simPhotoNote.classList.add('show');
-      });
-
-      // 3-Version switcher
+      // 3-Version switcher (inside collapsed pricing drawer)
       const TRIO = [
         { heading: '初回ベース版｜選択内容と写真から自動最適化', desc: '院内・先生の写真と選択内容をもとに、落ち着いた音楽と整った文字組みで最初に仕上げる基準の一本です。', points: ['写真そのままの自然光と静かなカメラ演出', '整骨院・鍼灸院・整体院の広告ルール事前確認', 'HP・Instagram固定枠へそのまま掲載できる形式'] },
         { heading: 'ご希望反映版｜1回無料修正・4択の調整ガイド付き', desc: '「もう少し間を取りたい」「強調語を変えたい」といったご要望を反映した2本目です。', points: ['テンポ・色味・強調語・話し方の4項目で指示可能', '先生ご自身の言葉や院のこだわりを丁寧に反映', '初回ベース版と見比べながら確認可能'] },
@@ -2731,7 +2221,6 @@
       ];
       const CHECK_SVG = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
       const trioBtns = Array.from(document.querySelectorAll('.trio-btn'));
-      const trioPanel = document.getElementById('trio-panel');
       trioBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
           const data = TRIO[Number(btn.dataset.trio)];
@@ -2740,11 +2229,10 @@
           document.getElementById('trio-heading').textContent = data.heading;
           document.getElementById('trio-desc').textContent = data.desc;
           document.getElementById('trio-points').innerHTML = data.points.map((pt) => '<li>' + CHECK_SVG + '<span>' + pt + '</span></li>').join('');
-          animateSwap(trioPanel);
         });
       });
 
-      // Form Configurator + Live Summary
+      // Zero-Fatigue Form Configurator + Live Summary
       function getSelected(name) {
         const g = document.querySelector('.choice-grid[data-group="' + name + '"]');
         return g ? Array.from(g.querySelectorAll('.choice-btn[aria-pressed="true"]')).map((b) => b.dataset.value) : [];
@@ -2752,9 +2240,15 @@
       const liveSummary = document.getElementById('cfg-live-summary');
       function updateLiveSummary() {
         const plan = getSelected('plan')[0] || '未選択';
-        const kind = getSelected('clinicType')[0] || '未選択';
-        const mood = getSelected('mood')[0] || '未選択';
-        liveSummary.innerHTML = '<strong>選択中：</strong>' + plan + '｜' + kind + '｜' + mood;
+        const kind = getSelected('clinicType')[0] || 'おまかせ（URLから判定）';
+        const mood = getSelected('mood')[0] || 'おまかせ（院の雰囲気に合わせる）';
+        const focus = getSelected('focus');
+        const customParts = [];
+        if (!kind.startsWith('おまかせ')) customParts.push(kind);
+        if (!mood.startsWith('おまかせ')) customParts.push(mood);
+        if (focus.length) customParts.push('重点' + focus.length + '件');
+        const detail = customParts.length ? customParts.join('・') : 'おまかせ';
+        liveSummary.innerHTML = '<strong>選択中：</strong>' + plan + '｜詳細設定：' + detail;
       }
       function selectGroupValue(groupName, value) {
         const g = document.querySelector('.choice-grid[data-group="' + groupName + '"]');
@@ -2762,16 +2256,9 @@
         Array.from(g.querySelectorAll('.choice-btn')).forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === value ? 'true' : 'false'));
         updateLiveSummary();
       }
-      document.getElementById('sim-to-apply-btn').addEventListener('click', () => {
-        const val = simClinicInput.value.trim();
-        if (val && !formClinicInput.value.trim()) formClinicInput.value = val;
-        if (TONES[simTone]) selectGroupValue('mood', TONES[simTone].label);
-      });
       Array.from(document.querySelectorAll('[data-select-plan]')).forEach((link) => {
         link.addEventListener('click', () => {
           selectGroupValue('plan', link.getAttribute('data-select-plan'));
-          const val = simClinicInput.value.trim();
-          if (val && !formClinicInput.value.trim()) formClinicInput.value = val;
         });
       });
       Array.from(document.querySelectorAll('.choice-grid')).forEach((group) => {
@@ -2831,7 +2318,7 @@
         errBanner.classList.remove('show');
         copyFeedback.textContent = '';
 
-        const clinicName = formClinicInput.value.trim();
+        const clinicName = document.getElementById('clinic-name').value.trim();
         const ownerName = document.getElementById('owner-name').value.trim();
         const ownerEmail = document.getElementById('owner-email').value.trim();
         const clinicUrl = document.getElementById('clinic-url').value.trim();
@@ -2857,9 +2344,9 @@
         summaryPre.textContent = [
           '【匠の流儀｜お申し込み内容】',
           '希望プラン：' + (getSelected('plan')[0] || '未選択'),
-          '院の種類：' + (getSelected('clinicType')[0] || '未選択'),
-          'トーン：' + (getSelected('mood')[0] || '未選択'),
-          '強化したい領域：' + (getSelected('focus').join('・') || '未選択'),
+          '院の種類：' + (getSelected('clinicType')[0] || 'おまかせ（URLから判定）'),
+          'トーン：' + (getSelected('mood')[0] || 'おまかせ（院の雰囲気に合わせる）'),
+          '強化したい領域：' + (getSelected('focus').join('・') || 'おまかせ'),
           '写真・映像：' + (selectedFiles.length ? selectedFiles.length + '件選択済み' : 'あとで提出（未選択）'),
           '院名：' + clinicName,
           'お名前：' + ownerName,
@@ -2884,7 +2371,7 @@
         }
       });
 
-      // Desktop cursor-follow specular sheen on Bento & Pricing cards
+      // Desktop cursor-follow specular sheen
       if (window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
         document.querySelectorAll('.sheen-card').forEach((card) => {
           card.addEventListener('pointermove', (e) => {
@@ -2900,22 +2387,12 @@
       if ('IntersectionObserver' in window && mobBar) {
         let heroVisible = true;
         let applyVisible = false;
-        const syncMobBar = () => {
-          mobBar.classList.toggle('visible', !heroVisible && !applyVisible);
-        };
-        const ioHero = new IntersectionObserver((entries) => {
-          heroVisible = entries[0].isIntersecting;
-          syncMobBar();
-        }, { threshold: 0.05 });
-        const ioApply = new IntersectionObserver((entries) => {
-          applyVisible = entries[0].isIntersecting;
-          syncMobBar();
-        }, { threshold: 0.08 });
-        ioHero.observe(document.querySelector('.hero'));
-        ioApply.observe(document.getElementById('apply'));
+        const syncMobBar = () => mobBar.classList.toggle('visible', !heroVisible && !applyVisible);
+        new IntersectionObserver((entries) => { heroVisible = entries[0].isIntersecting; syncMobBar(); }, { threshold: 0.05 }).observe(document.querySelector('.hero'));
+        new IntersectionObserver((entries) => { applyVisible = entries[0].isIntersecting; syncMobBar(); }, { threshold: 0.08 }).observe(document.getElementById('apply'));
       }
 
-      // GSAP + ScrollTrigger + Lenis choreography
+      // GSAP + ScrollTrigger + Lenis Apple-Keynote Choreography
       let lenisInstance = null;
       document.querySelectorAll('details').forEach((dt) => {
         dt.addEventListener('toggle', () => {
@@ -2926,13 +2403,11 @@
 
       const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       function initMotion() {
-        updateHeroGlider();
-        updatePreviewGlider();
         if (reduceMotion) return;
 
         if (window.Lenis) {
           try {
-            lenisInstance = new window.Lenis({ duration: 1.0, smoothWheel: true, touchMultiplier: 1.4 });
+            lenisInstance = new window.Lenis({ duration: 1.0, smoothWheel: true, touchMultiplier: 1.35 });
             function raf(time) {
               lenisInstance.raf(time);
               if (window.ScrollTrigger) window.ScrollTrigger.update();
@@ -2944,38 +2419,73 @@
 
         if (window.gsap && window.ScrollTrigger) {
           const gsap = window.gsap;
-          gsap.registerPlugin(window.ScrollTrigger);
+          const ST = window.ScrollTrigger;
+          gsap.registerPlugin(ST);
 
-          // Header reading progress hairline
+          // Reading progress hairline
           gsap.to('#scroll-progress', {
             scaleX: 1,
             ease: 'none',
             scrollTrigger: { trigger: document.body, start: 'top top', end: 'bottom bottom', scrub: 0.2 }
           });
 
-          // Hero entrance
+          // Hero entrance + scroll-scrubbed showcase expansion
           gsap.from('[data-hero]', { y: 18, opacity: 0, duration: 0.68, stagger: 0.08, ease: 'power3.out', clearProps: 'transform,opacity' });
-          gsap.fromTo('#showcase', { scale: 0.975 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '#showcase', start: 'top 90%', end: 'bottom 45%', scrub: 0.5 } });
+          gsap.fromTo('#showcase', { scale: 0.94 }, {
+            scale: 1,
+            ease: 'none',
+            scrollTrigger: { trigger: '#showcase', start: 'top 95%', end: 'center 42%', scrub: 0.6 }
+          });
 
-          // One-time subtle wipe nudge inviting interaction
-          const wipeState = { v: 50 };
-          window.ScrollTrigger.create({
+          // Scroll-scrubbed Before -> After curtain wipe (82% -> 14%)
+          ST.create({
             trigger: '#compare',
-            start: 'top 72%',
-            once: true,
-            onEnter: () => {
-              wipeNudgeTween = gsap.timeline()
-                .to(wipeState, { v: 62, duration: 0.5, ease: 'power2.out', onUpdate: () => { wipeStage.style.setProperty('--wipe', wipeState.v + '%'); wipeRange.value = Math.round(wipeState.v); } })
-                .to(wipeState, { v: 40, duration: 0.65, ease: 'power2.inOut', onUpdate: () => { wipeStage.style.setProperty('--wipe', wipeState.v + '%'); wipeRange.value = Math.round(wipeState.v); } })
-                .to(wipeState, { v: 50, duration: 0.5, ease: 'power2.out', onUpdate: () => { wipeStage.style.setProperty('--wipe', wipeState.v + '%'); wipeRange.value = Math.round(wipeState.v); } });
+            start: 'top 68%',
+            end: 'center 30%',
+            scrub: 0.75,
+            onUpdate: (self) => {
+              if (manualWipe) return;
+              setWipePct(82 - self.progress * 68);
             }
           });
 
-          // Bento numeral count-up (0 -> target)
+          // Sticky scroll-story progress rail + deterministic viewport-center scene switching
+          gsap.to('#story-rail-fill', {
+            scaleY: 1,
+            ease: 'none',
+            scrollTrigger: { trigger: '#story-grid', start: 'top 55%', end: 'bottom 55%', scrub: 0.35 }
+          });
+          function syncStoryToViewport() {
+            if (window.innerWidth < 900) return;
+            const mid = (window.innerHeight || 900) * 0.48;
+            let bestIdx = currentStoryIdx;
+            let bestDist = Infinity;
+            storySteps.forEach((step, idx) => {
+              const r = step.getBoundingClientRect();
+              const dist = Math.abs((r.top + r.bottom) * 0.5 - mid);
+              if (dist < bestDist) { bestDist = dist; bestIdx = idx; }
+            });
+            activateStory(bestIdx);
+          }
+          window.addEventListener('scroll', syncStoryToViewport, { passive: true });
+          window.addEventListener('resize', syncStoryToViewport, { passive: true });
+          syncStoryToViewport();
+
+          // Scroll-illuminated kinetic statement lines (0.2 -> 1)
+          document.querySelectorAll('.ks-line').forEach((line) => {
+            gsap.fromTo(line, { opacity: 0.2, y: 10 }, {
+              opacity: 1,
+              y: 0,
+              ease: 'none',
+              scrollTrigger: { trigger: line, start: 'top 86%', end: 'top 56%', scrub: 0.5 }
+            });
+          });
+
+          // Count-up numerals
           document.querySelectorAll('.count-num').forEach((el) => {
             const target = Number(el.dataset.target || 3);
             const obj = { n: 0 };
-            window.ScrollTrigger.create({
+            ST.create({
               trigger: el,
               start: 'top 90%',
               once: true,
@@ -2985,10 +2495,10 @@
             });
           });
 
-          // Smooth section reveal
+          // Smooth reveal for visible sections/cards
           const animItems = Array.from(document.querySelectorAll('[data-anim]'));
           animItems.forEach((el) => {
-            gsap.fromTo(el, { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.58, ease: 'power3.out', clearProps: 'transform', scrollTrigger: { trigger: el, start: 'top 94%', once: true } });
+            gsap.fromTo(el, { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.56, ease: 'power3.out', clearProps: 'transform', scrollTrigger: { trigger: el, start: 'top 94%', once: true } });
           });
 
           window.addEventListener('scroll', () => {
