@@ -4,46 +4,43 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>匠の流儀｜TAKUMI CRAFT — 治療院の紹介動画 制作サービス</title>
-  <meta name="description" content="ドアを開ける前から、もう選ばれている。思いが書かれたHP（またはInstagram）と手元の写真・映像を送るだけで、来院前の不安を安心に変える紹介動画を3本制作します。" />
+  <title>匠の流儀｜TAKUMI CRAFT — 治療院・ボディケア専門 ブランディング映像制作</title>
+  <meta name="description" content="ドアを開ける前から、もう選ばれている。ヨガ・ピラティス・トレーナー経験・臨床歴など、あなたの経歴と院の空気感を1本の映画に仕上げます。" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Shippori+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Shippori+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
   <style>
     :root {
-      --obs-0: #000000;
-      --obs-1: #0A0A0C;
-      --obs-2: #141417;
-      --obs-3: #1C1C20;
-      --dark-line: rgba(255, 255, 255, 0.11);
-      --dark-line-strong: rgba(255, 255, 255, 0.22);
-      --dark-text: #F5F5F7;
-      --dark-muted: #A1A1A6;
+      --sumi-0: #09090B;
+      --sumi-1: #121215;
+      --sumi-2: #18181C;
+      --dark-line: rgba(246, 244, 239, 0.11);
+      --dark-line-strong: rgba(246, 244, 239, 0.24);
+      --ivory: #F6F4EF;
+      --dark-muted: #AEABA4;
 
-      --lit-0: #FFFFFF;
-      --lit-1: #F5F5F7;
-      --lit-2: #EAEAEF;
-      --lit-line: rgba(0, 0, 0, 0.08);
-      --lit-line-strong: rgba(0, 0, 0, 0.16);
-      --lit-text: #1D1D1F;
-      --lit-muted: #6E6E73;
+      --paper: #F7F5F0;
+      --white: #FFFFFF;
+      --light-line: rgba(20, 20, 22, 0.10);
+      --light-line-strong: rgba(20, 20, 22, 0.20);
+      --ink: #141416;
+      --stone: #575550;
 
-      --blue: #0071E3;
-      --blue-hover: #0077ED;
-      --blue-ring: rgba(0, 113, 227, 0.22);
-      --gold: #C8A96E;
-      --gold-grad: linear-gradient(100deg, #FFFFFF 0%, #EAD8B8 55%, #C8A464 100%);
-      --err: #B3261E;
-      --err-soft: #FDECEA;
+      --brass: #D4B475;
+      --brass-deep: #8A6A2F;
+      --brass-grad: linear-gradient(108deg, #F6F4EF 0%, #E7D4AC 56%, #C8A25B 100%);
+      --brass-btn: linear-gradient(135deg, #F2E3C3 0%, #CFA963 100%);
+      --err: #9E2A2B;
+      --err-bg: #FBECEC;
 
-      --sans: "Inter", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", sans-serif;
-      --en: "Inter", sans-serif;
-      --crest: "Shippori Mincho", "Yu Mincho", serif;
-      --max: 1120px;
-      --hdr-h: 52px;
+      --mincho: "Shippori Mincho", "Yu Mincho", "Hiragino Mincho ProN", serif;
+      --sans: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", sans-serif;
+      --num: "Inter", "Zen Kaku Gothic New", sans-serif;
+      --max: 1160px;
+      --hdr-h: 56px;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -58,16 +55,16 @@
       margin: 0;
       font-family: var(--sans);
       font-size: 15px;
-      line-height: 1.72;
-      color: var(--lit-text);
-      background: var(--obs-0);
+      line-height: 1.8;
+      color: var(--ink);
+      background: var(--sumi-0);
       overflow-x: clip;
       -webkit-font-smoothing: antialiased;
       font-feature-settings: "palt" 1;
     }
     img, video, svg { max-width: 100%; display: block; }
     a { color: inherit; }
-    button, input, select, textarea { font-family: inherit; font-feature-settings: "palt" 1; }
+    button, input, textarea { font-family: inherit; font-feature-settings: "palt" 1; }
     .sr-only {
       position: absolute;
       width: 1px;
@@ -79,10 +76,16 @@
       white-space: nowrap;
       border: 0;
     }
-    .ico { width: 16px; height: 16px; flex-shrink: 0; stroke: currentColor; stroke-width: 1.6; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-    .ico-lg { width: 20px; height: 20px; }
-
-    /* Global strict zero-crop video rule */
+    .ico {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      stroke: currentColor;
+      stroke-width: 1.6;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
     video {
       width: 100%;
       height: 100%;
@@ -91,15 +94,11 @@
       display: block;
     }
 
-    @keyframes studioBreath {
-      0%, 100% { transform: translate3d(-50%, 0, 0) scale(1); opacity: 0.78; }
-      50% { transform: translate3d(-50%, -14px, 0) scale(1.06); opacity: 1; }
+    @keyframes ambientBreath {
+      0%, 100% { transform: translate3d(-50%, 0, 0) scale(1); opacity: 0.72; }
+      50% { transform: translate3d(-50%, -12px, 0) scale(1.05); opacity: 1; }
     }
-    @keyframes cueFloat {
-      0%, 100% { transform: translateY(0); opacity: 0.65; }
-      50% { transform: translateY(5px); opacity: 1; }
-    }
-    @keyframes drawerReveal {
+    @keyframes drawerIn {
       from { opacity: 0; transform: translateY(-4px); }
       to { opacity: 1; transform: translateY(0); }
     }
@@ -111,20 +110,21 @@
       }
     }
 
-    .container { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 20px; }
-    @media (min-width: 780px) { .container { padding: 0 28px; } }
+    .container { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 22px; }
+    @media (min-width: 780px) { .container { padding: 0 36px; } }
+    section[id] { scroll-margin-top: calc(var(--hdr-h) + 18px); }
 
-    /* Single Sticky Header (52px) + Reading Progress Hairline */
+    /* Header (56px Sticky Glass + 2px Brass Hairline) */
     .site-header {
       position: sticky;
       top: 0;
       z-index: 90;
       height: var(--hdr-h);
-      background: rgba(10, 10, 12, 0.84);
-      backdrop-filter: saturate(180%) blur(20px);
-      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      background: rgba(9, 9, 11, 0.84);
+      backdrop-filter: saturate(160%) blur(18px);
+      -webkit-backdrop-filter: saturate(160%) blur(18px);
       border-bottom: 1px solid var(--dark-line);
-      color: var(--dark-text);
+      color: var(--ivory);
       display: flex;
       align-items: center;
     }
@@ -134,334 +134,382 @@
       right: 0;
       bottom: -1px;
       height: 2px;
-      background: linear-gradient(90deg, var(--blue) 0%, var(--gold) 100%);
+      background: linear-gradient(90deg, var(--ivory) 0%, var(--brass) 100%);
       transform-origin: left center;
       transform: scaleX(0);
       pointer-events: none;
     }
-    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; }
-    .brand { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; min-height: 44px; flex-shrink: 0; }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      width: 100%;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      min-height: 44px;
+      flex-shrink: 0;
+    }
     .brand-seal {
-      width: 26px;
-      height: 26px;
+      width: 28px;
+      height: 28px;
       border-radius: 6px;
-      border: 1px solid rgba(200, 169, 110, 0.65);
-      background: #141417;
-      color: #F5F5F7;
-      font-family: var(--crest);
+      border: 1px solid rgba(212, 180, 117, 0.65);
+      background: var(--sumi-2);
+      color: var(--ivory);
+      font-family: var(--mincho);
       font-size: 14px;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
     }
-    .brand-ja { font-size: 15px; font-weight: 700; letter-spacing: -0.02em; color: #FFFFFF; }
-    .header-nav { display: none; align-items: center; gap: 22px; }
+    .brand-name {
+      font-family: var(--mincho);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--ivory);
+      white-space: nowrap;
+    }
+    .header-nav { display: none; align-items: center; gap: 28px; }
     .header-nav a {
       text-decoration: none;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 500;
+      letter-spacing: 0.03em;
       color: var(--dark-muted);
-      padding: 0 2px;
       min-height: 44px;
       display: inline-flex;
       align-items: center;
       white-space: nowrap;
       transition: color 0.18s ease;
     }
-    .header-nav a:hover { color: #FFFFFF; }
-    @media (min-width: 820px) { .header-nav { display: flex; } }
-    .nav-action {
+    .header-nav a:hover { color: var(--ivory); }
+    @media (min-width: 860px) { .header-nav { display: flex; } }
+    .nav-cta {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-height: 44px;
-      padding: 0 18px;
+      min-height: 40px;
+      padding: 0 20px;
       border-radius: 999px;
-      background: var(--blue);
-      color: #FFFFFF;
+      background: var(--white);
+      color: var(--sumi-0);
       text-decoration: none;
-      font-size: 12px;
-      font-weight: 600;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
       white-space: nowrap;
-      transition: background 0.18s ease;
+      flex-shrink: 0;
+      transition: background 0.18s ease, transform 0.15s ease;
     }
-    .nav-action:hover { background: var(--blue-hover); }
+    .nav-cta:hover { background: #E9E6DF; }
+    .nav-cta:active { transform: scale(0.97); }
+    @media (max-width: 859px) { .nav-cta { min-height: 44px; } }
 
     /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
-      min-height: 48px;
-      padding: 0 24px;
+      gap: 8px;
+      min-height: 50px;
+      padding: 0 28px;
       border-radius: 999px;
       font-size: 14px;
-      font-weight: 600;
+      font-weight: 700;
+      letter-spacing: 0.03em;
       text-decoration: none;
       cursor: pointer;
       border: 1px solid transparent;
       white-space: nowrap;
-      transition: background 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease), transform 0.15s var(--ease), box-shadow 0.2s var(--ease);
+      transition: background 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease), transform 0.15s var(--ease);
     }
     .btn:active { transform: scale(0.97); }
-    .btn-blue { background: var(--blue); color: #FFFFFF; box-shadow: 0 8px 22px rgba(0, 113, 227, 0.24); }
-    .btn-blue:hover { background: var(--blue-hover); box-shadow: 0 12px 28px rgba(0, 113, 227, 0.34); }
-    .btn-ghost-dark { background: transparent; color: #F5F5F7; border-color: var(--dark-line-strong); }
-    .btn-ghost-dark:hover { border-color: #FFFFFF; background: rgba(255, 255, 255, 0.06); }
-    .btn-ghost-light { background: transparent; color: var(--lit-text); border-color: var(--lit-line-strong); }
-    .btn-ghost-light:hover { border-color: var(--lit-text); background: rgba(0, 0, 0, 0.03); }
-    .btn-dark { background: #1D1D1F; color: #FFFFFF; }
-    .btn-dark:hover { background: #000000; }
-    .btn-vip { background: linear-gradient(135deg, #F5E8CE 0%, #D9B97D 100%); color: #111113; box-shadow: 0 10px 26px rgba(200, 169, 110, 0.28); }
-    .btn-vip:hover { background: linear-gradient(135deg, #FFFFFF 0%, #E5C890 100%); }
+    .btn-white { background: var(--white); color: var(--sumi-0); }
+    .btn-white:hover { background: #E9E5DC; }
+    .btn-ink { background: var(--ink); color: var(--white); }
+    .btn-ink:hover { background: #000000; }
+    .btn-brass { background: var(--brass-btn); color: var(--sumi-0); }
+    .btn-brass:hover { background: linear-gradient(135deg, #FFFFFF 0%, #DFBD7B 100%); }
+    .btn-ghost-dark { background: transparent; color: var(--ivory); border-color: var(--dark-line-strong); }
+    .btn-ghost-dark:hover { border-color: var(--ivory); background: rgba(255, 255, 255, 0.05); }
+    .btn-ghost-light { background: transparent; color: var(--ink); border-color: var(--light-line-strong); }
+    .btn-ghost-light:hover { border-color: var(--ink); background: rgba(20, 20, 22, 0.04); }
 
-    /* Sections */
-    section[id], #showcase { scroll-margin-top: calc(var(--hdr-h) + 18px); }
-    .sec-obs { background: var(--obs-0); color: var(--dark-text); padding: 68px 0; border-top: 1px solid var(--dark-line); }
-    .sec-obs-1 { background: var(--obs-1); color: var(--dark-text); padding: 68px 0; border-top: 1px solid var(--dark-line); }
-    .sec-lit-0 { background: var(--lit-0); color: var(--lit-text); padding: 68px 0; }
-    .sec-lit-1 { background: var(--lit-1); color: var(--lit-text); padding: 68px 0; }
+    /* Shared Section Rhythm */
+    .sec-dark { background: var(--sumi-0); color: var(--ivory); padding: 80px 0; border-top: 1px solid var(--dark-line); }
+    .sec-charcoal { background: var(--sumi-1); color: var(--ivory); padding: 80px 0; border-top: 1px solid var(--dark-line); }
+    .sec-paper { background: var(--paper); color: var(--ink); padding: 80px 0; }
+    .sec-white { background: var(--white); color: var(--ink); padding: 80px 0; border-top: 1px solid var(--light-line); }
     @media (min-width: 920px) {
-      .sec-obs, .sec-obs-1, .sec-lit-0, .sec-lit-1 { padding: 96px 0; }
+      .sec-dark, .sec-charcoal, .sec-paper, .sec-white { padding: 112px 0; }
     }
 
-    .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: 0.04em; color: var(--gold); margin-bottom: 10px; }
-    .eyebrow.light { color: var(--lit-muted); }
-    .sec-head { max-width: 760px; margin-bottom: 36px; }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--brass);
+      margin-bottom: 14px;
+    }
+    .eyebrow.light { color: var(--brass-deep); }
+    .sec-head { max-width: 720px; margin-bottom: 48px; }
     .sec-head.center { text-align: center; margin-left: auto; margin-right: auto; }
     .sec-head h2 {
-      font-size: clamp(24px, 4.4vw, 42px);
-      line-height: 1.28;
-      letter-spacing: -0.035em;
+      font-family: var(--mincho);
+      font-size: clamp(26px, 4.2vw, 44px);
+      line-height: 1.32;
+      letter-spacing: -0.02em;
       font-weight: 700;
-      margin: 0 0 12px;
+      margin: 0 0 16px;
+      word-break: auto-phrase;
+      text-wrap: balance;
     }
-    .sec-head h2 .muted { color: var(--dark-muted); font-weight: 600; }
-    .sec-lit-0 .sec-head h2 .muted,
-    .sec-lit-1 .sec-head h2 .muted { color: var(--lit-muted); }
-    .sec-head p { margin: 0; font-size: 15px; line-height: 1.78; color: var(--dark-muted); max-width: 620px; }
+    .sec-head p {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.82;
+      color: var(--dark-muted);
+      max-width: 580px;
+    }
     .sec-head.center p { margin-left: auto; margin-right: auto; }
-    .sec-lit-0 .sec-head p,
-    .sec-lit-1 .sec-head p { color: var(--lit-muted); }
+    .sec-paper .sec-head p, .sec-white .sec-head p { color: var(--stone); }
 
-    /* Section 1: Tab-Free Keynote Hero */
+    /* Chapter 1: Cinema Hero */
     .hero {
       position: relative;
-      overflow-x: clip;
-      background: var(--obs-0);
-      color: var(--dark-text);
-      padding: 48px 0 64px;
+      background: var(--sumi-0);
+      color: var(--ivory);
+      padding: 46px 0 68px;
       text-align: center;
+      overflow-x: clip;
     }
     .hero-glow {
       position: absolute;
       left: 50%;
       top: -120px;
-      width: 980px;
+      width: 960px;
       max-width: 160vw;
-      height: 540px;
+      height: 520px;
       transform: translate3d(-50%, 0, 0);
-      background: radial-gradient(ellipse at center, rgba(200, 169, 110, 0.14) 0%, rgba(0, 113, 227, 0.09) 42%, transparent 72%);
+      background: radial-gradient(ellipse at center, rgba(212, 180, 117, 0.12) 0%, rgba(212, 180, 117, 0.03) 45%, transparent 72%);
       pointer-events: none;
-      animation: studioBreath 9s ease-in-out infinite;
+      animation: ambientBreath 10s ease-in-out infinite;
     }
     .hero .container { position: relative; z-index: 1; }
-    @media (min-width: 920px) { .hero { padding: 72px 0 88px; } }
+    @media (min-width: 920px) { .hero { padding: 56px 0 88px; } }
     .hero h1 {
-      font-size: clamp(32px, 6.2vw, 64px);
-      line-height: 1.15;
-      letter-spacing: -0.04em;
+      font-family: var(--mincho);
+      font-size: clamp(32px, 5.6vw, 62px);
+      line-height: 1.24;
+      letter-spacing: -0.025em;
       font-weight: 700;
-      margin: 0 auto 16px;
+      margin: 0 auto 18px;
       max-width: 820px;
     }
-    .hero h1 .metal {
+    .hero h1 .accent-line {
       display: block;
-      background: var(--gold-grad);
+      background: var(--brass-grad);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
     }
-    .hero-lead { margin: 0 auto 18px; max-width: 720px; font-size: 15px; line-height: 1.8; color: var(--dark-muted); }
-    @media (min-width: 780px) { .hero-lead { font-size: 17px; } }
-    .hero-price-pill {
-      display: inline-flex;
+    .hero-lead {
+      margin: 0 auto 24px;
+      max-width: 600px;
+      font-size: 14.5px;
+      line-height: 1.82;
+      color: var(--dark-muted);
+    }
+    @media (min-width: 780px) { .hero-lead { font-size: 16px; } }
+    .hero-actions {
+      display: flex;
       flex-wrap: wrap;
-      align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      border: 1px solid rgba(200, 169, 110, 0.35);
-      background: rgba(200, 169, 110, 0.08);
-      font-size: 13px;
-      font-weight: 600;
-      color: #F5F5F7;
-      margin-bottom: 24px;
-      font-variant-numeric: tabular-nums;
+      gap: 12px;
+      margin-bottom: 14px;
     }
-    .hero-price-pill .off {
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--gold);
-      color: #111113;
-      font-size: 11px;
-      font-weight: 700;
-    }
-    .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 34px; }
     @media (max-width: 520px) {
-      .hero-actions { flex-direction: column; max-width: 340px; margin: 0 auto 30px; }
+      .hero-actions { flex-direction: column; max-width: 340px; margin: 0 auto 12px; }
       .hero-actions .btn { width: 100%; }
     }
-
-    .showcase-bezel {
+    .hero-offer-note {
+      font-family: var(--num);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--brass);
+      letter-spacing: 0.02em;
+      margin-bottom: 30px;
+      font-variant-numeric: tabular-nums;
+    }
+    .hero-cinema {
       max-width: 980px;
       margin: 0 auto;
-      background: var(--obs-2);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 26px;
-      padding: 10px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 40px 92px rgba(0, 0, 0, 0.78);
-      transform-origin: center top;
     }
-    @media (min-width: 780px) { .showcase-bezel { padding: 14px; border-radius: 30px; } }
-    .video-stage {
+    .cinema-frame {
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
       background: #000000;
-      border-radius: 18px;
+      border-radius: 14px;
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(246, 244, 239, 0.16);
+      box-shadow: 0 40px 96px rgba(0, 0, 0, 0.72);
     }
-    .showcase-meta {
+    .cinema-credit {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      align-items: center;
-      gap: 6px 14px;
-      padding: 12px 8px 4px;
+      align-items: baseline;
+      gap: 4px 16px;
+      padding: 14px 4px 0;
       text-align: left;
-      font-size: 12px;
+      font-size: 12.5px;
       color: var(--dark-muted);
     }
-    .showcase-meta strong { color: #FFFFFF; font-size: 13px; }
-    .scroll-cue {
-      margin-top: 28px;
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      color: var(--dark-muted);
-      font-size: 12px;
-      letter-spacing: 0.02em;
-    }
-    .scroll-cue svg { animation: cueFloat 2.2s ease-in-out infinite; color: var(--gold); }
+    .cinema-credit strong { color: var(--ivory); font-weight: 700; }
 
-    /* Section 2: Scroll-Driven Auto-Wipe Curtain */
-    .wipe-wrap { max-width: 900px; margin: 0 auto; display: grid; gap: 12px; }
-    .wipe-stage {
-      --wipe: 82%;
+    /* Chapter 2: Editorial Insight */
+    .statement-wrap {
+      max-width: 960px;
+      margin: 0 auto 56px;
+      display: grid;
+      gap: 12px;
+    }
+    .ks-line {
+      margin: 0;
+      font-family: var(--mincho);
+      font-size: clamp(22px, 3.4vw, 36px);
+      line-height: 1.42;
+      letter-spacing: -0.02em;
+      font-weight: 700;
+      color: var(--ink);
+      word-break: auto-phrase;
+    }
+    .insight-cols {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      padding-top: 36px;
+      border-top: 1px solid var(--light-line-strong);
+      margin-bottom: 52px;
+    }
+    @media (min-width: 820px) {
+      .insight-cols { grid-template-columns: repeat(3, 1fr); gap: 40px; }
+    }
+    .insight-col { display: grid; gap: 10px; align-content: start; }
+    .insight-num {
+      font-family: var(--num);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--brass-deep);
+      font-variant-numeric: tabular-nums;
+    }
+    .insight-col h3 {
+      margin: 0;
+      font-family: var(--mincho);
+      font-size: 21px;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+    .insight-col p {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.78;
+      color: var(--stone);
+    }
+    .asset-ribbon {
+      background: var(--sumi-0);
+      color: var(--ivory);
+      border-radius: 14px;
+      padding: 24px 28px;
+      font-family: var(--mincho);
+      font-size: clamp(16px, 2vw, 20px);
+      line-height: 1.6;
+      text-align: center;
+      letter-spacing: 0.01em;
+    }
+
+    /* Chapter 3: Your Experience Is The Cinema */
+    .strength-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    @media (min-width: 780px) {
+      .strength-grid { grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    }
+    .strength-card {
       position: relative;
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      border-radius: 26px;
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: var(--obs-2);
-      user-select: none;
-      touch-action: pan-y;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 32px 72px rgba(0, 0, 0, 0.65);
+      background: var(--sumi-1);
+      border: 1px solid var(--dark-line);
+      border-top: 2px solid rgba(212, 180, 117, 0.55);
+      border-radius: 14px;
+      padding: 34px 30px;
+      display: grid;
+      gap: 12px;
+      align-content: start;
+      transition: border-color 0.25s var(--ease);
     }
-    @media (min-width: 680px) { .wipe-stage { aspect-ratio: 16 / 9; } }
-    .wipe-layer { position: absolute; inset: 0; width: 100%; height: 100%; }
-    .wipe-after {
-      background: #0A0A0C;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      justify-content: flex-end;
-      padding: 24px;
-      color: #FFFFFF;
+    @media (pointer: fine) {
+      .sheen-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(212, 180, 117, 0.11), transparent 62%);
+        opacity: 0;
+        transition: opacity 0.28s ease;
+        pointer-events: none;
+      }
+      .sheen-card:hover { border-color: rgba(212, 180, 117, 0.52); }
+      .sheen-card:hover::before { opacity: 1; }
     }
-    .wipe-after img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.92; }
-    .wipe-after::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(0, 0, 0, 0.86) 0%, rgba(0, 0, 0, 0.1) 52%, rgba(0, 0, 0, 0.28) 100%);
+    .strength-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--brass);
     }
-    .wipe-after-copy { position: relative; z-index: 2; max-width: 360px; text-align: right; }
-    .wipe-after-copy .w-clinic { font-size: 12px; font-weight: 600; color: var(--gold); margin-bottom: 4px; }
-    .wipe-after-copy h3 { margin: 0 0 10px; font-size: clamp(18px, 3vw, 24px); line-height: 1.3; font-weight: 700; letter-spacing: -0.025em; }
-    .wipe-after-copy span { display: inline-block; padding: 6px 14px; border-radius: 999px; background: var(--blue); font-size: 12px; font-weight: 600; }
+    .strength-card h3 {
+      margin: 0;
+      font-family: var(--mincho);
+      font-size: clamp(20px, 2.3vw, 24px);
+      line-height: 1.4;
+      color: var(--ivory);
+      word-break: auto-phrase;
+    }
+    .strength-card p {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.8;
+      color: var(--dark-muted);
+    }
+    .strength-callout {
+      margin-top: 30px;
+      padding: 22px 26px;
+      border-left: 2px solid var(--brass);
+      background: var(--sumi-2);
+      border-radius: 0 12px 12px 0;
+      font-size: 14.5px;
+      line-height: 1.82;
+      color: var(--ivory);
+    }
 
-    .wipe-before {
-      background: #EFEFF1;
-      color: #374151;
-      padding: 18px;
-      clip-path: inset(0 calc(100% - var(--wipe)) 0 0);
-      display: flex;
-      align-items: center;
-      justify-content: flex-start;
-      text-align: left;
-    }
-    .old-hp {
-      width: 100%;
-      max-width: 320px;
-      background: #FFFFFF;
-      border: 1px solid #C6CAD0;
-      border-radius: 4px;
-      overflow: hidden;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-    }
-    .old-hp-bar { background: #9CA3AF; color: #FFFFFF; font-size: 11px; font-weight: 700; padding: 7px 10px; }
-    .old-hp-body { padding: 12px; display: grid; gap: 8px; }
-    .old-hp-box { height: 68px; background: #E5E7EB; border: 1px dashed #9CA3AF; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #6B7280; }
-    .old-hp-body h3 { margin: 0; font-size: 14px; color: #374151; }
-    .old-hp-body p { margin: 0; font-size: 11px; line-height: 1.6; color: #6B7280; }
-    .old-hp-btn { background: #6B7280; color: #FFFFFF; text-align: center; padding: 7px; font-size: 11px; font-weight: 700; border-radius: 3px; }
-
-    .wipe-badge { position: absolute; top: 14px; z-index: 4; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; pointer-events: none; }
-    .wipe-badge.l { left: 14px; background: rgba(255, 255, 255, 0.94); color: #1D1D1F; }
-    .wipe-badge.r { right: 14px; background: rgba(0, 0, 0, 0.72); color: #F5F5F7; border: 1px solid rgba(255, 255, 255, 0.25); }
-    .wipe-divider { position: absolute; top: 0; bottom: 0; left: var(--wipe); width: 2px; background: #FFFFFF; transform: translateX(-1px); z-index: 5; pointer-events: none; }
-    .wipe-knob {
-      position: absolute;
-      top: 50%;
-      left: var(--wipe);
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: #FFFFFF;
-      color: #000000;
-      transform: translate(-50%, -50%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-      z-index: 6;
-      pointer-events: none;
-    }
-    .wipe-range { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; z-index: 8; margin: 0; }
-    .wipe-hint { font-size: 12px; color: var(--dark-muted); text-align: center; }
-
-    /* Section 3: Hands-Free Sticky Scroll-Storytelling Cinema */
-    .story-section { background: var(--obs-0); color: var(--dark-text); padding: 72px 0; border-top: 1px solid var(--dark-line); }
-    @media (min-width: 900px) { .story-section { padding: 104px 0; } }
-
-    .story-grid { display: grid; grid-template-columns: 1fr; gap: 36px; align-items: start; }
+    /* Chapter 4: Scroll-Driven Multi-Format Case Study */
+    .story-grid { display: grid; grid-template-columns: 1fr; gap: 40px; align-items: start; }
     @media (min-width: 900px) {
-      .story-grid { grid-template-columns: 0.78fr 1.22fr; gap: 44px; align-items: start; }
+      .story-grid { grid-template-columns: 0.78fr 1.22fr; gap: 48px; align-items: start; }
     }
-
-    .story-rail-col { position: relative; display: grid; gap: 40px; }
-    @media (min-width: 900px) {
-      .story-rail-col { gap: 0; padding-left: 26px; }
-    }
+    .story-rail-col { position: relative; display: grid; gap: 48px; }
+    @media (min-width: 900px) { .story-rail-col { gap: 0; padding-left: 26px; } }
     .story-rail { display: none; }
     @media (min-width: 900px) {
       .story-rail {
@@ -471,111 +519,87 @@
         top: 12%;
         bottom: 12%;
         width: 2px;
-        background: rgba(255, 255, 255, 0.12);
+        background: rgba(246, 244, 239, 0.14);
         border-radius: 999px;
         overflow: hidden;
       }
       .story-rail-fill {
         width: 100%;
         height: 100%;
-        background: linear-gradient(180deg, var(--blue) 0%, var(--gold) 100%);
+        background: linear-gradient(180deg, var(--ivory) 0%, var(--brass) 100%);
         transform-origin: top center;
         transform: scaleY(0);
       }
     }
-
     .story-step {
       display: grid;
-      gap: 14px;
+      gap: 12px;
       align-content: center;
       text-align: left;
-      transition: opacity 0.42s var(--ease);
+      transition: opacity 0.4s var(--ease);
     }
     @media (min-width: 900px) {
       .story-step {
         min-height: 62vh;
-        padding: 36px 8px 36px 14px;
+        padding: 36px 8px 36px 16px;
         opacity: 0.36;
         border-left: 2px solid transparent;
         cursor: pointer;
       }
       .story-step.is-active {
         opacity: 1;
-        border-left-color: var(--gold);
+        border-left-color: var(--brass);
       }
     }
     .story-kicker {
-      font-family: var(--en);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       letter-spacing: 0.08em;
-      color: var(--gold);
-      font-variant-numeric: tabular-nums;
+      color: var(--brass);
     }
     .story-step h3 {
       margin: 0;
-      font-size: clamp(22px, 2.6vw, 28px);
-      line-height: 1.34;
-      letter-spacing: -0.03em;
-      color: #FFFFFF;
+      font-family: var(--mincho);
+      font-size: clamp(22px, 2.5vw, 28px);
+      line-height: 1.38;
+      color: var(--ivory);
       word-break: auto-phrase;
-      text-wrap: balance;
     }
     .story-step p {
       margin: 0;
       font-size: 14.5px;
-      line-height: 1.78;
+      line-height: 1.82;
       color: var(--dark-muted);
     }
-    .story-spec-pill {
-      justify-self: start;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--dark-line-strong);
-      background: var(--obs-2);
-      font-size: 11.5px;
-      font-weight: 600;
-      color: #F5F5F7;
-      font-variant-numeric: tabular-nums;
-    }
 
-    /* Mobile Full-Width Uncropped Video Cards (zero nested fake phone bezels) */
+    /* Mobile Full-Width Uncropped Video Cards */
     .story-mob-media {
-      margin-top: 4px;
-      display: grid;
-      gap: 0;
+      margin-top: 8px;
       background: #050507;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 20px;
+      border: 1px solid rgba(246, 244, 239, 0.16);
+      border-radius: 14px;
       overflow: hidden;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
-    }
-    .story-mob-media.is-vert {
       width: 100%;
-      max-width: 340px;
-      margin: 6px auto 0;
     }
+    .story-mob-media.is-vert { max-width: 344px; margin: 10px auto 0; }
     .story-mob-frame { width: 100%; background: #000000; overflow: hidden; }
     .story-mob-frame.ratio-9x16 { aspect-ratio: 9 / 16; }
     .story-mob-frame.ratio-16x9 { aspect-ratio: 16 / 9; }
+    .story-mob-frame.ratio-4x5 { aspect-ratio: 4 / 5; }
     .story-mob-cap {
       padding: 10px 14px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      background: var(--obs-2);
+      border-top: 1px solid var(--dark-line);
+      background: var(--sumi-2);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      font-size: 11.5px;
+      font-size: 12px;
       color: var(--dark-muted);
     }
-    .story-mob-cap strong { color: #FFFFFF; }
+    .story-mob-cap strong { color: var(--ivory); font-weight: 700; }
     @media (min-width: 900px) { .story-mob-media { display: none; } }
 
-    /* Desktop Sticky Studio Stage */
+    /* Desktop Sticky Stage */
     .story-sticky-col { display: none; }
     @media (min-width: 900px) {
       .story-sticky-col {
@@ -586,17 +610,17 @@
     }
     .story-stage {
       position: relative;
-      min-height: min(690px, calc(100vh - 110px));
+      min-height: min(670px, calc(100vh - 112px));
       display: grid;
       align-items: center;
       justify-items: center;
-      padding: 18px 14px;
+      padding: 16px 12px;
     }
     .story-stage::before {
       content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(ellipse 70% 62% at 50% 50%, rgba(200, 169, 110, 0.14) 0%, rgba(0, 113, 227, 0.08) 46%, transparent 74%);
+      background: radial-gradient(ellipse 68% 60% at 50% 50%, rgba(212, 180, 117, 0.11) 0%, transparent 72%);
       pointer-events: none;
     }
     .story-scene {
@@ -622,611 +646,594 @@
       z-index: 2;
     }
 
-    /* Desktop Scene 01: Titanium iPhone Frame sized for TRUE 9:16 uncropped HD video */
+    /* Device 01: Titanium iPhone (9:16) */
     .iphone-chassis {
       position: relative;
-      border-radius: 44px;
+      border-radius: 42px;
       padding: 3.5px;
-      background: linear-gradient(145deg, #9A948A 0%, #3E3B37 22%, #B5AFA5 48%, #2B2A28 74%, #827C73 100%);
-      box-shadow: 0 40px 88px rgba(0, 0, 0, 0.85), inset 0 1px 1px rgba(255, 255, 255, 0.5);
+      background: linear-gradient(145deg, #9B958B 0%, #3E3B36 24%, #B5AEA4 48%, #2B2927 74%, #827B71 100%);
+      box-shadow: 0 38px 84px rgba(0, 0, 0, 0.8), inset 0 1px 1px rgba(255, 255, 255, 0.42);
     }
-    .iphone-btn-l, .iphone-btn-r {
-      position: absolute;
-      width: 2.5px;
-      background: linear-gradient(to bottom, #B5AFA5, #5B5751 50%, #8E887E);
-      pointer-events: none;
-    }
-    .iphone-btn-l { left: -2.5px; top: 108px; height: 42px; border-radius: 2px 0 0 2px; }
-    .iphone-btn-r { right: -2.5px; top: 128px; height: 64px; border-radius: 0 2px 2px 0; }
     .iphone-bezel {
-      background: #050507;
-      border-radius: 40.5px;
-      padding: 9px;
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+      background: #060608;
+      border-radius: 38.5px;
+      padding: 8px;
     }
-    .iphone-oled {
-      border-radius: 32px;
-      overflow: hidden;
-      background: #090A0C;
-    }
-    .ios-status-bar {
+    .iphone-oled { border-radius: 31px; overflow: hidden; background: #09090B; }
+    .ios-bar {
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      padding: 8px 16px 7px;
-      background: #090A0C;
-      color: #F5F5F7;
-      font-family: var(--en);
+      padding: 8px 16px 6px;
+      color: var(--ivory);
+      font-family: var(--num);
+      font-size: 11px;
+      font-weight: 600;
     }
-    .ios-time { font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums; justify-self: start; }
-    .dynamic-island {
-      width: 72px;
-      height: 19px;
-      border-radius: 999px;
-      background: #000000;
-      position: relative;
-      box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.14);
-    }
-    .dynamic-island::after {
-      content: "";
-      position: absolute;
-      right: 7px;
-      top: 50%;
-      width: 6.5px;
-      height: 6.5px;
-      border-radius: 50%;
-      transform: translateY(-50%);
-      background: radial-gradient(circle at 35% 35%, #2D4566 0%, #0B1220 55%, #000000 100%);
-    }
-    .ios-icons { justify-self: end; display: inline-flex; align-items: center; gap: 4px; }
-    .ios-icons svg { fill: currentColor; }
-    .ios-icons svg.ios-wifi { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
+    .dynamic-island { width: 68px; height: 18px; border-radius: 999px; background: #000000; }
     .story-phone-vid {
-      height: min(550px, calc(100vh - 205px));
+      height: min(540px, calc(100vh - 210px));
       aspect-ratio: 9 / 16;
       background: #000000;
     }
-    .ios-home-bar-wrap { padding: 7px 0; display: flex; justify-content: center; background: #090A0C; }
-    .ios-home-bar { width: 98px; height: 3.5px; border-radius: 999px; background: rgba(255, 255, 255, 0.42); }
+    .ios-home-wrap { padding: 7px 0; display: flex; justify-content: center; }
+    .ios-home-bar { width: 92px; height: 3.5px; border-radius: 999px; background: rgba(255, 255, 255, 0.4); }
 
-    /* Desktop Scene 02: Machined Aluminum MacBook Pro (Full-Width 16:9 Full-HD) */
-    .mac-wrap { width: 100%; max-width: 680px; }
+    /* Device 02: Aluminum MacBook Pro (16:9) */
+    .mac-wrap { width: 100%; max-width: 670px; }
     .mac-lid {
       width: 94%;
       margin: 0 auto;
-      border-radius: 20px 20px 6px 6px;
+      border-radius: 18px 18px 6px 6px;
       padding: 3px;
       background: linear-gradient(145deg, #7C7974 0%, #2C2C30 35%, #5E5C58 70%, #242428 100%);
-      box-shadow: 0 34px 76px rgba(0, 0, 0, 0.72), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+      box-shadow: 0 34px 76px rgba(0, 0, 0, 0.72), inset 0 1px 1px rgba(255, 255, 255, 0.3);
     }
-    .mac-bezel {
-      position: relative;
-      background: #070709;
-      border-radius: 17px 17px 4px 4px;
-      padding: 13px 10px 11px;
-    }
-    .mac-bezel::before {
-      content: "";
-      position: absolute;
-      top: 4.5px;
-      left: 50%;
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      transform: translateX(-50%);
-      background: radial-gradient(circle at 35% 35%, #2D4566 0%, #0A0E18 65%, #000000 100%);
-    }
-    .mac-screen { border-radius: 8px; overflow: hidden; background: #0C0D10; }
-    .pc-chrome { display: flex; align-items: center; gap: 10px; padding: 7px 12px; background: #1B1B1F; border-bottom: 1px solid var(--dark-line); }
-    .pc-dots { display: flex; gap: 5px; }
-    .pc-dots i { width: 8px; height: 8px; border-radius: 50%; display: block; }
-    .pc-dots i:nth-child(1) { background: #FF5F56; }
-    .pc-dots i:nth-child(2) { background: #FFBD2E; }
-    .pc-dots i:nth-child(3) { background: #27C93F; }
-    .pc-addr { flex: 1; padding: 2px 10px; border-radius: 6px; background: rgba(255, 255, 255, 0.08); font-family: var(--en); font-size: 10.5px; color: #D1D1D6; text-align: center; }
-    .pc-luxury-bar { display: flex; align-items: center; justify-content: space-between; padding: 9px 14px; background: #101114; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
-    .pc-luxury-bar strong { font-family: var(--crest); font-size: 13px; letter-spacing: 0.05em; color: #FFFFFF; }
-    .pc-luxury-bar span { font-size: 10.5px; padding: 3px 10px; border-radius: 999px; border: 1px solid rgba(200, 169, 110, 0.55); color: var(--gold); }
-    .mac-vid { width: 100%; aspect-ratio: 16 / 9; background: #000000; }
-    .mac-base {
-      position: relative;
-      width: 100%;
-      height: 15px;
-      border-radius: 2px 2px 14px 14px;
-      background: linear-gradient(90deg, #4B4A48 0%, #8C8A85 12%, #686662 50%, #8C8A85 88%, #4B4A48 100%);
-      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.75);
-    }
-    .mac-base::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 50%;
-      width: 110px;
-      height: 5px;
-      transform: translateX(-50%);
-      border-radius: 0 0 6px 6px;
-      background: rgba(0, 0, 0, 0.38);
-    }
-
-    /* Desktop Scene 03: Luxury 3D Spine 9:16 + Pinned-Reel Stack */
-    .ig-showcase-wrap {
-      display: grid;
-      grid-template-columns: auto minmax(200px, 240px);
-      gap: 24px;
-      align-items: center;
-    }
-    .pin-stack { display: grid; gap: 10px; }
-    .pin-card {
-      padding: 12px 14px;
-      border-radius: 16px;
-      background: var(--obs-2);
-      border: 1px solid var(--dark-line);
+    .mac-bezel { background: #070709; border-radius: 15px 15px 4px 4px; padding: 12px 10px 10px; }
+    .mac-screen { border-radius: 6px; overflow: hidden; background: #0C0C0E; }
+    .mac-chrome {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
+      padding: 7px 12px;
+      background: #1A1A1E;
+      border-bottom: 1px solid var(--dark-line);
+    }
+    .mac-dots { display: flex; gap: 5px; }
+    .mac-dots i { width: 8px; height: 8px; border-radius: 50%; display: block; background: rgba(255, 255, 255, 0.24); }
+    .mac-addr {
+      flex: 1;
+      text-align: center;
+      font-family: var(--num);
+      font-size: 10.5px;
       color: var(--dark-muted);
     }
-    .pin-card.is-live {
-      border-color: rgba(200, 169, 110, 0.65);
-      background: rgba(200, 169, 110, 0.08);
-      color: #FFFFFF;
+    .mac-vid { width: 100%; aspect-ratio: 16 / 9; background: #000000; }
+    .mac-base {
+      width: 100%;
+      height: 14px;
+      border-radius: 2px 2px 12px 12px;
+      background: linear-gradient(90deg, #4B4A48 0%, #8C8A85 12%, #686662 50%, #8C8A85 88%, #4B4A48 100%);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.72);
     }
-    .pin-card img { width: 42px; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 7px; flex-shrink: 0; border: 1px solid rgba(255, 255, 255, 0.14); }
-    .pin-card span { display: block; font-size: 10px; font-weight: 700; color: var(--gold); letter-spacing: 0.04em; }
-    .pin-card strong { display: block; font-size: 13px; color: #FFFFFF; line-height: 1.3; }
-    .pin-card small { display: block; font-size: 11px; color: var(--dark-muted); line-height: 1.35; }
 
-    .story-cta-wrap { margin-top: 48px; text-align: center; }
-
-    /* Section 4: Scroll-Illuminated Kinetic Statement + Business Bridge + Bento */
-    .kinetic-statement {
-      max-width: 820px;
-      margin: 0 auto 48px;
-      display: grid;
-      gap: 8px;
-    }
-    .ks-line {
-      margin: 0;
-      font-size: clamp(23px, 4.2vw, 40px);
-      line-height: 1.34;
-      letter-spacing: -0.035em;
-      font-weight: 700;
-      color: var(--lit-text);
-    }
-    .biz-bridge-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 18px; }
-    @media (min-width: 820px) { .biz-bridge-grid { grid-template-columns: repeat(3, 1fr); gap: 18px; } }
-    .biz-card {
-      background: var(--lit-0);
-      border: 1px solid var(--lit-line);
-      border-radius: 24px;
-      padding: 24px 22px;
-      display: grid;
-      gap: 10px;
-      align-content: start;
-    }
-    .biz-num { font-size: 11px; font-weight: 700; letter-spacing: 0.05em; color: var(--blue); font-variant-numeric: tabular-nums; }
-    .biz-card h3 { margin: 0; font-size: 18px; line-height: 1.38; letter-spacing: -0.025em; color: var(--lit-text); }
-    .biz-sub-lbl { font-size: 10.5px; font-weight: 700; letter-spacing: 0.04em; color: var(--lit-muted); margin-bottom: 2px; }
-    .biz-sub-lbl.is-effect { color: var(--blue); }
-    .biz-pain { margin: 0; font-size: 13px; line-height: 1.6; color: var(--lit-muted); padding: 10px 12px; border-radius: 12px; background: var(--lit-1); }
-    .biz-effect { margin: 0; font-size: 13.5px; line-height: 1.68; color: var(--lit-text); }
-    .biz-effect strong { color: var(--lit-text); font-weight: 700; }
-
-    .bento-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
-    @media (min-width: 820px) {
-      .bento-grid { grid-template-columns: repeat(12, 1fr); gap: 18px; }
-      .b-span-7 { grid-column: span 7; }
-      .b-span-5 { grid-column: span 5; }
-      .b-span-12 { grid-column: span 12; }
-    }
-    .bento-card {
-      position: relative;
+    /* Device 03: Editorial Feed Card (4:5) */
+    .feed-frame {
+      background: #08080A;
+      border: 1px solid rgba(246, 244, 239, 0.18);
+      border-radius: 18px;
       overflow: hidden;
-      background: var(--lit-0);
-      border: 1px solid var(--lit-line);
-      border-radius: 28px;
-      padding: 28px 26px;
+      box-shadow: 0 38px 86px rgba(0, 0, 0, 0.78);
+    }
+    .feed-head {
       display: flex;
-      flex-direction: column;
+      align-items: center;
       justify-content: space-between;
-      gap: 18px;
-      min-width: 0;
+      padding: 12px 16px;
+      background: var(--sumi-2);
+      border-bottom: 1px solid var(--dark-line);
+      font-size: 12.5px;
+      color: var(--ivory);
     }
-    .bento-card.dark {
-      background: var(--obs-2);
-      border-color: var(--dark-line);
-      color: var(--dark-text);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    .feed-head span { font-size: 11px; color: var(--brass); }
+    .feed-vid {
+      height: min(500px, calc(100vh - 240px));
+      aspect-ratio: 4 / 5;
+      background: #000000;
     }
-    @media (pointer: fine) {
-      .sheen-card::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(0, 113, 227, 0.06), transparent 60%);
-        opacity: 0;
-        transition: opacity 0.25s ease;
-        pointer-events: none;
-      }
-      .bento-card.dark.sheen-card::before,
-      .price-card.vip.sheen-card::before {
-        background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(200, 169, 110, 0.15), transparent 60%);
-      }
-      .sheen-card:hover::before { opacity: 1; }
+    .feed-foot {
+      padding: 11px 16px;
+      background: var(--sumi-2);
+      border-top: 1px solid var(--dark-line);
+      font-size: 12px;
+      color: var(--dark-muted);
     }
-    .bento-kicker { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--lit-muted); margin-bottom: 6px; }
-    .bento-card.dark .bento-kicker { color: var(--gold); }
-    .bento-card h3 { margin: 0 0 8px; font-size: clamp(20px, 2.8vw, 26px); line-height: 1.3; letter-spacing: -0.03em; }
-    .bento-card p { margin: 0; font-size: 14px; line-height: 1.75; color: var(--lit-muted); }
-    .bento-card.dark p { color: var(--dark-muted); }
-    .bento-num { font-size: clamp(50px, 7.5vw, 72px); font-weight: 700; letter-spacing: -0.045em; line-height: 1; font-variant-numeric: tabular-nums; }
-    .bento-unit { font-size: 20px; font-weight: 600; margin-left: 4px; color: var(--lit-muted); }
-    .bento-card.dark .bento-unit { color: var(--dark-muted); }
 
-    .reel-schema { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 12px; border-radius: 18px; background: var(--lit-1); border: 1px solid var(--lit-line); }
-    .reel-slot {
-      position: relative;
-      aspect-ratio: 9 / 16;
-      border-radius: 12px;
-      background: #0A0A0C;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 8px;
-    }
-    .reel-slot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s var(--ease); }
-    .reel-slot:hover img { transform: scale(1.04); }
-    .reel-slot::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(0, 0, 0, 0.86) 0%, rgba(0, 0, 0, 0.05) 55%, rgba(0, 0, 0, 0.35) 100%);
-      pointer-events: none;
-    }
-    .reel-slot span, .reel-slot strong { position: relative; z-index: 1; color: #FFFFFF; }
-    .reel-slot span {
-      align-self: flex-start;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: rgba(10, 10, 12, 0.74);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      color: #F2DBAA;
-      font-variant-numeric: tabular-nums;
-    }
-    .reel-slot strong { font-size: 12px; line-height: 1.25; }
+    .story-cta-wrap { margin-top: 52px; text-align: center; }
 
-    .bento-compliance-row { display: grid; grid-template-columns: 1fr; gap: 18px; align-items: center; }
-    @media (min-width: 820px) { .bento-compliance-row { grid-template-columns: 1.35fr 0.65fr; gap: 28px; } }
-    .compliance-pills { display: flex; flex-wrap: wrap; gap: 8px; }
-    @media (min-width: 820px) { .bento-compliance-row .compliance-pills { justify-content: flex-end; } }
-    .comp-pill {
+    /* Chapter 5: Pricing */
+    .monitor-card {
+      background: var(--sumi-0);
+      color: var(--ivory);
+      border: 1px solid rgba(212, 180, 117, 0.45);
+      border-radius: 18px;
+      padding: 32px 28px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+    @media (min-width: 860px) {
+      .monitor-card { grid-template-columns: 1.4fr 0.75fr auto; padding: 36px 40px; gap: 28px; }
+    }
+    .monitor-tag {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--lit-line-strong);
-      background: var(--lit-1);
+      gap: 10px;
       font-size: 12px;
-      font-weight: 600;
-      color: var(--lit-text);
+      font-weight: 700;
+      color: var(--brass);
+      margin-bottom: 8px;
+      letter-spacing: 0.04em;
     }
+    .off-pill {
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--brass);
+      color: var(--sumi-0);
+      font-family: var(--num);
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .monitor-card h3 {
+      margin: 0 0 8px;
+      font-family: var(--mincho);
+      font-size: clamp(20px, 2.5vw, 24px);
+      line-height: 1.38;
+    }
+    .monitor-card p { margin: 0; font-size: 13.5px; color: var(--dark-muted); line-height: 1.65; }
+    .monitor-reg {
+      font-family: var(--num);
+      font-size: 12.5px;
+      color: var(--dark-muted);
+      text-decoration: line-through;
+      font-variant-numeric: tabular-nums;
+    }
+    .monitor-price {
+      font-family: var(--num);
+      font-size: clamp(34px, 4.5vw, 44px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+    .monitor-price span { font-family: var(--sans); font-size: 13px; font-weight: 400; color: var(--dark-muted); margin-left: 4px; }
 
-    .flow-strip { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-    @media (min-width: 780px) { .flow-strip { grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr; align-items: start; gap: 14px; } }
-    .flow-step { display: grid; gap: 4px; }
-    .flow-step span { font-size: 12px; font-weight: 700; color: var(--gold); font-variant-numeric: tabular-nums; }
-    .flow-step strong { font-size: 17px; color: var(--lit-text); }
-    .flow-step p { font-size: 13px; color: var(--lit-muted); margin: 0; line-height: 1.6; }
-    .flow-arrow { display: none; color: rgba(0, 0, 0, 0.25); }
-    @media (min-width: 780px) { .flow-arrow { display: flex; align-items: center; justify-content: center; padding-top: 24px; } }
-
-    /* Drawers (Shared Apple-Clean Accordion) */
-    .drawer-stack { margin-top: 24px; display: grid; gap: 10px; }
-    .info-drawer,
-    .prep-drawer,
-    .biz-drawer {
-      border: 1px solid var(--lit-line-strong);
+    .price-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    @media (min-width: 820px) { .price-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; } }
+    .price-card {
+      position: relative;
+      background: var(--white);
+      border: 1px solid var(--light-line-strong);
       border-radius: 18px;
-      background: var(--lit-0);
-      overflow: hidden;
-      transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+      padding: 32px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
-    .biz-drawer { margin-top: 18px; }
-    .info-drawer:hover, .prep-drawer:hover, .biz-drawer:hover { border-color: rgba(0, 0, 0, 0.26); }
-    .info-drawer[open], .prep-drawer[open], .biz-drawer[open] { border-color: rgba(0, 113, 227, 0.35); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.04); }
-    .info-drawer summary, .prep-drawer summary, .biz-drawer summary {
+    .price-card.featured {
+      border: 2px solid var(--ink);
+      box-shadow: 0 22px 52px rgba(20, 20, 22, 0.08);
+    }
+    .price-card.vip {
+      background: linear-gradient(160deg, #09090B 0%, #191610 100%);
+      border: 1px solid rgba(212, 180, 117, 0.55);
+      color: var(--ivory);
+    }
+    .p-tier {
+      font-family: var(--num);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--stone);
+      margin-bottom: 10px;
+    }
+    .price-card.featured .p-tier { color: var(--brass-deep); }
+    .price-card.vip .p-tier { color: var(--brass); }
+    .price-card h3 {
+      margin: 0 0 10px;
+      font-family: var(--mincho);
+      font-size: 22px;
+      font-weight: 700;
+    }
+    .p-val {
+      font-family: var(--num);
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 20px;
+    }
+    .p-val span { font-family: var(--sans); font-size: 13px; font-weight: 400; color: var(--stone); margin-left: 4px; }
+    .price-card.vip .p-val span { color: var(--dark-muted); }
+    .p-list {
+      margin: 0 0 28px;
+      padding: 18px 0 0;
+      border-top: 1px solid var(--light-line);
+      list-style: none;
+      display: grid;
+      gap: 11px;
+      font-size: 14px;
+    }
+    .price-card.vip .p-list { border-top-color: var(--dark-line); }
+    .p-list li { display: flex; align-items: flex-start; gap: 9px; line-height: 1.55; }
+    .p-list .ico { margin-top: 3px; color: var(--brass-deep); }
+    .price-card.vip .p-list .ico { color: var(--brass); }
+
+    /* Single Detail Drawer */
+    .detail-drawer {
+      margin-top: 22px;
+      background: var(--white);
+      border: 1px solid var(--light-line-strong);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .detail-drawer summary {
       list-style: none;
       min-height: 54px;
-      padding: 14px 20px;
+      padding: 14px 22px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       font-size: 14px;
       font-weight: 700;
-      color: var(--lit-text);
       cursor: pointer;
     }
-    .info-drawer summary::-webkit-details-marker,
-    .prep-drawer summary::-webkit-details-marker,
-    .biz-drawer summary::-webkit-details-marker { display: none; }
-    .drawer-chev { flex-shrink: 0; color: var(--lit-muted); transition: transform 0.24s var(--ease), color 0.2s ease; }
-    .info-drawer[open] .drawer-chev,
-    .prep-drawer[open] .drawer-chev,
-    .biz-drawer[open] .drawer-chev { transform: rotate(180deg); color: var(--blue); }
+    .detail-drawer summary::-webkit-details-marker { display: none; }
+    .drawer-chev { flex-shrink: 0; color: var(--stone); transition: transform 0.24s var(--ease); }
+    .detail-drawer[open] .drawer-chev { transform: rotate(180deg); color: var(--ink); }
     .drawer-body {
-      padding: 0 20px 20px;
-      border-top: 1px solid var(--lit-line);
-      overflow-x: auto;
-      animation: drawerReveal 0.22s var(--ease);
+      padding: 20px 22px 24px;
+      border-top: 1px solid var(--light-line);
+      animation: drawerIn 0.22s var(--ease);
     }
-
-    .biz-math-grid { margin-top: 16px; display: grid; grid-template-columns: 1fr; gap: 14px; }
-    @media (min-width: 780px) { .biz-math-grid { grid-template-columns: 1fr 1fr; gap: 16px; } }
-    .biz-math-card {
-      padding: 18px 18px 16px;
-      border-radius: 16px;
-      background: var(--lit-1);
-      border: 1px solid var(--lit-line);
-      display: grid;
-      gap: 10px;
-      align-content: start;
-    }
-    .biz-math-card h4 { margin: 0; font-size: 15px; font-weight: 700; color: var(--lit-text); }
-    .biz-math-card p { margin: 0; font-size: 13px; line-height: 1.75; color: var(--lit-text); }
-    .biz-math-note { font-size: 11.5px; color: var(--lit-muted); }
-    .biz-anxiety-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 13px; line-height: 1.6; }
-    .biz-anxiety-list li { display: grid; gap: 2px; padding-bottom: 8px; border-bottom: 1px solid rgba(0, 0, 0, 0.06); }
-    .biz-anxiety-list li:last-child { padding-bottom: 0; border-bottom: 0; }
-    .biz-anxiety-list strong { font-size: 12.5px; color: var(--lit-muted); font-weight: 600; }
-    .biz-anxiety-list span { color: var(--lit-text); font-weight: 600; }
-
-    /* Section 5: Pricing (Monitor + LITE / STANDARD / VIP + Collapsed Details) */
-    .monitor-card {
-      background: linear-gradient(135deg, #111113 0%, #1B1813 100%);
-      color: #F5F5F7;
-      border: 1px solid rgba(200, 169, 110, 0.42);
-      border-radius: 26px;
-      padding: 28px 24px;
+    .trio-cards {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 20px;
-      align-items: center;
-      margin-bottom: 24px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 24px 60px rgba(0, 0, 0, 0.12);
+      gap: 12px;
+      margin-bottom: 20px;
     }
-    @media (min-width: 820px) { .monitor-card { grid-template-columns: 1.35fr 0.8fr auto; padding: 34px 36px; gap: 28px; } }
-    .monitor-tag { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; color: var(--gold); margin-bottom: 8px; }
-    .monitor-off-pill { padding: 2px 9px; border-radius: 999px; background: var(--gold); color: #111113; font-size: 11px; font-weight: 700; }
-    .monitor-card h3 { margin: 0 0 6px; font-size: clamp(20px, 2.8vw, 24px); letter-spacing: -0.025em; }
-    .monitor-card p { margin: 0; font-size: 13px; color: var(--dark-muted); line-height: 1.65; }
-    .monitor-reg { font-size: 12px; color: var(--dark-muted); text-decoration: line-through; font-variant-numeric: tabular-nums; }
-    .monitor-price { font-size: clamp(32px, 5vw, 42px); font-weight: 700; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; line-height: 1.1; }
+    @media (min-width: 780px) { .trio-cards { grid-template-columns: repeat(3, 1fr); } }
+    .trio-card {
+      padding: 18px;
+      border-radius: 12px;
+      background: var(--paper);
+      border: 1px solid var(--light-line);
+    }
+    .trio-card span {
+      font-family: var(--num);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--brass-deep);
+    }
+    .trio-card h4 { margin: 4px 0 6px; font-family: var(--mincho); font-size: 17px; }
+    .trio-card p { margin: 0; font-size: 13px; line-height: 1.65; color: var(--stone); }
+    .cmp-wrap { overflow-x: auto; border: 1px solid var(--light-line); border-radius: 12px; }
+    .cmp-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    .cmp-table th, .cmp-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--light-line);
+      text-align: left;
+      vertical-align: top;
+    }
+    .cmp-table tr:last-child th, .cmp-table tr:last-child td { border-bottom: 0; }
+    .cmp-table thead th { background: var(--paper); font-size: 12.5px; font-weight: 700; }
+    .cmp-table thead th.ours { background: var(--sumi-0); color: var(--ivory); }
+    .cmp-table tbody th { font-weight: 600; color: var(--stone); width: 26%; }
+    .cmp-table td.ours { background: #FBF8F1; font-weight: 700; color: var(--ink); }
 
-    .price-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
-    @media (min-width: 820px) { .price-grid { grid-template-columns: repeat(3, 1fr); gap: 18px; } }
-    .price-card {
-      position: relative;
-      overflow: hidden;
-      background: var(--lit-0);
-      border: 1px solid var(--lit-line-strong);
-      border-radius: 26px;
-      padding: 28px 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+    .promise-bar {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      padding: 18px 22px;
+      border-top: 1px solid var(--light-line-strong);
+      border-bottom: 1px solid var(--light-line-strong);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
     }
-    .price-card.featured {
-      border: 2px solid var(--blue);
-      box-shadow: 0 22px 54px rgba(0, 113, 227, 0.14);
-    }
-    .price-card.vip {
-      background: linear-gradient(155deg, #0D0D0F 0%, #1C1812 100%);
-      border: 1px solid rgba(200, 169, 110, 0.52);
-      color: #F5F5F7;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 26px 64px rgba(0, 0, 0, 0.22);
-    }
-    .p-tier { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; color: var(--lit-muted); margin-bottom: 8px; }
-    .price-card.featured .p-tier { color: var(--blue); }
-    .price-card.vip .p-tier { padding: 3px 10px; border-radius: 999px; background: rgba(200, 169, 110, 0.18); border: 1px solid rgba(200, 169, 110, 0.5); color: #EAD8B8; }
-    .price-card h3 { margin: 0 0 4px; font-size: 21px; font-weight: 700; letter-spacing: -0.02em; }
-    .p-sub { margin: 0 0 14px; font-size: 12.5px; color: var(--lit-muted); }
-    .price-card.vip .p-sub { color: var(--dark-muted); }
-    .p-val { font-size: 34px; font-weight: 700; letter-spacing: -0.035em; font-variant-numeric: tabular-nums; margin-bottom: 16px; }
-    .p-val span { font-size: 13px; font-weight: 400; color: var(--lit-muted); margin-left: 4px; }
-    .price-card.vip .p-val span { color: var(--dark-muted); }
-    .p-list { margin: 0 0 24px; padding: 14px 0 0; border-top: 1px solid var(--lit-line); list-style: none; display: grid; gap: 9px; font-size: 14px; }
-    .price-card.vip .p-list { border-top-color: var(--dark-line); }
-    .p-list li { display: flex; align-items: flex-start; gap: 8px; line-height: 1.55; }
-    .price-card.vip .ico { stroke: var(--gold); }
-
-    /* Trio Switcher & Spec Table inside Drawer */
-    .trio-seg { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 16px; margin-bottom: 12px; }
-    @media (min-width: 720px) { .trio-seg { grid-template-columns: repeat(3, 1fr); gap: 12px; } }
-    .trio-btn { text-align: left; padding: 14px 18px; border-radius: 16px; border: 1px solid var(--lit-line-strong); background: var(--lit-1); color: var(--lit-text); min-height: 64px; cursor: pointer; }
-    .trio-btn[aria-selected="true"] { border: 2px solid var(--blue); background: #FFFFFF; }
-    .trio-meta { display: flex; align-items: center; justify-content: space-between; font-size: 11px; font-weight: 600; color: var(--lit-muted); margin-bottom: 3px; }
-    .trio-rec { color: var(--blue); font-weight: 700; }
-    .trio-title { font-size: 15px; font-weight: 700; }
-    .trio-panel { background: var(--lit-1); border: 1px solid var(--lit-line); border-radius: 16px; padding: 20px; display: grid; grid-template-columns: 1fr; gap: 16px; }
-    @media (min-width: 780px) { .trio-panel { grid-template-columns: 1.15fr 0.85fr; align-items: center; } }
-    .trio-panel h3 { margin: 0 0 6px; font-size: 18px; }
-    .trio-panel p { margin: 0; font-size: 13.5px; color: var(--lit-muted); }
-    .trio-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 13.5px; }
-    .trio-list li { display: flex; align-items: flex-start; gap: 8px; }
-    .trio-list .ico { color: var(--blue); margin-top: 3px; }
-    .guides-row { margin-top: 14px; display: grid; grid-template-columns: 1fr; gap: 10px; }
-    @media (min-width: 780px) { .guides-row { grid-template-columns: repeat(3, 1fr); } }
-    .guide-tile { background: var(--lit-1); border: 1px solid var(--lit-line); border-radius: 14px; padding: 14px 16px; }
-    .guide-tile span { font-size: 11px; font-weight: 700; color: var(--gold); font-variant-numeric: tabular-nums; }
-    .guide-tile h4 { margin: 2px 0 4px; font-size: 14px; font-weight: 700; }
-    .guide-tile p { margin: 0; font-size: 12.5px; color: var(--lit-muted); line-height: 1.55; }
-
-    .spec-table-wrap { margin-top: 16px; border: 1px solid var(--lit-line); border-radius: 14px; overflow-x: auto; background: var(--lit-0); }
-    .spec-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    .spec-table th, .spec-table td { padding: 12px 10px; border-bottom: 1px solid var(--lit-line); text-align: left; vertical-align: top; }
-    .spec-table tr:last-child th, .spec-table tr:last-child td { border-bottom: 0; }
-    .spec-table thead th { background: var(--lit-1); font-weight: 700; font-size: 12px; }
-    .spec-table thead th.ours-col { background: var(--obs-2); color: #FFFFFF; }
-    .spec-table tbody th { font-weight: 600; color: var(--lit-muted); width: 22%; }
-    .spec-table td.ours-col { background: #F0F6FC; font-weight: 700; }
-    @media (max-width: 679px) {
-      .spec-table thead th, .spec-table tbody th, .spec-table tbody td { font-size: 11px; padding: 9px 6px; word-break: break-word; }
-    }
-    .sub-strip { margin-top: 16px; padding: 18px 20px; border-radius: 14px; background: var(--lit-1); border: 1px solid var(--lit-line); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
-    .sub-strip h4 { margin: 0 0 3px; font-size: 15px; font-weight: 700; }
-    .sub-strip p { margin: 0; font-size: 13px; color: var(--lit-muted); }
-    .sub-price { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
-    .sub-price span { font-size: 12px; font-weight: 400; color: var(--lit-muted); }
-
-    .promise-bar { margin-top: 16px; display: grid; grid-template-columns: 1fr; gap: 8px; padding: 16px 20px; border-radius: 16px; border: 1px solid var(--lit-line); background: var(--lit-1); font-size: 13px; font-weight: 600; }
     @media (min-width: 780px) { .promise-bar { grid-template-columns: repeat(3, 1fr); text-align: center; } }
 
-    /* Section 5.5: Effortless 3-Step Flow */
-    .easy-flow-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
-    @media (min-width: 820px) { .easy-flow-grid { grid-template-columns: repeat(3, 1fr); gap: 18px; } }
-    .easy-step-card {
-      background: var(--lit-0);
-      border: 1px solid var(--lit-line);
-      border-radius: 24px;
-      padding: 26px 24px;
+    /* Chapter 6: Effortless 3-Step Flow */
+    .flow-grid { display: grid; grid-template-columns: 1fr; gap: 28px; }
+    @media (min-width: 820px) { .flow-grid { grid-template-columns: repeat(3, 1fr); gap: 36px; } }
+    .flow-card {
+      padding-top: 22px;
+      border-top: 1px solid var(--ink);
       display: grid;
       gap: 10px;
       align-content: start;
     }
-    .easy-step-num { font-family: var(--en); font-size: 11px; font-weight: 700; letter-spacing: 0.06em; color: var(--blue); font-variant-numeric: tabular-nums; }
-    .easy-step-card h3 { margin: 0; font-size: 19px; line-height: 1.35; letter-spacing: -0.025em; color: var(--lit-text); }
-    .easy-step-card p { margin: 0; font-size: 14px; line-height: 1.72; color: var(--lit-muted); }
-    .easy-step-card p strong { color: var(--lit-text); font-weight: 700; }
-    .prep-drawers { margin-top: 18px; display: grid; gap: 10px; }
-    .post-guide-grid { margin-top: 16px; display: grid; grid-template-columns: 1fr; gap: 14px; }
-    @media (min-width: 780px) { .post-guide-grid { grid-template-columns: 1fr 1fr; gap: 16px; } }
-    .post-guide-card { padding: 16px 18px; border-radius: 14px; background: var(--lit-1); border: 1px solid var(--lit-line); display: grid; gap: 6px; align-content: start; }
-    .post-guide-card h4 { margin: 0; font-size: 14px; font-weight: 700; color: var(--lit-text); }
-    .post-guide-card p { margin: 0; font-size: 13px; line-height: 1.7; color: var(--lit-muted); }
-
-    /* Section 6: Zero-Fatigue 2-Step Apply Form */
-    .config-wrap { max-width: 860px; margin: 0 auto; background: var(--lit-0); border: 1px solid var(--lit-line-strong); border-radius: 28px; padding: 26px 20px; box-shadow: 0 18px 48px rgba(0, 0, 0, 0.05); }
-    @media (min-width: 780px) { .config-wrap { padding: 38px 40px; } }
-    .cfg-block { padding: 22px 0; border-bottom: 1px solid var(--lit-line); }
-    .cfg-block:first-of-type { padding-top: 0; }
-    .cfg-lbl { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 700; margin-bottom: 14px; }
-    .cfg-num { font-size: 12px; font-weight: 700; color: var(--blue); font-variant-numeric: tabular-nums; }
-    .choice-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
-    .choice-grid.cols-2-mob { grid-template-columns: repeat(2, 1fr); }
-    @media (min-width: 720px) {
-      .choice-grid { grid-template-columns: repeat(2, 1fr); }
-      .choice-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
-      .choice-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+    .flow-num {
+      font-family: var(--num);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--brass-deep);
+      font-variant-numeric: tabular-nums;
     }
-    .choice-btn { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; min-height: 52px; padding: 12px 16px; border-radius: 14px; border: 1.5px solid var(--lit-line-strong); background: var(--lit-0); color: var(--lit-text); font-size: 14px; font-weight: 600; cursor: pointer; text-align: left; transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease; }
-    .choice-btn .sub { font-size: 12px; color: var(--lit-muted); font-weight: 400; margin-top: 2px; }
-    .choice-btn[aria-pressed="true"] { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue); background: #F5F9FF; }
+    .flow-card h3 { margin: 0; font-family: var(--mincho); font-size: 21px; line-height: 1.35; }
+    .flow-card p { margin: 0; font-size: 14.5px; line-height: 1.78; color: var(--stone); }
 
-    .inline-tip-drawer,
-    .opt-prefs-drawer {
-      margin-bottom: 14px;
-      border: 1px solid rgba(0, 113, 227, 0.24);
-      border-radius: 14px;
-      background: #F5F9FF;
+    /* Chapter 7: Concierge Form */
+    .apply-wrap {
+      max-width: 840px;
+      margin: 0 auto;
+      background: var(--white);
+      border: 1px solid var(--light-line-strong);
+      border-radius: 20px;
+      padding: 30px 22px;
+    }
+    @media (min-width: 780px) { .apply-wrap { padding: 44px 46px; } }
+    .cfg-block { padding: 26px 0; border-bottom: 1px solid var(--light-line); }
+    .cfg-block:first-of-type { padding-top: 0; }
+    .cfg-lbl {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .cfg-num {
+      font-family: var(--num);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--brass-deep);
+    }
+    .plan-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 720px) { .plan-grid { grid-template-columns: repeat(2, 1fr); } }
+    .choice-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      min-height: 54px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1.5px solid var(--light-line-strong);
+      background: var(--white);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+    .choice-btn .sub { font-size: 12px; font-weight: 400; color: var(--stone); margin-top: 2px; }
+    .choice-btn[aria-pressed="true"] {
+      border-color: var(--ink);
+      background: #FBF8F1;
+      box-shadow: 0 0 0 1px var(--ink);
+    }
+    .tone-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    @media (min-width: 720px) { .tone-grid { grid-template-columns: repeat(5, 1fr); } }
+    .tone-grid .choice-btn { min-height: 46px; padding: 10px 12px; font-size: 13px; align-items: center; text-align: center; }
+
+    .inputs-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 720px) { .inputs-grid { grid-template-columns: 1fr 1fr; } }
+    .inp-full { grid-column: 1 / -1; }
+    .inp-wrap label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 6px; color: var(--ink); }
+    .inp-wrap input, .inp-wrap textarea {
+      width: 100%;
+      min-height: 48px;
+      padding: 0 14px;
+      font-size: 16px;
+      border: 1px solid var(--light-line-strong);
+      border-radius: 10px;
+      background: var(--white);
+      color: var(--ink);
+    }
+    .inp-wrap textarea { min-height: 88px; padding: 12px 14px; line-height: 1.65; resize: vertical; }
+    .inp-wrap input:focus, .inp-wrap textarea:focus {
+      outline: none;
+      border-color: var(--ink);
+      box-shadow: 0 0 0 3px rgba(20, 20, 22, 0.08);
+    }
+
+    .upload-zone {
+      margin-top: 16px;
+      border: 1.5px dashed var(--light-line-strong);
+      border-radius: 12px;
+      background: var(--paper);
+      padding: 18px;
+      text-align: center;
+    }
+    .upload-lbl {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 20px;
+      border-radius: 999px;
+      background: var(--white);
+      border: 1px solid var(--light-line-strong);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .upload-status { margin-top: 8px; font-size: 12px; color: var(--stone); }
+    .thumb-grid {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(68px, 1fr));
+      gap: 8px;
+    }
+    .thumb-grid img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 8px; border: 1px solid var(--light-line); }
+    .video-chip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      aspect-ratio: 1 / 1;
+      border-radius: 8px;
+      background: var(--sumi-1);
+      color: var(--ivory);
+      font-size: 10px;
+      text-align: center;
+      word-break: break-all;
+    }
+
+    .opt-drawer {
+      margin-top: 16px;
+      border: 1px solid var(--light-line);
+      border-radius: 12px;
+      background: var(--paper);
       overflow: hidden;
     }
-    .opt-prefs-drawer {
-      margin-top: 18px;
-      margin-bottom: 0;
-      border-color: var(--lit-line-strong);
-      background: var(--lit-1);
-    }
-    .inline-tip-drawer summary,
-    .opt-prefs-drawer summary {
+    .opt-drawer summary {
       list-style: none;
       min-height: 48px;
       padding: 10px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
       font-size: 13px;
       font-weight: 700;
-      color: var(--blue);
       cursor: pointer;
     }
-    .opt-prefs-drawer summary { color: var(--lit-text); }
-    .inline-tip-drawer summary::-webkit-details-marker,
-    .opt-prefs-drawer summary::-webkit-details-marker { display: none; }
-    .inline-tip-drawer[open] .drawer-chev,
-    .opt-prefs-drawer[open] .drawer-chev { transform: rotate(180deg); color: var(--blue); }
-    .inline-tip-body,
-    .opt-prefs-body {
-      padding: 12px 16px 16px;
-      border-top: 1px solid rgba(0, 113, 227, 0.14);
-      font-size: 13px;
-      line-height: 1.7;
-      color: var(--lit-text);
-      animation: drawerReveal 0.2s var(--ease);
+    .opt-drawer summary::-webkit-details-marker { display: none; }
+    .opt-drawer[open] .drawer-chev { transform: rotate(180deg); color: var(--ink); }
+    .opt-drawer-body { padding: 4px 16px 16px; }
+
+    .consent-row {
+      margin-top: 18px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      background: var(--paper);
+      border-radius: 12px;
+      cursor: pointer;
     }
-    .opt-prefs-body { border-top-color: var(--lit-line); display: grid; gap: 18px; }
-    .inline-tip-body ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
-    .opt-sub-lbl { font-size: 12px; font-weight: 700; color: var(--lit-muted); margin-bottom: 8px; }
+    .consent-row input[type="checkbox"] { width: 22px; height: 22px; margin-top: 2px; flex-shrink: 0; accent-color: var(--ink); }
+    .consent-row span { font-size: 13px; line-height: 1.65; color: var(--ink); }
 
-    .upload-zone { border: 1.5px dashed var(--lit-line-strong); border-radius: 18px; background: var(--lit-1); padding: 20px; text-align: center; }
-    .upload-lbl { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 46px; padding: 0 20px; border-radius: 999px; background: #FFFFFF; border: 1px solid var(--lit-line-strong); color: var(--lit-text); font-size: 13px; font-weight: 600; cursor: pointer; }
-    .upload-status { margin-top: 10px; font-size: 12px; color: var(--lit-muted); }
-    .thumb-grid { margin-top: 14px; display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 8px; }
-    .thumb-grid img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 10px; border: 1px solid var(--lit-line); }
-    .video-chip { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 6px; aspect-ratio: 1 / 1; border-radius: 10px; background: #141417; color: #F5F5F7; font-size: 10px; line-height: 1.25; text-align: center; overflow: hidden; word-break: break-all; }
-    .video-chip svg { width: 16px; height: 16px; stroke: var(--gold); fill: none; stroke-width: 1.7; flex-shrink: 0; }
-
-    .inputs-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 18px; }
-    @media (min-width: 720px) { .inputs-grid { grid-template-columns: 1fr 1fr; } }
-    .inp-wrap label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 6px; }
-    .inp-wrap input,
-    .inp-wrap textarea { width: 100%; min-height: 48px; padding: 0 14px; font-family: inherit; font-size: 16px; border: 1px solid var(--lit-line-strong); border-radius: 12px; background: var(--lit-0); color: var(--lit-text); }
-    .inp-wrap textarea { min-height: 76px; padding: 12px 14px; line-height: 1.6; resize: vertical; }
-    .inp-wrap input:focus,
-    .inp-wrap textarea:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-ring); }
-
-    .consent-row { margin-top: 18px; display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; background: var(--lit-1); border-radius: 14px; cursor: pointer; }
-    .consent-row input[type="checkbox"] { width: 22px; height: 22px; margin-top: 2px; flex-shrink: 0; accent-color: var(--blue); }
-    .consent-row span { font-size: 13px; line-height: 1.65; }
-    .cfg-live-summary { margin-top: 18px; padding: 13px 16px; border-radius: 14px; background: #F5F9FF; border: 1px solid rgba(0, 113, 227, 0.25); font-size: 13px; color: var(--lit-text); line-height: 1.6; }
-    .cfg-live-summary strong { color: var(--blue); }
-    .err-banner { margin-top: 14px; padding: 12px 16px; border-radius: 12px; background: var(--err-soft); color: var(--err); font-size: 13px; font-weight: 600; display: none; }
+    .live-summary {
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: #FBF8F1;
+      border: 1px solid rgba(138, 106, 47, 0.35);
+      font-size: 13px;
+      color: var(--ink);
+    }
+    .err-banner {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: var(--err-bg);
+      color: var(--err);
+      font-size: 13px;
+      font-weight: 700;
+      display: none;
+    }
     .err-banner.show { display: block; }
-    .submit-row { margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
-    .submit-note { font-size: 12px; color: var(--lit-muted); }
-
-    .summary-card { display: none; margin-top: 24px; padding: 24px 20px; background: var(--lit-1); border: 1.5px solid var(--blue); border-radius: 20px; }
+    .submit-row { margin-top: 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+    .summary-card {
+      display: none;
+      margin-top: 22px;
+      padding: 22px;
+      background: var(--paper);
+      border: 1.5px solid var(--ink);
+      border-radius: 14px;
+    }
     .summary-card.show { display: block; }
-    .summary-card h3 { margin: 0 0 10px; font-size: 18px; color: var(--blue); }
-    .summary-pre { margin: 0 0 16px; padding: 14px; background: #FFFFFF; border: 1px solid var(--lit-line); border-radius: 12px; font-size: 13px; line-height: 1.75; white-space: pre-wrap; }
-    .copy-feedback { font-size: 13px; font-weight: 600; color: var(--blue); }
+    .summary-card h3 { margin: 0 0 10px; font-family: var(--mincho); font-size: 18px; }
+    .summary-pre {
+      margin: 0 0 16px;
+      padding: 14px;
+      background: var(--white);
+      border: 1px solid var(--light-line);
+      border-radius: 10px;
+      font-size: 13px;
+      line-height: 1.75;
+      white-space: pre-wrap;
+    }
+    .copy-feedback { font-size: 13px; font-weight: 700; color: var(--brass-deep); }
 
     /* FAQ */
-    .faq-list { max-width: 820px; margin: 0 auto; border-top: 1px solid var(--lit-line); }
-    .faq-item { border-bottom: 1px solid var(--lit-line); }
-    .faq-item summary { list-style: none; padding: 20px 4px; min-height: 54px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 15px; font-weight: 700; cursor: pointer; }
+    .faq-list { max-width: 800px; margin: 0 auto; border-top: 1px solid var(--light-line-strong); }
+    .faq-item { border-bottom: 1px solid var(--light-line); }
+    .faq-item summary {
+      list-style: none;
+      padding: 22px 4px;
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
     .faq-item summary::-webkit-details-marker { display: none; }
-    .faq-plus { transition: transform 0.22s var(--ease); color: var(--lit-muted); flex-shrink: 0; }
-    .faq-item[open] .faq-plus { transform: rotate(45deg); }
-    .faq-body { padding: 0 4px 22px; font-size: 14px; color: var(--lit-muted); line-height: 1.82; }
+    .faq-plus { transition: transform 0.22s var(--ease); color: var(--stone); flex-shrink: 0; }
+    .faq-item[open] .faq-plus { transform: rotate(45deg); color: var(--ink); }
+    .faq-body { padding: 0 4px 24px; font-size: 14.5px; color: var(--stone); line-height: 1.82; }
 
     /* Footer */
-    .site-footer { background: var(--obs-1); color: var(--dark-muted); padding: 48px 0 64px; border-top: 1px solid var(--dark-line); font-size: 13px; }
-    .legal-details { margin: 20px 0 24px; border: 1px solid var(--dark-line); border-radius: 14px; background: var(--obs-2); overflow: hidden; }
-    .legal-details summary { padding: 13px 18px; min-height: 44px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; font-weight: 600; color: #FFFFFF; list-style: none; }
+    .site-footer {
+      background: var(--sumi-0);
+      color: var(--dark-muted);
+      padding: 56px 0 84px;
+      border-top: 1px solid var(--dark-line);
+      font-size: 13px;
+    }
+    @media (min-width: 860px) { .site-footer { padding: 56px 0 60px; } }
+    .legal-details {
+      margin: 24px 0 28px;
+      border: 1px solid var(--dark-line);
+      border-radius: 12px;
+      background: var(--sumi-1);
+      overflow: hidden;
+    }
+    .legal-details summary {
+      padding: 14px 18px;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--ivory);
+      list-style: none;
+    }
     .legal-details summary::-webkit-details-marker { display: none; }
-    .legal-table { width: 100%; border-collapse: collapse; font-size: 12px; }
-    .legal-table th, .legal-table td { padding: 10px 16px; border-top: 1px solid var(--dark-line); text-align: left; vertical-align: top; line-height: 1.65; }
-    .legal-table th { width: 32%; color: var(--gold); font-weight: 500; }
-    .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; padding-top: 16px; border-top: 1px solid var(--dark-line); font-size: 12px; }
+    .legal-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    .legal-table th, .legal-table td {
+      padding: 11px 16px;
+      border-top: 1px solid var(--dark-line);
+      text-align: left;
+      vertical-align: top;
+      line-height: 1.65;
+    }
+    .legal-table th { width: 32%; color: var(--brass); font-weight: 500; }
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 18px;
+      border-top: 1px solid var(--dark-line);
+      font-size: 12px;
+    }
 
     /* Mobile Floating Quick-Apply Bar */
     .mob-sticky-bar {
@@ -1239,23 +1246,23 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 10px 14px 10px 18px;
+      padding: 10px 12px 10px 18px;
       border-radius: 999px;
-      background: rgba(14, 14, 17, 0.92);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      backdrop-filter: saturate(180%) blur(18px);
-      -webkit-backdrop-filter: saturate(180%) blur(18px);
-      color: #FFFFFF;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.52);
-      transform: translate3d(0, 120%, 0);
+      background: rgba(9, 9, 11, 0.92);
+      border: 1px solid rgba(212, 180, 117, 0.35);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      color: var(--ivory);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.56);
+      transform: translate3d(0, 130%, 0);
       opacity: 0;
       pointer-events: none;
-      transition: transform 0.34s var(--ease), opacity 0.28s ease;
+      transition: transform 0.32s var(--ease), opacity 0.26s ease;
     }
     .mob-sticky-bar.visible { transform: translate3d(0, 0, 0); opacity: 1; pointer-events: auto; }
-    @media (min-width: 820px) { .mob-sticky-bar { display: none; } }
-    .mob-sticky-info { font-size: 12px; line-height: 1.3; font-variant-numeric: tabular-nums; }
-    .mob-sticky-info strong { display: block; font-size: 14px; color: #EAD8B8; }
+    @media (min-width: 860px) { .mob-sticky-bar { display: none; } }
+    .mob-sticky-info { font-size: 11.5px; line-height: 1.35; color: var(--dark-muted); font-variant-numeric: tabular-nums; }
+    .mob-sticky-info strong { display: block; font-size: 14px; color: var(--brass); font-family: var(--num); }
     .mob-sticky-btn {
       display: inline-flex;
       align-items: center;
@@ -1263,8 +1270,8 @@
       min-height: 44px;
       padding: 0 18px;
       border-radius: 999px;
-      background: var(--blue);
-      color: #FFFFFF;
+      background: var(--white);
+      color: var(--sumi-0);
       text-decoration: none;
       font-size: 13px;
       font-weight: 700;
@@ -1275,206 +1282,205 @@
 </head>
 <body>
 
-  <!-- Single Sticky Header (52px) + Reading Progress Hairline -->
   <header class="site-header">
     <div class="container header-inner">
       <a href="#top" class="brand" aria-label="匠の流儀 トップへ">
         <span class="brand-seal" aria-hidden="true">匠</span>
-        <span class="brand-ja">匠の流儀</span>
+        <span class="brand-name">匠の流儀</span>
       </a>
       <nav class="header-nav" aria-label="ページ内案内">
-        <a href="#compare">比較</a>
-        <a href="#preview">実例展開</a>
-        <a href="#architecture">選ばれる理由</a>
+        <a href="#case-study">実例</a>
+        <a href="#strengths">選ばれる表現</a>
         <a href="#pricing">料金</a>
-        <a href="#prep">流れ</a>
-        <a href="#faq">質問</a>
+        <a href="#flow">流れ</a>
       </nav>
-      <a href="#apply" class="nav-action">申し込む</a>
+      <a href="#apply" class="nav-cta">モニター応募</a>
     </div>
     <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   </header>
 
   <main id="top">
-    <!-- Section 1: Tab-Free Keynote Hero -->
+    <!-- Chapter 1: Cinema Hero -->
     <section class="hero">
       <div class="hero-glow" aria-hidden="true"></div>
       <div class="container">
-        <div class="eyebrow" data-hero>治療院の紹介動画 制作サービス（HP・Instagram対応）</div>
+        <div class="eyebrow" data-hero>治療院専門 ブランディング映像制作</div>
         <h1 data-hero>
           ドアを開ける前から、
-          <span class="metal">もう選ばれている。</span>
+          <span class="accent-line">もう選ばれている。</span>
         </h1>
         <p class="hero-lead" data-hero>
-          思いが書かれたHP（またはInstagram）と、手元の写真・映像を送るだけ。<br />
-          来院前の不安を安心に変え、「価格ではなくあなたで選ばれる」3本を仕上げます。
+          経歴と空気感を、予約につながる映画に。<br />
+          手元の素材とURLだけで、5営業日仕上げ。
         </p>
-        <div class="hero-price-pill" data-hero>
-          <span>先着10院モニター 29,800円（税込）</span>
-          <span class="off">約70%OFF</span>
-        </div>
         <div class="hero-actions" data-hero>
-          <a href="#preview" class="btn btn-blue">実例映像を見る</a>
-          <a href="#apply" class="btn btn-ghost-dark">先着10院に申し込む</a>
+          <a href="#apply" class="btn btn-white">モニター応募</a>
+          <a href="#case-study" class="btn btn-ghost-dark">制作実例</a>
         </div>
+        <div class="hero-offer-note" data-hero>先着10院 29,800円（通常98,000円・税込）</div>
 
-        <div id="showcase" class="showcase-bezel" data-hero>
-          <div class="video-stage">
+        <div class="hero-cinema" data-hero>
+          <div class="cinema-frame">
             <video id="hero-video" controls playsinline preload="none"></video>
           </div>
-          <div class="showcase-meta">
-            <strong>ルートンカイロ公式PV（横16:9・Full HD 1920×1080・見切れなし）</strong>
-            <span>現役WHO基準カイロプラクター監修・広告ルール確認済</span>
+          <div class="cinema-credit">
+            <strong>制作実例｜Rooton Chiropractic（中目黒）</strong>
+            <span>※院の個性に合わせた一例</span>
           </div>
-        </div>
-
-        <div class="scroll-cue" data-hero>
-          <span>スクロールすると導入前後の変化と実例が展開します</span>
-          <svg class="ico ico-lg" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
         </div>
       </div>
     </section>
 
-    <!-- Section 2: Scroll-Driven Auto-Wipe Curtain -->
-    <section id="compare" class="sec-obs-1">
+    <!-- Chapter 2: Editorial Insight -->
+    <section id="insight" class="sec-paper">
       <div class="container">
-        <div class="sec-head center" data-anim>
-          <div class="eyebrow">導入前と導入後</div>
-          <h2>見た目の差が、<br /><span class="muted">スクロールだけで現れる。</span></h2>
-          <p>初めて検索した患者さんが、3秒で「安心して任せられる」と感じるか「別の院へ戻る」かの分かれ目です。</p>
+        <div class="statement-wrap" id="kinetic-statement">
+          <p class="ks-line">腕がいいのに、選ばれない理由はひとつ。</p>
+          <p class="ks-line">初めての方は、来る前に「安心」を探している。</p>
+          <p class="ks-line">空気感が届けば、価格競争から抜け出せる。</p>
         </div>
 
-        <div class="wipe-wrap" data-anim>
-          <div class="wipe-stage" id="wipe-stage">
-            <div class="wipe-layer wipe-after">
-              <img id="wipe-after-img" alt="導入後の動画トップページイメージ" />
-              <div class="wipe-after-copy">
-                <div class="w-clinic">さくら整体院</div>
-                <h3>来院する前から、安心と期待が高まる空間へ。</h3>
-                <span>Webで空き状況を見る</span>
-              </div>
-            </div>
-            <div class="wipe-layer wipe-before">
-              <div class="old-hp">
-                <div class="old-hp-bar">さくら整体院 公式サイト</div>
-                <div class="old-hp-body">
-                  <div class="old-hp-box">静止画のみ</div>
-                  <h3>肩こり・腰痛の方へ</h3>
-                  <p>営業時間 9:00〜20:00／水曜定休。文字中心の従来のページ構成。初めての方はお電話ください。</p>
-                  <div class="old-hp-btn">電話予約はこちら</div>
-                </div>
-              </div>
-            </div>
-            <span class="wipe-badge l">導入前</span>
-            <span class="wipe-badge r">導入後</span>
-            <div class="wipe-divider"></div>
-            <div class="wipe-knob" aria-hidden="true">
-              <svg class="ico" viewBox="0 0 24 24"><polyline points="18 8 22 12 18 16"/><polyline points="6 8 2 12 6 16"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
-            </div>
-            <input type="range" class="wipe-range" id="wipe-range" min="0" max="100" value="82" aria-label="導入前と導入後の比較スライダー" />
-          </div>
-          <div class="wipe-hint">スクロールに合わせて導入前から導入後へ展開します（左右ドラッグでも比較可）。</div>
+        <div class="insight-cols" data-anim>
+          <article class="insight-col">
+            <span class="insight-num">01</span>
+            <h3>人柄が先に届く</h3>
+            <p>穏やかな声と空間が、初来院の緊張をほどく。</p>
+          </article>
+          <article class="insight-col">
+            <span class="insight-num">02</span>
+            <h3>安さ比べから抜ける</h3>
+            <p>価格ではなく「あなた」で選ばれる第一印象。</p>
+          </article>
+          <article class="insight-col">
+            <span class="insight-num">03</span>
+            <h3>24時間、働き続ける</h3>
+            <p>HPやSNS固定枠で、毎日投稿に追われない。</p>
+          </article>
+        </div>
+
+        <div class="asset-ribbon" data-anim>
+          HP・Instagram・Googleマップ・LINE案内まで、一度で資産になる。
         </div>
       </div>
     </section>
 
-    <!-- Section 3: Hands-Free Sticky Scroll-Storytelling Cinema -->
-    <section id="preview" class="story-section">
+    <!-- Chapter 3: Your Experience Is The Cinema -->
+    <section id="strengths" class="sec-dark">
+      <div class="container">
+        <div class="sec-head" data-anim>
+          <div class="eyebrow">実例は一例</div>
+          <h2>あなたの経験が、<br />そのまま映画になる。</h2>
+          <p>資格や経験が豊かな先生ほど、他院にない映像が際立ちます。</p>
+        </div>
+
+        <div class="strength-grid">
+          <article class="strength-card sheen-card" data-anim>
+            <span class="strength-kicker">01｜ヨガ・ピラティス経験</span>
+            <h3>呼吸と所作を、世界観の核に。</h3>
+            <p>動きへのこだわりを静かな光で映し、丁寧な姿勢を伝える。</p>
+          </article>
+
+          <article class="strength-card sheen-card" data-anim>
+            <span class="strength-kicker">02｜トレーナー・競技経験</span>
+            <h3>説得力と頼もしさを、動きで。</h3>
+            <p>競技歴や指導の知見を、凛とした構成へ落とし込む。</p>
+          </article>
+
+          <article class="strength-card sheen-card" data-anim>
+            <span class="strength-kicker">03｜手技・専門資格・臨床歴</span>
+            <h3>手仕事と静けさで、格を示す。</h3>
+            <p>丁寧な手元と空間美で、信頼で選ばれる院へ。</p>
+          </article>
+
+          <article class="strength-card sheen-card" data-anim>
+            <span class="strength-kicker">04｜産前産後・女性専門・地域密着</span>
+            <h3>話せる安心を、ドアの前で。</h3>
+            <p>自然光と人柄を軸に、初めての一歩を後押しする。</p>
+          </article>
+        </div>
+
+        <div class="strength-callout" data-anim>
+          Rootonの実例は一例。あなたの経歴・資格・想いだけの構成をゼロから設計します。
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 4: Scroll-Driven Multi-Format Case Study -->
+    <section id="case-study" class="sec-charcoal">
       <div class="container">
         <div class="sec-head center" data-anim>
-          <div class="eyebrow">スクロールで展開する3つの実例</div>
-          <h2>選択も操作も不要。<br /><span class="muted">高画質・見切れゼロで、そのまま体感。</span></h2>
-          <p>下にスクロールするだけで、スマホ・PC・Instagram固定枠それぞれの見え方が順番に展開します。</p>
+          <div class="eyebrow">制作実例｜Rooton Chiropractic</div>
+          <h2>ひとつの世界観を、<br />すべての接点へ。</h2>
+          <p>HPからSNS、予約後の案内まで最適な比率で。</p>
         </div>
 
         <div class="story-grid" id="story-grid">
-          <!-- Left: Narrative Chapters + Progress Rail -->
           <div class="story-rail-col">
             <div class="story-rail" aria-hidden="true">
               <div class="story-rail-fill" id="story-rail-fill"></div>
             </div>
 
             <article class="story-step is-active" data-story-step="0">
-              <span class="story-kicker">SCENE 01｜スマホで開いた3秒</span>
-              <h3>来院前の「怖くないかな」を、実写の安心感で解く。</h3>
-              <p>縦9:16フル画面・見切れゼロ。先生の人柄・声のトーン・院内の明るさがそのまま届くから、ドアを開ける前から信頼が整います。</p>
-              <span class="story-spec-pill">縦9:16 Full HD（1080×1920）・見切れなし</span>
-              <div class="story-mob-media is-vert" data-anim>
+              <span class="story-kicker">01｜Instagramリール</span>
+              <h3>空気感で、心をつかむ。</h3>
+              <p>HPがなくても、固定するだけで初診の窓口に。</p>
+              <div class="story-mob-media is-vert">
                 <div class="story-mob-frame ratio-9x16">
                   <video id="mob-story-vid-0" controls playsinline preload="none"></video>
                 </div>
-                <div class="story-mob-cap"><strong>ルートンカイロ公式PV</strong><span>縦9:16 Full HD</span></div>
+                <div class="story-mob-cap"><strong>Rooton</strong><span>9:16 リール</span></div>
               </div>
             </article>
 
             <article class="story-step" data-story-step="1">
-              <span class="story-kicker">SCENE 02｜PCホームページの第一印象</span>
-              <h3>安さ比べから抜け、価格ではなく「あなた」で選ばれる。</h3>
-              <p>美術館のような静かな映像と横16:9の広がりが、院の品格と専門性を3秒で伝達。クーポン比較の土俵から自然と抜け出せます。</p>
-              <span class="story-spec-pill">横16:9 HD（1280×720）・品格ギャラリー構成</span>
-              <div class="story-mob-media" data-anim>
+              <span class="story-kicker">02｜HP・YouTube</span>
+              <h3>検索後の迷いを、解く。</h3>
+              <p>静止画を超える第一印象で、予約へ自然に導く。</p>
+              <div class="story-mob-media">
                 <div class="story-mob-frame ratio-16x9">
                   <video id="mob-story-vid-1" controls playsinline preload="none"></video>
                 </div>
-                <div class="story-mob-cap"><strong>ギャラリー解説シネマ</strong><span>横16:9 HD</span></div>
+                <div class="story-mob-cap"><strong>Rooton</strong><span>16:9 公式サイト</span></div>
               </div>
             </article>
 
             <article class="story-step" data-story-step="2">
-              <span class="story-kicker">SCENE 03｜HPなしでも働くInstagram固定3本</span>
-              <h3>毎日投稿せず、3D解説と案内動画が24時間働き続ける。</h3>
-              <p>ホームページがなくても、上部に「予告編・初回案内・3D解説」の3本を固定するだけで、初診の不安に答え続ける看板になります。</p>
-              <span class="story-spec-pill">縦9:16 HD 3D骨格・筋膜解説</span>
-              <div class="story-mob-media is-vert" data-anim>
-                <div class="story-mob-frame ratio-9x16">
+              <span class="story-kicker">03｜フィード・LINE</span>
+              <h3>案内や紹介でも届く。</h3>
+              <p>予約後や紹介リンクに添え、期待と信頼を整える。</p>
+              <div class="story-mob-media is-vert">
+                <div class="story-mob-frame ratio-4x5">
                   <video id="mob-story-vid-2" controls playsinline preload="none"></video>
                 </div>
-                <div class="story-mob-cap"><strong>3D骨格・筋膜解説</strong><span>縦9:16 原寸再生</span></div>
+                <div class="story-mob-cap"><strong>Rooton</strong><span>4:5 フィード</span></div>
               </div>
             </article>
           </div>
 
-          <!-- Right: Desktop Sticky Studio Viewport -->
           <div class="story-sticky-col">
             <div class="story-stage">
-              <!-- Scene 01: Titanium iPhone Frame (True 9:16 HD) -->
               <div class="story-scene is-active" data-story-scene="0">
                 <div class="iphone-chassis">
-                  <i class="iphone-btn-l" aria-hidden="true"></i>
-                  <i class="iphone-btn-r" aria-hidden="true"></i>
                   <div class="iphone-bezel">
                     <div class="iphone-oled">
-                      <div class="ios-status-bar" aria-hidden="true">
-                        <span class="ios-time">9:41</span>
-                        <span class="dynamic-island"></span>
-                        <span class="ios-icons">
-                          <svg width="14" height="9" viewBox="0 0 15 10"><rect x="0" y="6" width="2.4" height="4" rx="0.7"/><rect x="4" y="4" width="2.4" height="6" rx="0.7"/><rect x="8" y="2" width="2.4" height="8" rx="0.7"/><rect x="12" y="0" width="2.4" height="10" rx="0.7"/></svg>
-                          <svg class="ios-wifi" width="12" height="9" viewBox="0 0 16 12"><path d="M1.5 4.2a9.8 9.8 0 0 1 13 0"/><path d="M4.2 7a6 6 0 0 1 7.6 0"/><circle cx="8" cy="10" r="1.1" fill="currentColor" stroke="none"/></svg>
-                          <svg width="20" height="9" viewBox="0 0 24 12"><rect x="0.8" y="1" width="19.5" height="10" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.3" opacity="0.5"/><rect x="2.6" y="2.8" width="14.5" height="6.4" rx="1.4"/><path d="M22 4.2v3.6a1.6 1.6 0 0 0 0-3.6z" opacity="0.5"/></svg>
-                        </span>
-                      </div>
+                      <div class="ios-bar" aria-hidden="true"><span>9:41</span><span class="dynamic-island"></span><span></span></div>
                       <div class="story-phone-vid">
                         <video id="pc-story-vid-0" controls playsinline preload="none"></video>
                       </div>
-                      <div class="ios-home-bar-wrap" aria-hidden="true"><span class="ios-home-bar"></span></div>
+                      <div class="ios-home-wrap" aria-hidden="true"><span class="ios-home-bar"></span></div>
                     </div>
                   </div>
                 </div>
               </div>
 
-              <!-- Scene 02: Machined Aluminum MacBook Pro (Full-HD 16:9) -->
               <div class="story-scene" data-story-scene="1">
                 <div class="mac-wrap">
                   <div class="mac-lid">
                     <div class="mac-bezel">
                       <div class="mac-screen">
-                        <div class="pc-chrome">
-                          <div class="pc-dots" aria-hidden="true"><i></i><i></i><i></i></div>
-                          <div class="pc-addr">https://your-clinic.jp</div>
-                        </div>
-                        <div class="pc-luxury-bar">
-                          <strong>さくら整体院</strong>
-                          <span>Webで空き状況を見る</span>
+                        <div class="mac-chrome" aria-hidden="true">
+                          <div class="mac-dots"><i></i><i></i><i></i></div>
+                          <div class="mac-addr">your-clinic.jp</div>
                         </div>
                         <div class="mac-vid">
                           <video id="pc-story-vid-1" controls playsinline preload="none"></video>
@@ -1486,45 +1492,13 @@
                 </div>
               </div>
 
-              <!-- Scene 03: Luxury 3D Spine 9:16 + Pinned-Reel Stack -->
               <div class="story-scene" data-story-scene="2">
-                <div class="ig-showcase-wrap">
-                  <div class="iphone-chassis">
-                    <i class="iphone-btn-l" aria-hidden="true"></i>
-                    <i class="iphone-btn-r" aria-hidden="true"></i>
-                    <div class="iphone-bezel">
-                      <div class="iphone-oled">
-                        <div class="ios-status-bar" aria-hidden="true">
-                          <span class="ios-time">9:41</span>
-                          <span class="dynamic-island"></span>
-                          <span class="ios-icons">
-                            <svg width="14" height="9" viewBox="0 0 15 10"><rect x="0" y="6" width="2.4" height="4" rx="0.7"/><rect x="4" y="4" width="2.4" height="6" rx="0.7"/><rect x="8" y="2" width="2.4" height="8" rx="0.7"/><rect x="12" y="0" width="2.4" height="10" rx="0.7"/></svg>
-                            <svg class="ios-wifi" width="12" height="9" viewBox="0 0 16 12"><path d="M1.5 4.2a9.8 9.8 0 0 1 13 0"/><path d="M4.2 7a6 6 0 0 1 7.6 0"/><circle cx="8" cy="10" r="1.1" fill="currentColor" stroke="none"/></svg>
-                            <svg width="20" height="9" viewBox="0 0 24 12"><rect x="0.8" y="1" width="19.5" height="10" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.3" opacity="0.5"/><rect x="2.6" y="2.8" width="14.5" height="6.4" rx="1.4"/><path d="M22 4.2v3.6a1.6 1.6 0 0 0 0-3.6z" opacity="0.5"/></svg>
-                          </span>
-                        </div>
-                        <div class="story-phone-vid">
-                          <video id="pc-story-vid-2" controls playsinline preload="none"></video>
-                        </div>
-                        <div class="ios-home-bar-wrap" aria-hidden="true"><span class="ios-home-bar"></span></div>
-                      </div>
-                    </div>
+                <div class="feed-frame">
+                  <div class="feed-head"><strong>Rooton</strong><span>Instagram・LINE</span></div>
+                  <div class="feed-vid">
+                    <video id="pc-story-vid-2" controls playsinline preload="none"></video>
                   </div>
-
-                  <div class="pin-stack" aria-label="Instagram上部固定3本の構成">
-                    <div class="pin-card">
-                      <img data-pin-thumb="0" alt="固定1本目 予告編" />
-                      <div><span>固定 01</span><strong>院の予告編</strong><small>世界観と品格を3秒で伝達</small></div>
-                    </div>
-                    <div class="pin-card">
-                      <img data-pin-thumb="1" alt="固定2本目 初回案内" />
-                      <div><span>固定 02</span><strong>初回案内</strong><small>来院前の不安を安心へ変換</small></div>
-                    </div>
-                    <div class="pin-card is-live">
-                      <img data-pin-thumb="2" alt="固定3本目 3D解説" />
-                      <div><span>固定 03｜再生枠</span><strong>3D骨格・筋膜解説</strong><small>専門性と納得感を視覚化</small></div>
-                    </div>
-                  </div>
+                  <div class="feed-foot">予約後案内・紹介用</div>
                 </div>
               </div>
             </div>
@@ -1532,502 +1506,234 @@
         </div>
 
         <div class="story-cta-wrap" data-anim>
-          <a href="#apply" class="btn btn-blue">先着10院モニターを申し込む</a>
+          <a href="#apply" class="btn btn-white">モニターに応募する</a>
         </div>
       </div>
     </section>
 
-    <!-- Section 4: Scroll-Illuminated Kinetic Statement + Business Bridge + Bento -->
-    <section id="architecture" class="sec-lit-1">
-      <div class="container">
-        <div class="eyebrow light">動画が経営を変える理由</div>
-        <div class="kinetic-statement" id="kinetic-statement">
-          <p class="ks-line">技術は100点。</p>
-          <p class="ks-line">患者の「見えない不安」で、予約を逃しているだけ。</p>
-          <p class="ks-line">動画が来院前の安心を補えば、価格ではなくあなたで選ばれる。</p>
-        </div>
-
-        <div class="biz-bridge-grid" data-anim>
-          <article class="biz-card">
-            <span class="biz-num">01｜安さ比べから抜けたい</span>
-            <h3>価格ではなく「あなた」で選ばれる。</h3>
-            <div>
-              <div class="biz-sub-lbl">経営者の本音</div>
-              <p class="biz-pain">「確かな技術があるのに、クーポンや安さだけで比べられてしまう」</p>
-            </div>
-            <div>
-              <div class="biz-sub-lbl is-effect">動画が叶える姿</div>
-              <p class="biz-effect">清潔感・手元の丁寧さ・誠実な空気感が3秒で伝わり、<strong>「安くなくていい、この先生にお願いしたい」と信頼で選ばれる</strong>。</p>
-            </div>
-          </article>
-
-          <article class="biz-card">
-            <span class="biz-num">02｜初診の不安を来院前に消したい</span>
-            <h3>初回の緊張を、ドアを開ける前に解く。</h3>
-            <div>
-              <div class="biz-sub-lbl">経営者の本音</div>
-              <p class="biz-pain">「怖くないか、押し売りされないか、初めての方は緊張したままドアを開ける」</p>
-            </div>
-            <div>
-              <div class="biz-sub-lbl is-effect">動画が叶える姿</div>
-              <p class="biz-effect">先生の人柄・声・初回の流れを事前に見せることで安心が先に整い、<strong>初対面からリラックスして施術と提案に集中できる</strong>。</p>
-            </div>
-          </article>
-
-          <article class="biz-card">
-            <span class="biz-num">03｜HPなし・SNS停止でも楽に集客したい</span>
-            <h3>送るだけで、24時間働く安心の窓口へ。</h3>
-            <div>
-              <div class="biz-sub-lbl">経営者の本音</div>
-              <p class="biz-pain">「施術で手一杯。HPを作る余裕も、毎日Instagramを更新する時間もない」</p>
-            </div>
-            <div>
-              <div class="biz-sub-lbl is-effect">動画が叶える姿</div>
-              <p class="biz-effect"><strong>HP（またはInstagram）と写真・映像を送るだけ</strong>。上部に固定した3本が24時間「安心の窓口」として働き、HPがなくても予約が入る仕組みになる。</p>
-            </div>
-          </article>
-        </div>
-
-        <div class="bento-grid">
-          <article class="bento-card sheen-card b-span-7" data-anim>
-            <div>
-              <div class="bento-kicker">HPがなくても大丈夫</div>
-              <h3>HPがなくても、<br />Instagramだけで伝わる。</h3>
-              <p>毎日投稿は不要。上部に「予告編・初回案内・3D解説」の3本を固定するだけで、初めて開いた方の不安が安心に変わります。</p>
-            </div>
-            <div class="reel-schema" aria-hidden="true">
-              <div class="reel-slot"><img data-bento-thumb="0" alt="予告編サムネイル" /><span>01</span><strong>予告編</strong></div>
-              <div class="reel-slot"><img data-bento-thumb="1" alt="初回案内サムネイル" /><span>02</span><strong>初回案内</strong></div>
-              <div class="reel-slot"><img data-bento-thumb="2" alt="3D解説サムネイル" /><span>03</span><strong>3D解説</strong></div>
-            </div>
-          </article>
-
-          <article class="bento-card dark sheen-card b-span-5" data-anim>
-            <div class="bento-kicker">初診の判断速度</div>
-            <div class="bento-num"><span class="count-num" data-target="3">3</span><span class="bento-unit">秒</span></div>
-            <p>開いた瞬間に「ここなら安心」と感じるか「戻る」を押されるかの分かれ目。動画で清潔感と人柄が先に届けば、初診の取りこぼしを防げます。</p>
-          </article>
-
-          <article class="bento-card sheen-card b-span-12" data-anim>
-            <div class="bento-compliance-row">
-              <div>
-                <div class="bento-kicker">
-                  <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                  法規確認と実写の品格
-                </div>
-                <h3>顔を不自然に変えるAI加工は、一切行いません。</h3>
-                <p>あはき法・柔整法・景表法の観点を現役WHO基準カイロプラクターの監修下で事前確認。実写の自然光と静かなカメラ演出だけで仕上げます。</p>
-              </div>
-              <div class="compliance-pills">
-                <span class="comp-pill"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>あはき法確認</span>
-                <span class="comp-pill"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>柔整法確認</span>
-                <span class="comp-pill"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>景表法確認</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="bento-card sheen-card b-span-12" data-anim>
-            <div class="flow-strip">
-              <div class="flow-step"><span>01</span><strong>発見</strong><p>開いた3秒で空気感に目が止まる</p></div>
-              <div class="flow-arrow" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
-              <div class="flow-step"><span>02</span><strong>安心</strong><p>固定3本が初回の緊張をやわらげる</p></div>
-              <div class="flow-arrow" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
-              <div class="flow-step"><span>03</span><strong>期待</strong><p>予告編で「ここに行きたい」に変わる</p></div>
-              <div class="flow-arrow" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
-              <div class="flow-step"><span>04</span><strong>予約</strong><p>安さ比べに戻らずそのまま予約</p></div>
-            </div>
-          </article>
-        </div>
-
-        <details class="biz-drawer" data-anim>
-          <summary>
-            <span>「本当に元が取れる？」経営目線での回収イメージと患者の5大不安を見る</span>
-            <svg class="ico ico-lg drawer-chev" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-          </summary>
-          <div class="drawer-body">
-            <div class="biz-math-grid">
-              <div class="biz-math-card">
-                <h4>投資回収のシンプルな目安</h4>
-                <p>たとえば施術単価6,000〜8,000円の院なら、動画をきっかけに「ここなら安心」と選ばれ数回通ってくださる方が<strong>1〜2名増えるだけで、先着モニター費（29,800円）を十分に上回る計算</strong>です。</p>
-                <p>広告費のように毎月消えず、一度作ればHP・Instagram固定3本・Googleマップ・LINE初回案内・患者様からの紹介まで、<strong>固定費ゼロで何度でも働き続ける資産</strong>になります。</p>
-                <p class="biz-math-note">※実際の来院数や売上は地域・施術単価・運用状況により異なります。</p>
-              </div>
-              <div class="biz-math-card">
-                <h4>動画が来院前に補う「患者の5大不安」</h4>
-                <ul class="biz-anxiety-list">
-                  <li><strong>1. 先生の人柄・声のトーンがわからない</strong><span>実写と自然なナレーションで安心感</span></li>
-                  <li><strong>2. 院内が本当に清潔かわからない</strong><span>自然光を活かした空間カットで払拭</span></li>
-                  <li><strong>3. 何をされるか怖くて緊張する</strong><span>初回の流れを見せることで心理的ハードルを解消</span></li>
-                  <li><strong>4. 安い他院との違いが伝わらない</strong><span>手仕事の丁寧さと専門性（3D説明）で差別化</span></li>
-                  <li><strong>5. 押し売りされそうで踏み出せない</strong><span>静かで誠実な映像品格が信頼を先につくる</span></li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </details>
-      </div>
-    </section>
-
-    <!-- Section 5: Pricing (Monitor + LITE / STANDARD / VIP + Collapsed Details) -->
-    <section id="pricing" class="sec-lit-0">
+    <!-- Chapter 5: Pricing -->
+    <section id="pricing" class="sec-paper">
       <div class="container">
         <div class="sec-head" data-anim>
-          <div class="eyebrow light">納品と料金</div>
-          <h2>先着10院モニター。<span class="muted">その後、正規料金へ。</span></h2>
-          <p>1本分の料金で3パターン納品。HPがある方も、Instagramだけの方も選べる構成です。</p>
+          <div class="eyebrow light">料金</div>
+          <h2>先着10院モニター。<br />その後、正規料金へ。</h2>
+          <p>初回・反映・監修の3案をまとめて納品。</p>
         </div>
 
         <div class="monitor-card" data-anim>
           <div>
-            <div class="monitor-tag"><span>先着10院限定モニター</span><span class="monitor-off-pill">約70%OFF</span></div>
-            <h3>スタンダードプラン相当（横16:9 ＋ 縦9:16 × 3本）</h3>
-            <p>実績掲載とご感想へのご協力が条件です。10院に達した時点で受付を終了し、正規料金（98,000円）へ切り替えます。</p>
+            <div class="monitor-tag"><span>先着10院</span><span class="off-pill">約70%OFF</span></div>
+            <h3>スタンダード相当｜<span style="display:inline-block;">横16:9 ＋ 縦9:16</span></h3>
+            <p>実績掲載と感想が条件。10院到達で終了。</p>
           </div>
           <div>
-            <div class="monitor-reg">正規価格 98,000円</div>
-            <div class="monitor-price">29,800円</div>
-            <div style="font-size: 12px; color: var(--dark-muted);">約70%OFF｜税込・追加請求なし</div>
+            <div class="monitor-reg">通常 98,000円</div>
+            <div class="monitor-price">29,800<span>円</span></div>
           </div>
-          <a href="#apply" class="btn btn-blue" data-select-plan="先着10院モニター（29,800円・税込）">モニターに応募</a>
+          <a href="#apply" class="btn btn-brass" data-select-plan="先着10院モニター（29,800円・税込）">応募する</a>
         </div>
 
         <div class="price-grid">
-          <article class="price-card sheen-card" data-anim>
+          <article class="price-card" data-anim>
             <div>
-              <div class="p-tier">LITE｜SNSショート特化</div>
-              <h3>ライトプラン</h3>
-              <p class="p-sub">HPなし・Instagramだけで集客したい院に</p>
-              <div class="p-val">49,800円<span>税込</span></div>
+              <div class="p-tier">LITE</div>
+              <h3>ライト</h3>
+              <div class="p-val">49,800<span>円</span></div>
               <ul class="p-list">
-                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>縦9:16（30〜45秒）× 3バージョン</span></li>
-                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Instagram固定3本がそのままHP代わりに</span></li>
-                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>広告ルール確認・1回無料修正</span></li>
+                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>縦9:16 × 3案</span></li>
+                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>IG固定構成</span></li>
+                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>法規確認・1回修正</span></li>
               </ul>
             </div>
-            <a href="#apply" class="btn btn-ghost-light" data-select-plan="ライトプラン（49,800円・税込）">ライトを選ぶ</a>
+            <a href="#apply" class="btn btn-ghost-light" data-select-plan="ライトプラン（49,800円・税込）">選ぶ</a>
           </article>
 
-          <article class="price-card featured sheen-card" data-anim>
+          <article class="price-card featured" data-anim>
             <div>
-              <div class="p-tier">STANDARD｜一番人気</div>
-              <h3>スタンダードプラン</h3>
-              <p class="p-sub">HPもInstagramもまとめて整えたい院に</p>
-              <div class="p-val">98,000円<span>税込</span></div>
+              <div class="p-tier">STANDARD｜人気</div>
+              <h3>スタンダード</h3>
+              <div class="p-val">98,000<span>円</span></div>
               <ul class="p-list">
-                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>HP用横16:9 ＋ SNS用縦9:16 × 3本</span></li>
-                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>プロの自然なナレーション付き</span></li>
-                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>来院前の期待構成・広告ルール確認</span></li>
-                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>1回無料修正（2回目以降15,000円）</span></li>
+                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>横16:9 ＋ 縦9:16 × 3案</span></li>
+                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>自然なナレーション・BGM</span></li>
+                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>経歴別の独自構成</span></li>
+                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>1回無料修正（以後15,000円）</span></li>
               </ul>
             </div>
-            <a href="#apply" class="btn btn-blue" data-select-plan="スタンダードプラン（98,000円・税込）">スタンダードを選ぶ</a>
+            <a href="#apply" class="btn btn-ink" data-select-plan="スタンダードプラン（98,000円・税込）">選ぶ</a>
           </article>
 
-          <article class="price-card vip sheen-card" data-anim>
+          <article class="price-card vip" data-anim>
             <div>
-              <div class="p-tier">VIP｜完全おまかせフルセット</div>
-              <h3>VIPプラン</h3>
-              <p class="p-sub">英語字幕・3D説明アプリ・優先対応まで全部入り</p>
-              <div class="p-val">198,000円<span>税込</span></div>
+              <div class="p-tier">VIP</div>
+              <h3>VIP</h3>
+              <div class="p-val">198,000<span>円</span></div>
               <ul class="p-list">
-                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>スタンダード全内容 ＋ スタッフ紹介</span></li>
-                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>訪日客向け英語字幕バージョン</span></li>
-                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>筋膜3D説明＆姿勢チェック 3ヶ月</span></li>
-                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>1回無料修正・優先対応</span></li>
+                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>全内容＋ロング版</span></li>
+                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>英語字幕バージョン</span></li>
+                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>季節差替1回無料</span></li>
+                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>優先制作・1回修正</span></li>
               </ul>
             </div>
-            <a href="#apply" class="btn btn-vip" data-select-plan="VIPプラン（198,000円・税込）">VIPを選ぶ</a>
+            <a href="#apply" class="btn btn-brass" data-select-plan="VIPプラン（198,000円・税込）">選ぶ</a>
           </article>
         </div>
 
-        <div class="drawer-stack" data-anim>
-          <details class="info-drawer">
-            <summary>
-              <span>1本分の料金で届く「3バージョン構成」と無料特典を見る</span>
-              <svg class="ico ico-lg drawer-chev" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-            </summary>
-            <div class="drawer-body">
-              <div class="trio-seg" role="tablist" aria-label="3パターンの切替">
-                <button type="button" role="tab" class="trio-btn" data-trio="0" aria-selected="true">
-                  <div class="trio-meta"><span>01本目</span></div>
-                  <div class="trio-title">初回ベース版</div>
-                </button>
-                <button type="button" role="tab" class="trio-btn" data-trio="1" aria-selected="false">
-                  <div class="trio-meta"><span>02本目</span><span>1回無料修正</span></div>
-                  <div class="trio-title">ご希望反映版</div>
-                </button>
-                <button type="button" role="tab" class="trio-btn" data-trio="2" aria-selected="false">
-                  <div class="trio-meta"><span>03本目</span><span class="trio-rec">推奨</span></div>
-                  <div class="trio-title">プロ最善提案版</div>
-                </button>
+        <details class="detail-drawer" data-anim>
+          <summary>
+            <span>3案の内容・他社比較</span>
+            <svg class="ico drawer-chev" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div class="drawer-body">
+            <div class="trio-cards">
+              <div class="trio-card">
+                <span>01</span>
+                <h4>初回案</h4>
+                <p>素材と強みから組む基準の1本。</p>
               </div>
-              <div class="trio-panel" id="trio-panel" role="tabpanel">
-                <div>
-                  <h3 id="trio-heading">初回ベース版｜選択内容と写真から自動最適化</h3>
-                  <p id="trio-desc">院内・先生の写真と選択内容をもとに、落ち着いた音楽と整った文字組みで最初に仕上げる基準の一本です。</p>
-                </div>
-                <ul id="trio-points" class="trio-list">
-                  <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>写真そのままの自然光と静かなカメラ演出</span></li>
-                  <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>整骨院・鍼灸院・整体院の広告ルール事前確認</span></li>
-                  <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>HP・Instagram固定枠へそのまま掲載できる形式</span></li>
-                </ul>
+              <div class="trio-card">
+                <span>02</span>
+                <h4>反映案</h4>
+                <p>テンポ・色味・言葉を調整。</p>
               </div>
-              <div class="guides-row">
-                <div class="guide-tile"><span>01</span><h4>Instagram再生設計シート</h4><p>固定3本の並べ方とプロフィール文のひな形を無料付属。</p></div>
-                <div class="guide-tile"><span>02</span><h4>HP配置・ひと言ガイド</h4><p>PC・スマホの最適な配置と添え言葉を整理。</p></div>
-                <div class="guide-tile"><span>03</span><h4>4択修正シート</h4><p>テンポ・色味・強調語・話し方で迷わず指示できます。</p></div>
+              <div class="trio-card">
+                <span>03</span>
+                <h4>監修案</h4>
+                <p>予約しやすい順番へ再構成。</p>
               </div>
             </div>
-          </details>
-
-          <details class="info-drawer">
-            <summary>
-              <span>制作会社・格安テンプレとの違いを詳しく比較する</span>
-              <svg class="ico ico-lg drawer-chev" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-            </summary>
-            <div class="drawer-body">
-              <div class="spec-table-wrap">
-                <table class="spec-table">
-                  <thead>
-                    <tr>
-                      <th>比較項目</th>
-                      <th>一般の制作会社</th>
-                      <th>格安テンプレ</th>
-                      <th class="ours-col">匠の流儀</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <th>費用</th>
-                      <td>30〜100万円</td>
-                      <td>1〜3万円</td>
-                      <td class="ours-col">モニター 29,800円<br /><span style="font-weight:400;font-size:11px;">正規 98,000円（税込）</span></td>
-                    </tr>
-                    <tr>
-                      <th>撮影の手間</th>
-                      <td>出張・立会い必須</td>
-                      <td>素材作成が必要</td>
-                      <td class="ours-col">HP/IG＋手元の写真・映像を送るだけ</td>
-                    </tr>
-                    <tr>
-                      <th>納品本数</th>
-                      <td>原則1パターン</td>
-                      <td>1本のみ</td>
-                      <td class="ours-col">3バージョン同時納品</td>
-                    </tr>
-                    <tr>
-                      <th>広告ルール確認</th>
-                      <td>原則対象外</td>
-                      <td>なし</td>
-                      <td class="ours-col">公開前に確認済</td>
-                    </tr>
-                    <tr>
-                      <th>Instagram固定活用</th>
-                      <td>別見積</td>
-                      <td>対象外</td>
-                      <td class="ours-col">縦9:16固定3本対応</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
+            <div class="cmp-wrap">
+              <table class="cmp-table">
+                <thead>
+                  <tr>
+                    <th>項目</th>
+                    <th>一般制作会社</th>
+                    <th class="ours">匠の流儀</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><th>費用</th><td>30〜100万円</td><td class="ours">29,800円（通常98,000円）</td></tr>
+                  <tr><th>撮影</th><td>出張必須</td><td class="ours">URLと手元素材のみ</td></tr>
+                  <tr><th>本数</th><td>原則1本</td><td class="ours">3案同時納品</td></tr>
+                  <tr><th>法規</th><td>対象外</td><td class="ours">事前確認済</td></tr>
+                </tbody>
+              </table>
             </div>
-          </details>
-
-          <details class="info-drawer">
-            <summary>
-              <span>毎月の動画更新・初期装備パック（月額29,800円・税込）の詳細</span>
-              <svg class="ico ico-lg drawer-chev" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-            </summary>
-            <div class="drawer-body">
-              <div class="sub-strip">
-                <div>
-                  <h4>継続メンバーシップ｜匠の初期装備パック</h4>
-                  <p>毎月新作ショート2本 ＋ 季節差替 ＋ 修正優遇 ＋ 筋膜3D説明＆姿勢チェック同梱</p>
-                </div>
-                <div class="sub-price">月額 29,800円<span>（税込）</span></div>
-              </div>
-            </div>
-          </details>
-        </div>
+          </div>
+        </details>
 
         <div class="promise-bar" data-anim>
-          <div>制作開始前のキャンセル全額返金</div>
-          <div>あはき法・柔整法・景表法チェック済</div>
-          <div>強引な営業・追加請求なし</div>
+          <div>制作開始前は全額返金</div>
+          <div>あはき・柔整・景表法確認済</div>
+          <div>価格はすべて税込・追加請求なし</div>
         </div>
       </div>
     </section>
 
-    <!-- Section 5.5: Effortless 3-Step Flow -->
-    <section id="prep" class="sec-lit-1">
+    <!-- Chapter 6: Effortless 3-Step Flow -->
+    <section id="flow" class="sec-white">
       <div class="container">
         <div class="sec-head" data-anim>
-          <div class="eyebrow light">ご利用の流れ</div>
-          <h2>送るのは、たった2つ。<br /><span class="muted">あとは、すべておまかせ。</span></h2>
-          <p>台本づくりも撮影の段取りも不要です。思いが書かれたURLと手元の画像・映像を送るだけで、来院前の安心を届ける3本を仕上げます。</p>
+          <div class="eyebrow light">制作の流れ</div>
+          <h2>用意するのは、2つだけ。</h2>
+          <p>出張撮影も、台本もいりません。</p>
         </div>
 
-        <div class="easy-flow-grid" data-anim>
-          <article class="easy-step-card">
-            <span class="easy-step-num">STEP 01</span>
-            <h3>思いが書かれたURLを送る</h3>
-            <p>ホームページ、またはInstagramのURLを共有するだけ（<strong>HPがない方はInstagramのプロフィールや一言メモだけでOK</strong>）。先生の想いや強みを読み取り、構成から自動で組み立てます。</p>
+        <div class="flow-grid" data-anim>
+          <article class="flow-card">
+            <span class="flow-num">01</span>
+            <h3>URLを送る</h3>
+            <p>HPまたはInstagramのURLから構成を設計。</p>
           </article>
-
-          <article class="easy-step-card">
-            <span class="easy-step-num">STEP 02</span>
-            <h3>手元の画像・映像を送る</h3>
-            <p>スマホにある院内や先生の写真・短い映像をまとめて送るだけ。<strong>撮り方の詳しいコツは、お申し込み後に分かりやすい専用ガイドをお送りするので今は完璧に揃っていなくて大丈夫です。</strong></p>
+          <article class="flow-card">
+            <span class="flow-num">02</span>
+            <h3>素材を送る</h3>
+            <p>手元の写真・映像でOK。補足は申込後に案内。</p>
           </article>
-
-          <article class="easy-step-card">
-            <span class="easy-step-num">STEP 03</span>
-            <h3>5営業日で3本を受け取る</h3>
-            <p>「初回基準」「ご希望反映」「プロ最善案」の3パターンをお届け。HPやInstagram上部に置くだけで、<strong>来院前の不安を安心に変える看板</strong>が完成します。</p>
+          <article class="flow-card">
+            <span class="flow-num">03</span>
+            <h3>5営業日で納品</h3>
+            <p>3案をお届け。すぐHPやSNSへ掲載可能。</p>
           </article>
-        </div>
-
-        <div class="prep-drawers" data-anim>
-          <details class="prep-drawer">
-            <summary>
-              <span>お申し込み後にお送りする「かんたん撮影ガイド」の要点を先に見る（今は準備不要）</span>
-              <svg class="ico ico-lg drawer-chev" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-            </summary>
-            <div class="drawer-body">
-              <div class="post-guide-grid">
-                <div class="post-guide-card">
-                  <h4>先生の写真（申込後のガイドで1カットずつ案内）</h4>
-                  <p>プロフィール写真＋全身写真を4方向から（正面・右向き・左向き・後ろ姿）。白や黒など服と色が被らない無地の壁を推奨しています。足りないカットだけお申し込み後に撮影いただければ大丈夫です。</p>
-                </div>
-                <div class="post-guide-card">
-                  <h4>院内の写真・映像</h4>
-                  <p>外観・受付・ベッド・手元など、スマホ標準カメラで明るい時間に撮ったものでOKです（加工アプリはオフ推奨）。今ある手元の写真・映像からまずお送りください。</p>
-                </div>
-              </div>
-            </div>
-          </details>
         </div>
       </div>
     </section>
 
-    <!-- Section 6: Zero-Fatigue 2-Step Apply Form -->
-    <section id="apply" class="sec-lit-0">
+    <!-- Chapter 7: Concierge Apply Form -->
+    <section id="apply" class="sec-paper">
       <div class="container">
         <div class="sec-head center" data-anim>
-          <div class="eyebrow light">お申し込み</div>
-          <h2>選ぶのはプランだけ。<span class="muted">1分で完了。</span></h2>
-          <p>細かな構成や色味はURLと写真・映像から自動で最適化します。最小限の入力だけで完了します。</p>
+          <div class="eyebrow light">応募</div>
+          <h2>モニターお申し込み</h2>
+          <p>約1分で完了します。</p>
         </div>
 
-        <form id="apply-form" class="config-wrap" novalidate data-anim>
+        <form id="apply-form" class="apply-wrap" novalidate data-anim>
           <div class="cfg-block">
-            <div class="cfg-lbl"><span class="cfg-num">01</span>ご希望のプラン</div>
-            <div class="choice-grid" data-group="plan" data-mode="single">
-              <button type="button" class="choice-btn" aria-pressed="true" data-value="先着10院モニター（29,800円・税込）">先着10院モニター<span class="sub">29,800円・税込｜スタンダード相当・約70%OFF</span></button>
-              <button type="button" class="choice-btn" aria-pressed="false" data-value="ライトプラン（49,800円・税込）">ライトプラン<span class="sub">49,800円・税込｜SNS縦動画3本</span></button>
-              <button type="button" class="choice-btn" aria-pressed="false" data-value="スタンダードプラン（98,000円・税込）">スタンダードプラン<span class="sub">98,000円・税込｜HP横＋SNS縦×3本・一番人気</span></button>
-              <button type="button" class="choice-btn" aria-pressed="false" data-value="VIPプラン（198,000円・税込）">VIPプラン<span class="sub">198,000円・税込｜英語字幕＋3D＋スタッフ紹介</span></button>
+            <div class="cfg-lbl"><span class="cfg-num">01</span>プラン</div>
+            <div class="plan-grid" data-group="plan" data-mode="single">
+              <button type="button" class="choice-btn" aria-pressed="true" data-value="先着10院モニター（29,800円・税込）">先着10院モニター<span class="sub">29,800円・約70%OFF</span></button>
+              <button type="button" class="choice-btn" aria-pressed="false" data-value="ライトプラン（49,800円・税込）">ライトプラン<span class="sub">49,800円・縦3案</span></button>
+              <button type="button" class="choice-btn" aria-pressed="false" data-value="スタンダードプラン（98,000円・税込）">スタンダードプラン<span class="sub">98,000円・横＋縦</span></button>
+              <button type="button" class="choice-btn" aria-pressed="false" data-value="VIPプラン（198,000円・税込）">VIPプラン<span class="sub">198,000円・英語＋ロング</span></button>
             </div>
           </div>
 
           <div class="cfg-block" style="border-bottom: 0; padding-bottom: 0;">
-            <div class="cfg-lbl"><span class="cfg-num">02</span>送る情報とご連絡先</div>
-            <details class="inline-tip-drawer">
-              <summary>
-                <span>送るものの目安をパッと確認する（今は未準備でもOK）</span>
-                <svg class="ico drawer-chev" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-              </summary>
-              <div class="inline-tip-body">
-                <ul>
-                  <li>思いが書かれたHPまたはInstagramのURL（HPなしの方は下の任意メモ欄でOK）</li>
-                  <li>手元の写真・映像（院内・先生）</li>
-                  <li>全身4方向や背景のコツなど詳しい撮り方は、お申し込み後に専用ガイドでご案内します。</li>
-                </ul>
-              </div>
-            </details>
+            <div class="cfg-lbl"><span class="cfg-num">02</span>ご連絡先と強み</div>
+            <div class="inputs-grid">
+              <div class="inp-wrap"><label for="clinic-name">院名（必須）</label><input id="clinic-name" type="text" placeholder="さくら整体院" autocomplete="organization" required /></div>
+              <div class="inp-wrap"><label for="owner-name">お名前（必須）</label><input id="owner-name" type="text" placeholder="山田 太郎" autocomplete="name" required /></div>
+              <div class="inp-wrap"><label for="owner-email">メール（必須）</label><input id="owner-email" type="email" placeholder="example@clinic.jp" autocomplete="email" required /></div>
+              <div class="inp-wrap"><label for="clinic-url">HP / Instagram</label><input id="clinic-url" type="url" placeholder="https://..." /></div>
+              <div class="inp-wrap inp-full"><label for="clinic-strength">アピールしたい経歴・強み（任意）</label><textarea id="clinic-strength" placeholder="例：ヨガ・ピラティス指導、トレーナー経験、産前産後ケアなど"></textarea></div>
+            </div>
 
             <div class="upload-zone">
               <input id="photo-input" type="file" multiple accept="image/*,video/*" class="sr-only" />
               <label for="photo-input" class="upload-lbl">
                 <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-                手元の写真・映像を選ぶ（あとで提出もOK）
+                写真・映像を添付（任意）
               </label>
-              <div id="upload-status" class="upload-status">手元の院内・先生の写真や短い映像（確認用・あとから提出もOK）</div>
+              <div id="upload-status" class="upload-status">あとからの提出でも大丈夫です。</div>
               <div id="thumb-grid" class="thumb-grid" aria-live="polite"></div>
             </div>
 
-            <div class="inputs-grid">
-              <div class="inp-wrap"><label for="clinic-name">院名（必須）</label><input id="clinic-name" type="text" placeholder="例：さくら整体院" autocomplete="organization" required /></div>
-              <div class="inp-wrap"><label for="owner-name">お名前（必須）</label><input id="owner-name" type="text" placeholder="例：山田 太郎" autocomplete="name" required /></div>
-              <div class="inp-wrap"><label for="owner-email">メールアドレス（必須）</label><input id="owner-email" type="email" placeholder="example@clinic.jp" autocomplete="email" required /></div>
-              <div class="inp-wrap"><label for="clinic-url">思いが書かれたHP または Instagram URL</label><input id="clinic-url" type="url" placeholder="https://...（HPがない方はInstagramのURL・ID）" /></div>
-            </div>
-
-            <details class="opt-prefs-drawer">
+            <details class="opt-drawer">
               <summary>
-                <span>院の種類・色味・こだわりを指定したい方だけ開く（任意・おまかせOK）</span>
+                <span>雰囲気の希望がある場合のみ</span>
                 <svg class="ico drawer-chev" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
               </summary>
-              <div class="opt-prefs-body">
-                <div>
-                  <div class="opt-sub-lbl">院の種類</div>
-                  <div class="choice-grid cols-2-mob cols-3" data-group="clinicType" data-mode="single">
-                    <button type="button" class="choice-btn" aria-pressed="true" data-value="おまかせ（URLから判定）">おまかせ</button>
-                    <button type="button" class="choice-btn" aria-pressed="false" data-value="整骨・接骨院">整骨・接骨院</button>
-                    <button type="button" class="choice-btn" aria-pressed="false" data-value="整体院">整体院</button>
-                    <button type="button" class="choice-btn" aria-pressed="false" data-value="鍼灸院">鍼灸院</button>
-                    <button type="button" class="choice-btn" aria-pressed="false" data-value="カイロプラクティック">カイロプラクティック</button>
-                  </div>
-                </div>
-                <div>
-                  <div class="opt-sub-lbl">伝えたいトーン</div>
-                  <div class="choice-grid cols-2-mob cols-3" data-group="mood" data-mode="single">
-                    <button type="button" class="choice-btn" aria-pressed="true" data-value="おまかせ（院の雰囲気に合わせる）">おまかせ</button>
-                    <button type="button" class="choice-btn" aria-pressed="false" data-value="和の静謐">和の静謐</button>
-                    <button type="button" class="choice-btn" aria-pressed="false" data-value="朝の自然光">朝の自然光</button>
-                    <button type="button" class="choice-btn" aria-pressed="false" data-value="温かな木目">温かな木目</button>
-                    <button type="button" class="choice-btn" aria-pressed="false" data-value="洗練チタン">洗練チタン</button>
-                  </div>
-                </div>
-                <div>
-                  <div class="opt-sub-lbl">強化したい領域（複数選択可）</div>
-                  <div class="choice-grid cols-2-mob cols-3" data-group="focus" data-mode="multi">
-                    <button type="button" class="choice-btn" aria-pressed="false" data-value="来院前の期待感づくり">来院前の期待感づくり</button>
-                    <button type="button" class="choice-btn" aria-pressed="false" data-value="眠っていたInstagram復活">Instagram固定3本</button>
-                    <button type="button" class="choice-btn" aria-pressed="false" data-value="手技の丁寧さ">手技の丁寧さ</button>
-                    <button type="button" class="choice-btn" aria-pressed="false" data-value="首・肩・腰のつらさ">首・肩・腰のつらさ</button>
-                    <button type="button" class="choice-btn" aria-pressed="false" data-value="産後・骨盤ケア">産後・骨盤ケア</button>
-                    <button type="button" class="choice-btn" aria-pressed="false" data-value="姿勢のゆがみ・スポーツ">姿勢・スポーツ</button>
-                  </div>
-                </div>
-                <div class="inp-wrap">
-                  <label for="clinic-story">HPがない方・特に伝えたい想い（任意）</label>
-                  <textarea id="clinic-story" rows="2" placeholder="例：初めての不安をなくし、丁寧な手仕事で長く通える院にしたい"></textarea>
+              <div class="opt-drawer-body">
+                <div class="tone-grid" data-group="mood" data-mode="single">
+                  <button type="button" class="choice-btn" aria-pressed="true" data-value="おまかせ">おまかせ</button>
+                  <button type="button" class="choice-btn" aria-pressed="false" data-value="和の静謐">和の静謐</button>
+                  <button type="button" class="choice-btn" aria-pressed="false" data-value="朝の自然光">朝の自然光</button>
+                  <button type="button" class="choice-btn" aria-pressed="false" data-value="温かな木目">温かな木目</button>
+                  <button type="button" class="choice-btn" aria-pressed="false" data-value="洗練">洗練</button>
                 </div>
               </div>
             </details>
 
             <label class="consent-row" for="rights-consent">
               <input id="rights-consent" type="checkbox" />
-              <span>提出する写真・情報は自院が利用許可を持つものであり、映り込む方の同意も確認済みです（無断転載の素材は含みません）。</span>
+              <span>提出素材は利用許可・同意を確認済みです。</span>
             </label>
 
-            <div class="cfg-live-summary" id="cfg-live-summary" aria-live="polite">
-              <strong>選択中：</strong>先着10院モニター（29,800円・税込）｜詳細設定：おまかせ
+            <div class="live-summary" id="live-summary" aria-live="polite">
+              <strong>選択中：</strong>先着10院モニター（29,800円・税込）｜雰囲気：おまかせ
             </div>
-
             <div id="err-banner" class="err-banner" role="alert"></div>
 
             <div class="submit-row">
-              <button type="submit" class="btn btn-blue">入力内容を確認する</button>
-              <span class="submit-note">カード決済画面の接続後、そのままお申し込みへ進めます。</span>
+              <button type="submit" class="btn btn-ink">内容を確認する</button>
             </div>
 
             <div id="summary-card" class="summary-card" aria-live="polite">
-              <h3>お申し込み内容の確認（プレビュー）</h3>
+              <h3>確認内容</h3>
               <pre id="summary-pre" class="summary-pre"></pre>
               <div style="display:flex; flex-wrap:wrap; align-items:center; gap:12px;">
-                <button type="button" id="copy-summary-btn" class="btn btn-dark">内容をコピーする</button>
+                <button type="button" id="copy-summary-btn" class="btn btn-ink">コピーする</button>
                 <span id="copy-feedback" class="copy-feedback"></span>
               </div>
             </div>
@@ -2037,29 +1743,25 @@
     </section>
 
     <!-- FAQ -->
-    <section id="faq" class="sec-lit-1">
+    <section id="faq" class="sec-white">
       <div class="container">
-        <div class="sec-head center" data-anim><h2>よくあるご質問</h2></div>
+        <div class="sec-head center" data-anim><h2>よくある質問</h2></div>
         <div class="faq-list" data-anim>
           <details class="faq-item">
-            <summary>ホームページが無く、Instagramだけでもお願いできますか？<svg class="ico ico-lg faq-plus" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
-            <div class="faq-body">はい、大歓迎です。InstagramのURLや先生の想いを一言いただくだけで構成を作成します。納品する縦動画3本をInstagram上部に固定するだけで、ホームページ代わりの安心窓口として働きます。</div>
+            <summary>Instagramだけでも依頼できますか？<svg class="ico faq-plus" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
+            <div class="faq-body">はい。URLと想いを伺うだけで設計し、固定すればHP代わりになります。</div>
           </details>
           <details class="faq-item">
-            <summary>写真の撮り方が不安です。今すぐ全部揃える必要がありますか？<svg class="ico ico-lg faq-plus" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
-            <div class="faq-body">今は手元にある写真や短い映像だけで大丈夫です。全身の撮り方や背景の選び方など細かいコツは、お申し込み後にスマホ1台で迷わず撮れる専用ガイドをお送りして丁寧にご案内します。</div>
+            <summary>どんな経歴が強みになりますか？<svg class="ico faq-plus" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
+            <div class="faq-body">ヨガ・ピラティス、トレーナー、臨床歴などの掛け合わせが際立ちます。特別な肩書なしでも人柄と空間美で十分伝わります。</div>
           </details>
           <details class="faq-item">
-            <summary>整骨院・鍼灸院の広告ルールは大丈夫ですか？<svg class="ico ico-lg faq-plus" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
-            <div class="faq-body">公開前にあはき法・柔整法・景表法の観点で確認します。地域基準が特に厳しい場合も、無料修正枠内で調整いたします。</div>
+            <summary>撮影機材がなくても大丈夫？<svg class="ico faq-plus" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
+            <div class="faq-body">スマホの手元素材でOK。必要なカットはお申し込み後に案内します。</div>
           </details>
           <details class="faq-item">
-            <summary>AIで先生の顔や院内が不自然に変わりませんか？<svg class="ico ico-lg faq-plus" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
-            <div class="faq-body">実写の顔や院内を別物に変えるAI生成は使わず、元の写真を活かした自然なカメラ移動と光の演出のみで仕上げます。</div>
-          </details>
-          <details class="faq-item">
-            <summary>納品までの日数と、先着10院の条件を教えてください。<svg class="ico ico-lg faq-plus" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
-            <div class="faq-body">素材受領後5営業日以内を目安に納品します。モニター枠は実績掲載とご感想へのご協力が条件で、10院到達時点で正規料金（スタンダード 98,000円・税込）へ切り替えます。</div>
+            <summary>法規やAI加工が心配です。<svg class="ico faq-plus" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
+            <div class="faq-body">あはき・柔整・景表法を確認し、顔を別物に変える加工は使いません。</div>
           </details>
         </div>
       </div>
@@ -2070,9 +1772,9 @@
     <div class="container">
       <div class="brand" style="margin-bottom: 10px;">
         <span class="brand-seal" aria-hidden="true">匠</span>
-        <span class="brand-ja">匠の流儀</span>
+        <span class="brand-name">匠の流儀</span>
       </div>
-      <p style="margin: 0; max-width: 580px;">現役WHO基準カイロプラクター監修。治療院の「来院前の安心づくり」に特化した紹介動画制作サービスです。</p>
+      <p style="margin: 0; max-width: 560px;">現役WHO基準カイロプラクター監修・治療院専門映像制作</p>
 
       <details class="legal-details">
         <summary>特定商取引法に基づく表記<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
@@ -2081,60 +1783,53 @@
             <tr><th>販売事業者</th><td>[公開前に確定記入]</td></tr>
             <tr><th>運営責任者</th><td>[公開前に確定記入]</td></tr>
             <tr><th>所在地・連絡先</th><td>[公開前に確定記入]</td></tr>
-            <tr><th>販売価格</th><td>各プラン欄に税込表示（モニター 29,800円／ライト 49,800円／スタンダード 98,000円／VIP 198,000円／月額 29,800円）</td></tr>
-            <tr><th>お支払い方法</th><td>クレジットカード決済（事前払い）</td></tr>
-            <tr><th>お引き渡し時期</th><td>素材および選択内容の受領後、5営業日以内を目安に専用試写室にて納品</td></tr>
-            <tr><th>返品・キャンセル</th><td>制作開始前のお申し出は全額返金。制作開始後の性質上、原則としてキャンセル・返金はお受けできません（初回納品後の1回無料修正にて対応します）。</td></tr>
+            <tr><th>販売価格</th><td>各プラン欄に税込表示（29,800／49,800／98,000／198,000円）</td></tr>
+            <tr><th>支払方法</th><td>クレジットカード事前払い</td></tr>
+            <tr><th>引渡時期</th><td>素材受領後、5営業日以内目安</td></tr>
+            <tr><th>キャンセル</th><td>制作開始前は全額返金。開始後は原則不可（1回無料修正対応）。</td></tr>
           </tbody>
         </table>
       </details>
 
       <div class="footer-bottom">
-        <span>© 2026 匠の流儀｜TAKUMI CRAFT</span>
-        <span>プレビュー版（検索エンジン非公開）</span>
+        <span>© 2026 匠の流儀</span>
+        <span>プレビュー版（非公開）</span>
       </div>
     </div>
   </footer>
 
-  <!-- Mobile Floating Quick-Apply Bar -->
-  <div class="mob-sticky-bar" id="mob-sticky-bar" aria-label="クイック申し込み案内">
+  <div class="mob-sticky-bar" id="mob-sticky-bar" aria-label="クイック応募案内">
     <div class="mob-sticky-info">
-      <strong>モニター 29,800円（税込）</strong>
-      約70%OFF・先着10院
+      <strong>29,800円（税込）</strong>
+      先着10院モニター
     </div>
-    <a href="#apply" class="mob-sticky-btn">申し込む</a>
+    <a href="#apply" class="mob-sticky-btn">応募する</a>
   </div>
 
   <script>
     (function () {
-      const PAYMENT_LINK_URL = '';
       const isFile = location.protocol === 'file:';
       const BASE_REMOTE = 'https://promisefree-cmyk.github.io/trip/';
       function resolveMedia(rel) {
         return isFile ? BASE_REMOTE + rel.replace(/^\.\.\//, '') : rel;
       }
 
-      // 100% HD / Full-HD own-rights media (official Rooton Chiro PV + gallery + 3D spine)
       const MEDIA = {
-        origin16: {
+        hero16: {
           src: '../brand-pilots/videos/master_origin_pv_16x9.mp4',
-          poster: '../brand-pilots/assets/poster_origin_pv_v10_16x9.webp'
+          poster: '../brand-pilots/assets/poster_experience_16x9.jpg'
         },
-        origin9: {
+        case9: {
           src: '../brand-pilots/videos/master_origin_pv_9x16.mp4',
-          poster: '../brand-pilots/assets/poster_origin_pv_v10_9x16.webp'
+          poster: '../brand-pilots/assets/poster_experience_9x16.jpg'
         },
-        gallery16: {
-          src: '../brand-pilots/videos/pilot_G_gallery_editorial_16x9.mp4',
-          poster: '../brand-pilots/assets/poster_G.jpg'
+        case16: {
+          src: '../brand-pilots/videos/master_origin_pv_16x9.mp4',
+          poster: '../brand-pilots/assets/preview_v10_scene06_16x9.jpg'
         },
-        spine16: {
-          src: '../brand-pilots/videos/pilot_F_luxury_spine3d_16x9.mp4',
-          poster: '../brand-pilots/assets/poster_F.jpg'
-        },
-        spine9: {
-          src: '../brand-pilots/videos/pilot_F_luxury_spine3d_9x16.mp4',
-          poster: '../brand-pilots/assets/poster_F_9x16.jpg'
+        case45: {
+          src: '../brand-pilots/videos/master_origin_pv_4x5.mp4',
+          poster: '../brand-pilots/assets/poster_origin_pv_v10_4x5.webp'
         }
       };
 
@@ -2147,50 +1842,27 @@
         });
       });
 
-      function assignVideo(el, item) {
+      function assignVideo(id, item) {
+        const el = document.getElementById(id);
         if (!el || !item) return;
         el.setAttribute('poster', resolveMedia(item.poster));
         el.setAttribute('src', resolveMedia(item.src));
       }
 
-      // Assign HD sources & posters (preload="none" keeps initial load light)
-      assignVideo(document.getElementById('hero-video'), MEDIA.origin16);
-      assignVideo(document.getElementById('pc-story-vid-0'), MEDIA.origin9);
-      assignVideo(document.getElementById('pc-story-vid-1'), MEDIA.gallery16);
-      assignVideo(document.getElementById('pc-story-vid-2'), MEDIA.spine9);
-      assignVideo(document.getElementById('mob-story-vid-0'), MEDIA.origin9);
-      assignVideo(document.getElementById('mob-story-vid-1'), MEDIA.gallery16);
-      assignVideo(document.getElementById('mob-story-vid-2'), MEDIA.spine9);
+      assignVideo('hero-video', MEDIA.hero16);
+      assignVideo('pc-story-vid-0', MEDIA.case9);
+      assignVideo('pc-story-vid-1', MEDIA.case16);
+      assignVideo('pc-story-vid-2', MEDIA.case45);
+      assignVideo('mob-story-vid-0', MEDIA.case9);
+      assignVideo('mob-story-vid-1', MEDIA.case16);
+      assignVideo('mob-story-vid-2', MEDIA.case45);
 
-      // Compare After image (silent still photo only)
-      document.getElementById('wipe-after-img').setAttribute('src', resolveMedia('../brand-pilots/assets/poster_experience_16x9.jpg'));
-
-      // HD 9:16 posters (>= 720px) for Bento Tile 1 & IG pinned stack
-      const HD_THUMBS = [MEDIA.origin9.poster, '../brand-pilots/assets/poster_experience_9x16.jpg', MEDIA.spine9.poster];
-      document.querySelectorAll('[data-bento-thumb], [data-pin-thumb]').forEach((img) => {
-        const idx = Number(img.getAttribute('data-bento-thumb') ?? img.getAttribute('data-pin-thumb'));
-        if (HD_THUMBS[idx]) img.setAttribute('src', resolveMedia(HD_THUMBS[idx]));
-      });
-
-      // Scroll-Driven Auto-Wipe Curtain (manual drag overrides smoothly)
-      const wipeStage = document.getElementById('wipe-stage');
-      const wipeRange = document.getElementById('wipe-range');
-      let manualWipe = false;
-      function setWipePct(pct) {
-        const clamped = Math.max(0, Math.min(100, pct));
-        wipeStage.style.setProperty('--wipe', clamped + '%');
-        wipeRange.value = Math.round(clamped);
-      }
-      wipeRange.addEventListener('pointerdown', () => { manualWipe = true; }, { passive: true });
-      wipeRange.addEventListener('input', () => {
-        manualWipe = true;
-        setWipePct(Number(wipeRange.value));
-      });
-
-      // Sticky Scroll-Story Scene Controller
+      // Sticky scroll storytelling controller
       const storySteps = Array.from(document.querySelectorAll('.story-step'));
       const storyScenes = Array.from(document.querySelectorAll('.story-scene'));
+      const storyRailFill = document.getElementById('story-rail-fill');
       let currentStoryIdx = 0;
+
       function activateStory(idx) {
         if (idx === currentStoryIdx) return;
         currentStoryIdx = idx;
@@ -2200,6 +1872,31 @@
           if (v.id.startsWith('pc-story-vid-') && !v.paused) v.pause();
         });
       }
+
+      function syncStoryToViewport() {
+        if (window.innerWidth < 900 || !storySteps.length) return;
+        const centerY = window.innerHeight * 0.5;
+        let bestIdx = 0;
+        let bestDist = Infinity;
+        storySteps.forEach((st, i) => {
+          const r = st.getBoundingClientRect();
+          const mid = r.top + r.height * 0.5;
+          const d = Math.abs(mid - centerY);
+          if (d < bestDist) {
+            bestDist = d;
+            bestIdx = i;
+          }
+        });
+        activateStory(bestIdx);
+        if (storyRailFill) {
+          const firstR = storySteps[0].getBoundingClientRect();
+          const lastR = storySteps[storySteps.length - 1].getBoundingClientRect();
+          const span = Math.max(1, (lastR.top + lastR.height * 0.5) - (firstR.top + firstR.height * 0.5));
+          const prog = Math.max(0, Math.min(1, (centerY - (firstR.top + firstR.height * 0.5)) / span));
+          storyRailFill.style.transform = 'scaleY(' + prog.toFixed(3) + ')';
+        }
+      }
+
       storySteps.forEach((st, i) => {
         st.addEventListener('click', () => {
           if (window.innerWidth >= 900) {
@@ -2209,166 +1906,31 @@
         });
       });
 
-      // 3-Version switcher (inside collapsed pricing drawer)
-      const TRIO = [
-        { heading: '初回ベース版｜選択内容と写真から自動最適化', desc: '院内・先生の写真と選択内容をもとに、落ち着いた音楽と整った文字組みで最初に仕上げる基準の一本です。', points: ['写真そのままの自然光と静かなカメラ演出', '整骨院・鍼灸院・整体院の広告ルール事前確認', 'HP・Instagram固定枠へそのまま掲載できる形式'] },
-        { heading: 'ご希望反映版｜1回無料修正・4択の調整ガイド付き', desc: '「もう少し間を取りたい」「強調語を変えたい」といったご要望を反映した2本目です。', points: ['テンポ・色味・強調語・話し方の4項目で指示可能', '先生ご自身の言葉や院のこだわりを丁寧に反映', '初回ベース版と見比べながら確認可能'] },
-        { heading: 'プロ最善提案版｜予約につながる順番へ再構成', desc: '現役WHO基準カイロプラクターと映像監督の視点から、安心して予約を押す順番へ組み直した推奨版です。', points: ['冒頭3秒で院の清潔感と専門性を明確に伝達', '来院前の安心と予約案内を自然な順序で配置', 'PC・スマホ・Instagram固定枠すべてで自由活用'] }
-      ];
-      const CHECK_SVG = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
-      const trioBtns = Array.from(document.querySelectorAll('.trio-btn'));
-      trioBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const data = TRIO[Number(btn.dataset.trio)];
-          if (!data) return;
-          trioBtns.forEach((b) => b.setAttribute('aria-selected', b === btn ? 'true' : 'false'));
-          document.getElementById('trio-heading').textContent = data.heading;
-          document.getElementById('trio-desc').textContent = data.desc;
-          document.getElementById('trio-points').innerHTML = data.points.map((pt) => '<li>' + CHECK_SVG + '<span>' + pt + '</span></li>').join('');
-        });
-      });
+      // Scroll progress hairline + mobile quick-apply bar
+      const scrollProgress = document.getElementById('scroll-progress');
+      const mobBar = document.getElementById('mob-sticky-bar');
+      const applySec = document.getElementById('apply');
+      const heroSec = document.querySelector('.hero');
 
-      // Zero-Fatigue Form Configurator + Live Summary
-      function getSelected(name) {
-        const g = document.querySelector('.choice-grid[data-group="' + name + '"]');
-        return g ? Array.from(g.querySelectorAll('.choice-btn[aria-pressed="true"]')).map((b) => b.dataset.value) : [];
+      function updateScrollUI() {
+        const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const pct = Math.max(0, Math.min(1, window.scrollY / docH));
+        if (scrollProgress) scrollProgress.style.transform = 'scaleX(' + pct.toFixed(4) + ')';
+        syncStoryToViewport();
+        if (mobBar && heroSec && applySec) {
+          const heroDone = heroSec.getBoundingClientRect().bottom < 80;
+          const applyR = applySec.getBoundingClientRect();
+          const inApplyOrAfter = applyR.top < window.innerHeight * 0.85;
+          mobBar.classList.toggle('visible', heroDone && !inApplyOrAfter);
+        }
       }
-      const liveSummary = document.getElementById('cfg-live-summary');
-      function updateLiveSummary() {
-        const plan = getSelected('plan')[0] || '未選択';
-        const kind = getSelected('clinicType')[0] || 'おまかせ（URLから判定）';
-        const mood = getSelected('mood')[0] || 'おまかせ（院の雰囲気に合わせる）';
-        const focus = getSelected('focus');
-        const customParts = [];
-        if (!kind.startsWith('おまかせ')) customParts.push(kind);
-        if (!mood.startsWith('おまかせ')) customParts.push(mood);
-        if (focus.length) customParts.push('重点' + focus.length + '件');
-        const detail = customParts.length ? customParts.join('・') : 'おまかせ';
-        liveSummary.innerHTML = '<strong>選択中：</strong>' + plan + '｜詳細設定：' + detail;
-      }
-      function selectGroupValue(groupName, value) {
-        const g = document.querySelector('.choice-grid[data-group="' + groupName + '"]');
-        if (!g) return;
-        Array.from(g.querySelectorAll('.choice-btn')).forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === value ? 'true' : 'false'));
-        updateLiveSummary();
-      }
-      Array.from(document.querySelectorAll('[data-select-plan]')).forEach((link) => {
-        link.addEventListener('click', () => {
-          selectGroupValue('plan', link.getAttribute('data-select-plan'));
-        });
-      });
-      Array.from(document.querySelectorAll('.choice-grid')).forEach((group) => {
-        const mode = group.dataset.mode;
-        const buttons = Array.from(group.querySelectorAll('.choice-btn'));
-        buttons.forEach((btn) => {
-          btn.addEventListener('click', () => {
-            if (mode === 'single') buttons.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
-            else btn.setAttribute('aria-pressed', btn.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
-            updateLiveSummary();
-          });
-        });
-      });
-      updateLiveSummary();
 
-      // Photo & video upload preview
-      const photoInput = document.getElementById('photo-input');
-      const uploadStatus = document.getElementById('upload-status');
-      const thumbGrid = document.getElementById('thumb-grid');
-      let selectedFiles = [];
-      photoInput.addEventListener('change', () => {
-        selectedFiles = Array.from(photoInput.files || []).filter((f) => f.type.startsWith('image/') || f.type.startsWith('video/'));
-        thumbGrid.innerHTML = '';
-        if (!selectedFiles.length) {
-          uploadStatus.textContent = '手元の院内・先生の写真や短い映像（確認用・あとから提出もOK）';
-          return;
-        }
-        uploadStatus.textContent = selectedFiles.length + '件を選択しました（確認プレビュー表示中）';
-        selectedFiles.slice(0, 12).forEach((file) => {
-          if (file.type.startsWith('video/')) {
-            const chip = document.createElement('div');
-            chip.className = 'video-chip';
-            chip.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="15" height="14" rx="2"/><polygon points="23 7 17 12 23 17 23 7"/></svg>';
-            const nm = document.createElement('span');
-            nm.textContent = file.name.slice(0, 14);
-            chip.appendChild(nm);
-            thumbGrid.appendChild(chip);
-          } else {
-            const img = document.createElement('img');
-            img.alt = file.name;
-            img.src = URL.createObjectURL(file);
-            thumbGrid.appendChild(img);
-          }
-        });
-      });
+      window.addEventListener('scroll', updateScrollUI, { passive: true });
+      window.addEventListener('resize', updateScrollUI, { passive: true });
+      updateScrollUI();
 
-      // Form submit
-      const form = document.getElementById('apply-form');
-      const errBanner = document.getElementById('err-banner');
-      const summaryCard = document.getElementById('summary-card');
-      const summaryPre = document.getElementById('summary-pre');
-      const copyBtn = document.getElementById('copy-summary-btn');
-      const copyFeedback = document.getElementById('copy-feedback');
-
-      form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        errBanner.classList.remove('show');
-        copyFeedback.textContent = '';
-
-        const clinicName = document.getElementById('clinic-name').value.trim();
-        const ownerName = document.getElementById('owner-name').value.trim();
-        const ownerEmail = document.getElementById('owner-email').value.trim();
-        const clinicUrl = document.getElementById('clinic-url').value.trim();
-        const clinicStory = (document.getElementById('clinic-story')?.value || '').trim();
-        const consent = document.getElementById('rights-consent').checked;
-
-        if (!clinicName || !ownerName || !ownerEmail) {
-          errBanner.textContent = '院名・お名前・メールアドレスを入力してください。';
-          errBanner.classList.add('show');
-          return;
-        }
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ownerEmail)) {
-          errBanner.textContent = 'メールアドレスの形を確認してください。';
-          errBanner.classList.add('show');
-          return;
-        }
-        if (!consent) {
-          errBanner.textContent = '写真・情報の利用許可についての確認にチェックを入れてください。';
-          errBanner.classList.add('show');
-          return;
-        }
-
-        summaryPre.textContent = [
-          '【匠の流儀｜お申し込み内容】',
-          '希望プラン：' + (getSelected('plan')[0] || '未選択'),
-          '院の種類：' + (getSelected('clinicType')[0] || 'おまかせ（URLから判定）'),
-          'トーン：' + (getSelected('mood')[0] || 'おまかせ（院の雰囲気に合わせる）'),
-          '強化したい領域：' + (getSelected('focus').join('・') || 'おまかせ'),
-          '写真・映像：' + (selectedFiles.length ? selectedFiles.length + '件選択済み' : 'あとで提出（未選択）'),
-          '院名：' + clinicName,
-          'お名前：' + ownerName,
-          'メール：' + ownerEmail,
-          'URL：' + (clinicUrl || 'なし'),
-          '特に伝えたい想い：' + (clinicStory || '未記入（URLから読み取り）'),
-          '権利同意：確認済み'
-        ].join('\n');
-        summaryCard.classList.add('show');
-        summaryCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        if (PAYMENT_LINK_URL) {
-          // 本番時はカード決済画面へ案内
-        }
-      });
-
-      copyBtn.addEventListener('click', async () => {
-        try {
-          await navigator.clipboard.writeText(summaryPre.textContent);
-          copyFeedback.textContent = 'コピーしました。';
-        } catch (_err) {
-          copyFeedback.textContent = '上の文章を選択してコピーしてください。';
-        }
-      });
-
-      // Desktop cursor-follow specular sheen
-      if (window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
+      // Pointer sheen on fine-pointer desktop cards
+      if (window.matchMedia('(pointer: fine)').matches) {
         document.querySelectorAll('.sheen-card').forEach((card) => {
           card.addEventListener('pointermove', (e) => {
             const r = card.getBoundingClientRect();
@@ -2378,139 +1940,191 @@
         });
       }
 
-      // Mobile floating quick-apply bar (shown past Hero, hidden inside #apply)
-      const mobBar = document.getElementById('mob-sticky-bar');
-      if ('IntersectionObserver' in window && mobBar) {
-        let heroVisible = true;
-        let applyVisible = false;
-        const syncMobBar = () => mobBar.classList.toggle('visible', !heroVisible && !applyVisible);
-        new IntersectionObserver((entries) => { heroVisible = entries[0].isIntersecting; syncMobBar(); }, { threshold: 0.05 }).observe(document.querySelector('.hero'));
-        new IntersectionObserver((entries) => { applyVisible = entries[0].isIntersecting; syncMobBar(); }, { threshold: 0.08 }).observe(document.getElementById('apply'));
+      // Form state & pricing pre-select
+      const state = {
+        plan: '先着10院モニター（29,800円・税込）',
+        mood: 'おまかせ',
+        files: []
+      };
+      const liveSummary = document.getElementById('live-summary');
+      function renderLiveSummary() {
+        if (!liveSummary) return;
+        liveSummary.innerHTML = '<strong>選択中：</strong>' + escapeHtml(state.plan) + '｜雰囲気：' + escapeHtml(state.mood);
+      }
+      function escapeHtml(s) {
+        return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
       }
 
-      // GSAP + ScrollTrigger + Lenis Apple-Keynote Choreography
-      let lenisInstance = null;
-      document.querySelectorAll('details').forEach((dt) => {
-        dt.addEventListener('toggle', () => {
-          if (window.ScrollTrigger) window.ScrollTrigger.refresh();
-          if (lenisInstance && typeof lenisInstance.resize === 'function') lenisInstance.resize();
+      document.querySelectorAll('[data-group]').forEach((group) => {
+        const key = group.getAttribute('data-group');
+        const btns = Array.from(group.querySelectorAll('.choice-btn'));
+        btns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            btns.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+            state[key] = btn.getAttribute('data-value');
+            renderLiveSummary();
+          });
         });
       });
 
-      const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      function initMotion() {
-        if (reduceMotion) return;
+      document.querySelectorAll('[data-select-plan]').forEach((link) => {
+        link.addEventListener('click', () => {
+          const planVal = link.getAttribute('data-select-plan');
+          const planGroup = document.querySelector('[data-group="plan"]');
+          if (!planGroup) return;
+          const match = Array.from(planGroup.querySelectorAll('.choice-btn')).find((b) => b.getAttribute('data-value') === planVal);
+          if (match) match.click();
+        });
+      });
 
-        if (window.Lenis) {
-          try {
-            lenisInstance = new window.Lenis({ duration: 1.0, smoothWheel: true, touchMultiplier: 1.35 });
-            function raf(time) {
-              lenisInstance.raf(time);
-              if (window.ScrollTrigger) window.ScrollTrigger.update();
-              requestAnimationFrame(raf);
-            }
-            requestAnimationFrame(raf);
-          } catch (_e) {}
-        }
-
-        if (window.gsap && window.ScrollTrigger) {
-          const gsap = window.gsap;
-          const ST = window.ScrollTrigger;
-          gsap.registerPlugin(ST);
-
-          // Reading progress hairline
-          gsap.to('#scroll-progress', {
-            scaleX: 1,
-            ease: 'none',
-            scrollTrigger: { trigger: document.body, start: 'top top', end: 'bottom bottom', scrub: 0.2 }
-          });
-
-          // Hero entrance + scroll-scrubbed showcase expansion
-          gsap.from('[data-hero]', { y: 18, opacity: 0, duration: 0.68, stagger: 0.08, ease: 'power3.out', clearProps: 'transform,opacity' });
-          gsap.fromTo('#showcase', { scale: 0.94 }, {
-            scale: 1,
-            ease: 'none',
-            scrollTrigger: { trigger: '#showcase', start: 'top 95%', end: 'center 42%', scrub: 0.6 }
-          });
-
-          // Scroll-scrubbed Before -> After curtain wipe (82% -> 14%)
-          ST.create({
-            trigger: '#compare',
-            start: 'top 68%',
-            end: 'center 30%',
-            scrub: 0.75,
-            onUpdate: (self) => {
-              if (manualWipe) return;
-              setWipePct(82 - self.progress * 68);
-            }
-          });
-
-          // Sticky scroll-story progress rail + deterministic viewport-center scene switching
-          gsap.to('#story-rail-fill', {
-            scaleY: 1,
-            ease: 'none',
-            scrollTrigger: { trigger: '#story-grid', start: 'top 55%', end: 'bottom 55%', scrub: 0.35 }
-          });
-          function syncStoryToViewport() {
-            if (window.innerWidth < 900) return;
-            const mid = (window.innerHeight || 900) * 0.48;
-            let bestIdx = currentStoryIdx;
-            let bestDist = Infinity;
-            storySteps.forEach((step, idx) => {
-              const r = step.getBoundingClientRect();
-              const dist = Math.abs((r.top + r.bottom) * 0.5 - mid);
-              if (dist < bestDist) { bestDist = dist; bestIdx = idx; }
-            });
-            activateStory(bestIdx);
+      // Local thumbnail preview (images + video chips)
+      const photoInput = document.getElementById('photo-input');
+      const thumbGrid = document.getElementById('thumb-grid');
+      const uploadStatus = document.getElementById('upload-status');
+      if (photoInput && thumbGrid && uploadStatus) {
+        photoInput.addEventListener('change', () => {
+          const files = Array.from(photoInput.files || []);
+          state.files = files.map((f) => f.name);
+          thumbGrid.innerHTML = '';
+          if (!files.length) {
+            uploadStatus.textContent = '未添付のままお申し込みいただけます。';
+            return;
           }
-          window.addEventListener('scroll', syncStoryToViewport, { passive: true });
-          window.addEventListener('resize', syncStoryToViewport, { passive: true });
-          syncStoryToViewport();
-
-          // Scroll-illuminated kinetic statement lines (0.2 -> 1)
-          document.querySelectorAll('.ks-line').forEach((line) => {
-            gsap.fromTo(line, { opacity: 0.2, y: 10 }, {
-              opacity: 1,
-              y: 0,
-              ease: 'none',
-              scrollTrigger: { trigger: line, start: 'top 86%', end: 'top 56%', scrub: 0.5 }
-            });
+          uploadStatus.textContent = files.length + '件を選択しました（確認用・送信されません）。';
+          files.slice(0, 12).forEach((file) => {
+            if (file.type.startsWith('image/')) {
+              const img = document.createElement('img');
+              img.alt = file.name;
+              img.src = URL.createObjectURL(file);
+              img.onload = () => URL.revokeObjectURL(img.src);
+              thumbGrid.appendChild(img);
+            } else {
+              const chip = document.createElement('div');
+              chip.className = 'video-chip';
+              chip.textContent = file.name.slice(0, 18);
+              thumbGrid.appendChild(chip);
+            }
           });
-
-          // Count-up numerals
-          document.querySelectorAll('.count-num').forEach((el) => {
-            const target = Number(el.dataset.target || 3);
-            const obj = { n: 0 };
-            ST.create({
-              trigger: el,
-              start: 'top 90%',
-              once: true,
-              onEnter: () => {
-                gsap.to(obj, { n: target, duration: 0.75, ease: 'power2.out', onUpdate: () => { el.textContent = String(Math.round(obj.n)); } });
-              }
-            });
-          });
-
-          // Smooth reveal for visible sections/cards
-          const animItems = Array.from(document.querySelectorAll('[data-anim]'));
-          animItems.forEach((el) => {
-            gsap.fromTo(el, { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.56, ease: 'power3.out', clearProps: 'transform', scrollTrigger: { trigger: el, start: 'top 94%', once: true } });
-          });
-
-          window.addEventListener('scroll', () => {
-            const vh = window.innerHeight || 900;
-            animItems.forEach((el) => {
-              const r = el.getBoundingClientRect();
-              if (r.top < vh + 40 && r.bottom > -40 && parseFloat(getComputedStyle(el).opacity) < 0.99) {
-                gsap.to(el, { opacity: 1, y: 0, duration: 0.25, overwrite: 'auto' });
-              }
-            });
-          }, { passive: true });
-        }
+        });
       }
 
-      if (document.readyState === 'complete') initMotion();
-      else window.addEventListener('load', initMotion);
+      // Form submit validation & copyable summary
+      const form = document.getElementById('apply-form');
+      const errBanner = document.getElementById('err-banner');
+      const summaryCard = document.getElementById('summary-card');
+      const summaryPre = document.getElementById('summary-pre');
+      const copyBtn = document.getElementById('copy-summary-btn');
+      const copyFeedback = document.getElementById('copy-feedback');
+
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const clinic = document.getElementById('clinic-name').value.trim();
+          const owner = document.getElementById('owner-name').value.trim();
+          const email = document.getElementById('owner-email').value.trim();
+          const url = document.getElementById('clinic-url').value.trim();
+          const strength = document.getElementById('clinic-strength').value.trim();
+          const consent = document.getElementById('rights-consent').checked;
+
+          const missing = [];
+          if (!clinic) missing.push('院名');
+          if (!owner) missing.push('お名前');
+          if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) missing.push('正しいメールアドレス');
+          if (!consent) missing.push('権利確認のチェック');
+
+          if (missing.length) {
+            errBanner.textContent = 'ご確認ください：' + missing.join('・');
+            errBanner.classList.add('show');
+            summaryCard.classList.remove('show');
+            return;
+          }
+          errBanner.classList.remove('show');
+
+          const lines = [
+            '【匠の流儀 お申し込み内容】',
+            'プラン：' + state.plan,
+            '院名：' + clinic,
+            'お名前：' + owner,
+            'メール：' + email,
+            'HP / Instagram：' + (url || '未記入'),
+            '雰囲気：' + state.mood,
+            '経歴・強み：' + (strength || '未記入'),
+            '添付確認：' + (state.files.length ? state.files.length + '件選択済' : 'あとから提出')
+          ];
+          summaryPre.textContent = lines.join('\n');
+          summaryCard.classList.add('show');
+          copyFeedback.textContent = '';
+          summaryCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      }
+
+      if (copyBtn && summaryPre) {
+        copyBtn.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(summaryPre.textContent);
+            copyFeedback.textContent = 'コピーしました。';
+          } catch {
+            copyFeedback.textContent = '上の文章を選択してコピーしてください。';
+          }
+        });
+      }
+
+      // Smooth motion choreography (skipped when reduced-motion is set)
+      window.addEventListener('DOMContentLoaded', () => {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (typeof gsap === 'undefined') return;
+        if (typeof ScrollTrigger !== 'undefined') gsap.registerPlugin(ScrollTrigger);
+
+        if (typeof Lenis !== 'undefined') {
+          const lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
+          if (typeof ScrollTrigger !== 'undefined') lenis.on('scroll', ScrollTrigger.update);
+          gsap.ticker.add((t) => lenis.raf(t * 1000));
+          gsap.ticker.lagSmoothing(0);
+        }
+
+        gsap.from('[data-hero]', {
+          y: 18,
+          opacity: 0,
+          duration: 0.72,
+          stagger: 0.07,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity'
+        });
+
+        if (typeof ScrollTrigger !== 'undefined') {
+          gsap.utils.toArray('#kinetic-statement .ks-line').forEach((line) => {
+            gsap.fromTo(
+              line,
+              { opacity: 0.28 },
+              {
+                opacity: 1,
+                ease: 'none',
+                scrollTrigger: {
+                  trigger: line,
+                  start: 'top 86%',
+                  end: 'top 52%',
+                  scrub: true
+                }
+              }
+            );
+          });
+
+          gsap.utils.toArray('[data-anim]').forEach((el) => {
+            gsap.from(el, {
+              y: 22,
+              opacity: 0,
+              duration: 0.65,
+              ease: 'power2.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: el,
+                start: 'top 88%',
+                once: true
+              }
+            });
+          });
+        }
+      });
     })();
   </script>
 </body>
