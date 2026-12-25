@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0C1411" />
+  <title>Rooton 3D 図鑑｜緊張・伸びカラー比較プレビュー</title>
+  <style>
+    :root {
+      --bg: #0C1411;
+      --surface: #131E1A;
+      --surface-2: #192621;
+      --line: rgba(244, 239, 230, 0.12);
+      --line-strong: rgba(244, 239, 230, 0.24);
+      --text: #F4EFE6;
+      --muted: #B6AFA2;
+      --gold: #E4B96A;
+      --gold-bright: #F5B342;
+      --red-soft: #E07867;
+      --blue-soft: #75BCE3;
+      --cyan: #3ED8F2;
+      --accent: #6EBFA0;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", Meiryo, sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+    .wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 16px 14px 40px;
+    }
+    header {
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid rgba(228, 185, 106, 0.35);
+      background: rgba(228, 185, 106, 0.08);
+      border-radius: 999px;
+      padding: 2px 10px;
+      margin-bottom: 8px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: clamp(19px, 3.6vw, 25px);
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    .sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tab-btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s, border-color 0.18s, color 0.18s;
+      font-family: inherit;
+    }
+    .tab-btn.is-active {
+      background: rgba(228, 185, 106, 0.16);
+      border-color: var(--gold);
+      color: var(--text);
+    }
+    .flow-toggle {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: border-color 0.18s, background 0.18s, color 0.18s;
+    }
+    .flow-toggle .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #55615C;
+      transition: background 0.18s, box-shadow 0.18s;
+    }
+    .flow-toggle.is-on {
+      border-color: rgba(62, 216, 242, 0.55);
+      background: rgba(62, 216, 242, 0.08);
+      color: var(--text);
+    }
+    .flow-toggle.is-on .dot {
+      background: var(--cyan);
+      box-shadow: 0 0 8px var(--cyan);
+    }
+
+    /* Legend Strip */
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      padding: 9px 12px;
+      border: 1px solid var(--line);
+      background: rgba(19, 30, 26, 0.72);
+      border-radius: 10px;
+      margin-bottom: 14px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .sw {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+    .sw-red { background: #E3412E; }
+    .sw-gold { background: #F5B342; }
+    .sw-blue { background: #3D9CE0; }
+    .sw-hint { margin-left: auto; color: var(--gold); font-size: 11.5px; }
+
+    /* 4-card grid: 2x2 mobile, 4x1 desktop */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (min-width: 960px) {
+      .grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+      }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .card:hover { border-color: var(--line-strong); }
+    .card.is-rec {
+      border-color: rgba(228, 185, 106, 0.55);
+      box-shadow: 0 0 0 1px rgba(228, 185, 106, 0.16);
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--line);
+      min-height: 40px;
+    }
+    .card-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .card-tag {
+      flex-shrink: 0;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+    .tag-rec {
+      background: rgba(228, 185, 106, 0.2);
+      color: var(--gold);
+      border: 1px solid rgba(228, 185, 106, 0.45);
+    }
+    .tag-before {
+      background: rgba(244, 239, 230, 0.08);
+      color: var(--muted);
+      border: 1px solid var(--line);
+    }
+    .stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      background: #0C1411;
+      overflow: hidden;
+    }
+    .stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .stage canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .stage-pill {
+      position: absolute;
+      left: 7px;
+      bottom: 7px;
+      font-size: 10px;
+      color: rgba(244, 239, 230, 0.85);
+      background: rgba(12, 20, 17, 0.72);
+      border: 1px solid rgba(244, 239, 230, 0.14);
+      padding: 2px 7px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+    .card-foot {
+      padding: 8px 10px 10px;
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .card-foot strong {
+      display: block;
+      color: var(--text);
+      font-size: 12px;
+      margin-bottom: 2px;
+    }
+
+    .motion-note {
+      margin-top: 14px;
+      padding: 11px 14px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .motion-note strong { color: var(--text); }
+
+    /* Modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(5, 9, 8, 0.92);
+      backdrop-filter: blur(6px);
+      padding: 12px;
+    }
+    .modal.is-open { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 520px;
+      max-height: 94dvh;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+    }
+    .modal-title { font-size: 14px; font-weight: 700; }
+    .modal-close {
+      appearance: none;
+      border: 1px solid var(--line-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .modal-tabs {
+      display: flex;
+      gap: 5px;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--line);
+      overflow-x: auto;
+    }
+    .mtab {
+      appearance: none;
+      flex: 1 0 auto;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .mtab.is-active {
+      border-color: var(--gold);
+      background: rgba(228, 185, 106, 0.16);
+      color: var(--text);
+    }
+    .modal-stage-wrap {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0C1411;
+      padding: 8px;
+    }
+    .modal-stage {
+      position: relative;
+      height: min(68dvh, 720px);
+      max-width: 100%;
+      aspect-ratio: 9 / 16;
+      background: #0C1411;
+    }
+    .modal-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      border-radius: 8px;
+    }
+    .modal-stage canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .modal-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 480px) {
+      .wrap { padding: 12px 10px 32px; }
+      .tab-btn { padding: 6px 10px; font-size: 12px; }
+      .card-head { padding: 7px 8px; min-height: 36px; }
+      .card-title { font-size: 11.5px; }
+      .sw-hint { margin-left: 0; width: 100%; }
+      .card-foot { font-size: 11px; padding: 7px 8px 9px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="badge">比較プレビュー（非公開確認用）</span>
+      <h1>Rooton 3D 図鑑｜緊張・伸びカラー比較</h1>
+      <p class="sub">案A / 案B / 案C を現行と見比べて、全30動作へ当てはめるお好みの色味を選んでください。</p>
+    </header>
+
+    <div class="controls">
+      <div class="tabs" id="motion-tabs" role="tablist" aria-label="動作の切り替え">
+        <button type="button" class="tab-btn is-active" data-motion="desk" role="tab" aria-selected="true">① 首・肩こり</button>
+        <button type="button" class="tab-btn" data-motion="heel_toe" role="tab" aria-selected="false">② ハイヒール・つま先重心</button>
+        <button type="button" class="tab-btn" data-motion="frozen_shoulder" role="tab" aria-selected="false">③ 腕が上がりにくい・肩</button>
+      </div>
+      <button type="button" class="flow-toggle is-on" id="flow-toggle" aria-pressed="true">
+        <span class="dot" aria-hidden="true"></span>
+        <span id="flow-label">X風・伸縮ライン（金・青の流れ）：ON</span>
+      </button>
+    </div>
+
+    <div class="legend" aria-label="色の見方">
+      <span class="legend-item"><i class="sw sw-red"></i>縮んで緊張している側</span>
+      <span class="legend-item"><i class="sw sw-gold"></i>一番力が集まる芯（金ライン）</span>
+      <span class="legend-item"><i class="sw sw-blue"></i>引かれて伸びている側（青ライン）</span>
+      <span class="sw-hint">画像タップで拡大＆切替比較</span>
+    </div>
+
+    <main class="grid" id="grid"></main>
+
+    <div class="motion-note" id="motion-note"></div>
+  </div>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <div class="modal-top">
+        <span class="modal-title" id="modal-title">拡大比較</span>
+        <button type="button" class="modal-close" id="modal-close" aria-label="閉じる">×</button>
+      </div>
+      <div class="modal-tabs" id="modal-tabs"></div>
+      <div class="modal-stage-wrap">
+        <div class="modal-stage">
+          <img id="modal-img" alt="拡大比較画像" />
+          <canvas id="modal-canvas"></canvas>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <span id="modal-cap"></span>
+        <button type="button" class="flow-toggle is-on" id="modal-flow-toggle" aria-pressed="true">
+          <span class="dot" aria-hidden="true"></span>
+          <span>ライン ON</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SCHEMES = [
+      {
+        key: 'before',
+        label: '現行',
+        shortLabel: '現行',
+        tag: '変更前',
+        tagClass: 'tag-before',
+        isRec: false,
+        title: '今の色味（比較用）',
+        desc: '通常筋の赤茶色に埋もれやすく、縮み側・伸び側の差が伝わりにくい状態です。',
+        goldHex: '#F5B342',
+        blueHex: '#3ED8F2',
+        allowFlow: false,
+      },
+      {
+        key: 'opt_a',
+        label: '案A',
+        shortLabel: '案A',
+        tag: 'おすすめ',
+        tagClass: 'tag-rec',
+        isRec: true,
+        title: '深紅＋アンバー金 × 青',
+        desc: '高級感を保ちつつ、一番力が入る芯をアンバー金で浮かせて0.5秒で判別できます。',
+        goldHex: '#F5B342',
+        blueHex: '#3ED8F2',
+        allowFlow: true,
+      },
+      {
+        key: 'opt_b',
+        label: '案B',
+        shortLabel: '案B',
+        tag: '高コントラスト',
+        tagClass: 'tag-before',
+        isRec: false,
+        title: 'オレンジ〜黄 × 鮮やか青',
+        desc: 'サーモグラフィのように通常筋から一番はっきり分かれ、スマホ小画面でも強い配色です。',
+        goldHex: '#FFD046',
+        blueHex: '#4CE0FF',
+        allowFlow: true,
+      },
+      {
+        key: 'opt_c',
+        label: '案C',
+        shortLabel: '案C',
+        tag: '控えめ高級',
+        tagClass: 'tag-before',
+        isRec: false,
+        title: '通常筋控えめ × 深紅＆青灰',
+        desc: 'まわりの筋肉を落ち着いた薄茶へ抑え、美術館モデルらしい静かな対比で見せます。',
+        goldHex: '#E4B96A',
+        blueHex: '#7CC0E8',
+        allowFlow: true,
+      },
+    ];
+
+    // Normalized anatomical coordinates traced directly from grid_3motions.jpg
+    const MOTIONS = {
+      desk: {
+        name: '① 首・肩こり',
+        note: '<strong>首・肩こり：</strong>前側の首すじ（胸鎖乳突筋）と胸の上側が近づいて緊張し、反対側の首裏〜肩上が引かれて伸びる関係です。',
+        shortPaths: [
+          [[0.46, 0.455], [0.53, 0.535], [0.60, 0.61]],
+          [[0.585, 0.66], [0.69, 0.725], [0.79, 0.785]],
+        ],
+        stretchPaths: [
+          [[0.365, 0.37], [0.315, 0.49], [0.215, 0.605]],
+          [[0.395, 0.44], [0.355, 0.53], [0.275, 0.60]],
+        ],
+      },
+      heel_toe: {
+        name: '② ハイヒール・つま先重心',
+        note: '<strong>ハイヒール・つま先重心：</strong>ふくらはぎ〜足裏が短く緊張し続け、反対のすね前〜足の甲が引かれて伸びる関係です。',
+        shortPaths: [
+          [[0.455, 0.575], [0.465, 0.69], [0.455, 0.80]],
+          [[0.46, 0.90], [0.56, 0.925], [0.67, 0.945]],
+        ],
+        stretchPaths: [
+          [[0.555, 0.565], [0.555, 0.71], [0.56, 0.83], [0.68, 0.895]],
+        ],
+      },
+      frozen_shoulder: {
+        name: '③ 腕が上がりにくい・肩',
+        note: '<strong>腕が上がりにくい・肩：</strong>上げた腕のわき下〜胸横が緊張して引き込み、肩の上面と反対の首横が引かれて伸びる関係です。',
+        shortPaths: [
+          [[0.61, 0.525], [0.655, 0.465], [0.73, 0.415]],
+          [[0.615, 0.59], [0.65, 0.505], [0.69, 0.435]],
+        ],
+        stretchPaths: [
+          [[0.575, 0.378], [0.65, 0.382], [0.72, 0.39]],
+          [[0.42, 0.355], [0.365, 0.38], [0.31, 0.398]],
+        ],
+      },
+    };
+
+    let currentMotion = 'desk';
+    let showFlow = true;
+    let modalSchemeKey = 'opt_a';
+    const cardCanvases = [];
+
+    const gridEl = document.getElementById('grid');
+    const noteEl = document.getElementById('motion-note');
+    const flowBtn = document.getElementById('flow-toggle');
+    const flowLabel = document.getElementById('flow-label');
+    const modalEl = document.getElementById('modal');
+    const modalImg = document.getElementById('modal-img');
+    const modalCanvas = document.getElementById('modal-canvas');
+    const modalTitle = document.getElementById('modal-title');
+    const modalTabs = document.getElementById('modal-tabs');
+    const modalCap = document.getElementById('modal-cap');
+    const modalFlowBtn = document.getElementById('modal-flow-toggle');
+
+    function buildGrid() {
+      gridEl.innerHTML = '';
+      cardCanvases.length = 0;
+      const m = MOTIONS[currentMotion];
+      noteEl.innerHTML = m.note;
+
+      SCHEMES.forEach((sc) => {
+        const card = document.createElement('article');
+        card.className = 'card' + (sc.isRec ? ' is-rec' : '');
+        card.setAttribute('tabindex', '0');
+        card.setAttribute('role', 'button');
+        card.setAttribute('aria-label', `${m.name} ${sc.label} を拡大表示`);
+
+        const pillText = sc.allowFlow ? (showFlow ? 'ライン ON' : '色のみ') : 'ラインなし';
+        card.innerHTML = `
+          <div class="card-head">
+            <span class="card-title">${sc.label}</span>
+            <span class="card-tag ${sc.tagClass}">${sc.tag}</span>
+          </div>
+          <div class="stage">
+            <img src="./images/${currentMotion}_${sc.key}.webp" alt="${m.name} ${sc.label} ${sc.title}" loading="eager" decoding="async" />
+            <canvas></canvas>
+            <span class="stage-pill">${pillText}</span>
+          </div>
+          <div class="card-foot">
+            <strong>${sc.title}</strong>
+            <span>${sc.desc}</span>
+          </div>
+        `;
+        const cvs = card.querySelector('canvas');
+        cardCanvases.push({ cvs, sc });
+        const openIt = () => openModal(sc.key);
+        card.addEventListener('click', openIt);
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openIt(); }
+        });
+        gridEl.appendChild(card);
+      });
+    }
+
+    function syncFlowUI() {
+      flowBtn.classList.toggle('is-on', showFlow);
+      flowBtn.setAttribute('aria-pressed', String(showFlow));
+      flowLabel.textContent = `X風・伸縮ライン（金・青の流れ）：${showFlow ? 'ON' : 'OFF'}`;
+      modalFlowBtn.classList.toggle('is-on', showFlow);
+      modalFlowBtn.setAttribute('aria-pressed', String(showFlow));
+      modalFlowBtn.querySelector('span:last-child').textContent = `ライン ${showFlow ? 'ON' : 'OFF'}`;
+      document.querySelectorAll('.stage-pill').forEach((el, idx) => {
+        const sc = SCHEMES[idx];
+        el.textContent = sc.allowFlow ? (showFlow ? 'ライン ON' : '色のみ') : 'ラインなし';
+      });
+    }
+
+    function samplePolyline(pts, t) {
+      const segs = pts.length - 1;
+      const f = Math.min(Math.max(t, 0), 0.9999) * segs;
+      const i = Math.floor(f);
+      const u = f - i;
+      return [
+        pts[i][0] + (pts[i + 1][0] - pts[i][0]) * u,
+        pts[i][1] + (pts[i + 1][1] - pts[i][1]) * u,
+      ];
+    }
+
+    function drawFlowOverlay(cvs, sc, timeSec, isModal) {
+      const rect = cvs.getBoundingClientRect();
+      if (rect.width < 10 || rect.height < 10) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const tw = Math.round(rect.width * dpr);
+      const th = Math.round(rect.height * dpr);
+      if (cvs.width !== tw || cvs.height !== th) {
+        cvs.width = tw;
+        cvs.height = th;
+      }
+      const ctx = cvs.getContext('2d');
+      ctx.clearRect(0, 0, tw, th);
+      if (!showFlow || !sc.allowFlow) return;
+
+      const m = MOTIONS[currentMotion];
+      const lw = isModal ? 1.8 * dpr : 1.2 * dpr;
+      const pr = isModal ? 3.2 * dpr : 2.1 * dpr;
+
+      const drawGroup = (paths, hex, inward) => {
+        paths.forEach((pts, pIdx) => {
+          const pxPts = pts.map(([x, y]) => [x * tw, y * th]);
+          ctx.save();
+          ctx.strokeStyle = hex;
+          ctx.lineWidth = lw;
+          ctx.lineCap = 'round';
+          ctx.globalAlpha = 0.50;
+          ctx.setLineDash([4 * dpr, 5 * dpr]);
+          ctx.lineDashOffset = (inward ? -1 : 1) * timeSec * 14 * dpr;
+          ctx.beginPath();
+          pxPts.forEach(([x, y], i) => (i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)));
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          // Endpoint anchors (subtle medical node rings)
+          [0, pxPts.length - 1].forEach((endIdx) => {
+            const [ex, ey] = pxPts[endIdx];
+            ctx.beginPath();
+            ctx.arc(ex, ey, pr * 1.15, 0, Math.PI * 2);
+            ctx.fillStyle = '#0C1411';
+            ctx.globalAlpha = 0.72;
+            ctx.fill();
+            ctx.strokeStyle = hex;
+            ctx.lineWidth = lw * 0.9;
+            ctx.globalAlpha = 0.92;
+            ctx.stroke();
+          });
+
+          // Luminous force-flow particles:
+          // inward = both ends converge to center (shortening / contraction)
+          // outward = center pulls outward to both ends (lengthening / stretch)
+          for (let k = 0; k < 2; k++) {
+            const u = ((timeSec * 0.42 + k * 0.5 + pIdx * 0.27) % 1);
+            const t1 = inward ? (0.04 + u * 0.44) : (0.50 + u * 0.46);
+            const t2 = inward ? (0.96 - u * 0.44) : (0.50 - u * 0.46);
+            [t1, t2].forEach((tt) => {
+              const [nx, ny] = samplePolyline(pts, tt);
+              const x = nx * tw;
+              const y = ny * th;
+              const alpha = Math.sin(u * Math.PI) * 0.95;
+              const g = ctx.createRadialGradient(x, y, 0, x, y, pr * 2.5);
+              g.addColorStop(0, hex);
+              g.addColorStop(1, 'rgba(0,0,0,0)');
+              ctx.fillStyle = g;
+              ctx.globalAlpha = alpha * 0.78;
+              ctx.beginPath();
+              ctx.arc(x, y, pr * 2.5, 0, Math.PI * 2);
+              ctx.fill();
+
+              ctx.fillStyle = '#FFFFFF';
+              ctx.globalAlpha = alpha * 0.92;
+              ctx.beginPath();
+              ctx.arc(x, y, pr * 0.65, 0, Math.PI * 2);
+              ctx.fill();
+            });
+          }
+          ctx.restore();
+        });
+      };
+
+      drawGroup(m.shortPaths, sc.goldHex, true);
+      drawGroup(m.stretchPaths, sc.blueHex, false);
+    }
+
+    function openModal(schemeKey) {
+      modalSchemeKey = schemeKey;
+      renderModal();
+      modalEl.classList.add('is-open');
+    }
+
+    function renderModal() {
+      const m = MOTIONS[currentMotion];
+      const sc = SCHEMES.find((s) => s.key === modalSchemeKey) || SCHEMES[1];
+      modalTitle.textContent = `${m.name}｜${sc.label}：${sc.title}`;
+      modalImg.src = `./images/${currentMotion}_${sc.key}.webp`;
+      modalImg.alt = `${m.name} ${sc.label}`;
+      modalCap.textContent = sc.desc;
+      modalTabs.innerHTML = '';
+      SCHEMES.forEach((item) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'mtab' + (item.key === sc.key ? ' is-active' : '');
+        b.textContent = item.shortLabel + (item.isRec ? ' ★' : '');
+        b.addEventListener('click', () => {
+          modalSchemeKey = item.key;
+          renderModal();
+        });
+        modalTabs.appendChild(b);
+      });
+    }
+
+    document.getElementById('motion-tabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('.tab-btn');
+      if (!btn) return;
+      currentMotion = btn.dataset.motion;
+      document.querySelectorAll('.tab-btn').forEach((b) => {
+        const on = b === btn;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-selected', String(on));
+      });
+      buildGrid();
+      if (modalEl.classList.contains('is-open')) renderModal();
+    });
+
+    const toggleFlow = () => {
+      showFlow = !showFlow;
+      syncFlowUI();
+    };
+    flowBtn.addEventListener('click', toggleFlow);
+    modalFlowBtn.addEventListener('click', toggleFlow);
+
+    document.getElementById('modal-close').addEventListener('click', () => modalEl.classList.remove('is-open'));
+    modalEl.addEventListener('click', (e) => {
+      if (e.target === modalEl) modalEl.classList.remove('is-open');
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') modalEl.classList.remove('is-open');
+    });
+
+    function tick(now) {
+      const t = now * 0.001;
+      for (const item of cardCanvases) {
+        drawFlowOverlay(item.cvs, item.sc, t, false);
+      }
+      if (modalEl.classList.contains('is-open')) {
+        const sc = SCHEMES.find((s) => s.key === modalSchemeKey) || SCHEMES[1];
+        drawFlowOverlay(modalCanvas, sc, t, true);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    buildGrid();
+    syncFlowUI();
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>
