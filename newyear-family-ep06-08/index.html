@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>冬のファミリーシリーズ 第6〜8話 プロ音声完成版｜Mrボディハック</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --surface: #F4EFE6;
+      --card: #FDFBF8;
+      --ink: #2E2621;
+      --muted: #5C5048;
+      --emerald: #1B3B2B;
+      --emerald-soft: #E6EFEA;
+      --crimson: #7D2E35;
+      --crimson-soft: #F6E9EA;
+      --slate: #2A3852;
+      --slate-soft: #E8ECF2;
+      --gold: #9A7228;
+      --gold-soft: #F6EEDC;
+      --line: rgba(46, 38, 33, 0.13);
+      --shadow: 0 10px 28px rgba(46, 38, 33, 0.06);
+      --radius: 14px;
+      --serif: "Shippori Mincho", "Hiragino Mincho ProN", serif;
+      --sans: "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.8; overflow-x: hidden; }
+    .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+    .hero {
+      padding: 42px 0 32px;
+      border-bottom: 1px solid var(--line);
+      background:
+        radial-gradient(circle at 12% 16%, rgba(184, 142, 62, 0.14), transparent 46%),
+        radial-gradient(circle at 88% 12%, rgba(42, 56, 82, 0.08), transparent 42%),
+        radial-gradient(circle at 50% 100%, rgba(27, 59, 43, 0.06), transparent 52%),
+        var(--bg);
+    }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .pill { display: inline-flex; align-items: center; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; padding: 5px 12px; border-radius: 999px; line-height: 1.3; }
+    .pill.emerald { background: var(--emerald-soft); color: var(--emerald); }
+    .pill.crimson { background: var(--crimson-soft); color: var(--crimson); }
+    .pill.gold { background: var(--gold-soft); color: #6E5017; border: 1px solid rgba(184, 142, 62, 0.42); }
+    .pill.slate { background: var(--slate-soft); color: var(--slate); }
+
+    h1 { font-family: var(--serif); font-size: clamp(23px, 4.1vw, 34px); font-weight: 600; line-height: 1.38; margin: 0 0 10px; color: var(--emerald); }
+    .hero-sub { font-family: var(--serif); font-size: clamp(15.5px, 2.2vw, 19px); color: var(--crimson); font-weight: 600; margin: 0 0 14px; }
+    .hero-lead { max-width: 70ch; margin: 0; color: var(--muted); font-size: 14.5px; }
+
+    .jump-nav { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .jump-btn {
+      display: inline-flex; align-items: center; text-decoration: none; font-size: 13px; font-weight: 700;
+      padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line);
+      background: var(--card); color: var(--emerald); box-shadow: 0 4px 12px rgba(46, 38, 33, 0.04);
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+    .jump-btn:hover { background: var(--emerald-soft); border-color: var(--emerald); }
+
+    section { padding: 38px 0; border-bottom: 1px solid var(--line); }
+    section:last-of-type { border-bottom: none; }
+    .sec-kicker { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.16em; color: var(--gold); margin-bottom: 6px; }
+    h2 { font-family: var(--serif); font-size: clamp(20px, 3vw, 26px); font-weight: 600; line-height: 1.4; color: var(--emerald); margin: 0 0 8px; }
+    .sec-desc { margin: 0 0 20px; font-size: 14px; color: var(--muted); max-width: 70ch; }
+
+    .screening-card {
+      background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--slate);
+      border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow);
+      display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 28px; align-items: start;
+    }
+    .screening-card.is-ep7 { border-top-color: var(--emerald); }
+    .screening-card.is-ep8 { border-top-color: var(--crimson); }
+    @media (max-width: 820px) { .screening-card { grid-template-columns: 1fr; gap: 20px; padding: 16px; } }
+
+    .screen-stage {
+      width: min(100%, 320px); aspect-ratio: 9 / 16; margin: 0 auto; background: #1B241E;
+      border-radius: 12px; overflow: hidden; border: 1px solid rgba(46, 38, 33, 0.16);
+      box-shadow: 0 14px 32px rgba(27, 59, 43, 0.16);
+    }
+    .screen-stage video { display: block; width: 100%; height: 100%; object-fit: contain; background: #1B241E; }
+
+    .screen-meta h3 { font-family: var(--serif); font-size: clamp(19px, 2.5vw, 22px); font-weight: 600; color: var(--emerald); margin: 0 0 8px; line-height: 1.4; }
+    .meta-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .sound-tip { background: var(--gold-soft); border-left: 4px solid var(--gold); border-radius: 6px; padding: 9px 13px; font-size: 13px; color: #5C4212; font-weight: 600; margin: 0 0 16px; }
+
+    .table-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow-x: auto; margin-bottom: 14px; }
+    table { width: 100%; border-collapse: collapse; min-width: 440px; }
+    th, td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 13px; }
+    tr:last-child td { border-bottom: none; }
+    thead th { background: var(--emerald); color: #FAF8F5; font-size: 11.5px; font-weight: 700; }
+    tr.is-narr { background: #FBF4E5; }
+    tr.is-dad { background: #F4F6FA; }
+    tr.is-mom { background: #FCF6F4; }
+    tr.is-sugi { background: #F4F8F5; }
+    tr.is-girl { background: #FDFBF7; }
+    .t-sp { font-weight: 700; white-space: nowrap; }
+    tr.is-narr .t-sp { color: #704A22; }
+    tr.is-dad .t-sp { color: var(--slate); }
+    tr.is-mom .t-sp { color: var(--crimson); }
+    tr.is-sugi .t-sp { color: var(--emerald); }
+    tr.is-girl .t-sp { color: #5C3D2E; }
+    .t-cut { color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; font-size: 12px; }
+
+    .screen-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn-link {
+      display: inline-flex; align-items: center; justify-content: center; text-decoration: none;
+      font-size: 13px; font-weight: 700; padding: 8px 15px; border-radius: 999px;
+      border: 1px solid var(--emerald); color: var(--emerald); background: var(--emerald-soft);
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+    .btn-link:hover { background: var(--emerald); color: #FAF8F5; }
+
+    .update-summary {
+      background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--gold);
+      border-radius: 10px; padding: 14px 18px; font-size: 13.5px; color: var(--ink); margin-top: 20px; line-height: 1.75;
+    }
+    .update-summary strong { color: var(--emerald); }
+
+    footer { padding: 28px 0 46px; text-align: center; font-size: 12.5px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="badge-row">
+        <span class="pill emerald">プロ音声・女性物語ナレーション完成版</span>
+        <span class="pill gold">全4項目検品・全35セリフ確認済み</span>
+        <span class="pill slate">第6〜8話 まとめて試写</span>
+      </div>
+      <h1>冬のファミリーシリーズ<br>第6〜8話 プロ音声完成版</h1>
+      <p class="hero-sub">〜カイロプラクティックで、家庭に笑顔を。｜Mrボディハック／Rootonカイロプラクティック〜</p>
+      <p class="hero-lead">
+        第3〜5話と同じ温かな女性ナレーターと4キャラクターのプロ音声演技で、1月日常編の続編3話を仕上げました。全3話とも完全新曲の1曲通しBGM・順方向アニメーション・音量調整・字幕同期を実視実聴で確認済みです。
+      </p>
+      <div class="update-summary">
+        <strong>確認・公開予定：</strong><br>
+        ・ご試写OKをいただき次第、<strong>1/5（第6話）・1/7（第7話）・1/9（第8話）</strong>の夜ゴールデン枠へ全5媒体まとめて予約します<br>
+        ・杉山先生のセリフはすべて統一表現（重複・誇張ゼロ）＆全3話とも文字被り0px・音量 -14 LUFS 基準合格済み
+      </div>
+      <nav class="jump-nav" aria-label="各話ジャンプ">
+        <a class="jump-btn" href="#ep06">第6話 仕事始めの石パパ（67.0秒）</a>
+        <a class="jump-btn" href="#ep07">第7話 靴下が届かないふたり（64.6秒）</a>
+        <a class="jump-btn" href="#ep08">第8話 冬の朝・布団のママ（65.9秒）</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="ep06">
+      <span class="sec-kicker">Episode 06 / Pro Voice Master</span>
+      <h2>第6話｜仕事始めの朝、肩が石になったパパ</h2>
+      <p class="sec-desc">長いお休み明け、キーボードの前で固まったパパが、家族の優しさと丁寧なケアで軽やかに仕事へ出発する冬の朝（67.0秒）です。</p>
+      <div class="screening-card">
+        <div class="screen-stage">
+          <video src="./MBH_newyear_ep06_web.mp4?v=1" poster="./ep06_kf01.jpg" controls playsinline preload="metadata"></video>
+        </div>
+        <div class="screen-meta">
+          <h3>本編 67.0秒（縦 9:16・6.30 MB）</h3>
+          <div class="meta-pills">
+            <span class="pill slate">予定：1/5 夜ゴールデン</span>
+            <span class="pill emerald">音量 -14.2 LUFS / 合格</span>
+            <span class="pill gold">順方向のみ・文字被り0px</span>
+          </div>
+          <p class="sound-tip">音ありで再生して、軽やかな朝のBGMと各キャラの抑揚をご確認ください。</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>秒数</th><th>話者</th><th>実際のセリフ</th></tr></thead>
+              <tbody>
+                <tr class="is-narr"><td class="t-cut">0:00</td><td class="t-sp">語り手</td><td>長いお休みが明けた、一月の朝。仕事始めのパパに、小さな事件が起きました。</td></tr>
+                <tr class="is-dad"><td class="t-cut">0:09</td><td class="t-sp">パパ</td><td>よし、仕事始めだ！……あれ、肩が石みたいに動かない！</td></tr>
+                <tr class="is-girl"><td class="t-cut">0:14</td><td class="t-sp">娘</td><td>パパ、キーボードの前でかたまってるー！</td></tr>
+                <tr class="is-dad"><td class="t-cut">0:19</td><td class="t-sp">パパ</td><td>まだ朝10分なのに、首と肩がガチガチだ……</td></tr>
+                <tr class="is-mom"><td class="t-cut">0:23</td><td class="t-sp">ママ</td><td>無理しないで。YouTubeやインスタで人気の、Mrボディハックへ行っておいで。</td></tr>
+                <tr class="is-narr"><td class="t-cut">0:30</td><td class="t-sp">語り手</td><td>家族のやさしい声に見送られ、パパは冬の光あふれる場所へと向かいます。</td></tr>
+                <tr class="is-sugi"><td class="t-cut">0:37</td><td class="t-sp">杉山先生</td><td>仕事始め、おつかれさまです。それでは今日も、体を整えていきますね。</td></tr>
+                <tr class="is-sugi"><td class="t-cut">0:43</td><td class="t-sp">杉山先生</td><td>神経・骨格・筋肉・筋膜、すべてのバランスを調整していきます。</td></tr>
+                <tr class="is-dad"><td class="t-cut">0:49</td><td class="t-sp">パパ</td><td>おおっ、肩がふわっと軽くて、腕がスッと上がる！</td></tr>
+                <tr class="is-dad"><td class="t-cut">0:53</td><td class="t-sp">パパ</td><td>よーし、今年の仕事も軽やかにいけるぞ！</td></tr>
+                <tr class="is-mom"><td class="t-cut">0:56</td><td class="t-sp">ママ</td><td>いってらっしゃい、パパ！</td></tr>
+                <tr class="is-narr"><td class="t-cut">0:58</td><td class="t-sp">語り手</td><td>こわばりがほどけると、新しい一年のスタートも軽やかになる。そんな冬の朝でした。</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="screen-actions">
+            <a class="btn-link" href="./MBH_newyear_ep06_web.mp4?v=1">動画だけ開く</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ep07">
+      <span class="sec-kicker">Episode 07 / Pro Voice Master</span>
+      <h2>第7話｜靴下が届かないパパとママの冬午後</h2>
+      <p class="sec-desc">お正月休みの玄関で、パパもママも靴下につま先が届かず同時に固まる笑いの1話。公園をスキップする温かい結びです（64.6秒）。</p>
+      <div class="screening-card is-ep7">
+        <div class="screen-stage">
+          <video src="./MBH_newyear_ep07_web.mp4?v=1" poster="./ep07_kf01.jpg" controls playsinline preload="metadata"></video>
+        </div>
+        <div class="screen-meta">
+          <h3>本編 64.6秒（縦 9:16・6.37 MB）</h3>
+          <div class="meta-pills">
+            <span class="pill emerald">予定：1/7 夜ゴールデン</span>
+            <span class="pill emerald">音量 -14.3 LUFS / 合格</span>
+            <span class="pill gold">順方向のみ・文字被り0px</span>
+          </div>
+          <p class="sound-tip">音ありで全編（64.6秒）再生して、夫婦の掛け合いと公園のラストをご覧ください。</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>秒数</th><th>話者</th><th>実際のセリフ</th></tr></thead>
+              <tbody>
+                <tr class="is-narr"><td class="t-cut">0:00</td><td class="t-sp">語り手</td><td>お正月休みの、ある冬の午後。玄関で靴下を履こうとしたふたりに、不思議なことが起きました。</td></tr>
+                <tr class="is-dad"><td class="t-cut">0:09</td><td class="t-sp">パパ</td><td>んっ……あれ、つま先まであと10cm届かない！</td></tr>
+                <tr class="is-mom"><td class="t-cut">0:14</td><td class="t-sp">ママ</td><td>ちょっと待って、私も腰がかたくて届かないわ！</td></tr>
+                <tr class="is-girl"><td class="t-cut">0:18</td><td class="t-sp">娘</td><td>あはは！ふたりともこたつに入りすぎだよー！</td></tr>
+                <tr class="is-mom"><td class="t-cut">0:22</td><td class="t-sp">ママ</td><td>ふたりで、YouTubeやインスタで人気の、Mrボディハックへ行ってみようか。</td></tr>
+                <tr class="is-narr"><td class="t-cut">0:28</td><td class="t-sp">語り手</td><td>顔を見合わせて笑ったふたりは、柔らかな光の待つ場所へ出かけました。</td></tr>
+                <tr class="is-sugi"><td class="t-cut">0:34</td><td class="t-sp">杉山先生</td><td>こんにちは。それでは今日も、体を整えていきますね。</td></tr>
+                <tr class="is-sugi"><td class="t-cut">0:38</td><td class="t-sp">杉山先生</td><td>神経・骨格・筋肉・筋膜、すべてのバランスを調整していきます。</td></tr>
+                <tr class="is-dad"><td class="t-cut">0:44</td><td class="t-sp">パパ</td><td>うわあ、腰も背中もスッと伸びる！</td></tr>
+                <tr class="is-mom"><td class="t-cut">0:49</td><td class="t-sp">ママ</td><td>すごい！靴下もひょいっと履けちゃった！</td></tr>
+                <tr class="is-girl"><td class="t-cut">0:52</td><td class="t-sp">娘</td><td>やったね！みんなで公園いこうー！</td></tr>
+                <tr class="is-narr"><td class="t-cut">0:55</td><td class="t-sp">語り手</td><td>体がしなやかに動き出すと、休日のお出かけも弾みだす。そんな微笑ましい一日でした。</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="screen-actions">
+            <a class="btn-link" href="./MBH_newyear_ep07_web.mp4?v=1">動画だけ開く</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ep08">
+      <span class="sec-kicker">Episode 08 / Pro Voice Master</span>
+      <h2>第8話｜冬の朝、布団から起き上がれないママ</h2>
+      <p class="sec-desc">寒い朝の布団の中で固まってしまったママへ、娘の温かいココアとパパの「朝ごはんは任せて」が届く心温まる1話（65.9秒）です。</p>
+      <div class="screening-card is-ep8">
+        <div class="screen-stage">
+          <video src="./MBH_newyear_ep08_web.mp4?v=1" poster="./ep08_kf01.jpg" controls playsinline preload="metadata"></video>
+        </div>
+        <div class="screen-meta">
+          <h3>本編 65.9秒（縦 9:16・6.39 MB）</h3>
+          <div class="meta-pills">
+            <span class="pill crimson">予定：1/9 夜ゴールデン</span>
+            <span class="pill emerald">音量 -14.2 LUFS / 合格</span>
+            <span class="pill gold">順方向のみ・文字被り0px</span>
+          </div>
+          <p class="sound-tip">音ありで全編（65.9秒）再生して、ココアの場面と夕方のシチューの約束をお楽しみください。</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>秒数</th><th>話者</th><th>実際のセリフ</th></tr></thead>
+              <tbody>
+                <tr class="is-narr"><td class="t-cut">0:00</td><td class="t-sp">語り手</td><td>白い息の出る、一月の寒い朝。いつも早起きのママが、お布団から起きられずにいました。</td></tr>
+                <tr class="is-mom"><td class="t-cut">0:09</td><td class="t-sp">ママ</td><td>うぅ……寒さで背中がぎゅっと固まって、起き上がれないなぁ……</td></tr>
+                <tr class="is-girl"><td class="t-cut">0:15</td><td class="t-sp">娘</td><td>ママ、あったかいココア持ってきたよ！</td></tr>
+                <tr class="is-dad"><td class="t-cut">0:18</td><td class="t-sp">パパ</td><td>朝ごはんは任せて。YouTubeやインスタで人気の、Mrボディハックへ行っておいで。</td></tr>
+                <tr class="is-narr"><td class="t-cut">0:23</td><td class="t-sp">語り手</td><td>あたたかなマグカップと家族の思いやりに包まれ、ママは柔らかな光の待つ場所へ向かいました。</td></tr>
+                <tr class="is-sugi"><td class="t-cut">0:32</td><td class="t-sp">杉山先生</td><td>寒い中、ありがとうございます。それでは今日も、体を整えていきますね。</td></tr>
+                <tr class="is-sugi"><td class="t-cut">0:37</td><td class="t-sp">杉山先生</td><td>神経・骨格・筋肉・筋膜、すべてのバランスを調整していきます。</td></tr>
+                <tr class="is-mom"><td class="t-cut">0:44</td><td class="t-sp">ママ</td><td>わぁ……胸がひらいて、体の芯までポカポカする！</td></tr>
+                <tr class="is-mom"><td class="t-cut">0:49</td><td class="t-sp">ママ</td><td>ただいま！今夜はみんなの大好きなシチューにするね！</td></tr>
+                <tr class="is-girl"><td class="t-cut">0:53</td><td class="t-sp">娘</td><td>やったー！ママの笑顔がいちばんだね！</td></tr>
+                <tr class="is-narr"><td class="t-cut">0:56</td><td class="t-sp">語り手</td><td>冷えた朝も、体がほぐれれば心まであたたまる。やさしい冬の家族の物語でした。</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="screen-actions">
+            <a class="btn-link" href="./MBH_newyear_ep08_web.mp4?v=1">動画だけ開く</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      Mrボディハック（WHO基準カイロプラクター）／ Rootonカイロプラクティック<br>
+      試写確認専用ページ（検索非公開設定）
+    </div>
+  </footer>
+</body>
+</html>
