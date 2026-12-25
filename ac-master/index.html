@@ -194,6 +194,7 @@ body {
 .tile-amber { border-top-color: var(--gold); }
 .tile-navy { border-top-color: var(--navy); }
 .tile-alert { border-top-color: var(--alert); }
+.tile-ok { border-top-color: var(--ok); }
 .tile-label {
   font-size: 12.5px;
   font-weight: 700;
@@ -207,9 +208,10 @@ body {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--alert);
   display: inline-block;
 }
+.tile-dot-alert { background: var(--alert); }
+.tile-dot-ok { background: var(--ok); }
 .tile-num {
   font-family: "Inter", sans-serif;
   font-size: clamp(26px, 4.4vw, 34px);
@@ -218,6 +220,80 @@ body {
   line-height: 1.08;
 }
 .tile-alert .tile-num { color: var(--alert); }
+.tile-ok .tile-num { color: var(--ok); }
+
+/* Director Announcement Card */
+.ann-card {
+  margin-top: 14px;
+  background: var(--card);
+  border: 1.5px solid var(--gold);
+  border-left: 6px solid var(--navy);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ann-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.ann-badge {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--navy);
+  background: var(--amber-bg);
+  border: 1px solid var(--gold);
+  padding: 2px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.ann-note {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.ann-title {
+  font-size: clamp(17px, 3.3vw, 21px);
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.38;
+}
+.ann-steps {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.ann-step {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--navy);
+  background: var(--linen-soft);
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  padding: 4px 10px;
+  white-space: nowrap;
+}
+.ann-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 20px;
+  border-radius: 8px;
+  background: var(--navy);
+  color: #FFFFFF;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  align-self: flex-start;
+}
+.ann-cta:hover { background: var(--navy-soft); }
+@media (max-width: 560px) {
+  .ann-cta { width: 100%; }
+}
 
 /* Sections */
 .section {
@@ -762,7 +838,7 @@ summary:focus-visible {
 }
 </style>
 </head>
-<body data-rev="v2-visual">
+<body data-rev="v3-staff-announce">
 <header class="topbar">
   <div class="topbar-in">
     <a class="brand" href="#top" aria-label="ACカイロプラクティック中目黒">
@@ -782,46 +858,56 @@ summary:focus-visible {
 <main id="top" class="wrap">
   <div class="page-head">
     <h1 class="page-title serif">ACカイロ 進捗マスター</h1>
-    <span class="update-pill">12/23 更新</span>
+    <span class="update-pill">12/26 更新</span>
   </div>
 
   <div class="tiles" role="region" aria-label="状況まとめ">
     <button type="button" class="tile tile-amber" id="tile-pending">
       <span class="tile-label">確認待ち</span>
-      <span class="tile-num">5</span>
+      <span class="tile-num">4</span>
     </button>
     <button type="button" class="tile tile-navy" id="tile-all">
       <span class="tile-label">公開中</span>
       <span class="tile-num">7</span>
     </button>
-    <button type="button" class="tile tile-alert" id="tile-auto">
-      <span class="tile-label"><span class="tile-dot" aria-hidden="true"></span>自動更新</span>
+    <button type="button" class="tile tile-ok" id="tile-auto">
+      <span class="tile-label"><span class="tile-dot tile-dot-ok" aria-hidden="true"></span>自動更新</span>
       <span class="tile-num">1</span>
     </button>
   </div>
+
+  <section class="ann-card" aria-label="院長へのお願い">
+    <div class="ann-top">
+      <span class="ann-badge">院長へのお願い</span>
+      <span class="ann-note">動画保存・公式文章・タグ完備</span>
+    </div>
+    <h2 class="ann-title serif">投稿済みのスタッフ紹介動画は最新版へ差し替えをお願いします</h2>
+    <div class="ann-steps"><span class="ann-step">① 3人まとめ（固定推奨）</span><span class="ann-step">② 庭野 祥 院長</span><span class="ann-step">③ 杉山 慶彦 先生</span><span class="ann-step">④ 拝志 陽介 先生</span></div>
+    <a class="ann-cta" href="https://promisefree-cmyk.github.io/trip/ac-staff-team/?v=4" target="_blank" rel="noopener noreferrer">差し替え・投稿パックを開く</a>
+  </section>
 
   <section id="todos" class="section">
     <div class="sec-bar">
       <h2 class="sec-title serif">今やること</h2>
       <div class="prog-wrap">
         <div class="prog-track" aria-hidden="true"><div id="prog-fill" class="prog-fill"></div></div>
-        <span id="checked-summary">0 / 6</span>
+        <span id="checked-summary">0 / 5</span>
         <button type="button" id="reset-checks" class="reset-btn" hidden>戻す</button>
       </div>
     </div>
     <ul class="todo-list">
       
         <li class="todo-row" data-todo-id="todo-staff-team">
-          <button type="button" class="check-btn" aria-pressed="false" data-check-id="todo-staff-team" aria-label="スタッフ動画（全員＋個別3本）を確認してIG・HPへを確認済みにする">
+          <button type="button" class="check-btn" aria-pressed="false" data-check-id="todo-staff-team" aria-label="投稿済みスタッフ動画を最新版へ差し替え（STEP1→4順・文章完備）を確認済みにする">
             <span class="check-box" aria-hidden="true">
               <svg viewBox="0 0 16 16" fill="none"><path d="M3.2 8.4L6.4 11.6L12.8 4.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </span>
           </button>
           <div class="todo-body">
-            <span class="tag tone-amber">確認→掲載</span>
-            <span class="todo-title">スタッフ動画（全員＋個別3本）を確認してIG・HPへ</span>
+            <span class="tag tone-alert">差し替え</span>
+            <span class="todo-title">投稿済みスタッフ動画を最新版へ差し替え（STEP1→4順・文章完備）</span>
           </div>
-          <div class="todo-act"><a class="open-mini" href="https://promisefree-cmyk.github.io/trip/ac-staff-team/?v=3" target="_blank" rel="noopener noreferrer">開く</a></div>
+          <div class="todo-act"><a class="open-mini" href="https://promisefree-cmyk.github.io/trip/ac-staff-team/?v=4" target="_blank" rel="noopener noreferrer">開く</a></div>
         </li>
         <li class="todo-row" data-todo-id="todo-official-pv">
           <button type="button" class="check-btn" aria-pressed="false" data-check-id="todo-official-pv" aria-label="公式紹介PV（日・英）を確認してHPトップへを確認済みにする">
@@ -859,18 +945,6 @@ summary:focus-visible {
           </div>
           <div class="todo-act"><a class="open-mini" href="https://promisefree-cmyk.github.io/trip/ac-staff-preview/" target="_blank" rel="noopener noreferrer">開く</a></div>
         </li>
-        <li class="todo-row" data-todo-id="todo-daily-story">
-          <button type="button" class="check-btn" aria-pressed="false" data-check-id="todo-daily-story" aria-label="毎朝ストーリー自動更新の復旧確認（12/23午後停止）を確認済みにする">
-            <span class="check-box" aria-hidden="true">
-              <svg viewBox="0 0 16 16" fill="none"><path d="M3.2 8.4L6.4 11.6L12.8 4.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </span>
-          </button>
-          <div class="todo-body">
-            <span class="tag tone-alert">要復旧</span>
-            <span class="todo-title">毎朝ストーリー自動更新の復旧確認（12/23午後停止）</span>
-          </div>
-          <div class="todo-act"><a class="open-mini" href="https://promisefree-cmyk.github.io/trip/ac-mascot/story.html" target="_blank" rel="noopener noreferrer">開く</a></div>
-        </li>
         <li class="todo-row" data-todo-id="todo-drive-docs">
           <button type="button" class="check-btn" aria-pressed="false" data-check-id="todo-drive-docs" aria-label="導入検討資料の確認（Googleドライブ）を確認済みにする">
             <span class="check-box" aria-hidden="true">
@@ -892,7 +966,7 @@ summary:focus-visible {
     </div>
     <div class="filter-bar" role="group" aria-label="絞り込み">
       <button type="button" class="filter-btn is-active" data-filter="all">すべて（7）</button>
-      <button type="button" class="filter-btn" data-filter="action">確認待ち（5）</button>
+      <button type="button" class="filter-btn" data-filter="action">確認待ち（4）</button>
       <button type="button" class="filter-btn" data-filter="video">動画（3）</button>
       <button type="button" class="filter-btn" data-filter="photo_mascot">写真・キャラ（3）</button>
       <button type="button" class="filter-btn" data-filter="automation">自動（1）</button>
@@ -900,20 +974,20 @@ summary:focus-visible {
     <div class="cards-grid">
       
         <article class="v-card" data-category="video" data-action="true">
-          <a class="thumb-link fit-cover" style="background:#0E223D;" href="https://promisefree-cmyk.github.io/trip/ac-staff-team/?v=3" target="_blank" rel="noopener noreferrer" aria-label="スタッフ紹介動画（全員＋個別3本）を開く">
+          <a class="thumb-link fit-cover" style="background:#0E223D;" href="https://promisefree-cmyk.github.io/trip/ac-staff-team/?v=4" target="_blank" rel="noopener noreferrer" aria-label="スタッフ紹介動画（全員＋個別3本）を開く">
             <img src="./thumbs/staff_team.jpg" alt="スタッフ紹介動画（全員＋個別3本）" loading="lazy">
           </a>
           <div class="v-body">
             <div class="v-meta">
-              <span class="state-pill"><span class="dot dot-amber" aria-hidden="true"></span>確認待ち</span>
-              <span class="v-date">12/22</span>
+              <span class="state-pill"><span class="dot dot-alert" aria-hidden="true"></span>差し替え推奨</span>
+              <span class="v-date">12/26</span>
             </div>
             <h3 class="v-title">スタッフ紹介動画（全員＋個別3本）</h3>
-            <div class="chip-row"><span class="chip">3人まとめ</span><span class="chip">庭野・杉山・拝志</span><span class="chip">音声付</span></div>
+            <div class="chip-row"><span class="chip">STEP1〜4順</span><span class="chip">公式文章・タグ付</span><span class="chip">音声・大文字</span></div>
             <div class="v-actions">
-              <a class="btn btn-primary" href="https://promisefree-cmyk.github.io/trip/ac-staff-team/?v=3" target="_blank" rel="noopener noreferrer">開く</a>
+              <a class="btn btn-primary" href="https://promisefree-cmyk.github.io/trip/ac-staff-team/?v=4" target="_blank" rel="noopener noreferrer">開く</a>
               
-              <button type="button" class="btn btn-quiet" data-copy-url="https://promisefree-cmyk.github.io/trip/ac-staff-team/?v=3">URLコピー</button>
+              <button type="button" class="btn btn-quiet" data-copy-url="https://promisefree-cmyk.github.io/trip/ac-staff-team/?v=4">URLコピー</button>
             </div>
           </div>
         </article>
@@ -935,17 +1009,17 @@ summary:focus-visible {
             </div>
           </div>
         </article>
-        <article class="v-card" data-category="automation" data-action="true">
+        <article class="v-card" data-category="automation" data-action="false">
           <a class="thumb-link fit-contain" style="background:#F3EEE4;" href="https://promisefree-cmyk.github.io/trip/ac-mascot/story.html" target="_blank" rel="noopener noreferrer" aria-label="毎朝ストーリー更新室を開く">
             <img src="./thumbs/daily_story.jpg" alt="毎朝ストーリー更新室" loading="lazy">
           </a>
           <div class="v-body">
             <div class="v-meta">
-              <span class="state-pill"><span class="dot dot-alert" aria-hidden="true"></span>要確認</span>
-              <span class="v-date">12/22</span>
+              <span class="state-pill"><span class="dot dot-green" aria-hidden="true"></span>稼働中</span>
+              <span class="v-date">12/26</span>
             </div>
             <h3 class="v-title">毎朝ストーリー更新室</h3>
-            <div class="chip-row"><span class="chip">毎日自動</span><span class="chip">空き枠</span><span class="chip">12/23停止</span></div>
+            <div class="chip-row"><span class="chip">毎日自動</span><span class="chip">空き枠</span><span class="chip">正常稼働</span></div>
             <div class="v-actions">
               <a class="btn btn-primary" href="https://promisefree-cmyk.github.io/trip/ac-mascot/story.html" target="_blank" rel="noopener noreferrer">開く</a>
               
@@ -1069,6 +1143,11 @@ summary:focus-visible {
           <span class="tl-date">12/23</span>
           <span class="tl-title">院長共有マスター開設</span>
         </li>
+        <li class="tl-row">
+          <span class="tl-dot" aria-hidden="true"></span>
+          <span class="tl-date">12/26</span>
+          <span class="tl-title">スタッフ動画差し替え案内・投稿順＆公式文章パック整備</span>
+        </li>
     </ol>
   </section>
 
@@ -1095,7 +1174,7 @@ summary:focus-visible {
 <script>
 (function () {
   var STORAGE_KEY = "ac_master_checked_v2";
-  var SHARE_MESSAGE = "ACカイロプラクティックの制作・進捗まとめページです。\n最新動画・URL・確認事項をこちらにまとめています。\n\nhttps://promisefree-cmyk.github.io/trip/ac-master/";
+  var SHARE_MESSAGE = "ACカイロプラクティックの制作・進捗まとめページを更新しました。\n投稿済みのスタッフ紹介動画は、音声・大文字で作り直した最新版へ差し替えをお願いいたします。\n投稿の順番・動画保存・公式投稿文・ハッシュタグまですべて揃っています。\n\nhttps://promisefree-cmyk.github.io/trip/ac-master/";
   var toastEl = document.getElementById("toast");
   var toastTimer = null;
 
