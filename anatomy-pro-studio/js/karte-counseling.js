@@ -184,7 +184,7 @@
       zone: 'lumbar_pelvis',
       chainTag: '骨盤の後ろ倒れ土台',
       reason: '骨盤が後ろへ倒れた座り方が続くと、腰から背中全体の筋膜が引き伸ばされ続けます。',
-      fallbackName: 'ずっこけ座り・ソファー腰',
+      fallbackName: '腰を丸めて座る・ソファー腰',
       fallbackTalk: '「浅く座って骨盤が後ろへ倒れると、腰の後ろが常に引っ張られて重だるさが抜けにくくなります。」',
     },
     sitting: {
