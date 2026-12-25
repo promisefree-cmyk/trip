@@ -1,0 +1,2342 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Mrボディハック｜日常姿勢シネマ企画スタジオ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --surface: #F4EFE6;
+      --card: #FDFBF8;
+      --ink: #1C2521;
+      --muted: #525E58;
+      --green: #1B3B2B;
+      --green-soft: #E8EFEA;
+      --gold: #B88E3E;
+      --gold-soft: #F6ECDA;
+      --vermilion: #C84B31;
+      --vermilion-soft: #F8E8E4;
+      --line: rgba(28, 37, 33, 0.12);
+      --shadow: 0 10px 28px rgba(27, 59, 43, 0.06);
+      --serif: "Shippori Mincho", "Hiragino Mincho ProN", serif;
+      --sans: "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+    .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 18px; }
+    .hero {
+      padding: 36px 0 26px;
+      border-bottom: 1px solid var(--line);
+      background:
+        radial-gradient(circle at 12% 15%, rgba(184, 142, 62, 0.10), transparent 44%),
+        radial-gradient(circle at 88% 12%, rgba(27, 59, 43, 0.07), transparent 42%),
+        var(--bg);
+    }
+    .eyebrow-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; align-items: center; }
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--green);
+      background: var(--green-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .batch-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #6B4E16;
+      background: var(--gold-soft);
+      border: 1px solid rgba(184, 142, 62, 0.45);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(24px, 4.2vw, 36px);
+      font-weight: 600;
+      line-height: 1.35;
+      margin: 0 0 10px;
+      color: var(--green);
+    }
+    .hero-lead { margin: 0; color: var(--muted); max-width: 100%; font-size: 14.5px; }
+    .hero-meta {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .hero-meta strong { color: var(--ink); }
+
+    .tab-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 248, 245, 0.98);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(28, 37, 33, 0.16);
+      padding: 10px 0;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .tab-btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 600;
+      min-height: 46px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      line-height: 1.3;
+      text-align: center;
+    }
+    .tab-btn:hover { border-color: var(--green); color: var(--green); }
+    .tab-btn.is-active {
+      background: var(--green);
+      color: #FAF8F5;
+      border-color: var(--green);
+      box-shadow: 0 6px 16px rgba(27, 59, 43, 0.18);
+    }
+    .tab-sub { display: block; font-size: 10.5px; font-weight: 500; opacity: 0.85; margin-top: 2px; }
+
+    main { padding: 26px 0 56px; }
+    .plan-panel.is-hidden { display: none; }
+
+    .plan-hero-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .plan-kicker {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .plan-hero-card h2 {
+      font-family: var(--serif);
+      font-size: clamp(21px, 3.2vw, 29px);
+      line-height: 1.35;
+      color: var(--green);
+      margin: 0 0 6px;
+    }
+    .plan-sub { margin: 0 0 16px; font-size: 15px; font-weight: 600; color: var(--ink); }
+    .plan-meta-strip {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--muted);
+      padding: 12px 14px;
+      background: var(--surface);
+      border-radius: 10px;
+      margin-bottom: 16px;
+    }
+    .metaphor-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .metaphor-card {
+      background: var(--bg);
+      border: 1px solid rgba(200, 75, 49, 0.25);
+      border-left: 4px solid var(--vermilion);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .m-label { font-size: 11px; font-weight: 700; color: var(--vermilion); letter-spacing: 0.04em; }
+    .m-text { margin: 4px 0 0; font-size: 14px; font-weight: 600; color: var(--ink); line-height: 1.5; }
+
+    .arc-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+    .sec-mini-head { font-size: 12.5px; font-weight: 700; color: var(--green); margin-bottom: 10px; letter-spacing: 0.04em; }
+    .arc-bar {
+      display: flex;
+      width: 100%;
+      height: 30px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(28, 37, 33, 0.14);
+    }
+    .arc-seg {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: #FAF8F5;
+      white-space: nowrap;
+      overflow: hidden;
+      min-width: 56px;
+      padding: 0 6px;
+    }
+    .arc-legend {
+      list-style: none;
+      margin: 12px 0 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .arc-legend li { position: relative; padding-left: 16px; display: block; line-height: 1.55; }
+    .arc-legend i { position: absolute; left: 0; top: 0.42em; width: 10px; height: 10px; border-radius: 3px; display: block; }
+
+    .chain-drawer, .prompt-drawer {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    .prompt-drawer { background: var(--surface); margin: 12px 0 0; border-radius: 10px; }
+    .drawer-toggle {
+      list-style: none;
+      cursor: pointer;
+      min-height: 46px;
+      padding: 12px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--green);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+    }
+    .drawer-toggle::-webkit-details-marker { display: none; }
+    .drawer-toggle::after { content: "＋"; font-size: 15px; color: var(--gold); flex-shrink: 0; margin-left: 8px; }
+    details[open] > .drawer-toggle::after { content: "−"; }
+    .drawer-inner { padding: 0 16px 16px; border-top: 1px solid var(--line); }
+    .chain-list { margin: 14px 0 16px; padding-left: 20px; font-size: 13.5px; color: var(--ink); }
+    .chain-list li { margin-bottom: 6px; }
+    .audio-note-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .audio-note { background: var(--surface); border-radius: 10px; padding: 12px 14px; font-size: 13px; }
+    .audio-note p { margin: 4px 0 0; color: var(--muted); }
+
+    .section-heading { margin: 30px 0 14px; }
+    .section-heading .kicker { display: block; font-size: 10.5px; font-weight: 700; letter-spacing: 0.16em; color: var(--gold); }
+    .section-heading h3 {
+      font-family: var(--serif);
+      font-size: 21px;
+      color: var(--green);
+      margin: 2px 0 0;
+    }
+
+    .cuts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .cut-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      min-width: 0;
+    }
+    .cut-visual { flex: 0 0 168px; }
+    .sb-svg { width: 100%; height: auto; display: block; border-radius: 10px; }
+    .cut-body { flex: 1 1 auto; min-width: 0; }
+    .cut-head { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 6px; }
+    .cut-no { font-size: 11px; font-weight: 700; color: #FAF8F5; background: var(--green); padding: 2px 8px; border-radius: 6px; letter-spacing: 0.05em; }
+    .cut-time { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .mood-pill { font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+    .pill-mono { background: #E3E6E9; color: #2C3135; }
+    .pill-tension_accent { background: var(--vermilion-soft); color: #9E341E; }
+    .pill-warm_release { background: var(--gold-soft); color: #6E4F12; }
+    .pill-warm_contrast { background: var(--green-soft); color: var(--green); }
+    .cut-title { font-family: var(--serif); font-size: 17px; color: var(--ink); margin: 2px 0; line-height: 1.35; }
+    .cut-camera { margin: 0 0 10px; font-size: 12px; color: var(--muted); }
+
+    .field-box { margin-bottom: 10px; }
+    .field-box p { margin: 3px 0 0; font-size: 13px; line-height: 1.65; color: var(--ink); }
+    .f-label { display: inline-block; font-size: 10.5px; font-weight: 700; color: var(--green); letter-spacing: 0.05em; }
+    .voice-box {
+      background: var(--surface);
+      border-left: 3px solid var(--green);
+      padding: 8px 10px;
+      border-radius: 0 8px 8px 0;
+    }
+    .voice-line { font-weight: 600; color: var(--ink); }
+    .field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
+    .field-mini { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px; font-size: 12px; }
+    .field-mini p { margin: 2px 0 0; line-height: 1.5; }
+    .insight-bar {
+      font-size: 12.2px;
+      color: var(--muted);
+      background: rgba(27, 59, 43, 0.05);
+      border-radius: 8px;
+      padding: 7px 10px;
+      line-height: 1.55;
+    }
+    .insight-bar span { font-weight: 700; color: var(--green); }
+
+    .prompt-block { margin-top: 10px; }
+    .prompt-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .copy-btn {
+      appearance: none;
+      border: 1px solid var(--green);
+      background: var(--card);
+      color: var(--green);
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 700;
+      min-height: 44px;
+      min-width: 72px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .copy-btn:hover, .copy-btn.is-copied { background: var(--green); color: #FAF8F5; }
+    pre {
+      margin: 0;
+      padding: 10px 12px;
+      background: #1C2521;
+      color: #F4EFE6;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      line-height: 1.6;
+      border-radius: 8px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+    .sns-pre {
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      font-family: var(--sans);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .sns-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .sns-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; box-shadow: var(--shadow); }
+    .sns-wide { grid-column: span 2; }
+    .hash-line { margin: 10px 0 0; font-size: 12.5px; color: var(--muted); }
+    .hash-line code { background: var(--surface); padding: 3px 8px; border-radius: 6px; color: var(--green); font-family: var(--sans); }
+
+    .wr-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .wr-card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+    .wr-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 13px; }
+    .wr-card p { margin: 0; font-size: 12.8px; color: var(--muted); line-height: 1.6; }
+    .pass-badge { font-size: 10.5px; font-weight: 700; color: var(--green); background: var(--green-soft); padding: 2px 8px; border-radius: 999px; }
+
+    .table-wrap { overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+    .policy-table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 580px; }
+    .policy-table th, .policy-table td { padding: 13px 16px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    .policy-table thead th { background: var(--green); color: #FAF8F5; font-size: 12.5px; font-weight: 600; }
+    .policy-table tbody th { width: 22%; color: var(--green); font-weight: 700; background: var(--surface); }
+    .good-cell { width: 41%; }
+    .cut-cell { width: 37%; color: var(--muted); }
+
+    .spec-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .spec-item { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+    .spec-item span { font-size: 11px; font-weight: 700; color: var(--gold); letter-spacing: 0.08em; }
+    .spec-item p { margin: 4px 0 0; font-size: 13px; color: var(--ink); line-height: 1.6; }
+
+    .steps-grid { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 10px; }
+    .step-card {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .step-num {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1.2;
+      flex: 0 0 34px;
+    }
+    .step-card h4 { margin: 0 0 3px; font-size: 14.5px; color: var(--green); }
+    .step-card p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+    .wide-box {
+      margin-top: 22px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--gold);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+    .wide-box h4 { margin: 0 0 8px; font-family: var(--serif); color: var(--green); font-size: 17px; }
+    .wide-box ul { margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--ink); }
+    .wide-box li { margin-bottom: 6px; }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 24px 0 40px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 960px) {
+      .cuts-grid { grid-template-columns: 1fr; }
+      .wr-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      .wrap { padding: 0 14px; }
+      .tabs { grid-template-columns: 1fr; }
+      .tab-btn { min-height: 44px; display: flex; justify-content: space-between; align-items: center; text-align: left; padding: 10px 14px; }
+      .tab-sub { margin-top: 0; font-size: 11px; }
+      .tab-bar { position: static; }
+      .metaphor-grid, .audio-note-grid, .sns-grid, .spec-grid, .field-grid { grid-template-columns: 1fr; }
+      .sns-wide { grid-column: span 1; }
+      .cut-card { flex-direction: column; align-items: stretch; }
+      .cut-visual { flex: none; width: min(260px, 100%); margin: 0 auto; }
+      .plan-hero-card { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="eyebrow-row">
+        <span class="eyebrow">Mrボディハック</span>
+        <span class="batch-badge">確認用｜企画A・B 2作品一括スタジオ</span>
+      </div>
+      <h1>Mrボディハック｜日常姿勢シネマ企画スタジオ</h1>
+      <p class="hero-lead">言葉にできない日々の疲れを、手描き水墨モノクロ×1色の朱色×温光の解放で静かにほどく2作品</p>
+      <div class="hero-meta">
+        <span><strong>公開形式</strong>：9:16 縦ショート（1080×1920・YouTube 16:9 横長展開ガイド付き）</span>
+        <span><strong>ブランド</strong>：Rootonカイロプラクティック（WHO基準カイロプラクター）</span>
+        <span><strong>更新日</strong>：2026-12-26</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tab-bar" aria-label="企画切替タブ">
+    <div class="wrap">
+      <div class="tabs" role="tablist">
+        <button id="tab-plan-a" type="button" class="tab-btn is-active" role="tab" aria-selected="true" aria-controls="panel-plan-a" data-tab="panel-plan-a">
+          <span>企画A：経営者 vs 会社員</span>
+          <span class="tab-sub">42秒・8カット</span>
+        </button>
+        <button id="tab-plan-b" type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-plan-b" data-tab="panel-plan-b">
+          <span>企画B：日本 vs 世界の休み方</span>
+          <span class="tab-sub">44秒・8カット</span>
+        </button>
+        <button id="tab-rules" type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-rules" data-tab="panel-rules">
+          <span>共通ルール＆制作手順</span>
+          <span class="tab-sub">5ステップ</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    
+    <section id="panel-plan-a" class="plan-panel" role="tabpanel" aria-labelledby="tab-plan-a">
+      <div class="plan-hero-card">
+        <div class="plan-kicker">企画A ／ 42秒・全8カット</div>
+        <h2>同じ「疲れ」なのに、壊れる場所が違う。</h2>
+        <p class="plan-sub">経営者の1日 vs 会社員の1日</p>
+        <div class="plan-meta-strip">
+          <span><strong>フック型</strong>：対比フック＋0.3秒日常比喩</span>
+          <span><strong>届く相手</strong>：毎日パソコンと電車に追われる会社員層（広い共感・保存）× 判断が続く経営者層（高単価来院層）</span>
+          <span><strong>ループ接続</strong>：Cut 8（40–42s）で翌朝の穏やかな光と目覚まし時計の針へ戻り、Cut 1（00–04s）の朝7:00の目覚ましシーンへつなぎ目なく接続する。</span>
+        </div>
+        <div class="metaphor-grid"><div class="metaphor-card"><span class="m-label">会社員の1日</span><p class="m-text">首の前にボウリング玉をぶら下げた1日</p></div><div class="metaphor-card"><span class="m-label">経営者の1日</span><p class="m-text">背中に見えない石板を背負った1日</p></div></div>
+      </div>
+
+      <div class="arc-card">
+        <div class="sec-mini-head">色彩と感情の流れ</div>
+        <div class="arc-bar"><div class="arc-seg" style="width:10%;background:#2C3135;" title="00–04s モノクロ導入"><span>00–04s</span></div><div class="arc-seg" style="width:54%;background:#C84B31;" title="04–27s 朱色の緊張"><span>04–27s</span></div><div class="arc-seg" style="width:36%;background:#D4A843;" title="27–42s 黄金光の脱力"><span>27–42s</span></div></div>
+        <ul class="arc-legend"><li><i style="background:#2C3135"></i><strong>00–04s モノクロ導入</strong>：冷たい朝の2分割</li><li><i style="background:#C84B31"></i><strong>04–27s 朱色の緊張</strong>：首・奥歯・腰の奥・鎖骨の下が滲む</li><li><i style="background:#D4A843"></i><strong>27–42s 黄金光の脱力</strong>：6秒吐き切りで部屋全体へ温光が戻る</li></ul>
+      </div>
+
+      <details class="chain-drawer">
+        <summary class="drawer-toggle">物語の因果チェーン（全7ステップ）＆ 音響方針</summary>
+        <div class="drawer-inner">
+          <ol class="chain-list"><li>【入口】同じ「疲れた」でも、1日の姿勢が違うため体が固まる場所は真逆になる。</li><li>【THEREFORE】会社員は満員電車とPCでうつむき続け、首の前側と鎖骨の下にボウリング玉のような緊張が残る。</li><li>【BUT】経営者は姿勢がきれいでも判断が途切れず、見えない石板を背負うように奥歯・みぞおち・腰の奥が緊張する。</li><li>【BUT】夜になって横になっても、スマホと残った力みのせいで緊張は抜けていない。</li><li>【THEREFORE】2人に共通する本当の正体は、鎖骨の下と肋骨の緊張による『浅い呼吸』にある。</li><li>【転換・ケア】吸う前に鎖骨の下へ指を当て、口から6秒細く吐き切って肩を脱力すると、部屋の色と呼吸がほどける。</li><li>【着地】休めていなかったのは気合不足ではなく姿勢と息だったと気づき、翌朝へ穏やかにつながる。</li></ol>
+          <div class="audio-note-grid">
+            <div class="audio-note"><strong>語りの方針</strong><p>静かで包容力のある等倍トーン（5.0〜5.8モーラ/秒）。前半は責めずに観察するように低く落ち着け、27秒のセルフケアから声の芯に温かさを足す。過度な煽りや怒鳴りは一切入れない。</p></div>
+            <div class="audio-note"><strong>音の使い方</strong><p>AI動画の元音は全剥離。使用するのは①朝のアラームの小さな震え音（Cut 1冒頭・発話0.15s前終了）②電車の遠い走行音（Cut 2冒頭のみ・極小）③静かな吐息の衣擦れ音（Cut 6）④時計の小さな1秒音（Cut 8）の物理音4種のみ。装飾効果音は一切なし。</p></div>
+          </div>
+        </div>
+      </details>
+
+      <div class="section-heading">
+        <span class="kicker">STORYBOARD</span>
+        <h3>全8カット 絵コンテ・演技台本</h3>
+      </div>
+      <div class="cuts-grid">
+        
+        <article class="cut-card" data-mood="mono">
+          <div class="cut-visual">
+            <svg class="sb-svg" viewBox="0 0 180 320" width="180" height="320" role="img" aria-label="CUT 01｜00:00–00:04 同じ「疲れた」でも">
+  <rect x="1" y="1" width="178" height="318" rx="10" fill="#E5E7E9" stroke="#3C4248" stroke-width="1.4"/>
+  <!-- Meta strip above safe heading -->
+  <circle cx="14" cy="14" r="3.2" fill="#6E767E"/>
+  <text x="22" y="16.8" font-size="7.2" font-weight="600" fill="#4A5250" font-family="'Noto Sans JP',sans-serif" letter-spacing="0.4">CUT 01｜00:00–00:04</text>
+  <!-- Upper safe heading band (y=24..54, zero overlap with illustration) -->
+  <rect x="10" y="26" width="160" height="30" rx="5" fill="#1C2521"/>
+  <text x="90" y="45" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FAF8F5" font-family="'Noto Sans JP',sans-serif" letter-spacing="0.4">同じ「疲れた」でも</text>
+  <!-- Open central illustration zone (y=66..248) -->
+  
+          <!-- Upper panel: small apartment -->
+          <rect x="10" y="68" width="160" height="84" rx="4" fill="#E3E6E8" stroke="#2C3135" stroke-width="0.9"/>
+          <rect x="108" y="76" width="44" height="32" fill="#CFD5D9" stroke="#4D555C" stroke-width="0.8"/>
+          <line x1="130" y1="76" x2="130" y2="108" stroke="#687078" stroke-width="0.6"/>
+          <!-- bed & worker silhouette -->
+          <path d="M18 144 Q48 134 92 140 L158 140 L158 152 L18 152 Z" fill="#C4C9CE" stroke="#363B40" stroke-width="0.7"/>
+          <ellipse cx="64" cy="108" rx="9" ry="10.5" fill="#2A2F34"/>
+          <path d="M47 141 C49 124 55 117 64 117 C74 117 81 125 83 141 Z" fill="#32383E"/>
+          <!-- tiny phone glow -->
+          <rect x="75" y="123" width="6" height="9" rx="1" fill="#F6F7F8" stroke="#2C3135" stroke-width="0.5" transform="rotate(-18 78 127)"/>
+          <!-- alarm clock shaking -->
+          <circle cx="34" cy="129" r="6" fill="#D8DCE0" stroke="#262A2E" stroke-width="0.9"/>
+          <line x1="34" y1="129" x2="34" y2="125" stroke="#262A2E" stroke-width="0.8"/>
+          <line x1="34" y1="129" x2="37" y2="129" stroke="#262A2E" stroke-width="0.8"/>
+          <path d="M25 123 Q23 128 25 133 M43 123 Q45 128 43 133" fill="none" stroke="#262A2E" stroke-width="0.7" stroke-linecap="round"/>
+          <text x="16" y="81" font-size="6.5" fill="#474E54" font-family="'Noto Sans JP',sans-serif" letter-spacing="0.4">07:00 会社員</text>
+
+          <!-- Divider -->
+          <line x1="10" y1="158" x2="170" y2="158" stroke="#1C2521" stroke-width="1.2" stroke-dasharray="3 2"/>
+
+          <!-- Lower panel: minimalist hotel room -->
+          <rect x="10" y="164" width="160" height="84" rx="4" fill="#D7DCE0" stroke="#2C3135" stroke-width="0.9"/>
+          <!-- tall blinds -->
+          <g stroke="#AEB6BC" stroke-width="0.8">
+            <line x1="94" y1="170" x2="162" y2="170"/><line x1="94" y1="178" x2="162" y2="178"/>
+            <line x1="94" y1="186" x2="162" y2="186"/><line x1="94" y1="194" x2="162" y2="194"/>
+            <line x1="94" y1="202" x2="162" y2="202"/><line x1="94" y1="210" x2="162" y2="210"/>
+          </g>
+          <rect x="94" y="168" width="68" height="48" fill="none" stroke="#535B62" stroke-width="0.8"/>
+          <!-- upright executive back silhouette -->
+          <ellipse cx="64" cy="196" rx="8.5" ry="10" fill="#23282C"/>
+          <path d="M46 244 L50 212 C52 206 58 205 64 205 C70 205 76 206 78 212 L82 244 Z" fill="#2A3036"/>
+          <rect x="76" y="216" width="5.5" height="9" rx="1" fill="#F8F9FA" stroke="#23282C" stroke-width="0.5"/>
+          <!-- desk clock -->
+          <rect x="25" y="227" width="16" height="12" rx="2" fill="#E3E6E8" stroke="#262A2E" stroke-width="0.8"/>
+          <circle cx="33" cy="233" r="4" fill="none" stroke="#262A2E" stroke-width="0.7"/>
+          <line x1="33" y1="233" x2="33" y2="230.5" stroke="#262A2E" stroke-width="0.7"/>
+          <line x1="33" y1="233" x2="35.5" y2="233" stroke="#262A2E" stroke-width="0.7"/>
+          <text x="16" y="177" font-size="6.5" fill="#474E54" font-family="'Noto Sans JP',sans-serif" letter-spacing="0.4">07:00 経営者</text>
+        
+  <!-- Lower safe caption band (y=258..300, zero overlap with illustration) -->
+  <rect x="10" y="260" width="160" height="40" rx="6" fill="#FAF8F5" stroke="#3C4248" stroke-width="1.3"/>
+  <text x="90" y="283" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1C2521" font-family="'Noto Sans JP',sans-serif">壊れる場所は真逆</text>
+  <text x="90" y="311" text-anchor="middle" font-size="6.1" fill="#6E7572" font-family="'Noto Sans JP',sans-serif">9:16 安全域ガイド（中央開放）</text>
+</svg>
+          </div>
+          <div class="cut-body">
+            <div class="cut-head">
+              <span class="cut-no">CUT 01</span>
+              <span class="cut-time">00:00–00:04（4秒）</span>
+              <span class="mood-pill pill-mono">モノクロ導入</span>
+            </div>
+            <h3 class="cut-title">導入｜朝の2分割</h3>
+            <p class="cut-camera">画角：固定引き（上下2分割）</p>
+
+            <div class="field-box">
+              <span class="f-label">映像の内容</span>
+              <p>朝7:00。冷たいモノクロ水墨の上下2分割フレーム。上段は狭い部屋で毛布にくるまりスマホを見る会社員の後ろ姿シルエット。下段は整ったホテル窓際で背筋を伸ばしたまま即スマホを確認する経営者の後ろ姿シルエット。双方の枕元でアナログ目覚ましが小さく震える。</p>
+            </div>
+            <div class="field-box voice-box">
+              <span class="f-label">声の演技台本（5.6 モーラ/秒）</span>
+              <p class="voice-line">[静かに・間0.2s] 同じ「疲れた」でも、体が壊れる場所は、真逆です。</p>
+            </div>
+            <div class="field-grid">
+              <div class="field-mini">
+                <span class="f-label">上部見出し／下部字幕</span>
+                <p>上：<strong>同じ「疲れた」でも</strong><br>下：<strong>壊れる場所は真逆</strong></p>
+              </div>
+              <div class="field-mini">
+                <span class="f-label">物理動作音</span>
+                <p>目覚まし時計の小さな金属音（0.0–0.6s・発話前に完全終了）</p>
+              </div>
+            </div>
+            <div class="insight-bar">
+              <span>納得の仕掛け：</span>初見0.8秒で「2つの働き方」の比較だと無音でも理解させ、自分の立場を即座に重ねさせる。
+            </div>
+
+            <details class="prompt-drawer">
+              <summary class="drawer-toggle">制作プロンプトを開く（静止画・動画化）</summary>
+              <div class="drawer-inner">
+                <div class="prompt-block">
+                  <div class="prompt-top">
+                    <span>Nano Banana 3（2Kキーフレーム）</span>
+                    <button type="button" class="copy-btn" data-copy-target="plan-a-c01-nb3">コピー</button>
+                  </div>
+                  <pre id="plan-a-c01-nb3">Hand-drawn 2D charcoal ink and wash vertical 9:16 storyboard frame, split horizontally into two equal monochrome panels with textured washi paper grain, muted slate grey and deep sumi ink tones. Top panel shows the back silhouette of a tired office worker seated on a small apartment bed looking down at a phone at 7am beside a vibrating twin-bell alarm clock. Bottom panel shows the back silhouette of a composed executive seated by a tall minimalist hotel window checking a phone at 7am beside a small desk clock. Crisp sketchy brush outlines, atmospheric morning haze, clean empty upper sky band and clean quiet lower floor band.</pre>
+                </div>
+                <div class="prompt-block">
+                  <div class="prompt-top">
+                    <span>Omni 1.2 Flash（I2Vモーション）</span>
+                    <button type="button" class="copy-btn" data-copy-target="plan-a-c01-omni">コピー</button>
+                  </div>
+                  <pre id="plan-a-c01-omni">Subtle hand-drawn 2D ink-and-wash animation. Locked-off split-screen camera. Both twin-bell clocks give one gentle trembling vibration with sketched ink motion lines while the two back-view silhouettes stay softly hunched in cool morning haze, subtle paper texture boil, steady calm pacing.</pre>
+                </div>
+              </div>
+            </details>
+          </div>
+        </article>
+        
+        <article class="cut-card" data-mood="tension_accent">
+          <div class="cut-visual">
+            <svg class="sb-svg" viewBox="0 0 180 320" width="180" height="320" role="img" aria-label="CUT 02｜00:04–00:10 会社員｜頭の前ズレ">
+  <rect x="1" y="1" width="178" height="318" rx="10" fill="#ECEEEF" stroke="#5A5F65" stroke-width="1.4"/>
+  <!-- Meta strip above safe heading -->
+  <circle cx="14" cy="14" r="3.2" fill="#C84B31"/>
+  <text x="22" y="16.8" font-size="7.2" font-weight="600" fill="#4A5250" font-family="'Noto Sans JP',sans-serif" letter-spacing="0.4">CUT 02｜00:04–00:10</text>
+  <!-- Upper safe heading band (y=24..54, zero overlap with illustration) -->
+  <rect x="10" y="26" width="160" height="30" rx="5" fill="#1C2521"/>
+  <text x="90" y="45" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FAF8F5" font-family="'Noto Sans JP',sans-serif" letter-spacing="0.4">会社員｜頭の前ズレ</text>
+  <!-- Open central illustration zone (y=66..248) -->
+  
+          <rect x="10" y="68" width="160" height="180" rx="4" fill="#E0E3E6" stroke="#2C3135" stroke-width="0.9"/>
+          <!-- Train strap background hints -->
+          <line x1="10" y1="88" x2="170" y2="88" stroke="#7A8289" stroke-width="0.9"/>
+          <line x1="42" y1="88" x2="42" y2="112" stroke="#7A8289" stroke-width="0.9"/>
+          <circle cx="42" cy="117" r="5" fill="none" stroke="#7A8289" stroke-width="1"/>
+          <line x1="138" y1="88" x2="138" y2="112" stroke="#7A8289" stroke-width="0.9"/>
+          <circle cx="138" cy="117" r="5" fill="none" stroke="#7A8289" stroke-width="1"/>
+          <!-- subtle background crowd washes -->
+          <path d="M18 248 L18 170 Q30 156 44 172 L44 248 Z" fill="#CBD0D5" opacity="0.65"/>
+          <path d="M138 248 L138 166 Q152 152 164 168 L164 248 Z" fill="#CBD0D5" opacity="0.65"/>
+          <!-- Side-profile slumped worker -->
+          <path d="M44 248 C48 212 58 178 79 162 L94 170 C89 196 86 220 88 248 Z" fill="#2A3036"/>
+          <!-- forward head -->
+          <ellipse cx="97" cy="146" rx="14" ry="16" fill="#262A2E" transform="rotate(24 97 146)"/>
+          <!-- arm holding tiny phone -->
+          <path d="M84 196 Q104 202 120 198 L124 204 Q102 212 80 206 Z" fill="#32383E"/>
+          <rect x="119" y="186" width="6" height="14" rx="1" fill="#F8F9FA" stroke="#262A2E" stroke-width="0.6" transform="rotate(14 122 193)"/>
+          <!-- Vermilion tension bleed: front neck & below collarbone -->
+          <ellipse cx="89" cy="164" rx="13" ry="10" fill="#C84B31" opacity="0.58"/>
+          <ellipse cx="88" cy="176" rx="18" ry="8" fill="#C84B31" opacity="0.35"/>
+          <circle cx="91" cy="162" r="4" fill="#C84B31" opacity="0.88"/>
+          <!-- Bowling ball metaphor hanging from front of neck -->
+          <line x1="108" y1="158" x2="128" y2="196" stroke="#262A2E" stroke-width="0.9" stroke-dasharray="2.5 2"/>
+          <circle cx="132" cy="212" r="16" fill="#23282D" stroke="#181C20" stroke-width="1"/>
+          <circle cx="127" cy="206" r="1.4" fill="#DCE0E2"/>
+          <circle cx="132" cy="204" r="1.4" fill="#DCE0E2"/>
+          <circle cx="130" cy="209" r="1.4" fill="#DCE0E2"/>
+          <path d="M123 218 Q132 225 142 218" fill="none" stroke="#535C64" stroke-width="0.7"/>
+          <text x="16" y="82" font-size="6.5" fill="#474E54" font-family="'Noto Sans JP',sans-serif">08:15 電車 → 10:30 PC</text>
+        
+  <!-- Lower safe caption band (y=258..300, zero overlap with illustration) -->
+  <rect x="10" y="260" width="160" height="40" rx="6" fill="#FAF8F5" stroke="#C84B31" stroke-width="1.3"/>
+  <text x="90" y="283" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1C2521" font-family="'Noto Sans JP',sans-serif">首の前にボウリング玉</text>
+  <text x="90" y="311" text-anchor="middle" font-size="6.1" fill="#6E7572" font-family="'Noto Sans JP',sans-serif">9:16 安全域ガイド（中央開放）</text>
+</svg>
+          </div>
+          <div class="cut-body">
+            <div class="cut-head">
+              <span class="cut-no">CUT 02</span>
+              <span class="cut-time">00:04–00:10（6秒）</span>
+              <span class="mood-pill pill-tension_accent">朱色の緊張</span>
+            </div>
+            <h3 class="cut-title">THEREFORE｜会社員</h3>
+            <p class="cut-camera">画角：横移動のゆっくりパン</p>
+
+            <div class="field-box">
+              <span class="f-label">映像の内容</span>
+              <p>08:15 満員電車の吊り革から10:30の灰色のPCデスクへ自然に連なる横顔シルエット。うつむく頭のすぐ前から細い鎖で重たいボウリング玉がぶら下がるシュール水墨描写。首の前側と鎖骨の下だけが朱色（#C84B31）のインクでじわっと滲む。</p>
+            </div>
+            <div class="field-box voice-box">
+              <span class="f-label">声の演技台本（5.4 モーラ/秒）</span>
+              <p class="voice-line">会社員は、うつむき続ける1日。[間0.25s] 首の前側と鎖骨の下が、ずっと緊張します。</p>
+            </div>
+            <div class="field-grid">
+              <div class="field-mini">
+                <span class="f-label">上部見出し／下部字幕</span>
+                <p>上：<strong>会社員｜頭の前ズレ</strong><br>下：<strong>首の前にボウリング玉</strong></p>
+              </div>
+              <div class="field-mini">
+                <span class="f-label">物理動作音</span>
+                <p>遠い電車の小さな走行音（0.0–0.8s・極小フェードアウト）</p>
+              </div>
+            </div>
+            <div class="insight-bar">
+              <span>納得の仕掛け：</span>「ボウリング玉」の0.3秒比喩で頭の重さを視覚化し、首の前側と鎖骨の下の緊張へ直結させる。
+            </div>
+
+            <details class="prompt-drawer">
+              <summary class="drawer-toggle">制作プロンプトを開く（静止画・動画化）</summary>
+              <div class="drawer-inner">
+                <div class="prompt-block">
+                  <div class="prompt-top">
+                    <span>Nano Banana 3（2Kキーフレーム）</span>
+                    <button type="button" class="copy-btn" data-copy-target="plan-a-c02-nb3">コピー</button>
+                  </div>
+                  <pre id="plan-a-c02-nb3">Hand-drawn 2D charcoal ink and wash vertical 9:16 frame, side-profile silhouette of a commuter leaning forward over a glowing phone inside a crowded monochrome train transitioning into office light. A heavy vintage bowling ball hangs gently from an inked cord right in front of the tilted head as a quiet visual metaphor. Strictly desaturated charcoal and slate grey wash except for a single selective vermilion red #C84B31 watercolor bleed across the front of the neck and just below the collarbone. Sketchy ink lines, matte gouache paper grain, spacious empty upper margin and clean dark lower edge.</pre>
+                </div>
+                <div class="prompt-block">
+                  <div class="prompt-top">
+                    <span>Omni 1.2 Flash（I2Vモーション）</span>
+                    <button type="button" class="copy-btn" data-copy-target="plan-a-c02-omni">コピー</button>
+                  </div>
+                  <pre id="plan-a-c02-omni">Slow gentle horizontal drift in hand-drawn 2D ink-and-wash style. Single side-profile silhouette remains looking slightly downward as the hanging bowling ball gives one slow heavy downward sway and the vermilion #C84B31 watercolor tint softly deepens below the collarbone.</pre>
+                </div>
+              </div>
+            </details>
+          </div>
+        </article>
+        
+        <article class="cut-card" data-mood="tension_accent">
+          <div class="cut-visual">
+            <svg class="sb-svg" viewBox="0 0 180 320" width="180" height="320" role="img" aria-label="CUT 03｜00:10–00:16 経営者｜息のロック">
+  <rect x="1" y="1" width="178" height="318" rx="10" fill="#ECEEEF" stroke="#5A5F65" stroke-width="1.4"/>
+  <!-- Meta strip above safe heading -->
+  <circle cx="14" cy="14" r="3.2" fill="#C84B31"/>
+  <text x="22" y="16.8" font-size="7.2" font-weight="600" fill="#4A5250" font-family="'Noto Sans JP',sans-serif" letter-spacing="0.4">CUT 03｜00:10–00:16</text>
+  <!-- Upper safe heading band (y=24..54, zero overlap with illustration) -->
+  <rect x="10" y="26" width="160" height="30" rx="5" fill="#1C2521"/>
+  <text x="90" y="45" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FAF8F5" font-family="'Noto Sans JP',sans-serif" letter-spacing="0.4">経営者｜息のロック</text>
+  <!-- Open central illustration zone (y=66..248) -->
+  
+          <rect x="10" y="68" width="160" height="180" rx="4" fill="#DDE1E4" stroke="#2C3135" stroke-width="0.9"/>
+          <!-- Tall conference blinds -->
+          <rect x="20" y="78" width="140" height="84" fill="#CFD4D9" stroke="#687078" stroke-width="0.6"/>
+          <g stroke="#B4BCC3" stroke-width="0.7">
+            <line x1="20" y1="90" x2="160" y2="90"/><line x1="20" y1="102" x2="160" y2="102"/>
+            <line x1="20" y1="114" x2="160" y2="114"/><line x1="20" y1="126" x2="160" y2="126"/>
+            <line x1="20" y1="138" x2="160" y2="138"/><line x1="20" y1="150" x2="160" y2="150"/>
+          </g>
+          <!-- Looming heavy grey stone slab resting behind shoulders -->
+          <path d="M52 90 L132 82 L144 176 L46 184 Z" fill="#7D848B" stroke="#2C3135" stroke-width="1.2" opacity="0.9"/>
+          <path d="M62 104 L118 98 M58 134 L130 128 M66 158 L112 154" stroke="#5E646A" stroke-width="0.9" opacity="0.6"/>
+          <path d="M132 82 L142 86 L152 178 L144 176 Z" fill="#5A6168"/>
+          <!-- Crisp upright executive 3/4 back silhouette -->
+          <ellipse cx="90" cy="146" rx="11.5" ry="13" fill="#23282C"/>
+          <path d="M63 248 L67 174 C69 164 78 160 90 160 C102 160 111 164 113 174 L117 248 Z" fill="#262C32"/>
+          <!-- Chair edge -->
+          <line x1="56" y1="248" x2="124" y2="248" stroke="#181C20" stroke-width="1.4"/>
+          <!-- 3 restrained vermilion tension blooms: jaw, solar plexus, deep lower back -->
+          <circle cx="99" cy="153" r="6" fill="#C84B31" opacity="0.78"/>
+          <circle cx="99" cy="153" r="10.5" fill="#C84B31" opacity="0.28"/>
+          <circle cx="92" cy="196" r="7.5" fill="#C84B31" opacity="0.65"/>
+          <circle cx="92" cy="196" r="13" fill="#C84B31" opacity="0.25"/>
+          <circle cx="88" cy="224" r="9.5" fill="#C84B31" opacity="0.78"/>
+          <circle cx="88" cy="224" r="16" fill="#C84B31" opacity="0.3"/>
+          <text x="16" y="82" font-size="6.5" fill="#474E54" font-family="'Noto Sans JP',sans-serif">13:40 移動 → 16:00 会議</text>
+        
+  <!-- Lower safe caption band (y=258..300, zero overlap with illustration) -->
+  <rect x="10" y="260" width="160" height="40" rx="6" fill="#FAF8F5" stroke="#C84B31" stroke-width="1.3"/>
+  <text x="90" y="283" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1C2521" font-family="'Noto Sans JP',sans-serif">奥歯と腰の奥が固まる</text>
+  <text x="90" y="311" text-anchor="middle" font-size="6.1" fill="#6E7572" font-family="'Noto Sans JP',sans-serif">9:16 安全域ガイド（中央開放）</text>
+</svg>
+          </div>
+          <div class="cut-body">
+            <div class="cut-head">
+              <span class="cut-no">CUT 03</span>
+              <span class="cut-time">00:10–00:16（6秒）</span>
+              <span class="mood-pill pill-tension_accent">朱色の緊張</span>
+            </div>
+            <h3 class="cut-title">BUT｜経営者</h3>
+            <p class="cut-camera">画角：斜め後ろからの静かな寄り</p>
+
+            <div class="field-box">
+              <span class="f-label">映像の内容</span>
+              <p>13:40 移動中の後部座席から16:00 会議室の斜め後ろ姿。一見まっすぐ美しい背筋だが、両肩がわずかに上がり、背後に巨大な灰色の石板を静かに背負うシュール水墨描写。奥歯（顎の横）・みぞおち・腰の奥の3点だけが朱色（#C84B31）に滲む。</p>
+            </div>
+            <div class="field-box voice-box">
+              <span class="f-label">声の演技台本（5.5 モーラ/秒）</span>
+              <p class="voice-line">でも経営者は、姿勢がきれいでも、気が抜けません。[間0.2s] 奥歯を噛み、みぞおちと腰の奥が緊張します。</p>
+            </div>
+            <div class="field-grid">
+              <div class="field-mini">
+                <span class="f-label">上部見出し／下部字幕</span>
+                <p>上：<strong>経営者｜息のロック</strong><br>下：<strong>奥歯と腰の奥が固まる</strong></p>
+              </div>
+              <div class="field-mini">
+                <span class="f-label">物理動作音</span>
+                <p>静寂ベース（わずかな紙の擦れ気配のみ）</p>
+              </div>
+            </div>
+            <div class="insight-bar">
+              <span>納得の仕掛け：</span>「見た目がきれい＝楽」の思い込みを壊し、経営者が最もハッとする無意識の緊張ポイントを言語化する。
+            </div>
+
+            <details class="prompt-drawer">
+              <summary class="drawer-toggle">制作プロンプトを開く（静止画・動画化）</summary>
+              <div class="drawer-inner">
+                <div class="prompt-block">
+                  <div class="prompt-top">
+                    <span>Nano Banana 3（2Kキーフレーム）</span>
+                    <button type="button" class="copy-btn" data-copy-target="plan-a-c03-nb3">コピー</button>
+                  </div>
+                  <pre id="plan-a-c03-nb3">Hand-drawn 2D charcoal ink and wash vertical 9:16 frame, three-quarter back view silhouette of a sharply dressed business leader seated upright inside a minimalist monochrome conference room with tall blinds. Visually rising behind the straight back rests a towering weathered grey stone slab carried quietly on the shoulders as an ink metaphor. Strictly desaturated graphite and cool ash washes except for three restrained vermilion red #C84B31 ink blooms at the jaw edge, solar plexus area, and deep lower back. Fine charcoal linework, ample quiet upper space and open lower margin.</pre>
+                </div>
+                <div class="prompt-block">
+                  <div class="prompt-top">
+                    <span>Omni 1.2 Flash（I2Vモーション）</span>
+                    <button type="button" class="copy-btn" data-copy-target="plan-a-c03-omni">コピー</button>
+                  </div>
+                  <pre id="plan-a-c03-omni">Slow subtle push-in from behind in hand-drawn 2D ink-and-wash style. The upright back silhouette holds a taut rigid stillness carrying the massive grey stone slab, with gentle rising vermilion #C84B31 ink pulses slowly spreading at the jaw edge and deep lower back.</pre>
+                </div>
+              </div>
+            </details>
+          </div>
+        </article>
+        
+        <article class="cut-card" data-mood="tension_accent">
+          <div class="cut-visual">
+            <svg class="sb-svg" viewBox="0 0 180 320" width="180" height="320" role="img" aria-label="CUT 04｜00:16–00:22 夜｜休んでいるのに">
+  <rect x="1" y="1" width="178" height="318" rx="10" fill="#ECEEEF" stroke="#5A5F65" stroke-width="1.4"/>
+  <!-- Meta strip above safe heading -->
+  <circle cx="14" cy="14" r="3.2" fill="#C84B31"/>
+  <text x="22" y="16.8" font-size="7.2" font-weight="600" fill="#4A5250" font-family="'Noto Sans JP',sans-serif" letter-spacing="0.4">CUT 04｜00:16–00:22</text>
+  <!-- Upper safe heading band (y=24..54, zero overlap with illustration) -->
+  <rect x="10" y="26" width="160" height="30" rx="5" fill="#1C2521"/>
+  <text x="90" y="45" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FAF8F5" font-family="'Noto Sans JP',sans-serif" letter-spacing="0.4">夜｜休んでいるのに</text>
+  <!-- Open central illustration zone (y=66..248) -->
+  
+          <!-- Upper night room: worker on bed -->
+          <rect x="10" y="68" width="160" height="84" rx="4" fill="#32383F" stroke="#1E2226" stroke-width="0.9"/>
+          <!-- rain streaks on window -->
+          <rect x="116" y="76" width="44" height="36" fill="#464E57" stroke="#23282C" stroke-width="0.7"/>
+          <g stroke="#9BA4AD" stroke-width="0.6" opacity="0.6">
+            <line x1="126" y1="78" x2="122" y2="108"/><line x1="138" y1="78" x2="134" y2="108"/><line x1="150" y1="78" x2="146" y2="108"/>
+          </g>
+          <path d="M18 144 Q64 134 156 140 L156 152 L18 152 Z" fill="#454C54"/>
+          <!-- curled silhouette -->
+          <ellipse cx="52" cy="128" rx="9" ry="8" fill="#181C20"/>
+          <path d="M58 134 C72 118 100 120 112 138 L62 142 Z" fill="#1E2328"/>
+          <rect x="38" y="132" width="6" height="4" rx="1" fill="#E8ECF0"/>
+          <!-- lingering vermilion neck -->
+          <circle cx="58" cy="130" r="6.5" fill="#C84B31" opacity="0.8"/>
+          <circle cx="58" cy="130" r="12" fill="#C84B31" opacity="0.32"/>
+          <text x="16" y="81" font-size="6.5" fill="#CFD5DC" font-family="'Noto Sans JP',sans-serif">21:30 ベッドの上</text>
+
+          <line x1="10" y1="158" x2="170" y2="158" stroke="#1C2521" stroke-width="1.2" stroke-dasharray="3 2"/>
+
+          <!-- Lower night room: executive on sofa -->
+          <rect x="10" y="164" width="160" height="84" rx="4" fill="#2B3137" stroke="#1B1F23" stroke-width="0.9"/>
+          <rect x="18" y="172" width="44" height="38" fill="#3F4750" stroke="#22272C" stroke-width="0.7"/>
+          <g stroke="#9BA4AD" stroke-width="0.6" opacity="0.55">
+            <line x1="28" y1="174" x2="24" y2="206"/><line x1="40" y1="174" x2="36" y2="206"/><line x1="52" y1="174" x2="48" y2="206"/>
+          </g>
+          <!-- sofa -->
+          <path d="M36 226 L154 226 L154 246 L36 246 Z" fill="#434B53"/>
+          <path d="M138 206 L156 206 L156 246 L138 246 Z" fill="#3A4148"/>
+          <!-- resting diagonally back -->
+          <ellipse cx="122" cy="206" rx="8.5" ry="9" fill="#181C20"/>
+          <path d="M116 213 C96 218 76 226 52 232 L56 238 L120 226 Z" fill="#1D2227"/>
+          <!-- lingering vermilion lower back -->
+          <circle cx="92" cy="226" r="8" fill="#C84B31" opacity="0.82"/>
+          <circle cx="92" cy="226" r="14" fill="#C84B31" opacity="0.34"/>
+          <text x="114" y="177" font-size="6.5" fill="#CFD5DC" font-family="'Noto Sans JP',sans-serif">21:30 ソファの上</text>
+        
+  <!-- Lower safe caption band (y=258..300, zero overlap with illustration) -->
+  <rect x="10" y="260" width="160" height="40" rx="6" fill="#FAF8F5" stroke="#C84B31" stroke-width="1.3"/>
+  <text x="90" y="283" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1C2521" font-family="'Noto Sans JP',sans-serif">緊張は抜けていない</text>
+  <text x="90" y="311" text-anchor="middle" font-size="6.1" fill="#6E7572" font-family="'Noto Sans JP',sans-serif">9:16 安全域ガイド（中央開放）</text>
+</svg>
+          </div>
+          <div class="cut-body">
+            <div class="cut-head">
+              <span class="cut-no">CUT 04</span>
+              <span class="cut-time">00:16–00:22（6秒）</span>
+              <span class="mood-pill pill-tension_accent">朱色の緊張</span>
+            </div>
+            <h3 class="cut-title">BUT｜夜の罠</h3>
+            <p class="cut-camera">画角：やや俯瞰の固定引き</p>
+
+            <div class="field-box">
+              <span class="f-label">映像の内容</span>
+              <p>21:30。暗い灰色の部屋でソファやベッドへ倒れ込む2人の後ろ姿（上下2分割）。スマホの光だけが手元を白く照らすが、会社員の首の前側・経営者の腰の奥の朱色インクは1ミリも薄れず残っている。</p>
+            </div>
+            <div class="field-box voice-box">
+              <span class="f-label">声の演技台本（5.1 モーラ/秒）</span>
+              <p class="voice-line">[小声・ボソッ] 帰って横になっても、その緊張は、まだ残ったまま。</p>
+            </div>
+            <div class="field-grid">
+              <div class="field-mini">
+                <span class="f-label">上部見出し／下部字幕</span>
+                <p>上：<strong>夜｜休んでいるのに</strong><br>下：<strong>緊張は抜けていない</strong></p>
+              </div>
+              <div class="field-mini">
+                <span class="f-label">物理動作音</span>
+                <p>静寂ベース（布のわずかな沈み音 0.0–0.5s）</p>
+              </div>
+            </div>
+            <div class="insight-bar">
+              <span>納得の仕掛け：</span>「寝ているのに疲れが取れない」という夜の共感痛点を突き、次の発見へ気持ちを引き込む。
+            </div>
+
+            <details class="prompt-drawer">
+              <summary class="drawer-toggle">制作プロンプトを開く（静止画・動画化）</summary>
+              <div class="drawer-inner">
+                <div class="prompt-block">
+                  <div class="prompt-top">
+                    <span>Nano Banana 3（2Kキーフレーム）</span>
+                    <button type="button" class="copy-btn" data-copy-target="plan-a-c04-nb3">コピー</button>
+                  </div>
+                  <pre id="plan-a-c04-nb3">Hand-drawn 2D charcoal ink and wash vertical 9:16 frame, high-angle quiet night room divided into two muted dark slate horizontal strips. Top strip shows the back silhouette of an office worker curled sideways on a narrow bed holding a faint glowing phone. Bottom strip shows the back silhouette of an executive resting diagonally across a dark sofa with shoulders still subtly lifted. Cool rain-grey ink textures across both rooms while selective vermilion red #C84B31 ink stains linger steadily on the front neck and lower back. Generous uncluttered top and bottom bands.</pre>
+                </div>
+                <div class="prompt-block">
+                  <div class="prompt-top">
+                    <span>Omni 1.2 Flash（I2Vモーション）</span>
+                    <button type="button" class="copy-btn" data-copy-target="plan-a-c04-omni">コピー</button>
+                  </div>
+                  <pre id="plan-a-c04-omni">Still locked-off slightly overhead hand-drawn 2D ink-and-wash shot. Rain streaks quietly outside the distant window pane while both back silhouettes stay motionless on bed and sofa, their vermilion #C84B31 tension marks glowing softly steady in the dim night wash.</pre>
+                </div>
+              </div>
+            </details>
+          </div>
+        </article>
+        
+        <article class="cut-card" data-mood="tension_accent">
+          <div class="cut-visual">
+            <svg class="sb-svg" viewBox="0 0 180 320" width="180" height="320" role="img" aria-label="CUT 05｜00:22–00:27 共通する本当の正体">
+  <rect x="1" y="1" width="178" height="318" rx="10" fill="#ECEEEF" stroke="#5A5F65" stroke-width="1.4"/>
+  <!-- Meta strip above safe heading -->
+  <circle cx="14" cy="14" r="3.2" fill="#C84B31"/>
+  <text x="22" y="16.8" font-size="7.2" font-weight="600" fill="#4A5250" font-family="'Noto Sans JP',sans-serif" letter-spacing="0.4">CUT 05｜00:22–00:27</text>
+  <!-- Upper safe heading band (y=24..54, zero overlap with illustration) -->
+  <rect x="10" y="26" width="160" height="30" rx="5" fill="#1C2521"/>
+  <text x="90" y="45" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FAF8F5" font-family="'Noto Sans JP',sans-serif" letter-spacing="0.4">共通する本当の正体</text>
+  <!-- Open central illustration zone (y=66..248) -->
+  
+          <rect x="10" y="68" width="160" height="180" rx="4" fill="#E6E7E4" stroke="#2C3135" stroke-width="0.9"/>
+          <!-- Medical notebook torso side silhouette -->
+          <path d="M68 92 C78 90 92 94 94 108 C96 116 93 124 89 130 C92 146 106 164 114 190 C118 208 112 228 106 248 L52 248 C50 220 48 188 56 162 C62 144 68 134 68 122 Z"
+                fill="#D4D7D8" stroke="#2C3135" stroke-width="1.2"/>
+          <!-- delicate ribcage contour lines -->
+          <g fill="none" stroke="#535A60" stroke-width="0.9" stroke-linecap="round">
+            <path d="M74 156 Q96 162 104 176"/>
+            <path d="M70 168 Q94 176 104 192"/>
+            <path d="M67 182 Q92 190 101 206"/>
+            <path d="M65 196 Q88 204 97 220"/>
+          </g>
+          <!-- single vermilion connecting ribbon from collarbone down front ribs -->
+          <path d="M88 138 Q103 162 103 196" fill="none" stroke="#C84B31" stroke-width="3.6" stroke-linecap="round" opacity="0.85"/>
+          <path d="M88 138 Q103 162 103 196" fill="none" stroke="#C84B31" stroke-width="8" stroke-linecap="round" opacity="0.22"/>
+          <circle cx="88" cy="138" r="5" fill="#C84B31" opacity="0.9"/>
+          <!-- short stalled breath curls in upper chest -->
+          <path d="M98 114 Q112 110 116 118 Q119 124 111 128" fill="none" stroke="#C84B31" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="2.5 2"/>
+          <path d="M124 128 Q134 124 138 132" fill="none" stroke="#7A8289" stroke-width="0.9" stroke-linecap="round" stroke-dasharray="2 2"/>
+          <text x="16" y="83" font-size="6.5" fill="#474E54" font-family="'Noto Sans JP',sans-serif">共通点：鎖骨の下と肋骨</text>
+          <text x="116" y="144" font-size="6" fill="#A03824" font-family="'Noto Sans JP',sans-serif">浅い呼吸</text>
+        
+  <!-- Lower safe caption band (y=258..300, zero overlap with illustration) -->
+  <rect x="10" y="260" width="160" height="40" rx="6" fill="#FAF8F5" stroke="#C84B31" stroke-width="1.3"/>
+  <text x="90" y="283" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1C2521" font-family="'Noto Sans JP',sans-serif">吐く息が浅くなる</text>
+  <text x="90" y="311" text-anchor="middle" font-size="6.1" fill="#6E7572" font-family="'Noto Sans JP',sans-serif">9:16 安全域ガイド（中央開放）</text>
+</svg>
+          </div>
+          <div class="cut-body">
+            <div class="cut-head">
+              <span class="cut-no">CUT 05</span>
+              <span class="cut-time">00:22–00:27（5秒）</span>
+              <span class="mood-pill pill-tension_accent">朱色の緊張</span>
+            </div>
+            <h3 class="cut-title">THEREFORE｜共通の正体</h3>
+            <p class="cut-camera">画角：静かなセンター固定</p>
+
+            <div class="field-box">
+              <span class="f-label">映像の内容</span>
+              <p>2人の横向き上半身シルエットが淡い和紙の中央で1つに重なり、鎖骨の下と肋骨のカーブが朱色（#C84B31）の1本の繊細なインク線で結ばれた解剖スケッチ風イラスト。呼吸の線が短く途中で止まっている。</p>
+            </div>
+            <div class="field-box voice-box">
+              <span class="f-label">声の演技台本（5.8 モーラ/秒）</span>
+              <p class="voice-line">タイプは違っても、最後に行きつくのは、鎖骨の下と肋骨の緊張。息が、浅くなります。</p>
+            </div>
+            <div class="field-grid">
+              <div class="field-mini">
+                <span class="f-label">上部見出し／下部字幕</span>
+                <p>上：<strong>共通する本当の正体</strong><br>下：<strong>吐く息が浅くなる</strong></p>
+              </div>
+              <div class="field-mini">
+                <span class="f-label">物理動作音</span>
+                <p>なし（声の明瞭さを際立たせる静寂）</p>
+              </div>
+            </div>
+            <div class="insight-bar">
+              <span>納得の仕掛け：</span>2タイプの違いを1つの共通点（鎖骨の下と肋骨の緊張＝浅い呼吸）に束ね、視聴者全員が試したくなる理由を作る。
+            </div>
+
+            <details class="prompt-drawer">
+              <summary class="drawer-toggle">制作プロンプトを開く（静止画・動画化）</summary>
+              <div class="drawer-inner">
+                <div class="prompt-block">
+                  <div class="prompt-top">
+                    <span>Nano Banana 3（2Kキーフレーム）</span>
+                    <button type="button" class="copy-btn" data-copy-target="plan-a-c05-nb3">コピー</button>
+                  </div>
+                  <pre id="plan-a-c05-nb3">Minimalist hand-drawn 2D medical notebook ink-and-wash vertical 9:16 illustration on textured cool grey washi paper. Centered side-profile torso silhouette drawn in delicate charcoal contour lines depicting a calm ribcage structure beneath the collarbone. One single fine vermilion red #C84B31 brush line connects the area below the collarbone down along the front ribs, showing short delicate inked breath curls lingering high in the upper chest. Museum-grade editorial simplicity, soft matte shading, wide clean upper and lower margins.</pre>
+                </div>
+                <div class="prompt-block">
+                  <div class="prompt-top">
+                    <span>Omni 1.2 Flash（I2Vモーション）</span>
+                    <button type="button" class="copy-btn" data-copy-target="plan-a-c05-omni">コピー</button>
+                  </div>
+                  <pre id="plan-a-c05-omni">Locked-off poetic 2D ink-and-wash animation. Inside the calm side-profile torso sketch, the delicate vermilion #C84B31 brush line along the collarbone and front ribs gently tightens inward as tiny sketched breath curls rise and stop shallowly at the upper chest.</pre>
+                </div>
+              </div>
+            </details>
+          </div>
+        </article>
+        
+        <article class="cut-card" data-mood="warm_release">
+          <div class="cut-visual">
+            <svg class="sb-svg" viewBox="0 0 180 320" width="180" height="320" role="img" aria-label="CUT 06｜00:27–00:35 まずは6秒、吐き切る">
+  <rect x="1" y="1" width="178" height="318" rx="10" fill="#FAF5EA" stroke="#B88E3E" stroke-width="1.4"/>
+  <!-- Meta strip above safe heading -->
+  <circle cx="14" cy="14" r="3.2" fill="#D4A843"/>
+  <text x="22" y="16.8" font-size="7.2" font-weight="600" fill="#4A5250" font-family="'Noto Sans JP',sans-serif" letter-spacing="0.4">CUT 06｜00:27–00:35</text>
+  <!-- Upper safe heading band (y=24..54, zero overlap with illustration) -->
+  <rect x="10" y="26" width="160" height="30" rx="5" fill="#1B3B2B"/>
+  <text x="90" y="45" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FAF8F5" font-family="'Noto Sans JP',sans-serif" letter-spacing="0.4">まずは6秒、吐き切る</text>
+  <!-- Open central illustration zone (y=66..248) -->
+  
+          <defs>
+            <linearGradient id="g-a06" x1="0" y1="0" x2="1" y2="0.4">
+              <stop offset="0%" stop-color="#D4D8DB"/>
+              <stop offset="52%" stop-color="#F2E4C8"/>
+              <stop offset="100%" stop-color="#FAF3E2"/>
+            </linearGradient>
+          </defs>
+          <rect x="10" y="68" width="160" height="180" rx="4" fill="url(#g-a06)" stroke="#B88E3E" stroke-width="0.9"/>
+          <!-- warm sunlight rays -->
+          <polygon points="96,68 170,68 170,180 62,248 26,248" fill="#D4A843" opacity="0.18"/>
+          <!-- shoulder / collarbone close-up in linen shirt -->
+          <path d="M36 248 L42 178 C46 154 68 142 96 140 C122 140 144 156 148 182 L152 248 Z" fill="#EFE7D8" stroke="#6E5A3E" stroke-width="1"/>
+          <!-- neck/collar silhouette cropped smoothly -->
+          <path d="M74 142 L78 106 L112 106 L116 142 Z" fill="#E6D5BF" stroke="#6E5A3E" stroke-width="0.8"/>
+          <!-- collarbone curved ink lines -->
+          <path d="M62 156 Q82 162 94 156 Q108 162 128 156" fill="none" stroke="#8C7454" stroke-width="1" stroke-linecap="round"/>
+          <!-- delicate open hand placing fingertips softly below collarbone -->
+          <path d="M126 206 C118 190 108 176 98 164 C95 161 90 163 92 168 L102 186 L88 170 C85 167 80 170 83 174 L98 196 L88 182 C85 180 81 183 84 187 L102 212 Z"
+                fill="#E8D7C1" stroke="#6E5A3E" stroke-width="0.8"/>
+          <!-- dissolving vermilion glow turning into warm gold -->
+          <ellipse cx="90" cy="166" rx="16" ry="7" fill="#C84B31" opacity="0.22"/>
+          <path d="M60 156 Q86 148 134 150" fill="none" stroke="#D4A843" stroke-width="1.3" stroke-dasharray="3 2"/>
+          <!-- downward exhale shoulder easing arrows -->
+          <path d="M44 154 L44 176 M40 171 L44 176 L48 171" fill="none" stroke="#B88E3E" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M144 154 L144 176 M140 171 L144 176 L148 171" fill="none" stroke="#B88E3E" stroke-width="1.2" stroke-linecap="round"/>
+          <!-- long serene exhale ribbon -->
+          <path d="M96 116 Q132 108 158 122" fill="none" stroke="#B88E3E" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M100 124 Q134 118 160 132" fill="none" stroke="#D4A843" stroke-width="0.9" stroke-linecap="round" opacity="0.8"/>
+          <text x="16" y="83" font-size="6.5" fill="#7D5E23" font-family="'Noto Sans JP',sans-serif">吸う前に、6秒吐き切る</text>
+        
+  <!-- Lower safe caption band (y=258..300, zero overlap with illustration) -->
+  <rect x="10" y="260" width="160" height="40" rx="6" fill="#FFFFFF" stroke="#B88E3E" stroke-width="1.3"/>
+  <text x="90" y="283" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1C2521" font-family="'Noto Sans JP',sans-serif">鎖骨の下をなでて脱力</text>
+  <text x="90" y="311" text-anchor="middle" font-size="6.1" fill="#6E7572" font-family="'Noto Sans JP',sans-serif">9:16 安全域ガイド（中央開放）</text>
+</svg>
+          </div>
+          <div class="cut-body">
+            <div class="cut-head">
+              <span class="cut-no">CUT 06</span>
+              <span class="cut-time">00:27–00:35（8秒）</span>
+              <span class="mood-pill pill-warm_release">温光の脱力</span>
+            </div>
+            <h3 class="cut-title">転換｜6秒吐き切りケア</h3>
+            <p class="cut-camera">画角：肩越し手元のクローズアップ</p>
+
+            <div class="field-box">
+              <span class="f-label">映像の内容</span>
+              <p>後ろ斜め〜手元のクローズアップ（正面顔は映さない）。鎖骨の下に指先をそっと当て、口から長く細く吐くイメージに合わせて両肩がフッと下がる。朱色のインクがさらさらと水へ溶け、冷たい灰色の部屋へ朝の黄金光（#D4A843）とウォームリネン色（#FAF8F5）が一気に満ちていく。</p>
+            </div>
+            <div class="field-box voice-box">
+              <span class="f-label">声の演技台本（5.0 モーラ/秒）</span>
+              <p class="voice-line">[やさしく・5.0モーラ/秒] 鎖骨の下に指を当てて。[間0.3s] 吸う前に、口から6秒、細く吐き切る。[間0.35s] 肩をストンと、脱力。</p>
+            </div>
+            <div class="field-grid">
+              <div class="field-mini">
+                <span class="f-label">上部見出し／下部字幕</span>
+                <p>上：<strong>まずは6秒、吐き切る</strong><br>下：<strong>鎖骨の下をなでて脱力</strong></p>
+              </div>
+              <div class="field-mini">
+                <span class="f-label">物理動作音</span>
+                <p>静かな衣擦れ＋柔らかい息づかい（発話裏の極小環境音）</p>
+              </div>
+            </div>
+            <div class="insight-bar">
+              <span>納得の仕掛け：</span>今すぐ画面の前で真似できる1アクション。「吸う前に吐き切る」という逆転の一手で体感が即座に変わる。
+            </div>
+
+            <details class="prompt-drawer">
+              <summary class="drawer-toggle">制作プロンプトを開く（静止画・動画化）</summary>
+              <div class="drawer-inner">
+                <div class="prompt-block">
+                  <div class="prompt-top">
+                    <span>Nano Banana 3（2Kキーフレーム）</span>
+                    <button type="button" class="copy-btn" data-copy-target="plan-a-c06-nb3">コピー</button>
+                  </div>
+                  <pre id="plan-a-c06-nb3">Hand-drawn 2D ink and watercolor vertical 9:16 close-up frame seen from a calm shoulder-level side-back angle focusing on gentle hands placing fingertips just below the collarbone while shoulders relax softly downward. As the vermilion ink dissipates like warm pigment in water, rich golden morning sunlight #D4A843 and warm linen paper tones #FAF8F5 bloom gently across the textured room walls and linen shirt. Expressive delicate brush strokes, soft warm editorial atmosphere, generous clean upper and lower margins.</pre>
+                </div>
+                <div class="prompt-block">
+                  <div class="prompt-top">
+                    <span>Omni 1.2 Flash（I2Vモーション）</span>
+                    <button type="button" class="copy-btn" data-copy-target="plan-a-c06-omni">コピー</button>
+                  </div>
+                  <pre id="plan-a-c06-omni">Slow tender 2D watercolor-and-ink animation. Static close-up from side-back angle as the fingertips rest softly below the collarbone, the shoulders visibly drop downward with a long calm exhale, and warm golden sunlight #D4A843 gradually washes across the formerly cool grey room.</pre>
+                </div>
+              </div>
+            </details>
+          </div>
+        </article>
+        
+        <article class="cut-card" data-mood="warm_release">
+          <div class="cut-visual">
+            <svg class="sb-svg" viewBox="0 0 180 320" width="180" height="320" role="img" aria-label="CUT 07｜00:35–00:40 気合じゃなかった">
+  <rect x="1" y="1" width="178" height="318" rx="10" fill="#FAF5EA" stroke="#B88E3E" stroke-width="1.4"/>
+  <!-- Meta strip above safe heading -->
+  <circle cx="14" cy="14" r="3.2" fill="#D4A843"/>
+  <text x="22" y="16.8" font-size="7.2" font-weight="600" fill="#4A5250" font-family="'Noto Sans JP',sans-serif" letter-spacing="0.4">CUT 07｜00:35–00:40</text>
+  <!-- Upper safe heading band (y=24..54, zero overlap with illustration) -->
+  <rect x="10" y="26" width="160" height="30" rx="5" fill="#1B3B2B"/>
+  <text x="90" y="45" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FAF8F5" font-family="'Noto Sans JP',sans-serif" letter-spacing="0.4">気合じゃなかった</text>
+  <!-- Open central illustration zone (y=66..248) -->
+  
+          <defs>
+            <linearGradient id="g-a07" x1="0" y1="0" x2="0.8" y2="1">
+              <stop offset="0%" stop-color="#FAF6EB"/>
+              <stop offset="55%" stop-color="#F1E2BE"/>
+              <stop offset="100%" stop-color="#E4D4B0"/>
+            </linearGradient>
+          </defs>
+          <rect x="10" y="68" width="160" height="180" rx="4" fill="url(#g-a07)" stroke="#B88E3E" stroke-width="0.9"/>
+          <!-- tall bright window -->
+          <rect x="64" y="78" width="88" height="120" fill="#FFFDF8" stroke="#9C8458" stroke-width="0.9"/>
+          <line x1="108" y1="78" x2="108" y2="198" stroke="#B8A37C" stroke-width="0.7"/>
+          <line x1="64" y1="138" x2="152" y2="138" stroke="#B8A37C" stroke-width="0.7"/>
+          <!-- sheer curtain -->
+          <path d="M64 78 Q78 134 62 198 L76 198 Q88 134 78 78 Z" fill="#F6EFE2" opacity="0.85"/>
+          <!-- diagonal warm sunlight across floor -->
+          <polygon points="64,198 152,198 170,248 24,248" fill="#D4A843" opacity="0.22"/>
+          <!-- botanical green plant -->
+          <rect x="134" y="206" width="18" height="18" rx="2" fill="#8D7557"/>
+          <path d="M143 206 C132 186 124 176 130 166 C138 172 142 186 143 206 Z" fill="#1B3B2B"/>
+          <path d="M143 206 C154 184 162 174 156 162 C148 170 144 186 143 206 Z" fill="#2A5640"/>
+          <path d="M143 206 C140 182 140 166 144 156 C148 168 148 184 143 206 Z" fill="#1B3B2B"/>
+          <!-- serene relaxed back view silhouette -->
+          <ellipse cx="64" cy="146" rx="10" ry="11.5" fill="#2D3530"/>
+          <path d="M44 248 L48 174 C50 164 56 162 64 162 C72 162 78 164 80 174 L84 248 Z" fill="#3B463F"/>
+          <!-- light gold halo aura on relaxed shoulders -->
+          <path d="M46 164 Q64 155 82 164" fill="none" stroke="#D4A843" stroke-width="1.3" stroke-linecap="round"/>
+          <text x="16" y="83" font-size="6.5" fill="#6B5428" font-family="'Noto Sans JP',sans-serif">朝の光・力まず立つ</text>
+        
+  <!-- Lower safe caption band (y=258..300, zero overlap with illustration) -->
+  <rect x="10" y="260" width="160" height="40" rx="6" fill="#FFFFFF" stroke="#B88E3E" stroke-width="1.3"/>
+  <text x="90" y="283" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1C2521" font-family="'Noto Sans JP',sans-serif">姿勢と息だった</text>
+  <text x="90" y="311" text-anchor="middle" font-size="6.1" fill="#6E7572" font-family="'Noto Sans JP',sans-serif">9:16 安全域ガイド（中央開放）</text>
+</svg>
+          </div>
+          <div class="cut-body">
+            <div class="cut-head">
+              <span class="cut-no">CUT 07</span>
+              <span class="cut-time">00:35–00:40（5秒）</span>
+              <span class="mood-pill pill-warm_release">温光の脱力</span>
+            </div>
+            <h3 class="cut-title">余韻｜肯定の1行</h3>
+            <p class="cut-camera">画角：静かな引き（窓辺の光）</p>
+
+            <div class="field-box">
+              <span class="f-label">映像の内容</span>
+              <p>温かい朝日と深いボタニカルグリーンの鉢植えが揺れる窓辺に立つ、力まず背筋が軽く伸びた後ろ姿。肩から石板もボウリング玉も消え、柔らかな黄金色の光が背中を包む（非顔シネマティック演出）。</p>
+            </div>
+            <div class="field-box voice-box">
+              <span class="f-label">声の演技台本（5.1 モーラ/秒）</span>
+              <p class="voice-line">[穏やかに] 休めていなかったのは、気合じゃない。[間0.25s] 姿勢と、息でした。</p>
+            </div>
+            <div class="field-grid">
+              <div class="field-mini">
+                <span class="f-label">上部見出し／下部字幕</span>
+                <p>上：<strong>気合じゃなかった</strong><br>下：<strong>姿勢と息だった</strong></p>
+              </div>
+              <div class="field-mini">
+                <span class="f-label">物理動作音</span>
+                <p>静かな朝の空気感（微かな葉擦れ気配のみ）</p>
+              </div>
+            </div>
+            <div class="insight-bar">
+              <span>納得の仕掛け：</span>自分を責めがちな視聴者（特にまじめな会社員・経営者）の心の荷を下ろし、ブランドへの深い信頼を残す。
+            </div>
+
+            <details class="prompt-drawer">
+              <summary class="drawer-toggle">制作プロンプトを開く（静止画・動画化）</summary>
+              <div class="drawer-inner">
+                <div class="prompt-block">
+                  <div class="prompt-top">
+                    <span>Nano Banana 3（2Kキーフレーム）</span>
+                    <button type="button" class="copy-btn" data-copy-target="plan-a-c07-nb3">コピー</button>
+                  </div>
+                  <pre id="plan-a-c07-nb3">Hand-drawn 2D ink and watercolor vertical 9:16 wide shot, calm back view silhouette of a relaxed person standing beside a tall sunlit apartment window with sheer cream curtains and a potted deep botanical green #1B3B2B plant. Warm golden morning light #D4A843 and soft linen cream #FAF8F5 fill the serene air with lightness, posture gently upright and shoulders resting softly down. Airy editorial watercolor washes, delicate ink linework, spacious clean top sky and clean wooden floor margin.</pre>
+                </div>
+                <div class="prompt-block">
+                  <div class="prompt-top">
+                    <span>Omni 1.2 Flash（I2Vモーション）</span>
+                    <button type="button" class="copy-btn" data-copy-target="plan-a-c07-omni">コピー</button>
+                  </div>
+                  <pre id="plan-a-c07-omni">Slow gentle pull-back in hand-drawn 2D watercolor style. Warm morning sunlight drifts across the wooden floor while the sheer linen curtains billow softly beside the tranquil back silhouette whose shoulders remain easy and relaxed.</pre>
+                </div>
+              </div>
+            </details>
+          </div>
+        </article>
+        
+        <article class="cut-card" data-mood="warm_release">
+          <div class="cut-visual">
+            <svg class="sb-svg" viewBox="0 0 180 320" width="180" height="320" role="img" aria-label="CUT 08｜00:40–00:42 今すぐ確かめて">
+  <rect x="1" y="1" width="178" height="318" rx="10" fill="#FAF5EA" stroke="#B88E3E" stroke-width="1.4"/>
+  <!-- Meta strip above safe heading -->
+  <circle cx="14" cy="14" r="3.2" fill="#D4A843"/>
+  <text x="22" y="16.8" font-size="7.2" font-weight="600" fill="#4A5250" font-family="'Noto Sans JP',sans-serif" letter-spacing="0.4">CUT 08｜00:40–00:42</text>
+  <!-- Upper safe heading band (y=24..54, zero overlap with illustration) -->
+  <rect x="10" y="26" width="160" height="30" rx="5" fill="#1B3B2B"/>
+  <text x="90" y="45" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FAF8F5" font-family="'Noto Sans JP',sans-serif" letter-spacing="0.4">今すぐ確かめて</text>
+  <!-- Open central illustration zone (y=66..248) -->
+  
+          <rect x="10" y="68" width="160" height="180" rx="4" fill="#F8F1E1" stroke="#B88E3E" stroke-width="0.9"/>
+          <!-- wood bedside table -->
+          <rect x="10" y="206" width="160" height="42" fill="#DECBA8" stroke="#A68C60" stroke-width="0.8"/>
+          <!-- soft loop ring -->
+          <path d="M40 158 A50 50 0 1 1 68 202" fill="none" stroke="#D4A843" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <path d="M64 198 L68 202 L62 204" fill="none" stroke="#D4A843" stroke-width="1.2" stroke-linecap="round"/>
+          <!-- vintage twin-bell clock -->
+          <circle cx="70" cy="126" r="10" fill="#D4A843" opacity="0.85" stroke="#5A4728" stroke-width="1"/>
+          <circle cx="110" cy="126" r="10" fill="#D4A843" opacity="0.85" stroke="#5A4728" stroke-width="1"/>
+          <line x1="74" y1="192" x2="66" y2="206" stroke="#5A4728" stroke-width="2" stroke-linecap="round"/>
+          <line x1="106" y1="192" x2="114" y2="206" stroke="#5A4728" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="90" cy="162" r="34" fill="#FAF8F5" stroke="#5A4728" stroke-width="1.6"/>
+          <circle cx="90" cy="162" r="29" fill="none" stroke="#C5B293" stroke-width="0.8"/>
+          <!-- clock marks -->
+          <line x1="90" y1="136" x2="90" y2="141" stroke="#5A4728" stroke-width="1.1"/>
+          <line x1="116" y1="162" x2="111" y2="162" stroke="#5A4728" stroke-width="1.1"/>
+          <line x1="90" y1="188" x2="90" y2="183" stroke="#5A4728" stroke-width="1.1"/>
+          <line x1="64" y1="162" x2="69" y2="162" stroke="#5A4728" stroke-width="1.1"/>
+          <!-- 7:00 hands -->
+          <line x1="90" y1="162" x2="90" y2="142" stroke="#1B3B2B" stroke-width="1.6" stroke-linecap="round"/>
+          <line x1="90" y1="162" x2="77" y2="174" stroke="#1B3B2B" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="90" cy="162" r="2.2" fill="#B88E3E"/>
+          <text x="16" y="83" font-size="6.5" fill="#6B5428" font-family="'Noto Sans JP',sans-serif">翌朝07:00 → 00:00へ循環</text>
+        
+  <!-- Lower safe caption band (y=258..300, zero overlap with illustration) -->
+  <rect x="10" y="260" width="160" height="40" rx="6" fill="#FFFFFF" stroke="#B88E3E" stroke-width="1.3"/>
+  <text x="90" y="276" text-anchor="middle" font-size="8.2" font-weight="700" fill="#1C2521" font-family="'Noto Sans JP',sans-serif">どっち型？ 1：首の前</text><text x="90" y="289" text-anchor="middle" font-size="8.2" font-weight="700" fill="#1C2521" font-family="'Noto Sans JP',sans-serif">2：息が浅い</text>
+  <text x="90" y="311" text-anchor="middle" font-size="6.1" fill="#6E7572" font-family="'Noto Sans JP',sans-serif">9:16 安全域ガイド（中央開放）</text>
+</svg>
+          </div>
+          <div class="cut-body">
+            <div class="cut-head">
+              <span class="cut-no">CUT 08</span>
+              <span class="cut-time">00:40–00:42（2秒）</span>
+              <span class="mood-pill pill-warm_release">温光の脱力</span>
+            </div>
+            <h3 class="cut-title">ループ｜片手1秒CTA</h3>
+            <p class="cut-camera">画角：静かな目覚まし寄り</p>
+
+            <div class="field-box">
+              <span class="f-label">映像の内容</span>
+              <p>翌朝の穏やかな光が差す枕元のアナログ目覚まし時計クローズアップ。長針がカチッと7:00へ静かに重なり、Cut 1（00:00）へ自然につながる無限ループ着地。</p>
+            </div>
+            <div class="field-box voice-box">
+              <span class="f-label">声の演技台本（6.0 モーラ/秒）</span>
+              <p class="voice-line">あなたはどっち？ 1か2で教えて。</p>
+            </div>
+            <div class="field-grid">
+              <div class="field-mini">
+                <span class="f-label">上部見出し／下部字幕</span>
+                <p>上：<strong>今すぐ確かめて</strong><br>下：<strong>どっち型？ 1：首の前 ／ 2：息が浅い</strong></p>
+              </div>
+              <div class="field-mini">
+                <span class="f-label">物理動作音</span>
+                <p>時計の小さなカチッ音（1.4–1.6s）</p>
+              </div>
+            </div>
+            <div class="insight-bar">
+              <span>納得の仕掛け：</span>変換不要の「1」か「2」だけでコメントを発生させ、読んでいる間に裏で2周目の再生へ自然に入れる。
+            </div>
+
+            <details class="prompt-drawer">
+              <summary class="drawer-toggle">制作プロンプトを開く（静止画・動画化）</summary>
+              <div class="drawer-inner">
+                <div class="prompt-block">
+                  <div class="prompt-top">
+                    <span>Nano Banana 3（2Kキーフレーム）</span>
+                    <button type="button" class="copy-btn" data-copy-target="plan-a-c08-nb3">コピー</button>
+                  </div>
+                  <pre id="plan-a-c08-nb3">Hand-drawn 2D ink and watercolor vertical 9:16 close-up of a serene vintage twin-bell alarm clock resting on a minimalist wooden bedside table bathed in warm linen cream #FAF8F5 and pale golden dawn light #D4A843. Delicate charcoal outlines, clean clock dial approaching seven o&#x27;clock, tranquil soft morning shadows, expansive uncluttered upper and lower margin space.</pre>
+                </div>
+                <div class="prompt-block">
+                  <div class="prompt-top">
+                    <span>Omni 1.2 Flash（I2Vモーション）</span>
+                    <button type="button" class="copy-btn" data-copy-target="plan-a-c08-omni">コピー</button>
+                  </div>
+                  <pre id="plan-a-c08-omni">Locked-off subtle hand-drawn 2D watercolor close-up. The delicate minute hand of the bedside alarm clock moves gently upright onto the seven o&#x27;clock mark as pale morning light shifts subtly toward cool dawn, creating a serene seamless loop back to the opening frame.</pre>
+                </div>
+              </div>
+            </details>
+          </div>
+        </article>
+        
+      </div>
+
+      <div class="section-heading">
+        <span class="kicker">SNS &amp; REVIEW</span>
+        <h3>投稿文・固定コメント設計（導線分離）</h3>
+      </div>
+      <div class="sns-grid">
+        <div class="sns-card">
+          <div class="prompt-top">
+            <span>X 親ポスト（外部URLなし）</span>
+            <button type="button" class="copy-btn" data-copy-target="plan-a-x-parent">コピー</button>
+          </div>
+          <pre id="plan-a-x-parent" class="sns-pre">同じ「疲れた」でも、会社員と経営者では固まる場所が真逆です。
+
+・会社員：首の前側と鎖骨の下
+・経営者：奥歯・みぞおち・腰の奥
+
+でも最後に辿り着く共通点は「息の浅さ」。今、どっちに近いですか？ 1（首の前）／2（息が浅い）で教えてください。</pre>
+        </div>
+        <div class="sns-card">
+          <div class="prompt-top">
+            <span>X 2投稿目（3D筋膜図鑑・案内）</span>
+            <button type="button" class="copy-btn" data-copy-target="plan-a-x-reply">コピー</button>
+          </div>
+          <pre id="plan-a-x-reply" class="sns-pre">動画の6秒吐き切りケア、まず1回だけ試してみてください。
+
+体と心の緊張がどこに繋がっているか、スマホから無料3D筋膜図鑑で見られます。
+https://rootonchiro.com/3d-anatomy/
+
+Rootonカイロプラクティック｜WHO基準カイロプラクター 杉山</pre>
+        </div>
+        <div class="sns-card sns-wide">
+          <div class="prompt-top">
+            <span>YouTube Shorts / IG / TikTok 公式固定コメント</span>
+            <button type="button" class="copy-btn" data-copy-target="plan-a-pinned">コピー</button>
+          </div>
+          <pre id="plan-a-pinned" class="sns-pre">あなたはどっち型でしたか？
+1：首の前側がつらい
+2：気づくと息が浅い
+
+数字1文字だけで教えてください。
+夜にもう一度見返せるように保存しておくと便利です。
+
+痛みの原因（Root）を探し、体と心の緊張（tone）を整える。無料3D筋膜図鑑や詳細はプロフィール・ホームページ（Rootonカイロプラクティック）からどうぞ。</pre>
+          <p class="hash-line">タグ：<code>#Mrボディハック #呼吸と姿勢 #働き方と疲れ</code></p>
+        </div>
+      </div>
+
+      <div class="section-heading">
+        <span class="kicker">QUALITY CHECK</span>
+        <h3>3視点チェック結果</h3>
+      </div>
+      <div class="wr-grid"><div class="wr-card"><div class="wr-head"><strong>毒舌視聴者チェック</strong><span class="pass-badge">PASS</span></div><p>前置き・説教・自慢話を全削除。冒頭4秒で「上下2分割の比較」と日常比喩（ボウリング玉／石板）が両方入るので、会社員も経営者も自分の話として手を止める。</p></div><div class="wr-card"><div class="wr-head"><strong>声優・音響監督チェック</strong><span class="pass-badge">PASS</span></div><p>全カット1文22字以内・5.0〜6.0モーラ/秒・等倍指定。指示語をゼロにして「首の前側」「鎖骨の下」「奥歯」「みぞおち」「腰の奥」と耳だけで0.1秒で触れる具体部位に統一した。</p></div><div class="wr-card"><div class="wr-head"><strong>ゾロ法務・ブランド監査</strong><span class="pass-badge">PASS</span></div><p>医療広告上の禁止表現・難解外来語・政治的分断表現0件。体の状態は「緊張」と「脱力」のみで統一し、正面顔アップ0回（後ろ姿・横シルエット・手元のみ）。</p></div></div>
+    </section>
+    
+    
+    <section id="panel-plan-b" class="plan-panel is-hidden" role="tabpanel" aria-labelledby="tab-plan-b">
+      <div class="plan-hero-card">
+        <div class="plan-kicker">企画B ／ 44秒・全8カット</div>
+        <h2>日本人が「なぜか毎日しんどい」本当の理由</h2>
+        <p class="plan-sub">世界の休み方 vs 日本のまじめさ</p>
+        <div class="plan-meta-strip">
+          <span><strong>フック型</strong>：肯定反転フック＋日常比喩</span>
+          <span><strong>届く相手</strong>：「ちゃんと休んでいるはずなのに毎日重たい」日本中のまじめな大人・海外視聴者にも好意的に届く肯定型ストーリー</span>
+          <span><strong>ループ接続</strong>：Cut 8（41–44s）の昼12:30の穏やかな空へ溶ける光が、Cut 1（00–04s）の公園ベンチの空へつなぎ目なく循環する。</span>
+        </div>
+        <div class="metaphor-grid"><div class="metaphor-card"><span class="m-label">日本のまじめさ</span><p class="m-text">見えない“気遣いスーツ”のボタンを夜まで留めっぱなし</p></div><div class="metaphor-card"><span class="m-label">呼吸の状態</span><p class="m-text">息が細いストロー1本分しか通らない</p></div></div>
+      </div>
+
+      <div class="arc-card">
+        <div class="sec-mini-head">色彩と感情の流れ</div>
+        <div class="arc-bar"><div class="arc-seg" style="width:23%;background:#B88E3E;" title="00–10s 対比と世界の休み方"><span>00–10s</span></div><div class="arc-seg" style="width:39%;background:#C84B31;" title="10–27s 気遣いの朱色"><span>10–27s</span></div><div class="arc-seg" style="width:38%;background:#D4A843;" title="27–44s ボタン解放の温光"><span>27–44s</span></div></div>
+        <ul class="arc-legend"><li><i style="background:#B88E3E"></i><strong>00–10s 対比と世界の休み方</strong>：陽だまりの公園ベンチ vs 灰色のデスク</li><li><i style="background:#C84B31"></i><strong>10–27s 気遣いの朱色</strong>：肩・胸の前側・ストロー呼吸が滲む</li><li><i style="background:#D4A843"></i><strong>27–44s ボタン解放の温光</strong>：鎖骨と手のひらを開いて世界が明るくなる</li></ul>
+      </div>
+
+      <details class="chain-drawer">
+        <summary class="drawer-toggle">物語の因果チェーン（全7ステップ）＆ 音響方針</summary>
+        <div class="drawer-inner">
+          <ol class="chain-list"><li>【入口】日本人が疲れやすいのは心が弱いからではなく、日中の「休み方」と「姿勢」の違いにある。</li><li>【対比】世界の休み方は昼の公園や窓辺でまず体をひらき、胸の前側と肋骨をゆったり動かす時間がある。</li><li>【BUT】日本人は優しくて気遣うからこそ、満員電車で肩をすぼめ、会議で息をひそめ、見えない気遣いスーツを夜まで着続ける。</li><li>【THEREFORE】胸の前側が緊張し続け、呼吸が細いストロー1本分しか通らなくなる。</li><li>【気づき】心にゆとりが消えたのではなく、胸が閉じて息が入れなかっただけだった。</li><li>【転換・ケア】鎖骨の下を外へなで、手のひらを正面へ開いて長く吐きながら脱力すると、ボタンが外れるように色と光が戻る。</li><li>【着地】優しさはそのままでいい、まず体のボタンだけ外そうという肯定の余韻でループする。</li></ol>
+          <div class="audio-note-grid">
+            <div class="audio-note"><strong>語りの方針</strong><p>誰かを批判する冷たさではなく、がんばりすぎる人の肩にそっと手を添えるような温かい声（5.0〜5.7モーラ/秒）。「優しさは、そのままでいい」で静かに間を取り、心に深く着地させる。</p></div>
+            <div class="audio-note"><strong>音の使い方</strong><p>AI動画の元音は全剥離。使用するのは①公園の木々の小さな風音（Cut 1–2冒頭・極小）②電車の遠いドア気配（Cut 3冒頭）③シャツの柔らかな布擦れ音（Cut 6）の物理音のみ。煽り音・装飾音は一切なし。</p></div>
+          </div>
+        </div>
+      </details>
+
+      <div class="section-heading">
+        <span class="kicker">STORYBOARD</span>
+        <h3>全8カット 絵コンテ・演技台本</h3>
+      </div>
+      <div class="cuts-grid">
+        
+        <article class="cut-card" data-mood="warm_contrast">
+          <div class="cut-visual">
+            <svg class="sb-svg" viewBox="0 0 180 320" width="180" height="320" role="img" aria-label="CUT 01｜00:00–00:04 日本人が疲れやすい">
+  <rect x="1" y="1" width="178" height="318" rx="10" fill="#F4EFE6" stroke="#8C7B5C" stroke-width="1.4"/>
+  <!-- Meta strip above safe heading -->
+  <circle cx="14" cy="14" r="3.2" fill="#B88E3E"/>
+  <text x="22" y="16.8" font-size="7.2" font-weight="600" fill="#4A5250" font-family="'Noto Sans JP',sans-serif" letter-spacing="0.4">CUT 01｜00:00–00:04</text>
+  <!-- Upper safe heading band (y=24..54, zero overlap with illustration) -->
+  <rect x="10" y="26" width="160" height="30" rx="5" fill="#1B3B2B"/>
+  <text x="90" y="45" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FAF8F5" font-family="'Noto Sans JP',sans-serif" letter-spacing="0.4">日本人が疲れやすい</text>
+  <!-- Open central illustration zone (y=66..248) -->
+  
+          <!-- Upper warm sunlit park bench -->
+          <rect x="10" y="68" width="160" height="84" rx="4" fill="#F6ECD3" stroke="#B88E3E" stroke-width="0.9"/>
+          <!-- soft botanical tree foliage -->
+          <circle cx="32" cy="84" r="18" fill="#1B3B2B" opacity="0.72"/>
+          <circle cx="150" cy="80" r="22" fill="#2A5640" opacity="0.65"/>
+          <circle cx="122" cy="76" r="12" fill="#1B3B2B" opacity="0.45"/>
+          <!-- wooden bench -->
+          <rect x="34" y="124" width="112" height="10" rx="1.5" fill="#C4A068" stroke="#785C32" stroke-width="0.7"/>
+          <rect x="34" y="138" width="112" height="6" fill="#A8844E"/>
+          <!-- open relaxed back view looking up -->
+          <ellipse cx="90" cy="108" rx="8.5" ry="9.5" fill="#2F3B33"/>
+          <path d="M74 148 L78 122 C82 117 98 117 102 122 L106 148 Z" fill="#3B4940"/>
+          <path d="M62 124 Q74 120 82 123 M118 124 Q106 120 98 123" fill="none" stroke="#3B4940" stroke-width="4" stroke-linecap="round"/>
+          <text x="16" y="81" font-size="6.5" fill="#5A4728" font-family="'Noto Sans JP',sans-serif">12:30 世界の休み方</text>
+
+          <line x1="10" y1="158" x2="170" y2="158" stroke="#1C2521" stroke-width="1.2" stroke-dasharray="3 2"/>
+
+          <!-- Lower monochrome desk lunch -->
+          <rect x="10" y="164" width="160" height="84" rx="4" fill="#D4D8DC" stroke="#2C3135" stroke-width="0.9"/>
+          <!-- desk partition -->
+          <rect x="18" y="176" width="144" height="36" fill="#C2C7CC" stroke="#5E666E" stroke-width="0.6"/>
+          <!-- white bento box -->
+          <rect x="74" y="218" width="32" height="10" rx="1" fill="#F4F5F6" stroke="#383E44" stroke-width="0.8"/>
+          <!-- hunched shoulders worker -->
+          <ellipse cx="90" cy="204" rx="9" ry="9.5" fill="#24292E"/>
+          <path d="M68 248 C70 220 76 212 90 212 C104 212 110 220 112 248 Z" fill="#2B3137"/>
+          <rect x="114" y="216" width="6" height="10" rx="1" fill="#F0F2F4" stroke="#2B3137" stroke-width="0.5"/>
+          <text x="16" y="177" font-size="6.5" fill="#474E54" font-family="'Noto Sans JP',sans-serif">12:30 日本のデスク</text>
+        
+  <!-- Lower safe caption band (y=258..300, zero overlap with illustration) -->
+  <rect x="10" y="260" width="160" height="40" rx="6" fill="#FAF8F5" stroke="#6B6254" stroke-width="1.3"/>
+  <text x="90" y="283" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1C2521" font-family="'Noto Sans JP',sans-serif">本当の理由</text>
+  <text x="90" y="311" text-anchor="middle" font-size="6.1" fill="#6E7572" font-family="'Noto Sans JP',sans-serif">9:16 安全域ガイド（中央開放）</text>
+</svg>
+          </div>
+          <div class="cut-body">
+            <div class="cut-head">
+              <span class="cut-no">CUT 01</span>
+              <span class="cut-time">00:00–00:04（4秒）</span>
+              <span class="mood-pill pill-warm_contrast">暖色と墨の対比</span>
+            </div>
+            <h3 class="cut-title">導入｜昼12:30の対比</h3>
+            <p class="cut-camera">画角：固定引き（上下2分割）</p>
+
+            <div class="field-box">
+              <span class="f-label">映像の内容</span>
+              <p>昼12:30の上下2分割。上段は陽だまりの公園ベンチで胸をひらいて空を見上げる後ろ姿（淡い暖色水彩）。下段は灰色のオフィスデスクで肩をすぼめ白い弁当箱とスマホに顔をうずめる後ろ姿（冷たいモノクロ水墨）。</p>
+            </div>
+            <div class="field-box voice-box">
+              <span class="f-label">声の演技台本（5.5 モーラ/秒）</span>
+              <p class="voice-line">[静かに] 日本人が疲れやすいのは、弱いからじゃありません。</p>
+            </div>
+            <div class="field-grid">
+              <div class="field-mini">
+                <span class="f-label">上部見出し／下部字幕</span>
+                <p>上：<strong>日本人が疲れやすい</strong><br>下：<strong>本当の理由</strong></p>
+              </div>
+              <div class="field-mini">
+                <span class="f-label">物理動作音</span>
+                <p>遠い木々の風音（0.0–0.7s・極小）</p>
+              </div>
+            </div>
+            <div class="insight-bar">
+              <span>納得の仕掛け：</span>「自分がダメなのかな」というモヤモヤを冒頭4秒で否定し、安心と好奇心を同時に生む。
+            </div>
+
+            <details class="prompt-drawer">
+              <summary class="drawer-toggle">制作プロンプトを開く（静止画・動画化）</summary>
+              <div class="drawer-inner">
+                <div class="prompt-block">
+                  <div class="prompt-top">
+                    <span>Nano Banana 3（2Kキーフレーム）</span>
+                    <button type="button" class="copy-btn" data-copy-target="plan-b-c01-nb3">コピー</button>
+                  </div>
+                  <pre id="plan-b-c01-nb3">Hand-drawn 2D ink and watercolor vertical 9:16 storyboard split horizontally into two atmospheric contrast panels. Top panel shows the back silhouette of a person seated comfortably on a sunlit wooden park bench at 12:30pm leaning slightly open toward soft golden sky light #D4A843 and botanical green trees #1B3B2B. Bottom panel shows the back silhouette of a quiet worker hunched closely over a white lunchbox and phone inside a desaturated slate-grey monochrome office cubicle. Expressive sketchy ink contours, clean calm top sky band and uncluttered bottom margin.</pre>
+                </div>
+                <div class="prompt-block">
+                  <div class="prompt-top">
+                    <span>Omni 1.2 Flash（I2Vモーション）</span>
+                    <button type="button" class="copy-btn" data-copy-target="plan-b-c01-omni">コピー</button>
+                  </div>
+                  <pre id="plan-b-c01-omni">Locked-off hand-drawn 2D ink-and-wash split animation. Tree leaves sway lightly overhead in warm golden midday breeze on the upper panel while cool fluorescent office stillness holds around the hunched back silhouette in the lower panel.</pre>
+                </div>
+              </div>
+            </details>
+          </div>
+        </article>
+        
+        <article class="cut-card" data-mood="warm_contrast">
+          <div class="cut-visual">
+            <svg class="sb-svg" viewBox="0 0 180 320" width="180" height="320" role="img" aria-label="CUT 02｜00:04–00:10 世界の休み方">
+  <rect x="1" y="1" width="178" height="318" rx="10" fill="#F4EFE6" stroke="#8C7B5C" stroke-width="1.4"/>
+  <!-- Meta strip above safe heading -->
+  <circle cx="14" cy="14" r="3.2" fill="#B88E3E"/>
+  <text x="22" y="16.8" font-size="7.2" font-weight="600" fill="#4A5250" font-family="'Noto Sans JP',sans-serif" letter-spacing="0.4">CUT 02｜00:04–00:10</text>
+  <!-- Upper safe heading band (y=24..54, zero overlap with illustration) -->
+  <rect x="10" y="26" width="160" height="30" rx="5" fill="#1B3B2B"/>
+  <text x="90" y="45" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FAF8F5" font-family="'Noto Sans JP',sans-serif" letter-spacing="0.4">世界の休み方</text>
+  <!-- Open central illustration zone (y=66..248) -->
+  
+          <rect x="10" y="68" width="160" height="180" rx="4" fill="#F7EED8" stroke="#B88E3E" stroke-width="0.9"/>
+          <!-- cafe wide sunlit window -->
+          <rect x="20" y="80" width="140" height="92" fill="#FFFDF6" stroke="#9C8458" stroke-width="0.8"/>
+          <path d="M138 80 Q154 114 146 142" fill="#1B3B2B" opacity="0.25"/>
+          <circle cx="38" cy="100" r="18" fill="#1B3B2B" opacity="0.32"/>
+          <!-- bench backrest -->
+          <rect x="26" y="178" width="128" height="16" rx="2" fill="#C9A874" stroke="#85693C" stroke-width="0.8"/>
+          <!-- open-armed back silhouette leaning comfortably -->
+          <ellipse cx="90" cy="144" rx="11" ry="12.5" fill="#2E3A33"/>
+          <path d="M68 248 L72 174 C76 164 104 164 108 174 L112 248 Z" fill="#3B4940"/>
+          <path d="M44 182 Q64 168 78 174 M136 182 Q116 168 102 174" fill="none" stroke="#3B4940" stroke-width="8" stroke-linecap="round"/>
+          <!-- translucent golden expanding ribcage waves -->
+          <g fill="none" stroke="#D4A843" stroke-width="1.3" stroke-linecap="round">
+            <path d="M74 186 Q60 198 70 212"/>
+            <path d="M66 182 Q48 198 62 218" opacity="0.7"/>
+            <path d="M106 186 Q120 198 110 212"/>
+            <path d="M114 182 Q132 198 118 218" opacity="0.7"/>
+          </g>
+          <text x="16" y="83" font-size="6.5" fill="#6B5428" font-family="'Noto Sans JP',sans-serif">胸の前側と肋骨がひらく</text>
+        
+  <!-- Lower safe caption band (y=258..300, zero overlap with illustration) -->
+  <rect x="10" y="260" width="160" height="40" rx="6" fill="#FAF8F5" stroke="#6B6254" stroke-width="1.3"/>
+  <text x="90" y="283" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1C2521" font-family="'Noto Sans JP',sans-serif">胸を開いて脱力する</text>
+  <text x="90" y="311" text-anchor="middle" font-size="6.1" fill="#6E7572" font-family="'Noto Sans JP',sans-serif">9:16 安全域ガイド（中央開放）</text>
+</svg>
+          </div>
+          <div class="cut-body">
+            <div class="cut-head">
+              <span class="cut-no">CUT 02</span>
+              <span class="cut-time">00:04–00:10（6秒）</span>
+              <span class="mood-pill pill-warm_contrast">暖色と墨の対比</span>
+            </div>
+            <h3 class="cut-title">対比｜世界の休み方</h3>
+            <p class="cut-camera">画角：斜め後ろからの静かなパン</p>
+
+            <div class="field-box">
+              <span class="f-label">映像の内容</span>
+              <p>カフェの大きな窓辺や公園ベンチで、背もたれに体を預け腕を軽く広げて息を吐く後ろ姿。胸の前側と肋骨がゆったり左右へひらく動きを、淡い黄金色（#D4A843）の繊細な線画で静かに重ねて見せる。</p>
+            </div>
+            <div class="field-box voice-box">
+              <span class="f-label">声の演技台本（5.5 モーラ/秒）</span>
+              <p class="voice-line">世界の休み方は、まず体をひらきます。[間0.25s] 胸の前側と肋骨が、しっかり動く時間がある。</p>
+            </div>
+            <div class="field-grid">
+              <div class="field-mini">
+                <span class="f-label">上部見出し／下部字幕</span>
+                <p>上：<strong>世界の休み方</strong><br>下：<strong>胸を開いて脱力する</strong></p>
+              </div>
+              <div class="field-mini">
+                <span class="f-label">物理動作音</span>
+                <p>公園の穏やかな風の余韻（0.0–0.6s・極小）</p>
+              </div>
+            </div>
+            <div class="insight-bar">
+              <span>納得の仕掛け：</span>海外を礼賛しすぎず「休憩中に胸をひらく時間がある」という体のしくみだけを切り出すことで、誰でも納得できる。
+            </div>
+
+            <details class="prompt-drawer">
+              <summary class="drawer-toggle">制作プロンプトを開く（静止画・動画化）</summary>
+              <div class="drawer-inner">
+                <div class="prompt-block">
+                  <div class="prompt-top">
+                    <span>Nano Banana 3（2Kキーフレーム）</span>
+                    <button type="button" class="copy-btn" data-copy-target="plan-b-c02-nb3">コピー</button>
+                  </div>
+                  <pre id="plan-b-c02-nb3">Hand-drawn 2D ink and watercolor vertical 9:16 scene, serene three-quarter back view of a traveler resting back comfortably against a sunlit outdoor cafe bench beside a wide window, arms softly open along the backrest. Warm linen cream #FAF8F5 and soft golden afternoon wash #D4A843 brighten the surrounding leaves while delicate translucent golden contour lines gently trace the expanding front chest and side ribcage space. Editorial watercolor simplicity, airy top and bottom margins.</pre>
+                </div>
+                <div class="prompt-block">
+                  <div class="prompt-top">
+                    <span>Omni 1.2 Flash（I2Vモーション）</span>
+                    <button type="button" class="copy-btn" data-copy-target="plan-b-c02-omni">コピー</button>
+                  </div>
+                  <pre id="plan-b-c02-omni">Slow gentle side drift in hand-drawn 2D watercolor style. The seated back silhouette takes one spacious calm breath as the delicate golden ink lines around the chest and ribcage expand smoothly outward and soften down.</pre>
+                </div>
+              </div>
+            </details>
+          </div>
+        </article>
+        
+        <article class="cut-card" data-mood="tension_accent">
+          <div class="cut-visual">
+            <svg class="sb-svg" viewBox="0 0 180 320" width="180" height="320" role="img" aria-label="CUT 03｜00:10–00:16 日本の優しさと姿勢">
+  <rect x="1" y="1" width="178" height="318" rx="10" fill="#ECEEEF" stroke="#5A5F65" stroke-width="1.4"/>
+  <!-- Meta strip above safe heading -->
+  <circle cx="14" cy="14" r="3.2" fill="#C84B31"/>
+  <text x="22" y="16.8" font-size="7.2" font-weight="600" fill="#4A5250" font-family="'Noto Sans JP',sans-serif" letter-spacing="0.4">CUT 03｜00:10–00:16</text>
+  <!-- Upper safe heading band (y=24..54, zero overlap with illustration) -->
+  <rect x="10" y="26" width="160" height="30" rx="5" fill="#1C2521"/>
+  <text x="90" y="45" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FAF8F5" font-family="'Noto Sans JP',sans-serif" letter-spacing="0.4">日本の優しさと姿勢</text>
+  <!-- Open central illustration zone (y=66..248) -->
+  
+          <rect x="10" y="68" width="160" height="180" rx="4" fill="#DFE2E5" stroke="#2C3135" stroke-width="0.9"/>
+          <!-- Train vertical poles -->
+          <line x1="42" y1="68" x2="42" y2="248" stroke="#858C94" stroke-width="2"/>
+          <line x1="138" y1="68" x2="138" y2="248" stroke="#858C94" stroke-width="2"/>
+          <!-- close neighboring passenger silhouettes -->
+          <path d="M10 248 L10 156 Q28 140 50 162 L52 248 Z" fill="#B6BDC4" opacity="0.8"/>
+          <path d="M170 248 L170 154 Q152 138 130 160 L128 248 Z" fill="#B6BDC4" opacity="0.8"/>
+          <!-- considerate central commuter tucking both shoulders tightly inward -->
+          <ellipse cx="90" cy="142" rx="11" ry="12.5" fill="#23282D"/>
+          <path d="M64 248 L66 176 C67 162 76 158 90 158 C104 158 113 162 114 176 L116 248 Z" fill="#282E34"/>
+          <!-- inward pressure arrows -->
+          <path d="M52 180 L65 180 M60 176 L65 180 L60 184" fill="none" stroke="#4D555E" stroke-width="1"/>
+          <path d="M128 180 L115 180 M120 176 L115 180 L120 184" fill="none" stroke="#4D555E" stroke-width="1"/>
+          <!-- vertical row of symbolic fastened buttons -->
+          <line x1="90" y1="160" x2="90" y2="232" stroke="#D2D7DC" stroke-width="0.9"/>
+          <circle cx="90" cy="168" r="2.6" fill="#C84B31"/>
+          <circle cx="90" cy="182" r="2.6" fill="#C84B31"/>
+          <circle cx="90" cy="196" r="2.6" fill="#C84B31"/>
+          <circle cx="90" cy="210" r="2.6" fill="#DCE0E4" stroke="#535A60" stroke-width="0.7"/>
+          <circle cx="90" cy="224" r="2.6" fill="#DCE0E4" stroke="#535A60" stroke-width="0.7"/>
+          <!-- restrained vermilion blooms at front chest edges & neck side -->
+          <ellipse cx="78" cy="168" rx="9" ry="7" fill="#C84B31" opacity="0.45"/>
+          <ellipse cx="102" cy="168" rx="9" ry="7" fill="#C84B31" opacity="0.45"/>
+          <circle cx="80" cy="154" r="5" fill="#C84B31" opacity="0.58"/>
+          <text x="16" y="82" font-size="6.5" fill="#474E54" font-family="'Noto Sans JP',sans-serif">気遣いスーツのボタン</text>
+        
+  <!-- Lower safe caption band (y=258..300, zero overlap with illustration) -->
+  <rect x="10" y="260" width="160" height="40" rx="6" fill="#FAF8F5" stroke="#C84B31" stroke-width="1.3"/>
+  <text x="90" y="283" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1C2521" font-family="'Noto Sans JP',sans-serif">気遣うほど肩が丸まる</text>
+  <text x="90" y="311" text-anchor="middle" font-size="6.1" fill="#6E7572" font-family="'Noto Sans JP',sans-serif">9:16 安全域ガイド（中央開放）</text>
+</svg>
+          </div>
+          <div class="cut-body">
+            <div class="cut-head">
+              <span class="cut-no">CUT 03</span>
+              <span class="cut-time">00:10–00:16（6秒）</span>
+              <span class="mood-pill pill-tension_accent">朱色の緊張</span>
+            </div>
+            <h3 class="cut-title">BUT｜日本の優しさ</h3>
+            <p class="cut-camera">画角：ゆっくりとした寄り</p>
+
+            <div class="field-box">
+              <span class="f-label">映像の内容</span>
+              <p>冷たいモノクロ水墨へ転換。満員電車で隣に当たらないよう両肩をすぼめる後ろ姿と、会議で息をひそめる横姿が重なる。そのたびに見えないきついジャケットのボタンが首元まで留まり、胸の前側と首の横が朱色（#C84B31）に滲む。</p>
+            </div>
+            <div class="field-box voice-box">
+              <span class="f-label">声の演技台本（5.4 モーラ/秒）</span>
+              <p class="voice-line">でも日本人は、隣を気遣って肩をすぼめ、[間0.2s] 空気を読んで息をひそめます。</p>
+            </div>
+            <div class="field-grid">
+              <div class="field-mini">
+                <span class="f-label">上部見出し／下部字幕</span>
+                <p>上：<strong>日本の優しさと姿勢</strong><br>下：<strong>気遣うほど肩が丸まる</strong></p>
+              </div>
+              <div class="field-mini">
+                <span class="f-label">物理動作音</span>
+                <p>遠い電車の小さなドア閉気配（0.0–0.6s・極小）</p>
+              </div>
+            </div>
+            <div class="insight-bar">
+              <span>納得の仕掛け：</span>「電車で小さく座る」「会議で息を詰める」という日本特有の優しさを姿勢に結びつけ、批判ゼロで深い共感を生む。
+            </div>
+
+            <details class="prompt-drawer">
+              <summary class="drawer-toggle">制作プロンプトを開く（静止画・動画化）</summary>
+              <div class="drawer-inner">
+                <div class="prompt-block">
+                  <div class="prompt-top">
+                    <span>Nano Banana 3（2Kキーフレーム）</span>
+                    <button type="button" class="copy-btn" data-copy-target="plan-b-c03-nb3">コピー</button>
+                  </div>
+                  <pre id="plan-b-c03-nb3">Hand-drawn 2D charcoal ink and wash vertical 9:16 storyboard frame inside a cool grey monochrome commuter train carriage. Centered back-side silhouette of a considerate commuter gently tucking both shoulders inward to leave space for neighbors beside them. Fine symbolic inked buttons appear along an imagined tight jacket fastening all the way up to the collar. Strictly desaturated ash and slate ink washes except for delicate vermilion red #C84B31 watercolor blooms across the front chest and side of the neck. Clean open upper and lower margins.</pre>
+                </div>
+                <div class="prompt-block">
+                  <div class="prompt-top">
+                    <span>Omni 1.2 Flash（I2Vモーション）</span>
+                    <button type="button" class="copy-btn" data-copy-target="plan-b-c03-omni">コピー</button>
+                  </div>
+                  <pre id="plan-b-c03-omni">Slow steady push-in in hand-drawn 2D ink-and-wash style. The considerate silhouette draws the shoulders slightly inward as sketched ink buttons quietly fasten upward toward the collarbone and vermilion #C84B31 tint softly collects across the front chest.</pre>
+                </div>
+              </div>
+            </details>
+          </div>
+        </article>
+        
+        <article class="cut-card" data-mood="tension_accent">
+          <div class="cut-visual">
+            <svg class="sb-svg" viewBox="0 0 180 320" width="180" height="320" role="img" aria-label="CUT 04｜00:16–00:22 まじめさが生む緊張">
+  <rect x="1" y="1" width="178" height="318" rx="10" fill="#ECEEEF" stroke="#5A5F65" stroke-width="1.4"/>
+  <!-- Meta strip above safe heading -->
+  <circle cx="14" cy="14" r="3.2" fill="#C84B31"/>
+  <text x="22" y="16.8" font-size="7.2" font-weight="600" fill="#4A5250" font-family="'Noto Sans JP',sans-serif" letter-spacing="0.4">CUT 04｜00:16–00:22</text>
+  <!-- Upper safe heading band (y=24..54, zero overlap with illustration) -->
+  <rect x="10" y="26" width="160" height="30" rx="5" fill="#1C2521"/>
+  <text x="90" y="45" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FAF8F5" font-family="'Noto Sans JP',sans-serif" letter-spacing="0.4">まじめさが生む緊張</text>
+  <!-- Open central illustration zone (y=66..248) -->
+  
+          <rect x="10" y="68" width="160" height="180" rx="4" fill="#D2D7DC" stroke="#2C3135" stroke-width="0.9"/>
+          <!-- dusk desk -->
+          <rect x="114" y="198" width="56" height="50" fill="#AEB5BC" stroke="#4D555E" stroke-width="0.8"/>
+          <path d="M126 198 L138 176 L142 178 L132 198 Z" fill="#3B4249"/>
+          <!-- side-profile seated silhouette -->
+          <ellipse cx="82" cy="138" rx="13" ry="15" fill="#252A2F" transform="rotate(12 82 138)"/>
+          <path d="M44 248 C48 206 56 172 78 158 L98 168 C94 196 92 222 96 248 Z" fill="#282E34"/>
+          <!-- vermilion binding ribbon across front chest -->
+          <path d="M62 184 Q88 190 104 178" fill="none" stroke="#C84B31" stroke-width="5.5" stroke-linecap="round" opacity="0.85"/>
+          <path d="M62 184 Q88 190 104 178" fill="none" stroke="#C84B31" stroke-width="11" stroke-linecap="round" opacity="0.24"/>
+          <!-- single thin straw-like breath line squeezing upward -->
+          <rect x="78" y="152" width="4" height="56" rx="2" fill="#FAF8F5" opacity="0.72" stroke="#C84B31" stroke-width="0.7"/>
+          <path d="M80 144 L80 120 M76 126 L80 120 L84 126" fill="none" stroke="#C84B31" stroke-width="1" stroke-linecap="round"/>
+          <text x="108" y="138" font-size="6.2" fill="#A03824" font-family="'Noto Sans JP',sans-serif">細いストロー</text>
+          <text x="108" y="147" font-size="6.2" fill="#A03824" font-family="'Noto Sans JP',sans-serif">1本分の息</text>
+          <text x="16" y="82" font-size="6.5" fill="#474E54" font-family="'Noto Sans JP',sans-serif">18:30 まじめな夕方</text>
+        
+  <!-- Lower safe caption band (y=258..300, zero overlap with illustration) -->
+  <rect x="10" y="260" width="160" height="40" rx="6" fill="#FAF8F5" stroke="#C84B31" stroke-width="1.3"/>
+  <text x="90" y="283" text-anchor="middle" font-size="8.8" font-weight="700" fill="#1C2521" font-family="'Noto Sans JP',sans-serif">呼吸がストロー1本分に</text>
+  <text x="90" y="311" text-anchor="middle" font-size="6.1" fill="#6E7572" font-family="'Noto Sans JP',sans-serif">9:16 安全域ガイド（中央開放）</text>
+</svg>
+          </div>
+          <div class="cut-body">
+            <div class="cut-head">
+              <span class="cut-no">CUT 04</span>
+              <span class="cut-time">00:16–00:22（6秒）</span>
+              <span class="mood-pill pill-tension_accent">朱色の緊張</span>
+            </div>
+            <h3 class="cut-title">THEREFORE｜まじめさ</h3>
+            <p class="cut-camera">画角：横シルエット固定</p>
+
+            <div class="field-box">
+              <span class="f-label">映像の内容</span>
+              <p>夕方の灰色のデスクに座る横顔シルエット。朱色（#C84B31）の細い帯が胸の前側をそっと締めつけ、その内側を通る呼吸が細いストロー1本分しか通らない様子を静かな水墨透過イラストで表現する。</p>
+            </div>
+            <div class="field-box voice-box">
+              <span class="f-label">声の演技台本（5.6 モーラ/秒）</span>
+              <p class="voice-line">あなたが優しくて、まじめだから。[間0.25s] 胸の前側が緊張し続け、息が細いストローみたいになる。</p>
+            </div>
+            <div class="field-grid">
+              <div class="field-mini">
+                <span class="f-label">上部見出し／下部字幕</span>
+                <p>上：<strong>まじめさが生む緊張</strong><br>下：<strong>呼吸がストロー1本分に</strong></p>
+              </div>
+              <div class="field-mini">
+                <span class="f-label">物理動作音</span>
+                <p>なし（静かな空間）</p>
+              </div>
+            </div>
+            <div class="insight-bar">
+              <span>納得の仕掛け：</span>「優しくて、まじめだから」の肯定ワードで心を開かせた直後に、「ストロー1本分」の映像で呼吸の苦しさを一瞬で理解させる。
+            </div>
+
+            <details class="prompt-drawer">
+              <summary class="drawer-toggle">制作プロンプトを開く（静止画・動画化）</summary>
+              <div class="drawer-inner">
+                <div class="prompt-block">
+                  <div class="prompt-top">
+                    <span>Nano Banana 3（2Kキーフレーム）</span>
+                    <button type="button" class="copy-btn" data-copy-target="plan-b-c04-nb3">コピー</button>
+                  </div>
+                  <pre id="plan-b-c04-nb3">Hand-drawn 2D charcoal ink and wash vertical 9:16 editorial side-profile silhouette of a quiet worker seated at a dim grey evening desk. A single understated vermilion red #C84B31 inked ribbon gently binds across the rounded front chest, while a thin translucent line resembling one narrow drinking straw indicates a slender stream of breath rising into the upper throat. Muted graphite washes, poetic Japanese storybook melancholy, wide clean upper sky band and uncluttered bottom space.</pre>
+                </div>
+                <div class="prompt-block">
+                  <div class="prompt-top">
+                    <span>Omni 1.2 Flash（I2Vモーション）</span>
+                    <button type="button" class="copy-btn" data-copy-target="plan-b-c04-omni">コピー</button>
+                  </div>
+                  <pre id="plan-b-c04-omni">Locked-off subtle hand-drawn 2D ink-and-wash frame. Dusk rainlight drifts faintly across the grey desk wall while the narrow inked breath stream moves softly and thinly along the single straw-like line behind the vermilion #C84B31 chest band.</pre>
+                </div>
+              </div>
+            </details>
+          </div>
+        </article>
+        
+        <article class="cut-card" data-mood="tension_accent">
+          <div class="cut-visual">
+            <svg class="sb-svg" viewBox="0 0 180 320" width="180" height="320" role="img" aria-label="CUT 05｜00:22–00:27 心の問題じゃない">
+  <rect x="1" y="1" width="178" height="318" rx="10" fill="#ECEEEF" stroke="#5A5F65" stroke-width="1.4"/>
+  <!-- Meta strip above safe heading -->
+  <circle cx="14" cy="14" r="3.2" fill="#C84B31"/>
+  <text x="22" y="16.8" font-size="7.2" font-weight="600" fill="#4A5250" font-family="'Noto Sans JP',sans-serif" letter-spacing="0.4">CUT 05｜00:22–00:27</text>
+  <!-- Upper safe heading band (y=24..54, zero overlap with illustration) -->
+  <rect x="10" y="26" width="160" height="30" rx="5" fill="#1C2521"/>
+  <text x="90" y="45" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FAF8F5" font-family="'Noto Sans JP',sans-serif" letter-spacing="0.4">心の問題じゃない</text>
+  <!-- Open central illustration zone (y=66..248) -->
+  
+          <rect x="10" y="68" width="160" height="180" rx="4" fill="#323840" stroke="#1E2328" stroke-width="0.9"/>
+          <!-- pale sliver breaking high between night clouds -->
+          <path d="M36 96 Q90 80 146 98 Q90 92 36 96 Z" fill="#F2EEDF" opacity="0.78"/>
+          <path d="M18 106 Q70 96 160 110" fill="none" stroke="#858F9A" stroke-width="0.7" opacity="0.5"/>
+          <!-- crosswalk & rain reflection -->
+          <polygon points="10,206 170,206 170,248 10,248" fill="#23282E"/>
+          <g fill="#6E7882" opacity="0.5">
+            <polygon points="24,214 54,214 48,224 16,224"/>
+            <polygon points="74,214 106,214 106,224 72,224"/>
+            <polygon points="126,214 156,214 164,224 132,224"/>
+          </g>
+          <!-- gentle puddle ripple -->
+          <ellipse cx="122" cy="238" rx="18" ry="4" fill="none" stroke="#B6BFC8" stroke-width="0.7" opacity="0.7"/>
+          <ellipse cx="122" cy="238" rx="9" ry="2" fill="none" stroke="#D8DFE6" stroke-width="0.6" opacity="0.8"/>
+          <!-- quiet back silhouette looking upward -->
+          <ellipse cx="90" cy="148" rx="9" ry="10" fill="#171B20"/>
+          <path d="M72 216 L76 172 C79 162 101 162 104 172 L108 216 Z" fill="#1C2127"/>
+          <!-- tiny fading vermilion at closed shoulders -->
+          <ellipse cx="90" cy="166" rx="12" ry="4.5" fill="#C84B31" opacity="0.4"/>
+          <text x="16" y="82" font-size="6.5" fill="#D2D8DF" font-family="'Noto Sans JP',sans-serif">雨上がりの夜道</text>
+        
+  <!-- Lower safe caption band (y=258..300, zero overlap with illustration) -->
+  <rect x="10" y="260" width="160" height="40" rx="6" fill="#FAF8F5" stroke="#C84B31" stroke-width="1.3"/>
+  <text x="90" y="283" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1C2521" font-family="'Noto Sans JP',sans-serif">胸が閉じていただけ</text>
+  <text x="90" y="311" text-anchor="middle" font-size="6.1" fill="#6E7572" font-family="'Noto Sans JP',sans-serif">9:16 安全域ガイド（中央開放）</text>
+</svg>
+          </div>
+          <div class="cut-body">
+            <div class="cut-head">
+              <span class="cut-no">CUT 05</span>
+              <span class="cut-time">00:22–00:27（5秒）</span>
+              <span class="mood-pill pill-tension_accent">朱色の緊張</span>
+            </div>
+            <h3 class="cut-title">気づき｜心のせいじゃない</h3>
+            <p class="cut-camera">画角：雨上がりの引き画</p>
+
+            <div class="field-box">
+              <span class="f-label">映像の内容</span>
+              <p>夜の雨上がり、水たまりが淡く光る灰色の横断歩道で立ち止まり、静かに上を向く後ろ姿。冷たい墨の空に、ひとすじの淡い白い余白が差し始める。</p>
+            </div>
+            <div class="field-box voice-box">
+              <span class="f-label">声の演技台本（5.2 モーラ/秒）</span>
+              <p class="voice-line">[小声・やさしく] 心にゆとりが消えたんじゃない。[間0.3s] 胸が閉じて、息が入れなかっただけ。</p>
+            </div>
+            <div class="field-grid">
+              <div class="field-mini">
+                <span class="f-label">上部見出し／下部字幕</span>
+                <p>上：<strong>心の問題じゃない</strong><br>下：<strong>胸が閉じていただけ</strong></p>
+              </div>
+              <div class="field-mini">
+                <span class="f-label">物理動作音</span>
+                <p>雨上がりの遠いしずく1音（0.0–0.4s・極小）</p>
+              </div>
+            </div>
+            <div class="insight-bar">
+              <span>納得の仕掛け：</span>心の悩みだと抱え込んでいたモヤモヤを「胸が閉じていた物理現象」へ静かに着地させる決定打。
+            </div>
+
+            <details class="prompt-drawer">
+              <summary class="drawer-toggle">制作プロンプトを開く（静止画・動画化）</summary>
+              <div class="drawer-inner">
+                <div class="prompt-block">
+                  <div class="prompt-top">
+                    <span>Nano Banana 3（2Kキーフレーム）</span>
+                    <button type="button" class="copy-btn" data-copy-target="plan-b-c05-nb3">コピー</button>
+                  </div>
+                  <pre id="plan-b-c05-nb3">Hand-drawn 2D charcoal ink and wash vertical 9:16 wide cinematic frame after evening rain. Back view silhouette of a quiet person standing still beside a calm rain-dampened crosswalk looking softly upward toward the vast dark slate sky. Soft wet ink reflections shimmer faintly on the dark asphalt while one thin pale warm silver opening begins to break high between clouds. Sole vermilion #C84B31 trace rests gently at the closed shoulders. Ample empty upper sky and quiet open foreground.</pre>
+                </div>
+                <div class="prompt-block">
+                  <div class="prompt-top">
+                    <span>Omni 1.2 Flash（I2Vモーション）</span>
+                    <button type="button" class="copy-btn" data-copy-target="plan-b-c05-omni">コピー</button>
+                  </div>
+                  <pre id="plan-b-c05-omni">Gentle slow upward tilt from the rain-reflective asphalt toward the serene back silhouette pausing beneath the night sky. Distant ripples shimmer across one puddle as the pale sliver between clouds softly brightens.</pre>
+                </div>
+              </div>
+            </details>
+          </div>
+        </article>
+        
+        <article class="cut-card" data-mood="warm_release">
+          <div class="cut-visual">
+            <svg class="sb-svg" viewBox="0 0 180 320" width="180" height="320" role="img" aria-label="CUT 06｜00:27–00:36 胸のボタンを外そう">
+  <rect x="1" y="1" width="178" height="318" rx="10" fill="#FAF5EA" stroke="#B88E3E" stroke-width="1.4"/>
+  <!-- Meta strip above safe heading -->
+  <circle cx="14" cy="14" r="3.2" fill="#D4A843"/>
+  <text x="22" y="16.8" font-size="7.2" font-weight="600" fill="#4A5250" font-family="'Noto Sans JP',sans-serif" letter-spacing="0.4">CUT 06｜00:27–00:36</text>
+  <!-- Upper safe heading band (y=24..54, zero overlap with illustration) -->
+  <rect x="10" y="26" width="160" height="30" rx="5" fill="#1B3B2B"/>
+  <text x="90" y="45" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FAF8F5" font-family="'Noto Sans JP',sans-serif" letter-spacing="0.4">胸のボタンを外そう</text>
+  <!-- Open central illustration zone (y=66..248) -->
+  
+          <defs>
+            <linearGradient id="g-b06" x1="0" y1="0.8" x2="1" y2="0">
+              <stop offset="0%" stop-color="#D8DBDE"/>
+              <stop offset="48%" stop-color="#F5E7C8"/>
+              <stop offset="100%" stop-color="#FFFBF0"/>
+            </linearGradient>
+          </defs>
+          <rect x="10" y="68" width="160" height="180" rx="4" fill="url(#g-b06)" stroke="#B88E3E" stroke-width="0.9"/>
+          <!-- cream linen shirt collarbone & chest close-up -->
+          <path d="M26 248 L34 174 C40 150 66 140 90 140 C114 140 140 150 146 174 L154 248 Z" fill="#F4ECE0" stroke="#7A6242" stroke-width="1"/>
+          <path d="M72 142 L76 112 L104 112 L108 142 Z" fill="#E8D6BE" stroke="#7A6242" stroke-width="0.8"/>
+          <!-- collar opening + unbuttoned gold sparks -->
+          <path d="M72 142 L90 166 L108 142" fill="#E8D6BE" stroke="#7A6242" stroke-width="0.9"/>
+          <circle cx="90" cy="176" r="2.8" fill="none" stroke="#B88E3E" stroke-width="1.2"/>
+          <circle cx="90" cy="194" r="2.8" fill="none" stroke="#B88E3E" stroke-width="1.2" opacity="0.7"/>
+          <!-- hands gently sweeping outward / palms opening with thumbs outward -->
+          <path d="M56 156 L42 152 M47 148 L42 152 L47 156" fill="none" stroke="#B88E3E" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M124 156 L138 152 M133 148 L138 152 L133 156" fill="none" stroke="#B88E3E" stroke-width="1.3" stroke-linecap="round"/>
+          <!-- left open palm silhouette -->
+          <path d="M36 218 Q30 198 40 190 Q46 186 50 198 Q56 190 60 202 L54 222 Z" fill="#E8D6BE" stroke="#7A6242" stroke-width="0.8"/>
+          <!-- right open palm silhouette -->
+          <path d="M144 218 Q150 198 140 190 Q134 186 130 198 Q124 190 120 202 L126 222 Z" fill="#E8D6BE" stroke="#7A6242" stroke-width="0.8"/>
+          <!-- fading vermilion into broad gold light waves -->
+          <ellipse cx="90" cy="168" rx="22" ry="6" fill="#C84B31" opacity="0.16"/>
+          <path d="M30 206 Q90 226 150 206" fill="none" stroke="#D4A843" stroke-width="1.3" stroke-dasharray="3 2"/>
+          <text x="16" y="83" font-size="6.5" fill="#7D5E23" font-family="'Noto Sans JP',sans-serif">親指を外へひらいて脱力</text>
+        
+  <!-- Lower safe caption band (y=258..300, zero overlap with illustration) -->
+  <rect x="10" y="260" width="160" height="40" rx="6" fill="#FFFFFF" stroke="#B88E3E" stroke-width="1.3"/>
+  <text x="90" y="283" text-anchor="middle" font-size="8.8" font-weight="700" fill="#1C2521" font-family="'Noto Sans JP',sans-serif">手のひらを外へ開いて脱力</text>
+  <text x="90" y="311" text-anchor="middle" font-size="6.1" fill="#6E7572" font-family="'Noto Sans JP',sans-serif">9:16 安全域ガイド（中央開放）</text>
+</svg>
+          </div>
+          <div class="cut-body">
+            <div class="cut-head">
+              <span class="cut-no">CUT 06</span>
+              <span class="cut-time">00:27–00:36（9秒）</span>
+              <span class="mood-pill pill-warm_release">温光の脱力</span>
+            </div>
+            <h3 class="cut-title">転換｜胸のボタンを外す</h3>
+            <p class="cut-camera">画角：胸元と手元のクローズアップ</p>
+
+            <div class="field-box">
+              <span class="f-label">映像の内容</span>
+              <p>手元と鎖骨〜肩まわりのクローズアップ（正面顔は映さない）。①手のひらで鎖骨の下を外へやさしくなでる ②両手のひらを正面へ向け親指をそっと外へ開く ③長く吐きながら両肩をストンと落とす。パチンとボタンが外れるように朱色がほどけ、陽だまりの黄金光（#D4A843）と温かなリネン色（#FAF8F5）が一気に画面へ満ちる。</p>
+            </div>
+            <div class="field-box voice-box">
+              <span class="f-label">声の演技台本（5.0 モーラ/秒）</span>
+              <p class="voice-line">[やさしく・5.0モーラ/秒] 鎖骨の下を、外へやさしくなでて。[間0.25s] 手のひらを前に向け、親指を外へひらく。[間0.35s] 長く吐いて、肩を脱力。</p>
+            </div>
+            <div class="field-grid">
+              <div class="field-mini">
+                <span class="f-label">上部見出し／下部字幕</span>
+                <p>上：<strong>胸のボタンを外そう</strong><br>下：<strong>手のひらを外へ開いて脱力</strong></p>
+              </div>
+              <div class="field-mini">
+                <span class="f-label">物理動作音</span>
+                <p>シャツのやわらかな布擦れ音（極小・動作に同期）</p>
+              </div>
+            </div>
+            <div class="insight-bar">
+              <span>納得の仕掛け：</span>電車降り際やデスクで5秒でできる即体感ケア。「親指を外へ開く」だけで肩の前側が自然に開き呼吸が入る。
+            </div>
+
+            <details class="prompt-drawer">
+              <summary class="drawer-toggle">制作プロンプトを開く（静止画・動画化）</summary>
+              <div class="drawer-inner">
+                <div class="prompt-block">
+                  <div class="prompt-top">
+                    <span>Nano Banana 3（2Kキーフレーム）</span>
+                    <button type="button" class="copy-btn" data-copy-target="plan-b-c06-nb3">コピー</button>
+                  </div>
+                  <pre id="plan-b-c06-nb3">Hand-drawn 2D ink and watercolor vertical 9:16 poetic close-up focusing on collarbone, relaxed shoulders, and graceful open hands wearing a warm cream linen shirt, cropped softly below the chin for serene anonymity. First light brushes gently outward along the collarbone while both palms open forward with thumbs easing outward. Delicate vermilion strokes dissolve cleanly into warm honey sunlight #D4A843 and luminous warm linen cream #FAF8F5. Fine hand-inked contours, airy editorial margins top and bottom.</pre>
+                </div>
+                <div class="prompt-block">
+                  <div class="prompt-top">
+                    <span>Omni 1.2 Flash（I2Vモーション）</span>
+                    <button type="button" class="copy-btn" data-copy-target="plan-b-c06-omni">コピー</button>
+                  </div>
+                  <pre id="plan-b-c06-omni">Slow luminous 2D watercolor animation. Locked close-up of the cream linen shirt collarbone and open hands: fingers glide softly outward beneath the collarbone, palms turn open with thumbs easing outward, shoulders settle smoothly down as warm golden sunlight #D4A843 floods gracefully across the frame.</pre>
+                </div>
+              </div>
+            </details>
+          </div>
+        </article>
+        
+        <article class="cut-card" data-mood="warm_release">
+          <div class="cut-visual">
+            <svg class="sb-svg" viewBox="0 0 180 320" width="180" height="320" role="img" aria-label="CUT 07｜00:36–00:41 優しさはそのままで">
+  <rect x="1" y="1" width="178" height="318" rx="10" fill="#FAF5EA" stroke="#B88E3E" stroke-width="1.4"/>
+  <!-- Meta strip above safe heading -->
+  <circle cx="14" cy="14" r="3.2" fill="#D4A843"/>
+  <text x="22" y="16.8" font-size="7.2" font-weight="600" fill="#4A5250" font-family="'Noto Sans JP',sans-serif" letter-spacing="0.4">CUT 07｜00:36–00:41</text>
+  <!-- Upper safe heading band (y=24..54, zero overlap with illustration) -->
+  <rect x="10" y="26" width="160" height="30" rx="5" fill="#1B3B2B"/>
+  <text x="90" y="45" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FAF8F5" font-family="'Noto Sans JP',sans-serif" letter-spacing="0.4">優しさはそのままで</text>
+  <!-- Open central illustration zone (y=66..248) -->
+  
+          <defs>
+            <linearGradient id="g-b07" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FCF8EC"/>
+              <stop offset="65%" stop-color="#EFE1C2"/>
+              <stop offset="100%" stop-color="#E3D2AE"/>
+            </linearGradient>
+          </defs>
+          <rect x="10" y="68" width="160" height="180" rx="4" fill="url(#g-b07)" stroke="#B88E3E" stroke-width="0.9"/>
+          <!-- perspective morning path -->
+          <polygon points="82,138 98,138 148,248 32,248" fill="#FAF6EB" opacity="0.82"/>
+          <!-- botanical tree lines left & right -->
+          <path d="M10 68 L62 68 Q74 114 48 164 L10 176 Z" fill="#1B3B2B" opacity="0.72"/>
+          <path d="M170 68 L118 68 Q106 114 132 164 L170 176 Z" fill="#254C39" opacity="0.72"/>
+          <line x1="36" y1="158" x2="36" y2="236" stroke="#4D4232" stroke-width="3"/>
+          <line x1="144" y1="158" x2="144" y2="236" stroke="#4D4232" stroke-width="3"/>
+          <!-- golden diagonal sunbeams -->
+          <polygon points="74,68 112,68 142,248 56,248" fill="#D4A843" opacity="0.16"/>
+          <!-- light relaxed back silhouette walking forward -->
+          <ellipse cx="90" cy="158" rx="8.5" ry="9.5" fill="#2D3831"/>
+          <path d="M74 222 L78 180 C81 172 99 172 102 180 L106 222 Z" fill="#3D4B42"/>
+          <path d="M84 222 L82 240 M96 222 L100 240" stroke="#2D3831" stroke-width="4" stroke-linecap="round"/>
+          <text x="16" y="83" font-size="6.5" fill="#6B5428" font-family="'Noto Sans JP',sans-serif">朝の並木道へ一歩</text>
+        
+  <!-- Lower safe caption band (y=258..300, zero overlap with illustration) -->
+  <rect x="10" y="260" width="160" height="40" rx="6" fill="#FFFFFF" stroke="#B88E3E" stroke-width="1.3"/>
+  <text x="90" y="283" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1C2521" font-family="'Noto Sans JP',sans-serif">体のボタンだけ外す</text>
+  <text x="90" y="311" text-anchor="middle" font-size="6.1" fill="#6E7572" font-family="'Noto Sans JP',sans-serif">9:16 安全域ガイド（中央開放）</text>
+</svg>
+          </div>
+          <div class="cut-body">
+            <div class="cut-head">
+              <span class="cut-no">CUT 07</span>
+              <span class="cut-time">00:36–00:41（5秒）</span>
+              <span class="mood-pill pill-warm_release">温光の脱力</span>
+            </div>
+            <h3 class="cut-title">余韻｜肯定の着地</h3>
+            <p class="cut-camera">画角：明るい朝光の後ろ姿引き</p>
+
+            <div class="field-box">
+              <span class="f-label">映像の内容</span>
+              <p>朝の光と深いボタニカルグリーンの並木道へ向かい、力まず胸がひらいた後ろ姿で穏やかに1歩踏み出すシーン。気遣いの重たいコートは消え、軽やかな風と黄金光が背中を包む。</p>
+            </div>
+            <div class="field-box voice-box">
+              <span class="f-label">声の演技台本（5.1 モーラ/秒）</span>
+              <p class="voice-line">[温かく] 優しさは、そのままでいい。[間0.25s] まず、胸のボタンだけ外そう。</p>
+            </div>
+            <div class="field-grid">
+              <div class="field-mini">
+                <span class="f-label">上部見出し／下部字幕</span>
+                <p>上：<strong>優しさはそのままで</strong><br>下：<strong>体のボタンだけ外す</strong></p>
+              </div>
+              <div class="field-mini">
+                <span class="f-label">物理動作音</span>
+                <p>朝のやさしい風気配（極小）</p>
+              </div>
+            </div>
+            <div class="insight-bar">
+              <span>納得の仕掛け：</span>「性格や優しさを変えなくていい」と肯定しながら「体のボタンだけ」に絞ることで、視聴後の後味を最高にする。
+            </div>
+
+            <details class="prompt-drawer">
+              <summary class="drawer-toggle">制作プロンプトを開く（静止画・動画化）</summary>
+              <div class="drawer-inner">
+                <div class="prompt-block">
+                  <div class="prompt-top">
+                    <span>Nano Banana 3（2Kキーフレーム）</span>
+                    <button type="button" class="copy-btn" data-copy-target="plan-b-c07-nb3">コピー</button>
+                  </div>
+                  <pre id="plan-b-c07-nb3">Hand-drawn 2D ink and watercolor vertical 9:16 serene wide shot from behind. A calm person walking forward effortlessly along a morning tree-lined pathway bordered by deep botanical green foliage #1B3B2B and soft linen-toned light #FAF8F5. Shoulders sit wide, easy, and unburdened as warm golden sunlight #D4A843 streams softly through branches onto the light cotton jacket. Airy gentle brush washes, crisp delicate ink outlines, generous clean sky and path margins.</pre>
+                </div>
+                <div class="prompt-block">
+                  <div class="prompt-top">
+                    <span>Omni 1.2 Flash（I2Vモーション）</span>
+                    <button type="button" class="copy-btn" data-copy-target="plan-b-c07-omni">コピー</button>
+                  </div>
+                  <pre id="plan-b-c07-omni">Smooth slow forward drift following the tranquil back silhouette taking one easy unhurried step down the sunlit tree-lined path as golden morning light #D4A843 filters gently through moving leaves.</pre>
+                </div>
+              </div>
+            </details>
+          </div>
+        </article>
+        
+        <article class="cut-card" data-mood="warm_release">
+          <div class="cut-visual">
+            <svg class="sb-svg" viewBox="0 0 180 320" width="180" height="320" role="img" aria-label="CUT 08｜00:41–00:44 気づいた瞬間に脱力">
+  <rect x="1" y="1" width="178" height="318" rx="10" fill="#FAF5EA" stroke="#B88E3E" stroke-width="1.4"/>
+  <!-- Meta strip above safe heading -->
+  <circle cx="14" cy="14" r="3.2" fill="#D4A843"/>
+  <text x="22" y="16.8" font-size="7.2" font-weight="600" fill="#4A5250" font-family="'Noto Sans JP',sans-serif" letter-spacing="0.4">CUT 08｜00:41–00:44</text>
+  <!-- Upper safe heading band (y=24..54, zero overlap with illustration) -->
+  <rect x="10" y="26" width="160" height="30" rx="5" fill="#1B3B2B"/>
+  <text x="90" y="45" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FAF8F5" font-family="'Noto Sans JP',sans-serif" letter-spacing="0.4">気づいた瞬間に脱力</text>
+  <!-- Open central illustration zone (y=66..248) -->
+  
+          <defs>
+            <linearGradient id="g-b08" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FFFDF5"/>
+              <stop offset="55%" stop-color="#F6E8C6"/>
+              <stop offset="100%" stop-color="#ECD7AA"/>
+            </linearGradient>
+          </defs>
+          <rect x="10" y="68" width="160" height="180" rx="4" fill="url(#g-b08)" stroke="#B88E3E" stroke-width="0.9"/>
+          <!-- sun glow -->
+          <circle cx="90" cy="150" r="34" fill="#D4A843" opacity="0.28"/>
+          <circle cx="90" cy="150" r="16" fill="#FFFDF8" opacity="0.88"/>
+          <!-- swaying botanical green canopy leaves framing open sky -->
+          <path d="M10 68 C40 82 54 108 46 138 C28 134 18 116 10 98 Z" fill="#1B3B2B" opacity="0.86"/>
+          <path d="M170 68 C140 82 126 108 134 138 C152 134 162 116 170 98 Z" fill="#2A5640" opacity="0.82"/>
+          <path d="M10 248 C34 226 48 206 42 184 C26 188 18 206 10 222 Z" fill="#1B3B2B" opacity="0.68"/>
+          <path d="M170 248 C146 226 132 206 138 184 C154 188 162 206 170 222 Z" fill="#2A5640" opacity="0.68"/>
+          <!-- seamless loop arc -->
+          <path d="M52 156 A38 38 0 1 1 82 188" fill="none" stroke="#B88E3E" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <path d="M78 184 L82 188 L77 191" fill="none" stroke="#B88E3E" stroke-width="1.2" stroke-linecap="round"/>
+          <text x="16" y="83" font-size="6.5" fill="#6B5428" font-family="'Noto Sans JP',sans-serif">昼12:30の空 → 00:00へ循環</text>
+        
+  <!-- Lower safe caption band (y=258..300, zero overlap with illustration) -->
+  <rect x="10" y="260" width="160" height="40" rx="6" fill="#FFFFFF" stroke="#B88E3E" stroke-width="1.3"/>
+  <text x="90" y="276" text-anchor="middle" font-size="8.2" font-weight="700" fill="#1C2521" font-family="'Noto Sans JP',sans-serif">今どっち？ 1：肩が丸い</text><text x="90" y="289" text-anchor="middle" font-size="8.2" font-weight="700" fill="#1C2521" font-family="'Noto Sans JP',sans-serif">2：息が浅い</text>
+  <text x="90" y="311" text-anchor="middle" font-size="6.1" fill="#6E7572" font-family="'Noto Sans JP',sans-serif">9:16 安全域ガイド（中央開放）</text>
+</svg>
+          </div>
+          <div class="cut-body">
+            <div class="cut-head">
+              <span class="cut-no">CUT 08</span>
+              <span class="cut-time">00:41–00:44（3秒）</span>
+              <span class="mood-pill pill-warm_release">温光の脱力</span>
+            </div>
+            <h3 class="cut-title">ループ｜片手1秒CTA</h3>
+            <p class="cut-camera">画角：木漏れ日の空へチルト</p>
+
+            <div class="field-box">
+              <span class="f-label">映像の内容</span>
+              <p>陽だまりの葉のすき間から見上げた昼12:30の柔らかな空。光が温かく溶けていき、Cut 1（00:00）の上段・公園ベンチの空へそのままつながる無限ループ。</p>
+            </div>
+            <div class="field-box voice-box">
+              <span class="f-label">声の演技台本（5.8 モーラ/秒）</span>
+              <p class="voice-line">今どっちだった？ 1か2で教えて。</p>
+            </div>
+            <div class="field-grid">
+              <div class="field-mini">
+                <span class="f-label">上部見出し／下部字幕</span>
+                <p>上：<strong>気づいた瞬間に脱力</strong><br>下：<strong>今どっち？ 1：肩が丸い ／ 2：息が浅い</strong></p>
+              </div>
+              <div class="field-mini">
+                <span class="f-label">物理動作音</span>
+                <p>静かな風のフェードアウト</p>
+              </div>
+            </div>
+            <div class="insight-bar">
+              <span>納得の仕掛け：</span>余韻を壊さずに片手1タップの数字コメントを受け止め、そのままループ再生で維持率を押し上げる。
+            </div>
+
+            <details class="prompt-drawer">
+              <summary class="drawer-toggle">制作プロンプトを開く（静止画・動画化）</summary>
+              <div class="drawer-inner">
+                <div class="prompt-block">
+                  <div class="prompt-top">
+                    <span>Nano Banana 3（2Kキーフレーム）</span>
+                    <button type="button" class="copy-btn" data-copy-target="plan-b-c08-nb3">コピー</button>
+                  </div>
+                  <pre id="plan-b-c08-nb3">Hand-drawn 2D ink and watercolor vertical 9:16 serene upward look through soft swaying deep botanical green leaves #1B3B2B opening into a warm luminous linen-cream and pale golden midday sky #FAF8F5 #D4A843. Minimal delicate inked leaf veins, gentle painterly sunbeams, vast tranquil open sky space in upper and lower bands.</pre>
+                </div>
+                <div class="prompt-block">
+                  <div class="prompt-top">
+                    <span>Omni 1.2 Flash（I2Vモーション）</span>
+                    <button type="button" class="copy-btn" data-copy-target="plan-b-c08-omni">コピー</button>
+                  </div>
+                  <pre id="plan-b-c08-omni">Slow gentle upward drift looking through swaying sunlit botanical leaves into warm pale golden midday sky, luminous soft cream light breathing smoothly to link seamlessly back into the opening park bench frame.</pre>
+                </div>
+              </div>
+            </details>
+          </div>
+        </article>
+        
+      </div>
+
+      <div class="section-heading">
+        <span class="kicker">SNS &amp; REVIEW</span>
+        <h3>投稿文・固定コメント設計（導線分離）</h3>
+      </div>
+      <div class="sns-grid">
+        <div class="sns-card">
+          <div class="prompt-top">
+            <span>X 親ポスト（外部URLなし）</span>
+            <button type="button" class="copy-btn" data-copy-target="plan-b-x-parent">コピー</button>
+          </div>
+          <pre id="plan-b-x-parent" class="sns-pre">日本人が毎日しんどいのは、弱いからじゃありません。
+
+電車で肩をすぼめる。
+会議で息をひそめる。
+
+優しくてまじめだから、胸のボタンを夜まで留めっぱなしなだけ。今どっちに近いですか？ 1（肩が丸い）／2（息が浅い）で教えてください。</pre>
+        </div>
+        <div class="sns-card">
+          <div class="prompt-top">
+            <span>X 2投稿目（3D筋膜図鑑・案内）</span>
+            <button type="button" class="copy-btn" data-copy-target="plan-b-x-reply">コピー</button>
+          </div>
+          <pre id="plan-b-x-reply" class="sns-pre">優しさはそのままで大丈夫。まず胸の前側をひらいて、息だけ通してみてください。
+
+胸や鎖骨まわりのつながりは、無料の3D筋膜図鑑で動かせます。
+https://rootonchiro.com/3d-anatomy/
+
+Rootonカイロプラクティック｜WHO基準カイロプラクター 杉山</pre>
+        </div>
+        <div class="sns-card sns-wide">
+          <div class="prompt-top">
+            <span>YouTube Shorts / IG / TikTok 公式固定コメント</span>
+            <button type="button" class="copy-btn" data-copy-target="plan-b-pinned">コピー</button>
+          </div>
+          <pre id="plan-b-pinned" class="sns-pre">今、気づいたらどっちでしたか？
+1：肩が丸まっていた
+2：息が浅くなっていた
+
+数字1文字で教えてください。
+電車やデスクでふと思い出せるように保存しておくと役立ちます。
+
+痛みの原因（Root）を探し、体と心の緊張（tone）を整える。無料3D筋膜図鑑や詳細はプロフィール・ホームページ（Rootonカイロプラクティック）からどうぞ。</pre>
+          <p class="hash-line">タグ：<code>#Mrボディハック #呼吸と姿勢 #休み方</code></p>
+        </div>
+      </div>
+
+      <div class="section-heading">
+        <span class="kicker">QUALITY CHECK</span>
+        <h3>3視点チェック結果</h3>
+      </div>
+      <div class="wr-grid"><div class="wr-card"><div class="wr-head"><strong>毒舌視聴者チェック</strong><span class="pass-badge">PASS</span></div><p>誰かを悪者にしたり政治に逃げたりする安易さを完全排除。「日本人の優しさ・まじめさ」を全肯定しながら姿勢の仕組みへ落とすので、シェアされやすく炎上しない。</p></div><div class="wr-card"><div class="wr-head"><strong>声優・音響監督チェック</strong><span class="pass-badge">PASS</span></div><p>1文22字以内・5.0〜5.8モーラ/秒。抽象語や指示語を入れず「胸の前側」「肋骨」「鎖骨の下」「手のひら」「親指」と耳でそのまま動ける言葉だけを採用した。</p></div><div class="wr-card"><div class="wr-head"><strong>ゾロ法務・ブランド監査</strong><span class="pass-badge">PASS</span></div><p>医療広告上の禁止表現・難解外来語・分断表現0件。国内外のどちらの視聴者が見ても尊重と温かさを感じられ、Rootonの品格と100%一致。</p></div></div>
+    </section>
+    
+    
+    <section id="panel-rules" class="plan-panel is-hidden" role="tabpanel" aria-labelledby="tab-rules">
+      <div class="plan-hero-card">
+        <div class="plan-kicker">DIRECTION &amp; WORKFLOW</div>
+        <h2>共通ルールと制作手順</h2>
+        <p class="plan-sub">共感の芯だけを取り入れ、ブランドに不要な要素を削った制作設計です。</p>
+      </div>
+
+      <div class="section-heading">
+        <span class="kicker">DESIGN POLICY</span>
+        <h3>取り入れた勝ち構造 vs 捨てた要素</h3>
+      </div>
+      <div class="table-wrap">
+        <table class="policy-table">
+          <thead>
+            <tr>
+              <th>項目</th>
+              <th>Mrボディハックに取り入れた核</th>
+              <th>意図的に捨てた要素</th>
+            </tr>
+          </thead>
+          <tbody><tr><th>導入と共感の入り口</th><td class='good-cell'>言葉にできない朝のしんどさを、アラームと日常シルエットで0.8秒で見せる</td><td class='cut-cell'>挨拶・長い前置き・政治的な不満や誰かを責める導入</td></tr><tr><th>色のドラマ（選択的カラー）</th><td class='good-cell'>冷たい灰色の世界に1色だけ置き、最後に温かい光で画面全体を満たす</td><td class='cut-cell'>ネオン発光・AI感の強いプラスチック光沢・派手な装飾エフェクト</td></tr><tr><th>物語の核心</th><td class='good-cell'>日常のリアルな場面から一瞬だけ象徴イメージ（ボウリング玉・石板・気遣いスーツ）へ飛ぶ</td><td class='cut-cell'>説教調の「人生を変える方法」語り・他国や特定集団への分断表現</td></tr><tr><th>着地と後味</th><td class='good-cell'>最後は体と心がほどける静かな光で終わり、冒頭へ自然につながる無限ループ</td><td class='cut-cell'>強引な購買命令・押し付けのフォロー連呼・正面顔の作り笑顔アップ</td></tr></tbody>
+        </table>
+      </div>
+
+      <div class="section-heading">
+        <span class="kicker">SPECIFICATION</span>
+        <h3>制作スペック標準</h3>
+      </div>
+      <div class="spec-grid">
+        <div class="spec-item"><span>画風</span><p>手描き2Dインク＆木炭水墨アニメ（モノクロ墨基調 × 朱色 #C84B31 緊張アクセント × 朝の黄金光 #D4A843 / #FAF8F5 脱力解放）</p></div>
+        <div class="spec-item"><span>テロップ</span><p>mbh_pro_kinetic_telop_v9（Noto Sans JP 光学字詰め・黒箱廃止・上部見出し11字以内 y=248..496・中央開放 y=505..1235・下部字幕 y=1248..1496）</p></div>
+        <div class="spec-item"><span>音声収録</span><p>gemini-3.8-flash-tts（Interactions API・等倍 0.95〜1.05x・1文22字以内・収録後3点検証）</p></div>
+        <div class="spec-item"><span>映像生成</span><p>Nano Banana 3（2K高思考・0cr）キーフレーム先行 → 目視合格 → Omni 1.2 Flash（I2V・Google Flow ULTRA残クレ内）</p></div>
+      </div>
+
+      <div class="section-heading">
+        <span class="kicker">PIPELINE</span>
+        <h3>OKが出たあとの制作5ステップ</h3>
+      </div>
+      <div class="steps-grid"><div class="step-card"><span class="step-num">01</span><div><h4>キーフレーム先行生成（静止画16枚）</h4><p>Google Flow ULTRAの Nano Banana 3（2K・高思考・0cr）で企画A・B各8枚を描き出し、手・シルエット・朱色の位置・余白を目視で全数合格させる。</p></div></div><div class="step-card"><span class="step-num">02</span><div><h4>動画化（I2V固定・1カット1動作）</h4><p>合格画像だけを Omni 1.2 Flash に渡し、Google Flow ULTRA残クレ内で肯定記述のみの1動作プロンプトにより自然な揺れと光の変化を付与する。</p></div></div><div class="step-card"><span class="step-num">03</span><div><h4>ナレーション収録＆3点検証</h4><p>gemini-3.8-flash-tts（Interactions API・等倍）で全カット個別収録。波形・文字起こし・全音節実聴で読みと間を確認し、ズレたカットだけ再収録する。</p></div></div><div class="step-card"><span class="step-num">04</span><div><h4>v9テロップ仕上げ＆物理動作音</h4><p>mbh_pro_kinetic_telop_v9 の安全帯で上部見出しと下部字幕を配置。物理動作音のみを発話0.15秒前にフェードアウトし、装飾音は入れない。</p></div></div><div class="step-card"><span class="step-num">05</span><div><h4>1秒静止画＆逆再生0件検品</h4><p>全編の1秒刻み静止画で文字被り0pxと画風統一を確認。no_reverse_guard.py で逆再生0件を証明し、実動画視聴・実聴後に公開予約へ進める。</p></div></div></div>
+
+      <div class="wide-box">
+        <h4>YouTube 横長 16:9 展開メモ</h4>
+        <ul><li>縦9:16をそのまま引き伸ばさず、左右に日常背景の余白を広げた劇場版構図（16:9・3〜4分総集編）へ再設計する。</li><li>左領域に水墨日常シーン、右側にシンプルな姿勢と呼吸の線画メモ（朱色の緊張→金色の脱力）を静かに添え、文字被り0pxを守る。</li><li>YouTube横長本編では企画Aと企画Bを『第1章：働き方の違い／第2章：休み方の違い』として1本の保存版ドキュメンタリーに統合できる。</li></ul>
+      </div>
+    </section>
+    
+  </main>
+
+  <footer>
+    <div class="wrap">
+      痛みの原因（Root）を探し、体と心の緊張（tone）を整える。｜Rootonカイロプラクティック（Mrボディハック 内部確認用ページ）
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const panels = document.querySelectorAll('.plan-panel');
+
+      function activateTab(targetId) {
+        tabBtns.forEach((btn) => {
+          const active = btn.dataset.tab === targetId;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        panels.forEach((panel) => {
+          panel.classList.toggle('is-hidden', panel.id !== targetId);
+        });
+      }
+
+      tabBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activateTab(btn.dataset.tab);
+        });
+      });
+
+      document.querySelectorAll('.copy-btn').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const id = btn.dataset.copyTarget;
+          const el = document.getElementById(id);
+          if (!el) return;
+          const text = el.textContent || '';
+          const orig = btn.textContent;
+          let ok = false;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            try {
+              await navigator.clipboard.writeText(text);
+              ok = true;
+            } catch (_) {}
+          }
+          if (!ok) {
+            try {
+              const ta = document.createElement('textarea');
+              ta.value = text;
+              ta.style.position = 'fixed';
+              ta.style.opacity = '0';
+              document.body.appendChild(ta);
+              ta.focus();
+              ta.select();
+              ok = document.execCommand('copy');
+              ta.remove();
+            } catch (_) {}
+          }
+          btn.textContent = ok ? '完了' : '手動選択';
+          if (ok) btn.classList.add('is-copied');
+          setTimeout(() => {
+            btn.textContent = orig;
+            btn.classList.remove('is-copied');
+          }, 1400);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
