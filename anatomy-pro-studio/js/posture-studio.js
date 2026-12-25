@@ -1,24 +1,25 @@
 /* ============================================================================
    Rooton 3D PRO Studio 2.0 — Posture Check & Before/After Comparison Studio
    Module: window.RootonPosture
+   Design: Apple Health x Leica x Tokyo Luxury Anatomy Gallery
    Features:
-   - Local-only photo processing (no external upload)
-   - Side (5 landmarks) & Front (6 landmarks) posture check modes
-   - 1-tap studio silhouette sample generator (before & after)
-   - Pointer-event drag editing with 2.2x auto-dodging loupe crosshair
-   - Split / Curtain comparison views + overlay toggle
-   - Automatic & manual 3D fascia motion recommendation (all 30 motions)
-   - Brand-synced 1080x1620 PNG comparison report export (LINE share ready)
-   - Karte visit persistence bridge (window.RootonKarte.savePostureVisit)
+   - Immediate auto-load of real 3D full-body anatomical posture models (4 WebPs)
+   - Side (5 landmarks) & Front (6 landmarks) calibrated posture analysis
+   - Default Curtain Overlap Comparison + 2-Pane Split + Precision Point Edit + 3D Link
+   - Leica-grade hairline Canvas HUD (champagne gold plumb, angle arc, glass reticles)
+   - Pointer-event drag editing (>= 56px hit target) with 2.2x auto-dodging loupe
+   - Local-only photo processing (<= 1080px JPEG, zero external upload)
+   - Editorial 1080x1620 PNG comparison report export (LINE share ready, 4 themes)
+   - Full compatibility with RootonProBridge, RootonBrand, and RootonKarte
    ============================================================================ */
 (function (global) {
   'use strict';
 
   const STYLE_TAG_ID = 'rooton-posture-studio-styles';
   const DRAFT_STORAGE_KEY = 'rooton_pro_posture_drafts_v1';
-  const STAGE_W = 720;
-  const STAGE_H = 960;
-  const ASPECT = STAGE_W / STAGE_H; // 0.75 (3:4)
+  const STAGE_W = 768;
+  const STAGE_H = 1024;
+  const ASPECT = STAGE_W / STAGE_H; // 0.75 (3:4 exact match with 768x1024 WebPs)
 
   const SIDE_KEYS = ['ear', 'shoulder', 'pelvis', 'knee', 'ankle'];
   const FRONT_KEYS = ['earL', 'earR', 'shoulderL', 'shoulderR', 'pelvisL', 'pelvisR'];
@@ -37,39 +38,40 @@
     pelvisR: '左骨盤',
   };
 
+  /* Calibrated landmark coordinates for the 4 real 3D full-body WebP models */
   const DEFAULT_SIDE_POINTS = {
     before: {
-      ear: { x: 0.602, y: 0.148 },
-      shoulder: { x: 0.545, y: 0.278 },
-      pelvis: { x: 0.556, y: 0.486 },
-      knee: { x: 0.508, y: 0.678 },
-      ankle: { x: 0.490, y: 0.876 },
+      ear: { x: 0.550, y: 0.146 },
+      shoulder: { x: 0.492, y: 0.248 },
+      pelvis: { x: 0.482, y: 0.512 },
+      knee: { x: 0.488, y: 0.708 },
+      ankle: { x: 0.478, y: 0.905 },
     },
     after: {
-      ear: { x: 0.517, y: 0.138 },
-      shoulder: { x: 0.506, y: 0.272 },
-      pelvis: { x: 0.508, y: 0.486 },
-      knee: { x: 0.502, y: 0.678 },
-      ankle: { x: 0.495, y: 0.876 },
+      ear: { x: 0.495, y: 0.136 },
+      shoulder: { x: 0.486, y: 0.242 },
+      pelvis: { x: 0.484, y: 0.510 },
+      knee: { x: 0.488, y: 0.708 },
+      ankle: { x: 0.478, y: 0.905 },
     },
   };
 
   const DEFAULT_FRONT_POINTS = {
     before: {
-      earL: { x: 0.432, y: 0.168 },
-      earR: { x: 0.564, y: 0.155 },
-      shoulderL: { x: 0.342, y: 0.292 },
-      shoulderR: { x: 0.648, y: 0.268 },
-      pelvisL: { x: 0.388, y: 0.492 },
-      pelvisR: { x: 0.618, y: 0.478 },
+      earL: { x: 0.494, y: 0.140 },
+      earR: { x: 0.594, y: 0.154 },
+      shoulderL: { x: 0.392, y: 0.228 },
+      shoulderR: { x: 0.612, y: 0.256 },
+      pelvisL: { x: 0.408, y: 0.464 },
+      pelvisR: { x: 0.596, y: 0.448 },
     },
     after: {
-      earL: { x: 0.435, y: 0.158 },
-      earR: { x: 0.565, y: 0.156 },
-      shoulderL: { x: 0.346, y: 0.276 },
-      shoulderR: { x: 0.654, y: 0.273 },
-      pelvisL: { x: 0.385, y: 0.484 },
-      pelvisR: { x: 0.615, y: 0.482 },
+      earL: { x: 0.452, y: 0.142 },
+      earR: { x: 0.548, y: 0.142 },
+      shoulderL: { x: 0.388, y: 0.236 },
+      shoulderR: { x: 0.612, y: 0.236 },
+      pelvisL: { x: 0.412, y: 0.458 },
+      pelvisR: { x: 0.588, y: 0.458 },
     },
   };
 
@@ -144,6 +146,18 @@
     },
   };
 
+  /* Minimal hairline SVG icons (no emojis) */
+  const ICONS = {
+    photo: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h2.1l1.2-1.8a1.5 1.5 0 0 1 1.25-.7h1.9a1.5 1.5 0 0 1 1.25.7L15.4 6h2.1A2.5 2.5 0 0 1 20 8.5v8.5a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17V8.5Z"/><circle cx="12" cy="12.5" r="3.2"/></svg>',
+    model3d: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2 4.5 7.4v9.2L12 20.8l7.5-4.2V7.4L12 3.2Z"/><path d="M4.5 7.4 12 11.6l7.5-4.2"/><path d="M12 11.6v9.2"/></svg>',
+    sheet: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8"/><path d="M8 12.5h8"/><path d="M8 16.5h5"/></svg>',
+    karte: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h9.5L19 7.5V20a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20V5.5A1.5 1.5 0 0 1 6 4Z"/><path d="M9 11h6"/><path d="M9 15h4"/></svg>',
+    play: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.5 5.2c0-.9.98-1.46 1.76-1l10.2 6.02a1.15 1.15 0 0 1 0 1.98l-10.2 6.02a1.15 1.15 0 0 1-1.76-1V5.2Z"/></svg>',
+    qr: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1"/><path d="M14 14h2.5v2.5H14zM18.5 14h2v2h-2zM14 18.5h2v2h-2zM18 18h2.5v2.5H18z"/></svg>',
+    shield: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5.5 5.6v5.7c0 4.5 2.8 8.2 6.5 9.7 3.7-1.5 6.5-5.2 6.5-9.7V5.6L12 3Z"/><path d="m9.2 12.2 2 2 3.8-4.1"/></svg>',
+    reset: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5a7.5 7.5 0 1 1 2.1 5.2"/><path d="M4.5 6.5v5h5"/></svg>',
+  };
+
   /* --------------------------------------------------------------------------
      Module Runtime State
      -------------------------------------------------------------------------- */
@@ -153,6 +167,7 @@
   let unsubTier = null;
   let toastTimer = null;
   let latestReportDataUrl = '';
+  const modelImageCache = Object.create(null);
 
   function clonePoints(obj) {
     const out = {};
@@ -168,20 +183,21 @@
       img: null,
       dataUrl: '',
       thumbUrl: '',
-      isSample: false,
+      isSample: true,
       points: clonePoints(base),
     };
   }
 
   const state = {
-    viewType: 'side', // 'side' | 'front'
-    compareMode: 'edit', // 'edit' | 'compare' | 'motion'
-    compareSubMode: 'split', // 'split' | 'curtain'
-    activeSlot: 'before', // 'before' | 'after'
+    viewType: 'side',          // 'side' | 'front'
+    compareMode: 'compare',    // 'compare' | 'edit' | 'motion' (Hero curtain compare by default!)
+    compareSubMode: 'curtain', // 'curtain' | 'split'
+    activeSlot: 'before',      // 'before' | 'after'
     showOverlay: true,
-    curtainRatio: 0.5,
+    curtainRatio: 0.50,
     clientId: '',
     clientName: '',
+    clientNameManual: false,
     memo: '',
     selectedMotionKey: '',
     manualMotionOverride: false,
@@ -315,11 +331,11 @@
       canvasBgMid: '#0C1411',
       canvasBgBot: '#080E0C',
       canvasCard: '#121E19',
-      red: '#D6454D',
+      red: '#E55C63',
       redSoft: '#F39AA0',
       blue: '#6487A8',
       blueSoft: '#A8CCE9',
-      positive: '#56C898',
+      positive: '#58C49E',
       mutedLine: 'rgba(244,239,230,0.14)',
       goldSoft: 'rgba(229,200,130,0.16)',
       badgeInk: '#0B0F0D',
@@ -330,7 +346,7 @@
     if (bridgeRef && typeof bridgeRef.getTier === 'function') {
       return bridgeRef.getTier() === 'pro';
     }
-    return true;
+    return false;
   }
 
   function requireProForPosture() {
@@ -357,13 +373,23 @@
     return Object.keys(getAllScenarios());
   }
 
-  function getPosterUrl(key, scenario) {
-    if (scenario && scenario.posterUrl) return scenario.posterUrl;
-    if (scenario && scenario.poster) return scenario.poster;
+  function getAssetVersionSuffix() {
     const ver = bridgeRef && typeof bridgeRef.getAssetVersion === 'function'
       ? bridgeRef.getAssetVersion()
       : '';
-    return `./videos/${key}_poster.webp${ver ? `?v=${encodeURIComponent(ver)}` : ''}`;
+    return ver ? `?v=${encodeURIComponent(ver)}` : '';
+  }
+
+  function getModelAssetUrl(viewType, slotKey) {
+    const dir = viewType === 'front' ? 'front' : 'side';
+    const phase = slotKey === 'after' ? 'after' : 'before';
+    return `./images/posture_${dir}_${phase}.webp${getAssetVersionSuffix()}`;
+  }
+
+  function getPosterUrl(key, scenario) {
+    if (scenario && scenario.posterUrl) return scenario.posterUrl;
+    if (scenario && scenario.poster) return scenario.poster;
+    return `./videos/${key}_poster.webp${getAssetVersionSuffix()}`;
   }
 
   function getCurrentSlots() {
@@ -385,10 +411,79 @@
         return;
       }
       const img = new Image();
-      img.crossOrigin = 'anonymous';
+      if (/^https?:\/\//i.test(src)) {
+        try {
+          const parsed = new URL(src, global.location ? global.location.href : undefined);
+          if (global.location && parsed.origin !== global.location.origin) {
+            img.crossOrigin = 'anonymous';
+          }
+        } catch (_) {}
+      }
       img.onload = () => resolve(img);
       img.onerror = () => reject(new Error('image load failed'));
       img.src = src;
+    });
+  }
+
+  /* --------------------------------------------------------------------------
+     Real 3D Full-Body Model Loader (Instant Cache & Seamless Switching)
+     -------------------------------------------------------------------------- */
+  function fetchModelImage(viewType, slotKey) {
+    const cacheKey = `${viewType}_${slotKey}`;
+    if (modelImageCache[cacheKey]) {
+      return Promise.resolve(modelImageCache[cacheKey]);
+    }
+    const url = getModelAssetUrl(viewType, slotKey);
+    return loadImageFromUrl(url).then((img) => {
+      modelImageCache[cacheKey] = img;
+      return img;
+    });
+  }
+
+  function loadModelSlotIfNeeded(viewType, slotKey, forceReplace) {
+    const pair = state.slots[viewType];
+    if (!pair || !pair[slotKey]) return Promise.resolve(null);
+    const slot = pair[slotKey];
+
+    // Preserve user-uploaded real photos unless explicitly asked to restore 3D models
+    if (!forceReplace && slot.img && !slot.isSample) {
+      return Promise.resolve(slot.img);
+    }
+
+    const defaults = viewType === 'front' ? DEFAULT_FRONT_POINTS : DEFAULT_SIDE_POINTS;
+    const url = getModelAssetUrl(viewType, slotKey);
+
+    if (forceReplace || !slot.img) {
+      slot.points = clonePoints(defaults[slotKey]);
+      slot.isSample = true;
+      slot.dataUrl = url;
+    }
+
+    return fetchModelImage(viewType, slotKey)
+      .then((img) => {
+        // Guard against race if user uploaded a custom photo while fetching
+        if (forceReplace || slot.isSample || !slot.img) {
+          slot.img = img;
+          slot.dataUrl = url;
+          slot.isSample = true;
+          if (state.viewType === viewType) {
+            renderAllViews();
+          }
+        }
+        return img;
+      })
+      .catch(() => null);
+  }
+
+  function ensureModelsForView(viewType, forceReplace) {
+    const target = viewType === 'front' ? 'front' : 'side';
+    return Promise.all([
+      loadModelSlotIfNeeded(target, 'before', Boolean(forceReplace)),
+      loadModelSlotIfNeeded(target, 'after', Boolean(forceReplace)),
+    ]).then(() => {
+      if (state.viewType === target) {
+        renderAllViews();
+      }
     });
   }
 
@@ -443,8 +538,8 @@
 
   function computeComparisonSummary() {
     const pair = getCurrentSlots();
-    const hasBefore = Boolean(pair.before.img);
-    const hasAfter = Boolean(pair.after.img);
+    const hasBefore = Boolean(pair.before.img || pair.before.isSample);
+    const hasAfter = Boolean(pair.after.img || pair.after.isSample);
 
     if (state.viewType === 'side') {
       const b = computeSideMetrics(pair.before.points);
@@ -466,7 +561,7 @@
           },
           {
             id: 'shoulder',
-            label: '肩の前ズレ目安',
+            label: '肩のズレ目安',
             unit: '%',
             before: b.shoulderShiftPct,
             after: a.shoulderShiftPct,
@@ -474,7 +569,7 @@
           },
           {
             id: 'pelvis',
-            label: '骨盤の傾き目安',
+            label: '骨盤の傾き',
             unit: '°',
             before: b.pelvisTilt,
             after: a.pelvisTilt,
@@ -526,7 +621,9 @@
     const order = getScenarioOrderList();
     const summary = computeComparisonSummary();
     const pair = getCurrentSlots();
-    const refMetrics = pair.before.img ? summary.before : (pair.after.img ? summary.after : summary.before);
+    const refMetrics = (pair.before.img || pair.before.isSample)
+      ? summary.before
+      : (pair.after.img ? summary.after : summary.before);
 
     const pickValid = (keys) => {
       const out = [];
@@ -547,13 +644,13 @@
 
       if (pelvis >= 9.5 && pelvis >= neck * 0.68) {
         candidates = pickValid(['swayback', 'sofa_slouch', 'rib_flare', 'desk']);
-        reason = `骨盤の傾き目安（${pelvis.toFixed(1)}°）が目立つため、骨盤〜体幹の連動3D動作を優先表示しています。`;
+        reason = `骨盤の傾き（${pelvis.toFixed(1)}°）が目立つため、骨盤〜体幹の連動3D動作を表示しています。`;
       } else if (shoulder >= 5.2 && neck < 13) {
         candidates = pickValid(['rounded_shoulder', 'desk', 'overhead_arch', 'swayback']);
-        reason = `肩の前ズレ目安（${shoulder.toFixed(1)}%）が目立つため、胸〜背中の巻き肩連動3D動作を優先表示しています。`;
+        reason = `肩のズレ目安（${shoulder.toFixed(1)}%）が目立つため、胸〜背中の巻き肩連動3D動作を表示しています。`;
       } else if (neck >= 10) {
         candidates = pickValid(['desk', 'rounded_shoulder', 'neck_crick', 'swayback']);
-        reason = `首の前傾角（${neck.toFixed(1)}°）が目立つため、頭の前方引き込み3D動作を優先表示しています。`;
+        reason = `首の前傾角（${neck.toFixed(1)}°）が目立つため、頭の前方引き込み3D動作を表示しています。`;
       } else {
         candidates = pickValid(['desk', 'rounded_shoulder', 'swayback']);
         reason = '全体のバランスが整っています。日常ケアの確認用に標準の3D動作を表示しています。';
@@ -565,13 +662,13 @@
 
       if (shoulder >= 3.2 && shoulder >= pelvis) {
         candidates = pickValid(['side_carry', 'trunk_twist', 'neck_crick', 'desk']);
-        reason = `肩の左右差（${shoulder.toFixed(1)}°）が目立つため、左右の引き合い連動3D動作を優先表示しています。`;
+        reason = `肩の左右差（${shoulder.toFixed(1)}°）が目立つため、左右の引き合い連動3D動作を表示しています。`;
       } else if (pelvis >= 3.0) {
         candidates = pickValid(['side_carry', 'o_x_leg', 'knee_in', 'swayback']);
-        reason = `骨盤の左右差（${pelvis.toFixed(1)}°）が目立つため、骨盤〜下肢の左右連動3D動作を優先表示しています。`;
+        reason = `骨盤の左右差（${pelvis.toFixed(1)}°）が目立つため、骨盤〜下肢の左右連動3D動作を表示しています。`;
       } else if (head >= 3.2) {
         candidates = pickValid(['neck_crick', 'desk', 'side_carry', 'jaw_breath']);
-        reason = `頭の傾き（${head.toFixed(1)}°）が目立つため、首すじの左右連動3D動作を優先表示しています。`;
+        reason = `頭の傾き（${head.toFixed(1)}°）が目立つため、首すじの左右連動3D動作を表示しています。`;
       } else {
         candidates = pickValid(['side_carry', 'desk', 'swayback']);
         reason = '左右のバランスが整っています。維持ケアの目安として関連3D動作を表示しています。';
@@ -591,290 +688,7 @@
   }
 
   /* --------------------------------------------------------------------------
-     Museum-Grade Studio Silhouette Generator (Zero Stock Photos / Zero Text Overlap)
-     -------------------------------------------------------------------------- */
-  function drawStudioBackground(ctx, w, h) {
-    const grad = ctx.createRadialGradient(w * 0.5, h * 0.34, w * 0.08, w * 0.5, h * 0.5, h * 0.78);
-    grad.addColorStop(0, '#22312B');
-    grad.addColorStop(0.55, '#131D19');
-    grad.addColorStop(1, '#0B110F');
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, w, h);
-
-    // Subtle architectural measurement grid
-    ctx.save();
-    ctx.strokeStyle = 'rgba(229, 200, 130, 0.065)';
-    ctx.lineWidth = 1;
-    const step = 48;
-    for (let x = step; x < w; x += step) {
-      ctx.beginPath();
-      ctx.moveTo(x, 24);
-      ctx.lineTo(x, h - 42);
-      ctx.stroke();
-    }
-    for (let y = step; y < h - 36; y += step) {
-      ctx.beginPath();
-      ctx.moveTo(24, y);
-      ctx.lineTo(w - 24, y);
-      ctx.stroke();
-    }
-
-    // Studio floor plane & soft contact shadow
-    const floorY = h * 0.918;
-    ctx.strokeStyle = 'rgba(229, 200, 130, 0.22)';
-    ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    ctx.moveTo(40, floorY);
-    ctx.lineTo(w - 40, floorY);
-    ctx.stroke();
-
-    const floorShadow = ctx.createRadialGradient(w * 0.52, floorY + 2, 12, w * 0.52, floorY + 2, w * 0.28);
-    floorShadow.addColorStop(0, 'rgba(0, 0, 0, 0.58)');
-    floorShadow.addColorStop(1, 'rgba(0, 0, 0, 0)');
-    ctx.fillStyle = floorShadow;
-    ctx.beginPath();
-    ctx.ellipse(w * 0.52, floorY + 2, w * 0.27, 16, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-  }
-
-  function paintSilhouetteFill(ctx, w, h, buildPathFn) {
-    // Soft ambient studio aura behind silhouette
-    ctx.save();
-    ctx.shadowColor = 'rgba(229, 200, 130, 0.14)';
-    ctx.shadowBlur = 24;
-    buildPathFn();
-    const bodyGrad = ctx.createLinearGradient(w * 0.34, h * 0.1, w * 0.68, h * 0.9);
-    bodyGrad.addColorStop(0, '#D9D2C4');
-    bodyGrad.addColorStop(0.32, '#B6AFA2');
-    bodyGrad.addColorStop(0.72, '#8F897E');
-    bodyGrad.addColorStop(1, '#6C685F');
-    ctx.fillStyle = bodyGrad;
-    ctx.fill();
-    ctx.restore();
-
-    // Sculpted rim lighting highlight
-    ctx.save();
-    buildPathFn();
-    ctx.clip();
-    const rimGrad = ctx.createLinearGradient(w * 0.36, 0, w * 0.66, 0);
-    rimGrad.addColorStop(0, 'rgba(255, 250, 240, 0.28)');
-    rimGrad.addColorStop(0.28, 'rgba(255, 255, 255, 0)');
-    rimGrad.addColorStop(0.76, 'rgba(12, 20, 17, 0.24)');
-    rimGrad.addColorStop(1, 'rgba(244, 232, 202, 0.25)');
-    ctx.fillStyle = rimGrad;
-    ctx.fillRect(0, 0, w, h);
-    ctx.restore();
-
-    // Crisp gallery contour
-    ctx.save();
-    buildPathFn();
-    ctx.strokeStyle = 'rgba(248, 243, 233, 0.42)';
-    ctx.lineWidth = 2;
-    ctx.stroke();
-    ctx.restore();
-  }
-
-  function generateSideSilhouetteDataUrl(variant) {
-    const canvas = document.createElement('canvas');
-    canvas.width = STAGE_W;
-    canvas.height = STAGE_H;
-    const ctx = canvas.getContext('2d');
-    const w = STAGE_W;
-    const h = STAGE_H;
-
-    drawStudioBackground(ctx, w, h);
-
-    const pts = DEFAULT_SIDE_POINTS[variant === 'after' ? 'after' : 'before'];
-    const isBefore = variant !== 'after';
-    const earX = pts.ear.x * w;
-    const earY = pts.ear.y * h;
-    const shX = pts.shoulder.x * w;
-    const shY = pts.shoulder.y * h;
-    const pelX = pts.pelvis.x * w;
-    const pelY = pts.pelvis.y * h;
-    const knX = pts.knee.x * w;
-    const knY = pts.knee.y * h;
-    const anX = pts.ankle.x * w;
-    const anY = pts.ankle.y * h;
-    const floorY = h * 0.916;
-
-    const buildBodyPath = () => {
-      ctx.beginPath();
-      // Crown of head -> face profile (facing right) -> chin -> anterior neck
-      const crownX = earX + (isBefore ? 8 : 3);
-      const crownY = earY - 56;
-      const foreheadX = earX + 46;
-      const foreheadY = earY - 34;
-      const noseX = earX + 57;
-      const noseY = earY - 2;
-      const chinX = earX + 42;
-      const chinY = earY + 34;
-
-      ctx.moveTo(crownX, crownY);
-      ctx.bezierCurveTo(crownX + 34, crownY + 2, foreheadX + 4, foreheadY - 12, foreheadX, foreheadY);
-      ctx.bezierCurveTo(foreheadX + 5, foreheadY + 14, noseX + 2, noseY - 10, noseX, noseY);
-      ctx.bezierCurveTo(noseX - 4, noseY + 14, chinX + 10, chinY - 12, chinX, chinY);
-      // Jaw underside -> front neck -> sternum
-      ctx.bezierCurveTo(chinX - 18, chinY + 6, earX + 14, earY + 40, shX + 36, shY - 30);
-      // Upper chest & ribcage front
-      const chestX = shX + (isBefore ? 66 : 64);
-      const chestY = shY + 52;
-      ctx.bezierCurveTo(shX + 58, shY - 4, chestX + 8, chestY - 26, chestX, chestY);
-      // Ribcage -> abdomen (swayback pushes lower belly slightly forward)
-      const bellyX = pelX + (isBefore ? 66 : 46);
-      const bellyY = pelY - 24;
-      ctx.bezierCurveTo(chestX - (isBefore ? 12 : 6), chestY + 46, bellyX + 4, bellyY - 46, bellyX, bellyY);
-      // Lower abdomen -> front hip -> front thigh -> patella
-      ctx.bezierCurveTo(bellyX + 2, pelY + 18, pelX + 52, pelY + 68, knX + 40, knY - 24);
-      ctx.bezierCurveTo(knX + 44, knY - 4, knX + 38, knY + 16, knX + 32, knY + 34);
-      // Shin -> instep -> toes
-      ctx.bezierCurveTo(knX + 26, knY + 86, anX + 26, anY - 34, anX + 28, anY - 8);
-      ctx.bezierCurveTo(anX + 56, anY + 12, anX + 94, floorY - 14, anX + 94, floorY - 2);
-      ctx.bezierCurveTo(anX + 94, floorY + 2, anX + 38, floorY + 2, anX - 24, floorY + 1);
-      // Heel -> Achilles -> calf curve -> back of knee
-      ctx.bezierCurveTo(anX - 38, floorY, anX - 34, anY + 4, anX - 24, anY - 14);
-      ctx.bezierCurveTo(anX - 22, anY - 48, knX - 46, knY + 86, knX - 30, knY + 18);
-      ctx.bezierCurveTo(knX - 24, knY - 4, knX - 28, knY - 24, knX - 34, knY - 56);
-      // Hamstring -> glute curve -> lumbar hollow -> thoracic kyphosis
-      const gluteX = pelX - (isBefore ? 64 : 58);
-      const gluteY = pelY + 18;
-      ctx.bezierCurveTo(pelX - 58, pelY + 88, gluteX - 10, gluteY + 36, gluteX, gluteY);
-      const lumbarX = pelX - (isBefore ? 36 : 42);
-      const lumbarY = pelY - 76;
-      ctx.bezierCurveTo(gluteX + 6, pelY - 34, lumbarX - (isBefore ? 2 : 6), lumbarY + 36, lumbarX, lumbarY);
-      const upperBackX = shX - (isBefore ? 72 : 52);
-      const upperBackY = shY + 18;
-      ctx.bezierCurveTo(lumbarX - (isBefore ? 18 : 8), lumbarY - 44, upperBackX - 10, upperBackY + 48, upperBackX, upperBackY);
-      // Upper trapezius / nape -> occiput -> crown
-      ctx.bezierCurveTo(upperBackX + 4, shY - 34, earX - 48, earY + 42, earX - 42, earY + 8);
-      ctx.bezierCurveTo(earX - 50, earY - 24, crownX - 36, crownY + 2, crownX, crownY);
-      ctx.closePath();
-    };
-
-    paintSilhouetteFill(ctx, w, h, buildBodyPath);
-
-    // Subtle contoured arm resting along torso for unmistakable natural silhouette
-    ctx.save();
-    ctx.beginPath();
-    const armTopX = shX + (isBefore ? 4 : -2);
-    const armTopY = shY + 4;
-    const elbowX = shX + (isBefore ? -4 : -8);
-    const elbowY = pelY - 42;
-    const wristX = pelX + (isBefore ? 16 : 6);
-    const wristY = pelY + 48;
-    ctx.moveTo(armTopX - 20, armTopY);
-    ctx.bezierCurveTo(elbowX - 22, elbowY, wristX - 14, wristY - 24, wristX - 10, wristY + 16);
-    ctx.bezierCurveTo(wristX + 2, wristY + 24, wristX + 14, wristY + 14, wristX + 14, wristY - 12);
-    ctx.bezierCurveTo(elbowX + 20, elbowY - 6, armTopX + 24, armTopY + 12, armTopX + 18, armTopY - 14);
-    ctx.closePath();
-    ctx.fillStyle = 'rgba(18, 28, 24, 0.22)';
-    ctx.fill();
-    ctx.strokeStyle = 'rgba(244, 239, 230, 0.22)';
-    ctx.lineWidth = 1.4;
-    ctx.stroke();
-    ctx.restore();
-
-    return canvas.toDataURL('image/jpeg', 0.9);
-  }
-
-  function generateFrontSilhouetteDataUrl(variant) {
-    const canvas = document.createElement('canvas');
-    canvas.width = STAGE_W;
-    canvas.height = STAGE_H;
-    const ctx = canvas.getContext('2d');
-    const w = STAGE_W;
-    const h = STAGE_H;
-
-    drawStudioBackground(ctx, w, h);
-
-    const pts = DEFAULT_FRONT_POINTS[variant === 'after' ? 'after' : 'before'];
-    const eLx = pts.earL.x * w;
-    const eLy = pts.earL.y * h;
-    const eRx = pts.earR.x * w;
-    const eRy = pts.earR.y * h;
-    const sLx = pts.shoulderL.x * w;
-    const sLy = pts.shoulderL.y * h;
-    const sRx = pts.shoulderR.x * w;
-    const sRy = pts.shoulderR.y * h;
-    const pLx = pts.pelvisL.x * w;
-    const pLy = pts.pelvisL.y * h;
-    const pRx = pts.pelvisR.x * w;
-    const pRy = pts.pelvisR.y * h;
-
-    const headCx = (eLx + eRx) / 2;
-    const headCy = (eLy + eRy) / 2 - 4;
-    const headTiltRad = Math.atan2(eRy - eLy, eRx - eLx);
-    const hipCx = (pLx + pRx) / 2;
-    const floorY = h * 0.916;
-
-    const buildBodyPath = () => {
-      ctx.beginPath();
-      // Left side of neck down to left shoulder -> outer left arm -> hand -> inner arm -> torso -> hip -> leg
-      const neckLx = headCx - 26;
-      const neckRx = headCx + 26;
-      const neckY = headCy + 56;
-      const waistLx = pLx + 16;
-      const waistRx = pRx - 16;
-      const waistY = (sLy + pLy) * 0.5 + 32;
-
-      ctx.moveTo(neckLx, neckY);
-      // Left trapezius to shoulder tip
-      ctx.bezierCurveTo(neckLx - 18, neckY + 26, sLx + 22, sLy - 16, sLx - 16, sLy + 12);
-      // Left outer arm -> forearm -> hand
-      ctx.bezierCurveTo(sLx - 34, sLy + 68, sLx - 42, pLy - 28, sLx - 44, pLy + 42);
-      ctx.bezierCurveTo(sLx - 48, pLy + 76, sLx - 36, pLy + 94, sLx - 22, pLy + 92);
-      ctx.bezierCurveTo(sLx - 12, pLy + 88, sLx - 14, pLy + 56, sLx - 10, pLy + 24);
-      // Inner left arm up to armpit
-      ctx.bezierCurveTo(sLx - 2, pLy - 34, sLx + 16, sLy + 94, sLx + 32, sLy + 72);
-      // Left ribcage -> waist -> left hip -> left thigh -> knee -> ankle -> foot
-      ctx.bezierCurveTo(sLx + 34, waistY - 20, waistLx - 10, waistY, waistLx, waistY + 12);
-      ctx.bezierCurveTo(pLx - 18, pLy - 18, pLx - 20, pLy + 34, pLx - 12, pLy + 96);
-      ctx.bezierCurveTo(pLx - 4, h * 0.66, pLx + 4, h * 0.72, pLx + 8, h * 0.86);
-      ctx.bezierCurveTo(pLx + 2, floorY - 12, pLx - 18, floorY - 2, pLx - 14, floorY + 2);
-      ctx.bezierCurveTo(pLx + 12, floorY + 4, pLx + 44, floorY + 4, pLx + 50, floorY - 2);
-      ctx.bezierCurveTo(pLx + 52, floorY - 18, pLx + 48, h * 0.78, pLx + 52, h * 0.69);
-      ctx.bezierCurveTo(pLx + 58, h * 0.60, hipCx - 16, pLy + 62, hipCx, pLy + 56);
-      // Right inner leg down to foot
-      ctx.bezierCurveTo(hipCx + 16, pLy + 62, pRx - 58, h * 0.60, pRx - 52, h * 0.69);
-      ctx.bezierCurveTo(pRx - 48, h * 0.78, pRx - 52, floorY - 18, pRx - 50, floorY - 2);
-      ctx.bezierCurveTo(pRx - 44, floorY + 4, pRx - 12, floorY + 4, pRx + 14, floorY + 2);
-      ctx.bezierCurveTo(pRx + 18, floorY - 2, pRx - 2, floorY - 12, pRx - 8, h * 0.86);
-      ctx.bezierCurveTo(pRx - 4, h * 0.72, pRx + 4, h * 0.66, pRx + 12, pLy + 96);
-      ctx.bezierCurveTo(pRx + 20, pLy + 34, pRx + 18, pLy - 18, waistRx, waistY + 12);
-      ctx.bezierCurveTo(waistRx + 10, waistY, sRx - 34, waistY - 20, sRx - 32, sRy + 72);
-      // Right armpit -> inner arm -> hand -> outer right arm -> shoulder
-      ctx.bezierCurveTo(sRx - 16, sRy + 94, sRx + 2, pRy - 34, sRx + 10, pRy + 24);
-      ctx.bezierCurveTo(sRx + 14, pRy + 56, sRx + 12, pRy + 88, sRx + 22, pRy + 92);
-      ctx.bezierCurveTo(sRx + 36, pRy + 94, sRx + 48, pRy + 76, sRx + 44, pRy + 42);
-      ctx.bezierCurveTo(sRx + 42, pRy - 28, sRx + 34, sRy + 68, sRx + 16, sRy + 12);
-      ctx.bezierCurveTo(sRx - 22, sRy - 16, neckRx + 18, neckY + 26, neckRx, neckY);
-      ctx.closePath();
-    };
-
-    paintSilhouetteFill(ctx, w, h, buildBodyPath);
-
-    // Sculpted head with matching natural tilt & ears
-    const buildHeadPath = () => {
-      ctx.save();
-      ctx.translate(headCx, headCy);
-      ctx.rotate(headTiltRad);
-      ctx.beginPath();
-      ctx.ellipse(0, -4, 46, 56, 0, 0, Math.PI * 2);
-      // Subtle ears aligned with earL/earR
-      ctx.moveTo(-44, 0);
-      ctx.ellipse(-46, 4, 7, 13, -0.1, 0, Math.PI * 2);
-      ctx.moveTo(44, 0);
-      ctx.ellipse(46, 4, 7, 13, 0.1, 0, Math.PI * 2);
-      ctx.restore();
-    };
-    paintSilhouetteFill(ctx, w, h, buildHeadPath);
-
-    return canvas.toDataURL('image/jpeg', 0.9);
-  }
-
-  /* --------------------------------------------------------------------------
-     Photo Compression (Long Side <= 1080px JPEG + 360px Thumb)
+     Local Photo Compression (Long Side <= 1080px JPEG, Zero Network Upload)
      -------------------------------------------------------------------------- */
   function readFileAsCompressedImage(file) {
     return new Promise((resolve, reject) => {
@@ -918,28 +732,19 @@
   }
 
   /* --------------------------------------------------------------------------
-     Canvas Rendering: Photo Fit + Posture Lines + Loupe
+     Leica × Medical Museum Canvas Rendering
      -------------------------------------------------------------------------- */
   function drawContainedPhoto(ctx, img, x, y, w, h) {
     ctx.save();
     ctx.fillStyle = '#0C1411';
     ctx.fillRect(x, y, w, h);
     if (!img) {
-      // Elegant empty stage grid
-      ctx.strokeStyle = 'rgba(229, 200, 130, 0.08)';
-      ctx.lineWidth = 1;
-      for (let gx = x + 36; gx < x + w; gx += 36) {
-        ctx.beginPath();
-        ctx.moveTo(gx, y);
-        ctx.lineTo(gx, y + h);
-        ctx.stroke();
-      }
-      for (let gy = y + 36; gy < y + h; gy += 36) {
-        ctx.beginPath();
-        ctx.moveTo(x, gy);
-        ctx.lineTo(x + w, gy);
-        ctx.stroke();
-      }
+      // Quiet dark gallery placeholder while 3D model loads
+      const g = ctx.createRadialGradient(x + w * 0.5, y + h * 0.42, w * 0.06, x + w * 0.5, y + h * 0.5, h * 0.65);
+      g.addColorStop(0, '#16221D');
+      g.addColorStop(1, '#0C1411');
+      ctx.fillStyle = g;
+      ctx.fillRect(x, y, w, h);
       ctx.restore();
       return { x, y, w, h };
     }
@@ -959,9 +764,22 @@
     return { x: dx, y: dy, w: dw, h: dh };
   }
 
+  function drawDiamondFinial(ctx, x, y, r, color) {
+    ctx.save();
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(x, y - r);
+    ctx.lineTo(x + r * 0.72, y);
+    ctx.lineTo(x, y + r);
+    ctx.lineTo(x - r * 0.72, y);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
   function drawPostureOverlay(ctx, slotData, viewType, slotKey, rect, options) {
     const opts = options || {};
-    const pts = slotData.points;
+    const pts = slotData && slotData.points;
     if (!pts) return;
 
     const ox = rect.x;
@@ -970,12 +788,16 @@
     const rh = rect.h;
     const px = (p) => ox + p.x * rw;
     const py = (p) => oy + p.y * rh;
-    const scaleFactor = rw / STAGE_W;
+    const s = rw / STAGE_W;
     const isBefore = slotKey === 'before';
-    const lineColor = isBefore ? '#E85A61' : '#53CE9E';
-    const goldColor = '#E5C882';
+    const lineColor = isBefore ? '#E55C63' : '#58C49E';
+    const glowColor = isBefore ? 'rgba(229, 92, 99, 0.28)' : 'rgba(88, 196, 158, 0.28)';
+    const goldStroke = 'rgba(229, 200, 130, 0.72)';
+    const goldBright = '#E5C882';
     const activeDragKey = opts.activeDragKey || null;
-    const showHandles = opts.showHandles !== false;
+    const showHandles = Boolean(opts.showHandles);
+    const showEditTags = Boolean(opts.showEditTags);
+    const showAngleValue = opts.showAngleValue !== false;
 
     ctx.save();
     ctx.beginPath();
@@ -984,52 +806,107 @@
 
     if (viewType === 'side') {
       const ankleX = px(pts.ankle);
+      const topY = oy + rh * 0.055;
+      const botY = oy + rh * 0.945;
 
-      // Vertical gold plumb reference line from ankle upward
+      // 1. Hairline Champagne Gold vertical plumb line from ankle + subtle top/bottom diamonds
       ctx.save();
-      ctx.strokeStyle = 'rgba(229, 200, 130, 0.85)';
-      ctx.lineWidth = Math.max(1.5, 2.2 * scaleFactor);
-      ctx.setLineDash([8 * scaleFactor, 6 * scaleFactor]);
+      ctx.strokeStyle = goldStroke;
+      ctx.lineWidth = Math.max(1.0, 1.35 * s);
+      ctx.setLineDash([7 * s, 6 * s]);
       ctx.beginPath();
-      ctx.moveTo(ankleX, oy + rh * 0.05);
-      ctx.lineTo(ankleX, oy + rh * 0.94);
+      ctx.moveTo(ankleX, topY + 6 * s);
+      ctx.lineTo(ankleX, botY - 6 * s);
       ctx.stroke();
       ctx.setLineDash([]);
-
-      // Small subtle anchor triangle at top of plumb line (outside silhouette)
-      ctx.fillStyle = goldColor;
-      const tri = 6 * scaleFactor;
-      ctx.beginPath();
-      ctx.moveTo(ankleX, oy + rh * 0.05 + tri);
-      ctx.lineTo(ankleX - tri, oy + rh * 0.05 - tri * 0.4);
-      ctx.lineTo(ankleX + tri, oy + rh * 0.05 - tri * 0.4);
-      ctx.closePath();
-      ctx.fill();
+      drawDiamondFinial(ctx, ankleX, topY, 4.2 * s, 'rgba(229, 200, 130, 0.85)');
+      drawDiamondFinial(ctx, ankleX, botY, 4.2 * s, 'rgba(229, 200, 130, 0.85)');
       ctx.restore();
 
-      // Horizontal deviation ticks from gold plumb line to ear / shoulder / pelvis
-      ['ear', 'shoulder', 'pelvis'].forEach((k) => {
+      // 2. Delicate horizontal deviation hairlines from plumb to ear / shoulder
+      ['ear', 'shoulder'].forEach((k) => {
         const pt = pts[k];
         if (!pt) return;
         const x1 = ankleX;
         const x2 = px(pt);
         const y1 = py(pt);
-        if (Math.abs(x2 - x1) > 4 * scaleFactor) {
+        if (Math.abs(x2 - x1) > 8 * s) {
           ctx.save();
-          ctx.strokeStyle = isBefore ? 'rgba(232, 90, 97, 0.55)' : 'rgba(83, 206, 158, 0.55)';
-          ctx.lineWidth = Math.max(1.2, 1.8 * scaleFactor);
+          ctx.strokeStyle = 'rgba(229, 200, 130, 0.34)';
+          ctx.lineWidth = Math.max(0.9, 1.15 * s);
+          ctx.setLineDash([3 * s, 3.5 * s]);
           ctx.beginPath();
           ctx.moveTo(x1, y1);
           ctx.lineTo(x2, y1);
           ctx.stroke();
+          ctx.setLineDash([]);
           ctx.restore();
         }
       });
 
-      // Connected landmark polyline (ear -> shoulder -> pelvis -> knee -> ankle)
+      // 3. Neck forward angle arc at shoulder (Leica precision optical wedge + degree value)
+      const shX = px(pts.shoulder);
+      const shY = py(pts.shoulder);
+      const earX = px(pts.ear);
+      const earY = py(pts.ear);
+      const neckDeg = computeSideMetrics(pts).neckAngle;
+
+      if (shY - earY > 18 * s) {
+        const upAngle = -Math.PI / 2;
+        const earAngle = Math.atan2(earY - shY, earX - shX);
+        const arcR = 52 * s;
+        const refUpLen = 78 * s;
+
+        ctx.save();
+        // Delicate vertical shoulder axis tick
+        ctx.strokeStyle = 'rgba(229, 200, 130, 0.42)';
+        ctx.lineWidth = Math.max(0.9, 1.1 * s);
+        ctx.beginPath();
+        ctx.moveTo(shX, shY - 12 * s);
+        ctx.lineTo(shX, shY - refUpLen);
+        ctx.stroke();
+
+        // Luminous angle wedge & gold arc
+        const anticlockwise = earAngle < upAngle;
+        if (neckDeg >= 1.2) {
+          ctx.beginPath();
+          ctx.moveTo(shX, shY);
+          ctx.arc(shX, shY, arcR, upAngle, earAngle, anticlockwise);
+          ctx.closePath();
+          ctx.fillStyle = isBefore ? 'rgba(229, 200, 130, 0.14)' : 'rgba(88, 196, 158, 0.14)';
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.arc(shX, shY, arcR, upAngle, earAngle, anticlockwise);
+          ctx.strokeStyle = goldBright;
+          ctx.lineWidth = Math.max(1.2, 1.65 * s);
+          ctx.stroke();
+        }
+
+        // Crisp subtle numeric degree readout placed in open dark negative space (0px body overlap)
+        if (showAngleValue && !showEditTags) {
+          const degText = `${neckDeg.toFixed(1)}°`;
+          const fontSize = Math.max(13, Math.round(21 * s));
+          ctx.font = `600 ${fontSize}px -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif`;
+          const labelY = shY - 58 * s;
+          // Before -> open left dark space; After -> open right dark space so both show at 50% curtain!
+          const placeLeft = isBefore;
+          const labelX = placeLeft
+            ? clamp(Math.min(shX, earX) - 72 * s, ox + 46 * s, ox + rw - 46 * s)
+            : clamp(Math.max(shX, earX) + 92 * s, ox + 46 * s, ox + rw - 46 * s);
+
+          ctx.textBaseline = 'middle';
+          ctx.textAlign = 'center';
+          ctx.shadowColor = 'rgba(0, 0, 0, 0.72)';
+          ctx.shadowBlur = 8 * s;
+          ctx.fillStyle = isBefore ? '#F0D594' : '#8ADAC0';
+          ctx.fillText(degText, labelX, labelY);
+        }
+        ctx.restore();
+      }
+
+      // 4. Connected anatomical joint polyline (soft glow + crisp hairline)
       ctx.save();
-      ctx.strokeStyle = 'rgba(0, 0, 0, 0.45)';
-      ctx.lineWidth = Math.max(3, 5.2 * scaleFactor);
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
       ctx.beginPath();
@@ -1039,25 +916,31 @@
         if (idx === 0) ctx.moveTo(x, y);
         else ctx.lineTo(x, y);
       });
+      ctx.strokeStyle = glowColor;
+      ctx.lineWidth = Math.max(4.0, 6.2 * s);
       ctx.stroke();
 
       ctx.strokeStyle = lineColor;
-      ctx.lineWidth = Math.max(2, 3.2 * scaleFactor);
+      ctx.lineWidth = Math.max(1.5, 2.0 * s);
       ctx.stroke();
       ctx.restore();
     } else {
-      // Front mode: center vertical gold reference line through pelvis midpoint
+      // Front view: center champagne-gold plumb line through pelvis midpoint + top/bottom diamonds
       const midX = (px(pts.pelvisL) + px(pts.pelvisR)) / 2;
+      const topY = oy + rh * 0.055;
+      const botY = oy + rh * 0.945;
 
       ctx.save();
-      ctx.strokeStyle = 'rgba(229, 200, 130, 0.85)';
-      ctx.lineWidth = Math.max(1.5, 2.2 * scaleFactor);
-      ctx.setLineDash([8 * scaleFactor, 6 * scaleFactor]);
+      ctx.strokeStyle = goldStroke;
+      ctx.lineWidth = Math.max(1.0, 1.35 * s);
+      ctx.setLineDash([7 * s, 6 * s]);
       ctx.beginPath();
-      ctx.moveTo(midX, oy + rh * 0.05);
-      ctx.lineTo(midX, oy + rh * 0.94);
+      ctx.moveTo(midX, topY + 6 * s);
+      ctx.lineTo(midX, botY - 6 * s);
       ctx.stroke();
       ctx.setLineDash([]);
+      drawDiamondFinial(ctx, midX, topY, 4.2 * s, 'rgba(229, 200, 130, 0.85)');
+      drawDiamondFinial(ctx, midX, botY, 4.2 * s, 'rgba(229, 200, 130, 0.85)');
       ctx.restore();
 
       const pairs = [
@@ -1073,36 +956,36 @@
         const y2 = py(pts[k2]);
         const midY = (y1 + y2) / 2;
 
-        // Subtle true horizontal reference line
+        // Subtle horizontal true-level gold hairline
         ctx.save();
-        ctx.strokeStyle = 'rgba(229, 200, 130, 0.42)';
-        ctx.lineWidth = Math.max(1, 1.5 * scaleFactor);
-        ctx.setLineDash([4 * scaleFactor, 4 * scaleFactor]);
+        ctx.strokeStyle = 'rgba(229, 200, 130, 0.36)';
+        ctx.lineWidth = Math.max(0.9, 1.15 * s);
+        ctx.setLineDash([4 * s, 4 * s]);
         ctx.beginPath();
-        ctx.moveTo(Math.min(x1, x2) - 24 * scaleFactor, midY);
-        ctx.lineTo(Math.max(x1, x2) + 24 * scaleFactor, midY);
+        ctx.moveTo(Math.min(x1, x2) - 24 * s, midY);
+        ctx.lineTo(Math.max(x1, x2) + 24 * s, midY);
         ctx.stroke();
         ctx.setLineDash([]);
         ctx.restore();
 
-        // Actual left-right connecting line
+        // Bilateral joint hairline with refined translucent glow
         ctx.save();
-        ctx.strokeStyle = 'rgba(0, 0, 0, 0.45)';
-        ctx.lineWidth = Math.max(3, 5 * scaleFactor);
         ctx.lineCap = 'round';
         ctx.beginPath();
         ctx.moveTo(x1, y1);
         ctx.lineTo(x2, y2);
+        ctx.strokeStyle = glowColor;
+        ctx.lineWidth = Math.max(4.0, 6.0 * s);
         ctx.stroke();
 
         ctx.strokeStyle = lineColor;
-        ctx.lineWidth = Math.max(2, 3 * scaleFactor);
+        ctx.lineWidth = Math.max(1.5, 2.0 * s);
         ctx.stroke();
         ctx.restore();
       });
     }
 
-    // Landmark pins (precision crosshair rings without obscuring the figure)
+    // 5. Leica Optical Joint Reticles (4.5px ivory core + 11px champagne-gold hairline ring)
     const keys = viewType === 'side' ? SIDE_KEYS : FRONT_KEYS;
     keys.forEach((k) => {
       const pt = pts[k];
@@ -1110,62 +993,100 @@
       const cx = px(pt);
       const cy = py(pt);
       const isActive = activeDragKey === k;
-      const outerR = (showHandles ? (isActive ? 16 : 12.5) : 7.5) * scaleFactor;
-      const innerR = (showHandles ? 3.5 : 2.8) * scaleFactor;
+      const ringR = (isActive ? 16.5 : (showHandles ? 12.5 : 10.5)) * s;
+      const coreR = (isActive ? 5.6 : 4.5) * s;
 
       ctx.save();
       if (isActive) {
         ctx.beginPath();
-        ctx.arc(cx, cy, outerR + 7 * scaleFactor, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(229, 200, 130, 0.24)';
+        ctx.arc(cx, cy, ringR + 9 * s, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(229, 200, 130, 0.18)';
         ctx.fill();
       }
+
+      // Subtle dark optical backing so reticle reads clearly over light or dark photos
       ctx.beginPath();
-      ctx.arc(cx, cy, outerR, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(12, 20, 17, 0.56)';
+      ctx.arc(cx, cy, ringR, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(12, 20, 17, 0.42)';
       ctx.fill();
-      ctx.lineWidth = Math.max(1.8, (isActive ? 3.2 : 2.4) * scaleFactor);
-      ctx.strokeStyle = isActive ? goldColor : '#FFFFFF';
+      ctx.strokeStyle = isActive ? '#F7E7B8' : goldBright;
+      ctx.lineWidth = Math.max(1.1, (isActive ? 2.2 : 1.45) * s);
       ctx.stroke();
 
-      ctx.beginPath();
-      ctx.arc(cx, cy, innerR, 0, Math.PI * 2);
-      ctx.fillStyle = isActive ? goldColor : lineColor;
-      ctx.fill();
+      // Subtle optical micro-ticks on active / edit reticle
+      if (showHandles) {
+        const tIn = ringR + 2.5 * s;
+        const tOut = ringR + 6.5 * s;
+        ctx.strokeStyle = isActive ? '#F7E7B8' : 'rgba(229, 200, 130, 0.55)';
+        ctx.lineWidth = Math.max(1.0, 1.2 * s);
+        ctx.beginPath();
+        ctx.moveTo(cx - tOut, cy); ctx.lineTo(cx - tIn, cy);
+        ctx.moveTo(cx + tIn, cy);  ctx.lineTo(cx + tOut, cy);
+        ctx.moveTo(cx, cy - tOut); ctx.lineTo(cx, cy - tIn);
+        ctx.moveTo(cx, cy + tIn);  ctx.lineTo(cx, cy + tOut);
+        ctx.stroke();
+      }
 
-      // Place compact tag outside the body margin on edit view so zero text overlaps the figure
-      if (showHandles && opts.showSideMarginTags) {
+      // Crisp ivory core
+      ctx.beginPath();
+      ctx.arc(cx, cy, coreR, 0, Math.PI * 2);
+      ctx.fillStyle = '#F7F3EA';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(12, 20, 17, 0.55)';
+      ctx.lineWidth = Math.max(0.8, 1.0 * s);
+      ctx.stroke();
+
+      // Compact glass tag ONLY in Point Edit mode, smartly placed clear of anatomy
+      if (showEditTags) {
         const tagText = POINT_LABELS[k] || k;
-        const fontSize = Math.max(11, Math.round(18 * scaleFactor));
-        ctx.font = `700 ${fontSize}px -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif`;
+        const fontSize = Math.max(12, Math.round(16.5 * s));
+        ctx.font = `600 ${fontSize}px -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif`;
         const tw = ctx.measureText(tagText).width;
-        const padX = 8 * scaleFactor;
+        const padX = 11 * s;
         const pillW = tw + padX * 2;
-        const pillH = fontSize + 10 * scaleFactor;
+        const pillH = fontSize + 12 * s;
+
         let tx;
         if (viewType === 'side') {
-          tx = ox + 14 * scaleFactor;
+          // Place cleanly in the open dark studio margin beside the body (no long cross-screen bars)
+          const rightClear = Math.max(cx + 88 * s, ox + rw * 0.67);
+          if (rightClear + pillW + 14 * s <= ox + rw) {
+            tx = rightClear;
+          } else {
+            tx = Math.max(ox + 14 * s, cx - 88 * s - pillW);
+          }
         } else {
-          tx = k.endsWith('L')
-            ? ox + 12 * scaleFactor
-            : ox + rw - pillW - 12 * scaleFactor;
+          // Front view: L points clearly outside left silhouette, R points outside right silhouette
+          const isLeft = k.endsWith('L');
+          const clearOffset = k.startsWith('pelvis') ? 105 * s : (k.startsWith('shoulder') ? 76 * s : 62 * s);
+          tx = isLeft
+            ? clamp(cx - clearOffset - pillW, ox + 12 * s, ox + rw * 0.34 - pillW)
+            : clamp(cx + clearOffset, ox + rw * 0.66, ox + rw - pillW - 12 * s);
         }
-        const ty = clamp(cy - pillH / 2, oy + 12 * scaleFactor, oy + rh - pillH - 12 * scaleFactor);
+        const ty = clamp(cy - pillH / 2, oy + 46 * s, oy + rh - pillH - 20 * s);
 
-        // Delicate leader line to margin tag
-        ctx.strokeStyle = isActive ? 'rgba(229,200,130,0.85)' : 'rgba(244,239,230,0.28)';
-        ctx.lineWidth = Math.max(1, 1.3 * scaleFactor);
-        ctx.beginPath();
-        const edgeX = tx < cx ? tx + pillW : tx;
-        ctx.moveTo(edgeX, ty + pillH / 2);
-        ctx.lineTo(cx + (tx < cx ? -outerR : outerR), cy);
-        ctx.stroke();
+        // Whisper-thin dotted optical link (starts cleanly outside reticle)
+        const edgeX = tx > cx ? tx - 4 * s : tx + pillW + 4 * s;
+        const startX = cx + (tx > cx ? ringR + 8 * s : -(ringR + 8 * s));
+        if ((tx > cx && edgeX > startX) || (tx < cx && edgeX < startX)) {
+          ctx.save();
+          ctx.strokeStyle = isActive ? 'rgba(229, 200, 130, 0.78)' : 'rgba(244, 239, 230, 0.24)';
+          ctx.lineWidth = Math.max(0.9, 1.1 * s);
+          ctx.setLineDash([2.5 * s, 3.5 * s]);
+          ctx.beginPath();
+          ctx.moveTo(startX, cy);
+          ctx.lineTo(edgeX, ty + pillH / 2);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.restore();
+        }
 
-        ctx.fillStyle = isActive ? 'rgba(229, 200, 130, 0.94)' : 'rgba(12, 20, 17, 0.82)';
+        // Subtle dark frosted glass pill
+        ctx.fillStyle = isActive ? 'rgba(229, 200, 130, 0.94)' : 'rgba(12, 20, 17, 0.76)';
         roundRectPath(ctx, tx, ty, pillW, pillH, pillH / 2);
         ctx.fill();
-        ctx.strokeStyle = isActive ? goldColor : 'rgba(244,239,230,0.28)';
-        ctx.lineWidth = 1;
+        ctx.strokeStyle = isActive ? '#F7E7B8' : 'rgba(229, 200, 130, 0.32)';
+        ctx.lineWidth = Math.max(1.0, 1.15 * s);
         ctx.stroke();
 
         ctx.fillStyle = isActive ? '#0C1411' : '#F4EFE6';
@@ -1173,9 +1094,76 @@
         ctx.textAlign = 'center';
         ctx.fillText(tagText, tx + pillW / 2, ty + pillH / 2 + 0.5);
       }
+
       ctx.restore();
     });
 
+    ctx.restore();
+  }
+
+  function drawCurtainDivider(ctx, splitX, h, w) {
+    const s = w / STAGE_W;
+    const handleY = h * 0.5;
+    // Renders at ~36px visual diameter on standard mobile/iPad stages
+    const handleR = Math.round(35 * s);
+
+    ctx.save();
+    // Hairline champagne gold divider with subtle contrast glow
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.55)';
+    ctx.shadowBlur = 8 * s;
+    ctx.strokeStyle = 'rgba(229, 200, 130, 0.88)';
+    ctx.lineWidth = Math.max(1.3, 1.8 * s);
+    ctx.beginPath();
+    ctx.moveTo(splitX, 0);
+    ctx.lineTo(splitX, handleY - handleR);
+    ctx.moveTo(splitX, handleY + handleR);
+    ctx.lineTo(splitX, h);
+    ctx.stroke();
+    ctx.restore();
+
+    // Refined 36px frosted dark-glass circular handle
+    ctx.save();
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.55)';
+    ctx.shadowBlur = 18 * s;
+    ctx.beginPath();
+    ctx.arc(splitX, handleY, handleR, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(12, 20, 17, 0.76)';
+    ctx.fill();
+    ctx.restore();
+
+    ctx.save();
+    // Champagne outer hairline ring
+    ctx.beginPath();
+    ctx.arc(splitX, handleY, handleR, 0, Math.PI * 2);
+    ctx.strokeStyle = '#E5C882';
+    ctx.lineWidth = Math.max(1.5, 2.0 * s);
+    ctx.stroke();
+
+    // Subtle inner specular ring
+    ctx.beginPath();
+    ctx.arc(splitX, handleY, handleR - 3.5 * s, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(255, 250, 238, 0.16)';
+    ctx.lineWidth = Math.max(0.8, 1.0 * s);
+    ctx.stroke();
+
+    // Precision hairline dual chevrons (< >)
+    const chevOff = 9.5 * s;
+    const chevW = 5.5 * s;
+    const chevH = 6.8 * s;
+    ctx.strokeStyle = '#F3DFAC';
+    ctx.lineWidth = Math.max(1.5, 2.1 * s);
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    // Left chevron
+    ctx.moveTo(splitX - chevOff + chevW, handleY - chevH);
+    ctx.lineTo(splitX - chevOff, handleY);
+    ctx.lineTo(splitX - chevOff + chevW, handleY + chevH);
+    // Right chevron
+    ctx.moveTo(splitX + chevOff - chevW, handleY - chevH);
+    ctx.lineTo(splitX + chevOff, handleY);
+    ctx.lineTo(splitX + chevOff - chevW, handleY + chevH);
+    ctx.stroke();
     ctx.restore();
   }
 
@@ -1185,14 +1173,13 @@
     const targetX = pt.x * canvasW;
     const targetY = pt.y * canvasH;
 
-    // Auto-dodge finger: show loupe in opposite top corner
+    // Auto-dodge finger: position circular 2.2x loupe in opposite upper corner
     const radius = Math.round(canvasW * 0.145);
-    const margin = Math.round(canvasW * 0.04);
+    const margin = Math.round(canvasW * 0.042);
     const centerX = pt.x < 0.5 ? (canvasW - margin - radius) : (margin + radius);
-    const centerY = margin + radius + 12;
+    const centerY = margin + radius + Math.round(canvasH * 0.045);
     const zoom = 2.2;
 
-    // Render clean offscreen snapshot of photo + lines without margin tags for sharp magnification
     const srcCanvas = document.createElement('canvas');
     srcCanvas.width = canvasW;
     srcCanvas.height = canvasH;
@@ -1200,20 +1187,20 @@
     drawContainedPhoto(sctx, slotData.img, 0, 0, canvasW, canvasH);
     drawPostureOverlay(sctx, slotData, state.viewType, state.activeSlot, { x: 0, y: 0, w: canvasW, h: canvasH }, {
       showHandles: false,
-      showSideMarginTags: false,
+      showEditTags: false,
+      showAngleValue: false,
     });
 
     ctx.save();
-    // Drop shadow behind loupe
-    ctx.shadowColor = 'rgba(0, 0, 0, 0.62)';
-    ctx.shadowBlur = 22;
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.65)';
+    ctx.shadowBlur = 24;
     ctx.beginPath();
     ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
     ctx.fillStyle = '#0C1411';
     ctx.fill();
     ctx.restore();
 
-    // Magnified photo slice
+    // Magnified circular optical slice
     ctx.save();
     ctx.beginPath();
     ctx.arc(centerX, centerY, radius - 2, 0, Math.PI * 2);
@@ -1236,45 +1223,50 @@
       radius * 2
     );
 
-    // Precision gold crosshair
-    ctx.strokeStyle = 'rgba(229, 200, 130, 0.92)';
-    ctx.lineWidth = 1.6;
+    // Leica hairline crosshair
+    ctx.strokeStyle = 'rgba(229, 200, 130, 0.88)';
+    ctx.lineWidth = 1.4;
     ctx.beginPath();
-    ctx.moveTo(centerX - radius * 0.65, centerY);
-    ctx.lineTo(centerX - 10, centerY);
-    ctx.moveTo(centerX + 10, centerY);
-    ctx.lineTo(centerX + radius * 0.65, centerY);
-    ctx.moveTo(centerX, centerY - radius * 0.65);
-    ctx.lineTo(centerX, centerY - 10);
-    ctx.moveTo(centerX, centerY + 10);
-    ctx.lineTo(centerX, centerY + radius * 0.65);
+    ctx.moveTo(centerX - radius * 0.72, centerY);
+    ctx.lineTo(centerX - 11, centerY);
+    ctx.moveTo(centerX + 11, centerY);
+    ctx.lineTo(centerX + radius * 0.72, centerY);
+    ctx.moveTo(centerX, centerY - radius * 0.72);
+    ctx.lineTo(centerX, centerY - 11);
+    ctx.moveTo(centerX, centerY + 11);
+    ctx.lineTo(centerX, centerY + radius * 0.72);
     ctx.stroke();
 
     ctx.beginPath();
-    ctx.arc(centerX, centerY, 4, 0, Math.PI * 2);
-    ctx.fillStyle = '#E5C882';
+    ctx.arc(centerX, centerY, 4.2, 0, Math.PI * 2);
+    ctx.fillStyle = '#F7F3EA';
     ctx.fill();
+    ctx.strokeStyle = '#E5C882';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
     ctx.restore();
 
-    // Outer brass ring
+    // Outer optical brass ring + minimal glass cap
     ctx.save();
     ctx.beginPath();
     ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
     ctx.strokeStyle = '#E5C882';
-    ctx.lineWidth = 3.5;
+    ctx.lineWidth = 2.6;
     ctx.stroke();
 
-    // Small point label cap above rim
-    const label = `${POINT_LABELS[pointKey] || pointKey} ×2.2`;
-    ctx.font = '700 20px -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif';
-    const tw = ctx.measureText(label).width + 22;
-    const th = 32;
+    const label = `${POINT_LABELS[pointKey] || pointKey}  2.2×`;
+    ctx.font = '600 18px -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif';
+    const tw = ctx.measureText(label).width + 24;
+    const th = 30;
     const lx = centerX - tw / 2;
     const ly = centerY + radius - th * 0.45;
-    ctx.fillStyle = '#E5C882';
-    roundRectPath(ctx, lx, ly, tw, th, 16);
+    ctx.fillStyle = 'rgba(12, 20, 17, 0.88)';
+    roundRectPath(ctx, lx, ly, tw, th, 15);
     ctx.fill();
-    ctx.fillStyle = '#0C1411';
+    ctx.strokeStyle = '#E5C882';
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+    ctx.fillStyle = '#E5C882';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(label, centerX, ly + th / 2 + 0.5);
@@ -1285,22 +1277,27 @@
     const pair = getCurrentSlots();
     const slotData = pair[slotKey];
     if (!slotData || !slotData.img) return '';
-    const c = document.createElement('canvas');
-    c.width = outW;
-    c.height = outH;
-    const ctx = c.getContext('2d');
-    drawContainedPhoto(ctx, slotData.img, 0, 0, outW, outH);
-    if (withOverlay) {
-      drawPostureOverlay(ctx, slotData, state.viewType, slotKey, { x: 0, y: 0, w: outW, h: outH }, {
-        showHandles: false,
-        showSideMarginTags: false,
-      });
+    try {
+      const c = document.createElement('canvas');
+      c.width = outW;
+      c.height = outH;
+      const ctx = c.getContext('2d');
+      drawContainedPhoto(ctx, slotData.img, 0, 0, outW, outH);
+      if (withOverlay) {
+        drawPostureOverlay(ctx, slotData, state.viewType, slotKey, { x: 0, y: 0, w: outW, h: outH }, {
+          showHandles: false,
+          showEditTags: false,
+          showAngleValue: false,
+        });
+      }
+      return c.toDataURL('image/jpeg', 0.78);
+    } catch (_) {
+      return '';
     }
-    return c.toDataURL('image/jpeg', 0.78);
   }
 
   /* --------------------------------------------------------------------------
-     Offline QR Drawing Fallback
+     Offline QR Drawing Helper
      -------------------------------------------------------------------------- */
   function drawQrSafe(ctx, url, x, y, boxSize) {
     if (bridgeRef && typeof bridgeRef.drawOfflineQrBlock === 'function') {
@@ -1338,13 +1335,12 @@
       } catch (_) {}
     }
 
-    // Minimal clean fallback card when QR engine is not attached
     ctx.strokeStyle = '#0C1411';
-    ctx.lineWidth = 3;
+    ctx.lineWidth = 2.5;
     roundRectPath(ctx, x + 16, y + 16, boxSize - 32, boxSize - 32, 10);
     ctx.stroke();
     ctx.fillStyle = '#0C1411';
-    ctx.font = '700 22px -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif';
+    ctx.font = '700 21px -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText('WEB / LINE', x + boxSize / 2, y + boxSize / 2 - 12);
@@ -1354,14 +1350,18 @@
   }
 
   /* --------------------------------------------------------------------------
-     1080 x 1620 PNG Report Generator (LINE Share Ready, Zero Text Overlap)
+     1080 x 1620 Editorial Museum PNG Report Generator (LINE Share Ready)
+     4-Theme Compliant (emerald / navy / ivory / noir), Zero Cutoff
      -------------------------------------------------------------------------- */
   async function exportReportPng(triggerDownload) {
     if (!requireProForPosture()) return '';
 
     const pair = getCurrentSlots();
     if (!pair.before.img && !pair.after.img) {
-      showToast('先に写真を選ぶか「サンプル姿勢で今すぐ体験」を押してください。');
+      await ensureModelsForView(state.viewType, false);
+    }
+    if (!pair.before.img && !pair.after.img) {
+      showToast('画像が読み込まれていません。もう一度お試しください。');
       return '';
     }
 
@@ -1378,7 +1378,6 @@
     const rec = getRecommendedMotions();
     const sc = rec.scenario;
 
-    // Preload optional images (logo & 3D motion poster) safely with canvas exportability check
     let logoImg = null;
     if (brand.logoDataUrl) {
       try { logoImg = await loadImageFromUrl(brand.logoDataUrl); } catch (_) {}
@@ -1396,7 +1395,7 @@
       posterImg = null;
     }
 
-    // 1. Background gradient + museum border frame
+    // 1. Museum backdrop + double hairline gallery border
     const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
     bgGrad.addColorStop(0, pal.canvasBgTop);
     bgGrad.addColorStop(0.5, pal.canvasBgMid);
@@ -1404,217 +1403,244 @@
     ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, W, H);
 
-    ctx.strokeStyle = pal.isLight ? 'rgba(158, 118, 40, 0.35)' : 'rgba(229, 200, 130, 0.28)';
-    ctx.lineWidth = 2;
-    roundRectPath(ctx, 26, 26, W - 52, H - 52, 26);
+    ctx.strokeStyle = pal.isLight ? 'rgba(158, 118, 40, 0.34)' : 'rgba(229, 200, 130, 0.24)';
+    ctx.lineWidth = 1.5;
+    roundRectPath(ctx, 28, 28, W - 56, H - 56, 24);
     ctx.stroke();
 
-    // 2. Top Header (y: 52..182)
-    let headerTextX = 62;
+    // 2. Editorial Header (y: 56..184)
+    let headerTextX = 64;
     if (logoImg) {
-      const box = 60;
+      const box = 56;
       const lw = logoImg.naturalWidth || logoImg.width || 1;
       const lh = logoImg.naturalHeight || logoImg.height || 1;
       const scRatio = Math.min(box / lw, box / lh);
       const dw = lw * scRatio;
       const dh = lh * scRatio;
       ctx.save();
-      ctx.fillStyle = pal.isLight ? 'rgba(255,255,255,0.85)' : 'rgba(255,255,255,0.06)';
-      roundRectPath(ctx, 62, 54, box, box, 12);
+      ctx.fillStyle = pal.isLight ? 'rgba(255,255,255,0.9)' : 'rgba(255,255,255,0.06)';
+      roundRectPath(ctx, 64, 56, box, box, 12);
       ctx.fill();
-      ctx.drawImage(logoImg, 62 + (box - dw) / 2, 54 + (box - dh) / 2, dw, dh);
+      ctx.strokeStyle = pal.mutedLine;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.drawImage(logoImg, 64 + (box - dw) / 2, 56 + (box - dh) / 2, dw, dh);
       ctx.restore();
-      headerTextX = 138;
+      headerTextX = 136;
     }
 
     ctx.textBaseline = 'alphabetic';
     ctx.textAlign = 'left';
     ctx.fillStyle = pal.gold;
-    ctx.font = '700 22px -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif';
+    ctx.font = '600 21px -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif';
     const clinicLine = wrapJapaneseLines(ctx, brand.clinicName, 560, 1)[0] || brand.clinicName;
     ctx.fillText(clinicLine, headerTextX, 82);
 
     ctx.fillStyle = pal.inkDim;
-    ctx.font = '500 20px -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif';
-    const viewLabel = state.viewType === 'side' ? '横向きチェック（5点）' : '正面チェック（6点）';
-    ctx.fillText(`${formatDateYmd(new Date())}  ｜  ${viewLabel}`, headerTextX, 110);
+    ctx.font = '500 18px -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif';
+    const viewLabel = state.viewType === 'side' ? '横向きチェック' : '正面チェック';
+    ctx.fillText(`${formatDateYmd(new Date())}  ｜  ${viewLabel}`, headerTextX, 108);
 
-    // Top-right refined tag
+    // Top-right minimal hairline tag
     ctx.save();
-    ctx.fillStyle = pal.goldSoft;
-    roundRectPath(ctx, W - 294, 56, 232, 40, 20);
-    ctx.fill();
+    ctx.strokeStyle = pal.isLight ? 'rgba(158, 118, 40, 0.45)' : 'rgba(229, 200, 130, 0.36)';
+    ctx.lineWidth = 1.25;
+    roundRectPath(ctx, W - 268, 60, 204, 36, 18);
+    ctx.stroke();
     ctx.fillStyle = pal.gold;
-    ctx.font = '700 17px -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif';
+    ctx.font = '600 15px -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText('POSTURE REPORT', W - 178, 76);
+    ctx.fillText('POSTURE CHECK', W - 166, 79);
     ctx.restore();
 
-    // Main title
+    // Main serif title
     const cleanClient = state.clientName.trim();
-    const sheetTitle = cleanClient ? `${cleanClient}様 姿勢チェック比較シート` : '姿勢チェック比較シート';
+    const sheetTitle = cleanClient ? `${cleanClient}様 姿勢バランス比較シート` : '姿勢バランス比較シート';
     ctx.textAlign = 'left';
     ctx.textBaseline = 'alphabetic';
     ctx.fillStyle = pal.ink;
-    ctx.font = '700 38px "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif';
-    const titleFit = wrapJapaneseLines(ctx, sheetTitle, W - 124, 1)[0] || sheetTitle;
-    ctx.fillText(titleFit, 62, 166);
+    ctx.font = '600 37px "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif';
+    const titleFit = wrapJapaneseLines(ctx, sheetTitle, W - 128, 1)[0] || sheetTitle;
+    ctx.fillText(titleFit, 64, 166);
 
-    // Thin divider
     ctx.strokeStyle = pal.mutedLine;
-    ctx.lineWidth = 1.5;
+    ctx.lineWidth = 1.2;
     ctx.beginPath();
-    ctx.moveTo(62, 184);
-    ctx.lineTo(W - 62, 184);
+    ctx.moveTo(64, 186);
+    ctx.lineTo(W - 64, 186);
     ctx.stroke();
 
-    // 3. Before & After Parallel Cards (y: 200..788, zero text on photos!)
-    const photoY = 200;
-    const cardW = 458;
+    // 3. Before & After Parallel Museum Frames (y: 206..798)
+    const photoY = 206;
+    const cardW = 456;
     const headerH = 44;
-    const frameH = 544;
+    const frameH = 548;
     const cardTotalH = headerH + frameH;
-    const leftX = 62;
-    const rightX = W - 62 - cardW;
+    const leftX = 64;
+    const rightX = W - 64 - cardW;
 
-    const drawPhotoCard = (x, labelText, accentColor, slotKey, slotData) => {
+    const drawPhotoFrame = (x, labelJa, labelEn, dotColor, slotKey, slotData) => {
       ctx.save();
       ctx.fillStyle = pal.canvasCard;
       roundRectPath(ctx, x, photoY, cardW, cardTotalH, 20);
       ctx.fill();
       ctx.strokeStyle = pal.mutedLine;
-      ctx.lineWidth = 1.5;
+      ctx.lineWidth = 1.4;
       ctx.stroke();
 
-      // Dedicated top label strip (keeps photo 100% text-free)
-      ctx.fillStyle = pal.isLight ? '#EFE9DE' : 'rgba(255, 255, 255, 0.04)';
-      roundRectPath(ctx, x + 1, photoY + 1, cardW - 2, headerH, 19);
-      ctx.fill();
-
+      // Dedicated clean label bar above anatomy (0px text on figure)
       ctx.beginPath();
-      ctx.arc(x + 24, photoY + headerH / 2, 6, 0, Math.PI * 2);
-      ctx.fillStyle = accentColor;
+      ctx.arc(x + 24, photoY + headerH / 2, 5, 0, Math.PI * 2);
+      ctx.fillStyle = dotColor;
       ctx.fill();
 
       ctx.fillStyle = pal.ink;
-      ctx.font = '700 21px -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif';
+      ctx.font = '700 20px -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif';
       ctx.textAlign = 'left';
       ctx.textBaseline = 'middle';
-      ctx.fillText(labelText, x + 40, photoY + headerH / 2 + 1);
+      ctx.fillText(labelJa, x + 38, photoY + headerH / 2 + 1);
 
-      // Photo frame clipped cleanly below header strip
+      ctx.fillStyle = pal.inkDim;
+      ctx.font = '600 14px -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText(labelEn, x + cardW - 20, photoY + headerH / 2 + 1);
+
+      // Dark museum gallery interior around 3D model / photo
       const fy = photoY + headerH;
+      const fx = x + 10;
+      const fw = cardW - 20;
+      const fh = frameH - 12;
       ctx.save();
-      roundRectPath(ctx, x + 10, fy + 8, cardW - 20, frameH - 18, 14);
+      roundRectPath(ctx, fx, fy + 2, fw, fh, 14);
       ctx.clip();
+      ctx.fillStyle = '#0C1411';
+      ctx.fillRect(fx, fy + 2, fw, fh);
+
       if (slotData && slotData.img) {
-        drawContainedPhoto(ctx, slotData.img, x + 10, fy + 8, cardW - 20, frameH - 18);
+        drawContainedPhoto(ctx, slotData.img, fx, fy + 2, fw, fh);
         drawPostureOverlay(
           ctx,
           slotData,
           state.viewType,
           slotKey,
-          { x: x + 10, y: fy + 8, w: cardW - 20, h: frameH - 18 },
-          { showHandles: false, showSideMarginTags: false }
+          { x: fx, y: fy + 2, w: fw, h: fh },
+          { showHandles: false, showEditTags: false, showAngleValue: true }
         );
       } else {
-        ctx.fillStyle = pal.isLight ? '#E6DFD1' : '#101916';
-        ctx.fillRect(x + 10, fy + 8, cardW - 20, frameH - 18);
-        ctx.fillStyle = pal.inkDim;
-        ctx.font = '600 22px -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif';
+        ctx.fillStyle = '#8D887E';
+        ctx.font = '600 20px -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText('写真未登録', x + cardW / 2, fy + frameH / 2);
+        ctx.fillText('写真未登録', fx + fw / 2, fy + fh / 2);
       }
       ctx.restore();
       ctx.restore();
     };
 
-    drawPhotoCard(leftX, '施術前 ｜ BEFORE', '#E85A61', 'before', pair.before);
-    drawPhotoCard(rightX, '施術後 ｜ AFTER', '#53CE9E', 'after', pair.after);
+    drawPhotoFrame(leftX, '施術前', 'BEFORE', '#E55C63', 'before', pair.before);
+    drawPhotoFrame(rightX, '施術後', 'AFTER', '#58C49E', 'after', pair.after);
 
-    // Center gold chevron badge between cards
+    // Subtle hairline transition medallion between frames
     ctx.save();
-    ctx.fillStyle = pal.gold;
+    const medY = photoY + headerH + frameH / 2;
+    ctx.fillStyle = pal.canvasCard;
     ctx.beginPath();
-    ctx.arc(W / 2, photoY + headerH + frameH / 2, 20, 0, Math.PI * 2);
+    ctx.arc(W / 2, medY, 19, 0, Math.PI * 2);
     ctx.fill();
-    ctx.fillStyle = pal.badgeInk;
-    ctx.font = '800 22px -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText('→', W / 2, photoY + headerH + frameH / 2 + 1);
+    ctx.strokeStyle = pal.gold;
+    ctx.lineWidth = 1.8;
+    ctx.stroke();
+    ctx.strokeStyle = pal.gold;
+    ctx.lineWidth = 2.2;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.moveTo(W / 2 - 7, medY);
+    ctx.lineTo(W / 2 + 6, medY);
+    ctx.moveTo(W / 2 + 1, medY - 5);
+    ctx.lineTo(W / 2 + 6.5, medY);
+    ctx.lineTo(W / 2 + 1, medY + 5);
+    ctx.stroke();
     ctx.restore();
 
-    // 4. Three Metrics Comparison Bar (y: 808..958)
-    const metY = 808;
-    const metH = 150;
-    const metGap = 16;
-    const metW = Math.floor((W - 124 - metGap * 2) / 3);
+    // 4. Unified 3-Metric Strip (y: 816..962, spacious hairline dividers)
+    const metY = 816;
+    const metH = 146;
+    const metTotalW = W - 128;
+    const colW = metTotalW / 3;
+
+    ctx.save();
+    ctx.fillStyle = pal.canvasCard;
+    roundRectPath(ctx, 64, metY, metTotalW, metH, 20);
+    ctx.fill();
+    ctx.strokeStyle = pal.mutedLine;
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
 
     summary.items.forEach((item, idx) => {
-      const mx = 62 + idx * (metW + metGap);
-      ctx.save();
-      ctx.fillStyle = pal.canvasCard;
-      roundRectPath(ctx, mx, metY, metW, metH, 18);
-      ctx.fill();
-      ctx.strokeStyle = pal.mutedLine;
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
+      const cx = 64 + colW * idx + colW / 2;
+      if (idx > 0) {
+        ctx.strokeStyle = pal.mutedLine;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(64 + colW * idx, metY + 24);
+        ctx.lineTo(64 + colW * idx, metY + metH - 24);
+        ctx.stroke();
+      }
 
       ctx.textAlign = 'center';
       ctx.textBaseline = 'alphabetic';
       ctx.fillStyle = pal.inkSoft;
-      ctx.font = '700 20px -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif';
-      ctx.fillText(item.label, mx + metW / 2, metY + 34);
+      ctx.font = '600 19px -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif';
+      ctx.fillText(item.label, cx, metY + 38);
 
       const bText = summary.hasBefore ? `${item.before.toFixed(1)}${item.unit}` : '--';
       const aText = summary.hasAfter ? `${item.after.toFixed(1)}${item.unit}` : '--';
       ctx.fillStyle = pal.ink;
-      ctx.font = '700 28px -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif';
-      ctx.fillText(`${bText} → ${aText}`, mx + metW / 2, metY + 80);
+      ctx.font = '700 27px -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif';
+      ctx.fillText(`${bText} → ${aText}`, cx, metY + 82);
 
-      // Change badge
       const hasBoth = summary.hasBefore && summary.hasAfter;
       const deltaSign = item.delta > 0 ? '+' : '';
-      const deltaLabel = hasBoth
-        ? `変化の目安 ${deltaSign}${item.delta.toFixed(1)}${item.unit}`
-        : '比較待ち';
-      const improved = hasBoth && item.delta < -0.3;
+      const deltaLabel = hasBoth ? `変化 ${deltaSign}${item.delta.toFixed(1)}${item.unit}` : '比較待ち';
+      const improved = hasBoth && item.delta < -0.2;
 
+      const badgeW = 166;
+      const badgeH = 32;
       ctx.fillStyle = improved
-        ? (pal.isLight ? 'rgba(31, 122, 84, 0.14)' : 'rgba(83, 206, 158, 0.18)')
+        ? (pal.isLight ? 'rgba(31, 122, 84, 0.14)' : 'rgba(88, 196, 158, 0.18)')
         : pal.goldSoft;
-      roundRectPath(ctx, mx + 20, metY + 98, metW - 40, 34, 17);
+      roundRectPath(ctx, cx - badgeW / 2, metY + 98, badgeW, badgeH, 16);
       ctx.fill();
 
       ctx.fillStyle = improved ? pal.positive : pal.gold;
-      ctx.font = '700 18px -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif';
+      ctx.font = '700 17px -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif';
       ctx.textBaseline = 'middle';
-      ctx.fillText(deltaLabel, mx + metW / 2, metY + 116);
-      ctx.restore();
+      ctx.fillText(deltaLabel, cx, metY + 115);
     });
+    ctx.restore();
 
-    // 5. Linked 3D Fascia Motion Card (y: 976..1268)
-    const moY = 976;
-    const moH = 290;
+    // 5. Linked 3D Fascia Guidance & Complete 1-Step Self-Care Card (y: 982..1278)
+    const moY = 982;
+    const moH = 296;
     ctx.save();
     ctx.fillStyle = pal.canvasCard;
-    roundRectPath(ctx, 62, moY, W - 124, moH, 22);
+    roundRectPath(ctx, 64, moY, W - 128, moH, 22);
     ctx.fill();
     ctx.strokeStyle = pal.mutedLine;
-    ctx.lineWidth = 1.5;
+    ctx.lineWidth = 1.4;
     ctx.stroke();
 
-    // Left 3D Poster Thumbnail (204 x 250)
-    const thX = 82;
+    const thX = 84;
     const thY = moY + 20;
-    const thW = 204;
-    const thH = 250;
+    const thW = 198;
+    const thH = 256;
     ctx.save();
     roundRectPath(ctx, thX, thY, thW, thH, 14);
     ctx.clip();
+    ctx.fillStyle = '#0C1411';
+    ctx.fillRect(thX, thY, thW, thH);
     if (posterImg) {
       const pw = posterImg.naturalWidth || posterImg.width || 1;
       const ph = posterImg.naturalHeight || posterImg.height || 1;
@@ -1625,76 +1651,76 @@
     } else {
       ctx.fillStyle = pal.forest;
       ctx.fillRect(thX, thY, thW, thH);
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = '700 24px -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif';
+      ctx.fillStyle = '#F4EFE6';
+      ctx.font = '700 22px -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText('3D 筋膜モデル', thX + thW / 2, thY + thH / 2 - 14);
-      ctx.font = '600 18px -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif';
       ctx.fillStyle = '#E5C882';
-      ctx.fillText(`#${sc.num || 1}`, thX + thW / 2, thY + thH / 2 + 20);
+      ctx.font = '600 18px -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif';
+      ctx.fillText(`#${sc.num || 1}`, thX + thW / 2, thY + thH / 2 + 18);
     }
     ctx.restore();
 
-    // Right explanation column
     const tx = thX + thW + 26;
-    const tw = W - 62 - tx - 22;
+    const tw = W - 64 - tx - 22;
     ctx.textAlign = 'left';
     ctx.textBaseline = 'alphabetic';
     ctx.fillStyle = pal.gold;
-    ctx.font = '700 18px -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif';
-    ctx.fillText('連動する3D筋膜の仕組み ＆ 30秒セルフケア', tx, moY + 46);
+    ctx.font = '600 17px -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif';
+    ctx.fillText('連動する3D筋膜とご自宅ケア', tx, moY + 44);
 
     ctx.fillStyle = pal.ink;
-    ctx.font = '700 28px -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif';
+    ctx.font = '700 26px "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif';
     const scName = `#${sc.num || 1} ${sc.shortTitle || sc.name || ''}`;
-    ctx.fillText(wrapJapaneseLines(ctx, scName, tw, 1)[0] || scName, tx, moY + 84);
+    ctx.fillText(wrapJapaneseLines(ctx, scName, tw, 1)[0] || scName, tx, moY + 80);
 
     ctx.fillStyle = pal.inkSoft;
-    ctx.font = '500 20px -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif';
+    ctx.font = '500 17px -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif';
     const catchLines = wrapJapaneseLines(ctx, sc.catchText || '', tw, 2);
     catchLines.forEach((ln, i) => {
-      ctx.fillText(ln, tx, moY + 120 + i * 28);
+      ctx.fillText(ln, tx, moY + 112 + i * 24);
     });
 
-    // Self-care box inside motion card
-    const careBoxY = moY + 174;
+    // Self-care box: 1 complete step (careSteps[0]) with generous 3-line capacity -> zero ellipsis cutoff
+    const careBoxY = moY + 162;
+    const careBoxH = 114;
     ctx.fillStyle = pal.isLight ? '#F4EFE5' : 'rgba(255, 255, 255, 0.04)';
-    roundRectPath(ctx, tx, careBoxY, tw, 96, 12);
+    roundRectPath(ctx, tx, careBoxY, tw, careBoxH, 14);
     ctx.fill();
 
     ctx.fillStyle = pal.gold;
-    ctx.font = '700 17px -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif';
-    ctx.fillText(sc.careTitle || '30秒セルフケアの目安', tx + 14, careBoxY + 26);
+    ctx.font = '700 16px -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif';
+    ctx.fillText(sc.careTitle || '30秒セルフケアの目安', tx + 16, careBoxY + 26);
 
     const firstStep = Array.isArray(sc.careSteps) && sc.careSteps.length > 0
       ? sc.careSteps[0]
       : '呼吸を止めずにやさしく30秒ほどゆるめてみてください。';
     ctx.fillStyle = pal.ink;
-    ctx.font = '500 18px -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif';
-    const careLines = wrapJapaneseLines(ctx, firstStep, tw - 28, 2);
+    ctx.font = '500 17.5px -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif';
+    const careLines = wrapJapaneseLines(ctx, firstStep, tw - 32, 3);
     careLines.forEach((ln, i) => {
-      ctx.fillText(ln, tx + 14, careBoxY + 56 + i * 24);
+      ctx.fillText(ln, tx + 16, careBoxY + 54 + i * 24);
     });
     ctx.restore();
 
-    // 6. Clinic Memo & Offline QR Footer (y: 1284..1524)
-    const footY = 1284;
-    const footH = 238;
+    // 6. Clinic Memo, Brand Identity & Offline QR Footer (y: 1296..1528)
+    const footY = 1296;
+    const footH = 232;
     ctx.save();
     ctx.fillStyle = pal.canvasCard;
-    roundRectPath(ctx, 62, footY, W - 124, footH, 22);
+    roundRectPath(ctx, 64, footY, W - 128, footH, 22);
     ctx.fill();
     ctx.strokeStyle = pal.mutedLine;
-    ctx.lineWidth = 1.5;
+    ctx.lineWidth = 1.4;
     ctx.stroke();
 
-    const qrSize = 186;
-    const qrX = W - 62 - 24 - qrSize;
+    const qrSize = 182;
+    const qrX = W - 64 - 24 - qrSize;
     const qrY = footY + Math.floor((footH - qrSize) / 2);
     drawQrSafe(ctx, brand.bookingUrl || 'https://rootonchiro.com/', qrX, qrY, qrSize);
 
-    const infoX = 88;
+    const infoX = 90;
     const infoW = qrX - infoX - 24;
     ctx.textAlign = 'left';
     ctx.textBaseline = 'alphabetic';
@@ -1702,46 +1728,60 @@
     const memoText = (state.memo || '').trim() || brand.defaultMemo || '';
     if (memoText) {
       ctx.fillStyle = pal.gold;
-      ctx.font = '700 17px -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif';
-      ctx.fillText('担当からのひとこと', infoX, footY + 38);
+      ctx.font = '600 16px -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif';
+      ctx.fillText('担当からのひとこと', infoX, footY + 36);
 
       ctx.fillStyle = pal.ink;
-      ctx.font = '500 20px -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif';
+      ctx.font = '500 19px -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif';
       const memoLines = wrapJapaneseLines(ctx, memoText, infoW, 2);
       memoLines.forEach((ln, i) => {
-        ctx.fillText(ln, infoX, footY + 68 + i * 28);
+        ctx.fillText(ln, infoX, footY + 64 + i * 26);
       });
     }
 
+    ctx.strokeStyle = pal.mutedLine;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(infoX, footY + 114);
+    ctx.lineTo(infoX + infoW, footY + 114);
+    ctx.stroke();
+
     ctx.fillStyle = pal.ink;
-    ctx.font = '700 23px -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif';
-    ctx.fillText(wrapJapaneseLines(ctx, brand.clinicName, infoW, 1)[0] || brand.clinicName, infoX, footY + 146);
+    ctx.font = '700 22px "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif';
+    ctx.fillText(wrapJapaneseLines(ctx, brand.clinicName, infoW, 1)[0] || brand.clinicName, infoX, footY + 148);
 
     if (brand.practitionerName) {
       ctx.fillStyle = pal.inkSoft;
-      ctx.font = '500 18px -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif';
-      ctx.fillText(wrapJapaneseLines(ctx, brand.practitionerName, infoW, 1)[0], infoX, footY + 174);
+      ctx.font = '500 17px -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif';
+      ctx.fillText(wrapJapaneseLines(ctx, brand.practitionerName, infoW, 1)[0], infoX, footY + 176);
     }
 
     ctx.fillStyle = pal.gold;
-    ctx.font = '700 18px -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif';
+    ctx.font = '600 17px -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif';
     ctx.fillText(wrapJapaneseLines(ctx, brand.bookingLabel || 'ご予約・LINE相談はQRから', infoW, 1)[0], infoX, footY + 206);
     ctx.restore();
 
-    // 7. Safety Footer Note (y: 1558)
+    // 7. Quiet Safety Note (y: 1562)
     ctx.save();
     ctx.fillStyle = pal.inkDim;
-    ctx.font = '500 17px -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif';
+    ctx.font = '500 16px -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(
       '※姿勢のバランス目安を確認する視覚ガイドです（医療行為の代わりではありません）',
       W / 2,
-      1560
+      1562
     );
     ctx.restore();
 
-    const pngDataUrl = canvas.toDataURL('image/png');
+    let pngDataUrl = '';
+    try {
+      pngDataUrl = canvas.toDataURL('image/png');
+    } catch (_) {
+      showToast('画像の書き出しに失敗しました。HTTPS環境または実写写真でお試しください。');
+      return '';
+    }
+
     latestReportDataUrl = pngDataUrl;
 
     if (triggerDownload) {
@@ -1764,7 +1804,7 @@
   }
 
   /* --------------------------------------------------------------------------
-     Snapshot & Karte Save Integration
+     Snapshot & Karte Save Integration (100% Contract Compatible)
      -------------------------------------------------------------------------- */
   function buildKarteMetricSet(summary, which) {
     const items = summary && Array.isArray(summary.items) ? summary.items : [];
@@ -1831,7 +1871,7 @@
     if (!requireProForPosture()) return false;
     const pair = getCurrentSlots();
     if (!pair.before.img && !pair.after.img) {
-      showToast('先に写真を選ぶか「サンプル姿勢で今すぐ体験」を押してください。');
+      showToast('先に写真を選ぶか「3D見本」を読み込んでください。');
       return false;
     }
 
@@ -1853,69 +1893,48 @@
         const res = global.RootonKarte.savePostureVisit(targetRef, snapshot);
         if (res && typeof res.then === 'function') {
           res.then(() => {
-            showToast(`✓ 「${resolvedName}」様のカルテへ姿勢チェックを保存しました`);
+            showToast(`「${resolvedName}」様のカルテへ姿勢チェックを保存しました。`);
           }).catch(() => {
             showToast('カルテ保存中にエラーが起きました。入力内容をご確認ください。');
           });
         } else {
-          showToast(`✓ 「${resolvedName}」様のカルテへ姿勢チェックを保存しました`);
+          showToast(`「${resolvedName}」様のカルテへ姿勢チェックを保存しました。`);
         }
         return true;
-      } catch (err) {
+      } catch (_) {
         showToast('カルテ保存中にエラーが起きました。入力内容をご確認ください。');
         return false;
       }
     }
 
-    // Safe local fallback if Karte module is not mounted yet
     try {
       const existing = JSON.parse(global.localStorage.getItem(DRAFT_STORAGE_KEY) || '[]');
       const list = Array.isArray(existing) ? existing : [];
       list.unshift({ target: targetRef, ...snapshot });
       global.localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(list.slice(0, 12)));
-      showToast(`✓ 「${resolvedName}」様の姿勢記録を端末内に保存しました`);
+      showToast(`「${resolvedName}」様の姿勢記録を端末内に保存しました。`);
       return true;
     } catch (_) {
-      showToast('端末の保存容量を確認してください。');
+      showToast('端末の保存容量をご確認ください。');
       return false;
     }
   }
 
   /* --------------------------------------------------------------------------
-     Sample Loader & Client Binding Public Actions
+     Public API Actions: loadSampleDemo, openForClient, setCompareMode
      -------------------------------------------------------------------------- */
   function loadSampleDemo(mode) {
     const targetMode = mode === 'front' ? 'front' : (mode === 'side' ? 'side' : state.viewType);
     state.viewType = targetMode;
-    const pair = state.slots[targetMode];
-    const defaults = targetMode === 'front' ? DEFAULT_FRONT_POINTS : DEFAULT_SIDE_POINTS;
-
-    const beforeUrl = targetMode === 'front'
-      ? generateFrontSilhouetteDataUrl('before')
-      : generateSideSilhouetteDataUrl('before');
-    const afterUrl = targetMode === 'front'
-      ? generateFrontSilhouetteDataUrl('after')
-      : generateSideSilhouetteDataUrl('after');
-
-    pair.before.points = clonePoints(defaults.before);
-    pair.after.points = clonePoints(defaults.after);
-    pair.before.dataUrl = beforeUrl;
-    pair.after.dataUrl = afterUrl;
-    pair.before.isSample = true;
-    pair.after.isSample = true;
-
     state.manualMotionOverride = false;
     state.selectedMotionKey = '';
 
-    return Promise.all([
-      loadImageFromUrl(beforeUrl).then((img) => { pair.before.img = img; }),
-      loadImageFromUrl(afterUrl).then((img) => { pair.after.img = img; }),
-    ]).then(() => {
+    return ensureModelsForView(targetMode, true).then(() => {
       renderAllViews();
       showToast(
         targetMode === 'side'
-          ? '✓ 横向きサンプル（施術前・後）を読み込みました。点をドラッグして体験できます。'
-          : '✓ 正面サンプル（施術前・後）を読み込みました。点をドラッグして体験できます。'
+          ? '横向き3Dモデル（施術前・後）に戻しました。'
+          : '正面3Dモデル（施術前・後）に戻しました。'
       );
       return getLatestSnapshot();
     });
@@ -1925,9 +1944,11 @@
     if (client && typeof client === 'object') {
       state.clientId = client.id || '';
       state.clientName = client.name || '';
+      state.clientNameManual = false;
     } else if (typeof client === 'string') {
       state.clientId = '';
       state.clientName = client;
+      state.clientNameManual = false;
     }
     if (rootContainer) {
       const nameInput = rootContainer.querySelector('[data-ps-client-name]');
@@ -1946,190 +1967,114 @@
   }
 
   /* --------------------------------------------------------------------------
-     Scoped Studio Styles
+     Scoped Museum Gallery Styles (4 Themes + Responsive 2-Col iPad Layout)
      -------------------------------------------------------------------------- */
   function injectStyles() {
     if (typeof document === 'undefined') return;
-    if (document.getElementById(STYLE_TAG_ID)) return;
+    const existing = document.getElementById(STYLE_TAG_ID);
+    if (existing) existing.remove();
 
     const style = document.createElement('style');
     style.id = STYLE_TAG_ID;
     style.textContent = `
       .ps-wrap {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
         width: 100%;
         max-width: 100%;
         color: var(--ink, #F4EFE6);
       }
-      .ps-privacy-bar {
+
+      .ps-layout {
         display: flex;
-        align-items: center;
-        gap: 8px;
-        padding: 9px 12px;
-        border-radius: 12px;
-        background: var(--surface, #121D19);
-        border: 1px solid var(--border, rgba(244,239,230,0.12));
-        font-size: 12px;
-        line-height: 1.45;
-        color: var(--ink-soft, #B8B2A6);
+        flex-direction: column;
+        gap: 14px;
       }
-      .ps-privacy-dot {
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: #53CE9E;
-        flex-shrink: 0;
-      }
-      .ps-card {
-        background: var(--surface, #121D19);
-        border: 1px solid var(--border, rgba(244,239,230,0.12));
-        border-radius: 18px;
-        padding: 13px;
-        width: 100%;
+      .ps-col-stage,
+      .ps-col-controls {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
         min-width: 0;
       }
-      .ps-row-between {
+
+      /* === HERO MUSEUM STAGE FRAME (Always Obsidian Gallery Bezel #0C1411) === */
+      .ps-stage-frame {
+        background: #0C1411;
+        border: 1px solid rgba(244, 239, 230, 0.13);
+        border-radius: 22px;
+        overflow: hidden;
+        box-shadow: 0 18px 44px rgba(0, 0, 0, 0.44);
+        color: #F4EFE6;
+      }
+
+      /* Ultra-slim Stage Header Bar (44px+ hit targets with sleek inner pills) */
+      .ps-stage-header {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 8px;
-        flex-wrap: wrap;
+        gap: 6px;
+        padding: 2px 8px;
+        min-height: 46px;
+        background: linear-gradient(180deg, #131E1A 0%, #0E1714 100%);
+        border-bottom: 1px solid rgba(244, 239, 230, 0.09);
       }
-      .ps-heading {
-        font-family: var(--serif, Georgia, serif);
-        font-size: 16px;
-        font-weight: 600;
-        color: var(--ink, #F4EFE6);
-        letter-spacing: 0.02em;
+      .ps-head-group {
+        display: inline-flex;
+        align-items: center;
+        gap: 2px;
+        min-width: 0;
       }
-      .ps-sub {
-        font-size: 12px;
-        color: var(--ink-soft, #B8B2A6);
-        line-height: 1.5;
-      }
-
-      /* Segmented Pill Controls */
-      .ps-seg {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 4px;
-        padding: 4px;
-        border-radius: 14px;
-        background: var(--surface-2, #182621);
-        border: 1px solid var(--border, rgba(244,239,230,0.12));
-      }
-      .ps-seg-3 {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-      .ps-seg-btn {
+      .ps-head-btn {
         appearance: none;
-        border: 1px solid transparent;
+        border: none;
         background: transparent;
-        color: var(--ink-soft, #B8B2A6);
+        padding: 0 2px;
         min-height: 44px;
-        padding: 6px 8px;
-        border-radius: 10px;
-        font-size: 12.5px;
-        font-weight: 700;
-        cursor: pointer;
-        line-height: 1.25;
-        transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
-      }
-      .ps-seg-btn.is-active {
-        background: var(--forest, #1E4433);
-        border-color: var(--gold, #E5C882);
-        color: #FFFFFF;
-      }
-
-      /* Upload & Sample Action Row */
-      .ps-upload-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 8px;
-        margin-top: 10px;
-      }
-      .ps-btn {
-        appearance: none;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: 6px;
-        min-height: 44px;
-        padding: 10px 12px;
-        border-radius: 12px;
-        border: 1px solid var(--border, rgba(244,239,230,0.16));
-        background: var(--surface-2, #182621);
-        color: var(--ink, #F4EFE6);
-        font-size: 13px;
-        font-weight: 700;
         cursor: pointer;
-        text-align: center;
-        line-height: 1.3;
-        transition: opacity 0.15s ease, transform 0.12s ease;
+        color: rgba(244, 239, 230, 0.62);
+        font-family: inherit;
+        transition: color 0.16s ease;
       }
-      .ps-btn:active { transform: scale(0.985); }
-      .ps-btn-gold {
-        background: linear-gradient(180deg, rgba(229,200,130,0.22) 0%, rgba(229,200,130,0.10) 100%);
-        border-color: var(--gold, #E5C882);
-        color: var(--ink, #F4EFE6);
+      .ps-head-pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 5px 9px;
+        border-radius: 999px;
+        font-size: 11.5px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        white-space: nowrap;
+        border: 1px solid transparent;
+        transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
       }
-      .ps-btn-primary {
-        background: var(--forest, #1E4433);
-        border-color: var(--gold, #E5C882);
+      .ps-head-btn.is-active {
+        color: #F4EFE6;
+      }
+      .ps-head-btn.is-active .ps-head-pill {
+        background: rgba(229, 200, 130, 0.14);
+        border-color: rgba(229, 200, 130, 0.48);
+        color: #F3DFAC;
+      }
+      .ps-head-group-view .ps-head-btn.is-active .ps-head-pill {
+        background: rgba(244, 239, 230, 0.12);
+        border-color: rgba(244, 239, 230, 0.24);
         color: #FFFFFF;
       }
-      .ps-btn-full {
-        width: 100%;
-      }
-      .ps-dot-before {
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: #E85A61;
-        flex-shrink: 0;
-      }
-      .ps-dot-after {
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: #53CE9E;
-        flex-shrink: 0;
-      }
-      .ps-file-hidden {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        opacity: 0;
-        pointer-events: none;
-      }
 
-      /* Precision Stage Canvas */
-      .ps-stage-shell {
-        border-radius: 16px;
-        overflow: hidden;
-        border: 1px solid var(--border, rgba(244,239,230,0.14));
+      /* Stage Panels inside Dark Museum Frame */
+      .ps-stage-panel {
+        display: none;
+        position: relative;
         background: #0C1411;
       }
-      .ps-stage-bar {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
-        padding: 8px 12px;
-        background: var(--surface-2, #182621);
-        border-bottom: 1px solid var(--border, rgba(244,239,230,0.12));
-        font-size: 12px;
-        font-weight: 700;
-        color: var(--ink, #F4EFE6);
+      .ps-stage-panel.is-active {
+        display: block;
       }
-      .ps-stage-bar-sub {
-        font-size: 11px;
-        font-weight: 500;
-        color: var(--ink-dim, #8D887E);
-      }
-      .ps-canvas-wrap {
+
+      .ps-canvas-stage {
         position: relative;
         width: 100%;
         aspect-ratio: 3 / 4;
@@ -2143,287 +2088,738 @@
         touch-action: none;
         user-select: none;
         -webkit-user-select: none;
+      }
+      .ps-canvas-curtain {
+        cursor: ew-resize;
+      }
+      .ps-canvas-edit {
         cursor: crosshair;
       }
-      .ps-empty-prompt {
-        position: absolute;
-        inset: 0;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 10px;
-        padding: 20px;
-        text-align: center;
-        background: rgba(12, 20, 17, 0.72);
-        color: #F4EFE6;
-      }
-      .ps-empty-prompt.is-hidden { display: none; }
 
-      /* Split Comparison Grid (Zero text overlap on images) */
-      .ps-split-grid {
+      /* Whisper-Quiet Corner Labels (Strictly in Upper Dark Negative Space) */
+      .ps-corner-tag {
+        position: absolute;
+        top: 11px;
+        z-index: 4;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: rgba(12, 20, 17, 0.62);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border: 1px solid rgba(244, 239, 230, 0.11);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        color: #F4EFE6;
+        pointer-events: none;
+        transition: opacity 0.16s ease;
+      }
+      .ps-corner-left { left: 11px; }
+      .ps-corner-right { right: 11px; }
+      .ps-corner-hint {
+        color: rgba(244, 239, 230, 0.64);
+        font-weight: 500;
+        font-size: 10.5px;
+      }
+      .ps-corner-hint.is-dragging {
+        opacity: 0;
+      }
+
+      .ps-dot-before,
+      .ps-dot-after,
+      .ps-dot-gold {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        flex-shrink: 0;
+      }
+      .ps-dot-before { background: #E55C63; }
+      .ps-dot-after { background: #58C49E; }
+      .ps-dot-gold { background: #E5C882; }
+
+      /* Split 2-Pane & 3D-Linked Dual Gallery Stage */
+      .ps-dual-stage {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 8px;
-      }
-      .ps-split-col {
-        border-radius: 14px;
-        overflow: hidden;
-        border: 1px solid var(--border, rgba(244,239,230,0.14));
         background: #0C1411;
+        position: relative;
       }
-      .ps-split-head {
-        display: flex;
-        align-items: center;
-        gap: 6px;
-        padding: 7px 10px;
-        background: var(--surface-2, #182621);
-        border-bottom: 1px solid var(--border, rgba(244,239,230,0.12));
-        font-size: 11.5px;
-        font-weight: 700;
-        color: var(--ink, #F4EFE6);
+      .ps-dual-pane {
+        position: relative;
+        aspect-ratio: 3 / 4;
+        background: #0C1411;
+        overflow: hidden;
       }
-      .ps-split-canvas {
+      .ps-dual-pane + .ps-dual-pane {
+        border-left: 1px solid rgba(229, 200, 130, 0.22);
+      }
+      .ps-dual-canvas {
         display: block;
         width: 100%;
-        aspect-ratio: 3 / 4;
-        background: #0C1411;
+        height: 100%;
       }
-
-      /* Curtain Slider Bar */
-      .ps-curtain-controls {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        padding: 10px 12px;
-        background: var(--surface-2, #182621);
-        border-top: 1px solid var(--border, rgba(244,239,230,0.12));
-      }
-      .ps-range {
-        flex: 1;
-        min-height: 44px;
-        accent-color: var(--gold, #E5C882);
-        cursor: pointer;
-      }
-
-      /* Metrics Score Cards */
-      .ps-metrics-grid {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 7px;
-      }
-      .ps-metric-card {
-        border-radius: 14px;
-        padding: 10px 8px;
-        background: var(--surface-2, #182621);
-        border: 1px solid var(--border, rgba(244,239,230,0.12));
-        text-align: center;
-        min-width: 0;
-      }
-      .ps-metric-label {
-        font-size: 11px;
-        font-weight: 700;
-        color: var(--ink-soft, #B8B2A6);
-        margin-bottom: 4px;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
-      .ps-metric-vals {
-        font-size: 13px;
-        font-weight: 700;
-        color: var(--ink, #F4EFE6);
-        margin-bottom: 5px;
-        white-space: nowrap;
-      }
-      .ps-metric-delta {
-        display: inline-block;
-        font-size: 11px;
-        font-weight: 700;
-        padding: 2px 7px;
-        border-radius: 999px;
-        background: rgba(229, 200, 130, 0.16);
-        color: var(--gold, #E5C882);
-      }
-      .ps-metric-delta.is-improved {
-        background: rgba(83, 206, 158, 0.18);
-        color: #53CE9E;
-      }
-      [data-brand-theme="ivory"] .ps-metric-delta.is-improved {
-        color: #1F7A54;
-      }
-
-      /* 3D Motion Linked Comparison */
-      .ps-motion-pair {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 8px;
-      }
-      .ps-poster-box {
+      .ps-poster-fill {
         width: 100%;
-        aspect-ratio: 3 / 4;
-        background: #0C1411;
-        overflow: hidden;
+        height: 100%;
         display: flex;
         align-items: center;
         justify-content: center;
+        background: #0C1411;
       }
-      .ps-poster-box img {
+      .ps-poster-fill img {
         width: 100%;
         height: 100%;
         object-fit: cover;
         display: block;
       }
       .ps-poster-fallback {
-        padding: 14px;
+        padding: 16px;
         text-align: center;
         color: #F4EFE6;
-        font-size: 13px;
+        font-size: 12.5px;
+        font-weight: 600;
+        line-height: 1.5;
+      }
+
+      /* Floating-Look Glass Control Dock at Stage Lower Margin (Zero Foot Overlap, 44px+ Tap) */
+      .ps-stage-dock {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 4px 10px 6px;
+        background: linear-gradient(180deg, rgba(12, 20, 17, 0.96) 0%, #0C1411 100%);
+        border-top: 1px solid rgba(244, 239, 230, 0.06);
+      }
+      .ps-glass-group {
+        display: inline-flex;
+        align-items: center;
+        gap: 0;
+        padding: 0 3px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(244, 239, 230, 0.11);
+      }
+      .ps-glass-btn {
+        appearance: none;
+        border: none;
+        background: transparent;
+        color: rgba(244, 239, 230, 0.72);
+        min-height: 44px;
+        padding: 0 2px;
+        border-radius: 999px;
+        font-family: inherit;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        white-space: nowrap;
+        transition: color 0.16s ease;
+      }
+      .ps-glass-inner {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        padding: 6px 11px;
+        border-radius: 999px;
+        border: 1px solid transparent;
+        font-size: 11.5px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+      }
+      .ps-glass-btn.is-active {
+        color: #F4EFE6;
+      }
+      .ps-glass-btn.is-active .ps-glass-inner {
+        background: rgba(229, 200, 130, 0.18);
+        border-color: rgba(229, 200, 130, 0.45);
+        color: #F4EFE6;
+      }
+      .ps-glass-pill {
+        appearance: none;
+        min-height: 44px;
+        padding: 0 12px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(244, 239, 230, 0.13);
+        color: rgba(244, 239, 230, 0.78);
+        font-family: inherit;
+        font-size: 11.5px;
+        font-weight: 600;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        white-space: nowrap;
+        transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+      }
+      .ps-glass-pill.is-on {
+        background: rgba(229, 200, 130, 0.14);
+        border-color: rgba(229, 200, 130, 0.48);
+        color: #F3DFAC;
+      }
+      .ps-glass-pill-gold {
+        background: linear-gradient(180deg, #E8CE8E 0%, #CFA859 100%);
+        border-color: #F3DFAC;
+        color: #0C1411;
         font-weight: 700;
       }
-      .ps-motion-info {
-        margin-top: 10px;
-        padding: 12px;
-        border-radius: 14px;
-        background: var(--surface-2, #182621);
-        border: 1px solid var(--border, rgba(244,239,230,0.12));
+      .ps-dock-motion-title {
+        font-size: 12px;
+        font-weight: 600;
+        color: #F4EFE6;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        min-width: 0;
+        padding-left: 4px;
+      }
+
+      /* Smooth Curtain Seek Bar (Directly Integrated at Stage Bottom) */
+      .ps-curtain-bar {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 2px 14px 8px;
+        background: #0C1411;
+        border-top: 1px solid rgba(244, 239, 230, 0.06);
+      }
+      .ps-curtain-bar.is-hidden {
+        display: none;
+      }
+      .ps-curtain-lbl {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.03em;
+        color: rgba(244, 239, 230, 0.62);
+        white-space: nowrap;
+      }
+      .ps-curtain-range {
+        -webkit-appearance: none;
+        appearance: none;
+        flex: 1;
+        min-width: 0;
+        height: 44px;
+        background: transparent;
+        cursor: pointer;
+        outline: none;
+      }
+      .ps-curtain-range::-webkit-slider-runnable-track {
+        height: 3px;
+        border-radius: 999px;
+        background: linear-gradient(
+          90deg,
+          rgba(229, 92, 99, 0.72) 0%,
+          #E5C882 var(--ps-curtain-pct, 50%),
+          rgba(88, 196, 158, 0.68) 100%
+        );
+      }
+      .ps-curtain-range::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 22px;
+        height: 22px;
+        margin-top: -9.5px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 35% 30%, #FAF0D1 0%, #D9B464 62%, #8F6825 100%);
+        border: 1.5px solid rgba(255, 250, 238, 0.92);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+      }
+      .ps-curtain-range::-moz-range-track {
+        height: 3px;
+        border-radius: 999px;
+        background: rgba(229, 200, 130, 0.35);
+      }
+      .ps-curtain-range::-moz-range-thumb {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 35% 30%, #FAF0D1 0%, #D9B464 62%, #8F6825 100%);
+        border: 1.5px solid rgba(255, 250, 238, 0.92);
+      }
+
+      /* === 1. REAL-TIME 3-METRIC STRIP (Spacious Hairline Columns, No Cluttered Sub-boxes) === */
+      .ps-metrics-strip {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        background: var(--surface, #121D19);
+        border: 1px solid var(--border, rgba(244, 239, 230, 0.12));
+        border-radius: 18px;
+        padding: 13px 4px;
+      }
+      .ps-metric-cell {
         display: flex;
         flex-direction: column;
-        gap: 7px;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 0 6px;
+        min-width: 0;
+        gap: 4px;
       }
-      .ps-motion-title {
-        font-size: 15px;
+      .ps-metric-cell + .ps-metric-cell {
+        border-left: 1px solid var(--border, rgba(244, 239, 230, 0.10));
+      }
+      .ps-metric-label {
+        font-size: 10.5px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        color: var(--ink-soft, #B8B2A6);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100%;
+      }
+      .ps-metric-vals {
+        font-size: 12.5px;
         font-weight: 700;
+        font-variant-numeric: tabular-nums;
         color: var(--ink, #F4EFE6);
+        white-space: nowrap;
+        letter-spacing: -0.01em;
       }
-      .ps-motion-line {
-        font-size: 11.5px;
-        color: var(--gold, #E5C882);
+      .ps-metric-before {
+        color: var(--ink-soft, #B8B2A6);
         font-weight: 600;
       }
-      .ps-motion-desc {
-        font-size: 12.5px;
+      .ps-metric-arrow {
+        color: var(--ink-dim, #8D887E);
+        font-weight: 500;
+        margin: 0 2px;
+        font-size: 11px;
+      }
+      .ps-metric-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2px 8px;
+        border-radius: 999px;
+        font-size: 10.5px;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        background: rgba(229, 200, 130, 0.13);
+        color: var(--gold, #E5C882);
+      }
+      .ps-metric-badge.is-improved {
+        background: rgba(88, 196, 158, 0.16);
+        color: #58C49E;
+      }
+
+      /* === 2. SINGLE-ROW PHOTO SWAP BAR (3 Hairline SVG Buttons, Zero Emojis) === */
+      .ps-photo-bar {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+        gap: 8px;
+        width: 100%;
+      }
+      .ps-photo-btn {
+        appearance: none;
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-height: 46px;
+        padding: 8px 11px;
+        border-radius: 14px;
+        border: 1px solid var(--border, rgba(244, 239, 230, 0.13));
+        background: var(--surface, #121D19);
+        color: var(--ink, #F4EFE6);
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        transition: border-color 0.16s ease, background 0.16s ease, transform 0.1s ease;
+      }
+      .ps-photo-btn:active { transform: scale(0.985); }
+      .ps-photo-btn.is-custom {
+        border-color: rgba(229, 200, 130, 0.45);
+      }
+      .ps-photo-btn-model {
+        padding: 8px 13px;
+        color: var(--gold, #E5C882);
+        border-color: rgba(229, 200, 130, 0.28);
+      }
+      .ps-file-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      /* === 3D MOTION CONTEXTUAL PANEL === */
+      .ps-motion-card {
+        background: var(--surface, #121D19);
+        border: 1px solid var(--border, rgba(244, 239, 230, 0.12));
+        border-radius: 18px;
+        padding: 14px 15px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .ps-motion-card.is-compact .ps-motion-expand {
+        display: none;
+      }
+      .ps-motion-compact-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .ps-motion-compact-meta {
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .ps-kicker {
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        color: var(--gold, #E5C882);
+      }
+      .ps-motion-title {
+        font-family: var(--serif, Georgia, serif);
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--ink, #F4EFE6);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .ps-motion-reason {
+        font-size: 12px;
         line-height: 1.55;
         color: var(--ink-soft, #B8B2A6);
       }
-      .ps-select,
-      .ps-input {
+      .ps-motion-line {
+        font-size: 11.5px;
+        font-weight: 600;
+        color: var(--gold, #E5C882);
+      }
+      .ps-motion-desc {
+        font-size: 12.5px;
+        line-height: 1.65;
+        color: var(--ink-soft, #B8B2A6);
+      }
+      .ps-motion-expand {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding-top: 8px;
+        border-top: 1px solid var(--border, rgba(244, 239, 230, 0.09));
+      }
+      .ps-motion-actions {
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+        gap: 8px;
+      }
+      .ps-link-pill {
+        appearance: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 0 13px;
+        border-radius: 12px;
+        border: 1px solid rgba(229, 200, 130, 0.36);
+        background: var(--surface-2, #182621);
+        color: var(--gold, #E5C882);
+        font-family: inherit;
+        font-size: 11.5px;
+        font-weight: 700;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        line-height: 1;
+      }
+
+      /* === 3. UNIFIED LINE SHEET & KARTE SAVE CARD === */
+      .ps-export-card {
+        background: var(--surface, #121D19);
+        border: 1px solid var(--border, rgba(244, 239, 230, 0.12));
+        border-radius: 20px;
+        padding: 16px 15px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .ps-card-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .ps-heading {
+        font-family: var(--serif, Georgia, serif);
+        font-size: 16px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        color: var(--ink, #F4EFE6);
+      }
+      .ps-head-sub {
+        font-size: 11px;
+        color: var(--ink-dim, #8D887E);
+        white-space: nowrap;
+      }
+
+      .ps-fields {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .ps-field-label {
+        display: block;
+        font-size: 11.5px;
+        font-weight: 600;
+        color: var(--ink-soft, #B8B2A6);
+        margin-bottom: 5px;
+      }
+      .ps-input,
+      .ps-select {
         width: 100%;
         min-height: 44px;
         padding: 10px 12px;
         border-radius: 12px;
-        border: 1px solid var(--border, rgba(244,239,230,0.16));
+        border: 1px solid var(--border, rgba(244, 239, 230, 0.15));
         background: var(--surface-2, #182621);
         color: var(--ink, #F4EFE6);
         font-family: inherit;
         font-size: 16px;
         line-height: 1.4;
+        transition: border-color 0.16s ease;
+      }
+      .ps-input:focus,
+      .ps-select:focus {
+        outline: none;
+        border-color: var(--gold, #E5C882);
+      }
+      .ps-input::placeholder {
+        color: var(--ink-dim, #8D887E);
       }
 
-      /* Export & Karte Form */
-      .ps-form-row {
+      .ps-cta-stack {
         display: flex;
         flex-direction: column;
         gap: 8px;
+        margin-top: 2px;
       }
-      .ps-field-label {
-        font-size: 12px;
+      .ps-btn {
+        appearance: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        min-height: 46px;
+        padding: 10px 14px;
+        border-radius: 13px;
+        border: 1px solid var(--border, rgba(244, 239, 230, 0.16));
+        background: var(--surface-2, #182621);
+        color: var(--ink, #F4EFE6);
+        font-family: inherit;
+        font-size: 13px;
         font-weight: 700;
-        color: var(--ink-soft, #B8B2A6);
-        display: block;
-        margin-bottom: 4px;
+        letter-spacing: 0.01em;
+        cursor: pointer;
+        text-align: center;
+        line-height: 1.3;
+        width: 100%;
+        transition: transform 0.1s ease, opacity 0.15s ease, border-color 0.15s ease;
       }
-      .ps-action-stack {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 8px;
-        margin-top: 8px;
+      .ps-btn:active { transform: scale(0.988); }
+      .ps-btn-champagne {
+        min-height: 48px;
+        background: linear-gradient(180deg, #EBD498 0%, #CFA756 100%);
+        border-color: #F3DFAC;
+        color: #0C1411;
+        box-shadow: 0 8px 22px rgba(207, 167, 86, 0.20);
       }
+      .ps-btn-secondary {
+        background: var(--forest, #1E4433);
+        border-color: rgba(229, 200, 130, 0.42);
+        color: #F4EFE6;
+      }
+      .ps-btn-subtle {
+        background: var(--surface-2, #182621);
+        border-color: var(--border, rgba(244, 239, 230, 0.16));
+        color: var(--ink, #F4EFE6);
+      }
+
       .ps-toast {
-        min-height: 20px;
-        font-size: 12.5px;
+        min-height: 18px;
+        font-size: 12px;
         font-weight: 600;
         color: var(--gold, #E5C882);
         line-height: 1.45;
       }
+      .ps-toast:empty {
+        display: none;
+      }
 
-      /* PNG Report Preview Panel */
+      /* PNG Report Preview Drawer */
       .ps-report-box {
         display: none;
         flex-direction: column;
         gap: 10px;
-        margin-top: 10px;
-        padding-top: 10px;
-        border-top: 1px solid var(--border, rgba(244,239,230,0.12));
+        padding-top: 12px;
+        border-top: 1px solid var(--border, rgba(244, 239, 230, 0.12));
       }
       .ps-report-box.is-open {
         display: flex;
+      }
+      .ps-report-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
       }
       .ps-report-img {
         width: 100%;
         height: auto;
         border-radius: 14px;
-        border: 1px solid var(--border, rgba(244,239,230,0.18));
+        border: 1px solid var(--border, rgba(244, 239, 230, 0.16));
         display: block;
       }
-      .ps-disclaimer {
+
+      /* Quiet Privacy & Safety Footnotes */
+      .ps-footnotes {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        padding-top: 8px;
+        border-top: 1px solid var(--border, rgba(244, 239, 230, 0.08));
+      }
+      .ps-privacy-note {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
         font-size: 11px;
+        color: var(--ink-soft, #B8B2A6);
+        line-height: 1.45;
+        text-align: center;
+      }
+      .ps-privacy-note svg {
+        color: #58C49E;
+        flex-shrink: 0;
+      }
+      .ps-disclaimer {
+        font-size: 10.5px;
         line-height: 1.5;
         color: var(--ink-dim, #8D887E);
         text-align: center;
       }
-      .ps-view-panel { display: none; }
-      .ps-view-panel.is-active { display: flex; flex-direction: column; gap: 10px; }
-      .ps-layout {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-      }
+
+      /* === iPAD LANDSCAPE & DESKTOP (>= 880px) 2-COLUMN CONSULTATION LAYOUT === */
       @media (min-width: 880px) {
         .ps-layout {
           display: grid;
-          grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-          grid-template-rows: auto 1fr;
-          grid-template-areas:
-            "stage setup"
-            "stage export";
-          gap: 14px;
+          grid-template-columns: 440px minmax(0, 1fr);
+          gap: 20px;
           align-items: start;
         }
-        .ps-card-stage { grid-area: stage; }
-        .ps-card-setup { grid-area: setup; }
-        .ps-card-export { grid-area: export; }
+        .ps-col-stage {
+          position: sticky;
+          top: 12px;
+        }
+        .ps-metric-vals {
+          font-size: 13.5px;
+        }
+        .ps-head-pill {
+          padding: 5px 11px;
+          font-size: 12px;
+        }
+        .ps-motion-card.is-compact .ps-motion-expand {
+          display: flex;
+        }
       }
-      [data-brand-theme="ivory"] .ps-card,
-      [data-brand-theme="ivory"] .ps-privacy-bar {
-        box-shadow: 0 6px 20px rgba(27, 36, 31, 0.06);
+
+      /* === LIGHT THEME: WARM LINEN (IVORY) HIGH-CONTRAST MUSEUM HARMONY === */
+      /* 3D Stage Frame intentionally preserves dark gallery interior (#0C1411) */
+      html[data-brand-theme="ivory"] .ps-stage-frame {
+        background: #0C1411;
+        border-color: rgba(27, 36, 31, 0.22);
+        box-shadow: 0 16px 38px rgba(27, 36, 31, 0.16);
       }
-      [data-brand-theme="ivory"] .ps-btn-gold {
-        background: linear-gradient(180deg, rgba(158, 118, 40, 0.16) 0%, rgba(158, 118, 40, 0.08) 100%);
+      html[data-brand-theme="ivory"] .ps-metrics-strip,
+      html[data-brand-theme="ivory"] .ps-motion-card,
+      html[data-brand-theme="ivory"] .ps-export-card {
+        background: #FFFFFF;
+        border-color: rgba(27, 36, 31, 0.13);
+        box-shadow: 0 8px 24px rgba(27, 36, 31, 0.05);
+      }
+      html[data-brand-theme="ivory"] .ps-photo-btn {
+        background: #FFFFFF;
+        border-color: rgba(27, 36, 31, 0.16);
         color: #1B241F;
+        box-shadow: 0 3px 10px rgba(27, 36, 31, 0.04);
       }
-      [data-brand-theme="ivory"] .ps-metric-delta {
-        background: rgba(158, 118, 40, 0.14);
+      html[data-brand-theme="ivory"] .ps-photo-btn-model {
+        color: #7D5B1A;
+        border-color: rgba(158, 118, 40, 0.42);
+        background: #FAF5E9;
+      }
+      html[data-brand-theme="ivory"] .ps-metric-badge {
+        background: rgba(158, 118, 40, 0.13);
         color: #7D5B1A;
       }
-      [data-brand-theme="ivory"] .ps-metric-delta.is-improved {
-        background: rgba(31, 122, 84, 0.14);
+      html[data-brand-theme="ivory"] .ps-metric-badge.is-improved {
+        background: rgba(27, 105, 71, 0.13);
         color: #1A6947;
       }
-      [data-brand-theme="ivory"] .ps-stage-shell {
-        box-shadow: 0 10px 24px rgba(27, 36, 31, 0.12);
+      html[data-brand-theme="ivory"] .ps-input,
+      html[data-brand-theme="ivory"] .ps-select {
+        background: #FAF8F4;
+        border-color: rgba(27, 36, 31, 0.18);
+        color: #1B241F;
       }
-      [data-brand-theme="ivory"] .ps-select,
-      [data-brand-theme="ivory"] .ps-input {
-        background: #FFFFFF;
-        border-color: rgba(27, 36, 31, 0.22);
+      html[data-brand-theme="ivory"] .ps-btn-champagne {
+        background: linear-gradient(180deg, #B98E3A 0%, #966F24 100%);
+        border-color: #87631F;
+        color: #FFFFFF;
+        box-shadow: 0 8px 20px rgba(150, 111, 36, 0.22);
+      }
+      html[data-brand-theme="ivory"] .ps-btn-secondary {
+        background: #1B3B2B;
+        border-color: #1B3B2B;
+        color: #FFFFFF;
+      }
+      html[data-brand-theme="ivory"] .ps-btn-subtle {
+        background: #F4EFE5;
+        border-color: rgba(27, 36, 31, 0.18);
+        color: #1B241F;
+      }
+      html[data-brand-theme="ivory"] .ps-link-pill {
+        background: #FAF5E9;
+        border-color: rgba(158, 118, 40, 0.42);
+        color: #7D5B1A;
+      }
+      html[data-brand-theme="ivory"] .ps-privacy-note svg {
+        color: #1A6947;
+      }
+
+      /* Navy & Noir subtle accent adaptation */
+      html[data-brand-theme="noir"] .ps-btn-champagne {
+        background: linear-gradient(180deg, #E3E7EE 0%, #C2C8D4 100%);
+        border-color: #EEF1F6;
+        color: #0B0B0D;
+        box-shadow: 0 8px 20px rgba(214, 219, 227, 0.16);
       }
     `;
     document.head.appendChild(style);
   }
 
   /* --------------------------------------------------------------------------
-     UI Rendering & Interactive Handlers
+     UI Rendering & Canvas Draw Functions
      -------------------------------------------------------------------------- */
   function showToast(msg) {
     if (!rootContainer) return;
@@ -2436,22 +2832,54 @@
     }, 4500);
   }
 
+  function syncActiveClientFromBridge() {
+    if (state.clientNameManual) return;
+    if (bridgeRef && typeof bridgeRef.getActiveClient === 'function') {
+      try {
+        const active = bridgeRef.getActiveClient();
+        if (active && active.name && active.name !== state.clientName) {
+          state.clientId = active.id || '';
+          state.clientName = active.name;
+          if (rootContainer) {
+            const nameInput = rootContainer.querySelector('[data-ps-client-name]');
+            if (nameInput && document.activeElement !== nameInput) {
+              nameInput.value = state.clientName;
+            }
+          }
+        }
+      } catch (_) {}
+    }
+  }
+
+  function syncCurtainSeekbarVisual() {
+    if (!rootContainer) return;
+    const range = rootContainer.querySelector('[data-ps-curtain-range]');
+    if (!range) return;
+    const pct = Math.round(clamp(state.curtainRatio, 0.04, 0.96) * 100);
+    range.value = String(pct);
+    range.style.setProperty('--ps-curtain-pct', `${pct}%`);
+  }
+
   function drawEditCanvas() {
     if (!rootContainer) return;
     const canvas = rootContainer.querySelector('[data-ps-edit-canvas]');
-    const emptyEl = rootContainer.querySelector('[data-ps-empty-prompt]');
-    const barLabel = rootContainer.querySelector('[data-ps-edit-bar-label]');
     if (!canvas) return;
 
     const pair = getCurrentSlots();
     const slotData = pair[state.activeSlot];
     const hasImg = Boolean(slotData && slotData.img);
 
-    if (emptyEl) emptyEl.classList.toggle('is-hidden', hasImg);
-    if (barLabel) {
-      barLabel.textContent = state.activeSlot === 'before'
-        ? '施術前（BEFORE）の点位置を調整'
-        : '施術後（AFTER）の点位置を調整';
+    const slotLabelEl = rootContainer.querySelector('[data-ps-edit-corner-label]');
+    const slotDotEl = rootContainer.querySelector('[data-ps-edit-corner-dot]');
+    const hintEl = rootContainer.querySelector('[data-ps-edit-hint]');
+    if (slotLabelEl) {
+      slotLabelEl.textContent = state.activeSlot === 'before' ? '施術前・点調整' : '施術後・点調整';
+    }
+    if (slotDotEl) {
+      slotDotEl.className = state.activeSlot === 'before' ? 'ps-dot-before' : 'ps-dot-after';
+    }
+    if (hintEl) {
+      hintEl.classList.toggle('is-dragging', Boolean(state.draggingPoint));
     }
 
     const ctx = canvas.getContext('2d');
@@ -2466,7 +2894,8 @@
         { x: 0, y: 0, w: canvas.width, h: canvas.height },
         {
           showHandles: true,
-          showSideMarginTags: true,
+          showEditTags: true,
+          showAngleValue: false,
           activeDragKey: state.draggingPoint,
         }
       );
@@ -2480,13 +2909,16 @@
   function drawCompareCanvases() {
     if (!rootContainer) return;
     const pair = getCurrentSlots();
-    const splitWrap = rootContainer.querySelector('[data-ps-split-wrap]');
     const curtainWrap = rootContainer.querySelector('[data-ps-curtain-wrap]');
+    const splitWrap = rootContainer.querySelector('[data-ps-split-wrap]');
+    const curtainBar = rootContainer.querySelector('[data-ps-curtain-bar]');
 
-    if (splitWrap) splitWrap.style.display = state.compareSubMode === 'split' ? 'block' : 'none';
-    if (curtainWrap) curtainWrap.style.display = state.compareSubMode === 'curtain' ? 'block' : 'none';
+    const isCurtain = state.compareSubMode === 'curtain';
+    if (curtainWrap) curtainWrap.style.display = isCurtain ? 'block' : 'none';
+    if (splitWrap) splitWrap.style.display = isCurtain ? 'none' : 'grid';
+    if (curtainBar) curtainBar.classList.toggle('is-hidden', !isCurtain);
 
-    if (state.compareSubMode === 'split') {
+    if (!isCurtain) {
       const cBefore = rootContainer.querySelector('[data-ps-split-before]');
       const cAfter = rootContainer.querySelector('[data-ps-split-after]');
       [
@@ -2503,91 +2935,69 @@
             state.viewType,
             slotKey,
             { x: 0, y: 0, w: cv.width, h: cv.height },
-            { showHandles: false, showSideMarginTags: false }
+            { showHandles: false, showEditTags: false, showAngleValue: true }
           );
-        } else if (!slotData.img) {
-          ctx.fillStyle = '#B8B2A6';
-          ctx.font = '600 26px -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif';
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillText('写真未登録', cv.width / 2, cv.height / 2);
         }
       });
-    } else {
-      const cv = rootContainer.querySelector('[data-ps-curtain-canvas]');
-      if (!cv) return;
-      const ctx = cv.getContext('2d');
-      const w = cv.width;
-      const h = cv.height;
-      const splitX = Math.round(w * clamp(state.curtainRatio, 0.05, 0.95));
-
-      // Draw AFTER on full canvas (right side visible)
-      drawContainedPhoto(ctx, pair.after.img, 0, 0, w, h);
-      if (pair.after.img && state.showOverlay) {
-        drawPostureOverlay(ctx, pair.after, state.viewType, 'after', { x: 0, y: 0, w, h }, {
-          showHandles: false,
-          showSideMarginTags: false,
-        });
-      }
-
-      // Clip left portion and draw BEFORE
-      ctx.save();
-      ctx.beginPath();
-      ctx.rect(0, 0, splitX, h);
-      ctx.clip();
-      drawContainedPhoto(ctx, pair.before.img, 0, 0, w, h);
-      if (pair.before.img && state.showOverlay) {
-        drawPostureOverlay(ctx, pair.before, state.viewType, 'before', { x: 0, y: 0, w, h }, {
-          showHandles: false,
-          showSideMarginTags: false,
-        });
-      }
-      ctx.restore();
-
-      // Vertical brass divider & grip knob
-      ctx.save();
-      ctx.strokeStyle = '#E5C882';
-      ctx.lineWidth = 4;
-      ctx.beginPath();
-      ctx.moveTo(splitX, 0);
-      ctx.lineTo(splitX, h);
-      ctx.stroke();
-
-      ctx.fillStyle = '#E5C882';
-      ctx.beginPath();
-      ctx.arc(splitX, h * 0.5, 24, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.fillStyle = '#0C1411';
-      ctx.font = '800 22px -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('⇄', splitX, h * 0.5 + 1);
-      ctx.restore();
+      return;
     }
+
+    const cv = rootContainer.querySelector('[data-ps-curtain-canvas]');
+    if (!cv) return;
+    const ctx = cv.getContext('2d');
+    const w = cv.width;
+    const h = cv.height;
+    const splitX = Math.round(w * clamp(state.curtainRatio, 0.04, 0.96));
+
+    // Right side: AFTER
+    drawContainedPhoto(ctx, pair.after.img, 0, 0, w, h);
+    if (pair.after.img && state.showOverlay) {
+      drawPostureOverlay(ctx, pair.after, state.viewType, 'after', { x: 0, y: 0, w, h }, {
+        showHandles: false,
+        showEditTags: false,
+        showAngleValue: true,
+      });
+    }
+
+    // Left side: BEFORE (clipped cleanly at splitX)
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 0, splitX, h);
+    ctx.clip();
+    drawContainedPhoto(ctx, pair.before.img, 0, 0, w, h);
+    if (pair.before.img && state.showOverlay) {
+      drawPostureOverlay(ctx, pair.before, state.viewType, 'before', { x: 0, y: 0, w, h }, {
+        showHandles: false,
+        showEditTags: false,
+        showAngleValue: true,
+      });
+    }
+    ctx.restore();
+
+    drawCurtainDivider(ctx, splitX, h, w);
   }
 
   function renderMetricsSection() {
     if (!rootContainer) return;
-    const grid = rootContainer.querySelector('[data-ps-metrics]');
-    if (!grid) return;
+    const strip = rootContainer.querySelector('[data-ps-metrics]');
+    if (!strip) return;
 
     const summary = computeComparisonSummary();
-    grid.innerHTML = summary.items.map((item) => {
+    strip.innerHTML = summary.items.map((item) => {
       const bStr = summary.hasBefore ? `${item.before.toFixed(1)}${item.unit}` : '--';
       const aStr = summary.hasAfter ? `${item.after.toFixed(1)}${item.unit}` : '--';
       const hasBoth = summary.hasBefore && summary.hasAfter;
       const sign = item.delta > 0 ? '+' : '';
       const deltaStr = hasBoth ? `${sign}${item.delta.toFixed(1)}${item.unit}` : '比較待ち';
-      const improved = hasBoth && item.delta < -0.3;
+      const improved = hasBoth && item.delta < -0.2;
 
       return `
-        <div class="ps-metric-card">
+        <div class="ps-metric-cell">
           <div class="ps-metric-label">${escapeHtml(item.label)}</div>
-          <div class="ps-metric-vals">${escapeHtml(bStr)} → ${escapeHtml(aStr)}</div>
-          <span class="ps-metric-delta${improved ? ' is-improved' : ''}">
-            ${hasBoth ? '変化 ' : ''}${escapeHtml(deltaStr)}
-          </span>
+          <div class="ps-metric-vals">
+            <span class="ps-metric-before">${escapeHtml(bStr)}</span><span class="ps-metric-arrow">→</span><span>${escapeHtml(aStr)}</span>
+          </div>
+          <span class="ps-metric-badge${improved ? ' is-improved' : ''}">${escapeHtml(deltaStr)}</span>
         </div>
       `;
     }).join('');
@@ -2601,7 +3011,7 @@
     const scenarios = getAllScenarios();
     const order = getScenarioOrderList();
 
-    // Draw client posture snapshot on left canvas (prefer before, fallback to after)
+    // Left posture preview in 3D Link stage
     const moCanvas = rootContainer.querySelector('[data-ps-motion-canvas]');
     if (moCanvas) {
       const slotKey = pair.before.img ? 'before' : 'after';
@@ -2615,33 +3025,49 @@
           state.viewType,
           slotKey,
           { x: 0, y: 0, w: moCanvas.width, h: moCanvas.height },
-          { showHandles: false, showSideMarginTags: false }
+          { showHandles: false, showEditTags: false, showAngleValue: false }
         );
       }
     }
 
+    // Right 3D fascia poster in 3D Link stage
     const posterWrap = rootContainer.querySelector('[data-ps-motion-poster]');
     if (posterWrap) {
       const posterUrl = getPosterUrl(rec.activeKey, sc);
-      posterWrap.innerHTML = `<img src="${escapeHtml(posterUrl)}" alt="${escapeHtml(sc.name || '')}" />`;
-      const imgEl = posterWrap.querySelector('img');
-      if (imgEl) {
-        imgEl.onerror = () => {
-          posterWrap.innerHTML = `<div class="ps-poster-fallback">#${escapeHtml(sc.num || 1)}<br/>${escapeHtml(sc.name || '')}</div>`;
-        };
+      if (posterWrap.dataset.lastPoster !== posterUrl) {
+        posterWrap.dataset.lastPoster = posterUrl;
+        posterWrap.innerHTML = `<img src="${escapeHtml(posterUrl)}" alt="${escapeHtml(sc.name || '')}" />`;
+        const imgEl = posterWrap.querySelector('img');
+        if (imgEl) {
+          imgEl.onerror = () => {
+            posterWrap.innerHTML = `<div class="ps-poster-fallback">#${escapeHtml(sc.num || 1)}<br/>${escapeHtml(sc.name || '')}</div>`;
+          };
+        }
       }
     }
 
+    const scTitleText = `#${sc.num || 1} ${sc.shortTitle || sc.name || ''}`;
+    const dockTitleEl = rootContainer.querySelector('[data-ps-dock-motion-title]');
     const reasonEl = rootContainer.querySelector('[data-ps-motion-reason]');
     const titleEl = rootContainer.querySelector('[data-ps-motion-title]');
     const lineEl = rootContainer.querySelector('[data-ps-motion-line]');
     const descEl = rootContainer.querySelector('[data-ps-motion-desc]');
     const selectEl = rootContainer.querySelector('[data-ps-motion-select]');
+    const motionCard = rootContainer.querySelector('[data-ps-motion-card]');
+    const compactBtn = rootContainer.querySelector('[data-ps-open-motion-tab]');
 
+    if (dockTitleEl) dockTitleEl.textContent = scTitleText;
+    if (titleEl) titleEl.textContent = scTitleText;
     if (reasonEl) reasonEl.textContent = rec.reason;
-    if (titleEl) titleEl.textContent = `#${sc.num || 1} ${sc.shortTitle || sc.name || ''}`;
     if (lineEl) lineEl.textContent = (sc.pro && sc.pro.fasciaLine) ? `筋膜ライン：${sc.pro.fasciaLine}` : '';
     if (descEl) descEl.textContent = sc.catchText || '';
+
+    if (motionCard) {
+      motionCard.classList.toggle('is-compact', state.compareMode !== 'motion');
+    }
+    if (compactBtn) {
+      compactBtn.style.display = state.compareMode === 'motion' ? 'none' : 'inline-flex';
+    }
 
     if (selectEl) {
       const expectedCount = order.length;
@@ -2660,46 +3086,46 @@
 
   function renderAllViews() {
     if (!rootContainer) return;
+    syncActiveClientFromBridge();
 
-    // Update viewType pills
     rootContainer.querySelectorAll('[data-ps-view-type]').forEach((btn) => {
-      btn.classList.toggle('is-active', btn.dataset.psViewType === state.viewType);
+      const active = btn.dataset.psViewType === state.viewType;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', active ? 'true' : 'false');
     });
 
-    // Update compareMode tabs & panels
     rootContainer.querySelectorAll('[data-ps-mode-tab]').forEach((btn) => {
-      btn.classList.toggle('is-active', btn.dataset.psModeTab === state.compareMode);
+      const active = btn.dataset.psModeTab === state.compareMode;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', active ? 'true' : 'false');
     });
+
     rootContainer.querySelectorAll('[data-ps-panel]').forEach((panel) => {
       panel.classList.toggle('is-active', panel.dataset.psPanel === state.compareMode);
     });
 
-    // Update active slot toggle (before / after)
     rootContainer.querySelectorAll('[data-ps-slot-tab]').forEach((btn) => {
       btn.classList.toggle('is-active', btn.dataset.psSlotTab === state.activeSlot);
     });
 
-    // Update compare sub-mode & overlay toggle
     rootContainer.querySelectorAll('[data-ps-compare-sub]').forEach((btn) => {
       btn.classList.toggle('is-active', btn.dataset.psCompareSub === state.compareSubMode);
     });
+
     const ovBtn = rootContainer.querySelector('[data-ps-toggle-overlay]');
     if (ovBtn) {
-      ovBtn.textContent = state.showOverlay ? '姿勢線：表示中' : '姿勢線：非表示';
-      ovBtn.classList.toggle('ps-btn-gold', state.showOverlay);
+      ovBtn.classList.toggle('is-on', state.showOverlay);
+      ovBtn.setAttribute('aria-pressed', state.showOverlay ? 'true' : 'false');
     }
 
-    const curtainRange = rootContainer.querySelector('[data-ps-curtain-range]');
-    if (curtainRange) {
-      curtainRange.value = String(Math.round(state.curtainRatio * 100));
-    }
+    syncCurtainSeekbarVisual();
 
-    // Photo registration status indicators on upload buttons
+    // Update photo swap button states cleanly
     const pair = getCurrentSlots();
-    const bLabel = rootContainer.querySelector('[data-ps-before-status]');
-    const aLabel = rootContainer.querySelector('[data-ps-after-status]');
-    if (bLabel) bLabel.textContent = pair.before.img ? '施術前（変更）' : '施術前の写真';
-    if (aLabel) aLabel.textContent = pair.after.img ? '施術後（変更）' : '施術後の写真';
+    const beforeBtn = rootContainer.querySelector('[data-ps-pick="before"]');
+    const afterBtn = rootContainer.querySelector('[data-ps-pick="after"]');
+    if (beforeBtn) beforeBtn.classList.toggle('is-custom', Boolean(pair.before.img && !pair.before.isSample));
+    if (afterBtn) afterBtn.classList.toggle('is-custom', Boolean(pair.after.img && !pair.after.isSample));
 
     renderMetricsSection();
     drawEditCanvas();
@@ -2708,7 +3134,7 @@
   }
 
   /* --------------------------------------------------------------------------
-     Pointer Events for Precision Landmark Dragging (>= 44px Hit Area)
+     Pointer Interactions (Landmark Drag >= 56px Hit Area & Curtain Slide)
      -------------------------------------------------------------------------- */
   function getNormalizedPointFromEvent(canvas, ev) {
     const rect = canvas.getBoundingClientRect();
@@ -2723,7 +3149,7 @@
     const px = ev.clientX - rect.left;
     const py = ev.clientY - rect.top;
     const keys = state.viewType === 'side' ? SIDE_KEYS : FRONT_KEYS;
-    const hitRadiusPx = 28; // 56px diameter (> 44px mobile touch standard)
+    const hitRadiusPx = 30; // 60px touch diameter (> 44px thumb standard)
 
     let bestKey = null;
     let bestDist = hitRadiusPx;
@@ -2789,9 +3215,8 @@
     if (curtainCanvas) {
       const updateCurtainFromEv = (ev) => {
         const rect = curtainCanvas.getBoundingClientRect();
-        state.curtainRatio = clamp((ev.clientX - rect.left) / Math.max(1, rect.width), 0.05, 0.95);
-        const range = container.querySelector('[data-ps-curtain-range]');
-        if (range) range.value = String(Math.round(state.curtainRatio * 100));
+        state.curtainRatio = clamp((ev.clientX - rect.left) / Math.max(1, rect.width), 0.04, 0.96);
+        syncCurtainSeekbarVisual();
         drawCompareCanvases();
       };
 
@@ -2819,7 +3244,7 @@
   }
 
   /* --------------------------------------------------------------------------
-     Mount Entry Point
+     Mount Entry Point (Hero-First Above-the-Fold, Auto-Loads Real 3D Models)
      -------------------------------------------------------------------------- */
   function mount(containerEl, bridge) {
     if (!containerEl) return null;
@@ -2831,213 +3256,243 @@
     rootContainer = containerEl;
     bridgeRef = bridge && typeof bridge === 'object' ? bridge : {};
 
-    // Sync active client if provided by bridge
-    if (typeof bridgeRef.getActiveClient === 'function') {
-      try {
-        const active = bridgeRef.getActiveClient();
-        if (active && active.name && !state.clientName) {
-          state.clientId = active.id || '';
-          state.clientName = active.name;
-        }
-      } catch (_) {}
-    }
+    syncActiveClientFromBridge();
 
     containerEl.innerHTML = `
       <div class="ps-wrap">
-        <div class="ps-privacy-bar">
-          <span class="ps-privacy-dot" aria-hidden="true"></span>
-          <span>お写真はこの端末内だけに保存されます（外部送信ゼロ）</span>
-        </div>
-
         <div class="ps-layout">
-        <section class="ps-card ps-card-setup">
-          <div class="ps-row-between" style="margin-bottom:10px;">
-            <h3 class="ps-heading">実写姿勢チェック ＆ 比較スタジオ</h3>
-            <span class="ps-sub">横向き5点・正面6点</span>
-          </div>
 
-          <div class="ps-seg" role="tablist" aria-label="姿勢チェックの向き">
-            <button type="button" class="ps-seg-btn is-active" data-ps-view-type="side">横向きチェック（5点）</button>
-            <button type="button" class="ps-seg-btn" data-ps-view-type="front">正面チェック（6点）</button>
-          </div>
+          <!-- LEFT / HERO COLUMN: Museum 3D Stage + Real-Time 3-Metric Strip -->
+          <div class="ps-col-stage">
+            <section class="ps-stage-frame" aria-label="姿勢チェック比較ステージ">
+              <!-- Ultra-Slim Header Bar: View Toggle (Left) | Mode Switch (Right) -->
+              <header class="ps-stage-header">
+                <div class="ps-head-group ps-head-group-view" role="tablist" aria-label="撮影向き">
+                  <button type="button" class="ps-head-btn is-active" role="tab" aria-selected="true" data-ps-view-type="side">
+                    <span class="ps-head-pill">横向き</span>
+                  </button>
+                  <button type="button" class="ps-head-btn" role="tab" aria-selected="false" data-ps-view-type="front">
+                    <span class="ps-head-pill">正面</span>
+                  </button>
+                </div>
 
-          <div class="ps-upload-grid">
-            <button type="button" class="ps-btn" data-ps-pick="before">
-              <span class="ps-dot-before"></span>
-              <span data-ps-before-status>施術前の写真</span>
-            </button>
-            <button type="button" class="ps-btn" data-ps-pick="after">
-              <span class="ps-dot-after"></span>
-              <span data-ps-after-status>施術後の写真</span>
-            </button>
-            <input type="file" accept="image/*" class="ps-file-hidden" data-ps-file="before" />
-            <input type="file" accept="image/*" class="ps-file-hidden" data-ps-file="after" />
-          </div>
+                <div class="ps-head-group" role="tablist" aria-label="表示モード">
+                  <button type="button" class="ps-head-btn is-active" role="tab" aria-selected="true" data-ps-mode-tab="compare">
+                    <span class="ps-head-pill">前後比較</span>
+                  </button>
+                  <button type="button" class="ps-head-btn" role="tab" aria-selected="false" data-ps-mode-tab="edit">
+                    <span class="ps-head-pill">点調整</span>
+                  </button>
+                  <button type="button" class="ps-head-btn" role="tab" aria-selected="false" data-ps-mode-tab="motion">
+                    <span class="ps-head-pill">3D連動</span>
+                  </button>
+                </div>
+              </header>
 
-          <button type="button" class="ps-btn ps-btn-gold ps-btn-full" style="margin-top:8px;" data-ps-sample-btn>
-            ✨ サンプル姿勢で今すぐ体験（前後セット）
-          </button>
-        </section>
-
-        <section class="ps-card ps-card-stage">
-          <div class="ps-seg ps-seg-3" role="tablist" aria-label="比較ビュー切替" style="margin-bottom:10px;">
-            <button type="button" class="ps-seg-btn is-active" data-ps-mode-tab="edit">点の位置調整</button>
-            <button type="button" class="ps-seg-btn" data-ps-mode-tab="compare">前後比較</button>
-            <button type="button" class="ps-seg-btn" data-ps-mode-tab="motion">3D筋膜連動</button>
-          </div>
-
-          <!-- View 1: Single Precision Editor -->
-          <div class="ps-view-panel is-active" data-ps-panel="edit">
-            <div class="ps-seg">
-              <button type="button" class="ps-seg-btn is-active" data-ps-slot-tab="before">施術前を編集</button>
-              <button type="button" class="ps-seg-btn" data-ps-slot-tab="after">施術後を編集</button>
-            </div>
-
-            <div class="ps-stage-shell">
-              <div class="ps-stage-bar">
-                <span data-ps-edit-bar-label>施術前（BEFORE）の点位置を調整</span>
-                <span class="ps-stage-bar-sub">丸ピンをドラッグで2.2倍拡大</span>
-              </div>
-              <div class="ps-canvas-wrap">
-                <canvas class="ps-canvas" width="${STAGE_W}" height="${STAGE_H}" data-ps-edit-canvas></canvas>
-                <div class="ps-empty-prompt" data-ps-empty-prompt>
-                  <div style="font-size:14px;font-weight:700;">写真を選ぶか、サンプル姿勢をお試しください</div>
-                  <div style="font-size:12px;color:#B8B2A6;line-height:1.5;">
-                    カメラ撮影・写真ライブラリ読込に対応。<br/>端末内で1080pxへ安全圧縮します。
+              <!-- PANEL 1 (Default): Before & After Comparison (Curtain / 2-Pane Split) -->
+              <div class="ps-stage-panel is-active" data-ps-panel="compare">
+                <div class="ps-canvas-stage" data-ps-curtain-wrap>
+                  <div class="ps-corner-tag ps-corner-left">
+                    <span class="ps-dot-before" aria-hidden="true"></span><span>施術前</span>
                   </div>
-                  <button type="button" class="ps-btn ps-btn-gold" data-ps-sample-inline>サンプル姿勢で体験する</button>
+                  <div class="ps-corner-tag ps-corner-right">
+                    <span class="ps-dot-after" aria-hidden="true"></span><span>施術後</span>
+                  </div>
+                  <canvas class="ps-canvas ps-canvas-curtain" width="${STAGE_W}" height="${STAGE_H}" data-ps-curtain-canvas></canvas>
+                </div>
+
+                <div class="ps-dual-stage" data-ps-split-wrap style="display:none;">
+                  <div class="ps-dual-pane">
+                    <div class="ps-corner-tag ps-corner-left">
+                      <span class="ps-dot-before" aria-hidden="true"></span><span>施術前</span>
+                    </div>
+                    <canvas class="ps-dual-canvas" width="540" height="720" data-ps-split-before></canvas>
+                  </div>
+                  <div class="ps-dual-pane">
+                    <div class="ps-corner-tag ps-corner-left">
+                      <span class="ps-dot-after" aria-hidden="true"></span><span>施術後</span>
+                    </div>
+                    <canvas class="ps-dual-canvas" width="540" height="720" data-ps-split-after></canvas>
+                  </div>
+                </div>
+
+                <!-- Floating Glass Controls cleanly parked below feet (0px overlap) -->
+                <div class="ps-stage-dock">
+                  <div class="ps-glass-group" role="tablist" aria-label="比較スタイル">
+                    <button type="button" class="ps-glass-btn is-active" data-ps-compare-sub="curtain"><span class="ps-glass-inner">重ね比較</span></button>
+                    <button type="button" class="ps-glass-btn" data-ps-compare-sub="split"><span class="ps-glass-inner">2画面並列</span></button>
+                  </div>
+                  <button type="button" class="ps-glass-pill is-on" aria-pressed="true" data-ps-toggle-overlay>
+                    <span class="ps-dot-gold" aria-hidden="true"></span><span>基準線</span>
+                  </button>
+                </div>
+
+                <!-- Synchronized Smooth Curtain Seekbar -->
+                <div class="ps-curtain-bar" data-ps-curtain-bar>
+                  <span class="ps-curtain-lbl">施術前</span>
+                  <input type="range" min="4" max="96" value="50" class="ps-curtain-range" data-ps-curtain-range aria-label="施術前後の比較スライダー" />
+                  <span class="ps-curtain-lbl">施術後</span>
                 </div>
               </div>
-            </div>
 
-            <div class="ps-row-between">
-              <span class="ps-sub">各ピンを指で動かすと数値がリアルタイム変化します</span>
-              <button type="button" class="ps-btn" data-ps-reset-points>点を初期位置へ</button>
-            </div>
-          </div>
-
-          <!-- View 2: Before & After Comparison -->
-          <div class="ps-view-panel" data-ps-panel="compare">
-            <div class="ps-row-between">
-              <div class="ps-seg" style="flex:1;min-width:190px;">
-                <button type="button" class="ps-seg-btn is-active" data-ps-compare-sub="split">2画面並列</button>
-                <button type="button" class="ps-seg-btn" data-ps-compare-sub="curtain">カーテン重ね</button>
-              </div>
-              <button type="button" class="ps-btn ps-btn-gold" data-ps-toggle-overlay>姿勢線：表示中</button>
-            </div>
-
-            <div data-ps-split-wrap>
-              <div class="ps-split-grid">
-                <div class="ps-split-col">
-                  <div class="ps-split-head"><span class="ps-dot-before"></span><span>施術前</span></div>
-                  <canvas class="ps-split-canvas" width="540" height="720" data-ps-split-before></canvas>
+              <!-- PANEL 2: Precision Point Editor with 2.2x Auto-Dodging Loupe -->
+              <div class="ps-stage-panel" data-ps-panel="edit">
+                <div class="ps-canvas-stage">
+                  <div class="ps-corner-tag ps-corner-left">
+                    <span class="ps-dot-before" data-ps-edit-corner-dot aria-hidden="true"></span>
+                    <span data-ps-edit-corner-label>施術前・点調整</span>
+                  </div>
+                  <div class="ps-corner-tag ps-corner-right ps-corner-hint" data-ps-edit-hint>
+                    点をドラッグで2.2倍拡大
+                  </div>
+                  <canvas class="ps-canvas ps-canvas-edit" width="${STAGE_W}" height="${STAGE_H}" data-ps-edit-canvas></canvas>
                 </div>
-                <div class="ps-split-col">
-                  <div class="ps-split-head"><span class="ps-dot-after"></span><span>施術後</span></div>
-                  <canvas class="ps-split-canvas" width="540" height="720" data-ps-split-after></canvas>
+
+                <div class="ps-stage-dock">
+                  <div class="ps-glass-group" role="tablist" aria-label="調整対象">
+                    <button type="button" class="ps-glass-btn is-active" data-ps-slot-tab="before"><span class="ps-glass-inner">施術前</span></button>
+                    <button type="button" class="ps-glass-btn" data-ps-slot-tab="after"><span class="ps-glass-inner">施術後</span></button>
+                  </div>
+                  <button type="button" class="ps-glass-pill" data-ps-reset-points>
+                    ${ICONS.reset}<span>初期位置</span>
+                  </button>
                 </div>
               </div>
-            </div>
 
-            <div data-ps-curtain-wrap style="display:none;">
-              <div class="ps-stage-shell">
-                <div class="ps-stage-bar">
-                  <span>◀ 施術前（左）</span>
-                  <span>施術後（右） ▶</span>
+              <!-- PANEL 3: 3D Fascia Motion Linked Stage -->
+              <div class="ps-stage-panel" data-ps-panel="motion">
+                <div class="ps-dual-stage">
+                  <div class="ps-dual-pane">
+                    <div class="ps-corner-tag ps-corner-left">
+                      <span class="ps-dot-before" aria-hidden="true"></span><span>姿勢チェック</span>
+                    </div>
+                    <canvas class="ps-dual-canvas" width="540" height="720" data-ps-motion-canvas></canvas>
+                  </div>
+                  <div class="ps-dual-pane">
+                    <div class="ps-corner-tag ps-corner-left">
+                      <span class="ps-dot-gold" aria-hidden="true"></span><span>連動3D筋膜</span>
+                    </div>
+                    <div class="ps-poster-fill" data-ps-motion-poster></div>
+                  </div>
                 </div>
-                <div class="ps-canvas-wrap">
-                  <canvas class="ps-canvas" width="${STAGE_W}" height="${STAGE_H}" data-ps-curtain-canvas></canvas>
+
+                <div class="ps-stage-dock">
+                  <span class="ps-dock-motion-title" data-ps-dock-motion-title></span>
+                  <button type="button" class="ps-glass-pill ps-glass-pill-gold" data-ps-play-motion>
+                    ${ICONS.play}<span>この3D動作を再生</span>
+                  </button>
                 </div>
-                <div class="ps-curtain-controls">
-                  <span class="ps-sub" style="white-space:nowrap;">施術前</span>
-                  <input type="range" min="5" max="95" value="50" class="ps-range" data-ps-curtain-range aria-label="比較カーテン位置" />
-                  <span class="ps-sub" style="white-space:nowrap;">施術後</span>
+              </div>
+            </section>
+
+            <!-- 1. Real-Time 3-Metric Strip -->
+            <div class="ps-metrics-strip" data-ps-metrics aria-label="姿勢バランス数値"></div>
+          </div>
+
+          <!-- RIGHT / CONTROLS COLUMN: Photo Swap Bar + 3D Link + Unified Export & Karte Card -->
+          <div class="ps-col-controls">
+
+            <!-- 2. Single-Row Photo Swap Bar (3 Clean SVG Buttons, Zero Emojis) -->
+            <div class="ps-photo-bar">
+              <button type="button" class="ps-photo-btn" data-ps-pick="before">
+                <span class="ps-dot-before" aria-hidden="true"></span>
+                ${ICONS.photo}
+                <span>施術前の写真</span>
+              </button>
+              <button type="button" class="ps-photo-btn" data-ps-pick="after">
+                <span class="ps-dot-after" aria-hidden="true"></span>
+                ${ICONS.photo}
+                <span>施術後の写真</span>
+              </button>
+              <button type="button" class="ps-photo-btn ps-photo-btn-model" data-ps-sample-btn>
+                ${ICONS.model3d}
+                <span>3D見本</span>
+              </button>
+              <input type="file" accept="image/*" class="ps-file-hidden" data-ps-file="before" />
+              <input type="file" accept="image/*" class="ps-file-hidden" data-ps-file="after" />
+            </div>
+
+            <!-- Auto-Linked 3D Fascia Guidance Card -->
+            <section class="ps-motion-card is-compact" data-ps-motion-card>
+              <div class="ps-motion-compact-row">
+                <div class="ps-motion-compact-meta">
+                  <span class="ps-kicker">姿勢に連動する3D筋膜</span>
+                  <div class="ps-motion-title" data-ps-motion-title></div>
+                </div>
+                <button type="button" class="ps-link-pill" data-ps-open-motion-tab>3D連動を見る</button>
+              </div>
+
+              <div class="ps-motion-expand">
+                <div class="ps-motion-reason" data-ps-motion-reason></div>
+                <div class="ps-motion-line" data-ps-motion-line></div>
+                <div class="ps-motion-desc" data-ps-motion-desc></div>
+
+                <label>
+                  <span class="ps-field-label">3D動作を切り替え（全30動作）</span>
+                  <select class="ps-select" data-ps-motion-select></select>
+                </label>
+
+                <div class="ps-motion-actions">
+                  <button type="button" class="ps-btn ps-btn-secondary" data-ps-play-motion-card>
+                    ${ICONS.play}<span>この3D動作を再生</span>
+                  </button>
+                  <button type="button" class="ps-btn ps-btn-subtle" data-ps-send-qr>
+                    ${ICONS.qr}<span>QR説明書へ</span>
+                  </button>
                 </div>
               </div>
-            </div>
-          </div>
+            </section>
 
-          <!-- View 3: Linked 3D Fascia Motion -->
-          <div class="ps-view-panel" data-ps-panel="motion">
-            <div class="ps-motion-pair">
-              <div class="ps-split-col">
-                <div class="ps-split-head"><span class="ps-dot-before"></span><span>お客様の姿勢目安</span></div>
-                <canvas class="ps-split-canvas" width="540" height="720" data-ps-motion-canvas></canvas>
+            <!-- 3. Unified LINE Sheet & Karte Save Card -->
+            <section class="ps-export-card">
+              <div class="ps-card-head">
+                <h3 class="ps-heading">比較シート作成・カルテ保存</h3>
+                <span class="ps-head-sub">自院ブランド反映</span>
               </div>
-              <div class="ps-split-col">
-                <div class="ps-split-head"><span>連動3D筋膜モデル</span></div>
-                <div class="ps-poster-box" data-ps-motion-poster></div>
+
+              <div class="ps-fields">
+                <label>
+                  <span class="ps-field-label">お客様のお名前（任意）</span>
+                  <input type="text" class="ps-input" data-ps-client-name maxlength="40" placeholder="例：山田 花子" value="${escapeHtml(state.clientName)}" />
+                </label>
+                <label>
+                  <span class="ps-field-label">担当からのひとことメモ</span>
+                  <input type="text" class="ps-input" data-ps-memo maxlength="120" placeholder="空欄時は自院設定の定型文が入ります" value="${escapeHtml(state.memo)}" />
+                </label>
               </div>
-            </div>
 
-            <div class="ps-motion-info">
-              <div class="ps-sub" data-ps-motion-reason></div>
-              <div class="ps-motion-title" data-ps-motion-title></div>
-              <div class="ps-motion-line" data-ps-motion-line></div>
-              <div class="ps-motion-desc" data-ps-motion-desc></div>
-
-              <label style="margin-top:4px;">
-                <span class="ps-field-label">別の3D動作へ切り替え（全30動作）</span>
-                <select class="ps-select" data-ps-motion-select></select>
-              </label>
-
-              <div class="ps-upload-grid" style="margin-top:4px;">
-                <button type="button" class="ps-btn ps-btn-primary" data-ps-play-motion>▶ この3D動作をフル再生</button>
-                <button type="button" class="ps-btn" data-ps-send-qr>QR説明書へ送る</button>
+              <div class="ps-cta-stack">
+                <button type="button" class="ps-btn ps-btn-champagne" data-ps-export-sheet>
+                  ${ICONS.sheet}<span>ビフォーアフター比較シートを作成</span>
+                </button>
+                <button type="button" class="ps-btn ps-btn-secondary" data-ps-save-karte>
+                  ${ICONS.karte}<span>カルテへ保存</span>
+                </button>
               </div>
-            </div>
+
+              <div class="ps-toast" data-ps-toast role="status" aria-live="polite"></div>
+
+              <div class="ps-report-box" data-ps-report-box>
+                <div class="ps-report-head">
+                  <strong style="font-size:12.5px;">LINE送付用シート（1080×1620 PNG）</strong>
+                  <button type="button" class="ps-link-pill" data-ps-close-report>閉じる</button>
+                </div>
+                <img class="ps-report-img" data-ps-report-img alt="姿勢バランス比較シート" />
+                <button type="button" class="ps-btn ps-btn-champagne" data-ps-download-report>
+                  PNG画像を保存
+                </button>
+              </div>
+
+              <div class="ps-footnotes">
+                <div class="ps-privacy-note">
+                  ${ICONS.shield}<span>写真・記録はこの端末内だけに保存され外部送信されません</span>
+                </div>
+                <p class="ps-disclaimer">
+                  ※姿勢のバランス目安を確認する視覚ガイドです（医療行為の代わりではありません）
+                </p>
+              </div>
+            </section>
           </div>
-
-          <!-- Shared 3 Metrics Score Strip -->
-          <div style="margin-top:10px;">
-            <div class="ps-metrics-grid" data-ps-metrics></div>
-          </div>
-        </section>
-
-        <!-- Export Sheet & Karte Persistence Card -->
-        <section class="ps-card ps-card-export">
-          <div class="ps-row-between" style="margin-bottom:8px;">
-            <h3 class="ps-heading">LINE送付シート作成 ＆ カルテ保存</h3>
-            <span class="ps-sub">自院ロゴ・テーマ自動反映</span>
-          </div>
-
-          <div class="ps-form-row">
-            <label>
-              <span class="ps-field-label">お客様のお名前（任意）</span>
-              <input type="text" class="ps-input" data-ps-client-name maxlength="40" placeholder="例：山田 花子" value="${escapeHtml(state.clientName)}" />
-            </label>
-            <label>
-              <span class="ps-field-label">担当からのひとことメモ（シート・カルテ共通）</span>
-              <input type="text" class="ps-input" data-ps-memo maxlength="120" placeholder="空欄時は自院設定の定型文が入ります" value="${escapeHtml(state.memo)}" />
-            </label>
-          </div>
-
-          <div class="ps-action-stack">
-            <button type="button" class="ps-btn ps-btn-primary ps-btn-full" data-ps-export-sheet>
-              ビフォーアフター＋3D解説シートを作成（LINE送付用PNG）
-            </button>
-            <button type="button" class="ps-btn ps-btn-gold ps-btn-full" data-ps-save-karte>
-              お客様カルテへこの姿勢チェックを保存
-            </button>
-          </div>
-
-          <div class="ps-toast" data-ps-toast role="status" aria-live="polite" style="margin-top:8px;"></div>
-
-          <div class="ps-report-box" data-ps-report-box>
-            <div class="ps-row-between">
-              <strong style="font-size:13px;">LINE送付用シート（1080×1620 PNG）</strong>
-              <button type="button" class="ps-btn" data-ps-close-report style="min-height:44px;">プレビューを閉じる</button>
-            </div>
-            <img class="ps-report-img" data-ps-report-img alt="姿勢チェック比較シート" />
-            <button type="button" class="ps-btn ps-btn-primary ps-btn-full" data-ps-download-report>
-              PNG画像をダウンロード保存
-            </button>
-          </div>
-
-          <p class="ps-disclaimer" style="margin-top:10px;">
-            ※姿勢のバランス目安を確認する視覚ガイドです（医療行為の代わりではありません）。
-          </p>
-        </section>
         </div>
       </div>
     `;
@@ -3051,6 +3506,8 @@
         state.manualMotionOverride = false;
         state.draggingPoint = null;
         renderAllViews();
+        // Automatically load calibrated real 3D models if user has not uploaded photos for this orientation
+        ensureModelsForView(nextType, false);
       });
     });
 
@@ -3060,6 +3517,14 @@
         renderAllViews();
       });
     });
+
+    const openMotionTabBtn = containerEl.querySelector('[data-ps-open-motion-tab]');
+    if (openMotionTabBtn) {
+      openMotionTabBtn.addEventListener('click', () => {
+        state.compareMode = 'motion';
+        renderAllViews();
+      });
+    }
 
     containerEl.querySelectorAll('[data-ps-slot-tab]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -3086,12 +3551,13 @@
     const curtainRange = containerEl.querySelector('[data-ps-curtain-range]');
     if (curtainRange) {
       curtainRange.addEventListener('input', () => {
-        state.curtainRatio = clamp(Number(curtainRange.value) / 100, 0.05, 0.95);
+        state.curtainRatio = clamp(Number(curtainRange.value) / 100, 0.04, 0.96);
+        syncCurtainSeekbarVisual();
         drawCompareCanvases();
       });
     }
 
-    // Photo pickers (Before / After)
+    // Real photo uploaders (Before / After -> local 1080px JPEG compression)
     ['before', 'after'].forEach((slotKey) => {
       const pickBtn = containerEl.querySelector(`[data-ps-pick="${slotKey}"]`);
       const fileInput = containerEl.querySelector(`[data-ps-file="${slotKey}"]`);
@@ -3117,8 +3583,8 @@
               renderAllViews();
               showToast(
                 slotKey === 'before'
-                  ? '✓ 施術前の写真を読み込みました。丸ピンをドラッグして合わせてください。'
-                  : '✓ 施術後の写真を読み込みました。丸ピンをドラッグして合わせてください。'
+                  ? '施術前の写真を読み込みました。点をドラッグして合わせてください。'
+                  : '施術後の写真を読み込みました。点をドラッグして合わせてください。'
               );
             })
             .catch((err) => {
@@ -3128,14 +3594,13 @@
       }
     });
 
-    // 1-tap sample posture buttons
-    const handleSample = () => {
-      loadSampleDemo(state.viewType);
-    };
+    // Restore 3D model button
     const sampleBtn = containerEl.querySelector('[data-ps-sample-btn]');
-    const sampleInline = containerEl.querySelector('[data-ps-sample-inline]');
-    if (sampleBtn) sampleBtn.addEventListener('click', handleSample);
-    if (sampleInline) sampleInline.addEventListener('click', handleSample);
+    if (sampleBtn) {
+      sampleBtn.addEventListener('click', () => {
+        loadSampleDemo(state.viewType);
+      });
+    }
 
     // Reset current slot points
     const resetPtsBtn = containerEl.querySelector('[data-ps-reset-points]');
@@ -3145,11 +3610,11 @@
         const defaults = state.viewType === 'front' ? DEFAULT_FRONT_POINTS : DEFAULT_SIDE_POINTS;
         pair[state.activeSlot].points = clonePoints(defaults[state.activeSlot]);
         renderAllViews();
-        showToast('点の位置を初期配置へ戻しました。');
+        showToast('点の位置を初期位置へ戻しました。');
       });
     }
 
-    // 3D Motion manual switch & actions
+    // 3D Motion selector & play / QR triggers
     const motionSelect = containerEl.querySelector('[data-ps-motion-select]');
     if (motionSelect) {
       motionSelect.addEventListener('change', () => {
@@ -3159,17 +3624,18 @@
       });
     }
 
+    const triggerPlayMotion = () => {
+      const rec = getRecommendedMotions();
+      if (typeof bridgeRef.selectScenarioAndShowDemo === 'function') {
+        bridgeRef.selectScenarioAndShowDemo(rec.activeKey);
+      } else {
+        showToast(`3D動作「${rec.scenario.name}」を選択しました。`);
+      }
+    };
     const playMotionBtn = containerEl.querySelector('[data-ps-play-motion]');
-    if (playMotionBtn) {
-      playMotionBtn.addEventListener('click', () => {
-        const rec = getRecommendedMotions();
-        if (typeof bridgeRef.selectScenarioAndShowDemo === 'function') {
-          bridgeRef.selectScenarioAndShowDemo(rec.activeKey);
-        } else {
-          showToast(`3D動作「${rec.scenario.name}」を選択しました。`);
-        }
-      });
-    }
+    const playMotionCardBtn = containerEl.querySelector('[data-ps-play-motion-card]');
+    if (playMotionBtn) playMotionBtn.addEventListener('click', triggerPlayMotion);
+    if (playMotionCardBtn) playMotionCardBtn.addEventListener('click', triggerPlayMotion);
 
     const sendQrBtn = containerEl.querySelector('[data-ps-send-qr]');
     if (sendQrBtn) {
@@ -3189,6 +3655,7 @@
     if (nameInput) {
       nameInput.addEventListener('input', () => {
         state.clientName = nameInput.value;
+        state.clientNameManual = nameInput.value.trim().length > 0;
       });
     }
     const memoInput = containerEl.querySelector('[data-ps-memo]');
@@ -3198,7 +3665,7 @@
       });
     }
 
-    // Export report PNG & preview
+    // Export report PNG & preview drawer
     const exportBtn = containerEl.querySelector('[data-ps-export-sheet]');
     const reportBox = containerEl.querySelector('[data-ps-report-box]');
     const reportImg = containerEl.querySelector('[data-ps-report-img]');
@@ -3212,7 +3679,7 @@
           if (!dataUrl) return;
           if (reportImg) reportImg.src = dataUrl;
           if (reportBox) reportBox.classList.add('is-open');
-          showToast('✓ LINE送付用シートを作成しました。下のボタンから保存できます。');
+          showToast('LINE送付用シートを作成しました。下のボタンから保存できます。');
         });
       });
     }
@@ -3226,7 +3693,7 @@
         if (!requireProForPosture()) return;
         if (latestReportDataUrl) {
           triggerPngDownload(latestReportDataUrl);
-          showToast('✓ PNG画像の保存を開始しました');
+          showToast('PNG画像の保存を開始しました。');
         } else {
           exportReportPng(true);
         }
@@ -3258,6 +3725,12 @@
     }
 
     renderAllViews();
+
+    // Immediately auto-load real 3D side models, then quietly warm front models in background
+    ensureModelsForView(state.viewType, false).then(() => {
+      const otherView = state.viewType === 'side' ? 'front' : 'side';
+      ensureModelsForView(otherView, false);
+    });
 
     return {
       refresh: renderAllViews,

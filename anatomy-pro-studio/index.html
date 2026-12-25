@@ -779,11 +779,68 @@
     }
     .pro-tool-lock {
       display: none;
-      font-size: 10px;
+      align-items: center;
       color: var(--gold);
     }
     .pro-tools.is-locked-mode .pro-tool-lock {
-      display: inline;
+      display: inline-flex;
+    }
+    .ui-ico {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      stroke-width: 1.65;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+    .ui-lock-ico {
+      width: 12px;
+      height: 12px;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+    .plan-pillars {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+      margin-top: 11px;
+    }
+    .plan-pillar {
+      background: rgba(229, 200, 130, 0.08);
+      border: 1px solid rgba(229, 200, 130, 0.28);
+      border-radius: 12px;
+      padding: 9px 8px;
+      text-align: center;
+    }
+    .plan-pillar strong {
+      display: block;
+      font-family: var(--serif);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 2px;
+    }
+    .plan-pillar span {
+      display: block;
+      font-size: 10px;
+      line-height: 1.35;
+      color: var(--ink-soft);
+    }
+    html[data-brand-theme="ivory"] .plan-pillar {
+      background: #FAF3E2;
+      border-color: rgba(158, 118, 40, 0.34);
+    }
+    html[data-brand-theme="ivory"] .plan-pillar strong {
+      color: #7D5B1A;
+    }
+    html[data-brand-theme="ivory"] .plan-pillar span {
+      color: #4D5750;
     }
 
     /* Slim 1-Row Category Filter Chips + 30-Scenario Grid */
@@ -2336,7 +2393,7 @@
         <div class="guided-actions">
           <button type="button" class="guided-btn" id="btn-guided-prev">← 前へ</button>
           <button type="button" class="guided-btn is-primary" id="btn-guided-next">次へ →</button>
-          <button type="button" class="guided-btn" id="btn-guided-qr">▦ QR説明書</button>
+          <button type="button" class="guided-btn" id="btn-guided-qr">QR説明書</button>
           <button type="button" class="guided-btn" id="btn-guided-end">終了</button>
         </div>
       </div>
@@ -2380,7 +2437,7 @@
                   webkit-playsinline
                   muted
                   preload="auto"
-                  poster="./videos/desk_poster.webp?v=20261218v14pro20"
+                  poster="./videos/desk_poster.webp?v=20261226v15pro21"
                   aria-label="正常から異常へ付着部が動いて伸縮する多層筋膜アニメーション"
                 ></video>
                 <div class="stage-fallback" id="stage-fallback" aria-live="polite">
@@ -2427,10 +2484,10 @@
 
           <!-- PRO 4-Weapon Action Grid (Draw Studio / Split Compare / Multi-Motion QR Manual / Karte Record) -->
           <div class="pro-tools" id="pro-tools" aria-label="PRO現場武器ツールバー">
-            <button type="button" class="pro-tool-btn" id="btn-pro-draw"><span class="pro-tool-lock">🔒</span>✎ 手描き説明</button>
-            <button type="button" class="pro-tool-btn" id="btn-pro-compare"><span class="pro-tool-lock">🔒</span>⇄ 2画面比較</button>
-            <button type="button" class="pro-tool-btn" id="btn-pro-qr"><span class="pro-tool-lock">🔒</span>▦ QR説明書</button>
-            <button type="button" class="pro-tool-btn" id="btn-pro-karte"><span class="pro-tool-lock">🔒</span>📋 カルテ記録</button>
+            <button type="button" class="pro-tool-btn" id="btn-pro-draw"><span class="pro-tool-lock" aria-hidden="true"><svg class="ui-lock-ico" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>手描き説明</button>
+            <button type="button" class="pro-tool-btn" id="btn-pro-compare"><span class="pro-tool-lock" aria-hidden="true"><svg class="ui-lock-ico" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/></svg>2画面比較</button>
+            <button type="button" class="pro-tool-btn" id="btn-pro-qr"><span class="pro-tool-lock" aria-hidden="true"><svg class="ui-lock-ico" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v3M14 20h6"/></svg>QR説明書</button>
+            <button type="button" class="pro-tool-btn" id="btn-pro-karte"><span class="pro-tool-lock" aria-hidden="true"><svg class="ui-lock-ico" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>カルテ記録</button>
           </div>
         </div>
 
@@ -2473,7 +2530,7 @@
             <div class="pro-clinical-wrap" id="pro-clinical-box">
               <details class="pro-clinical" id="pro-clinical-details">
                 <summary>
-                  <span class="pro-clinical-head-left">🩺 施術家・指導者向け「臨床プロ解説＆説明トーク」</span>
+                  <span class="pro-clinical-head-left"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--gold);"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h8M8 11h6"/></svg>施術家・指導者向け「臨床プロ解説＆説明トーク」</span>
                   <span class="pro-clinical-head-right">
                     <span class="pro-pill-badge">PRO</span>
                     <span class="pro-clinical-toggle-lbl" id="pro-clinical-toggle-lbl">開く</span>
@@ -2529,17 +2586,27 @@
         <!-- SUB-TAB B: PRO 2.0 GUIDE, 8 SYSTEMS, PRICING & LICENSE -->
         <div class="buy-subpanel" id="buy-sub-plan">
           <article class="biz-card is-hero">
-            <div class="biz-kicker">ROOTON 3D PRO STUDIO 2.0 · WEBアプリ直販（ホーム画面追加対応）</div>
-            <h2 class="biz-h2">3,000円の勉強用解剖アプリではない。<br />姿勢分析・自院カルテ・30動作3D筋膜を1台に集約</h2>
-            <p class="biz-p">基本18動作の個人視聴は公式HPで無料公開。PRO Studio 2.0 では、月2〜3万円する姿勢分析ツール＋自院ブランドカルテ＋30動作3D筋膜の現場説明をまるごと1台に統合し、初回の納得感からリピート導線まで一気通貫で支えます。</p>
-            <div class="value-callout">
-              <strong>なぜ多くの施術家・トレーナーに選ばれるのか：</strong><br />
-              高額な姿勢分析専用システム・外部カルテ・解剖アプリを別々に契約する必要はありません。実写ビフォーアフター比較、30秒自動カウンセリング提案、自院ロゴ＆4テーマ完全カスタム、端末内お客様カルテまで、<strong>月額 ¥2,980</strong>（または年額先行 ¥29,800・2ヶ月分お得）で完結します。
+            <div class="biz-kicker">ROOTON 3D PRO STUDIO 2.0 · WEBアプリ直販</div>
+            <h2 class="biz-h2">姿勢チェック・3D筋膜・自院カルテを1台に集約</h2>
+            <p class="biz-p">初回カウンセリングの納得感から施術後のビフォーアフター比較・ホームケア提案まで、院内タブレット1台で完結する施術家・指導者向けスタジオです。</p>
+            <div class="plan-pillars">
+              <div class="plan-pillar">
+                <strong>30動作</strong>
+                <span>基本18＋限定12</span>
+              </div>
+              <div class="plan-pillar">
+                <strong>姿勢比較</strong>
+                <span>3D見本＋実写対応</span>
+              </div>
+              <div class="plan-pillar">
+                <strong>自院仕様</strong>
+                <span>ロゴ＆4テーマ連動</span>
+              </div>
             </div>
             <div class="status-banner">
               <div>
                 <strong id="current-plan-label">現在：PRO指導版 2.0（全30動作＋8大現場システム有効）</strong>
-                <span id="current-plan-detail">全30動作・実写姿勢チェック比較・30秒自動カウンセリング・お客様カルテ・自院ロゴ＆4テーマ化・手描き保存・2画面比較・3動作QR説明書がすべて利用可能です。</span>
+                <span id="current-plan-detail">全30動作・姿勢チェック比較・30秒自動カウンセリング・お客様カルテ・自院ロゴ＆4テーマ・手描き・2画面比較・QR説明書が利用可能です。</span>
               </div>
             </div>
           </article>
@@ -2548,7 +2615,7 @@
           <article class="biz-card" id="license-card">
             <div class="biz-kicker">LICENSE ACTIVATION</div>
             <h2 class="biz-h2">購入済みPROライセンスキーを入力</h2>
-            <p class="biz-p">決済完了メールに届いたライセンスキー（例：<code>RBH-PRO-XXXXXXXX-XXXXXXXX</code>）を入力すると、この端末でPRO指導版 2.0 の全30動作と8大現場システムが即座に解放されます。</p>
+            <p class="biz-p">決済完了メールのライセンスキー（例：<code>RBH-PRO-XXXXXXXX-XXXXXXXX</code>）を入力すると、この端末ですべてのPRO機能が即座に解放されます。</p>
             <form class="license-form" id="license-form" novalidate>
               <input
                 type="text"
@@ -2569,33 +2636,21 @@
             <div class="biz-kicker">PLANS · 選べる3つの利用区分</div>
             <h2 class="biz-h2">個人視聴から施術・指導の現場導入まで</h2>
             <div class="tier-list">
-              <div class="tier">
-                <div class="tier-head">
-                  <span class="tier-name">無料HP版（基本18動作・個人視聴用）</span>
-                  <span class="tier-price">¥0</span>
-                </div>
-                <p class="tier-desc">公式HPで基本18動作の個人視聴＆30秒セルフケアを登録不要で利用できます（ご本人の学習用・PRO限定動作および姿勢シート書き出し・カルテ保存・自院カスタマイズ・店舗での顧客説明は不可）。</p>
-                <button type="button" class="cta-btn is-subtle" id="btn-use-free">3D動作画面へ戻る</button>
-              </div>
-
               <div class="tier is-gold">
                 <span class="tier-badge">施術家・トレーナー・指導者におすすめ</span>
                 <div class="tier-head">
-                  <span class="tier-name">PRO指導版 2.0（全30動作＋8大現場システム）</span>
+                  <span class="tier-name">PRO指導版 2.0（全30動作＋8大システム）</span>
                   <span class="tier-price">月額 ¥2,980<small style="font-size:10px;font-weight:500;"> 税込</small></span>
                 </div>
                 <div class="tier-subprice">
-                  または <strong>年額先行 ¥29,800（税込・2ヶ月分お得／2年目以降は年額 ¥49,800）</strong>。<br />
-                  ※月額・年額とも更新日前日までにマイページまたはメールでいつでも更新停止可能（次回課金停止）です。
+                  年額先行 <strong>¥29,800（税込・2ヶ月分お得／2年目以降 ¥49,800）</strong><br />
+                  ※更新日前日までにいつでも次回更新停止できます。
                 </div>
-                <p class="tier-desc">全30動作（基本18＋PRO限定12）に加え、実写姿勢チェック＆比較、30秒自動カウンセリング、お客様カルテ、自院ロゴ＆4テーマ完全カスタマイズ、手描き保存・2画面比較・3動作QR説明書・商用許諾をすべて解放します。</p>
                 <ul class="tier-points">
-                  <li>全30動作（基本18＋PRO限定12）の正常⇄異常3D筋膜アニメ（iPad 2カラム対応）</li>
-                  <li>実写姿勢チェック（横5点・正面6点）＆前後比較＋1080×1620 LINE送付シートPNG</li>
-                  <li>30秒自動カウンセリング提案＆ガイド付き3ステップ連続説明</li>
-                  <li>端末内お客様カルテ履歴（外部送信ゼロ・JSONバックアップ＆復元対応）</li>
-                  <li>自院ロゴ＆4種サロンテーマ完全カスタマイズ（全書き出しPNG連動）</li>
-                  <li>手描き説明（自由線／矢印／丸囲み＋PNG保存）・2画面比較・最大3動作QR説明書・臨床トーク・商用利用許諾</li>
+                  <li>全30動作（基本18＋PRO限定12）の正常⇄異常3D筋膜アニメ</li>
+                  <li>姿勢チェック比較（3D標準モデル＆実写・1080×1620 LINE比較シート）</li>
+                  <li>30秒自動カウンセリング提案＆端末内お客様カルテ（外部送信ゼロ）</li>
+                  <li>自院ロゴ＆4種サロンテーマ・手描き保存・2画面比較・3動作QR説明書・商用許諾</li>
                 </ul>
                 <div class="cta-stack">
                   <button type="button" class="cta-btn is-gold" data-stripe-plan="proEarly">年額先行枠で申し込む（初年度 ¥29,800・2ヶ月分お得）</button>
@@ -2612,51 +2667,60 @@
                 <p class="tier-desc">複数スタッフ・複数店舗での端末共有、院内研修・教育導入向けの包括ライセンスです。</p>
                 <button type="button" class="cta-btn is-subtle" data-stripe-plan="clinic">法人・複数店舗導入のお問い合わせ</button>
               </div>
+
+              <div class="tier">
+                <div class="tier-head">
+                  <span class="tier-name">無料HP版（基本18動作・個人視聴用）</span>
+                  <span class="tier-price">¥0</span>
+                </div>
+                <p class="tier-desc">公式HPで基本18動作と30秒セルフケアを登録不要で視聴できます（個人学習用・店舗での顧客説明やPRO機能は対象外）。</p>
+                <button type="button" class="cta-btn is-subtle" id="btn-use-free">3D動作画面へ戻る</button>
+              </div>
             </div>
           </article>
 
           <!-- 8 PRO Field Systems Overview -->
           <article class="biz-card">
-            <div class="biz-kicker">8 PRO STUDIO 2.0 FIELD SYSTEMS</div>
-            <h2 class="biz-h2">PRO Studio 2.0 で解放される8大現場システム</h2>
+            <div class="biz-kicker">8 FIELD SYSTEMS</div>
+            <h2 class="biz-h2">PRO Studio 2.0 の8大現場システム</h2>
             <div class="pro-weapon-grid">
               <div class="pro-weapon">
-                <strong>① 全30動作（基本18＋PRO限定12）3D筋膜アニメ</strong>
-                <p>日常から臨床・スポーツ特化まで全30動作を網羅。付着部の伸縮と張力芯を0〜100%で自在に提示できます。</p>
+                <strong>① 全30動作 3D筋膜アニメ</strong>
+                <p>基本18＋PRO限定12動作。付着部の伸縮と張力芯を0〜100%で自在に提示。</p>
               </div>
               <div class="pro-weapon">
-                <strong>② 実写姿勢チェック＆前後比較＋LINE送付シート</strong>
-                <p>横向き5点・正面6点を2.2倍拡大ルーペで正確調整。2画面並列・カーテン比較・3D連動・1080×1620比較PNGを端末内完結で作成します。</p>
+                <strong>② 姿勢チェック＆前後比較シート</strong>
+                <p>3D標準モデル＆実写対応。カーテン比較・角度計測・1080×1620 PNG出力。</p>
               </div>
               <div class="pro-weapon">
-                <strong>③ 30秒自動カウンセリング提案＆連続ガイド説明</strong>
-                <p>気になる部位と日常クセを選ぶだけで、①土台→②連動→③つらさの3動作を自動提案。そのままガイドバーで迷わず説明できます。</p>
+                <strong>③ 30秒自動カウンセリング</strong>
+                <p>気になる部位とクセから3動作を自動提案。ガイドバーで迷わず連続説明。</p>
               </div>
               <div class="pro-weapon">
-                <strong>④ 端末内お客様カルテ履歴（外部送信ゼロ）</strong>
-                <p>お名前・姿勢の角度変化・説明した3D動作・施術メモを端末内に安全保存。前回比較ハイライトとJSONバックアップに対応します。</p>
+                <strong>④ 端末内お客様カルテ</strong>
+                <p>姿勢変化・動作・メモを外部送信ゼロで安全保存。前回比較とバックアップ対応。</p>
               </div>
               <div class="pro-weapon">
-                <strong>⑤ 自院ロゴ＆4種サロンテーマ完全カスタマイズ</strong>
-                <p>深緑・ネイビー・ウォームリネン（明色）・漆黒の4テーマと自院ロゴを即時切替。画面もLINE送付シートもQR説明書も自院仕様に統一されます。</p>
+                <strong>⑤ 自院ロゴ＆4種サロンテーマ</strong>
+                <p>深緑・ネイビー・明色リネン・漆黒の4テーマが全画面と出力画像に即連動。</p>
               </div>
               <div class="pro-weapon">
-                <strong>⑥ フルスクリーン手描き説明＆注釈PNG保存</strong>
-                <p>自由線・矢印・丸囲みと4色ペンで3D画面へ直接書き込み、自院ロゴ・動作名・変化率入りの解説スナップショットを即保存できます。</p>
+                <strong>⑥ 手描き説明＆スナップショット</strong>
+                <p>自由線・矢印・丸囲みで3D画面へ直接書き込み、解説画像として即保存。</p>
               </div>
               <div class="pro-weapon">
-                <strong>⑦ 正常 0% ⇄ 異常 100% リアルタイム2画面比較</strong>
-                <p>左に正常基準、右に動く異常モデルを並べて同時提示。0%・50%・100%の1タップ切替で違いが一目で伝わります。</p>
+                <strong>⑦ 正常 ⇄ 異常 2画面比較</strong>
+                <p>左に正常基準、右に動く異常モデルを並べて0・50・100%を1タップ比較。</p>
               </div>
               <div class="pro-weapon">
-                <strong>⑧ 最大3動作まとめ自院QR説明書＋臨床プロ解説</strong>
-                <p>1〜3動作をまとめたオフラインQR付き取扱説明書PNGを即時発行。全30動作の筋膜ライン・30秒説明トーク・商用許諾も標準装備です。</p>
+                <strong>⑧ 自院QR説明書＆臨床トーク</strong>
+                <p>最大3動作をまとめたオフラインQRカード発行と全30動作の30秒説明トーク。</p>
               </div>
             </div>
             <div class="cta-stack" id="buy-pro-launch" style="margin-top:11px; display:none;">
-              <button type="button" class="cta-btn" id="btn-buy-open-draw">✎ 手描き＆矢印説明を開く</button>
-              <button type="button" class="cta-btn" id="btn-buy-open-compare">⇄ 正常・異常 2画面比較を開く</button>
-              <button type="button" class="cta-btn is-subtle" id="btn-buy-open-qr">▦ 本日の体の取扱説明書（QR）を発行</button>
+              <button type="button" class="cta-btn" id="btn-buy-open-draw"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>手描き＆矢印説明を開く</button>
+              <button type="button" class="cta-btn" id="btn-buy-open-compare"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/></svg>正常・異常 2画面比較を開く</button>
+              <button type="button" class="cta-btn is-subtle" id="btn-buy-open-qr"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v3M14 20h6"/></svg>本日の体の取扱説明書（QR）を発行</button>
             </div>
           </article>
 
@@ -2806,7 +2870,7 @@
           <span class="draw-title" id="draw-title">1. 首・肩こり</span>
         </div>
         <div class="draw-top-actions">
-          <button type="button" class="draw-btn is-gold" id="btn-draw-export">📷 画像保存</button>
+          <button type="button" class="draw-btn is-gold" id="btn-draw-export" style="display:inline-flex;align-items:center;gap:5px;"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>画像保存</button>
           <button type="button" class="draw-btn is-close" id="btn-draw-close">✕ 閉じる</button>
         </div>
       </div>
@@ -2864,7 +2928,7 @@
           <span class="cmp-sub-metric">基準 100%</span>
         </div>
         <div class="cmp-media">
-          <img id="cmp-normal-img" src="./videos/desk_poster.webp?v=20261218v14pro20" alt="正常0%の基準姿勢" />
+          <img id="cmp-normal-img" src="./videos/desk_poster.webp?v=20261226v15pro21" alt="正常0%の基準姿勢" />
         </div>
       </section>
 
@@ -2904,7 +2968,7 @@
     const ENABLE_PREVIEW_SWITCHER = true; // Set false on public launch to hide owner switcher bar
 
     const APP_CONFIG = {
-      assetVersion: '20261218v14pro20',
+      assetVersion: '20261226v15pro21',
       enablePreviewSwitcher: ENABLE_PREVIEW_SWITCHER,
       // Set PHP verify-license.php URL when php-backend is uploaded to your server
       verifyApiUrl: '',
@@ -3029,10 +3093,10 @@
         name: '腕が上がりにくい・肩',
         tags: 'わき縮み・肩づまり',
         cat: 'upper',
-        shortSide: 'left',
+        shortSide: 'right',
         shortDelta: -25,
         longDelta: +22,
-        activeEndSec: 5.4,
+        activeEndSec: 4.9,
         catchText: 'わき下と胸横の付着部が縮んだまま腕を上げようとすると、肩の上側で動きが詰まって引っ張られる',
         red: '肋骨の横からわき下・二の腕の付け根にかけて付着部が近づき、わきの下の多層筋膜が濃い赤へ硬く縮みます。',
         gold: 'わきの奥から肩甲骨の外縁へ向かう深層に、腕の引き上げを止める強い金色の張力線が通ります。',
@@ -3247,7 +3311,7 @@
         num: 12,
         tier: 'free',
         name: '前かがみ腰・重だるさ',
-        tags: '朝の洗顔・慢性腰痛',
+        tags: '朝の洗顔・腰の重だるさ',
         cat: 'core',
         shortSide: 'right',
         shortDelta: -21,
@@ -3634,7 +3698,7 @@
         shortSide: 'left',
         shortDelta: -22,
         longDelta: +26,
-        activeEndSec: 5.4,
+        activeEndSec: 4.9,
         catchText: '足首がねじれてかかと側へ力が入ると、すね外〜ふくらはぎが縮み、足首前〜甲の筋膜が引き伸ばされる',
         red: '足首が傾いて力むことで、すねの外側からふくらはぎの付着部が近づき、外・裏側の筋膜が濃い赤へ縮みます。',
         gold: 'すねの外側からアキレス腱側へ抜ける奥に、足首を硬く固定し続ける金色の張力芯が通ります。',
@@ -3718,7 +3782,7 @@
         shortSide: 'left',
         shortDelta: -22,
         longDelta: +24,
-        activeEndSec: 4.95,
+        activeEndSec: 4.9,
         catchText: 'O脚や外ももの張りは、足裏の小指側へ体重が逃げ「外もも〜すねの外」が固まり、内ももが伸びきっているから。',
         red: '外もも〜すねの外側・お尻の奥（小指側へ重心が逃げ外へ固める側）',
         gold: 'ポケット横〜外ももの張り出し・すねの外側（脚を外へ張り出す硬い芯）',
@@ -3746,7 +3810,7 @@
         shortSide: 'left',
         shortDelta: -25,
         longDelta: +26,
-        activeEndSec: 4.95,
+        activeEndSec: 4.9,
         catchText: 'ヒールやつま先重心でふくらはぎが張り親指が曲がるのは、足裏〜ふくらはぎが縮み続け、すね側が伸びきっているから。',
         red: 'ふくらはぎ〜アキレス腱・足裏全体（かかとが浮き短く縮み固まる側）',
         gold: 'アキレス腱の上〜ふくらはぎ奥・親指付け根の裏（つま先重心で一番硬い芯）',
@@ -6780,9 +6844,9 @@
   </script>
 
   <!-- PRO Studio 2.0 Independent Feature Modules -->
-  <script src="./js/brand-store.js?v=20261218v14pro20"></script>
-  <script src="./js/posture-studio.js?v=20261218v14pro20"></script>
-  <script src="./js/karte-counseling.js?v=20261218v14pro20"></script>
+  <script src="./js/brand-store.js?v=20261226v15pro21"></script>
+  <script src="./js/posture-studio.js?v=20261226v15pro21"></script>
+  <script src="./js/karte-counseling.js?v=20261226v15pro21"></script>
   <script>
     (function bootProStudio20Modules() {
       const bridge = window.RootonProBridge;

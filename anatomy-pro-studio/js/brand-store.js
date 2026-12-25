@@ -134,6 +134,22 @@
   let lastSyncedClinicSnapshot = '';
   let cachedState = null;
 
+  /* 極細 1.5px 統一SVGアイコン（絵文字ゼロ） */
+  const RB_SVG = 'fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
+  const RB_ICON = {
+    check: `<svg class="rb-ico-xs" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.2 6.4 11.4 12.8 4.8"/></svg>`,
+    lock: `<svg class="rb-ico-xs" viewBox="0 0 24 24" ${RB_SVG}><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`,
+    shield: `<svg class="rb-ico-xs" viewBox="0 0 24 24" ${RB_SVG}><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>`,
+    eye: `<svg class="rb-ico-xs" viewBox="0 0 24 24" ${RB_SVG}><path d="M2 12s3.8-6 10-6 10 6 10 6-3.8 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.8"/></svg>`,
+    user: `<svg class="rb-ico-xs" viewBox="0 0 24 24" ${RB_SVG}><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>`,
+    qr: `<svg class="rb-ico-xs" viewBox="0 0 24 24" ${RB_SVG}><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3z"/><path d="M20 14v3"/><path d="M14 20h7"/></svg>`,
+    link: `<svg class="rb-ico-xs" viewBox="0 0 24 24" ${RB_SVG}><path d="M10 13a5 5 0 0 0 7.07 0l2.12-2.12a5 5 0 0 0-7.07-7.07L10.9 5"/><path d="M14 11a5 5 0 0 0-7.07 0L4.8 13.1a5 5 0 0 0 7.07 7.07L13 19"/></svg>`,
+    upload: `<svg class="rb-ico-sm" viewBox="0 0 24 24" ${RB_SVG}><path d="M12 16V5"/><path d="m7 9 5-5 5 5"/><path d="M4 19h16"/></svg>`,
+    trash: `<svg class="rb-ico-sm" viewBox="0 0 24 24" ${RB_SVG}><path d="M4 7h16"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12"/><path d="M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"/></svg>`,
+    image: `<svg class="rb-ico-lg" viewBox="0 0 24 24" ${RB_SVG}><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-5-5L6 20"/></svg>`,
+    rotate: `<svg class="rb-ico-sm" viewBox="0 0 24 24" ${RB_SVG}><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>`,
+  };
+
   /* --------------------------------------------------------------------------
      Helpers
      -------------------------------------------------------------------------- */
@@ -466,11 +482,18 @@
         width: 100%;
         max-width: 100%;
       }
+      .rb-wrap *, .rb-wrap *::before, .rb-wrap *::after {
+        box-sizing: border-box;
+      }
+      .rb-ico-xs { width: 13px; height: 13px; flex-shrink: 0; display: block; }
+      .rb-ico-sm { width: 15px; height: 15px; flex-shrink: 0; display: block; }
+      .rb-ico-lg { width: 22px; height: 22px; flex-shrink: 0; display: block; }
+
       .rb-card {
         background: var(--surface, #121D19);
         border: 1px solid var(--border, rgba(244,239,230,0.12));
-        border-radius: 18px;
-        padding: 15px;
+        border-radius: 20px;
+        padding: 16px 15px;
       }
       .rb-head {
         display: flex;
@@ -480,80 +503,117 @@
         margin-bottom: 10px;
       }
       .rb-title {
-        font-family: var(--serif, Georgia, serif);
-        font-size: 16px;
+        font-family: var(--serif, "Hiragino Mincho ProN", Georgia, serif);
+        font-size: 16.5px;
         font-weight: 600;
-        letter-spacing: 0.02em;
+        letter-spacing: 0.03em;
         color: var(--ink, #F4EFE6);
+        margin: 0;
+        line-height: 1.35;
       }
       .rb-sub {
-        font-size: 12.5px;
-        line-height: 1.55;
+        font-size: 12px;
+        line-height: 1.6;
         color: var(--ink-soft, #B8B2A6);
-        margin-bottom: 12px;
+        margin: 0 0 13px;
       }
       .rb-badge {
         display: inline-flex;
         align-items: center;
-        gap: 4px;
+        gap: 5px;
         font-size: 11px;
         font-weight: 700;
         letter-spacing: 0.04em;
-        padding: 4px 9px;
+        padding: 4px 10px;
         border-radius: 999px;
         background: var(--surface-2, #182621);
-        border: 1px solid var(--border, rgba(244,239,230,0.12));
+        border: 1px solid var(--gold, #E5C882);
         color: var(--gold, #E5C882);
         white-space: nowrap;
+        flex-shrink: 0;
       }
       .rb-badge.is-locked {
+        border-color: var(--border, rgba(244,239,230,0.16));
         color: var(--ink-soft, #B8B2A6);
       }
 
-      /* Live Preview Card */
+      /* Live Business-Card Style Preview Plaque (Zero Clinic-Name Truncation) */
       .rb-preview {
         border-radius: 16px;
-        border: 1px solid var(--border, rgba(244,239,230,0.12));
-        padding: 14px;
-        background: var(--surface-2, #182621);
+        border: 1px solid var(--border, rgba(244,239,230,0.14));
+        padding: 14px 14px 13px;
+        background: var(--bg, #0C1411);
         transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
       }
-      .rb-preview-bar {
+      .rb-preview-top {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 10px;
-        padding-bottom: 10px;
-        margin-bottom: 10px;
-        border-bottom: 1px solid var(--border, rgba(244,239,230,0.12));
+        gap: 8px;
+        margin-bottom: 11px;
       }
-      .rb-preview-brand {
-        display: flex;
+      .rb-preview-eyebrow {
+        display: inline-flex;
         align-items: center;
-        gap: 9px;
-        min-width: 0;
-        flex: 1;
+        gap: 5px;
+        font-size: 10.5px;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        color: var(--ink-dim, #8D887E);
       }
-      .rb-preview-logo {
-        width: 34px;
-        height: 34px;
-        border-radius: 8px;
-        object-fit: contain;
-        background: rgba(255,255,255,0.06);
-        border: 1px solid var(--border, rgba(244,239,230,0.12));
-        padding: 3px;
+      .rb-preview-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 10.5px;
+        font-weight: 700;
+        padding: 3px 9px;
+        border-radius: 999px;
+        background: var(--forest, #1E4433);
+        border: 1px solid var(--gold, #E5C882);
+        color: #FFFFFF;
+        white-space: nowrap;
         flex-shrink: 0;
       }
+      .rb-preview-chip-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 999px;
+        background: var(--gold, #E5C882);
+        flex-shrink: 0;
+      }
+      .rb-preview-identity {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding-bottom: 12px;
+        margin-bottom: 11px;
+        border-bottom: 1px solid var(--border, rgba(244,239,230,0.12));
+        min-width: 0;
+      }
+      .rb-preview-logo {
+        width: 44px;
+        height: 44px;
+        border-radius: 11px;
+        object-fit: contain;
+        background: rgba(255,255,255,0.06);
+        border: 1px solid var(--border, rgba(244,239,230,0.14));
+        padding: 4px;
+        flex-shrink: 0;
+        display: block;
+      }
       .rb-preview-logo-empty {
-        width: 34px;
-        height: 34px;
-        border-radius: 8px;
-        border: 1px dashed var(--border, rgba(244,239,230,0.2));
+        width: 44px;
+        height: 44px;
+        border-radius: 11px;
+        border: 1px solid var(--gold, #E5C882);
+        background: var(--surface-2, #182621);
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        font-size: 11px;
-        font-weight: 700;
+        font-family: var(--serif, Georgia, serif);
+        font-size: 16px;
+        font-weight: 600;
         color: var(--gold, #E5C882);
         flex-shrink: 0;
       }
@@ -561,39 +621,58 @@
         min-width: 0;
         flex: 1;
       }
-      .rb-preview-app {
-        font-family: var(--serif, Georgia, serif);
-        font-size: 15px;
-        font-weight: 600;
-        color: var(--ink, #F4EFE6);
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
       .rb-preview-clinic {
-        font-size: 11.5px;
-        color: var(--gold, #E5C882);
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        margin-top: 1px;
+        font-family: var(--serif, "Hiragino Mincho ProN", Georgia, serif);
+        font-size: 16px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        color: var(--ink, #F4EFE6);
+        line-height: 1.38;
+        white-space: normal;
+        overflow-wrap: anywhere;
       }
-      .rb-preview-chip {
+      .rb-preview-app-line {
+        display: flex;
+        align-items: baseline;
+        gap: 5px;
+        margin-top: 3px;
+        font-size: 11.5px;
+        line-height: 1.4;
+        color: var(--gold, #E5C882);
+        flex-wrap: wrap;
+      }
+      .rb-preview-app-tag {
         font-size: 10px;
+        font-weight: 600;
+        color: var(--ink-dim, #8D887E);
+      }
+      .rb-preview-app {
         font-weight: 700;
-        padding: 4px 8px;
-        border-radius: 999px;
-        background: var(--forest, #1E4433);
-        color: #FFFFFF;
-        white-space: nowrap;
+        color: var(--gold, #E5C882);
+        overflow-wrap: anywhere;
       }
       .rb-preview-meta {
         display: flex;
         flex-direction: column;
-        gap: 4px;
-        font-size: 12px;
-        line-height: 1.5;
+        gap: 6px;
+        font-size: 11.5px;
+        line-height: 1.48;
         color: var(--ink-soft, #B8B2A6);
+      }
+      .rb-preview-meta-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 7px;
+        min-width: 0;
+      }
+      .rb-preview-meta-row .rb-ico-xs {
+        margin-top: 2px;
+        color: var(--gold, #E5C882);
+      }
+      .rb-preview-meta-text {
+        min-width: 0;
+        flex: 1;
+        overflow-wrap: anywhere;
       }
       .rb-preview-url {
         font-size: 11.5px;
@@ -601,7 +680,7 @@
         word-break: break-all;
       }
 
-      /* 4 Salon Theme Cards */
+      /* 4 Salon Theme Cards with Miniature Studio UI Preview */
       .rb-theme-grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -611,75 +690,195 @@
         appearance: none;
         text-align: left;
         width: 100%;
-        min-height: 92px;
-        padding: 11px;
-        border-radius: 14px;
+        min-height: 132px;
+        padding: 9px 9px 11px;
+        border-radius: 16px;
         border: 1.5px solid var(--border, rgba(244,239,230,0.14));
-        background: var(--surface-2, #182621);
+        background: var(--bg, #0C1411);
         color: var(--ink, #F4EFE6);
         cursor: pointer;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        gap: 8px;
-        transition: transform 0.14s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+        gap: 9px;
+        transition: transform 0.14s ease, border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
       }
       .rb-theme-btn:active {
         transform: scale(0.985);
       }
       .rb-theme-btn.is-active {
+        background: var(--surface-2, #182621);
         border-color: var(--gold, #E5C882);
-        box-shadow: 0 0 0 2px rgba(229, 200, 130, 0.22);
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24), 0 0 0 1px var(--gold, #E5C882);
       }
-      .rb-swatch-row {
+
+      /* Miniature UI Screen Mockup inside Each Theme Card */
+      .rb-mini-ui {
+        width: 100%;
+        border-radius: 10px;
+        padding: 6px;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        overflow: hidden;
+      }
+      .rb-mini-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 5px;
+        padding-bottom: 4px;
+      }
+      .rb-mini-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+      }
+      .rb-mini-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 999px;
+        flex-shrink: 0;
+      }
+      .rb-mini-bar {
+        height: 4px;
+        border-radius: 999px;
+      }
+      .rb-mini-pill {
+        width: 18px;
+        height: 7px;
+        border-radius: 999px;
+        flex-shrink: 0;
+      }
+      .rb-mini-body {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 5px;
+        align-items: stretch;
+      }
+      .rb-mini-stage {
+        height: 42px;
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .rb-mini-spine {
+        width: 22px;
+        height: 32px;
+        display: block;
+      }
+      .rb-mini-panel {
+        border-radius: 6px;
+        padding: 5px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 4px;
+      }
+      .rb-mini-lines {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+      }
+      .rb-mini-cta {
+        height: 8px;
+        width: 72%;
+        border-radius: 999px;
+      }
+      .rb-theme-foot {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        padding: 0 2px;
+      }
+      .rb-theme-name {
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--ink, #F4EFE6);
+        line-height: 1.3;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .rb-theme-sub {
+        font-size: 10.5px;
+        color: var(--ink-dim, #8D887E);
+        line-height: 1.35;
+      }
+      .rb-theme-status-row {
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 6px;
+        margin-top: 4px;
+        min-height: 20px;
       }
-      .rb-swatches {
-        display: inline-flex;
-        align-items: center;
-        gap: 5px;
-      }
-      .rb-swatch {
-        width: 18px;
-        height: 18px;
-        border-radius: 50%;
-        border: 1px solid rgba(128,128,128,0.35);
-        flex-shrink: 0;
+      .rb-theme-tone-tag {
+        font-size: 10px;
+        font-weight: 600;
+        color: var(--ink-dim, #8D887E);
+        padding: 1px 7px;
+        border-radius: 999px;
+        border: 1px solid var(--border, rgba(244,239,230,0.14));
       }
       .rb-theme-check {
-        font-size: 11px;
+        display: inline-flex;
+        align-items: center;
+        gap: 3px;
+        font-size: 10px;
         font-weight: 700;
         color: var(--gold, #E5C882);
         white-space: nowrap;
+        flex-shrink: 0;
       }
-      .rb-theme-name {
-        font-size: 13px;
+      .rb-theme-check-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 3px;
+        padding: 2px 6px;
+        border-radius: 999px;
+        background: var(--forest, #1E4433);
+        color: #FFFFFF;
+        border: 1px solid var(--gold, #E5C882);
+        font-size: 9.5px;
         font-weight: 700;
-        color: var(--ink, #F4EFE6);
-        line-height: 1.3;
       }
-      .rb-theme-sub {
-        font-size: 11px;
+      .rb-theme-pro-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 2px;
+        padding: 2px 6px;
+        border-radius: 999px;
+        background: var(--surface-2, #182621);
         color: var(--ink-dim, #8D887E);
-        line-height: 1.35;
+        border: 1px solid var(--border, rgba(244,239,230,0.14));
+        font-size: 9.5px;
+        font-weight: 700;
       }
 
-      /* Logo Upload Row */
+      /* Logo Upload Plate */
       .rb-logo-row {
         display: flex;
         align-items: center;
-        gap: 12px;
+        gap: 13px;
         flex-wrap: wrap;
       }
       .rb-logo-box {
-        width: 68px;
-        height: 68px;
-        border-radius: 14px;
+        width: 76px;
+        height: 76px;
+        border-radius: 16px;
         border: 1px solid var(--border, rgba(244,239,230,0.16));
-        background: var(--surface-2, #182621);
+        background-color: var(--bg, #0C1411);
+        background-image:
+          linear-gradient(45deg, rgba(128,128,128,0.08) 25%, transparent 25%),
+          linear-gradient(-45deg, rgba(128,128,128,0.08) 25%, transparent 25%),
+          linear-gradient(45deg, transparent 75%, rgba(128,128,128,0.08) 75%),
+          linear-gradient(-45deg, transparent 75%, rgba(128,128,128,0.08) 75%);
+        background-size: 14px 14px;
+        background-position: 0 0, 0 7px, 7px -7px, -7px 0;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -687,23 +886,39 @@
         flex-shrink: 0;
       }
       .rb-logo-box img {
-        max-width: 58px;
-        max-height: 58px;
+        max-width: 62px;
+        max-height: 62px;
         object-fit: contain;
         display: block;
       }
       .rb-logo-placeholder {
-        font-size: 11px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        font-size: 10px;
+        font-weight: 600;
         color: var(--ink-dim, #8D887E);
         text-align: center;
-        line-height: 1.3;
+        line-height: 1.25;
+      }
+      .rb-logo-col {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+        flex: 1;
+        min-width: 185px;
       }
       .rb-logo-actions {
         display: flex;
         flex-wrap: wrap;
         gap: 8px;
-        flex: 1;
-        min-width: 180px;
+      }
+      .rb-logo-note {
+        font-size: 11px;
+        color: var(--ink-dim, #8D887E);
+        line-height: 1.45;
       }
       .rb-btn {
         appearance: none;
@@ -717,22 +932,24 @@
         border: 1px solid var(--border, rgba(244,239,230,0.16));
         background: var(--surface-2, #182621);
         color: var(--ink, #F4EFE6);
-        font-size: 13.5px;
+        font-size: 13px;
         font-weight: 700;
         cursor: pointer;
-        transition: opacity 0.16s ease, border-color 0.16s ease;
+        transition: opacity 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
       }
-      .rb-btn:active { opacity: 0.85; }
+      .rb-btn:active { transform: scale(0.985); }
       .rb-btn-primary {
         background: var(--forest, #1E4433);
         border-color: var(--gold, #E5C882);
         color: #FFFFFF;
       }
       .rb-btn-danger {
+        background: rgba(200, 44, 51, 0.1);
+        border-color: rgba(243, 154, 160, 0.36);
         color: var(--red-soft, #F39AA0);
       }
       .rb-btn:disabled {
-        opacity: 0.45;
+        opacity: 0.42;
         cursor: not-allowed;
       }
 
@@ -748,8 +965,9 @@
         gap: 5px;
       }
       .rb-label {
-        font-size: 12.5px;
+        font-size: 12px;
         font-weight: 700;
+        letter-spacing: 0.02em;
         color: var(--ink-soft, #B8B2A6);
         display: flex;
         align-items: center;
@@ -765,23 +983,28 @@
       .rb-textarea {
         width: 100%;
         min-height: 44px;
-        padding: 10px 12px;
+        padding: 10px 13px;
         border-radius: 12px;
-        border: 1px solid var(--border, rgba(244,239,230,0.16));
-        background: var(--surface-2, #182621);
+        border: 1px solid var(--border, rgba(244,239,230,0.18));
+        background: var(--bg, #0C1411);
         color: var(--ink, #F4EFE6);
         font-family: inherit;
         font-size: 16px;
         line-height: 1.45;
         outline: none;
-        transition: border-color 0.16s ease;
+        transition: border-color 0.16s ease, box-shadow 0.16s ease;
+      }
+      .rb-input::placeholder,
+      .rb-textarea::placeholder {
+        color: var(--ink-dim, #8D887E);
       }
       .rb-input:focus,
       .rb-textarea:focus {
         border-color: var(--gold, #E5C882);
+        box-shadow: 0 0 0 2px rgba(229, 200, 130, 0.16);
       }
       .rb-textarea {
-        min-height: 76px;
+        min-height: 78px;
         resize: vertical;
       }
       .rb-footer-bar {
@@ -790,12 +1013,17 @@
         justify-content: space-between;
         gap: 10px;
         flex-wrap: wrap;
-        padding-top: 6px;
+        padding-top: 8px;
+        border-top: 1px solid var(--border, rgba(244,239,230,0.1));
       }
       .rb-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
         font-size: 12px;
+        font-weight: 600;
         color: var(--gold, #E5C882);
-        min-height: 18px;
+        min-height: 20px;
       }
       .rb-file-hidden {
         position: absolute;
@@ -803,6 +1031,93 @@
         height: 1px;
         opacity: 0;
         pointer-events: none;
+      }
+
+      /* Warm Linen (ivory) Light Salon Theme Refinements */
+      [data-brand-theme="ivory"] .rb-card {
+        background: #FFFFFF;
+        border-color: rgba(27, 36, 31, 0.14);
+        box-shadow: 0 8px 24px rgba(27, 36, 31, 0.05);
+      }
+      [data-brand-theme="ivory"] .rb-badge {
+        background: #FAF5E8;
+        border-color: rgba(158, 118, 40, 0.42);
+        color: #8A651D;
+      }
+      [data-brand-theme="ivory"] .rb-badge.is-locked {
+        background: #F4EFE5;
+        border-color: rgba(27, 36, 31, 0.16);
+        color: #4D5750;
+      }
+      [data-brand-theme="ivory"] .rb-preview {
+        background: linear-gradient(180deg, #FCF9F4 0%, #F4EFE5 100%);
+        border-color: rgba(158, 118, 40, 0.34);
+      }
+      [data-brand-theme="ivory"] .rb-preview-chip {
+        background: #1B3B2B;
+        border-color: #9E7628;
+        color: #FFFFFF;
+      }
+      [data-brand-theme="ivory"] .rb-preview-logo {
+        background: #FFFFFF;
+        border-color: rgba(27, 36, 31, 0.14);
+      }
+      [data-brand-theme="ivory"] .rb-preview-logo-empty {
+        background: #FFFFFF;
+        border-color: rgba(158, 118, 40, 0.48);
+        color: #1B3B2B;
+      }
+      [data-brand-theme="ivory"] .rb-theme-btn {
+        background: #FAF7F1;
+        border-color: rgba(27, 36, 31, 0.16);
+      }
+      [data-brand-theme="ivory"] .rb-theme-btn.is-active {
+        background: #FFFFFF;
+        border-color: #9E7628;
+        box-shadow: 0 6px 18px rgba(158, 118, 40, 0.16), 0 0 0 1px #9E7628;
+      }
+      [data-brand-theme="ivory"] .rb-theme-check-pill {
+        background: #1B3B2B;
+        border-color: #9E7628;
+        color: #FFFFFF;
+      }
+      [data-brand-theme="ivory"] .rb-theme-pro-pill {
+        background: #EFE9DE;
+        border-color: rgba(27, 36, 31, 0.16);
+        color: #5C655F;
+      }
+      [data-brand-theme="ivory"] .rb-logo-box {
+        background-color: #FAF7F1;
+        border-color: rgba(27, 36, 31, 0.2);
+      }
+      [data-brand-theme="ivory"] .rb-input,
+      [data-brand-theme="ivory"] .rb-textarea {
+        background: #FFFFFF;
+        border-color: rgba(27, 36, 31, 0.24);
+        color: #1B241F;
+      }
+      [data-brand-theme="ivory"] .rb-input:focus,
+      [data-brand-theme="ivory"] .rb-textarea:focus {
+        border-color: #9E7628;
+        box-shadow: 0 0 0 3px rgba(158, 118, 40, 0.14);
+      }
+      [data-brand-theme="ivory"] .rb-btn {
+        background: #FAF7F1;
+        border-color: rgba(27, 36, 31, 0.2);
+        color: #1B241F;
+      }
+      [data-brand-theme="ivory"] .rb-btn-primary {
+        background: #1B3B2B;
+        border-color: #9E7628;
+        color: #FFFFFF;
+      }
+      [data-brand-theme="ivory"] .rb-btn-danger {
+        background: rgba(184, 51, 59, 0.08);
+        border-color: rgba(184, 51, 59, 0.34);
+        color: #9D2D34;
+      }
+      [data-brand-theme="ivory"] .rb-status {
+        color: #8A651D;
       }
     `;
     document.head.appendChild(style);
@@ -954,7 +1269,7 @@
       if (typeof safeBridge.getTier === 'function') {
         return safeBridge.getTier() === 'pro';
       }
-      return true;
+      return false;
     };
     const ensureProAccess = () => {
       if (isProTier()) return true;
@@ -973,7 +1288,7 @@
           <div class="rb-head">
             <h3 class="rb-title">自院ブランド＆テーマ設定</h3>
             <span class="rb-badge${proNow ? '' : ' is-locked'}" data-rb-tier-badge>
-              ${proNow ? 'PRO 有効' : 'PRO 限定機能'}
+              ${proNow ? `${RB_ICON.check}<span>PRO 有効</span>` : `${RB_ICON.lock}<span>PRO 限定機能</span>`}
             </span>
           </div>
           <p class="rb-sub">
@@ -981,20 +1296,24 @@
           </p>
 
           <div class="rb-preview" data-rb-preview>
-            <div class="rb-preview-bar">
-              <div class="rb-preview-brand">
-                <span data-rb-preview-logo-slot></span>
-                <div class="rb-preview-name-col">
-                  <div class="rb-preview-app" data-rb-preview-app></div>
-                  <div class="rb-preview-clinic" data-rb-preview-clinic></div>
+            <div class="rb-preview-top">
+              <span class="rb-preview-eyebrow">${RB_ICON.eye}<span>院内・お渡しシート表示イメージ</span></span>
+              <span class="rb-preview-chip"><span class="rb-preview-chip-dot" aria-hidden="true"></span><span data-rb-preview-theme-chip></span></span>
+            </div>
+            <div class="rb-preview-identity">
+              <span data-rb-preview-logo-slot></span>
+              <div class="rb-preview-name-col">
+                <div class="rb-preview-clinic" data-rb-preview-clinic></div>
+                <div class="rb-preview-app-line">
+                  <span class="rb-preview-app-tag">ヘッダー表示</span>
+                  <span class="rb-preview-app" data-rb-preview-app></span>
                 </div>
               </div>
-              <span class="rb-preview-chip" data-rb-preview-theme-chip></span>
             </div>
             <div class="rb-preview-meta">
-              <div data-rb-preview-staff></div>
-              <div data-rb-preview-label></div>
-              <div class="rb-preview-url" data-rb-preview-url></div>
+              <div class="rb-preview-meta-row">${RB_ICON.user}<span class="rb-preview-meta-text" data-rb-preview-staff></span></div>
+              <div class="rb-preview-meta-row">${RB_ICON.qr}<span class="rb-preview-meta-text" data-rb-preview-label></span></div>
+              <div class="rb-preview-meta-row">${RB_ICON.link}<span class="rb-preview-meta-text rb-preview-url" data-rb-preview-url></span></div>
             </div>
           </div>
         </section>
@@ -1007,20 +1326,43 @@
           <div class="rb-theme-grid" data-rb-theme-grid>
             ${THEME_ORDER.map((id) => {
               const t = THEMES[id];
+              const barInk = t.isLight ? 'rgba(27,36,31,0.55)' : 'rgba(244,239,230,0.62)';
+              const barSoft = t.isLight ? 'rgba(27,36,31,0.22)' : 'rgba(244,239,230,0.26)';
+              const ctaBg = t.isLight ? t.forest : t.gold;
               return `
                 <button type="button" class="rb-theme-btn" data-rb-theme="${t.id}">
-                  <div class="rb-swatch-row">
-                    <span class="rb-swatches">
-                      <span class="rb-swatch" style="background:${t.bg}"></span>
-                      <span class="rb-swatch" style="background:${t.surface}"></span>
-                      <span class="rb-swatch" style="background:${t.gold}"></span>
-                      <span class="rb-swatch" style="background:${t.forest}"></span>
-                    </span>
-                    <span class="rb-theme-check" data-rb-check="${t.id}"></span>
+                  <div class="rb-mini-ui" style="background:${t.bg};border:1px solid ${t.border};" aria-hidden="true">
+                    <div class="rb-mini-top" style="border-bottom:1px solid ${t.border};">
+                      <span class="rb-mini-brand">
+                        <span class="rb-mini-dot" style="background:${t.gold};"></span>
+                        <span class="rb-mini-bar" style="width:42px;background:${barInk};"></span>
+                      </span>
+                      <span class="rb-mini-pill" style="background:${t.forest};"></span>
+                    </div>
+                    <div class="rb-mini-body">
+                      <div class="rb-mini-stage" style="background:linear-gradient(180deg,${t.canvasBgTop} 0%,${t.canvasBgBot} 100%);border:1px solid ${t.border};">
+                        <svg class="rb-mini-spine" viewBox="0 0 24 34" fill="none" stroke-linecap="round">
+                          <line x1="12" y1="3" x2="12" y2="31" stroke="${barSoft}" stroke-width="0.9" stroke-dasharray="2 2"/>
+                          <path d="M13 5 C11 10, 14 15, 11.5 21 C10.5 25, 12 28, 12 30" stroke="${t.gold}" stroke-width="1.6"/>
+                          <circle cx="13" cy="5.5" r="2.2" fill="${t.gold}"/>
+                        </svg>
+                      </div>
+                      <div class="rb-mini-panel" style="background:${t.surface};border:1px solid ${t.border};">
+                        <div class="rb-mini-lines">
+                          <span class="rb-mini-bar" style="width:88%;background:${barInk};"></span>
+                          <span class="rb-mini-bar" style="width:62%;background:${barSoft};"></span>
+                        </div>
+                        <span class="rb-mini-cta" style="background:${ctaBg};"></span>
+                      </div>
+                    </div>
                   </div>
-                  <div>
+                  <div class="rb-theme-foot">
                     <div class="rb-theme-name">${escapeHtml(t.name)}</div>
                     <div class="rb-theme-sub">${escapeHtml(t.subtitle)}</div>
+                    <div class="rb-theme-status-row">
+                      <span class="rb-theme-tone-tag">${escapeHtml(t.badge)}</span>
+                      <span class="rb-theme-check" data-rb-check="${t.id}"></span>
+                    </div>
                   </div>
                 </button>
               `;
@@ -1031,14 +1373,17 @@
         <section class="rb-card">
           <div class="rb-head">
             <h3 class="rb-title">自院ロゴマーク</h3>
-            <span class="rb-hint">PNG/JPG・自動で256px以下に調整</span>
+            <span class="rb-hint">自動で256px以下に調整</span>
           </div>
           <div class="rb-logo-row">
             <div class="rb-logo-box" data-rb-logo-box></div>
-            <div class="rb-logo-actions">
-              <button type="button" class="rb-btn rb-btn-primary" data-rb-logo-pick>ロゴ画像を選ぶ</button>
-              <button type="button" class="rb-btn rb-btn-danger" data-rb-logo-clear>ロゴを外す</button>
-              <input type="file" accept="image/*" class="rb-file-hidden" data-rb-logo-input />
+            <div class="rb-logo-col">
+              <div class="rb-logo-actions">
+                <button type="button" class="rb-btn rb-btn-primary" data-rb-logo-pick>${RB_ICON.upload}<span>ロゴ画像を選ぶ</span></button>
+                <button type="button" class="rb-btn rb-btn-danger" data-rb-logo-clear>${RB_ICON.trash}<span>外す</span></button>
+                <input type="file" accept="image/*" class="rb-file-hidden" data-rb-logo-input />
+              </div>
+              <div class="rb-logo-note">PNG / JPG・透過PNG対応。ヘッダーとお渡しシートへ自動配置されます。</div>
             </div>
           </div>
         </section>
@@ -1084,7 +1429,7 @@
 
             <div class="rb-footer-bar">
               <span class="rb-status" data-rb-status></span>
-              <button type="button" class="rb-btn" data-rb-reset>標準設定に戻す</button>
+              <button type="button" class="rb-btn" data-rb-reset>${RB_ICON.rotate}<span>標準設定に戻す</span></button>
             </div>
           </div>
         </section>
@@ -1111,12 +1456,16 @@
     };
 
     let statusTimer = null;
-    function flashStatus(text) {
+    function setStatusContent(text, iconHtml) {
       if (!els.status) return;
-      els.status.textContent = text;
+      els.status.innerHTML = `${iconHtml || ''}<span>${escapeHtml(text)}</span>`;
+    }
+    function flashStatus(text, isSuccess) {
+      if (!els.status) return;
+      setStatusContent(text, isSuccess ? RB_ICON.check : '');
       if (statusTimer) clearTimeout(statusTimer);
       statusTimer = setTimeout(() => {
-        if (els.status) els.status.textContent = '端末内に保存済み（外部送信なし）';
+        setStatusContent('端末内に保存済み（外部送信なし）', RB_ICON.shield);
       }, 2400);
     }
 
@@ -1126,7 +1475,9 @@
       const pro = isProTier();
 
       if (els.tierBadge) {
-        els.tierBadge.textContent = pro ? 'PRO 有効' : 'PRO 限定機能';
+        els.tierBadge.innerHTML = pro
+          ? `${RB_ICON.check}<span>PRO 有効</span>`
+          : `${RB_ICON.lock}<span>PRO 限定機能</span>`;
         els.tierBadge.classList.toggle('is-locked', !pro);
       }
 
@@ -1148,9 +1499,16 @@
       els.themeBtns.forEach((btn) => {
         const active = btn.dataset.rbTheme === theme.id;
         btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
         const checkEl = btn.querySelector(`[data-rb-check="${btn.dataset.rbTheme}"]`);
         if (checkEl) {
-          checkEl.textContent = active ? '✓ 使用中' : (pro ? '' : 'PRO');
+          if (active) {
+            checkEl.innerHTML = `<span class="rb-theme-check-pill">${RB_ICON.check}<span>使用中</span></span>`;
+          } else if (!pro) {
+            checkEl.innerHTML = `<span class="rb-theme-pro-pill">${RB_ICON.lock}<span>PRO</span></span>`;
+          } else {
+            checkEl.innerHTML = '';
+          }
         }
       });
 
@@ -1158,7 +1516,7 @@
         if (s.logoDataUrl) {
           els.logoBox.innerHTML = `<img src="${escapeHtml(s.logoDataUrl)}" alt="${escapeHtml(s.clinicName)}" />`;
         } else {
-          els.logoBox.innerHTML = `<span class="rb-logo-placeholder">未登録</span>`;
+          els.logoBox.innerHTML = `<span class="rb-logo-placeholder">${RB_ICON.image}<span>未登録</span></span>`;
         }
       }
       if (els.logoClearBtn) {
@@ -1181,7 +1539,7 @@
         const themeId = btn.dataset.rbTheme;
         const updated = save({ theme: themeId });
         syncUi(updated);
-        flashStatus(`✓ テーマを「${THEMES[updated.theme].name}」に変更しました`);
+        flashStatus(`テーマを「${THEMES[updated.theme].name}」に変更しました`, true);
         if (typeof safeBridge.refreshQrPreview === 'function') {
           try { safeBridge.refreshQrPreview(); } catch (_) {}
         }
@@ -1199,17 +1557,17 @@
       els.logoInput.addEventListener('change', () => {
         const file = els.logoInput.files && els.logoInput.files[0];
         if (!file) return;
-        flashStatus('ロゴ画像を調整しています...');
+        flashStatus('ロゴ画像を調整しています...', false);
         uploadLogoFile(file)
           .then(() => {
             syncUi(get());
-            flashStatus('✓ 自院ロゴを登録しました');
+            flashStatus('自院ロゴを登録しました', true);
             if (typeof safeBridge.refreshQrPreview === 'function') {
               try { safeBridge.refreshQrPreview(); } catch (_) {}
             }
           })
           .catch((err) => {
-            flashStatus(err && err.message ? err.message : 'ロゴの読み込みに失敗しました');
+            flashStatus(err && err.message ? err.message : 'ロゴの読み込みに失敗しました', false);
           });
       });
     }
@@ -1219,7 +1577,7 @@
         if (!ensureProAccess()) return;
         clearLogo();
         syncUi(get());
-        flashStatus('ロゴを外しました');
+        flashStatus('ロゴを外しました', false);
         if (typeof safeBridge.refreshQrPreview === 'function') {
           try { safeBridge.refreshQrPreview(); } catch (_) {}
         }
@@ -1240,7 +1598,7 @@
       pendingPatch = {};
       const updated = save(patch);
       syncUi(updated);
-      flashStatus('✓ 設定を自動保存しました');
+      flashStatus('設定を自動保存しました', true);
       if (typeof safeBridge.refreshQrPreview === 'function') {
         try { safeBridge.refreshQrPreview(); } catch (_) {}
       }
@@ -1270,25 +1628,29 @@
     /* Reset button with gentle two-step confirmation */
     let resetArmed = false;
     let resetArmTimer = null;
+    const setResetLabel = (text) => {
+      if (!els.resetBtn) return;
+      els.resetBtn.innerHTML = `${RB_ICON.rotate}<span>${escapeHtml(text)}</span>`;
+    };
     if (els.resetBtn) {
       els.resetBtn.addEventListener('click', () => {
         if (!ensureProAccess()) return;
         if (!resetArmed) {
           resetArmed = true;
-          els.resetBtn.textContent = 'もう一度押すと初期化します';
-          flashStatus('初期設定へ戻す場合はもう一度タップしてください');
+          setResetLabel('もう一度押すと初期化します');
+          flashStatus('初期設定へ戻す場合はもう一度タップしてください', false);
           resetArmTimer = setTimeout(() => {
             resetArmed = false;
-            if (els.resetBtn) els.resetBtn.textContent = '標準設定に戻す';
+            setResetLabel('標準設定に戻す');
           }, 3500);
           return;
         }
         resetArmed = false;
         if (resetArmTimer) clearTimeout(resetArmTimer);
-        els.resetBtn.textContent = '標準設定に戻す';
+        setResetLabel('標準設定に戻す');
         const fresh = reset();
         syncUi(fresh);
-        flashStatus('✓ 標準設定に戻しました');
+        flashStatus('標準設定に戻しました', true);
         if (typeof safeBridge.refreshQrPreview === 'function') {
           try { safeBridge.refreshQrPreview(); } catch (_) {}
         }
@@ -1305,7 +1667,7 @@
     }
 
     syncUi(state);
-    if (els.status) els.status.textContent = '端末内に保存済み（外部送信なし）';
+    setStatusContent('端末内に保存済み（外部送信なし）', RB_ICON.shield);
 
     return {
       refresh: () => syncUi(get()),

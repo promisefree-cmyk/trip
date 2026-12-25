@@ -1,5 +1,5 @@
-const ASSET_VERSION = '20261218v14pro20';
-const CACHE_NAME = 'rooton-pro-studio-v14-pro20';
+const ASSET_VERSION = '20261226v15pro21';
+const CACHE_NAME = 'rooton-pro-studio-v15-pro21';
 
 const SHELL_ASSETS = [
   './',
@@ -8,6 +8,10 @@ const SHELL_ASSETS = [
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
+  `./images/posture_side_before.webp?v=${ASSET_VERSION}`,
+  `./images/posture_side_after.webp?v=${ASSET_VERSION}`,
+  `./images/posture_front_before.webp?v=${ASSET_VERSION}`,
+  `./images/posture_front_after.webp?v=${ASSET_VERSION}`,
   `./js/brand-store.js?v=${ASSET_VERSION}`,
   `./js/posture-studio.js?v=${ASSET_VERSION}`,
   `./js/karte-counseling.js?v=${ASSET_VERSION}`,
@@ -94,7 +98,7 @@ self.addEventListener('fetch', (e) => {
   }
 
   e.respondWith(
-    caches.match(req).then((cached) => {
+    caches.match(req, { ignoreSearch: true }).then((cached) => {
       if (cached) return cached;
       return fetch(req).then((res) => {
         if (res.ok && res.status === 200) {

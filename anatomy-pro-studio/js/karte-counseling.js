@@ -13,26 +13,49 @@
   var SEEDED_FLAG_KEY = 'rooton_pro_karte_seeded_v1';
   var STYLE_ID = 'rooton-karte-styles';
 
+  var SAMPLE_BEFORE_THUMB = './images/posture_side_before.webp';
+  var SAMPLE_AFTER_THUMB = './images/posture_side_after.webp';
+
+  /* 極細 1.5px 統一SVGアイコン（絵文字ゼロ・美術館×ラグジュアリー医療UI） */
+  var SVG_BASE = 'fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
+  var ICON_CLIPBOARD = '<svg class="rk-ico" viewBox="0 0 24 24" ' + SVG_BASE + '><path d="M9 4h6a2 2 0 0 1 2 2v1H7V6a2 2 0 0 1 2-2Z"/><path d="M7 6H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-1"/><path d="M9 12h6"/><path d="M9 16h4"/></svg>';
+  var ICON_USERS = '<svg class="rk-ico" viewBox="0 0 24 24" ' + SVG_BASE + '><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>';
+  var ICON_CHECK_SM = '<svg class="rk-ico-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.2 6.5 11.2 12.5 4.8"/></svg>';
+  var ICON_PLAY = '<svg class="rk-ico-xs" viewBox="0 0 24 24" ' + SVG_BASE + '><polygon points="7 4 20 12 7 20 7 4"/></svg>';
+  var ICON_SHIELD = '<svg class="rk-privacy-icon" viewBox="0 0 24 24" ' + SVG_BASE + '><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>';
+  var ICON_SEARCH = '<svg class="rk-search-ico" viewBox="0 0 24 24" ' + SVG_BASE + '><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
+  var ICON_PLUS = '<svg class="rk-ico-sm" viewBox="0 0 24 24" ' + SVG_BASE + '><path d="M12 5v14"/><path d="M5 12h14"/></svg>';
+  var ICON_DOWNLOAD = '<svg class="rk-ico-sm" viewBox="0 0 24 24" ' + SVG_BASE + '><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M4 19h16"/></svg>';
+  var ICON_UPLOAD = '<svg class="rk-ico-sm" viewBox="0 0 24 24" ' + SVG_BASE + '><path d="M12 16V5"/><path d="m7 9 5-5 5 5"/><path d="M4 19h16"/></svg>';
+  var ICON_CHEVRON_RIGHT = '<svg class="rk-ico-sm" viewBox="0 0 24 24" ' + SVG_BASE + '><path d="m9 6 6 6-6 6"/></svg>';
+  var ICON_ARROW_LEFT = '<svg class="rk-ico-sm" viewBox="0 0 24 24" ' + SVG_BASE + '><path d="m15 18-6-6 6-6"/></svg>';
+  var ICON_CLOSE = '<svg class="rk-ico-sm" viewBox="0 0 24 24" ' + SVG_BASE + '><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
+  var ICON_CAMERA = '<svg class="rk-ico-sm" viewBox="0 0 24 24" ' + SVG_BASE + '><path d="M4 8h3l2-3h6l2 3h3a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Z"/><circle cx="12" cy="14" r="3.5"/></svg>';
+  var ICON_QR = '<svg class="rk-ico-sm" viewBox="0 0 24 24" ' + SVG_BASE + '><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3z"/><path d="M20 14v3"/><path d="M14 20h7"/></svg>';
+  var ICON_BOOKMARK = '<svg class="rk-ico-sm" viewBox="0 0 24 24" ' + SVG_BASE + '><path d="M6 4h12a1 1 0 0 1 1 1v16l-7-4-7 4V5a1 1 0 0 1 1-1Z"/></svg>';
+  var ICON_EXPAND = '<svg class="rk-ico-xs" viewBox="0 0 24 24" ' + SVG_BASE + '><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/></svg>';
+  var ICON_RESET = '<svg class="rk-ico-xs" viewBox="0 0 24 24" ' + SVG_BASE + '><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>';
+
   /* ------------------------------------------------------------------------
      1. マスタ定義（問診部位・日常クセ・クイックプリセット・全30動作臨床マップ）
      ------------------------------------------------------------------------ */
   var AREA_OPTIONS = [
-    { id: 'neck_shoulder', label: '首・肩の重だるさ', shortLabel: '首・肩' },
-    { id: 'upper_back_breath', label: '背中・呼吸の浅さ・巻き肩', shortLabel: '背中・呼吸' },
-    { id: 'jaw_arm', label: 'あご・食いしばり・手首や腕', shortLabel: 'あご・腕' },
-    { id: 'low_back_pelvis', label: '腰の張り・骨盤の傾き', shortLabel: '腰・骨盤' },
-    { id: 'hip_glute', label: '股関節の詰まり・お尻の硬さ', shortLabel: '股関節・お尻' },
-    { id: 'knee_leg_foot', label: 'ひざ・ふくらはぎ・足裏・O脚', shortLabel: 'ひざ・足' },
+    { id: 'neck_shoulder', label: '首・肩の重だるさ', chipLabel: '首・肩の重だるさ', shortLabel: '首・肩' },
+    { id: 'upper_back_breath', label: '背中・呼吸の浅さ・巻き肩', chipLabel: '背中・巻き肩・呼吸', shortLabel: '背中・呼吸' },
+    { id: 'jaw_arm', label: 'あご・食いしばり・手首や腕', chipLabel: 'あご・手首・腕', shortLabel: 'あご・腕' },
+    { id: 'low_back_pelvis', label: '腰の張り・骨盤の傾き', chipLabel: '腰の張り・骨盤', shortLabel: '腰・骨盤' },
+    { id: 'hip_glute', label: '股関節の詰まり・お尻の硬さ', chipLabel: '股関節・お尻', shortLabel: '股関節・お尻' },
+    { id: 'knee_leg_foot', label: 'ひざ・ふくらはぎ・足裏・O脚', chipLabel: 'ひざ・脚・足裏', shortLabel: 'ひざ・足' },
   ];
 
   var HABIT_OPTIONS = [
-    { id: 'pc_phone', label: 'デスクワーク・スマホが長い', shortLabel: 'PC・スマホ' },
-    { id: 'standing_arch', label: '立ち仕事・反り腰・仰向けで腰が浮く', shortLabel: '立ち仕事・反り腰' },
-    { id: 'morning_sleep', label: '寝起きがつらい・横向きで丸まって寝る', shortLabel: '寝起き・横向き寝' },
-    { id: 'lift_carry', label: '抱っこ・重い物・中腰が多い', shortLabel: '抱っこ・中腰' },
-    { id: 'sitting_cross', label: '座りっぱなし・足組み・あぐら・立ち上がり', shortLabel: '座りクセ・足組み' },
-    { id: 'sports_golf_run', label: 'ゴルフ・ランニング・スクワット等の運動', shortLabel: 'スポーツ・運動' },
-    { id: 'heel_cramp', label: 'ヒール・つま先重心・足がつりやすい・むくみ', shortLabel: 'ヒール・足つり' },
+    { id: 'pc_phone', label: 'デスクワーク・スマホが長い', chipLabel: 'PC・スマホが長い', shortLabel: 'PC・スマホ' },
+    { id: 'standing_arch', label: '立ち仕事・反り腰・仰向けで腰が浮く', chipLabel: '立ち仕事・反り腰', shortLabel: '立ち仕事・反り腰' },
+    { id: 'morning_sleep', label: '寝起きがつらい・横向きで丸まって寝る', chipLabel: '寝起き・横向き寝', shortLabel: '寝起き・横向き寝' },
+    { id: 'lift_carry', label: '抱っこ・重い物・中腰が多い', chipLabel: '抱っこ・中腰作業', shortLabel: '抱っこ・中腰' },
+    { id: 'sitting_cross', label: '座りっぱなし・足組み・あぐら・立ち上がり', chipLabel: '座りクセ・足組み', shortLabel: '座りクセ・足組み' },
+    { id: 'sports_golf_run', label: 'ゴルフ・ランニング・スクワット等の運動', chipLabel: 'ゴルフ・走る・運動', shortLabel: 'スポーツ・運動' },
+    { id: 'heel_cramp', label: 'ヒール・つま先重心・足がつりやすい・むくみ', chipLabel: 'ヒール・つま先重心・足つり・むくみ', shortLabel: 'ヒール・足つり' },
   ];
 
   var PRESETS = [
@@ -40,7 +63,8 @@
       id: 'desk_cat',
       aliases: ['desk', 'cat', 'neck', 'office'],
       label: 'デスク猫背タイプ',
-      desc: '首肩の張り・PC姿勢・呼吸の浅さ',
+      shortLabel: 'デスク猫背',
+      desc: '首肩・巻き肩・呼吸',
       areas: ['neck_shoulder', 'upper_back_breath'],
       habits: ['pc_phone', 'sitting_cross'],
     },
@@ -48,7 +72,8 @@
       id: 'stand_arch',
       aliases: ['swayback', 'stand', 'arch', 'heel'],
       label: '立ち仕事・反り腰タイプ',
-      desc: '腰の張り・反り腰・ふくらはぎ疲れ',
+      shortLabel: '立ち・反り腰',
+      desc: '腰の張り・脚の疲れ',
       areas: ['low_back_pelvis', 'hip_glute'],
       habits: ['standing_arch', 'heel_cramp'],
     },
@@ -56,16 +81,17 @@
       id: 'sports_knee',
       aliases: ['sports', 'knee', 'golf', 'run'],
       label: 'スポーツ・ひざ腰タイプ',
-      desc: 'ひざのブレ・股関節・回旋時の腰負担',
+      shortLabel: 'スポーツ・ひざ腰',
+      desc: 'ひざ・股関節・腰',
       areas: ['knee_leg_foot', 'low_back_pelvis'],
       habits: ['sports_golf_run', 'lift_carry'],
     },
   ];
 
   var STEP_META = [
-    { step: 1, badge: '① 土台・引き金', roleText: '最初に縮みやすい起点' },
-    { step: 2, badge: '② 連動・かばい合い', roleText: '途中で引っ張られる中継点' },
-    { step: 3, badge: '③ 負担が集まる場所', roleText: 'つらさが出やすいゴール地点' },
+    { step: 1, num: '01', badge: '① 土台・引き金', shortBadge: '土台・引き金', roleText: '最初に縮みやすい起点' },
+    { step: 2, num: '02', badge: '② 連動・かばい合い', shortBadge: '連動・かばい合い', roleText: '途中で引っ張られる中継点' },
+    { step: 3, num: '03', badge: '③ 負担が集まる場所', shortBadge: '負担が集まる場所', roleText: 'つらさが出やすいゴール地点' },
   ];
 
   /* 全30動作（基本18 + PRO限定12）臨床マッチング・連鎖重み定義 */
@@ -460,7 +486,13 @@
   }
 
   function compressDataUrlIfNeeded(dataUrl) {
-    if (!dataUrl || typeof dataUrl !== 'string' || dataUrl.indexOf('data:image/') !== 0) {
+    if (!dataUrl || typeof dataUrl !== 'string') {
+      return Promise.resolve('');
+    }
+    if (dataUrl.indexOf('./images/') === 0 || dataUrl.indexOf('images/') === 0) {
+      return Promise.resolve(dataUrl);
+    }
+    if (dataUrl.indexOf('data:image/') !== 0) {
       return Promise.resolve('');
     }
     // すでに軽量（約90KB未満）ならそのまま保存
@@ -532,16 +564,16 @@
             },
             afterMetrics: {
               primaryLabel: '首の前傾',
-              primaryVal: '4.8°',
+              primaryVal: '3.6°',
               secondaryLabel: '肩の巻き込み',
-              secondaryVal: '4.1°',
+              secondaryVal: '3.2°',
               tertiaryLabel: '骨盤の傾き',
-              tertiaryVal: '3.5°',
+              tertiaryVal: '2.8°',
             },
-            beforeThumb: '',
-            afterThumb: '',
+            beforeThumb: SAMPLE_BEFORE_THUMB,
+            afterThumb: SAMPLE_AFTER_THUMB,
           },
-          note: '来院時点の首前傾が前回よりすっきりした状態をキープ。ケア後は4.8°まで自然に立ち上がり、呼吸も深くなりました。',
+          note: '来院時点の首前傾が前回よりすっきりした状態をキープ。ケア後は3.6°まで自然に立ち上がり、呼吸も深くなりました。',
         },
         {
           id: 'vis_sample_1',
@@ -552,7 +584,7 @@
             mode: 'side',
             beforeMetrics: {
               primaryLabel: '首の前傾',
-              primaryVal: '18.2°',
+              primaryVal: '23.1°',
               secondaryLabel: '肩の巻き込み',
               secondaryVal: '14.6°',
               tertiaryLabel: '骨盤の傾き',
@@ -573,6 +605,57 @@
         },
       ],
     };
+  }
+
+  function upgradeSampleClientIfNeeded(client) {
+    if (!client || client.id !== 'cli_sample_hanako' || !client.isSample || !Array.isArray(client.visits)) {
+      return null;
+    }
+    var changed = false;
+    var nextVisits = client.visits.map(function (v) {
+      if (!v || !v.posture) return v;
+      if (v.id === 'vis_sample_2') {
+        var needsThumb = !v.posture.beforeThumb || !v.posture.afterThumb;
+        var isLegacyAfter = v.posture.afterMetrics && v.posture.afterMetrics.primaryVal === '4.8°';
+        if (needsThumb || isLegacyAfter) {
+          changed = true;
+          var nextAfter = isLegacyAfter
+            ? Object.assign({}, v.posture.afterMetrics, {
+                primaryVal: '3.6°',
+                secondaryVal: '3.2°',
+                tertiaryVal: '2.8°',
+              })
+            : v.posture.afterMetrics;
+          var nextNote = isLegacyAfter && typeof v.note === 'string'
+            ? v.note.replace('4.8°', '3.6°')
+            : v.note;
+          return Object.assign({}, v, {
+            note: nextNote,
+            posture: Object.assign({}, v.posture, {
+              afterMetrics: nextAfter,
+              beforeThumb: v.posture.beforeThumb || SAMPLE_BEFORE_THUMB,
+              afterThumb: v.posture.afterThumb || SAMPLE_AFTER_THUMB,
+            }),
+          });
+        }
+      }
+      if (v.id === 'vis_sample_1') {
+        var isLegacyBefore = v.posture.beforeMetrics && v.posture.beforeMetrics.primaryVal === '18.2°';
+        if (isLegacyBefore) {
+          changed = true;
+          return Object.assign({}, v, {
+            posture: Object.assign({}, v.posture, {
+              beforeMetrics: Object.assign({}, v.posture.beforeMetrics, {
+                primaryVal: '23.1°',
+              }),
+            }),
+          });
+        }
+      }
+      return v;
+    });
+    if (!changed) return null;
+    return Object.assign({}, client, { visits: nextVisits });
   }
 
   /* ------------------------------------------------------------------------
@@ -719,6 +802,13 @@
         }
         if (list.length > 0) {
           safeStorageSet(SEEDED_FLAG_KEY, '1');
+          var sampleCli = list.find(function (c) {
+            return c && c.id === 'cli_sample_hanako';
+          });
+          var upgraded = upgradeSampleClientIfNeeded(sampleCli);
+          if (upgraded) {
+            return putRaw(upgraded).then(function () {});
+          }
         }
       });
       return seedPromise;
@@ -920,6 +1010,27 @@
     }
   }
 
+  function removeToastNodes() {
+    if (typeof document === 'undefined') return;
+    var nodes = document.querySelectorAll('.rk-toast');
+    for (var i = 0; i < nodes.length; i++) {
+      if (nodes[i] && nodes[i].parentNode) {
+        nodes[i].parentNode.removeChild(nodes[i]);
+      }
+    }
+  }
+
+  function dismissToast() {
+    if (state.toastTimer) {
+      clearTimeout(state.toastTimer);
+      state.toastTimer = null;
+    }
+    state.toastText = '';
+    state.toastActionLabel = '';
+    state.toastActionFn = null;
+    removeToastNodes();
+  }
+
   function showToast(text, actionLabel, actionFn) {
     state.toastText = text || '';
     state.toastActionLabel = actionLabel || '';
@@ -927,11 +1038,8 @@
     if (state.toastTimer) clearTimeout(state.toastTimer);
     renderToast();
     state.toastTimer = setTimeout(function () {
-      state.toastText = '';
-      state.toastActionLabel = '';
-      state.toastActionFn = null;
-      renderToast();
-    }, 4200);
+      dismissToast();
+    }, 4000);
   }
 
   /* ------------------------------------------------------------------------
@@ -1310,27 +1418,37 @@
   }
 
   /* ------------------------------------------------------------------------
-     7. スタイル自動注入（親ページのダークフォレスト×シャンパンゴールド統一）
+     7. スタイル自動注入（4テーマ完全対応・美術館×ラグジュアリー医療UI）
      ------------------------------------------------------------------------ */
   function injectStyles() {
     if (typeof document === 'undefined') return;
     if (document.getElementById(STYLE_ID)) return;
 
     var css = [
+      '@keyframes rkToastIn {',
+      '  from { opacity: 0; transform: translate(-50%, 10px); }',
+      '  to { opacity: 1; transform: translate(-50%, 0); }',
+      '}',
       '.rk-root {',
       '  color: var(--ink, #F4EFE6);',
       '  font-family: var(--sans, -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif);',
-      '  padding-bottom: 24px;',
+      '  padding-bottom: 28px;',
       '}',
       '.rk-root *, .rk-root *::before, .rk-root *::after { box-sizing: border-box; }',
+      '.rk-ico { width: 16px; height: 16px; flex-shrink: 0; display: block; }',
+      '.rk-ico-sm { width: 15px; height: 15px; flex-shrink: 0; display: block; }',
+      '.rk-ico-xs { width: 13px; height: 13px; flex-shrink: 0; display: block; }',
+      '.rk-ico-check { width: 11px; height: 11px; flex-shrink: 0; display: block; }',
+
+      /* サブタブ */
       '.rk-subtabs {',
       '  display: grid;',
       '  grid-template-columns: 1fr 1fr;',
-      '  gap: 6px;',
+      '  gap: 5px;',
       '  background: var(--surface, #121D19);',
       '  border: 1px solid var(--border, rgba(244, 239, 230, 0.12));',
       '  border-radius: 16px;',
-      '  padding: 5px;',
+      '  padding: 4px;',
       '  margin-bottom: 12px;',
       '}',
       '.rk-subtab {',
@@ -1339,40 +1457,52 @@
       '  background: transparent;',
       '  color: var(--ink-soft, #B8B2A6);',
       '  min-height: 44px;',
+      '  padding: 6px 8px;',
       '  border-radius: 12px;',
-      '  font-size: 13px;',
+      '  font-size: 12.5px;',
       '  font-weight: 700;',
+      '  letter-spacing: 0.01em;',
       '  cursor: pointer;',
       '  display: inline-flex;',
       '  align-items: center;',
       '  justify-content: center;',
       '  gap: 6px;',
+      '  white-space: nowrap;',
       '  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;',
       '}',
       '.rk-subtab.is-active {',
       '  background: var(--forest, #1E4433);',
-      '  color: var(--ink, #F4EFE6);',
-      '  border-color: rgba(229, 200, 130, 0.42);',
-      '  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);',
+      '  color: #FFFFFF;',
+      '  border-color: var(--gold, #E5C882);',
+      '  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);',
       '}',
       '.rk-count-badge {',
       '  display: inline-flex;',
       '  align-items: center;',
       '  justify-content: center;',
-      '  min-width: 22px;',
-      '  height: 20px;',
+      '  min-width: 21px;',
+      '  height: 19px;',
       '  padding: 0 6px;',
       '  border-radius: 999px;',
-      '  font-size: 11px;',
-      '  font-weight: 800;',
-      '  background: rgba(229, 200, 130, 0.18);',
+      '  font-size: 10.5px;',
+      '  font-weight: 700;',
+      '  font-variant-numeric: tabular-nums;',
+      '  background: var(--surface-2, #182621);',
+      '  border: 1px solid var(--border, rgba(244, 239, 230, 0.14));',
       '  color: var(--gold, #E5C882);',
       '}',
+      '.rk-subtab.is-active .rk-count-badge {',
+      '  background: rgba(255, 255, 255, 0.16);',
+      '  border-color: rgba(255, 255, 255, 0.22);',
+      '  color: #FFFFFF;',
+      '}',
+
+      /* サーフェスカード（二重枠を廃し余白と質感で格上げ） */
       '.rk-card {',
-      '  background: linear-gradient(180deg, rgba(24, 38, 33, 0.92) 0%, rgba(18, 29, 25, 0.96) 100%);',
+      '  background: var(--surface, #121D19);',
       '  border: 1px solid var(--border, rgba(244, 239, 230, 0.12));',
-      '  border-radius: 18px;',
-      '  padding: 15px 14px;',
+      '  border-radius: 20px;',
+      '  padding: 16px 15px;',
       '  margin-bottom: 12px;',
       '}',
       '.rk-card-head {',
@@ -1384,39 +1514,70 @@
       '}',
       '.rk-title {',
       '  font-family: var(--serif, "Hiragino Mincho ProN", Georgia, serif);',
-      '  font-size: 16px;',
+      '  font-size: 16.5px;',
       '  font-weight: 600;',
-      '  letter-spacing: 0.02em;',
+      '  letter-spacing: 0.03em;',
       '  color: var(--ink, #F4EFE6);',
-      '  line-height: 1.4;',
+      '  line-height: 1.38;',
+      '  margin: 0;',
       '}',
       '.rk-subtitle {',
       '  font-size: 12px;',
       '  color: var(--ink-soft, #B8B2A6);',
       '  line-height: 1.55;',
-      '  margin-top: 3px;',
+      '  margin: 3px 0 0;',
       '}',
       '.rk-step-heading {',
       '  display: flex;',
       '  align-items: center;',
       '  justify-content: space-between;',
       '  gap: 8px;',
-      '  margin: 14px 0 8px;',
+      '  margin: 13px 0 7px;',
       '}',
       '.rk-step-title {',
-      '  font-size: 13px;',
+      '  display: inline-flex;',
+      '  align-items: center;',
+      '  gap: 6px;',
+      '  font-size: 12px;',
       '  font-weight: 700;',
       '  color: var(--gold, #E5C882);',
-      '  letter-spacing: 0.03em;',
+      '  letter-spacing: 0.04em;',
+      '}',
+      '.rk-step-num {',
+      '  font-size: 10.5px;',
+      '  font-weight: 700;',
+      '  font-variant-numeric: tabular-nums;',
+      '  padding: 1px 6px;',
+      '  border-radius: 999px;',
+      '  border: 1px solid var(--border, rgba(244, 239, 230, 0.16));',
+      '  color: var(--ink-soft, #B8B2A6);',
       '}',
       '.rk-step-hint {',
       '  font-size: 11px;',
       '  color: var(--ink-dim, #8D887E);',
       '}',
+
+      /* 入力欄（16px固定で自動ズーム防止・44px+） */
+      '.rk-name-row {',
+      '  display: flex;',
+      '  align-items: center;',
+      '  justify-content: space-between;',
+      '  gap: 8px;',
+      '  margin-bottom: 5px;',
+      '}',
+      '.rk-field-label {',
+      '  display: block;',
+      '  font-size: 11.5px;',
+      '  font-weight: 700;',
+      '  letter-spacing: 0.03em;',
+      '  color: var(--ink-soft, #B8B2A6);',
+      '  margin-bottom: 5px;',
+      '}',
+      '.rk-name-row .rk-field-label { margin-bottom: 0; }',
       '.rk-input, .rk-textarea {',
       '  width: 100%;',
-      '  background: rgba(12, 20, 17, 0.85);',
-      '  border: 1px solid rgba(244, 239, 230, 0.18);',
+      '  background: var(--bg, #0C1411);',
+      '  border: 1px solid var(--border, rgba(244, 239, 230, 0.18));',
       '  border-radius: 12px;',
       '  color: var(--ink, #F4EFE6);',
       '  font-family: inherit;',
@@ -1427,105 +1588,176 @@
       '  outline: none;',
       '  transition: border-color 0.16s ease, box-shadow 0.16s ease;',
       '}',
+      '.rk-input::placeholder, .rk-textarea::placeholder { color: var(--ink-dim, #8D887E); }',
       '.rk-input:focus, .rk-textarea:focus {',
       '  border-color: var(--gold, #E5C882);',
-      '  box-shadow: 0 0 0 2px rgba(229, 200, 130, 0.18);',
+      '  box-shadow: 0 0 0 2px rgba(229, 200, 130, 0.16);',
       '}',
       '.rk-textarea { min-height: 82px; resize: vertical; }',
+      '.rk-search-wrap { position: relative; }',
+      '.rk-search-wrap .rk-input { padding-left: 38px; }',
+      '.rk-search-ico {',
+      '  position: absolute;',
+      '  left: 12px;',
+      '  top: 50%;',
+      '  transform: translateY(-50%);',
+      '  width: 16px;',
+      '  height: 16px;',
+      '  color: var(--ink-dim, #8D887E);',
+      '  pointer-events: none;',
+      '}',
+
+      /* クイックプリセット（3列コンパクト） */
       '.rk-presets {',
       '  display: grid;',
       '  grid-template-columns: repeat(3, minmax(0, 1fr));',
-      '  gap: 7px;',
-      '  margin-top: 10px;',
+      '  gap: 6px;',
       '}',
       '.rk-preset-btn {',
       '  appearance: none;',
-      '  border: 1px solid rgba(229, 200, 130, 0.28);',
-      '  background: rgba(229, 200, 130, 0.07);',
+      '  border: 1px solid var(--border, rgba(244, 239, 230, 0.16));',
+      '  background: var(--surface-2, #182621);',
       '  color: var(--ink, #F4EFE6);',
       '  border-radius: 12px;',
-      '  min-height: 46px;',
+      '  min-height: 44px;',
       '  padding: 7px 6px;',
       '  font-size: 11.5px;',
       '  font-weight: 700;',
-      '  line-height: 1.3;',
+      '  line-height: 1.28;',
       '  text-align: center;',
       '  cursor: pointer;',
-      '  transition: transform 0.12s ease, background 0.16s ease, border-color 0.16s ease;',
+      '  display: flex;',
+      '  flex-direction: column;',
+      '  align-items: center;',
+      '  justify-content: center;',
+      '  gap: 2px;',
+      '  transition: transform 0.12s ease, background 0.16s ease, border-color 0.16s ease, color 0.16s ease;',
       '}',
       '.rk-preset-btn:active { transform: scale(0.98); }',
-      '.rk-preset-btn.is-active {',
-      '  background: rgba(229, 200, 130, 0.2);',
-      '  border-color: var(--gold, #E5C882);',
-      '  color: var(--gold, #E5C882);',
+      '.rk-preset-sub {',
+      '  font-size: 9.5px;',
+      '  font-weight: 500;',
+      '  color: var(--ink-dim, #8D887E);',
+      '  line-height: 1.2;',
       '}',
+      '.rk-preset-btn.is-active {',
+      '  background: var(--forest, #1E4433);',
+      '  border-color: var(--gold, #E5C882);',
+      '  color: #FFFFFF;',
+      '}',
+      '.rk-preset-btn.is-active .rk-preset-sub { color: var(--gold, #E5C882); }',
+
+      /* 2列コンパクト問診チップグリッド（スクロール60%短縮） */
       '.rk-chip-grid {',
-      '  display: flex;',
-      '  flex-wrap: wrap;',
-      '  gap: 8px;',
+      '  display: grid;',
+      '  grid-template-columns: repeat(2, minmax(0, 1fr));',
+      '  gap: 7px;',
+      '}',
+      '.rk-chip-grid--habits .rk-chip:last-child:nth-child(odd) {',
+      '  grid-column: 1 / -1;',
       '}',
       '.rk-chip {',
       '  appearance: none;',
-      '  border: 1px solid rgba(244, 239, 230, 0.16);',
-      '  background: rgba(12, 20, 17, 0.65);',
+      '  width: 100%;',
+      '  min-width: 0;',
+      '  border: 1px solid var(--border, rgba(244, 239, 230, 0.14));',
+      '  background: var(--bg, #0C1411);',
       '  color: var(--ink-soft, #B8B2A6);',
       '  border-radius: 12px;',
       '  min-height: 44px;',
-      '  padding: 9px 12px;',
-      '  font-size: 13px;',
+      '  padding: 8px 10px;',
+      '  font-size: 12.5px;',
       '  font-weight: 600;',
-      '  line-height: 1.35;',
+      '  line-height: 1.3;',
       '  text-align: left;',
       '  cursor: pointer;',
+      '  display: flex;',
+      '  align-items: center;',
+      '  gap: 8px;',
+      '  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;',
+      '}',
+      '.rk-chip:active { transform: scale(0.985); }',
+      '.rk-chip-text {',
+      '  min-width: 0;',
+      '  flex: 1;',
+      '  overflow-wrap: anywhere;',
+      '}',
+      '.rk-chip-check {',
+      '  width: 17px;',
+      '  height: 17px;',
+      '  border-radius: 999px;',
+      '  border: 1.5px solid var(--ink-dim, #8D887E);',
       '  display: inline-flex;',
       '  align-items: center;',
-      '  gap: 6px;',
+      '  justify-content: center;',
+      '  flex-shrink: 0;',
+      '  color: transparent;',
       '  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;',
       '}',
       '.rk-chip.is-selected {',
-      '  background: rgba(30, 68, 51, 0.92);',
+      '  background: var(--forest, #1E4433);',
       '  border-color: var(--gold, #E5C882);',
-      '  color: var(--ink, #F4EFE6);',
-      '  box-shadow: inset 0 0 0 1px rgba(229, 200, 130, 0.25);',
+      '  color: #FFFFFF;',
       '}',
-      '.rk-chip-dot {',
-      '  width: 8px;',
-      '  height: 8px;',
-      '  border-radius: 999px;',
-      '  border: 1.5px solid var(--ink-dim, #8D887E);',
-      '  flex-shrink: 0;',
-      '}',
-      '.rk-chip.is-selected .rk-chip-dot {',
+      '.rk-chip.is-selected .rk-chip-check {',
       '  background: var(--gold, #E5C882);',
       '  border-color: var(--gold, #E5C882);',
+      '  color: #0C1411;',
+      '}',
+      '.rk-chip--picker {',
+      '  min-height: 40px;',
+      '  padding: 6px 9px;',
+      '  font-size: 12px;',
       '}',
       '.rk-clear-btn {',
       '  appearance: none;',
-      '  border: 1px solid rgba(244, 239, 230, 0.16);',
+      '  border: 1px solid var(--border, rgba(244, 239, 230, 0.16));',
       '  background: transparent;',
-      '  color: var(--ink-dim, #8D887E);',
+      '  color: var(--ink-soft, #B8B2A6);',
       '  border-radius: 999px;',
-      '  min-height: 36px;',
-      '  padding: 4px 12px;',
-      '  font-size: 11.5px;',
+      '  min-height: 44px;',
+      '  padding: 6px 13px;',
+      '  font-size: 12px;',
       '  font-weight: 600;',
       '  cursor: pointer;',
       '  white-space: nowrap;',
       '  flex-shrink: 0;',
+      '  display: inline-flex;',
+      '  align-items: center;',
+      '  justify-content: center;',
+      '  gap: 5px;',
+      '  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;',
       '}',
+      '.rk-clear-btn:hover { border-color: var(--gold, #E5C882); color: var(--ink, #F4EFE6); }',
+      '.rk-inline-pill-btn {',
+      '  appearance: none;',
+      '  border: 1px solid var(--border, rgba(244, 239, 230, 0.18));',
+      '  background: var(--surface-2, #182621);',
+      '  color: var(--gold, #E5C882);',
+      '  border-radius: 999px;',
+      '  min-height: 32px;',
+      '  padding: 3px 10px;',
+      '  font-size: 11px;',
+      '  font-weight: 600;',
+      '  cursor: pointer;',
+      '  white-space: nowrap;',
+      '}',
+
+      /* 筋膜ストーリーバナー＆おすすめ3動作カード */
       '.rk-chain-banner {',
-      '  background: rgba(229, 200, 130, 0.09);',
-      '  border: 1px solid rgba(229, 200, 130, 0.34);',
-      '  border-radius: 14px;',
-      '  padding: 11px 13px;',
+      '  background: var(--surface-2, #182621);',
+      '  border: 1px solid var(--border, rgba(244, 239, 230, 0.14));',
+      '  border-left: 3px solid var(--gold, #E5C882);',
+      '  border-radius: 12px;',
+      '  padding: 10px 12px;',
       '  margin-bottom: 12px;',
       '}',
       '.rk-chain-kicker {',
-      '  font-size: 11px;',
+      '  font-size: 10.5px;',
       '  font-weight: 700;',
       '  color: var(--gold, #E5C882);',
-      '  letter-spacing: 0.04em;',
-      '  margin-bottom: 4px;',
+      '  letter-spacing: 0.06em;',
+      '  margin-bottom: 3px;',
       '}',
       '.rk-chain-flow {',
       '  font-size: 13px;',
@@ -1540,8 +1772,8 @@
       '  margin-bottom: 14px;',
       '}',
       '.rk-rec-card {',
-      '  background: rgba(12, 20, 17, 0.72);',
-      '  border: 1px solid rgba(244, 239, 230, 0.14);',
+      '  background: var(--bg, #0C1411);',
+      '  border: 1px solid var(--border, rgba(244, 239, 230, 0.12));',
       '  border-radius: 16px;',
       '  padding: 12px;',
       '}',
@@ -1550,19 +1782,33 @@
       '  align-items: center;',
       '  justify-content: space-between;',
       '  gap: 8px;',
-      '  margin-bottom: 9px;',
+      '  margin-bottom: 10px;',
       '}',
       '.rk-step-pill {',
       '  display: inline-flex;',
       '  align-items: center;',
-      '  gap: 5px;',
-      '  font-size: 11.5px;',
-      '  font-weight: 800;',
-      '  padding: 4px 10px;',
+      '  gap: 6px;',
+      '  font-size: 11px;',
+      '  font-weight: 700;',
+      '  letter-spacing: 0.03em;',
+      '  padding: 4px 10px 4px 6px;',
       '  border-radius: 999px;',
-      '  background: rgba(30, 68, 51, 0.85);',
-      '  border: 1px solid rgba(229, 200, 130, 0.42);',
+      '  background: var(--surface-2, #182621);',
+      '  border: 1px solid var(--border, rgba(244, 239, 230, 0.16));',
+      '  color: var(--ink, #F4EFE6);',
+      '}',
+      '.rk-step-pill-num {',
+      '  display: inline-flex;',
+      '  align-items: center;',
+      '  justify-content: center;',
+      '  width: 20px;',
+      '  height: 20px;',
+      '  border-radius: 999px;',
+      '  background: var(--forest, #1E4433);',
       '  color: var(--gold, #E5C882);',
+      '  font-size: 10px;',
+      '  font-weight: 800;',
+      '  font-variant-numeric: tabular-nums;',
       '}',
       '.rk-pro-badge {',
       '  display: inline-flex;',
@@ -1570,26 +1816,26 @@
       '  font-size: 10px;',
       '  font-weight: 800;',
       '  letter-spacing: 0.06em;',
-      '  padding: 3px 7px;',
+      '  padding: 3px 8px;',
       '  border-radius: 999px;',
-      '  background: linear-gradient(180deg, #EFE0B0 0%, #D9B768 100%);',
+      '  background: var(--gold, #E5C882);',
       '  color: #0C1411;',
       '}',
       '.rk-rec-body {',
       '  display: grid;',
-      '  grid-template-columns: 76px minmax(0, 1fr);',
-      '  gap: 11px;',
+      '  grid-template-columns: 78px minmax(0, 1fr);',
+      '  gap: 12px;',
       '  align-items: start;',
       '}',
       '.rk-thumb-btn {',
       '  appearance: none;',
-      '  border: 1px solid rgba(244, 239, 230, 0.16);',
+      '  border: 1px solid var(--border, rgba(244, 239, 230, 0.16));',
       '  border-radius: 12px;',
       '  overflow: hidden;',
-      '  width: 76px;',
-      '  height: 98px;',
+      '  width: 78px;',
+      '  height: 102px;',
       '  padding: 0;',
-      '  background: #0A110E;',
+      '  background: #080E0C;',
       '  cursor: pointer;',
       '  position: relative;',
       '  flex-shrink: 0;',
@@ -1600,24 +1846,39 @@
       '  object-fit: cover;',
       '  display: block;',
       '}',
+      '.rk-thumb-play {',
+      '  position: absolute;',
+      '  right: 5px;',
+      '  bottom: 5px;',
+      '  width: 22px;',
+      '  height: 22px;',
+      '  border-radius: 999px;',
+      '  background: rgba(11, 17, 15, 0.78);',
+      '  border: 1px solid rgba(255, 255, 255, 0.25);',
+      '  color: #F4EFE6;',
+      '  display: inline-flex;',
+      '  align-items: center;',
+      '  justify-content: center;',
+      '}',
       '.rk-rec-name {',
+      '  font-family: var(--serif, Georgia, serif);',
       '  font-size: 15px;',
-      '  font-weight: 800;',
+      '  font-weight: 600;',
       '  color: var(--ink, #F4EFE6);',
       '  line-height: 1.35;',
       '  margin-bottom: 4px;',
       '}',
       '.rk-rec-reason {',
-      '  font-size: 12.5px;',
+      '  font-size: 12px;',
       '  color: var(--ink-soft, #B8B2A6);',
       '  line-height: 1.55;',
-      '  margin-bottom: 7px;',
+      '  margin-bottom: 8px;',
       '}',
       '.rk-talk-box {',
-      '  background: rgba(24, 38, 33, 0.85);',
-      '  border-left: 2.5px solid var(--gold, #E5C882);',
+      '  background: var(--surface, #121D19);',
+      '  border-left: 2px solid var(--gold, #E5C882);',
       '  border-radius: 0 10px 10px 0;',
-      '  padding: 7px 10px;',
+      '  padding: 8px 10px;',
       '  font-size: 12px;',
       '  color: var(--ink, #F4EFE6);',
       '  line-height: 1.55;',
@@ -1626,13 +1887,16 @@
       '  display: block;',
       '  font-size: 10px;',
       '  font-weight: 700;',
+      '  letter-spacing: 0.04em;',
       '  color: var(--gold, #E5C882);',
       '  margin-bottom: 2px;',
       '}',
+
+      /* アクションボタン群 */
       '.rk-actions-stack {',
       '  display: flex;',
       '  flex-direction: column;',
-      '  gap: 9px;',
+      '  gap: 8px;',
       '}',
       '.rk-actions-row {',
       '  display: grid;',
@@ -1641,13 +1905,13 @@
       '}',
       '.rk-btn {',
       '  appearance: none;',
-      '  border: 1px solid rgba(244, 239, 230, 0.18);',
+      '  border: 1px solid var(--border, rgba(244, 239, 230, 0.16));',
       '  background: var(--surface-2, #182621);',
       '  color: var(--ink, #F4EFE6);',
-      '  border-radius: 14px;',
+      '  border-radius: 13px;',
       '  min-height: 46px;',
-      '  padding: 10px 14px;',
-      '  font-size: 13.5px;',
+      '  padding: 10px 13px;',
+      '  font-size: 13px;',
       '  font-weight: 700;',
       '  line-height: 1.3;',
       '  cursor: pointer;',
@@ -1660,44 +1924,46 @@
       '}',
       '.rk-btn:active { transform: scale(0.985); }',
       '.rk-btn-primary {',
-      '  background: linear-gradient(180deg, #EFE0B0 0%, #D9B768 100%);',
-      '  border-color: #EFE0B0;',
-      '  color: #0C1411;',
-      '  box-shadow: 0 8px 22px rgba(229, 200, 130, 0.22);',
+      '  background: var(--gold, #E5C882);',
+      '  border-color: var(--gold, #E5C882);',
+      '  color: #0B110F;',
+      '  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);',
       '}',
       '.rk-btn-forest {',
       '  background: var(--forest, #1E4433);',
-      '  border-color: rgba(229, 200, 130, 0.48);',
-      '  color: var(--ink, #F4EFE6);',
+      '  border-color: var(--gold, #E5C882);',
+      '  color: #FFFFFF;',
       '}',
       '.rk-btn-danger {',
-      '  background: rgba(200, 44, 51, 0.14);',
-      '  border-color: rgba(243, 154, 160, 0.45);',
+      '  background: rgba(200, 44, 51, 0.12);',
+      '  border-color: rgba(243, 154, 160, 0.42);',
       '  color: var(--red-soft, #F39AA0);',
       '}',
       '.rk-btn-sm {',
       '  min-height: 44px;',
-      '  padding: 8px 11px;',
+      '  padding: 8px 10px;',
       '  font-size: 12px;',
       '  border-radius: 12px;',
       '}',
+
+      /* プライバシー＆ツールバー */
       '.rk-privacy-badge {',
       '  display: flex;',
       '  align-items: center;',
-      '  gap: 8px;',
-      '  background: rgba(30, 68, 51, 0.42);',
-      '  border: 1px solid rgba(229, 200, 130, 0.28);',
-      '  border-radius: 13px;',
+      '  gap: 9px;',
+      '  background: var(--bg, #0C1411);',
+      '  border: 1px solid var(--border, rgba(244, 239, 230, 0.14));',
+      '  border-radius: 12px;',
       '  padding: 9px 12px;',
       '  margin-bottom: 12px;',
-      '  font-size: 12px;',
+      '  font-size: 11.5px;',
       '  font-weight: 600;',
-      '  color: var(--ink, #F4EFE6);',
+      '  color: var(--ink-soft, #B8B2A6);',
       '  line-height: 1.45;',
       '}',
       '.rk-privacy-icon {',
-      '  width: 18px;',
-      '  height: 18px;',
+      '  width: 17px;',
+      '  height: 17px;',
       '  flex-shrink: 0;',
       '  color: var(--gold, #E5C882);',
       '}',
@@ -1709,9 +1975,11 @@
       '}',
       '.rk-toolbar-btns {',
       '  display: grid;',
-      '  grid-template-columns: 1.2fr 1fr 1fr;',
+      '  grid-template-columns: 1.25fr 1fr 0.9fr;',
       '  gap: 7px;',
       '}',
+
+      /* お客様一覧 */
       '.rk-client-list {',
       '  display: flex;',
       '  flex-direction: column;',
@@ -1721,18 +1989,19 @@
       '  width: 100%;',
       '  text-align: left;',
       '  appearance: none;',
-      '  background: rgba(18, 29, 25, 0.94);',
+      '  background: var(--bg, #0C1411);',
       '  border: 1px solid var(--border, rgba(244, 239, 230, 0.12));',
       '  border-radius: 16px;',
       '  padding: 13px 14px;',
       '  color: var(--ink, #F4EFE6);',
       '  cursor: pointer;',
       '  display: block;',
-      '  transition: border-color 0.16s ease, background 0.16s ease;',
+      '  transition: border-color 0.16s ease, background 0.16s ease, transform 0.1s ease;',
       '}',
+      '.rk-client-item:active { transform: scale(0.99); }',
       '.rk-client-item.is-active {',
       '  border-color: var(--gold, #E5C882);',
-      '  background: rgba(30, 68, 51, 0.45);',
+      '  background: var(--surface-2, #182621);',
       '}',
       '.rk-client-row {',
       '  display: flex;',
@@ -1742,36 +2011,55 @@
       '  margin-bottom: 5px;',
       '}',
       '.rk-client-name {',
-      '  font-size: 15px;',
-      '  font-weight: 800;',
+      '  font-family: var(--serif, Georgia, serif);',
+      '  font-size: 15.5px;',
+      '  font-weight: 600;',
       '  color: var(--ink, #F4EFE6);',
       '  display: inline-flex;',
       '  align-items: center;',
       '  gap: 6px;',
       '  flex-wrap: wrap;',
       '}',
+      '.rk-client-open {',
+      '  display: inline-flex;',
+      '  align-items: center;',
+      '  gap: 2px;',
+      '  font-size: 11.5px;',
+      '  font-weight: 700;',
+      '  color: var(--gold, #E5C882);',
+      '  flex-shrink: 0;',
+      '}',
       '.rk-pill-sample {',
+      '  font-family: var(--sans, sans-serif);',
       '  font-size: 10px;',
       '  font-weight: 700;',
       '  padding: 2px 7px;',
       '  border-radius: 999px;',
-      '  background: rgba(168, 204, 233, 0.16);',
+      '  background: rgba(168, 204, 233, 0.14);',
       '  color: var(--blue-soft, #A8CCE9);',
-      '  border: 1px solid rgba(168, 204, 233, 0.35);',
+      '  border: 1px solid rgba(168, 204, 233, 0.32);',
       '}',
       '.rk-pill-selected {',
+      '  font-family: var(--sans, sans-serif);',
       '  font-size: 10px;',
-      '  font-weight: 800;',
+      '  font-weight: 700;',
       '  padding: 2px 7px;',
       '  border-radius: 999px;',
-      '  background: rgba(229, 200, 130, 0.2);',
+      '  background: var(--forest, #1E4433);',
       '  color: var(--gold, #E5C882);',
-      '  border: 1px solid rgba(229, 200, 130, 0.5);',
+      '  border: 1px solid var(--gold, #E5C882);',
       '}',
       '.rk-client-meta {',
       '  font-size: 11.5px;',
-      '  color: var(--ink-soft, #B8B2A6);',
-      '  margin-bottom: 6px;',
+      '  color: var(--ink-dim, #8D887E);',
+      '  font-variant-numeric: tabular-nums;',
+      '  margin-bottom: 7px;',
+      '}',
+      '.rk-client-stat-row {',
+      '  display: flex;',
+      '  align-items: center;',
+      '  gap: 6px;',
+      '  flex-wrap: wrap;',
       '}',
       '.rk-angle-mini {',
       '  display: inline-flex;',
@@ -1779,28 +2067,43 @@
       '  gap: 5px;',
       '  font-size: 12px;',
       '  font-weight: 700;',
+      '  font-variant-numeric: tabular-nums;',
       '  color: var(--gold, #E5C882);',
-      '  background: rgba(229, 200, 130, 0.1);',
+      '  background: var(--surface, #121D19);',
+      '  border: 1px solid var(--border, rgba(244, 239, 230, 0.14));',
       '  border-radius: 8px;',
+      '  padding: 4px 9px;',
+      '}',
+      '.rk-photo-indicator {',
+      '  display: inline-flex;',
+      '  align-items: center;',
+      '  gap: 4px;',
+      '  font-size: 11px;',
+      '  font-weight: 600;',
+      '  color: var(--ink-soft, #B8B2A6);',
       '  padding: 4px 8px;',
+      '  border-radius: 8px;',
+      '  border: 1px solid var(--border, rgba(244, 239, 230, 0.12));',
       '}',
       '.rk-tags-row {',
       '  display: flex;',
       '  flex-wrap: wrap;',
       '  gap: 5px;',
-      '  margin-top: 7px;',
+      '  margin-top: 8px;',
       '}',
       '.rk-tag {',
       '  font-size: 11px;',
       '  color: var(--ink-soft, #B8B2A6);',
-      '  background: rgba(244, 239, 230, 0.06);',
-      '  border: 1px solid rgba(244, 239, 230, 0.12);',
+      '  background: var(--surface-2, #182621);',
+      '  border: 1px solid var(--border, rgba(244, 239, 230, 0.12));',
       '  border-radius: 999px;',
-      '  padding: 2px 8px;',
+      '  padding: 2px 9px;',
       '}',
+
+      /* 変化ハイライト（前回 vs 今回） */
       '.rk-highlight-box {',
-      '  background: linear-gradient(135deg, rgba(30, 68, 51, 0.65) 0%, rgba(18, 29, 25, 0.96) 100%);',
-      '  border: 1px solid rgba(229, 200, 130, 0.46);',
+      '  background: var(--surface-2, #182621);',
+      '  border: 1px solid var(--gold, #E5C882);',
       '  border-radius: 16px;',
       '  padding: 13px;',
       '  margin: 12px 0;',
@@ -1812,38 +2115,54 @@
       '  margin-top: 9px;',
       '}',
       '.rk-hl-col {',
-      '  background: rgba(12, 20, 17, 0.68);',
-      '  border: 1px solid rgba(244, 239, 230, 0.12);',
+      '  background: var(--bg, #0C1411);',
+      '  border: 1px solid var(--border, rgba(244, 239, 230, 0.12));',
       '  border-radius: 12px;',
       '  padding: 9px 10px;',
       '}',
       '.rk-hl-col-label {',
       '  font-size: 11px;',
-      '  color: var(--ink-soft, #B8B2A6);',
+      '  color: var(--ink-dim, #8D887E);',
+      '  font-variant-numeric: tabular-nums;',
       '  margin-bottom: 4px;',
       '}',
       '.rk-hl-val {',
-      '  font-size: 16px;',
+      '  font-size: 15.5px;',
       '  font-weight: 800;',
       '  color: var(--ink, #F4EFE6);',
       '  font-variant-numeric: tabular-nums;',
+      '  letter-spacing: 0.01em;',
+      '}',
+      '.rk-hl-footer {',
+      '  display: flex;',
+      '  align-items: center;',
+      '  flex-wrap: wrap;',
+      '  gap: 8px;',
+      '  margin-top: 9px;',
       '}',
       '.rk-hl-delta {',
       '  display: inline-flex;',
       '  align-items: center;',
-      '  margin-top: 8px;',
-      '  padding: 4px 10px;',
+      '  padding: 4px 11px;',
       '  border-radius: 999px;',
-      '  background: linear-gradient(180deg, #EFE0B0 0%, #D9B768 100%);',
-      '  color: #0C1411;',
+      '  background: var(--gold, #E5C882);',
+      '  color: #0B110F;',
       '  font-size: 12px;',
       '  font-weight: 800;',
+      '  font-variant-numeric: tabular-nums;',
       '}',
+      '.rk-hl-subdelta {',
+      '  font-size: 11.5px;',
+      '  color: var(--ink-soft, #B8B2A6);',
+      '  font-variant-numeric: tabular-nums;',
+      '}',
+
+      /* 来店タイムライン＆リアル3Dビフォーアフター比較プレート */
       '.rk-visit-card {',
-      '  background: rgba(12, 20, 17, 0.72);',
-      '  border: 1px solid rgba(244, 239, 230, 0.12);',
-      '  border-radius: 15px;',
-      '  padding: 12px;',
+      '  background: var(--bg, #0C1411);',
+      '  border: 1px solid var(--border, rgba(244, 239, 230, 0.12));',
+      '  border-radius: 16px;',
+      '  padding: 13px;',
       '  margin-bottom: 10px;',
       '}',
       '.rk-visit-head {',
@@ -1862,9 +2181,10 @@
       '.rk-visit-type {',
       '  font-size: 10.5px;',
       '  font-weight: 700;',
-      '  padding: 3px 8px;',
+      '  padding: 3px 9px;',
       '  border-radius: 999px;',
-      '  background: rgba(244, 239, 230, 0.08);',
+      '  background: var(--surface-2, #182621);',
+      '  border: 1px solid var(--border, rgba(244, 239, 230, 0.12));',
       '  color: var(--ink-soft, #B8B2A6);',
       '}',
       '.rk-motion-chips {',
@@ -1875,34 +2195,40 @@
       '}',
       '.rk-motion-chip {',
       '  appearance: none;',
-      '  border: 1px solid rgba(229, 200, 130, 0.34);',
-      '  background: rgba(30, 68, 51, 0.55);',
+      '  border: 1px solid var(--border, rgba(244, 239, 230, 0.18));',
+      '  background: var(--surface-2, #182621);',
       '  color: var(--ink, #F4EFE6);',
       '  border-radius: 10px;',
-      '  min-height: 40px;',
-      '  padding: 6px 10px;',
+      '  min-height: 44px;',
+      '  padding: 6px 11px;',
       '  font-size: 12px;',
       '  font-weight: 700;',
       '  cursor: pointer;',
       '  display: inline-flex;',
       '  align-items: center;',
-      '  gap: 5px;',
+      '  gap: 6px;',
+      '  transition: border-color 0.15s ease;',
       '}',
+      '.rk-motion-chip:hover { border-color: var(--gold, #E5C882); }',
       '.rk-photo-pair {',
       '  display: grid;',
       '  grid-template-columns: 1fr 1fr;',
       '  gap: 8px;',
-      '  margin: 9px 0;',
+      '  margin: 10px 0;',
       '}',
       '.rk-photo-box {',
-      '  border: 1px solid rgba(244, 239, 230, 0.14);',
-      '  border-radius: 12px;',
+      '  position: relative;',
+      '  border: 1px solid var(--border, rgba(244, 239, 230, 0.16));',
+      '  border-radius: 13px;',
       '  overflow: hidden;',
-      '  background: #080E0C;',
+      '  background: #0B110F;',
       '  cursor: pointer;',
       '  padding: 0;',
       '  text-align: left;',
+      '  transition: border-color 0.16s ease, transform 0.12s ease;',
       '}',
+      '.rk-photo-box:active { transform: scale(0.99); }',
+      '.rk-photo-box:hover { border-color: var(--gold, #E5C882); }',
       '.rk-photo-box img {',
       '  width: 100%;',
       '  height: 164px;',
@@ -1911,25 +2237,35 @@
       '  display: block;',
       '}',
       '.rk-photo-cap {',
+      '  display: flex;',
+      '  align-items: center;',
+      '  justify-content: space-between;',
+      '  gap: 6px;',
       '  font-size: 11px;',
       '  font-weight: 700;',
-      '  color: var(--ink-soft, #B8B2A6);',
-      '  padding: 5px 8px;',
+      '  letter-spacing: 0.03em;',
+      '  color: #E6E1D7;',
+      '  background: rgba(11, 17, 15, 0.94);',
+      '  border-top: 1px solid rgba(244, 239, 230, 0.1);',
+      '  padding: 6px 9px;',
       '}',
+      '.rk-photo-cap-after { color: #E5C882; }',
       '.rk-metrics-table {',
       '  display: flex;',
       '  flex-direction: column;',
-      '  gap: 5px;',
-      '  margin: 8px 0;',
-      '  background: rgba(24, 38, 33, 0.65);',
-      '  border-radius: 11px;',
-      '  padding: 8px 10px;',
+      '  gap: 6px;',
+      '  margin: 9px 0;',
+      '  background: var(--surface, #121D19);',
+      '  border: 1px solid var(--border, rgba(244, 239, 230, 0.1));',
+      '  border-radius: 12px;',
+      '  padding: 9px 11px;',
       '}',
       '.rk-metric-row {',
       '  display: flex;',
       '  align-items: center;',
       '  justify-content: space-between;',
       '  font-size: 12px;',
+      '  color: var(--ink-soft, #B8B2A6);',
       '  gap: 8px;',
       '}',
       '.rk-metric-vals {',
@@ -1940,66 +2276,92 @@
       '.rk-note-text {',
       '  font-size: 12.5px;',
       '  color: var(--ink-soft, #B8B2A6);',
-      '  line-height: 1.6;',
+      '  line-height: 1.65;',
       '  white-space: pre-wrap;',
-      '  margin-top: 6px;',
+      '  margin-top: 7px;',
       '}',
       '.rk-form-box {',
-      '  background: rgba(12, 20, 17, 0.85);',
-      '  border: 1px solid rgba(229, 200, 130, 0.34);',
-      '  border-radius: 15px;',
-      '  padding: 13px;',
+      '  background: var(--bg, #0C1411);',
+      '  border: 1px solid var(--gold, #E5C882);',
+      '  border-radius: 16px;',
+      '  padding: 14px;',
       '  margin: 10px 0;',
       '  display: flex;',
       '  flex-direction: column;',
-      '  gap: 9px;',
+      '  gap: 10px;',
       '}',
-      '.rk-field-label {',
-      '  display: block;',
-      '  font-size: 12px;',
-      '  font-weight: 700;',
-      '  color: var(--gold, #E5C882);',
-      '  margin-bottom: 4px;',
-      '}',
+
+      /* ボトム浮遊トースト（画面中央被り完全防止・4秒自動消去＋押しやすい×ボタン） */
       '.rk-toast {',
       '  position: fixed;',
-      '  left: 50%;',
       '  bottom: calc(18px + env(safe-area-inset-bottom));',
+      '  left: 50%;',
       '  transform: translateX(-50%);',
-      '  z-index: 9990;',
-      '  width: min(366px, calc(100vw - 24px));',
-      '  background: #182621;',
+      '  max-width: min(360px, calc(100vw - 24px));',
+      '  width: max-content;',
+      '  z-index: 900;',
+      '  background: var(--surface-2, #182621);',
       '  border: 1px solid var(--gold, #E5C882);',
       '  color: var(--ink, #F4EFE6);',
-      '  border-radius: 14px;',
-      '  padding: 11px 14px;',
-      '  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);',
+      '  border-radius: 15px;',
+      '  padding: 6px 6px 6px 14px;',
+      '  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);',
       '  display: flex;',
       '  align-items: center;',
-      '  justify-content: space-between;',
-      '  gap: 10px;',
+      '  gap: 8px;',
       '  font-size: 12.5px;',
-      '  line-height: 1.45;',
-      '  font-weight: 700;',
+      '  line-height: 1.4;',
+      '  font-weight: 600;',
+      '  animation: rkToastIn 0.2s cubic-bezier(0.22, 1, 0.36, 1);',
+      '}',
+      '.rk-toast-dot {',
+      '  width: 7px;',
+      '  height: 7px;',
+      '  border-radius: 999px;',
+      '  background: var(--gold, #E5C882);',
+      '  flex-shrink: 0;',
+      '}',
+      '.rk-toast-msg {',
+      '  flex: 1;',
+      '  min-width: 0;',
       '}',
       '.rk-toast-btn {',
       '  appearance: none;',
       '  border: 0;',
       '  border-radius: 999px;',
       '  background: var(--gold, #E5C882);',
-      '  color: #0C1411;',
-      '  font-size: 12px;',
+      '  color: #0B110F;',
+      '  font-size: 11.5px;',
       '  font-weight: 800;',
-      '  padding: 6px 11px;',
-      '  min-height: 34px;',
+      '  padding: 0 12px;',
+      '  min-height: 36px;',
       '  cursor: pointer;',
       '  white-space: nowrap;',
+      '  flex-shrink: 0;',
       '}',
+      '.rk-toast-close {',
+      '  appearance: none;',
+      '  border: 0;',
+      '  background: transparent;',
+      '  color: var(--ink-soft, #B8B2A6);',
+      '  width: 44px;',
+      '  height: 44px;',
+      '  margin: -4px -2px -4px -4px;',
+      '  border-radius: 999px;',
+      '  display: inline-flex;',
+      '  align-items: center;',
+      '  justify-content: center;',
+      '  cursor: pointer;',
+      '  flex-shrink: 0;',
+      '}',
+      '.rk-toast-close:active { background: rgba(255, 255, 255, 0.08); }',
+
+      /* ライトボックス */
       '.rk-lightbox {',
       '  position: fixed;',
       '  inset: 0;',
       '  z-index: 9995;',
-      '  background: rgba(6, 10, 9, 0.92);',
+      '  background: rgba(6, 10, 9, 0.94);',
       '  display: flex;',
       '  flex-direction: column;',
       '  align-items: center;',
@@ -2009,9 +2371,16 @@
       '}',
       '.rk-lightbox img {',
       '  max-width: 100%;',
-      '  max-height: 75dvh;',
+      '  max-height: 74dvh;',
       '  border-radius: 14px;',
-      '  border: 1px solid rgba(244, 239, 230, 0.2);',
+      '  border: 1px solid rgba(244, 239, 230, 0.18);',
+      '  background: #0B110F;',
+      '}',
+      '.rk-lightbox-cap {',
+      '  font-size: 13px;',
+      '  color: #E5C882;',
+      '  font-weight: 700;',
+      '  letter-spacing: 0.03em;',
       '}',
       '.rk-empty {',
       '  text-align: center;',
@@ -2020,6 +2389,13 @@
       '  font-size: 13px;',
       '  line-height: 1.65;',
       '}',
+      '.rk-footnote {',
+      '  margin-top: 10px;',
+      '  text-align: center;',
+      '  font-size: 11px;',
+      '  color: var(--ink-dim, #8D887E);',
+      '}',
+
       '@media (min-width: 820px) {',
       '  .rk-split-grid {',
       '    display: grid;',
@@ -2035,35 +2411,47 @@
       '  }',
       '  .rk-mobile-only { display: none !important; }',
       '}',
-      '/* Warm Linen (ivory) Light Salon Theme Overrides */',
+
+      /* Warm Linen (ivory) 明色サロンテーマ精緻調整 */
       '[data-brand-theme="ivory"] .rk-subtabs {',
-      '  background: var(--surface-2, #EFE9DE);',
+      '  background: #EFE9DE;',
       '  border-color: rgba(27, 36, 31, 0.14);',
       '}',
       '[data-brand-theme="ivory"] .rk-subtab.is-active {',
-      '  background: var(--forest, #1B3B2B);',
+      '  background: #1B3B2B;',
       '  color: #FFFFFF;',
-      '  border-color: var(--gold, #9E7628);',
-      '  box-shadow: 0 4px 12px rgba(27, 59, 43, 0.18);',
+      '  border-color: #9E7628;',
+      '  box-shadow: 0 4px 12px rgba(27, 59, 43, 0.16);',
+      '}',
+      '[data-brand-theme="ivory"] .rk-count-badge {',
+      '  background: #FFFFFF;',
+      '  border-color: rgba(27, 36, 31, 0.14);',
+      '  color: #8A651D;',
       '}',
       '[data-brand-theme="ivory"] .rk-subtab.is-active .rk-count-badge {',
-      '  background: rgba(255, 255, 255, 0.22);',
+      '  background: rgba(255, 255, 255, 0.2);',
+      '  border-color: rgba(255, 255, 255, 0.28);',
       '  color: #FFFFFF;',
       '}',
       '[data-brand-theme="ivory"] .rk-card {',
       '  background: #FFFFFF;',
       '  border-color: rgba(27, 36, 31, 0.13);',
-      '  box-shadow: 0 8px 24px rgba(27, 36, 31, 0.06);',
+      '  box-shadow: 0 8px 24px rgba(27, 36, 31, 0.05);',
       '}',
       '[data-brand-theme="ivory"] .rk-input,',
       '[data-brand-theme="ivory"] .rk-textarea {',
-      '  background: #FAF7F1;',
-      '  border-color: rgba(27, 36, 31, 0.22);',
+      '  background: #FFFFFF;',
+      '  border-color: rgba(27, 36, 31, 0.24);',
       '  color: #1B241F;',
       '}',
+      '[data-brand-theme="ivory"] .rk-input:focus,',
+      '[data-brand-theme="ivory"] .rk-textarea:focus {',
+      '  border-color: #9E7628;',
+      '  box-shadow: 0 0 0 3px rgba(158, 118, 40, 0.14);',
+      '}',
       '[data-brand-theme="ivory"] .rk-preset-btn {',
-      '  background: #F4EFE5;',
-      '  border-color: rgba(158, 118, 40, 0.34);',
+      '  background: #FAF7F1;',
+      '  border-color: rgba(27, 36, 31, 0.16);',
       '  color: #1B241F;',
       '}',
       '[data-brand-theme="ivory"] .rk-preset-btn.is-active {',
@@ -2071,28 +2459,37 @@
       '  border-color: #9E7628;',
       '  color: #FFFFFF;',
       '}',
+      '[data-brand-theme="ivory"] .rk-preset-btn.is-active .rk-preset-sub {',
+      '  color: #EFE0B0;',
+      '}',
       '[data-brand-theme="ivory"] .rk-chip {',
       '  background: #FAF7F1;',
-      '  border-color: rgba(27, 36, 31, 0.18);',
-      '  color: #36403A;',
+      '  border-color: rgba(27, 36, 31, 0.16);',
+      '  color: #2E3832;',
       '}',
       '[data-brand-theme="ivory"] .rk-chip.is-selected {',
       '  background: #1B3B2B;',
       '  border-color: #9E7628;',
       '  color: #FFFFFF;',
-      '  box-shadow: inset 0 0 0 1px rgba(229, 200, 130, 0.35);',
       '}',
-      '[data-brand-theme="ivory"] .rk-chip.is-selected .rk-chip-dot {',
+      '[data-brand-theme="ivory"] .rk-chip.is-selected .rk-chip-check {',
       '  background: #E5C882;',
       '  border-color: #E5C882;',
+      '  color: #1B3B2B;',
       '}',
       '[data-brand-theme="ivory"] .rk-clear-btn {',
       '  border-color: rgba(27, 36, 31, 0.22);',
-      '  color: #4D5750;',
+      '  color: #3E4842;',
+      '}',
+      '[data-brand-theme="ivory"] .rk-inline-pill-btn {',
+      '  background: #FAF5E8;',
+      '  border-color: rgba(158, 118, 40, 0.36);',
+      '  color: #8A651D;',
       '}',
       '[data-brand-theme="ivory"] .rk-chain-banner {',
-      '  background: #FAF5E8;',
-      '  border-color: rgba(158, 118, 40, 0.38);',
+      '  background: #FCF8EE;',
+      '  border-color: rgba(158, 118, 40, 0.28);',
+      '  border-left-color: #9E7628;',
       '}',
       '[data-brand-theme="ivory"] .rk-rec-card,',
       '[data-brand-theme="ivory"] .rk-visit-card,',
@@ -2101,9 +2498,17 @@
       '  border-color: rgba(27, 36, 31, 0.14);',
       '}',
       '[data-brand-theme="ivory"] .rk-step-pill {',
+      '  background: #FFFFFF;',
+      '  border-color: rgba(158, 118, 40, 0.36);',
+      '  color: #1B241F;',
+      '}',
+      '[data-brand-theme="ivory"] .rk-step-pill-num {',
       '  background: #1B3B2B;',
-      '  border-color: #9E7628;',
-      '  color: #F7E7BE;',
+      '  color: #EFE0B0;',
+      '}',
+      '[data-brand-theme="ivory"] .rk-pro-badge {',
+      '  background: #1B3B2B;',
+      '  color: #EFE0B0;',
       '}',
       '[data-brand-theme="ivory"] .rk-talk-box {',
       '  background: #FFFFFF;',
@@ -2112,7 +2517,7 @@
       '  box-shadow: inset 0 0 0 1px rgba(27, 36, 31, 0.08);',
       '}',
       '[data-brand-theme="ivory"] .rk-btn {',
-      '  background: #F4EFE5;',
+      '  background: #FAF7F1;',
       '  border-color: rgba(27, 36, 31, 0.18);',
       '  color: #1B241F;',
       '}',
@@ -2120,7 +2525,7 @@
       '  background: linear-gradient(180deg, #254E3A 0%, #1B3B2B 100%);',
       '  border-color: #9E7628;',
       '  color: #FFFFFF;',
-      '  box-shadow: 0 6px 18px rgba(27, 59, 43, 0.22);',
+      '  box-shadow: 0 6px 16px rgba(27, 59, 43, 0.2);',
       '}',
       '[data-brand-theme="ivory"] .rk-btn-forest {',
       '  background: #1B3B2B;',
@@ -2128,42 +2533,48 @@
       '  color: #FFFFFF;',
       '}',
       '[data-brand-theme="ivory"] .rk-btn-danger {',
-      '  background: rgba(184, 51, 59, 0.10);',
-      '  border-color: rgba(184, 51, 59, 0.38);',
+      '  background: rgba(184, 51, 59, 0.08);',
+      '  border-color: rgba(184, 51, 59, 0.34);',
       '  color: #9D2D34;',
       '}',
       '[data-brand-theme="ivory"] .rk-privacy-badge {',
-      '  background: #EFF5F1;',
-      '  border-color: rgba(27, 59, 43, 0.22);',
-      '  color: #1B3B2B;',
+      '  background: #F4F7F5;',
+      '  border-color: rgba(27, 59, 43, 0.18);',
+      '  color: #263A30;',
       '}',
       '[data-brand-theme="ivory"] .rk-client-item {',
-      '  background: #FFFFFF;',
+      '  background: #FAF7F1;',
       '  border-color: rgba(27, 36, 31, 0.14);',
       '  color: #1B241F;',
       '}',
       '[data-brand-theme="ivory"] .rk-client-item.is-active {',
-      '  background: #F4EFE5;',
+      '  background: #FFFFFF;',
       '  border-color: #9E7628;',
+      '  box-shadow: 0 4px 14px rgba(158, 118, 40, 0.12);',
       '}',
       '[data-brand-theme="ivory"] .rk-pill-sample {',
-      '  background: rgba(58, 98, 136, 0.12);',
+      '  background: rgba(58, 98, 136, 0.1);',
       '  color: #2E5172;',
-      '  border-color: rgba(58, 98, 136, 0.30);',
+      '  border-color: rgba(58, 98, 136, 0.28);',
       '}',
       '[data-brand-theme="ivory"] .rk-pill-selected {',
-      '  background: rgba(158, 118, 40, 0.15);',
-      '  color: #7D5B1A;',
-      '  border-color: rgba(158, 118, 40, 0.45);',
+      '  background: #1B3B2B;',
+      '  color: #EFE0B0;',
+      '  border-color: #9E7628;',
+      '}',
+      '[data-brand-theme="ivory"] .rk-angle-mini {',
+      '  background: #FFFFFF;',
+      '  border-color: rgba(158, 118, 40, 0.34);',
+      '  color: #8A651D;',
       '}',
       '[data-brand-theme="ivory"] .rk-tag {',
       '  background: #EFE9DE;',
       '  border-color: rgba(27, 36, 31, 0.12);',
-      '  color: #4D5750;',
+      '  color: #454F49;',
       '}',
       '[data-brand-theme="ivory"] .rk-highlight-box {',
-      '  background: linear-gradient(135deg, #FBF6EA 0%, #F2ECE0 100%);',
-      '  border-color: rgba(158, 118, 40, 0.46);',
+      '  background: linear-gradient(135deg, #FCF8EE 0%, #F4EFE4 100%);',
+      '  border-color: rgba(158, 118, 40, 0.45);',
       '}',
       '[data-brand-theme="ivory"] .rk-hl-col {',
       '  background: #FFFFFF;',
@@ -2174,25 +2585,31 @@
       '  color: #FFFFFF;',
       '}',
       '[data-brand-theme="ivory"] .rk-visit-type {',
-      '  background: #EFE9DE;',
-      '  color: #4D5750;',
+      '  background: #FFFFFF;',
+      '  border-color: rgba(27, 36, 31, 0.14);',
+      '  color: #454F49;',
       '}',
       '[data-brand-theme="ivory"] .rk-motion-chip {',
-      '  background: #1B3B2B;',
-      '  border-color: #9E7628;',
-      '  color: #FFFFFF;',
+      '  background: #FFFFFF;',
+      '  border-color: rgba(27, 59, 43, 0.24);',
+      '  color: #1B3B2B;',
       '}',
       '[data-brand-theme="ivory"] .rk-metrics-table {',
       '  background: #FFFFFF;',
-      '  border: 1px solid rgba(27, 36, 31, 0.10);',
-      '}',
-      '[data-brand-theme="ivory"] .rk-photo-cap {',
-      '  color: #F4EFE6;',
+      '  border-color: rgba(27, 36, 31, 0.12);',
       '}',
       '[data-brand-theme="ivory"] .rk-toast {',
       '  background: #1B3B2B;',
       '  color: #FFFFFF;',
       '  border-color: #E5C882;',
+      '  box-shadow: 0 12px 30px rgba(27, 59, 43, 0.32);',
+      '}',
+      '[data-brand-theme="ivory"] .rk-toast-btn {',
+      '  background: #E5C882;',
+      '  color: #1B3B2B;',
+      '}',
+      '[data-brand-theme="ivory"] .rk-toast-close {',
+      '  color: rgba(255, 255, 255, 0.78);',
       '}',
     ].join('\n');
 
@@ -2220,7 +2637,12 @@
         '" data-rk-action="preset" data-preset="' +
         esc(p.id) +
         '">' +
-        esc(p.label) +
+        '<span>' +
+        esc(p.shortLabel || p.label) +
+        '</span>' +
+        '<span class="rk-preset-sub">' +
+        esc(p.desc) +
+        '</span>' +
         '</button>'
       );
     }).join('');
@@ -2234,8 +2656,10 @@
         esc(opt.id) +
         '" aria-pressed="' +
         (sel ? 'true' : 'false') +
-        '"><span class="rk-chip-dot"></span><span>' +
-        esc(opt.label) +
+        '"><span class="rk-chip-check">' +
+        ICON_CHECK_SM +
+        '</span><span class="rk-chip-text">' +
+        esc(opt.chipLabel || opt.label) +
         '</span></button>'
       );
     }).join('');
@@ -2249,8 +2673,10 @@
         esc(opt.id) +
         '" aria-pressed="' +
         (sel ? 'true' : 'false') +
-        '"><span class="rk-chip-dot"></span><span>' +
-        esc(opt.label) +
+        '"><span class="rk-chip-check">' +
+        ICON_CHECK_SM +
+        '</span><span class="rk-chip-text">' +
+        esc(opt.chipLabel || opt.label) +
         '</span></button>'
       );
     }).join('');
@@ -2258,10 +2684,9 @@
     var activeClientHint = '';
     if (state.activeClient && normalizeClientName(state.activeClient.name) !== displayName) {
       activeClientHint =
-        '<div style="margin-top:6px;">' +
-        '<button type="button" class="rk-clear-btn" data-rk-action="fill-active-client">選択中の「' +
+        '<button type="button" class="rk-inline-pill-btn" data-rk-action="fill-active-client">' +
         esc(state.activeClient.name) +
-        '」様を反映</button></div>';
+        ' 様を反映</button>';
     }
 
     var cardsHtml = rec.items
@@ -2273,8 +2698,13 @@
           '<article class="rk-rec-card">' +
           '  <div class="rk-rec-top">' +
           '    <span class="rk-step-pill">' +
-          esc(item.stepMeta.badge) +
+          '      <span class="rk-step-pill-num">' +
+          esc(item.stepMeta.num || String(item.stepMeta.step)) +
           '</span>' +
+          '      <span>' +
+          esc(item.stepMeta.shortBadge || item.stepMeta.badge) +
+          '</span>' +
+          '    </span>' +
           '    ' +
           proBadge +
           '  </div>' +
@@ -2289,6 +2719,9 @@
           '" alt="' +
           esc(info.name) +
           '" loading="lazy" />' +
+          '      <span class="rk-thumb-play">' +
+          ICON_PLAY +
+          '</span>' +
           '    </button>' +
           '    <div>' +
           '      <div class="rk-rec-name">' +
@@ -2319,27 +2752,31 @@
       '    <div class="rk-card-head">' +
       '      <div>' +
       '        <h2 class="rk-title">30秒カウンセリング問診ナビ</h2>' +
-      '        <p class="rk-subtitle">気になる場所と日常のクセを選ぶだけで、説明しやすい3動作の順番を自動で組み立てます。</p>' +
+      '        <p class="rk-subtitle">気になる部位と日常のクセを選ぶと、説明順の3動作を自動で組み立てます。</p>' +
       '      </div>' +
       (state.selectedAreas.length || state.selectedHabits.length
-        ? '<button type="button" class="rk-clear-btn" data-rk-action="clear-counseling">リセット</button>'
+        ? '<button type="button" class="rk-clear-btn" data-rk-action="clear-counseling">' +
+          ICON_RESET +
+          '<span>リセット</span></button>'
         : '') +
       '    </div>' +
-      '    <label class="rk-field-label" for="rk-client-name-input">お客様のお名前（任意）</label>' +
+      '    <div class="rk-name-row">' +
+      '      <label class="rk-field-label" for="rk-client-name-input">お客様のお名前（任意）</label>' +
+      activeClientHint +
+      '    </div>' +
       '    <input id="rk-client-name-input" class="rk-input" type="text" placeholder="例：佐藤 美咲 様" value="' +
       esc(state.clientNameInput) +
       '" autocomplete="off" />' +
-      activeClientHint +
-      '    <div class="rk-step-heading"><span class="rk-step-title">1タップお試しプリセット</span><span class="rk-step-hint">よくある3タイプ</span></div>' +
+      '    <div class="rk-step-heading"><span class="rk-step-title">お試しプリセット</span><span class="rk-step-hint">1タップ反映</span></div>' +
       '    <div class="rk-presets">' +
       presetsHtml +
       '</div>' +
-      '    <div class="rk-step-heading"><span class="rk-step-title">Step 1：気になる場所を選ぶ</span><span class="rk-step-hint">複数選択OK</span></div>' +
+      '    <div class="rk-step-heading"><span class="rk-step-title"><span class="rk-step-num">01</span>気になる場所</span><span class="rk-step-hint">複数選択OK</span></div>' +
       '    <div class="rk-chip-grid">' +
       areasHtml +
       '</div>' +
-      '    <div class="rk-step-heading"><span class="rk-step-title">Step 2：よくある日常のクセ・動き</span><span class="rk-step-hint">複数選択OK</span></div>' +
-      '    <div class="rk-chip-grid">' +
+      '    <div class="rk-step-heading"><span class="rk-step-title"><span class="rk-step-num">02</span>日常のクセ・動き</span><span class="rk-step-hint">複数選択OK</span></div>' +
+      '    <div class="rk-chip-grid rk-chip-grid--habits">' +
       habitsHtml +
       '</div>' +
       '  </section>' +
@@ -2351,7 +2788,7 @@
       '体のクセ3選（説明の順番）</h2>' +
       '        <p class="rk-subtitle">' +
       (rec.isDefault
-        ? '左のチップを選ぶと全30動作から自動で最適化されます。'
+        ? '上のチップを選ぶと全30動作から自動で最適化されます。'
         : '土台 → 連動 → 負担集中の流れで、納得感高く説明できる3動作を選びました。') +
       '</p>' +
       '      </div>' +
@@ -2367,11 +2804,16 @@
       '</div>' +
       '    <div class="rk-actions-stack">' +
       '      <button type="button" class="rk-btn rk-btn-primary" data-rk-action="start-guided">' +
-      '        この3動作で説明スタート（1/3 → 3/3）' +
+      ICON_PLAY +
+      '        <span>この3動作で説明スタート（1/3 → 3/3）</span>' +
       '      </button>' +
       '      <div class="rk-actions-row">' +
-      '        <button type="button" class="rk-btn rk-btn-forest" data-rk-action="open-qr-rec">この3動作でQR説明書を作成</button>' +
-      '        <button type="button" class="rk-btn" data-rk-action="save-rec-karte">お客様カルテに保存</button>' +
+      '        <button type="button" class="rk-btn rk-btn-forest" data-rk-action="open-qr-rec">' +
+      ICON_QR +
+      '<span>QR説明書を作成</span></button>' +
+      '        <button type="button" class="rk-btn" data-rk-action="save-rec-karte">' +
+      ICON_BOOKMARK +
+      '<span>カルテに保存</span></button>' +
       '      </div>' +
       '    </div>' +
       lockHint +
@@ -2438,7 +2880,7 @@
           '  <div class="rk-hl-grid">' +
           '    <div class="rk-hl-col">' +
           '      <div class="rk-hl-col-label">前回（' +
-          esc(hl.prevDate) +
+          esc(normalizeIsoDate(hl.prevDate)) +
           '）</div>' +
           '      <div class="rk-hl-val">' +
           esc(hl.prevBeforeVal) +
@@ -2448,7 +2890,7 @@
           '    </div>' +
           '    <div class="rk-hl-col">' +
           '      <div class="rk-hl-col-label">今回（' +
-          esc(hl.latestDate) +
+          esc(normalizeIsoDate(hl.latestDate)) +
           '）</div>' +
           '      <div class="rk-hl-val">' +
           esc(hl.latestBeforeVal) +
@@ -2457,14 +2899,14 @@
           '</div>' +
           '    </div>' +
           '  </div>' +
+          '  <div class="rk-hl-footer">' +
           (hl.totalDeltaText
-            ? '<div class="rk-hl-delta">トータル変化 ' + esc(hl.totalDeltaText) + '</div>'
+            ? '<span class="rk-hl-delta">トータル変化 ' + esc(hl.totalDeltaText) + '</span>'
             : '') +
           (hl.arrivalDeltaText
-            ? '<span style="font-size:11.5px;color:var(--ink-soft,#B8B2A6);margin-left:8px;">来院時の定着差 ' +
-              esc(hl.arrivalDeltaText) +
-              '</span>'
+            ? '<span class="rk-hl-subdelta">来院時の定着差 ' + esc(hl.arrivalDeltaText) + '</span>'
             : '') +
+          '  </div>' +
           '</div>';
       } else {
         highlightHtml =
@@ -2472,7 +2914,7 @@
           '  <div class="rk-chain-kicker">最新チェックの変化（' +
           esc(hl.label) +
           ' / ' +
-          esc(hl.latestDate) +
+          esc(normalizeIsoDate(hl.latestDate)) +
           '）</div>' +
           '  <div class="rk-hl-val" style="margin-top:4px;">ケア前 ' +
           esc(hl.latestBeforeVal) +
@@ -2480,7 +2922,7 @@
           esc(hl.latestAfterVal) +
           '</div>' +
           (hl.sessionDeltaText
-            ? '<div class="rk-hl-delta">前後の変化 ' + esc(hl.sessionDeltaText) + '</div>'
+            ? '<div class="rk-hl-footer"><span class="rk-hl-delta">前後の変化 ' + esc(hl.sessionDeltaText) + '</span></div>'
             : '') +
           '</div>';
       }
@@ -2515,13 +2957,15 @@
           var info = getScenarioInfo(k);
           var picked = state.visitDraftMotions.indexOf(k) !== -1;
           return (
-            '<button type="button" class="rk-chip' +
+            '<button type="button" class="rk-chip rk-chip--picker' +
             (picked ? ' is-selected' : '') +
-            '" style="min-height:38px;padding:6px 10px;font-size:12px;" data-rk-action="toggle-draft-motion" data-key="' +
+            '" data-rk-action="toggle-draft-motion" data-key="' +
             esc(k) +
-            '">' +
+            '"><span class="rk-chip-check">' +
+            ICON_CHECK_SM +
+            '</span><span class="rk-chip-text">' +
             esc(info.name) +
-            '</button>'
+            '</span></button>'
           );
         })
         .join('');
@@ -2534,7 +2978,7 @@
         esc(fmtDate(new Date())) +
         '" /></div>' +
         '  <div><label class="rk-field-label">関連する3D動作（最大3つ）</label>' +
-        '    <div class="rk-chip-grid" style="max-height:150px;overflow-y:auto;padding:2px 0;">' +
+        '    <div class="rk-chip-grid" style="max-height:164px;overflow-y:auto;padding:2px 0;">' +
         motionPickers +
         '</div></div>' +
         '  <div><label class="rk-field-label" for="rk-visit-note">担当メモ・宿題</label>' +
@@ -2556,6 +3000,7 @@
     var visitsHtml = visits.length
       ? visits
           .map(function (v) {
+            var normVisitDate = v.date ? normalizeIsoDate(v.date) : '-';
             var motionChips = (v.motions || [])
               .map(function (mk) {
                 var info = getScenarioInfo(mk);
@@ -2563,38 +3008,52 @@
                   '<button type="button" class="rk-motion-chip" data-rk-action="jump-motion" data-key="' +
                   esc(mk) +
                   '">' +
-                  '<span>▶</span><span>' +
+                  ICON_PLAY +
+                  '<span>' +
                   esc(info.name) +
                   '</span>' +
                   (info.tier === 'pro'
-                    ? '<span class="rk-pro-badge" style="font-size:9px;padding:1px 5px;">PRO</span>'
+                    ? '<span class="rk-pro-badge" style="font-size:9px;padding:1px 6px;">PRO</span>'
                     : '') +
                   '</button>'
                 );
               })
               .join('');
 
+            var bThumb =
+              v.posture &&
+              (v.posture.beforeThumb ||
+                (client.isSample && v.id === 'vis_sample_2' ? SAMPLE_BEFORE_THUMB : ''));
+            var aThumb =
+              v.posture &&
+              (v.posture.afterThumb ||
+                (client.isSample && v.id === 'vis_sample_2' ? SAMPLE_AFTER_THUMB : ''));
+
             var photosHtml = '';
-            if (v.posture && (v.posture.beforeThumb || v.posture.afterThumb)) {
+            if (bThumb || aThumb) {
               photosHtml =
                 '<div class="rk-photo-pair">' +
-                (v.posture.beforeThumb
+                (bThumb
                   ? '<button type="button" class="rk-photo-box" data-rk-action="open-lightbox" data-src="' +
-                    esc(v.posture.beforeThumb) +
+                    esc(bThumb) +
                     '" data-cap="' +
-                    esc(v.date + ' ケア前') +
+                    esc(normVisitDate + ' ケア前') +
                     '"><img src="' +
-                    esc(v.posture.beforeThumb) +
-                    '" alt="ケア前" /><div class="rk-photo-cap">ケア前</div></button>'
+                    esc(bThumb) +
+                    '" alt="ケア前" loading="lazy" /><div class="rk-photo-cap"><span>ケア前</span>' +
+                    ICON_EXPAND +
+                    '</div></button>'
                   : '') +
-                (v.posture.afterThumb
+                (aThumb
                   ? '<button type="button" class="rk-photo-box" data-rk-action="open-lightbox" data-src="' +
-                    esc(v.posture.afterThumb) +
+                    esc(aThumb) +
                     '" data-cap="' +
-                    esc(v.date + ' ケア後') +
+                    esc(normVisitDate + ' ケア後') +
                     '"><img src="' +
-                    esc(v.posture.afterThumb) +
-                    '" alt="ケア後" /><div class="rk-photo-cap">ケア後</div></button>'
+                    esc(aThumb) +
+                    '" alt="ケア後" loading="lazy" /><div class="rk-photo-cap rk-photo-cap-after"><span>ケア後</span>' +
+                    ICON_EXPAND +
+                    '</div></button>'
                   : '') +
                 '</div>';
             }
@@ -2604,7 +3063,7 @@
               '  <div class="rk-visit-head">' +
               '    <div style="display:flex;align-items:center;gap:7px;">' +
               '      <span class="rk-visit-date">' +
-              esc(v.date ? normalizeIsoDate(v.date) : '-') +
+              esc(normVisitDate) +
               '</span>' +
               '      <span class="rk-visit-type">' +
               esc(typeLabelMap[v.type] || '来店記録') +
@@ -2622,7 +3081,7 @@
             );
           })
           .join('')
-      : '<div class="rk-empty">まだ来店記録がありません。「新しい来店メモを追加」または「姿勢チェック」から記録できます。</div>';
+      : '<div class="rk-empty">まだ来店記録がありません。「新しい来店メモ」または「姿勢チェック」から記録できます。</div>';
 
     var deleteControl =
       state.confirmDeleteClientId === client.id
@@ -2639,7 +3098,9 @@
     return (
       '<section class="rk-card">' +
       '  <div class="rk-mobile-only" style="margin-bottom:10px;">' +
-      '    <button type="button" class="rk-clear-btn" data-rk-action="back-to-list">← お客様一覧へ戻る</button>' +
+      '    <button type="button" class="rk-clear-btn" data-rk-action="back-to-list">' +
+      ICON_ARROW_LEFT +
+      '<span>お客様一覧へ戻る</span></button>' +
       '  </div>' +
       '  <div class="rk-card-head">' +
       '    <div>' +
@@ -2672,10 +3133,16 @@
       editMemoFormHtml +
       highlightHtml +
       '  <div class="rk-actions-stack" style="margin:12px 0;">' +
-      '    <button type="button" class="rk-btn rk-btn-primary" data-rk-action="open-posture-client">このお客様で姿勢チェック</button>' +
+      '    <button type="button" class="rk-btn rk-btn-primary" data-rk-action="open-posture-client">' +
+      ICON_CAMERA +
+      '<span>このお客様で姿勢チェック</span></button>' +
       '    <div class="rk-actions-row">' +
-      '      <button type="button" class="rk-btn rk-btn-forest rk-btn-sm" data-rk-action="open-qr-client">このお客様でQR説明書</button>' +
-      '      <button type="button" class="rk-btn rk-btn-sm" data-rk-action="toggle-add-visit">+ 新しい来店メモ</button>' +
+      '      <button type="button" class="rk-btn rk-btn-forest rk-btn-sm" data-rk-action="open-qr-client">' +
+      ICON_QR +
+      '<span>QR説明書を作成</span></button>' +
+      '      <button type="button" class="rk-btn rk-btn-sm" data-rk-action="toggle-add-visit">' +
+      ICON_PLUS +
+      '<span>新しい来店メモ</span></button>' +
       '    </div>' +
       '  </div>' +
       addVisitFormHtml +
@@ -2683,7 +3150,7 @@
       visits.length +
       '件</span></div>' +
       visitsHtml +
-      '  <div class="rk-subtitle" style="margin-top:10px;text-align:center;">※ お客様カルテはこの端末内だけに保存（外部サーバー送信ゼロ）</div>' +
+      '  <div class="rk-footnote">※ お客様カルテはこの端末内だけに保存（外部サーバー送信ゼロ）</div>' +
       '</section>'
     );
   }
@@ -2729,14 +3196,28 @@
             var latestDate =
               visitCount > 0 ? sortVisitsDesc(c.visits)[0].date : c.updatedAt || c.createdAt;
             var hl = getPostureSummaryHighlight(c);
+            var hasPhotos = (c.visits || []).some(function (v) {
+              return (
+                v &&
+                v.posture &&
+                (v.posture.beforeThumb ||
+                  v.posture.afterThumb ||
+                  (c.isSample && v.id === 'vis_sample_2'))
+              );
+            });
             var angleSummary = hl
-              ? '<div class="rk-angle-mini">' +
+              ? '<div class="rk-client-stat-row">' +
+                '<div class="rk-angle-mini">' +
                 esc(hl.label) +
                 ' ' +
                 esc(hl.latestBeforeVal) +
                 ' → ' +
                 esc(hl.latestAfterVal) +
                 (hl.sessionDeltaText ? ' (' + esc(hl.sessionDeltaText) + ')' : '') +
+                '</div>' +
+                (hasPhotos
+                  ? '<span class="rk-photo-indicator">' + ICON_CAMERA + '<span>比較写真</span></span>'
+                  : '') +
                 '</div>'
               : '';
 
@@ -2754,12 +3235,14 @@
               (c.isSample ? '<span class="rk-pill-sample">サンプル</span>' : '') +
               (isActive ? '<span class="rk-pill-selected">選択中</span>' : '') +
               '    </span>' +
-              '    <span style="font-size:12px;color:var(--gold,#E5C882);font-weight:700;">開く ›</span>' +
+              '    <span class="rk-client-open"><span>開く</span>' +
+              ICON_CHEVRON_RIGHT +
+              '</span>' +
               '  </div>' +
               '  <div class="rk-client-meta">来店 ' +
               visitCount +
               '回 ・ 最終 ' +
-              esc(latestDate || '-') +
+              esc(latestDate ? normalizeIsoDate(latestDate) : '-') +
               '</div>' +
               angleSummary +
               (c.tags && c.tags.length
@@ -2781,10 +3264,7 @@
 
     var privacyBadgeHtml =
       '<div class="rk-privacy-badge">' +
-      '  <svg class="rk-privacy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">' +
-      '    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>' +
-      '    <path d="M9 12l2 2 4-4"></path>' +
-      '  </svg>' +
+      ICON_SHIELD +
       '  <span>お客様カルテはこの端末内だけに保存（外部サーバー送信ゼロ）</span>' +
       '</div>';
 
@@ -2792,13 +3272,22 @@
       '<section class="rk-card">' +
       privacyBadgeHtml +
       '  <div class="rk-toolbar">' +
-      '    <input id="rk-client-search" class="rk-input" type="search" placeholder="お名前・メモ・タグで検索..." value="' +
+      '    <div class="rk-search-wrap">' +
+      ICON_SEARCH +
+      '      <input id="rk-client-search" class="rk-input" type="search" placeholder="お名前・メモ・タグで検索..." value="' +
       esc(state.searchQuery) +
       '" />' +
+      '    </div>' +
       '    <div class="rk-toolbar-btns">' +
-      '      <button type="button" class="rk-btn rk-btn-forest rk-btn-sm" data-rk-action="toggle-new-client">+ 新規お客様</button>' +
-      '      <button type="button" class="rk-btn rk-btn-sm" data-rk-action="export-backup">JSON保存</button>' +
-      '      <button type="button" class="rk-btn rk-btn-sm" data-rk-action="trigger-import">復元</button>' +
+      '      <button type="button" class="rk-btn rk-btn-forest rk-btn-sm" data-rk-action="toggle-new-client">' +
+      ICON_PLUS +
+      '<span>新規お客様</span></button>' +
+      '      <button type="button" class="rk-btn rk-btn-sm" data-rk-action="export-backup">' +
+      ICON_DOWNLOAD +
+      '<span>JSON保存</span></button>' +
+      '      <button type="button" class="rk-btn rk-btn-sm" data-rk-action="trigger-import">' +
+      ICON_UPLOAD +
+      '<span>復元</span></button>' +
       '    </div>' +
       '    <input id="rk-import-file" type="file" accept="application/json,.json" style="display:none;" />' +
       '  </div>' +
@@ -2821,24 +3310,49 @@
   }
 
   function renderToast() {
-    if (!state.container) return;
-    var existing = state.container.querySelector('.rk-toast');
-    if (existing) existing.remove();
+    if (typeof document === 'undefined') return;
+    removeToastNodes();
     if (!state.toastText) return;
+
+    var host = document.body || state.container;
+    if (!host) return;
 
     var toastEl = document.createElement('div');
     toastEl.className = 'rk-toast';
     toastEl.setAttribute('role', 'status');
+    toastEl.setAttribute('aria-live', 'polite');
     toastEl.innerHTML =
-      '<span>' +
+      '<span class="rk-toast-dot" aria-hidden="true"></span>' +
+      '<span class="rk-toast-msg">' +
       esc(state.toastText) +
       '</span>' +
       (state.toastActionLabel
         ? '<button type="button" class="rk-toast-btn" data-rk-action="toast-cta">' +
           esc(state.toastActionLabel) +
           '</button>'
-        : '');
-    state.container.appendChild(toastEl);
+        : '') +
+      '<button type="button" class="rk-toast-close" data-rk-action="toast-close" aria-label="通知を閉じる">' +
+      ICON_CLOSE +
+      '</button>';
+
+    var ctaBtn = toastEl.querySelector('[data-rk-action="toast-cta"]');
+    if (ctaBtn) {
+      ctaBtn.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        var fn = state.toastActionFn;
+        dismissToast();
+        if (typeof fn === 'function') fn();
+      });
+    }
+    var closeBtn = toastEl.querySelector('[data-rk-action="toast-close"]');
+    if (closeBtn) {
+      closeBtn.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        dismissToast();
+      });
+    }
+
+    host.appendChild(toastEl);
   }
 
   function renderLightbox() {
@@ -2850,10 +3364,12 @@
       '" alt="' +
       esc(state.lightboxCaption) +
       '" />' +
-      '  <div style="font-size:13px;color:var(--gold,#E5C882);font-weight:700;">' +
+      '  <div class="rk-lightbox-cap">' +
       esc(state.lightboxCaption) +
       '</div>' +
-      '  <button type="button" class="rk-btn rk-btn-sm" data-rk-action="close-lightbox">閉じる</button>' +
+      '  <button type="button" class="rk-btn rk-btn-sm" data-rk-action="close-lightbox">' +
+      ICON_CLOSE +
+      '<span>閉じる</span></button>' +
       '</div>'
     );
   }
@@ -2869,10 +3385,13 @@
       '  <nav class="rk-subtabs" aria-label="カウンセリングとカルテ切替">' +
       '    <button type="button" class="rk-subtab' +
       (state.subTab === 'counseling' ? ' is-active' : '') +
-      '" data-rk-action="subtab" data-tab="counseling">30秒カウンセリング</button>' +
+      '" data-rk-action="subtab" data-tab="counseling">' +
+      ICON_CLIPBOARD +
+      '<span>30秒カウンセリング</span></button>' +
       '    <button type="button" class="rk-subtab' +
       (state.subTab === 'clients' ? ' is-active' : '') +
       '" data-rk-action="subtab" data-tab="clients">' +
+      ICON_USERS +
       '      <span>お客様カルテ履歴</span>' +
       '      <span class="rk-count-badge">' +
       state.clients.length +
@@ -2965,11 +3484,14 @@
     if (action === 'toast-cta') {
       if (typeof state.toastActionFn === 'function') {
         var fn = state.toastActionFn;
-        state.toastText = '';
-        state.toastActionLabel = '';
-        state.toastActionFn = null;
+        dismissToast();
         fn();
       }
+      return;
+    }
+
+    if (action === 'toast-close') {
+      dismissToast();
       return;
     }
 
@@ -3328,7 +3850,7 @@
         return c.id === state.selectedClientId;
       });
       if (!target) return;
-      var visitDate = String(fd.get('date') || today).trim() || today;
+      var visitDate = normalizeIsoDate(fd.get('date') || today);
       var note = String(fd.get('note') || '').trim();
       var visit = {
         id: genId('vis'),
@@ -3399,7 +3921,16 @@
     });
   }
 
+  function sanitizeImportedThumb(url) {
+    if (typeof url !== 'string') return '';
+    var trimmed = url.trim();
+    if (/^data:image\/(png|jpeg|jpg|webp);base64,/i.test(trimmed)) return trimmed;
+    if (/^\.\/images\/[a-z0-9_.-]+\.(webp|png|jpg|jpeg)(\?v=[a-z0-9_.-]+)?$/i.test(trimmed)) return trimmed;
+    return '';
+  }
+
   function handleImportBackupFile(file) {
+    if (!requireProKarte()) return;
     var reader = new FileReader();
     reader.onload = function () {
       try {
@@ -3420,6 +3951,14 @@
         // 既存データと安全マージ
         Promise.all(
           validList.map(function (cli) {
+            var safeVisits = (Array.isArray(cli.visits) ? cli.visits : []).map(function (v) {
+              if (!v || typeof v !== 'object') return null;
+              var nextV = Object.assign({}, v);
+              if (nextV.date) nextV.date = normalizeIsoDate(nextV.date);
+              if (nextV.beforeThumb) nextV.beforeThumb = sanitizeImportedThumb(nextV.beforeThumb);
+              if (nextV.afterThumb) nextV.afterThumb = sanitizeImportedThumb(nextV.afterThumb);
+              return nextV;
+            }).filter(Boolean);
             var clean = {
               id: String(cli.id),
               name: String(cli.name),
@@ -3427,9 +3966,9 @@
               tags: Array.isArray(cli.tags) ? cli.tags : [],
               memo: String(cli.memo || ''),
               isSample: !!cli.isSample,
-              createdAt: String(cli.createdAt || fmtDate(new Date())),
-              updatedAt: String(cli.updatedAt || fmtDate(new Date())),
-              visits: Array.isArray(cli.visits) ? cli.visits : [],
+              createdAt: normalizeIsoDate(cli.createdAt || fmtDate(new Date())),
+              updatedAt: normalizeIsoDate(cli.updatedAt || fmtDate(new Date())),
+              visits: safeVisits,
             };
             return KarteDB.put(clean);
           })
