@@ -138,6 +138,38 @@
     .upgrade-card h4 { margin: 0 0 4px; font-size: 14.5px; color: var(--green); }
     .upgrade-card p { margin: 0; font-size: 12.6px; color: var(--muted); }
 
+    /* 10-Ep Seasons, Blue-Ocean Training & 15-Series 10-Day Tournament */
+    .ep10-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .ep10-card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+    .ep10-card.is-active-ep { border: 2px solid var(--vermilion); background: var(--vermilion-soft); }
+    .ep10-card.is-finale { border: 2px solid var(--gold); background: var(--gold-soft); }
+    .ep10-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 4px; }
+    .ep10-no { font-size: 11px; font-weight: 700; color: var(--green); }
+    .ep10-tag { font-size: 10.5px; font-weight: 700; background: var(--green-soft); color: var(--green); padding: 2px 8px; border-radius: 999px; }
+    .ep10-card h4 { font-family: var(--serif); font-size: 14.5px; margin: 0 0 3px; color: var(--ink); }
+    .ep10-card p { margin: 0; font-size: 12px; color: var(--muted); }
+
+    .psych-wrap { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0 14px; }
+    .psych-pill { font-size: 11.8px; font-weight: 700; color: var(--green); background: var(--green-soft); border: 1px solid rgba(27,59,43,0.18); padding: 5px 11px; border-radius: 999px; }
+    .tr-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .tr-row { display: flex; gap: 10px; align-items: flex-start; background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--green); border-radius: 10px; padding: 11px 13px; }
+    .tr-no { font-family: var(--serif); font-size: 18px; font-weight: 700; color: var(--gold); flex: 0 0 26px; line-height: 1.15; }
+    .tr-row strong { font-size: 13.2px; color: var(--ink); display: block; line-height: 1.35; margin-bottom: 2px; }
+    .tr-row p { margin: 0; font-size: 11.8px; color: var(--muted); line-height: 1.45; }
+
+    .pf-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .pf-card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+    .pf-card.tier-s { border: 2px solid var(--vermilion); background: var(--vermilion-soft); }
+    .pf-card.tier-a { border-top: 3px solid var(--green); }
+    .pf-card.tier-b { border-top: 3px solid var(--gold); }
+    .pf-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .pf-tier { font-size: 10.5px; font-weight: 700; color: #F7F3EA; background: var(--green); padding: 2px 8px; border-radius: 999px; }
+    .pf-card.tier-s .pf-tier { background: var(--vermilion); }
+    .pf-card.tier-b .pf-tier { background: var(--gold); }
+    .pf-eps { font-size: 10.5px; font-weight: 700; color: var(--muted); }
+    .pf-card strong { display: block; font-size: 13.5px; color: var(--green); margin-bottom: 3px; }
+    .pf-card p { margin: 0; font-size: 11.8px; color: var(--muted); line-height: 1.45; }
+
     /* Tab 3: Collapsible production data */
     .esc-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; margin-bottom: 18px; }
     .esc-bar { display: flex; width: 100%; height: 30px; border-radius: 8px; overflow: hidden; border: 1px solid rgba(0,0,0,0.12); }
@@ -231,7 +263,7 @@
       .tabs { grid-template-columns: 1fr; }
       .tab-btn { display: flex; justify-content: space-between; align-items: center; text-align: left; min-height: 46px; padding: 10px 14px; }
       .tab-sub { margin-top: 0; font-size: 11px; }
-      .strip-chips, .art-grid, .viral-grid, .pillar-grid, .flow-grid, .cut-meta-grid, .sns-grid, .check-grid, .reel-grid { grid-template-columns: 1fr; }
+      .strip-chips, .art-grid, .viral-grid, .pillar-grid, .flow-grid, .cut-meta-grid, .sns-grid, .check-grid, .reel-grid, .ep10-grid, .tr-list, .pf-grid { grid-template-columns: 1fr; }
       .sns-wide { grid-column: span 1; }
       .lead-card { padding: 18px; }
       .reel-tile img { height: 220px; }
@@ -331,6 +363,12 @@
       <div class="viral-grid"><div class="viral-card"><span class="viral-num">01</span><div><h4>0.0秒 直角シルエット＆木軋み音</h4><p>最初の1コマで腰くの字の長身シルエットと木戸の軋み音を同時に出し、スワイプする指を即ストップさせる。</p></div></div><div class="viral-card"><span class="viral-num">02</span><div><h4>2周目を生む「ボン太の隠れ小ネタ」</h4><p>CUT 01で丸まり真似、CUT 03で茶柱と同時に尻尾直立、CUT 06で先回り爆走。気づいた人が見返したくなる仕組み。</p></div></div><div class="viral-card"><span class="viral-num">03</span><div><h4>0.35秒無音タメ→背筋シャキーン</h4><p>音を一瞬ピタッと止めてからの爽快リズムで、視聴者自身の背中まで思わず伸びる体感覚フック。</p></div></div><div class="viral-card"><span class="viral-num">04</span><div><h4>推し沼「丸メガネ上げ＆白たすき」</h4><p>普段の優しい笑顔から一転、丸メガネの縁をそっと直して白たすきを掛けるギャップでキャラファンを定着。</p></div></div><div class="viral-card"><span class="viral-num">05</span><div><h4>誰かに送りたくなる誇張比喩</h4><p>「これ今の自分の首だ！」と家族やパートナーへDM送信したくなる痛気持ちいい共感描写。</p></div></div><div class="viral-card"><span class="viral-num">06</span><div><h4>片手1文字コメント投票</h4><p>ラストの赤鬼・殿様・たぬきの行列で「次はどれ？」と数字1文字コメントを自然に引き出す。</p></div></div><div class="viral-card"><span class="viral-num">07</span><div><h4>木戸の音ループ×言葉ゼロ世界拡散</h4><p>セリフも字幕もゼロで世界中の人が即理解でき、木戸の響きが冒頭へつなぎ目なく循環する。</p></div></div></div>
 
       <div class="sec-head">
+        <span class="kicker">SEASON 1 · 10 EPISODES</span>
+        <h3>ぼでぃはっく昔ばなし 全10話で自動完結（毎日投稿OK）</h3>
+      </div>
+      <div class="ep10-grid"><div class="ep10-card is-active-ep "><div class="ep10-top"><span class="ep10-no">第1話</span><span class="ep10-tag">制作中</span></div><h4>腰くの字の飛脚と、ししおどしの一撃</h4><p>ボン太が冒頭で丸まり真似／首コキ時に尻尾直立／疾走時に先回り</p></div><div class="ep10-card  "><div class="ep10-top"><span class="ep10-no">第2話</span><span class="ep10-tag">首（スマホ首の昔話版）</span></div><h4>巻物を見すぎて首が落ちた殿様</h4><p>ボン太が小さな巻物をくわえて一緒に首を垂らしている</p></div><div class="ep10-card  "><div class="ep10-top"><span class="ep10-no">第3話</span><span class="ep10-tag">肩・胸の前側</span></div><h4>金棒を振りすぎて肩が上がらない赤鬼</h4><p>ボン太が赤鬼の金棒を枕にして昼寝している</p></div><div class="ep10-card  "><div class="ep10-top"><span class="ep10-no">第4話</span><span class="ep10-tag">胸・背中</span></div><h4>お腹を叩きすぎて猫背になったたぬき</h4><p>ボン太が音に合わせて前足でリズムをとる</p></div><div class="ep10-card  "><div class="ep10-top"><span class="ep10-no">第5話</span><span class="ep10-tag">腰・股関節（筋トレ後の緊張の昔話版）</span></div><h4>米俵を担ぎすぎて腰が固まった力持ち太郎</h4><p>ボン太が小さな米粒1つを一生懸命運んでいる</p></div><div class="ep10-card  "><div class="ep10-top"><span class="ep10-no">第6話</span><span class="ep10-tag">肩・腕の前側</span></div><h4>機織りに夢中で巻き肩になった鶴</h4><p>ボン太が落ちた羽根を頭に乗せてすまし顔</p></div><div class="ep10-card  "><div class="ep10-top"><span class="ep10-no">第7話</span><span class="ep10-tag">背骨・あばら</span></div><h4>甲羅みたいに背中が固くなった浦島さん</h4><p>ボン太が玉手箱の紐をちょこんと押さえている</p></div><div class="ep10-card  "><div class="ep10-top"><span class="ep10-no">第8話</span><span class="ep10-tag">前腕・手首</span></div><h4>餅つきで腕と手首がガチガチのうさぎ</h4><p>ボン太の鼻先にちょこんと白いお餅粉がつく</p></div><div class="ep10-card  "><div class="ep10-top"><span class="ep10-no">第9話</span><span class="ep10-tag">腰・お腹の奥</span></div><h4>お椀座りで腰が反りすぎた一寸法師</h4><p>ボン太がそっと虫メガネのように目を細めてのぞき込む</p></div><div class="ep10-card  is-finale"><div class="ep10-top"><span class="ep10-no">第10話</span><span class="ep10-tag">最終話</span></div><h4>【最終話】里山大運動会！全員が背筋シャキーン</h4><p>ボン太が先頭でゴールテープを切る。10日考察でシーズン2継続/新企画を決定</p></div></div>
+
+      <div class="sec-head">
         <span class="kicker">COLOR PALETTE</span>
         <h3>和紙と里山の配色ルール</h3>
       </div>
@@ -358,6 +396,25 @@
       </div>
       <div class="target-strip">4本柱の合計見込み：年 960〜1,440万円（目標 1,000万円+）</div>
       <div class="pillar-grid"><div class="pillar-card"><span class="pillar-range">年 360〜480万円増分</span><h4>① 本業Rooton 高単価予約</h4><p>HP＋AI検索＋動画自動投稿から自動集客</p><div class="pillar-next"><strong>次の一手：</strong>毎日自動投稿と3D図鑑導線を継続</div></div><div class="pillar-card"><span class="pillar-range">年 240〜360万円</span><h4>② 筋膜3D PROアプリ月額</h4><p>完成済アプリを施術家・運動指導者へ自動販売</p><div class="pillar-next"><strong>次の一手：</strong>Stripe決済開通で販売スタート</div></div><div class="pillar-card"><span class="pillar-range">年 240〜360万円</span><h4>③ AI自動化システム導入支援</h4><p>12/27予約済PVから整体・店舗向けパッケージ受注</p><div class="pillar-next"><strong>次の一手：</strong>相談フォームから定額保守契約へ</div></div><div class="pillar-card"><span class="pillar-range">年 120〜240万円</span><h4>④ 動画広告＆厳選アイテム紹介</h4><p>昔ばなし世界拡散＋科学動画＋NELAX等</p><div class="pillar-next"><strong>次の一手：</strong>第1話の自動動画化＆定期シリーズ化</div></div></div>
+
+      <div class="sec-head">
+        <span class="kicker">BLUE OCEAN #1 · 10 EPISODES</span>
+        <h3>最優先：筋トレ後の『隠れ緊張』ほどき（全10話完結）</h3>
+      </div>
+      <div class="lead-card">
+        <p>「筋トレが正義」と思い込んで緊張を残したままだと、本来の軽さや出力まで半分損してしまう。鍛える（緊張）× ほどく（脱力＝カイロプラクティックの本質）を知ることで、自分の体を理解し、毎日の動きも人生ももっと軽やかになる。</p>
+        <div class="psych-wrap"><span class="psych-pill">0.0–1.5秒 常識逆転フック（認知的不協和でスクロール停止）</span><span class="psych-pill">損失回避（せっかくの努力を『緊張残し』で半分損する）</span><span class="psych-pill">3秒その場セルフチェック（身体記憶で『うわ、本当だ』と体感）</span><span class="psych-pill">鍛える×ほどく常識転換（押し売りゼロでカイロの本質が刺さる）</span><span class="psych-pill">ジム終わりに真似する10秒脱力手順（自然保存の最強トリガー）</span><span class="psych-pill">全10話完結バッジ＆1文字投票（次話待機フォロー＆コメント促進）</span></div>
+        <div class="tr-list"><div class="tr-row"><span class="tr-no">01</span><div><strong>【1/10】ベンチプレス後、胸を張るほど肩の前が詰まる本当の理由</strong><p>次の胸トレ終わりにすぐ見返せるよう、今のうちに保存しておいてください。</p></div></div><div class="tr-row"><span class="tr-no">02</span><div><strong>【2/10】腹筋を毎日やるほど腰が重くなる人の盲点</strong><p>腹筋ルーティンとセットで見返せるよう、この1本を保存しておきましょう。</p></div></div><div class="tr-row"><span class="tr-no">03</span><div><strong>【3/10】スクワット頑張るほど太もも前だけ張る理由</strong><p>脚トレ前の10秒スイッチとして保存しておくと毎回迷いません。</p></div></div><div class="tr-row"><span class="tr-no">04</span><div><strong>【4/10】懸垂・ラットプルで背中より首ばかり疲れる人の共通点</strong><p>背中トレの日の見返し用に保存して、引く前に3秒だけ試してください。</p></div></div><div class="tr-row"><span class="tr-no">05</span><div><strong>【5/10】デッドリフト後に腰がガチガチになる人が抜いている10秒</strong><p>デッドリフトの日の最後にそのまま使える10秒習慣として保存してください。</p></div></div><div class="tr-row"><span class="tr-no">06</span><div><strong>【6/10】ランニングを続けるほど呼吸が浅くなる意外な仕組み</strong><p>走る前の3秒チェックとして保存しておくと、息のラクさが変わります。</p></div></div><div class="tr-row"><span class="tr-no">07</span><div><strong>【7/10】プランク1分耐えるほど首とあごがガチガチになる理由</strong><p>体幹トレの日の合図として保存しておくと、翌朝の首のラクさが変わります。</p></div></div><div class="tr-row"><span class="tr-no">08</span><div><strong>【8/10】強く伸ばすストレッチほど翌日もっと硬くなるワナ</strong><p>ストレッチの強さで迷わないよう、保存して毎晩の合図にしてください。</p></div></div><div class="tr-row"><span class="tr-no">09</span><div><strong>【9/10】「筋トレは正義」と思ってた人が気づく、鍛える人ほど整える理由</strong><p>体を大切にし続けたい人の羅針盤として、保存しておいてください。</p></div></div><div class="tr-row"><span class="tr-no">10</span><div><strong>【最終話10/10・保存版】筋トレ後に毎回やるだけ「10秒脱力チェック」</strong><p>毎回ジム終わりに10秒で見返せる「決定版チェックリスト」として保存してください。</p></div></div></div>
+      </div>
+
+      <div class="sec-head">
+        <span class="kicker">10-DAY TOURNAMENT</span>
+        <h3>15シリーズ検証＆10日ごと自動考察（万バズ型を自動で残す）</h3>
+      </div>
+      <div class="lead-card">
+        <p>各シリーズ10話で自動完結し、10日ごとに中央値・最高再生・保存/反応率を自動判定して「継続拡大／修正継続／ベンチ入替」を判断します。</p>
+        <div class="pf-grid" style="margin-top:12px"><div class="pf-card tier-s"><div class="pf-top"><span class="pf-tier">Tier S</span><span class="pf-eps">10話完結</span></div><strong>筋トレ後の『隠れ緊張』ほどき</strong><p>最優先ブルーオーシャン・保存率爆発＆本質理解</p></div><div class="pf-card tier-s"><div class="pf-top"><span class="pf-tier">Tier S</span><span class="pf-eps">10話完結</span></div><strong>ぼでぃはっく昔ばなし</strong><p>言葉ゼロ世界拡散・ASMRボキッ爽快音・毎日OK</p></div><div class="pf-card tier-a"><div class="pf-top"><span class="pf-tier">Tier A</span><span class="pf-eps">10話完結</span></div><strong>逆転筋膜3D（EP06〜12）</strong><p>杉山3Dモデル語り・筋トレ逆転理論の視覚化</p></div><div class="pf-card tier-a"><div class="pf-top"><span class="pf-tier">Tier A</span><span class="pf-eps">10話完結</span></div><strong>3秒人体バグ実験</strong><p>参加型フック＆コメント1文字投票</p></div><div class="pf-card tier-a"><div class="pf-top"><span class="pf-tier">Tier A</span><span class="pf-eps">10話完結</span></div><strong>動く解剖図解</strong><p>日常クセ×3D透視の王道ストック</p></div><div class="pf-card tier-a"><div class="pf-top"><span class="pf-tier">Tier A</span><span class="pf-eps">10話完結</span></div><strong>ガチガチさんち（冬家族水彩）</strong><p>家族DMシェア誘発・温かな物語型</p></div><div class="pf-card tier-a"><div class="pf-top"><span class="pf-tier">Tier A</span><span class="pf-eps">10話完結</span></div><strong>WHO基準＆Rooton本質</strong><p>本業信頼・予約転換エンジン</p></div><div class="pf-card tier-b"><div class="pf-top"><span class="pf-tier">Tier B</span><span class="pf-eps">10話完結</span></div><strong>経営者 vs 会社員の疲労習慣</strong><p>入替候補①：1日の姿勢比較シネマ</p></div><div class="pf-card tier-b"><div class="pf-top"><span class="pf-tier">Tier B</span><span class="pf-eps">10話完結</span></div><strong>日本 vs 世界の休み方</strong><p>入替候補②：ゆとりある生き方の提案</p></div><div class="pf-card tier-b"><div class="pf-top"><span class="pf-tier">Tier B</span><span class="pf-eps">10話完結</span></div><strong>寝る前に抜く『隠れ力み』10選</strong><p>入替候補③：夜層・保存特化</p></div><div class="pf-card tier-b"><div class="pf-top"><span class="pf-tier">Tier B</span><span class="pf-eps">10話完結</span></div><strong>ゴルフ＆ラン出力アップ脱力</strong><p>入替候補④：高単価スポーツ層獲得</p></div><div class="pf-card tier-b"><div class="pf-top"><span class="pf-tier">Tier B</span><span class="pf-eps">10話完結</span></div><strong>そのストレッチ、逆効果かも？</strong><p>入替候補⑤：常識逆転×保存特化</p></div><div class="pf-card tier-b"><div class="pf-top"><span class="pf-tier">Tier B</span><span class="pf-eps">10話完結</span></div><strong>親子で見る姿勢と成長</strong><p>入替候補⑥：両親の安心＆予約導線</p></div><div class="pf-card tier-b"><div class="pf-top"><span class="pf-tier">Tier B</span><span class="pf-eps">10話完結</span></div><strong>無言3D背骨ほどきASMR</strong><p>入替候補⑦：世界同時再生・音特化</p></div><div class="pf-card tier-b"><div class="pf-top"><span class="pf-tier">Tier B</span><span class="pf-eps">10話完結</span></div><strong>AI×整体自動化チームの裏側</strong><p>入替候補⑧：2027年導入支援受注導線</p></div></div>
+      </div>
 
       <div class="sec-head">
         <span class="kicker">TEAM UPGRADES</span>
