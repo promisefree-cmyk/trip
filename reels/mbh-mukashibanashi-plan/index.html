@@ -1,0 +1,850 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>ぼでぃはっく昔ばなし｜新デザイン世界観＆第1話アニメ監督計画</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --washi: #F7F3EA;
+      --surface: #EFE8D9;
+      --card: #FDFBF6;
+      --ink: #2A2520;
+      --muted: #5C5349;
+      --green: #1B3B2B;
+      --green-soft: #E5ECE7;
+      --gold: #B88E3E;
+      --gold-soft: #F5EBD6;
+      --vermilion: #C84B31;
+      --vermilion-soft: #F7E6E2;
+      --moss: #6D7E68;
+      --line: rgba(42, 37, 32, 0.13);
+      --shadow: 0 10px 28px rgba(27, 59, 43, 0.06);
+      --serif: "Shippori Mincho", "Hiragino Mincho ProN", serif;
+      --sans: "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(200, 155, 66, 0.10), transparent 40%),
+        radial-gradient(circle at 88% 12%, rgba(27, 59, 43, 0.07), transparent 40%),
+        var(--washi);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+    .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 18px; }
+    .hero { padding: 36px 0 26px; border-bottom: 1px solid var(--line); }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .badge-green {
+      font-size: 12px; font-weight: 700; color: var(--green); background: var(--green-soft);
+      padding: 5px 12px; border-radius: 999px; letter-spacing: 0.04em;
+    }
+    .badge-gold {
+      font-size: 12px; font-weight: 600; color: #6B4D14; background: var(--gold-soft);
+      border: 1px solid rgba(184, 142, 62, 0.45); padding: 4px 12px; border-radius: 999px;
+    }
+    h1 {
+      font-family: var(--serif); font-size: clamp(22px, 3.5vw, 32px);
+      line-height: 1.38; color: var(--green); margin: 0 0 10px; font-weight: 600;
+    }
+    .hero-lead { margin: 0; color: var(--muted); font-size: 14.8px; max-width: 100%; }
+    .hero-meta {
+      margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line);
+      display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 12.5px; color: var(--muted);
+    }
+    .hero-meta strong { color: var(--ink); }
+
+    .tab-bar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(247, 243, 234, 0.98);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(42, 37, 32, 0.16);
+      padding: 10px 0;
+    }
+    .tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .tab-btn {
+      appearance: none; border: 1px solid var(--line); background: var(--card); color: var(--muted);
+      font-family: var(--sans); font-size: 13px; font-weight: 700; min-height: 48px;
+      padding: 8px 10px; border-radius: 10px; cursor: pointer; line-height: 1.3; text-align: center;
+      transition: all 0.16s ease;
+    }
+    .tab-btn:hover { border-color: var(--green); color: var(--green); }
+    .tab-btn.is-active {
+      background: var(--green); color: #F7F3EA; border-color: var(--green);
+      box-shadow: 0 6px 16px rgba(27, 59, 43, 0.18);
+    }
+    .tab-sub { display: block; font-size: 10.5px; font-weight: 500; opacity: 0.86; margin-top: 2px; }
+
+    main { padding: 26px 0 58px; }
+    .panel.is-hidden { display: none; }
+
+    .lead-card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+      padding: 24px; box-shadow: var(--shadow); margin-bottom: 20px;
+    }
+    .kicker {
+      display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.14em;
+      color: var(--gold); margin-bottom: 4px;
+    }
+    h2 {
+      font-family: var(--serif); font-size: clamp(18.5px, 3vw, 26px);
+      color: var(--green); margin: 0 0 8px; line-height: 1.38;
+    }
+    .lead-card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .sec-head { margin: 28px 0 14px; }
+    .sec-head h3 { font-family: var(--serif); font-size: 21px; color: var(--green); margin: 0; }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+    .stat-card {
+      background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--vermilion);
+      border-radius: 12px; padding: 14px; text-align: center;
+    }
+    .stat-label { display: block; font-size: 11.5px; font-weight: 700; color: var(--muted); }
+    .stat-val { display: block; font-family: var(--serif); font-size: 26px; color: var(--ink); line-height: 1.3; margin: 2px 0; }
+    .stat-note { display: block; font-size: 11px; color: var(--vermilion); font-weight: 600; }
+
+    .reason-list { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 10px; }
+    .reason-card {
+      display: flex; gap: 14px; align-items: flex-start;
+      background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 15px 18px;
+      box-shadow: var(--shadow);
+    }
+    .reason-num { font-family: var(--serif); font-size: 22px; font-weight: 700; color: var(--vermilion); flex: 0 0 34px; line-height: 1.15; }
+    .reason-card h4 { margin: 0 0 4px; font-size: 15px; color: var(--green); }
+    .reason-card p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.65; }
+
+    .table-wrap { overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+    table { width: 100%; border-collapse: collapse; min-width: 560px; font-size: 13.5px; }
+    th, td { padding: 13px 16px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    thead th { background: var(--green); color: #F7F3EA; font-size: 12.5px; }
+    tbody th { width: 20%; background: var(--surface); color: var(--green); font-weight: 700; }
+    .ref-cell { width: 34%; color: var(--muted); }
+    .our-cell { width: 46%; font-weight: 500; }
+
+    .art-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+    .art-card {
+      margin: 0; background: var(--card); border: 1px solid var(--line);
+      border-radius: 14px; overflow: hidden; box-shadow: var(--shadow);
+    }
+    .art-card.is-hero-wide { grid-column: 1 / -1; }
+    .fb-wrap { background: var(--surface); border-bottom: 1px solid var(--line); }
+    .fb-svg { width: 100%; height: auto; display: block; }
+    .art-zoom-btn {
+      appearance: none; border: none; padding: 0; margin: 0; background: var(--surface);
+      width: 100%; cursor: zoom-in; position: relative; display: block; min-height: 44px;
+    }
+    .art-zoom-btn img { width: 100%; height: auto; display: block; object-fit: cover; }
+    .zoom-hint {
+      position: absolute; right: 10px; bottom: 10px; font-size: 11px; font-weight: 700;
+      color: #F7F3EA; background: rgba(27, 59, 43, 0.82); padding: 4px 10px; border-radius: 999px;
+    }
+    .art-card figcaption { padding: 14px 16px 16px; }
+    .art-tag {
+      display: inline-block; font-size: 10.5px; font-weight: 700; color: var(--green);
+      background: var(--green-soft); padding: 2px 9px; border-radius: 999px; margin-bottom: 6px;
+    }
+    .art-card h4 { font-family: var(--serif); font-size: 16.5px; color: var(--ink); margin: 0 0 4px; }
+    .art-card p { margin: 0; font-size: 12.8px; color: var(--muted); line-height: 1.6; }
+
+    .char-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .char-card {
+      background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--green);
+      border-radius: 12px; padding: 16px; box-shadow: var(--shadow);
+    }
+    .char-role { font-size: 11px; font-weight: 700; color: var(--gold); letter-spacing: 0.04em; }
+    .char-card h4 { font-family: var(--serif); font-size: 18px; color: var(--green); margin: 2px 0 8px; }
+    .char-card p { margin: 0 0 6px; font-size: 13px; color: var(--muted); line-height: 1.6; }
+    .char-card p:last-child { margin-bottom: 0; }
+
+    .palette-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+    .swatch {
+      display: flex; gap: 12px; align-items: center; background: var(--card);
+      border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px;
+    }
+    .sw-color { width: 38px; height: 38px; border-radius: 8px; border: 1px solid rgba(0,0,0,0.12); flex-shrink: 0; }
+    .swatch strong { font-size: 13px; color: var(--ink); }
+    .swatch code { font-size: 11px; color: var(--muted); margin-left: 4px; }
+    .swatch p { margin: 2px 0 0; font-size: 11.5px; color: var(--muted); line-height: 1.4; }
+
+    .esc-card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+      padding: 18px 20px; margin-bottom: 18px;
+    }
+    .esc-bar { display: flex; width: 100%; height: 32px; border-radius: 8px; overflow: hidden; border: 1px solid rgba(0,0,0,0.12); }
+    .esc-seg {
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 700; color: #F7F3EA; white-space: nowrap; min-width: 56px; padding: 0 5px;
+    }
+    .esc-legend { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 12.5px; color: var(--muted); }
+    .esc-legend li { position: relative; padding-left: 16px; display: block; line-height: 1.5; }
+    .esc-legend i { position: absolute; left: 0; top: 0.42em; width: 10px; height: 10px; border-radius: 3px; display: block; }
+
+    .cuts-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .cut-card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+      padding: 16px 18px; box-shadow: var(--shadow); min-width: 0;
+    }
+    .cut-top { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 6px; }
+    .cut-badge { background: var(--green); color: #F7F3EA; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px; }
+    .cut-time { font-size: 12px; font-weight: 700; color: var(--vermilion); }
+    .cut-cam { font-size: 11px; color: var(--muted); background: var(--surface); padding: 2px 8px; border-radius: 999px; }
+    .cut-title { font-family: var(--serif); font-size: 17.5px; color: var(--ink); margin: 2px 0 6px; line-height: 1.35; }
+    .cut-desc { margin: 0 0 10px; font-size: 13.2px; color: var(--ink); line-height: 1.65; }
+    .cut-meta-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
+    .mini-box { border-radius: 8px; padding: 8px 10px; font-size: 12px; line-height: 1.5; }
+    .box-comedy { background: var(--gold-soft); }
+    .box-chiro { background: var(--green-soft); }
+    .m-kicker { font-size: 10.5px; font-weight: 700; color: var(--ink); display: block; margin-bottom: 2px; }
+    .mini-box p { margin: 0; color: var(--ink); }
+    .sfx-bar {
+      background: var(--surface); border-left: 3px solid var(--vermilion);
+      padding: 8px 10px; font-size: 12.2px; border-radius: 0 8px 8px 0; color: var(--ink); line-height: 1.55;
+    }
+
+    .prompt-drawer { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin-top: 10px; overflow: hidden; }
+    .drawer-toggle {
+      list-style: none; cursor: pointer; min-height: 46px; padding: 10px 14px;
+      font-size: 12.8px; font-weight: 700; color: var(--green);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .drawer-toggle::-webkit-details-marker { display: none; }
+    .drawer-toggle::after { content: "＋"; font-size: 15px; color: var(--gold); margin-left: 8px; }
+    details[open] > .drawer-toggle::after { content: "−"; }
+    .drawer-inner { padding: 0 14px 14px; border-top: 1px solid var(--line); }
+    .prompt-block { margin-top: 10px; }
+    .prompt-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; font-size: 12px; font-weight: 700; }
+    .copy-btn {
+      appearance: none; border: 1px solid var(--green); background: var(--card); color: var(--green);
+      font-family: var(--sans); font-size: 12px; font-weight: 700; min-height: 44px; min-width: 72px;
+      padding: 6px 12px; border-radius: 8px; cursor: pointer; flex-shrink: 0;
+    }
+    .copy-btn:hover, .copy-btn.is-copied { background: var(--green); color: #F7F3EA; }
+    pre {
+      margin: 0; padding: 10px 12px; background: #222623; color: #F5EFE3;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.4px;
+      line-height: 1.55; border-radius: 8px; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere;
+    }
+    .sns-pre {
+      background: var(--washi); color: var(--ink); border: 1px solid var(--line);
+      font-family: var(--sans); font-size: 13px; line-height: 1.65;
+    }
+
+    .road-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .road-card {
+      background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--gold);
+      border-radius: 12px; padding: 14px 16px;
+    }
+    .road-ep { font-size: 11px; font-weight: 700; color: var(--gold); }
+    .road-card h4 { font-family: var(--serif); font-size: 16px; color: var(--green); margin: 2px 0 6px; }
+    .road-card p { margin: 0 0 6px; font-size: 13px; color: var(--muted); }
+    .road-gag { color: var(--ink) !important; }
+
+    .sns-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .sns-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; box-shadow: var(--shadow); }
+    .sns-wide { grid-column: span 2; }
+
+    .steps-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .step-card {
+      display: flex; gap: 14px; align-items: flex-start;
+      background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px;
+    }
+    .step-num { font-family: var(--serif); font-size: 20px; font-weight: 700; color: var(--gold); flex: 0 0 34px; }
+    .step-card h4 { margin: 0 0 3px; font-size: 14.5px; color: var(--green); }
+    .step-card p { margin: 0; font-size: 13px; color: var(--muted); }
+
+    .check-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .check-card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+    .check-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 5px; font-size: 13.5px; }
+    .pass-pill { font-size: 10.5px; font-weight: 700; color: var(--green); background: var(--green-soft); padding: 2px 8px; border-radius: 999px; }
+    .check-card p { margin: 0; font-size: 12.8px; color: var(--muted); }
+
+    .disclaimer-box {
+      margin-top: 22px; background: var(--surface); border: 1px solid var(--line);
+      border-radius: 10px; padding: 12px 16px; font-size: 12.5px; color: var(--muted);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 100; background: rgba(20, 18, 16, 0.88);
+      display: none; align-items: center; justify-content: center; padding: 18px;
+    }
+    .lightbox.is-open { display: flex; }
+    .lightbox-inner { max-width: min(960px, 96vw); max-height: 92vh; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .lightbox-inner img { max-width: 100%; max-height: 78vh; width: auto; height: auto; border-radius: 10px; background: var(--washi); }
+    .lightbox-bar { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 12px; color: #F7F3EA; font-size: 13.5px; }
+    .lb-close {
+      appearance: none; border: 1px solid rgba(255,255,255,0.4); background: transparent; color: #F7F3EA;
+      font-family: var(--sans); font-weight: 700; font-size: 13px; min-height: 44px; min-width: 84px;
+      border-radius: 8px; cursor: pointer;
+    }
+
+    footer { border-top: 1px solid var(--line); padding: 24px 0 42px; text-align: center; font-size: 12px; color: var(--muted); }
+
+    @media (max-width: 960px) {
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .char-grid, .road-grid { grid-template-columns: 1fr; }
+      .cuts-list { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      .wrap { padding: 0 14px; }
+      .tab-bar { position: static; }
+      .tabs { grid-template-columns: 1fr; }
+      .tab-btn { display: flex; justify-content: space-between; align-items: center; text-align: left; min-height: 46px; padding: 10px 14px; }
+      .tab-sub { margin-top: 0; font-size: 11px; }
+      .art-grid, .cut-meta-grid, .sns-grid, .check-grid { grid-template-columns: 1fr; }
+      .sns-wide { grid-column: span 1; }
+      .lead-card { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="badge-row">
+        <span class="badge-green">Mrボディハック｜新デザイン企画</span>
+        <span class="badge-gold">ぼでぃはっく昔ばなし・試作スタジオ</span>
+      </div>
+      <h1>ぼでぃはっく昔ばなし｜新デザイン世界観＆第1話アニメ監督計画</h1>
+      <p class="hero-lead">言葉いらずのボキッ爽快音 × 日本昔話の温もり × カイロの精密さで、世界へ笑いながら届く新シリーズ</p>
+      <div class="hero-meta">
+        <span><strong>ブランド</strong>：Rootonカイロプラクティック（WHO基準カイロプラクター）</span>
+        <span><strong>参考分析</strong>：@mibloanimation（投稿9時間時点（画面録画実測））</span>
+        <span><strong>更新日</strong>：2026-12-26</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tab-bar" aria-label="表示切替タブ">
+    <div class="wrap">
+      <div class="tabs" role="tablist">
+        <button id="tab-analysis" type="button" class="tab-btn is-active" role="tab" aria-selected="true" aria-controls="panel-analysis" data-tab="panel-analysis">
+          <span>伸びた理由の解剖</span><span class="tab-sub">実測データと5要因</span>
+        </button>
+        <button id="tab-world" type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-world" data-tab="panel-world">
+          <span>新デザイン＆キャラ</span><span class="tab-sub">見本アート4枚</span>
+        </button>
+        <button id="tab-ep1" type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-ep1" data-tab="panel-ep1">
+          <span>第1話 絵コンテ計画</span><span class="tab-sub">38秒・全8カット</span>
+        </button>
+        <button id="tab-ops" type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-ops" data-tab="panel-ops">
+          <span>シリーズ・音響・安全</span><span class="tab-sub">第2〜4話＆SNS文</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <!-- TAB 1: Analysis -->
+    <section id="panel-analysis" class="panel" role="tabpanel" aria-labelledby="tab-analysis">
+      <div class="lead-card">
+        <span class="kicker">REFERENCE ANALYSIS</span>
+        <h2>なぜ @mibloanimation は爆伸びしているのか</h2>
+        <p>フォロワー3.1万人・80投稿・通常は1万〜7万再生のアカウントの中で、話題回『one more crack』が投稿9時間で圧倒的な数字を記録しました。</p>
+        <div class="stats-grid"><div class="stat-card"><span class="stat-label">いいね</span><strong class="stat-val">33.6万</strong><span class="stat-note">フォロワー数の10倍超</span></div><div class="stat-card"><span class="stat-label">シェア</span><strong class="stat-val">16.7万</strong><span class="stat-note">いいねの約50%・紹介拡散が爆発</span></div><div class="stat-card"><span class="stat-label">保存</span><strong class="stat-val">4.2万</strong><span class="stat-note">後で見返す満足度・中毒性</span></div><div class="stat-card"><span class="stat-label">コメント</span><strong class="stat-val">2,589件</strong><span class="stat-note">世界各国の言語で同時盛り上がり</span></div></div>
+      </div>
+
+      <div class="sec-head">
+        <span class="kicker">FIVE FACTORS</span>
+        <h3>伸びている5大理由</h3>
+      </div>
+      <div class="reason-list"><div class="reason-card"><span class="reason-num">01</span><div><h4>セリフも字幕もゼロ＝言葉の壁が消える</h4><p>英語・ロシア語・アラビア語・スペイン語など、どの国の人が見ても0.1秒で笑って伝わる。結果としてコメント欄に多言語の反応が雪だるま式に集まり、世界中で回り続ける。</p></div></div><div class="reason-card"><span class="reason-num">02</span><div><h4>極上ASMRのボキボキ音×3段エスカレーション</h4><p>乾いた木が鳴るような気持ちいい破砕音・関節音のリズムに、①1回で家が揺れる → ②指1本で『もう1回』の無言タメ → ③町まで吹き飛ぶ、の3段ギャグが重なり、最後まで目が離せない。</p></div></div><div class="reason-card"><span class="reason-num">03</span><div><h4>小柄な達人×長身無表情の客の0.1秒ギャップ</h4><p>見た瞬間に『この小さい人があの巨体をどうするんだ？』と脳が予測を外され、スワイプする指が止まる。キャラの身長差と表情の少なさが笑いを増幅する。</p></div></div><div class="reason-card"><span class="reason-num">04</span><div><h4>見る人の『やってほしい！』欲求を代行達成</h4><p>上位コメントは『まさにこれが必要』『自分のパートナーに送る』の連発。痛気持ちいい解放を代わりに体感させるため、いいねの約半分という驚異のシェア率を生んでいる。</p></div></div><div class="reason-card"><span class="reason-num">05</span><div><h4>AI臭ゼロの手描き東洋水彩セルアニメ画風</h4><p>ツルツルした立体CGではなく、和紙のような粒子・若草色の漆喰壁・木造の温もり・大胆なデフォルメ動画を採用。人の手の温かみがそのまま安心感と高評価につながっている。</p></div></div></div>
+
+      <div class="sec-head">
+        <span class="kicker">UPGRADE STRATEGY</span>
+        <h3>参考動画をそのまま真似せず、日本昔話×カイロへ進化させる</h3>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>項目</th><th>参考動画</th><th>ぼでぃはっく昔ばなし（新世界観）</th></tr></thead>
+          <tbody><tr><th>画風と舞台</th><td class="ref-cell">昔の中国風町屋・黄土色の風景</td><td class="our-cell">日本人が大好きな『日本昔話』の里山・古民家『ボディハック堂』と深緑の暖簾</td></tr><tr><th>施術のキャラクター性</th><td class="ref-cell">豪快で力任せな無口のおばあちゃん</td><td class="our-cell">丸メガネ・黒髪短髪・髭なし・黒作務衣の『慶さん』。静かな触診から1点を見極めるプロ</td></tr><tr><th>笑いの増幅表現</th><td class="ref-cell">町や壁が物理的にひび割れて吹き飛ぶ</td><td class="our-cell">障子がブルッと震え、茶柱がピンと立ち、スズメが飛び、ししおどしと桜吹雪が弾ける上品な里山コメディ</td></tr><tr><th>専門性の伝え方</th><td class="ref-cell">豪快マッサージの勢いのみ</td><td class="our-cell">背骨の『固まった鍵の1点』を和紙の墨絵透視で映し出し、カイロならではの精密な心地よさを魅せる</td></tr><tr><th>ブランド着地と安全</th><td class="ref-cell">単発ギャグ＆小銭を渡して終了</td><td class="our-cell">特大おむすびを分かち合う温かな後味＋次回キャラの行列フック＋昔話コメディ注記で信用と拡散を両立</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 2: World & Artworks -->
+    <section id="panel-world" class="panel is-hidden" role="tabpanel" aria-labelledby="tab-world">
+      <div class="lead-card">
+        <span class="kicker">NEW WORLD DESIGN</span>
+        <h2>新世界観『ぼでぃはっく昔ばなし』</h2>
+        <p>里山の奥にひっそり建つ小さな施術処『ボディハック堂』。そこには、毎日こわばった体を引きずって里の住人や昔ばなしの面々が訪ねてくる。達人『慶さん』がやさしい触診と1点の精密アジャストで緊張をほどき、笑顔で里山へ送り出す無言コメディ連作。</p>
+      </div>
+
+      <div class="sec-head">
+        <span class="kicker">CONCEPT ART</span>
+        <h3>新デザイン見本アート（全4枚・タップで拡大）</h3>
+      </div>
+      <div class="art-grid"><figure class="art-card is-wide"><button type="button" class="art-zoom-btn" data-zoom-src="assets/art_01_character_sheet.jpg" data-zoom-title="慶さん・柴犬こき丸・第1話ゲスト飛脚たけぞう" aria-label="慶さん・柴犬こき丸・第1話ゲスト飛脚たけぞうを拡大表示"><img src="assets/art_01_character_sheet.jpg" alt="慶さん・柴犬こき丸・第1話ゲスト飛脚たけぞう" loading="lazy"><span class="zoom-hint">タップで拡大</span></button><figcaption><span class="art-tag">キャラクター設定シート（16:9）</span><h4>慶さん・柴犬こき丸・第1話ゲスト飛脚たけぞう</h4><p>丸メガネ・黒髪短髪・髭なしの穏やかな慶さんと、丸くて愛嬌ある柴犬、極端に背が高い飛脚の体格ギャップ。</p></figcaption></figure><figure class="art-card is-wide"><button type="button" class="art-zoom-btn" data-zoom-src="assets/art_02_clinic_stage.jpg" data-zoom-title="里山の古民家施術処『ボディハック堂』" aria-label="里山の古民家施術処『ボディハック堂』を拡大表示"><img src="assets/art_02_clinic_stage.jpg" alt="里山の古民家施術処『ボディハック堂』" loading="lazy"><span class="zoom-hint">タップで拡大</span></button><figcaption><span class="art-tag">舞台美術（16:9）</span><h4>里山の古民家施術処『ボディハック堂』</h4><p>深緑の麻暖簾に金色のS字背骨和紋。縁側・木製施術台・丸提灯・ししおどしと小さな鯉の池が毎回のお約束舞台。</p></figcaption></figure><figure class="art-card is-portrait"><button type="button" class="art-zoom-btn" data-zoom-src="assets/art_03_neck_crack_scene.jpg" data-zoom-title="首の『コキッ！』障子ブルブル名場面" aria-label="首の『コキッ！』障子ブルブル名場面を拡大表示"><img src="assets/art_03_neck_crack_scene.jpg" alt="首の『コキッ！』障子ブルブル名場面" loading="lazy"><span class="zoom-hint">タップで拡大</span></button><figcaption><span class="art-tag">第1話ハイライト①（9:16）</span><h4>首の『コキッ！』障子ブルブル名場面</h4><p>和紙の墨絵透視で首の鍵がほどけた瞬間、障子が震え、茶柱がピンと立ち、軒先のスズメが驚いて飛び立つ。</p></figcaption></figure><figure class="art-card is-portrait"><button type="button" class="art-zoom-btn" data-zoom-src="assets/art_04_back_release_sprint.jpg" data-zoom-title="背筋シャキーン＆里山あぜ道大爆走！" aria-label="背筋シャキーン＆里山あぜ道大爆走！を拡大表示"><img src="assets/art_04_back_release_sprint.jpg" alt="背筋シャキーン＆里山あぜ道大爆走！" loading="lazy"><span class="zoom-hint">タップで拡大</span></button><figcaption><span class="art-tag">第1話ハイライト②（9:16）</span><h4>背筋シャキーン＆里山あぜ道大爆走！</h4><p>さっきまで腰くの字だった飛脚が、背筋ピーンと満面の笑みで柴犬と砂煙を上げて全力疾走する爽快クライマックス。</p></figcaption></figure></div>
+
+      <div class="sec-head">
+        <span class="kicker">CHARACTERS</span>
+        <h3>固定キャラクター設定</h3>
+      </div>
+      <div class="char-grid"><div class="char-card"><div class="char-role">ボディハック堂の施術家（主人公）</div><h4>慶（けい）さん</h4><p><strong>見た目：</strong>30代前半・丸メガネ・黒髪短髪・髭なし・素手5本指。黒スクラブを和風化したマット黒の作務衣（襟袖に深緑ライン・背中に金色S字背骨と波紋と深緑の根の和紋）。</p><p><strong>魅力：</strong>普段はニコニコ穏やか。しかし客が指1本で『もう1箇所』と頼むと、丸メガネがキラッと光って白いたすきを掛ける職人のスイッチが入る。</p></div><div class="char-card"><div class="char-role">看板柴犬・感情リアクション担当</div><h4>こき丸</h4><p><strong>見た目：</strong>丸くて愛嬌たっぷりな柴犬。首に小さな朱色の和布スカーフ。ピンと立った耳とくるくるのしっぽ。</p><p><strong>魅力：</strong>『コキッ！』の音で耳がピーンと跳ねたり、腰が軽くなった飛脚と一緒にあぜ道を全力疾走したり、視聴者の笑いと癒やしを代弁する。</p></div><div class="char-card"><div class="char-role">第1話ゲスト（腰くの字の旅人）</div><h4>飛脚のたけぞう</h4><p><strong>見た目：</strong>ひょろ長く背がとても高い昔ばなしの大男。藍色の村人着物とわらじ履き。登場時は腰が『く』の字に折れ、首が前に落ちた無表情。</p><p><strong>魅力：</strong>言葉は一言も発さない。首が軽くなると静かに腰へ指を1本立て、腰が伸びた瞬間に満面の笑みで里山を駆け回る振り幅が最高の笑いになる。</p></div></div>
+
+      <div class="sec-head">
+        <span class="kicker">COLOR PALETTE</span>
+        <h3>和紙と里山の配色ルール</h3>
+      </div>
+      <div class="palette-grid"><div class="swatch"><span class="sw-color" style="background:#F6F0E4"></span><div><strong>和紙生成り</strong> <code>#F6F0E4</code><p>画面全体の温かな紙のベース</p></div></div><div class="swatch"><span class="sw-color" style="background:#2A2520"></span><div><strong>墨茶の主線</strong> <code>#2A2520</code><p>やさしい手描きインク輪郭線</p></div></div><div class="swatch"><span class="sw-color" style="background:#7E8F78"></span><div><strong>漆喰若草</strong> <code>#7E8F78</code><p>古民家の壁・里山の落ち着いた背景</p></div></div><div class="swatch"><span class="sw-color" style="background:#A67C52"></span><div><strong>杉の温木色</strong> <code>#A67C52</code><p>縁側・木製施術台・ぬくもり</p></div></div><div class="swatch"><span class="sw-color" style="background:#1B3B2B"></span><div><strong>Rooton深緑</strong> <code>#1B3B2B</code><p>暖簾・作務衣の襟袖の象徴色</p></div></div><div class="swatch"><span class="sw-color" style="background:#C89B42"></span><div><strong>金茶の波紋</strong> <code>#C89B42</code><p>背骨和紋・解き放たれる光の輪</p></div></div><div class="swatch"><span class="sw-color" style="background:#C84B31"></span><div><strong>朱の緊張サイン</strong> <code>#C84B31</code><p>柴犬スカーフ・緊張ポイントの印</p></div></div></div>
+    </section>
+
+    <!-- TAB 3: Episode 1 Storyboard -->
+    <section id="panel-ep1" class="panel is-hidden" role="tabpanel" aria-labelledby="tab-ep1">
+      <div class="lead-card">
+        <span class="kicker">第1話 パイロット版</span>
+        <h2>腰くの字の飛脚と、ししおどしの一撃</h2>
+        <p>38秒・全8カット ／ 9:16 縦型ショート（IG Reels / YT Shorts / TikTok 共通） ／ セリフ0（セリフ・字幕ゼロ・世界共通で伝わる無言劇）</p>
+      </div>
+
+      <div class="esc-card">
+        <div class="kicker">EMOTIONAL ESCALATION</div>
+        <div class="esc-bar"><div class="esc-seg" style="width:21%;background:#5C6858"><span>00–08s</span></div><div class="esc-seg" style="width:24%;background:#C84B31"><span>08–17s</span></div><div class="esc-seg" style="width:31%;background:#C89B42"><span>17–29s</span></div><div class="esc-seg" style="width:24%;background:#1B3B2B"><span>29–38s</span></div></div>
+        <ul class="esc-legend"><li><i style="background:#5C6858"></i><strong>00–08s 導入＆精密触診</strong>：腰くの字の来訪→和紙の墨絵透視で鍵1点発見</li><li><i style="background:#C84B31"></i><strong>08–17s 第1段＆無言タメ</strong>：首コキッ！障子＆茶柱＆スズメ→指1本おかわり</li><li><i style="background:#C89B42"></i><strong>17–29s 第2・3段 大爆発</strong>：腰ボキッ！ししおどし＆桜吹雪→里山全力疾走！</li><li><i style="background:#1B3B2B"></i><strong>29–38s おむすびオチ＆行列</strong>：笑顔で去る→鬼・殿様・たぬきの行列で循環</li></ul>
+      </div>
+
+      <div class="sec-head">
+        <span class="kicker">STORYBOARD</span>
+        <h3>全8カット アニメ監督コンテ</h3>
+      </div>
+      <div class="cuts-list">
+        <article class="cut-card">
+          <div class="cut-top">
+            <span class="cut-badge">CUT 01</span>
+            <span class="cut-time">00:00–00:04（4秒）</span>
+            <span class="cut-cam">縁側越しの固定引き</span>
+          </div>
+          <h4 class="cut-title">導入｜腰くの字の飛脚、来訪</h4>
+          <p class="cut-desc">朝霧の里山に建つ古民家『ボディハック堂』。深緑の暖簾の下から、ひょろ長く背の高い飛脚・たけぞうが腰を『く』の字に折り曲げ、頭を低く下げてゆっくり入ってくる。背中に小さな荷包み。縁側の柴犬こき丸が片目だけ開けてジッと見る。</p>
+          <div class="cut-meta-grid">
+            <div class="mini-box box-comedy"><span class="m-kicker">笑いの狙い</span><p>開始0.5秒で『小さくて穏やかな店 × 折れ曲がった長身の客』の体格ギャップを見せ、スワイプする指を止める。</p></div>
+            <div class="mini-box box-chiro"><span class="m-kicker">カイロの要素</span><p>『見た目でわかるほど丸まった姿勢』をコミカルなシルエットで1発表現する。</p></div>
+          </div>
+          <div class="sfx-bar"><strong>音・ASMR・和楽器：</strong>SE：古い木戸の『ガラガラ』＋腰の『ギシ…ギシ…』と乾いた竹の軋み音。BGM：まだ無音（自然の遠いうぐいす1声のみ）。</div>
+          <details class="prompt-drawer">
+            <summary class="drawer-toggle">制作プロンプトを開く（静止画・動画化）</summary>
+            <div class="drawer-inner">
+              <div class="prompt-block">
+                <div class="prompt-top">
+                  <span>Nano Banana 3（2Kキーフレーム）</span>
+                  <button type="button" class="copy-btn" data-copy-target="ep1-c01-nb3">コピー</button>
+                </div>
+                <pre id="ep1-c01-nb3">Vertical 9:16 warm hand-drawn 2D Japanese folktale watercolor cel animation frame. Sunlit wooden veranda entrance of an old countryside wooden clinic beneath a deep botanical green hemp noren curtain decorated with a golden S-curve spine crest emblem. A comically very tall lanky Japanese courier man in a muted indigo village kimono and straw sandals bends sharply in a humorous L-shaped forward hunch walking carefully under the eaves. A chubby little Shiba Inu with a vermilion scarf lounges sleepily on the warm cedar floor watching quietly. Soft charcoal-brown ink outlines, muted moss plaster, tactile washi paper grain, open upper sky band.</pre>
+              </div>
+              <div class="prompt-block">
+                <div class="prompt-top">
+                  <span>Omni 1.2 Flash（I2Vモーション）</span>
+                  <button type="button" class="copy-btn" data-copy-target="ep1-c01-omni">コピー</button>
+                </div>
+                <pre id="ep1-c01-omni">Locked-off warm hand-drawn 2D folktale cel animation. The comically tall lanky hunched courier walks slowly forward two careful steps beneath the green noren curtain while the little Shiba Inu lifts one curious ear calmly on the sunlit wooden veranda.</pre>
+              </div>
+            </div>
+          </details>
+        </article>
+        
+        <article class="cut-card">
+          <div class="cut-top">
+            <span class="cut-badge">CUT 02</span>
+            <span class="cut-time">00:04–00:08（4秒）</span>
+            <span class="cut-cam">横から静かに寄り</span>
+          </div>
+          <h4 class="cut-title">カイロの精密さ｜触診＆和紙透視</h4>
+          <p class="cut-desc">木製施術台にうつ伏せ〜座り姿の飛脚。丸メガネ・黒作務衣・髭なしの慶さんが、両手の指先で背骨をそっと1節ずつ丁寧に確かめる。背中に淡い和紙の墨絵透視がふわりと浮かび上がり、首と腰の『緊張で固まった鍵の1点』だけが朱色の小さな結び目で静かに示される。</p>
+          <div class="cut-meta-grid">
+            <div class="mini-box box-comedy"><span class="m-kicker">笑いの狙い</span><p>勢いだけで押さず『おや、これだな』と職人の目つきに変わる静けさが、次の爽快ギャグの大きなフリになる。</p></div>
+            <div class="mini-box box-chiro"><span class="m-kicker">カイロの要素</span><p>乱暴なマッサージではなく、背骨の鍵1点を丁寧に見極めるカイロプラクティックならではの精密さを和風に描く。</p></div>
+          </div>
+          <div class="sfx-bar"><strong>音・ASMR・和楽器：</strong>SE：畳の擦れ音＋指先で確かめる小さな木琴の『コン…』2音。BGM：静かで温かな尺八のひと息。</div>
+          <details class="prompt-drawer">
+            <summary class="drawer-toggle">制作プロンプトを開く（静止画・動画化）</summary>
+            <div class="drawer-inner">
+              <div class="prompt-block">
+                <div class="prompt-top">
+                  <span>Nano Banana 3（2Kキーフレーム）</span>
+                  <button type="button" class="copy-btn" data-copy-target="ep1-c02-nb3">コピー</button>
+                </div>
+                <pre id="ep1-c02-nb3">Vertical 9:16 warm hand-drawn 2D Japanese folktale watercolor cel animation medium side shot inside a serene sunlit tatami room with muted moss-green plaster walls. The friendly early-30s Japanese practitioner wearing thin round wire eyeglasses, short swept-up black hair, smooth clean-shaven face, and matte black samue work kimono with deep botanical green trim gently palpates the upper back of the tall lanky courier seated calmly on a wooden treatment table. A subtle flat sumi-ink parchment diagram floats gently behind the courier&#x27;s spine showing delicate ivory vertebrae with one small terracotta-red knot marking a tight lock spot. Natural 5-finger bare hands, warm morning window light.</pre>
+              </div>
+              <div class="prompt-block">
+                <div class="prompt-top">
+                  <span>Omni 1.2 Flash（I2Vモーション）</span>
+                  <button type="button" class="copy-btn" data-copy-target="ep1-c02-omni">コピー</button>
+                </div>
+                <pre id="ep1-c02-omni">Slow gentle push-in in warm 2D folktale watercolor animation. The practitioner rests his natural bare fingertips gently along the tall courier&#x27;s upper spine, pausing softly as the tiny vermilion ink knot on the parchment diagram pulses once quietly.</pre>
+              </div>
+            </div>
+          </details>
+        </article>
+        
+        <article class="cut-card">
+          <div class="cut-top">
+            <span class="cut-badge">CUT 03</span>
+            <span class="cut-time">00:08–00:13（5秒）</span>
+            <span class="cut-cam">台横〜軒先へ素早い引き</span>
+          </div>
+          <h4 class="cut-title">第1段｜首『コキッ！』障子ブルブル</h4>
+          <p class="cut-desc">仰向けの飛脚の頭側で、慶さんが両手で首をやさしく支え、絶妙な角度でスッと傾ける。澄み渡る『コキッ！』の瞬間、首の脇の墨絵の鍵がパチンとほどけて金茶の波紋が広がる。空気の波で障子がブルブル震え、横の湯のみに茶柱がピンと立ち、軒先の丸いスズメ3羽が驚いて空へ飛び立つ。</p>
+          <div class="cut-meta-grid">
+            <div class="mini-box box-comedy"><span class="m-kicker">笑いの狙い</span><p>『気持ちいい1発音』直後に①障子②茶柱③スズメの3連リアクションを0.2秒刻みで畳みかけ、思わず笑わせる。</p></div>
+            <div class="mini-box box-chiro"><span class="m-kicker">カイロの要素</span><p>力ずくのひねりではなく、最小の力で心地よく鍵がほどけるスマートな手技として描く。</p></div>
+          </div>
+          <div class="sfx-bar"><strong>音・ASMR・和楽器：</strong>SE：極上ASMRの澄んだ『コキッ！』（乾いた竹を気持ちよく割った高質感サウンド）→障子の『ブルルッ』→茶柱の『シャキーン』→スズメの羽ばたき。BGM：一瞬ピタッと止めて音を際立たせる。</div>
+          <details class="prompt-drawer">
+            <summary class="drawer-toggle">制作プロンプトを開く（静止画・動画化）</summary>
+            <div class="drawer-inner">
+              <div class="prompt-block">
+                <div class="prompt-top">
+                  <span>Nano Banana 3（2Kキーフレーム）</span>
+                  <button type="button" class="copy-btn" data-copy-target="ep1-c03-nb3">コピー</button>
+                </div>
+                <pre id="ep1-c03-nb3">Vertical 9:16 warm hand-drawn 2D Japanese folktale watercolor cel animation comedy peak inside a bright tatami room overlooking a village garden. The tall courier lies face-up on a simple sturdy wooden table with wide amused relieved eyes. At the head stands the clean-shaven round-glasses practitioner in matte black samue kimono cradling the head smoothly with both natural 5-finger bare hands during a crisp gentle neck release. A subtle matte ivory sumi-ink illustration ring pops beside the neck as sketched ripple lines vibrate wooden shoji screens, a single green tea stem stands straight upright in a dark ceramic teacup, and three plump sparrows flutter comically upward off the open veranda eaves.</pre>
+              </div>
+              <div class="prompt-block">
+                <div class="prompt-top">
+                  <span>Omni 1.2 Flash（I2Vモーション）</span>
+                  <button type="button" class="copy-btn" data-copy-target="ep1-c03-omni">コピー</button>
+                </div>
+                <pre id="ep1-c03-omni">Lively snappy 2D hand-drawn folktale cel animation. Following a brief poised pause, the practitioner performs one quick gentle crisp neck tilt; a warm golden ink air ring expands outward, rattling the paper shoji screen while three little sparrows hop swiftly upward into the sunlit sky.</pre>
+              </div>
+            </div>
+          </details>
+        </article>
+        
+        <article class="cut-card">
+          <div class="cut-top">
+            <span class="cut-badge">CUT 04</span>
+            <span class="cut-time">00:13–00:17（4秒）</span>
+            <span class="cut-cam">静かな正面切り返し</span>
+          </div>
+          <h4 class="cut-title">無言タメ｜指1本『もう1箇所！』</h4>
+          <p class="cut-desc">しーんとした静寂。仰向けのまま無表情の飛脚が、スッと右腕を上げ、自分の腰のあたりを指差しながら人差し指を『1本』ピッと立てる。間髪入れず、慶さんの丸メガネが朝の光を浴びてキラッと光り、口元は穏やかなまま白いたすきをシュッと掛けて肩を回す。</p>
+          <div class="cut-meta-grid">
+            <div class="mini-box box-comedy"><span class="m-kicker">笑いの狙い</span><p>参考動画の黄金リズム『無言の指1本おかわり』を日本昔話の『たすき掛けスイッチ』へ昇華し、期待感を一気に最大化する。</p></div>
+            <div class="mini-box box-chiro"><span class="m-kicker">カイロの要素</span><p>首だけで終わらせず、背骨全体のつながりを見て一番肝心な腰の鍵へ向かう誠実な構成。</p></div>
+          </div>
+          <div class="sfx-bar"><strong>音・ASMR・和楽器：</strong>SE：こき丸が首を傾げる『クゥン』→メガネが光る小さな『キラン』（風鈴1音）→たすき布の『シュッ！』。BGM：軽快な三味線の刻みが小声で始まる。</div>
+          <details class="prompt-drawer">
+            <summary class="drawer-toggle">制作プロンプトを開く（静止画・動画化）</summary>
+            <div class="drawer-inner">
+              <div class="prompt-block">
+                <div class="prompt-top">
+                  <span>Nano Banana 3（2Kキーフレーム）</span>
+                  <button type="button" class="copy-btn" data-copy-target="ep1-c04-nb3">コピー</button>
+                </div>
+                <pre id="ep1-c04-nb3">Vertical 9:16 warm hand-drawn 2D Japanese folktale watercolor cel animation humorous pause frame inside the sunlit tatami clinic. In the foreground on the wooden table lies the long-limbed courier raising one calm arm straight upward extending a single index finger deadpan toward his back area. Behind him stands the clean-shaven practitioner in matte black samue kimono adjusting a crisp cream white cloth tasuki sash smoothly over his shoulder while his round wire eyeglasses catch one bright warm morning light glint. Clean muted moss walls and warm cedar floors.</pre>
+              </div>
+              <div class="prompt-block">
+                <div class="prompt-top">
+                  <span>Omni 1.2 Flash（I2Vモーション）</span>
+                  <button type="button" class="copy-btn" data-copy-target="ep1-c04-omni">コピー</button>
+                </div>
+                <pre id="ep1-c04-omni">Calm comedic 2D hand-drawn folktale animation with crisp timing hold. The tall courier smoothly lifts one hand holding a single index finger aloft; cut softly as the practitioner pulls the cream cloth tasuki sash taut around his sleeve with a calm confident glint across his round glasses.</pre>
+              </div>
+            </div>
+          </details>
+        </article>
+        
+        <article class="cut-card">
+          <div class="cut-top">
+            <span class="cut-badge">CUT 05</span>
+            <span class="cut-time">00:17–00:23（6秒）</span>
+            <span class="cut-cam">施術台寄り→里山ワイド引き</span>
+          </div>
+          <h4 class="cut-title">第2段｜腰『ボキッ！』ししおどし＆桜吹雪</h4>
+          <p class="cut-desc">うつ伏せの飛脚の腰の鍵1点に、慶さんが丁寧な位置決めで両手のひらをスッと重ね、小さく澄んだリズムで『トン・ボキッ！』。金茶の優しい波紋が縁側へ広がり、庭のししおどしが盛大に『カコーン！』と鳴り、小さな池の鯉が1匹ピョーンと跳ね、里山の桜の木から淡い花びらがブワァッと空へ舞い上がる。</p>
+          <div class="cut-meta-grid">
+            <div class="mini-box box-comedy"><span class="m-kicker">笑いの狙い</span><p>建物破壊ではなく『ししおどし＋鯉ジャンプ＋桜吹雪』という日本人全員がクスッと爽快になる自然現象ギャグへ進化させる。</p></div>
+            <div class="mini-box box-chiro"><span class="m-kicker">カイロの要素</span><p>腰へ向けた繊細なリズム感と、解放された瞬間に空気まで澄み渡る心地よさを表現。</p></div>
+          </div>
+          <div class="sfx-bar"><strong>音・ASMR・和楽器：</strong>SE：深みのある極上『ボキッ！』（和太鼓の軽い乾音＋竹鳴りブレンド）→ししおどしの澄んだ『カコーン！』→水の『ポチャン！』。BGM：明るい長調の笛と軽やかな太鼓が一気に開く。</div>
+          <details class="prompt-drawer">
+            <summary class="drawer-toggle">制作プロンプトを開く（静止画・動画化）</summary>
+            <div class="drawer-inner">
+              <div class="prompt-block">
+                <div class="prompt-top">
+                  <span>Nano Banana 3（2Kキーフレーム）</span>
+                  <button type="button" class="copy-btn" data-copy-target="ep1-c05-nb3">コピー</button>
+                </div>
+                <pre id="ep1-c05-nb3">Vertical 9:16 warm hand-drawn 2D Japanese folktale watercolor cel animation wide dynamic garden-view shot. On the wooden treatment table visible through the open engawa veranda, the clean-shaven round-glasses practitioner in matte black samue kimono with white tasuki sash places both natural 5-finger bare palms precisely over the tall courier&#x27;s lower back in a graceful decisive press. A soft warm golden ripple spreads into the courtyard garden where a bamboo shishi-odoshi rocker tips playfully splashing droplets, one cheerful orange carp leaps in a tiny stone koi pond, and swirls of soft pink cherry blossom petals burst brightly into the sunlit valley air.</pre>
+              </div>
+              <div class="prompt-block">
+                <div class="prompt-top">
+                  <span>Omni 1.2 Flash（I2Vモーション）</span>
+                  <button type="button" class="copy-btn" data-copy-target="ep1-c05-omni">コピー</button>
+                </div>
+                <pre id="ep1-c05-omni">Dynamic exuberant 2D folktale watercolor animation. The practitioner completes one crisp poised gentle palm press on the courier&#x27;s back; golden ink breeze rings ripple swiftly across the courtyard, tipping the bamboo shishi-odoshi rocker as petals swirl playfully upward into golden sunlight.</pre>
+              </div>
+            </div>
+          </details>
+        </article>
+        
+        <article class="cut-card">
+          <div class="cut-top">
+            <span class="cut-badge">CUT 06</span>
+            <span class="cut-time">00:23–00:29（6秒）</span>
+            <span class="cut-cam">あぜ道ローアングル追走</span>
+          </div>
+          <h4 class="cut-title">第3段｜背筋シャキーン＆里山大爆走！</h4>
+          <p class="cut-desc">施術台からシュッと立ち上がった飛脚。さっきまでの『く』の字が嘘のように、背筋が竹のようにピーンと一直線！嬉しすぎて両手を大きく広げ、満面の笑みで縁側から飛び出し、陽光の里山のあぜ道をわらじの足元からモコモコの砂煙を上げながら全力疾走！隣をこき丸も耳をペタンとさせて嬉しそうに爆走する。</p>
+          <div class="cut-meta-grid">
+            <div class="mini-box box-comedy"><span class="m-kicker">笑いの狙い</span><p>『腰が軽すぎて走り出さずにはいられない！』という最高に明るい爽快クライマックス。参考動画以上のポジティブな読後感を生む。</p></div>
+            <div class="mini-box box-chiro"><span class="m-kicker">カイロの要素</span><p>『体がすっと脱力して軽く動く喜び』を言葉ゼロで全身表現し、見る人自身の背筋も思わず伸びたくさせる。</p></div>
+          </div>
+          <div class="sfx-bar"><strong>音・ASMR・和楽器：</strong>SE：背筋の『シャキーン！』（琴の明るいグリッサンド）→草履の軽快な『タタタタタ！』→柴犬の元気な『ワン！』1回。BGM：長調の篠笛＆三味線＆手拍子が最高潮に弾む。</div>
+          <details class="prompt-drawer">
+            <summary class="drawer-toggle">制作プロンプトを開く（静止画・動画化）</summary>
+            <div class="drawer-inner">
+              <div class="prompt-block">
+                <div class="prompt-top">
+                  <span>Nano Banana 3（2Kキーフレーム）</span>
+                  <button type="button" class="copy-btn" data-copy-target="ep1-c06-nb3">コピー</button>
+                </div>
+                <pre id="ep1-c06-nb3">Vertical 9:16 warm hand-drawn 2D Japanese folktale watercolor cel animation joyful climax shot. Along a sunlit dirt footpath winding through bright golden-green village rice paddies, the comically very tall lanky courier in muted indigo kimono and straw sandals sprints ecstatically with a miraculously straight tall bamboo-like spine, arms flung wide open, huge beaming happy grin, and exaggerated curly cream dust puffs trailing his swift feet. Beside his ankles dashes the chubby Shiba Inu in a vermilion scarf with tongue out happily. Distant sunlit clinic veranda with green noren and warm pink cherry petals swirling overhead.</pre>
+              </div>
+              <div class="prompt-block">
+                <div class="prompt-top">
+                  <span>Omni 1.2 Flash（I2Vモーション）</span>
+                  <button type="button" class="copy-btn" data-copy-target="ep1-c06-omni">コピー</button>
+                </div>
+                <pre id="ep1-c06-omni">Energetic tracking side-angle 2D hand-drawn folktale cel animation. The tall straight-backed courier sprints joyfully down the sunlit rice-paddy path with arms spread wide trailing playful curling dust puffs while the cute Shiba Inu bounds enthusiastically alongside him beneath drifting cherry petals.</pre>
+              </div>
+            </div>
+          </details>
+        </article>
+        
+        <article class="cut-card">
+          <div class="cut-top">
+            <span class="cut-badge">CUT 07</span>
+            <span class="cut-time">00:29–00:35（6秒）</span>
+            <span class="cut-cam">縁側の静かな固定引き</span>
+          </div>
+          <h4 class="cut-title">オチ｜特大塩おむすびと温かな別れ</h4>
+          <p class="cut-desc">風のように縁側へスッと戻ってきた飛脚。木盆の上に湯気の立つ『特大の塩おむすび』をポンッと置き、真っ直ぐきれいな姿勢で深く丁寧にお辞儀すると、軽やかな足取りで陽光の道へ去っていく。慶さんは穏やかな笑顔で少しおむすびをちぎり、こき丸と仲良く分け合ってホッと一息。</p>
+          <div class="cut-meta-grid">
+            <div class="mini-box box-comedy"><span class="m-kicker">笑いの狙い</span><p>小銭ではなく日本昔話らしく『特大塩おむすび』で感謝を返す可愛らしさで、コメント欄にほっこりした反応を集める。</p></div>
+            <div class="mini-box box-chiro"><span class="m-kicker">カイロの要素</span><p>施術する人・される人の温かな信頼関係を映し出し、Rootonブランドの品格と親しみを残す。</p></div>
+          </div>
+          <div class="sfx-bar"><strong>音・ASMR・和楽器：</strong>SE：おむすびを置く『ポン』→優しい風鈴『チリン』→柴犬の幸せそうな『モグモグ』。BGM：穏やかなナイロン弦＆琴の和音へスッとほどける。</div>
+          <details class="prompt-drawer">
+            <summary class="drawer-toggle">制作プロンプトを開く（静止画・動画化）</summary>
+            <div class="drawer-inner">
+              <div class="prompt-block">
+                <div class="prompt-top">
+                  <span>Nano Banana 3（2Kキーフレーム）</span>
+                  <button type="button" class="copy-btn" data-copy-target="ep1-c07-nb3">コピー</button>
+                </div>
+                <pre id="ep1-c07-nb3">Vertical 9:16 warm hand-drawn 2D Japanese folktale watercolor cel animation heartwarming ending frame. On the sunlit wooden engawa veranda beneath the deep botanical green noren curtain, a giant steaming white rice onigiri wrapped neatly in dark green nori rests on a simple wooden tray. Standing gently beside the tray is the clean-shaven round-glasses practitioner in matte black samue kimono giving a warm relaxed wave while holding a small piece for the happily smiling Shiba Inu sitting beside him. Further down the bright village lane walks the tall straight-backed courier waving joyfully as golden morning light wraps the countryside.</pre>
+              </div>
+              <div class="prompt-block">
+                <div class="prompt-top">
+                  <span>Omni 1.2 Flash（I2Vモーション）</span>
+                  <button type="button" class="copy-btn" data-copy-target="ep1-c07-omni">コピー</button>
+                </div>
+                <pre id="ep1-c07-omni">Gentle calm locked-off 2D folktale watercolor animation. Soft white steam curls upward from the giant rice ball on the wooden tray as the tall straight-backed courier strolls cheerfully into the sunny distance and the practitioner softly nods toward the happy Shiba Inu.</pre>
+              </div>
+            </div>
+          </details>
+        </article>
+        
+        <article class="cut-card">
+          <div class="cut-top">
+            <span class="cut-badge">CUT 08</span>
+            <span class="cut-time">00:35–00:38（3秒）</span>
+            <span class="cut-cam">暖簾の向こうへ静かな引き</span>
+          </div>
+          <h4 class="cut-title">次回フック｜怪しい大行列で循環</h4>
+          <p class="cut-desc">ホッと息をついた慶さんがふと暖簾の外を見ると、なんと門の前に『金棒を肩に乗せてガチガチの赤鬼』『長い巻物を見すぎて首が落ちた殿様』『丸く猫背になったたぬき』が、腰や首を押さえてズラッと行列を作っている！慶さんの丸メガネが再びキラリ。朝霧の木戸（Cut 1）へ楽しく循環する。</p>
+          <div class="cut-meta-grid">
+            <div class="mini-box box-comedy"><span class="m-kicker">笑いの狙い</span><p>『次は鬼かよ！殿様も並んでる！』とコメントしたくなる最高の次回引きフック。1話完結なのにフォロー率が跳ね上がる。</p></div>
+            <div class="mini-box box-chiro"><span class="m-kicker">カイロの要素</span><p>誰でも気軽に体の相談に来たくなる『町のみんなのボディハック堂』のシリーズ世界を1枚で決定づける。</p></div>
+          </div>
+          <div class="sfx-bar"><strong>音・ASMR・和楽器：</strong>SE：行列がこっそり増えるコミカルな木魚『ポクッ・ポクッ・ポクッ』→メガネの『キラン』。BGM：明るい終止和音でピタッと締める。</div>
+          <details class="prompt-drawer">
+            <summary class="drawer-toggle">制作プロンプトを開く（静止画・動画化）</summary>
+            <div class="drawer-inner">
+              <div class="prompt-block">
+                <div class="prompt-top">
+                  <span>Nano Banana 3（2Kキーフレーム）</span>
+                  <button type="button" class="copy-btn" data-copy-target="ep1-c08-nb3">コピー</button>
+                </div>
+                <pre id="ep1-c08-nb3">Vertical 9:16 warm hand-drawn 2D Japanese folktale watercolor cel animation playful closing wide shot looking outward from the cozy clinic veranda past the fluttering deep botanical green noren curtain. Lined up humorously along the sunlit stone garden path wait three charming folk-tale visitors rubbing sore necks and backs: a gentle burly red oni resting a wooden club down while holding a stiff shoulder, a comical tiny-hat samurai lord whose head tilts far forward clutching a long rolled parchment scroll, and a plump cute tanuki with a round hunched back. Crisp charcoal-brown ink outlines, bright cheerful sunlit village sky, open top and bottom margins.</pre>
+              </div>
+              <div class="prompt-block">
+                <div class="prompt-top">
+                  <span>Omni 1.2 Flash（I2Vモーション）</span>
+                  <button type="button" class="copy-btn" data-copy-target="ep1-c08-omni">コピー</button>
+                </div>
+                <pre id="ep1-c08-omni">Playful slow pull-back 2D hand-drawn folktale cel animation. Through the gently swaying green noren curtain, the comical red oni, scroll-reading lord, and chubby hunched tanuki wait quietly in line shuffling slightly while a bright morning breeze lifts soft leaves across the sunny gate.</pre>
+              </div>
+            </div>
+          </details>
+        </article>
+        </div>
+      <div class="disclaimer-box">※本作品は日本昔話風のコメディ演出です。効果や感じ方には個人差があり、医療行為をうたうものではありません。</div>
+    </section>
+
+    <!-- TAB 4: Series / SNS / Safety -->
+    <section id="panel-ops" class="panel is-hidden" role="tabpanel" aria-labelledby="tab-ops">
+      <div class="lead-card">
+        <span class="kicker">SOUND &amp; SERIES PLAN</span>
+        <h2>音響方針・第2〜4話展開・世界拡散設計</h2>
+        <p>セリフ0（世界対応）＋生フォーリーASMR音＋明るい長調の和楽器アコースティック ／ Google Flow ULTRA（Nano Banana 3 2Kキーフレーム先行 → 目視合格 → Omni 1.2 Flash I2V）</p>
+      </div>
+
+      <div class="sec-head">
+        <span class="kicker">ROADMAP</span>
+        <h3>次回以降のシリーズ企画案</h3>
+      </div>
+      <div class="road-grid"><div class="road-card"><span class="road-ep">第2話</span><h4>巻物を見すぎて首が前に落ちた殿様</h4><p>スマホ首の昔話版！長〜い巻物をのぞき込みすぎて顎が地面ギリギリの殿様が登場。</p><p class="road-gag"><strong>オチ：</strong>首がシャキッと起きた瞬間、兜の飾りが天井の木梁へコツンと刺さるオチ。</p></div><div class="road-card"><span class="road-ep">第3話</span><h4>金棒を振りすぎて肩が上がらない鬼</h4><p>いかつい赤鬼なのに腕が半分しか上がらず、豆を投げられてもよけられない可愛さ。</p><p class="road-gag"><strong>オチ：</strong>肩がふわっと脱力して軽くなり、お返しの豆を丁寧に掃き掃除して帰っていく。</p></div><div class="road-card"><span class="road-ep">第4話</span><h4>お腹を叩きすぎて猫背になったたぬき</h4><p>ぽんぽこ太鼓を叩きすぎて背中が丸い団子状態になってしまった愛嬌たっぷりのたぬき。</p><p class="road-gag"><strong>オチ：</strong>胸の前側がひらいた瞬間、響きのいい重低音のぽんぽこ太鼓が里山に鳴り響く！</p></div></div>
+
+      <div class="sec-head">
+        <span class="kicker">SNS CAPTIONS</span>
+        <h3>日英キャプション＆固定コメント（導線分離）</h3>
+      </div>
+      <div class="sns-grid">
+        <div class="sns-card">
+          <div class="prompt-top"><span>日本語キャプション</span><button type="button" class="copy-btn" data-copy-target="sns-ja">コピー</button></div>
+          <pre id="sns-ja" class="sns-pre">腰が「く」の字の飛脚が、里山の施術処にやって来た。
+
+セリフはなし。音と動きだけでお楽しみください。
+あなたの今の首や腰、どのくらいこわばってますか？
+
+1：首が重い
+2：腰が曲がりそう
+
+数字1文字で教えてください。
+※本動画は日本昔話風のコメディ演出です。
+
+#Mrボディハック #ぼでぃはっく昔ばなし #カイロプラクティック #日本昔話 #ASMRアニメ</pre>
+        </div>
+        <div class="sns-card">
+          <div class="prompt-top"><span>英語キャプション（世界拡散用）</span><button type="button" class="copy-btn" data-copy-target="sns-en">コピー</button></div>
+          <pre id="sns-en" class="sns-pre">A courier bent like a boomerang visits a quiet folk-tale clinic in rural Japan.
+
+No words. Just sound, crisp cracks, and pure folktale joy.
+Wait for the sprint across the rice paddies at the end.
+
+Which one do you need right now? 1: Neck / 2: Lower back
+*Playful Japanese folktale comedy animation.
+
+#MrBodyhack #JapaneseFolktale #Chiropractic #ASMRAnimation #PhysicalComedy</pre>
+        </div>
+        <div class="sns-card sns-wide">
+          <div class="prompt-top"><span>公式固定コメント</span><button type="button" class="copy-btn" data-copy-target="sns-pin">コピー</button></div>
+          <pre id="sns-pin" class="sns-pre">次はどの昔ばなしキャラに来てほしいですか？
+1：巻物を見すぎた殿様
+2：肩ガチガチの鬼
+3：猫背のたぬき
+
+数字1文字で教えてください。
+
+体と心の緊張（tone）を整える、無料3D筋膜図鑑や詳細はプロフィール・ホームページ（Rootonカイロプラクティック）からどうぞ。
+※本動画は昔話風のコメディ演出です。</pre>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <span class="kicker">WORKFLOW</span>
+        <h3>OKが出たあとの制作5ステップ</h3>
+      </div>
+      <div class="steps-grid"><div class="step-card"><span class="step-num">01</span><div><h4>絵柄とキャラ4シートの最終決定</h4><p>今回の見本アート4枚を確認し、慶さんの丸メガネ・髭なし・黒作務衣、柴犬こき丸、古民家の色味を固定する。</p></div></div><div class="step-card"><span class="step-num">02</span><div><h4>第1話キーフレーム8枚の先行生成</h4><p>Google Flow ULTRAの Nano Banana 3（2K高思考・0cr）で全8カットの静止画を作成し、5本指・髭なし・昔話の画風統一を1枚ずつ目視検品する。</p></div></div><div class="step-card"><span class="step-num">03</span><div><h4>I2V動画化（1カット1動作・肯定記述）</h4><p>合格静止画だけを Omni 1.2 Flash へ渡し、残クレ範囲内で『コキッ！の反動』と『里山全力疾走』の勢いある2Dセルアニメ動画を生成する。</p></div></div><div class="step-card"><span class="step-num">04</span><div><h4>極上ASMRフォーリー＆長調の和楽器仕上げ</h4><p>AI元音は完全剥離。乾いた竹・和太鼓・障子・ししおどし等の本物の生録音SEをフレーム単位で重ね、明るい長調の笛と三味線で仕上げる。</p></div></div><div class="step-card"><span class="step-num">05</span><div><h4>1秒静止画＆逆再生0件検品 → 世界同時投稿</h4><p>中間フレーム破綻・文字被り0px・逆再生0件を確認してから、日英両対応の無言ショートとして5媒体へ公開する。</p></div></div></div>
+
+      <div class="sec-head">
+        <span class="kicker">SAFETY AUDIT</span>
+        <h3>品質・法規チェック結果</h3>
+      </div>
+      <div class="check-grid"><div class="check-card"><div class="check-head"><strong>医療広告＆表現チェック</strong><span class="pass-pill">PASS</span></div><p>医療表現の禁止語や断定語は0件。昔話コメディ演出の注記と『緊張・脱力』のやさしい表現で統一。</p></div><div class="check-card"><div class="check-head"><strong>人物・ブランド表記チェック</strong><span class="pass-pill">PASS</span></div><p>慶さんは丸メガネ・黒髪短髪・髭なし・素手5本指を継承。表記は Mrボディハック ／ Rootonカイロプラクティック ／ WHO基準カイロプラクター で統一。</p></div><div class="check-card"><div class="check-head"><strong>著作権・安全チェック</strong><span class="pass-pill">PASS</span></div><p>既存のテレビ番組や漫画の固有名詞・衣装・音楽を借りず、100%オリジナルの里山施術処・キャラ・和紋で設計。</p></div><div class="check-card"><div class="check-head"><strong>コスト・音楽品質チェック</strong><span class="pass-pill">PASS</span></div><p>外部の従量動画APIは一切使わず Google Flow ULTRA 残クレ内のみで完結。音楽は明るく温かな長調の和楽器のみを採用。</p></div></div>
+      <div class="disclaimer-box">※本作品は日本昔話風のコメディ演出です。効果や感じ方には個人差があり、医療行為をうたうものではありません。</div>
+    </section>
+  </main>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="画像拡大表示">
+    <div class="lightbox-inner">
+      <img id="lb-img" src="" alt="">
+      <div class="lightbox-bar">
+        <span id="lb-title"></span>
+        <button id="lb-close" type="button" class="lb-close">閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      Rootonカイロプラクティック（Mrボディハック 新世界観確認用ページ）
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const panels = document.querySelectorAll('.panel');
+      tabBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.tab;
+          tabBtns.forEach((b) => {
+            const on = b.dataset.tab === target;
+            b.classList.toggle('is-active', on);
+            b.setAttribute('aria-selected', on ? 'true' : 'false');
+          });
+          panels.forEach((p) => p.classList.toggle('is-hidden', p.id !== target));
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        });
+      });
+
+      document.querySelectorAll('.copy-btn').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const el = document.getElementById(btn.dataset.copyTarget);
+          if (!el) return;
+          const text = el.textContent || '';
+          const orig = btn.textContent;
+          let ok = false;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            try { await navigator.clipboard.writeText(text); ok = true; } catch (_) {}
+          }
+          if (!ok) {
+            try {
+              const ta = document.createElement('textarea');
+              ta.value = text;
+              ta.style.position = 'fixed';
+              ta.style.opacity = '0';
+              document.body.appendChild(ta);
+              ta.focus();
+              ta.select();
+              ok = document.execCommand('copy');
+              ta.remove();
+            } catch (_) {}
+          }
+          btn.textContent = ok ? '完了' : '手動選択';
+          if (ok) btn.classList.add('is-copied');
+          setTimeout(() => { btn.textContent = orig; btn.classList.remove('is-copied'); }, 1400);
+        });
+      });
+
+      const lb = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lb-img');
+      const lbTitle = document.getElementById('lb-title');
+      const lbClose = document.getElementById('lb-close');
+      document.querySelectorAll('.art-zoom-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          lbImg.src = btn.dataset.zoomSrc;
+          lbImg.alt = btn.dataset.zoomTitle;
+          lbTitle.textContent = btn.dataset.zoomTitle;
+          lb.classList.add('is-open');
+        });
+      });
+      function closeLb() { lb.classList.remove('is-open'); lbImg.src = ''; }
+      lbClose.addEventListener('click', closeLb);
+      lb.addEventListener('click', (e) => { if (e.target === lb) closeLb(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLb(); });
+    })();
+  </script>
+</body>
+</html>
