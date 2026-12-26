@@ -2358,11 +2358,12 @@
               <div class="stage-viewport">
                 <video
                   id="cinema-video"
+                  loop
                   playsinline
                   webkit-playsinline
                   muted
                   preload="auto"
-                  poster="./videos/desk_poster.webp?v=20261227v23pro29"
+                  poster="./videos/desk_poster.webp?v=20261227v25pro30"
                   aria-label="正常から異常へ付着部が動いて伸縮する多層筋膜アニメーション"
                 ></video>
                 <div class="stage-fallback" id="stage-fallback" aria-live="polite">
@@ -2388,14 +2389,14 @@
               <rect x="1" y="2" width="26" height="8" rx="4" fill="#9E242E" />
               <path d="M5 2.5C6.5 5 5.5 7 7 9.5M10 2.5C11.5 5 10.5 7 12 9.5M15 2.5C16.5 5 15.5 7 17 9.5M20 2.5C21.5 5 20.5 7 22 9.5" stroke="#F6C8C4" stroke-width="1.2" stroke-linecap="round" />
             </svg>
-            濃い赤・シワ：縮む側
+            赤＝緊張
           </span>
           <span class="stage-legend-item is-long">
             <svg viewBox="0 0 28 12" fill="none" aria-hidden="true">
               <rect x="1" y="2" width="26" height="8" rx="4" fill="#4E769B" />
               <line x1="4" y1="6" x2="24" y2="6" stroke="#CFE6F7" stroke-width="1.2" stroke-linecap="round" />
             </svg>
-            青灰・張り：伸びる側
+            青＝伸張
           </span>
         </div>
           </div>
@@ -2440,8 +2441,8 @@
           <article class="insight-card">
             <h2 class="insight-catch" id="ins-catch"></h2>
             <div class="layer-rows">
-              <div class="layer-row"><span class="layer-badge lb-red">縮む（シワ・濃赤）</span><span id="ins-red"></span></div>
-              <div class="layer-row"><span class="layer-badge lb-blue">伸び（張り・青灰）</span><span id="ins-blue"></span></div>
+              <div class="layer-row"><span class="layer-badge lb-red">赤＝緊張</span><span id="ins-red"></span></div>
+              <div class="layer-row"><span class="layer-badge lb-blue">青＝伸張</span><span id="ins-blue"></span></div>
             </div>
             <details class="care-toggle" id="care-details">
               <summary>
@@ -2613,7 +2614,7 @@
             <div class="pro-weapon-grid">
               <div class="pro-weapon">
                 <strong>① 全30動作 3D筋膜アニメ</strong>
-                <p>基本18＋PRO限定12動作。筋膜のシワと深紅・青灰の濃淡、収縮時間で自在に提示。</p>
+                <p>基本18＋PRO限定12動作。赤＝緊張・青＝伸張と筋膜のシワで一目で提示。</p>
               </div>
               <div class="pro-weapon">
                 <strong>② 姿勢チェック＆前後比較シート</strong>
@@ -2854,7 +2855,7 @@
           <span class="cmp-sub-metric">基準姿勢</span>
         </div>
         <div class="cmp-media">
-          <img id="cmp-normal-img" src="./videos/desk_poster.webp?v=20261227v23pro29" alt="正常0%の基準姿勢" />
+          <img id="cmp-normal-img" src="./videos/desk_poster.webp?v=20261227v25pro30" alt="正常0%の基準姿勢" />
         </div>
       </section>
 
@@ -2862,7 +2863,7 @@
       <section class="cmp-pane is-abn" aria-label="異常側ライブ比較">
         <div class="cmp-pane-head">
           <span class="cmp-badge is-abn" id="cmp-live-badge">異常</span>
-          <span class="cmp-sub-metric" id="cmp-live-metrics">シワ・濃赤 / 張り・青灰</span>
+          <span class="cmp-sub-metric" id="cmp-live-metrics">赤＝緊張 ／ 青＝伸張</span>
         </div>
         <div class="cmp-media">
           <video id="cmp-video" playsinline webkit-playsinline muted preload="auto"></video>
@@ -2894,7 +2895,7 @@
     const ENABLE_PREVIEW_SWITCHER = true; // Set false on public launch to hide owner switcher bar
 
     const APP_CONFIG = {
-      assetVersion: '20261227v23pro29',
+      assetVersion: '20261227v25pro30',
       enablePreviewSwitcher: ENABLE_PREVIEW_SWITCHER,
       // Set PHP verify-license.php URL when php-backend is uploaded to your server
       verifyApiUrl: '',
@@ -2941,7 +2942,7 @@
         shortSide: 'right',
         shortDelta: -22,
         longDelta: +24,
-        activeEndSec: 5.50,
+        activeEndSec: 3.67,
         catchText: '正常から頭が前へずれると、前の付着部が近づいて縮み、後ろの付着部が離れて伸びる',
         red: '耳の後ろと鎖骨・胸の付着部が近づき、重なる首前と胸の筋膜がギュッと縮んで赤みが濃くなります。',
         gold: '一番縮み続ける首前から鎖骨の奥の中に、引き込みの芯となる繊細な金色の張力線が浮かびます。',
@@ -2968,7 +2969,7 @@
         shortSide: 'right',
         shortDelta: -24,
         longDelta: +25,
-        activeEndSec: 6.3,
+        activeEndSec: 5.17,
         catchText: '胸筋（大胸筋・小胸筋）が縮んで肩先を前へ強く引っ張ると、肩が大きく前に出て背中側が丸く引き伸ばされる',
         red: '胸の骨・肋骨と肩先の付着部どうしが近づき、縮んだ胸筋（大胸筋・小胸筋）と肩前が重なって濃い赤へ縮み込みます。',
         gold: '胸の中央から肩先へ向かう胸筋の線維に沿って、肩を前へグッと引っ張り続ける金色の張力線がくっきり浮かびます。',
@@ -2995,7 +2996,7 @@
         shortSide: 'left',
         shortDelta: -24,
         longDelta: +25,
-        activeEndSec: 4.9,
+        activeEndSec: 4.17,
         catchText: '首が片側へ傾いたまま固まると、詰まる側の首すじが縮み込み、反対側の首〜肩が強く引き伸ばされる',
         red: '傾いた側の耳の下と鎖骨・肩の付着部がギュッと近づき、首横の筋肉（胸鎖乳突筋・斜角筋）と肩上が濃い赤へ縮みます。',
         gold: '縮み続ける首すじから鎖骨の奥に沿って、首を片側へ引き留める繊細な金色の張力線が走ります。',
@@ -3022,7 +3023,7 @@
         shortSide: 'left',
         shortDelta: -25,
         longDelta: +22,
-        activeEndSec: 5.50,
+        activeEndSec: 5.21,
         catchText: 'わき下と胸横の付着部が縮んだまま腕を上げようとすると、肩の上側で動きが詰まって引っ張られる',
         red: '肋骨の横からわき下・二の腕の付け根にかけて付着部が近づき、わきの下の多層筋膜が濃い赤へ硬く縮みます。',
         gold: 'わきの奥から肩甲骨の外縁へ向かう深層に、腕の引き上げを止める強い金色の張力線が通ります。',
@@ -3049,7 +3050,7 @@
         shortSide: 'right',
         shortDelta: -20,
         longDelta: +22,
-        activeEndSec: 5.5,
+        activeEndSec: 2.67,
         catchText: '歯を食いしばると、こめかみ・あご〜首前〜胸と腕の前側が一斉に縮み、首裏〜背中・腕の後ろが引き伸ばされる',
         red: 'こめかみ（側頭筋）・あご（咬筋）から首前・胸前・二の腕の前側まで、前面ライン全体が濃い赤へ縮み込みます。',
         gold: 'あごの付け根から首前・鎖骨・胸前・腕の前内側へつながる奥に、食いしばりと浅い呼吸を固定する金色の張力芯が走ります。',
@@ -3076,7 +3077,7 @@
         shortSide: 'right',
         shortDelta: -23,
         longDelta: +24,
-        activeEndSec: 5.4,
+        activeEndSec: 4.58,
         catchText: '手首や指を内側へ握り込み続けると、前腕の内側が縮み固まり、外ひじ〜手の甲側が強く引き伸ばされる',
         red: 'ひじの内側から手のひら・手首の付け根までの付着部が近づき、前腕の内側（曲げる筋肉）が濃い赤へ縮み込みます。',
         gold: 'ひじの内側から手首の奥へ向かう筋繊維に沿って、指と手首を内側へ引き込む金色の張力線が張りつめます。',
@@ -3104,7 +3105,7 @@
         shortSide: 'right',
         shortDelta: -23,
         longDelta: +24,
-        activeEndSec: 5.8,
+        activeEndSec: 4.92,
         catchText: '腕が後ろに回らないのは、肩のうしろではなく「胸の前〜肩の付け根」が縮んで前へ詰まっているから。',
         red: '胸の前〜鎖骨の下・肩の前側（短く縮んで肩を前へ引く側）',
         gold: '鎖骨の下の奥〜肩の前付け根（一番かたく詰まる芯）',
@@ -3132,7 +3133,7 @@
         shortSide: 'left',
         shortDelta: -21,
         longDelta: +23,
-        activeEndSec: 5.4,
+        activeEndSec: 4.58,
         catchText: '肋骨がパカッと開いて息が浅いのは、背中と首が縮んで胸を持ち上げ続け、お腹側が伸びきっているから。',
         red: '背中の中ほど〜腰・首すじ（胸を引き上げ短く縮む側）',
         gold: 'みぞおちの裏の背中〜首の付け根（肋骨を押し開く硬い芯）',
@@ -3160,7 +3161,7 @@
         shortSide: 'left',
         shortDelta: -24,
         longDelta: +25,
-        activeEndSec: 5.4,
+        activeEndSec: 4.58,
         catchText: 'バンザイで腰が反ってしまうのは、脇のうしろ〜背中が縮んで腕を下に引っぱり、腰を反らせてかばっているから。',
         red: '脇のうしろ〜背中・反った腰（腕と腰をつなぎ短く縮む側）',
         gold: '脇のうしろ奥〜背中の端（腕を下へ引っぱり続ける硬い芯）',
@@ -3188,7 +3189,7 @@
         shortSide: 'right',
         shortDelta: -22,
         longDelta: +24,
-        activeEndSec: 5.50,
+        activeEndSec: 5.38,
         catchText: '寝起きの肩や背中の重だるさは、横向きで丸まって「胸の前と肩」を一晩中押し潰しているから。',
         red: '胸の前〜下側の肩前・脇・丸めたお腹（押し潰され縮む側）',
         gold: '鎖骨の下の奥〜脇の前側（体重で圧迫され一番かたい芯）',
@@ -3215,7 +3216,7 @@
         shortSide: 'left',
         shortDelta: -20,
         longDelta: +22,
-        activeEndSec: 6.8,
+        activeEndSec: 5.17,
         catchText: '正常な骨盤が前に傾くと、腰と付け根の付着部が近づいて縮み、お腹とお尻が離れて伸びる',
         red: '骨盤が前へ傾くことで、腰の後ろと股関節の前の付着部どうしが近づき、多層の筋膜が重なって濃い赤に変わります。',
         gold: '縮み続ける腰のくびれと付け根の奥の中に、骨盤を前へ固定する一番強い張力の金色線が通ります。',
@@ -3242,7 +3243,7 @@
         shortSide: 'right',
         shortDelta: -21,
         longDelta: +27,
-        activeEndSec: 5.5,
+        activeEndSec: 4.71,
         catchText: '股関節を曲げずに腰だけ前へ折ると、お腹と付け根が縮み、腰背中の筋膜が急激に引き伸ばされる',
         red: 'みぞおちと骨盤の前の付着部がギュッと近づき、お腹の奥と付け根まわりの筋膜が濃い赤に縮み込みます。',
         gold: '股関節の付け根の奥に、上半身の重みを一点で受け止めてしまう繊細な金色の張力芯が集中します。',
@@ -3269,7 +3270,7 @@
         shortSide: 'right',
         shortDelta: -22,
         longDelta: +26,
-        activeEndSec: 5.2,
+        activeEndSec: 4.42,
         catchText: 'ソファーや椅子で骨盤が後ろへ倒れると、胸とお腹の前側が縮み、丸まった背中〜腰全体が引き伸ばされる',
         red: '肋骨の前と骨盤の距離が近づき、胸の前（大胸筋）とお腹の斜め前（腹斜筋）が濃い赤へ縮み込みます。',
         gold: '縮んだ胸前からわき腹・お腹の前側へかけて、上半身を前へ丸め続ける繊細な金色の張力線が浮かびます。',
@@ -3296,7 +3297,7 @@
         shortSide: 'right',
         shortDelta: -18,
         longDelta: +20,
-        activeEndSec: 5.2,
+        activeEndSec: 5.12,
         catchText: '座って脚を組むと、上に乗せた脚の付け根〜前ももが縮み、支えるお尻・腰の外側が引き伸ばされる',
         red: '脚を組んで上に乗せた側では、股関節の付け根から太もも・すねの付着部が近づき、重なる筋膜が濃い赤へ縮みます。',
         gold: '組んだ脚の付け根から膝外側へ向かう芯の中に、骨盤をねじって固める繊細な金色の張力線が浮かびます。',
@@ -3323,7 +3324,7 @@
         shortSide: 'right',
         shortDelta: -23,
         longDelta: +25,
-        activeEndSec: 5.9,
+        activeEndSec: 5.00,
         catchText: '片側へ腰を押し出して抱っこや荷物を持つと、すくんだ側のわき腹が縮み、反対側の腰〜お尻横が引き伸ばされる',
         red: '上がった骨盤のフチと肋骨の下がギュッと近づき、片側のわき腹と背中下部が濃い赤へ押し縮められます。',
         gold: '詰まったわき腹から背中の付け根に沿って、腰を片側へ引き寄せ続ける金色の張力線が浮かびます。',
@@ -3350,7 +3351,7 @@
         shortSide: 'left',
         shortDelta: -21,
         longDelta: +23,
-        activeEndSec: 5.3,
+        activeEndSec: 4.50,
         catchText: '骨盤が正面のまま胸と肩だけひねると、斜め前のわき腹が縮み、反対の肩〜肋骨の側面が斜めに引き伸ばされる',
         red: 'ひねり込んだ側の肋骨とお腹の斜めライン（腹斜筋）の付着部が近づき、斜めのねじれ帯が濃い赤へ縮みます。',
         gold: '肋骨の横から下腹の骨盤へ向かう斜めの筋繊維に沿って、体のねじれを固定する金色の張力線が走ります。',
@@ -3378,7 +3379,7 @@
         shortSide: 'right',
         shortDelta: -23,
         longDelta: +27,
-        activeEndSec: 5.3,
+        activeEndSec: 4.50,
         catchText: '重い物を持ち上げると腰がギクッとするのは、中腰で折れた「脚の付け根の奥」が縮み、腰のうしろに負荷が集中するから。',
         red: '脚の付け根の前〜お腹・脇腹（中腰で折れ曲がり縮む側）',
         gold: '脚の付け根の奥〜腰の横奥（骨盤を前へ引っぱる硬い芯）',
@@ -3406,7 +3407,7 @@
         shortSide: 'right',
         shortDelta: -22,
         longDelta: +25,
-        activeEndSec: 5.35,
+        activeEndSec: 4.50,
         catchText: '椅子から立つ瞬間に腰や前ももがつらいのは、座って縮んだ「脚の付け根〜前もも」が伸びきれず腰を引っぱるから。',
         red: '脚の付け根の前〜太ももの前側（座り姿勢で短く縮み踏ん張る側）',
         gold: '脚の付け根の奥〜前ももの付け根（骨盤を前へ引っぱる硬い芯）',
@@ -3434,7 +3435,7 @@
         shortSide: 'right',
         shortDelta: -21,
         longDelta: +24,
-        activeEndSec: 5.40,
+        activeEndSec: 4.54,
         catchText: '仰向けで腰がポッカリ浮くのは、縮んだ「脚の付け根の奥」が寝た瞬間に腰の骨を前へ引っぱっているから。',
         red: '脚の付け根の前〜太ももの前・反り詰まる腰（骨盤を前へ引き腰を反らせる側）',
         gold: '脚の付け根の奥（腰の骨を前へ引っぱる一番硬い芯）',
@@ -3462,7 +3463,7 @@
         shortSide: 'left',
         shortDelta: -23,
         longDelta: +25,
-        activeEndSec: 5.50,
+        activeEndSec: 4.75,
         catchText: 'スイングで腰が張ったり飛距離が落ちるのは、胸と股関節の斜めラインが縮んで固まり、腰を無理にねじっているから。',
         red: '胸の前〜わき腹・股関節の前（ひねりで縮み固まる斜めライン）',
         gold: 'わき腹の奥〜肋骨まわり・股関節付け根（体の回旋を止める硬い芯）',
@@ -3489,7 +3490,7 @@
         shortSide: 'right',
         shortDelta: -23,
         longDelta: +24,
-        activeEndSec: 5.2,
+        activeEndSec: 3.25,
         catchText: '片側へ体重を預け続けると、支えるお尻の奥が縮み固まり、反対側の骨盤〜もも裏が引き伸ばされる',
         red: '仙骨と太ももの付け根の付着部が近づき、片側のお尻の奥と上もも裏の筋膜が濃い赤へ押し縮められます。',
         gold: 'お尻のえくぼの奥を通る深層ラインに、骨盤と脚のあいだを硬く締める金色の張力芯が浮かびます。',
@@ -3516,7 +3517,7 @@
         shortSide: 'right',
         shortDelta: -24,
         longDelta: +24,
-        activeEndSec: 5.9,
+        activeEndSec: 5.00,
         catchText: 'ももを上げるたびに付け根の前側が縮み詰まると、後ろのお尻〜もも裏が大きく引き伸ばされる',
         red: '骨盤の前縁と太もも前の付着部が近づき、付け根（そけい部）まわりの多層筋膜が濃い赤へギュッと縮みます。',
         gold: 'そけい部の奥から太もも前へ走る芯に、脚の曲げ伸ばしを詰まらせる金色の張力線が張りつめます。',
@@ -3543,7 +3544,7 @@
         shortSide: 'right',
         shortDelta: -22,
         longDelta: +23,
-        activeEndSec: 4.9,
+        activeEndSec: 4.17,
         catchText: 'あぐらで片方のひざが浮くとき、付け根と内ももが縮んで引き上げ、反対側のわき腹〜外ももが引っ張られる',
         red: 'ひざが浮く側のそけい部・内もも（内転筋）と付け根の付着部が近づき、股関節の奥が濃い赤へ縮み込みます。',
         gold: '付け根の折り目から内ももへ向かう奥に、ひざを外へ開かせない金色の張力芯が集中します。',
@@ -3570,7 +3571,7 @@
         shortSide: 'right',
         shortDelta: -21,
         longDelta: +24,
-        activeEndSec: 5.50,
+        activeEndSec: 3.71,
         catchText: '階段を上るとき前側優位で踏み込むと、付け根の奥（腸腰筋）と前ももが縮み、お尻〜もも裏（ハム）が引き伸ばされる',
         red: '上段へ踏み込む脚の前側で、お腹から付け根の奥（腸腰筋）と前もも（大腿四頭筋）の付着部が近づき、前面の筋膜が濃い赤へ縮み込みます。',
         gold: '股関節の付け根の奥（腸腰筋）から前ももの中央を通って膝前へ抜ける芯に、前側へ負担を集める金色の張力線が走ります。',
@@ -3597,7 +3598,7 @@
         shortSide: 'left',
         shortDelta: -26,
         longDelta: +28,
-        activeEndSec: 6.8,
+        activeEndSec: 4.79,
         catchText: '正常からかかとが引き上がると、足の裏からふくらはぎ・もも裏まで1本につながって引き縮む',
         red: '足の裏・かかと・ふくらはぎ・膝裏・もも裏の付着部どうしが一気に近づき、裏側全体が多層に重なって濃い赤へ縮みます。',
         gold: '足の裏からアキレス腱・ふくらはぎ・膝裏・もも裏まで、裏側を貫く1本の繊細な金色張力線が張りつめます。',
@@ -3624,7 +3625,7 @@
         shortSide: 'left',
         shortDelta: -22,
         longDelta: +26,
-        activeEndSec: 5.30,
+        activeEndSec: 4.62,
         catchText: '足首がねじれてかかと側へ力が入ると、すね外〜ふくらはぎが縮み、足首前〜甲の筋膜が引き伸ばされる',
         red: '足首が傾いて力むことで、すねの外側からふくらはぎの付着部が近づき、外・裏側の筋膜が濃い赤へ縮みます。',
         gold: 'すねの外側からアキレス腱側へ抜ける奥に、足首を硬く固定し続ける金色の張力芯が通ります。',
@@ -3652,7 +3653,7 @@
         shortSide: 'right',
         shortDelta: -23,
         longDelta: +25,
-        activeEndSec: 5.50,
+        activeEndSec: 2.92,
         catchText: 'しゃがむと膝が内側に入るのは、縮んだ「内もも」が膝を内へ引き込み、支え役の「お尻の横」が伸びきっているから。',
         red: '内もも全体〜ポケット横（膝を内側へ引き込みねじる側）',
         gold: '内ももの付け根〜骨盤の前横（膝を内へ引き込む硬い芯）',
@@ -3680,7 +3681,7 @@
         shortSide: 'right',
         shortDelta: -24,
         longDelta: +25,
-        activeEndSec: 5.30,
+        activeEndSec: 4.67,
         catchText: '走ると膝の外側が張るのは、膝そのものではなく「ポケット横〜外もも」が硬く縮んで外膝を強く引っぱるから。',
         red: 'ポケット横〜太ももの外側全体（着地で硬く縮み外膝を引っぱる側）',
         gold: 'ポケット横の奥〜外ももの上部（外膝をピンと張り詰める硬い芯）',
@@ -3708,7 +3709,7 @@
         shortSide: 'left',
         shortDelta: -22,
         longDelta: +24,
-        activeEndSec: 5.50,
+        activeEndSec: 5.04,
         catchText: 'O脚や外ももの張りは、足裏の小指側へ体重が逃げ「外もも〜すねの外」が固まり、内ももが伸びきっているから。',
         red: '外もも〜すねの外側・お尻の奥（小指側へ重心が逃げ外へ固める側）',
         gold: 'ポケット横〜外ももの張り出し・すねの外側（脚を外へ張り出す硬い芯）',
@@ -3736,7 +3737,7 @@
         shortSide: 'left',
         shortDelta: -25,
         longDelta: +26,
-        activeEndSec: 5.50,
+        activeEndSec: 3.71,
         catchText: 'ヒールやつま先重心でふくらはぎが張り親指が曲がるのは、足裏〜ふくらはぎが縮み続け、すね側が伸びきっているから。',
         red: 'ふくらはぎ〜アキレス腱・足裏全体（かかとが浮き短く縮み固まる側）',
         gold: 'アキレス腱の上〜ふくらはぎ奥・親指付け根の裏（つま先重心で一番硬い芯）',
@@ -4567,12 +4568,23 @@
       });
     }
 
-    let isReversing = false;
-    let lastReverseTs = 0;
+    const BOOM_HOLD = 0.50;
+    function getFwdDur(dur) {
+      return Math.max(0.5, (dur - BOOM_HOLD * 2) / 2);
+    }
+    function boomTimeToPct(t, dur) {
+      const fwd = getFwdDur(dur);
+      if (t <= fwd) return (t / fwd) * 100;
+      if (t <= fwd + BOOM_HOLD) return 100;
+      if (t <= fwd * 2 + BOOM_HOLD) return Math.max(0, (1 - (t - fwd - BOOM_HOLD) / fwd) * 100);
+      return 0;
+    }
+    function pctToBoomTime(pct, dur) {
+      const clamped = Math.max(0, Math.min(100, pct));
+      return (clamped / 100) * getFwdDur(dur);
+    }
 
     function clearHold() {
-      isReversing = false;
-      lastReverseTs = 0;
       if (holdTimer) {
         clearTimeout(holdTimer);
         holdTimer = null;
@@ -4589,14 +4601,7 @@
       clearHold();
       setPlayingUI(true);
       if (!hasLoadedVideo) return;
-      const sc = SCENARIOS[currentKey];
-      const dur = Math.min(video.duration || 8.0, sc.activeEndSec);
-      if (video.currentTime >= dur - 0.08) {
-        isReversing = true;
-        lastReverseTs = performance.now();
-        video.pause();
-        return;
-      }
+      video.loop = true;
       video.playbackRate = 1.0;
       const p = video.play();
       if (p && typeof p.catch === 'function') p.catch(() => {});
@@ -4609,12 +4614,11 @@
     }
 
     function seekToPct(pct) {
-      isReversing = false;
       const sc = SCENARIOS[currentKey];
       const clamped = Math.max(0, Math.min(100, pct));
       if (hasLoadedVideo && video.readyState >= 1) {
-        const dur = Math.min(video.duration || 8.0, sc.activeEndSec);
-        video.currentTime = (clamped / 100) * dur;
+        const dur = video.duration || (sc.activeEndSec * 2 + BOOM_HOLD * 2);
+        video.currentTime = pctToBoomTime(clamped, dur);
       }
       updateTelemetry(clamped);
     }
@@ -4710,6 +4714,7 @@
       }
 
       hasLoadedVideo = true;
+      video.loop = true;
       video.currentTime = 0;
       video.playbackRate = 1.0;
       video.classList.remove('is-swapping');
@@ -4717,64 +4722,22 @@
 
       if (autoPlay) {
         setPlayingUI(true);
-        holdTimer = setTimeout(() => {
-          if (isPlaying && currentKey === key && hasLoadedVideo) {
-            const p = video.play();
-            if (p && typeof p.catch === 'function') p.catch(() => {});
-          }
-        }, 650);
+        video.loop = true;
+        const p = video.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
       } else {
         setPlayingUI(false);
       }
     }
 
-    function triggerSeamlessReverse() {
-      if (!isPlaying || !hasLoadedVideo || isReversing) return;
-      clearHold();
-      video.pause();
-      updateTelemetry(100);
-      holdTimer = setTimeout(() => {
-        if (!isPlaying || !hasLoadedVideo) return;
-        isReversing = true;
-        lastReverseTs = performance.now();
-      }, 650);
-    }
-
-    function tick(nowTs) {
-      if (hasLoadedVideo && isPlaying && !isScrubbing && video.readyState >= 2) {
+    function tick() {
+      if (hasLoadedVideo && isPlaying && !isScrubbing && !video.paused && video.readyState >= 2) {
         const sc = SCENARIOS[currentKey];
-        const dur = Math.min(video.duration || 8.0, sc.activeEndSec);
-        if (isReversing) {
-          const dt = Math.min(0.08, Math.max(0, ((nowTs || performance.now()) - lastReverseTs) / 1000));
-          lastReverseTs = nowTs || performance.now();
-          const nextT = Math.max(0, video.currentTime - dt * 1.25);
-          video.currentTime = nextT;
-          updateTelemetry((nextT / Math.max(dur, 0.1)) * 100);
-          if (nextT <= 0.02) {
-            isReversing = false;
-            video.currentTime = 0;
-            updateTelemetry(0);
-            holdTimer = setTimeout(() => {
-              if (!isPlaying || !hasLoadedVideo) return;
-              video.playbackRate = 1.0;
-              const p = video.play();
-              if (p && typeof p.catch === 'function') p.catch(() => {});
-            }, 520);
-          }
-        } else if (!video.paused) {
-          if (video.currentTime >= dur - 0.04) {
-            video.currentTime = dur;
-            triggerSeamlessReverse();
-          } else {
-            const pct = Math.min(100, (video.currentTime / Math.max(dur, 0.1)) * 100);
-            updateTelemetry(pct);
-          }
-        }
+        const dur = video.duration || (sc.activeEndSec * 2 + BOOM_HOLD * 2);
+        updateTelemetry(boomTimeToPct(video.currentTime, dur));
       }
       requestAnimationFrame(tick);
     }
-
-    video.addEventListener('ended', triggerSeamlessReverse);
 
     /* =========================================================================
        6. LICENSE KEY ACTIVATION (Strict Server HMAC API + Revocation Sync)
@@ -5480,7 +5443,7 @@
       const sc = SCENARIOS[currentKey];
       cmpSlider.value = String(p);
       cmpLiveBadge.textContent = formatPctStatus(p);
-      cmpLiveMetrics.textContent = p <= 3 ? '正常な状態' : 'シワ・濃赤 / 張り・青灰';
+      cmpLiveMetrics.textContent = p <= 3 ? '正常な状態' : '赤＝緊張 ／ 青＝伸張';
       cmpJumpBtns.forEach((b) => {
         const jv = Number(b.dataset.cmpJump);
         const active = (jv === 0 && p <= 10) || (jv === 50 && p >= 40 && p <= 60) || (jv === 100 && p >= 90);
@@ -5917,8 +5880,8 @@
         });
 
         const layers = [
-          { tag: '縮む（シワ・濃赤）', col: pal.redSoft, text: sc.red },
-          { tag: '伸び（張り・青灰）', col: pal.blueSoft, text: sc.blue },
+          { tag: '赤＝緊張', col: pal.redSoft, text: sc.red },
+          { tag: '青＝伸張', col: pal.blueSoft, text: sc.blue },
         ];
         ty += 12;
         layers.forEach((ly) => {
@@ -6751,9 +6714,9 @@
   </script>
 
   <!-- PRO Studio 2.0 Independent Feature Modules -->
-  <script src="./js/brand-store.js?v=20261227v23pro29"></script>
-  <script src="./js/posture-studio.js?v=20261227v23pro29"></script>
-  <script src="./js/karte-counseling.js?v=20261227v23pro29"></script>
+  <script src="./js/brand-store.js?v=20261227v25pro30"></script>
+  <script src="./js/posture-studio.js?v=20261227v25pro30"></script>
+  <script src="./js/karte-counseling.js?v=20261227v25pro30"></script>
   <script>
     (function bootProStudio20Modules() {
       const bridge = window.RootonProBridge;
