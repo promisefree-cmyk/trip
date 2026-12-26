@@ -479,13 +479,6 @@
       gap: 6px;
       flex-shrink: 0;
     }
-    .stage-pct {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: #F4EFE6;
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
     .jump-group {
       display: inline-flex;
       gap: 4px;
@@ -504,99 +497,17 @@
       white-space: nowrap;
     }
     .jump-btn.is-active {
-      border-color: rgba(229, 200, 130, 0.65);
-      color: var(--gold);
-      background: rgba(229, 200, 130, 0.10);
+      border-color: rgba(244, 239, 230, 0.55);
+      color: #F4EFE6;
+      background: rgba(244, 239, 230, 0.14);
     }
 
     .stage-row {
-      display: grid;
-      grid-template-columns: 44px minmax(0, 1fr) 44px;
-      align-items: stretch;
-      height: min(64dvh, 520px);
-      min-height: 380px;
+      display: block;
+      height: min(66dvh, 540px);
+      min-height: 400px;
       background: #0C1411;
     }
-
-    /* Slim Vertical Edge Bars (auto-aligned with shortening/stretching body sides, NO bottom text!) */
-    .edge-meter {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 2px 14px;
-      background: linear-gradient(180deg, rgba(18, 29, 25, 0.55) 0%, rgba(12, 20, 17, 0.92) 100%);
-      user-select: none;
-    }
-    .edge-meter.is-short { order: 1; border-right: 1px solid rgba(244, 239, 230, 0.06); border-left: none; }
-    .edge-meter.is-long  { order: 3; border-left: 1px solid rgba(244, 239, 230, 0.06); border-right: none; }
-    .stage-row.is-short-right .edge-meter.is-long  { order: 1; border-right: 1px solid rgba(244, 239, 230, 0.06); border-left: none; }
-    .stage-row.is-short-right .edge-meter.is-short { order: 3; border-left: 1px solid rgba(244, 239, 230, 0.06); border-right: none; }
-
-    .edge-top {
-      text-align: center;
-      line-height: 1.25;
-    }
-    .edge-lbl {
-      display: block;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      margin-bottom: 2px;
-    }
-    .edge-lbl.is-red { color: #FF7B5C; }
-    .edge-lbl.is-blue { color: #67DCFF; }
-    .edge-num {
-      display: block;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--ink);
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
-    .edge-track {
-      position: relative;
-      flex: 1;
-      width: 14px;
-      margin: 10px 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .edge-rail {
-      position: absolute;
-      top: 12%;
-      bottom: 12%;
-      width: 2px;
-      border-radius: 99px;
-      background: rgba(244, 239, 230, 0.12);
-    }
-    .edge-span {
-      position: relative;
-      width: 4px;
-      border-radius: 99px;
-      transition: height 0.07s linear;
-    }
-    .edge-span.is-red {
-      background: linear-gradient(180deg, #7B1A23 0%, #D9483B 50%, #7B1A23 100%);
-    }
-    .edge-span.is-blue {
-      background: linear-gradient(180deg, #3D5B78 0%, #8CB5D9 50%, #3D5B78 100%);
-    }
-    .edge-span::before,
-    .edge-span::after {
-      content: "";
-      position: absolute;
-      left: 50%;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      transform: translateX(-50%);
-      background: #F4EFE6;
-      box-shadow: 0 0 0 2px #0C1411;
-    }
-    .edge-span::before { top: -3px; }
-    .edge-span::after { bottom: -3px; }
     .stage-legend {
       display: flex;
       align-items: center;
@@ -2047,8 +1958,8 @@
         top: 12px;
       }
       .stage-row {
-        height: min(60dvh, 476px);
-        min-height: 390px;
+        height: min(62dvh, 500px);
+        min-height: 400px;
       }
       .draw-toolbar {
         padding: 8px 14px;
@@ -2434,7 +2345,6 @@
                 <span class="stage-pro-chip" id="stage-pro-chip">PRO</span>
               </div>
               <div class="stage-top-right">
-                <span class="stage-pct" id="stage-pct">正常 · 0.0秒</span>
                 <div class="jump-group">
                   <button type="button" class="jump-btn is-active" data-jump="0">正常</button>
                   <button type="button" class="jump-btn" data-jump="100">異常</button>
@@ -2443,17 +2353,6 @@
             </div>
 
             <div class="stage-row is-short-right" id="stage-row">
-              <!-- SHORTENING VERTICAL EDGE BAR (Crimson + Gold, NO bottom text) -->
-              <aside class="edge-meter is-short" aria-label="縮む側の付着部距離">
-                <div class="edge-top">
-                  <span class="edge-lbl is-red">縮む</span>
-                  <span class="edge-num">シワ</span>
-                </div>
-                <div class="edge-track">
-                  <div class="edge-rail"></div>
-                  <div class="edge-span is-red" id="bar-short" style="height: 68%;"></div>
-                </div>
-              </aside>
 
               <!-- CENTER UNOBSTRUCTED ANATOMY STAGE -->
               <div class="stage-viewport">
@@ -2463,7 +2362,7 @@
                   webkit-playsinline
                   muted
                   preload="auto"
-                  poster="./videos/desk_poster.webp?v=20261226v22pro28"
+                  poster="./videos/desk_poster.webp?v=20261227v23pro29"
                   aria-label="正常から異常へ付着部が動いて伸縮する多層筋膜アニメーション"
                 ></video>
                 <div class="stage-fallback" id="stage-fallback" aria-live="polite">
@@ -2482,18 +2381,6 @@
                   <p class="fallback-desc">下のバーで正常⇄異常の伸縮バランスを確認できます。仕組み解説・セルフケア・PRO説明機能もすぐ使えます。</p>
                 </div>
               </div>
-
-              <!-- STRETCHING VERTICAL EDGE BAR (Slate-Blue, NO bottom text) -->
-              <aside class="edge-meter is-long" aria-label="伸びる側の付着部距離">
-                <div class="edge-top">
-                  <span class="edge-lbl is-blue">伸び</span>
-                  <span class="edge-num">張り</span>
-                </div>
-                <div class="edge-track">
-                  <div class="edge-rail"></div>
-                  <div class="edge-span is-blue" id="bar-long" style="height: 56%;"></div>
-                </div>
-              </aside>
             </div>
         <div class="stage-legend" aria-label="筋膜のシワと色の見方">
           <span class="stage-legend-item is-short">
@@ -2501,14 +2388,14 @@
               <rect x="1" y="2" width="26" height="8" rx="4" fill="#9E242E" />
               <path d="M5 2.5C6.5 5 5.5 7 7 9.5M10 2.5C11.5 5 10.5 7 12 9.5M15 2.5C16.5 5 15.5 7 17 9.5M20 2.5C21.5 5 20.5 7 22 9.5" stroke="#F6C8C4" stroke-width="1.2" stroke-linecap="round" />
             </svg>
-            濃い赤・シワ：縮んで固まる側
+            濃い赤・シワ：縮む側
           </span>
           <span class="stage-legend-item is-long">
             <svg viewBox="0 0 28 12" fill="none" aria-hidden="true">
               <rect x="1" y="2" width="26" height="8" rx="4" fill="#4E769B" />
               <line x1="4" y1="6" x2="24" y2="6" stroke="#CFE6F7" stroke-width="1.2" stroke-linecap="round" />
             </svg>
-            青灰・張り：引っぱられて凝る側
+            青灰・張り：伸びる側
           </span>
         </div>
           </div>
@@ -2946,7 +2833,6 @@
       <span class="scrub-lbl">正常</span>
       <input type="range" min="0" max="100" value="0" id="draw-slider" class="scrub-input" aria-label="説明画面の正常から異常への変化" />
       <span class="scrub-lbl is-abn">異常</span>
-      <span class="draw-pct" id="draw-pct">正常 · 0.0秒</span>
     </div>
   </div>
 
@@ -2964,18 +2850,18 @@
       <!-- Left: Static Normal 0% Reference -->
       <section class="cmp-pane" aria-label="正常0%の基準">
         <div class="cmp-pane-head">
-          <span class="cmp-badge is-normal">正常 · 0.0秒</span>
+          <span class="cmp-badge is-normal">正常</span>
           <span class="cmp-sub-metric">基準姿勢</span>
         </div>
         <div class="cmp-media">
-          <img id="cmp-normal-img" src="./videos/desk_poster.webp?v=20261226v22pro28" alt="正常0%の基準姿勢" />
+          <img id="cmp-normal-img" src="./videos/desk_poster.webp?v=20261227v23pro29" alt="正常0%の基準姿勢" />
         </div>
       </section>
 
       <!-- Right: Live Adjustable Abnormal Video -->
       <section class="cmp-pane is-abn" aria-label="異常側ライブ比較">
         <div class="cmp-pane-head">
-          <span class="cmp-badge is-abn" id="cmp-live-badge">最大収縮</span>
+          <span class="cmp-badge is-abn" id="cmp-live-badge">異常</span>
           <span class="cmp-sub-metric" id="cmp-live-metrics">シワ・濃赤 / 張り・青灰</span>
         </div>
         <div class="cmp-media">
@@ -3008,7 +2894,7 @@
     const ENABLE_PREVIEW_SWITCHER = true; // Set false on public launch to hide owner switcher bar
 
     const APP_CONFIG = {
-      assetVersion: '20261226v22pro28',
+      assetVersion: '20261227v23pro29',
       enablePreviewSwitcher: ENABLE_PREVIEW_SWITCHER,
       // Set PHP verify-license.php URL when php-backend is uploaded to your server
       verifyApiUrl: '',
@@ -4271,14 +4157,11 @@
     const stageRow = document.getElementById('stage-row');
     const stageNameEl = document.getElementById('stage-name');
     const stageProChipEl = document.getElementById('stage-pro-chip');
-    const stagePctEl = document.getElementById('stage-pct');
     const stageFallback = document.getElementById('stage-fallback');
     const fallbackTitle = document.getElementById('fallback-title');
     const scrubSlider = document.getElementById('scrub-slider');
     const btnPlay = document.getElementById('btn-play');
     const jumpBtns = Array.from(document.querySelectorAll('[data-jump]'));
-    const barShort = document.getElementById('bar-short');
-    const barLong = document.getElementById('bar-long');
     const insCatch = document.getElementById('ins-catch');
     const insRed = document.getElementById('ins-red');
     const insGold = document.getElementById('ins-gold');
@@ -4671,28 +4554,17 @@
 
     function formatPctStatus(pct) {
       const p = Math.max(0, Math.min(100, Math.round(pct)));
-      const sc = SCENARIOS[currentKey];
-      const dur = (sc && sc.activeEndSec) || 5.0;
-      const sec = (p / 100) * dur;
-      if (p <= 3) return '正常 · 0.0秒';
-      if (p >= 97) return `最大収縮 ${dur.toFixed(1)}秒`;
-      return `収縮 ${sec.toFixed(1)}秒 / ${dur.toFixed(1)}秒`;
+      return p <= 3 ? '正常' : (p >= 97 ? '異常' : '動作中');
     }
 
     function updateTelemetry(pct) {
       const clamped = Math.max(0, Math.min(100, Math.round(pct)));
       currentPct = clamped;
-      const t = clamped / 100;
-      const sc = SCENARIOS[currentKey];
       if (!isScrubbing) scrubSlider.value = String(clamped);
-
-      stagePctEl.textContent = formatPctStatus(clamped);
       jumpBtns.forEach((b) => {
         const jv = Number(b.dataset.jump);
         b.classList.toggle('is-active', (jv === 0 && clamped <= 15) || (jv === 100 && clamped >= 85));
       });
-      barShort.style.height = `${Math.round(68 - 34 * t)}%`;
-      barLong.style.height = `${Math.round(56 + 36 * t)}%`;
     }
 
     let isReversing = false;
@@ -5232,7 +5104,7 @@
       const p = Math.max(0, Math.min(100, Math.round(pct)));
       drawCurrentPct = p;
       drawSlider.value = String(p);
-      drawPctEl.textContent = formatPctStatus(p);
+      if (drawPctEl) drawPctEl.textContent = formatPctStatus(p);
     }
 
     function drawLoop() {
@@ -6879,9 +6751,9 @@
   </script>
 
   <!-- PRO Studio 2.0 Independent Feature Modules -->
-  <script src="./js/brand-store.js?v=20261226v22pro28"></script>
-  <script src="./js/posture-studio.js?v=20261226v22pro28"></script>
-  <script src="./js/karte-counseling.js?v=20261226v22pro28"></script>
+  <script src="./js/brand-store.js?v=20261227v23pro29"></script>
+  <script src="./js/posture-studio.js?v=20261227v23pro29"></script>
+  <script src="./js/karte-counseling.js?v=20261227v23pro29"></script>
   <script>
     (function bootProStudio20Modules() {
       const bridge = window.RootonProBridge;
