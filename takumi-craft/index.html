@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>匠の流儀｜TAKUMI CRAFT — 治療院・ボディケア専門 ブランディング映像制作</title>
-  <meta name="description" content="ドアを開ける前から、もう選ばれている。ヨガ・ピラティス・トレーナー経験・臨床歴など、あなたの経歴と院の空気感を1本の映画に仕上げます。" />
+  <title>匠の流儀｜TAKUMI CRAFT — 整体・ボディケア院専門 ブランディング映像制作</title>
+  <meta name="description" content="ドアを開ける前から、もう選ばれている。出張撮影もモデル手配も不要。URLとスマホ写真から、あなたの経歴と院の空気感を1本の映画に仕上げます。" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Shippori+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -177,7 +177,7 @@
       color: var(--ivory);
       white-space: nowrap;
     }
-    .header-nav { display: none; align-items: center; gap: 28px; }
+    .header-nav { display: none; align-items: center; gap: 18px; }
     .header-nav a {
       text-decoration: none;
       font-size: 13px;
@@ -185,8 +185,11 @@
       letter-spacing: 0.03em;
       color: var(--dark-muted);
       min-height: 44px;
+      min-width: 44px;
+      padding: 0 8px;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       white-space: nowrap;
       transition: color 0.18s ease;
     }
@@ -196,7 +199,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-height: 40px;
+      min-height: 44px;
       padding: 0 20px;
       border-radius: 999px;
       background: var(--white);
@@ -211,7 +214,6 @@
     }
     .nav-cta:hover { background: #E9E6DF; }
     .nav-cta:active { transform: scale(0.97); }
-    @media (max-width: 859px) { .nav-cta { min-height: 44px; } }
 
     /* Buttons */
     .btn {
@@ -322,13 +324,44 @@
       color: transparent;
     }
     .hero-lead {
-      margin: 0 auto 24px;
+      margin: 0 auto 20px;
       max-width: 600px;
       font-size: 14.5px;
       line-height: 1.82;
       color: var(--dark-muted);
     }
     @media (min-width: 780px) { .hero-lead { font-size: 16px; } }
+    .hero-trust-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 10px;
+      margin: 0 auto 22px;
+      padding: 0;
+      list-style: none;
+      max-width: 680px;
+    }
+    .hero-trust-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 180, 117, 0.42);
+      background: rgba(24, 24, 28, 0.86);
+      color: var(--ivory);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    .hero-trust-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--brass);
+      flex-shrink: 0;
+    }
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
@@ -1180,7 +1213,7 @@
         <a href="#pricing">料金</a>
         <a href="#flow">流れ</a>
       </nav>
-      <a href="#apply" class="nav-cta">モニター応募</a>
+      <a href="#apply" class="nav-cta" data-track-loc="header">モニター応募</a>
     </div>
     <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   </header>
@@ -1190,18 +1223,23 @@
     <section class="hero">
       <div class="hero-glow" aria-hidden="true"></div>
       <div class="container">
-        <div class="eyebrow" data-hero>治療院専門 ブランディング映像制作</div>
+        <div class="eyebrow" data-hero>撮影ゼロ・独自モデル｜ブランディング映像制作</div>
         <h1 data-hero>
           ドアを開ける前から、
           <span class="accent-line">もう選ばれている。</span>
         </h1>
         <p class="hero-lead" data-hero>
-          経歴と空気感を、予約につながる映画に。<br />
-          手元の素材とURLだけで、5営業日仕上げ。
+          出張撮影も、モデル手配もいらない。<br />
+          URLとスマホ写真から、独自の映画を5営業日で。
         </p>
+        <ul class="hero-trust-badges" data-hero aria-label="3つの安心保証">
+          <li class="hero-trust-badge"><span class="hero-trust-dot" aria-hidden="true"></span><span>撮影・モデル不要</span></li>
+          <li class="hero-trust-badge"><span class="hero-trust-dot" aria-hidden="true"></span><span>3案同時納品</span></li>
+          <li class="hero-trust-badge"><span class="hero-trust-dot" aria-hidden="true"></span><span>開始前全額返金</span></li>
+        </ul>
         <div class="hero-actions" data-hero>
-          <a href="#apply" class="btn btn-white">モニター応募</a>
-          <a href="#case-study" class="btn btn-ghost-dark">制作実例</a>
+          <a href="#apply" class="btn btn-white" data-track-loc="hero_primary">モニター応募</a>
+          <a href="#case-study" class="btn btn-ghost-dark" data-track-loc="hero_secondary">制作実例</a>
         </div>
         <div class="hero-offer-note" data-hero>先着10院 29,800円（通常98,000円・税込）</div>
 
@@ -1210,8 +1248,8 @@
             <video id="hero-video" src="assets/takumi_hero_film_16x9.mp4" poster="assets/takumi_hero_poster_16x9.jpg" controls playsinline preload="none"></video>
           </div>
           <div class="cinema-credit">
-            <strong>導入後イメージ｜匠の流儀（約52秒）</strong>
-            <span>※経歴や空気感に合わせた構成例</span>
+            <strong>導入後イメージ｜匠の流儀（約50秒）</strong>
+            <span>※撮影ゼロ・URLと写真からの構成例</span>
           </div>
         </div>
       </div>
@@ -1229,8 +1267,8 @@
         <div class="insight-cols" data-anim>
           <article class="insight-col">
             <span class="insight-num">01</span>
-            <h3>人柄が先に届く</h3>
-            <p>穏やかな声と空間が、初来院の緊張をほどく。</p>
+            <h3>撮影ゼロで空気感が届く</h3>
+            <p>出張撮影もモデル手配も不要。空間と声で初めての緊張をほどく。</p>
           </article>
           <article class="insight-col">
             <span class="insight-num">02</span>
@@ -1254,9 +1292,9 @@
     <section id="strengths" class="sec-dark">
       <div class="container">
         <div class="sec-head" data-anim>
-          <div class="eyebrow">実例は一例</div>
-          <h2>あなたの経験が、<br />そのまま映画になる。</h2>
-          <p>資格や経験が豊かな先生ほど、他院にない映像が際立ちます。</p>
+          <div class="eyebrow">撮影ゼロ × 独自モデル</div>
+          <h2>撮影もモデルもゼロで、<br />あなたの経験が映画になる。</h2>
+          <p>URLとスマホ写真から、院の空間と経歴に合う独自モデル映像を設計します。</p>
         </div>
 
         <div class="strength-grid">
@@ -1286,7 +1324,7 @@
         </div>
 
         <div class="strength-callout" data-anim>
-          実例は一例。あなたの経歴・資格・想いだけの構成をゼロから設計します。
+          撮影クルーもモデル手配も不要。あなたの経歴と空間に合わせた独自モデルで、ゼロから組み上げます。
         </div>
       </div>
     </section>
@@ -1332,7 +1370,7 @@
                 <span class="case-kicker">02｜個人院・自然光・専門性</span>
                 <span class="case-clinic">Rooton Chiropractic（中目黒）</span>
               </div>
-              <h3>静かな光と人柄で、初診の不安をほどく。</h3>
+              <h3>静かな光と人柄で、初回の不安をほどく。</h3>
               <p>国内約3%のWHO基準カイロプラクター。穏やかな声と手仕事の丁寧さを16:9と9:16で表現。</p>
             </div>
             <div class="case-media-grid">
@@ -1353,7 +1391,7 @@
         </div>
 
         <div class="story-cta-wrap" data-anim>
-          <a href="#apply" class="btn btn-white">モニターに応募する</a>
+          <a href="#apply" class="btn btn-white" data-track-loc="case_study">モニターに応募する</a>
         </div>
       </div>
     </section>
@@ -1377,7 +1415,7 @@
             <div class="monitor-reg">通常 98,000円</div>
             <div class="monitor-price">29,800<span>円</span></div>
           </div>
-          <a href="#apply" class="btn btn-brass" data-select-plan="先着10院モニター（29,800円・税込）">応募する</a>
+          <a href="#apply" class="btn btn-brass" data-select-plan="先着10院モニター（29,800円・税込）" data-track-loc="pricing_monitor">応募する</a>
         </div>
 
         <div class="price-grid">
@@ -1392,7 +1430,7 @@
                 <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>法規確認・1回修正</span></li>
               </ul>
             </div>
-            <a href="#apply" class="btn btn-ghost-light" data-select-plan="ライトプラン（49,800円・税込）">選ぶ</a>
+            <a href="#apply" class="btn btn-ghost-light" data-select-plan="ライトプラン（49,800円・税込）" data-track-loc="pricing_lite">選ぶ</a>
           </article>
 
           <article class="price-card featured" data-anim>
@@ -1407,7 +1445,7 @@
                 <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>1回無料修正（以後15,000円）</span></li>
               </ul>
             </div>
-            <a href="#apply" class="btn btn-ink" data-select-plan="スタンダードプラン（98,000円・税込）">選ぶ</a>
+            <a href="#apply" class="btn btn-ink" data-select-plan="スタンダードプラン（98,000円・税込）" data-track-loc="pricing_standard">選ぶ</a>
           </article>
 
           <article class="price-card vip" data-anim>
@@ -1422,7 +1460,7 @@
                 <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>優先制作・1回修正</span></li>
               </ul>
             </div>
-            <a href="#apply" class="btn btn-brass" data-select-plan="VIPプラン（198,000円・税込）">選ぶ</a>
+            <a href="#apply" class="btn btn-brass" data-select-plan="VIPプラン（198,000円・税込）" data-track-loc="pricing_vip">選ぶ</a>
           </article>
         </div>
 
@@ -1483,7 +1521,7 @@
         <div class="sec-head" data-anim>
           <div class="eyebrow light">制作の流れ</div>
           <h2>用意するのは、2つだけ。</h2>
-          <p>出張撮影も、台本もいりません。</p>
+          <p>出張撮影も、モデル手配も、台本もいりません。</p>
         </div>
 
         <div class="flow-grid" data-anim>
@@ -1621,7 +1659,7 @@
         <span class="brand-seal" aria-hidden="true">匠</span>
         <span class="brand-name">匠の流儀</span>
       </div>
-      <p style="margin: 0; max-width: 560px;">現役WHO基準カイロプラクター監修・治療院専門映像制作</p>
+      <p style="margin: 0; max-width: 560px;">現役WHO基準カイロプラクター監修・整体・ボディケア院専門映像制作</p>
 
       <details class="legal-details">
         <summary>特定商取引法に基づく表記<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
@@ -1650,30 +1688,136 @@
       <strong>29,800円（税込）</strong>
       先着10院モニター
     </div>
-    <a href="#apply" class="mob-sticky-btn">応募する</a>
+    <a href="#apply" class="mob-sticky-btn" data-track-loc="mobile_sticky">応募する</a>
   </div>
 
   <script>
     (function () {
+      // TAKUMI_ANALYTICS v13 — GA4 / Clarity compatible telemetry & UTM attribution layer
+      const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
+      const STORAGE_KEY = 'takumi_utm_v13';
+      function resolveUtmParams() {
+        let saved = {};
+        try {
+          const raw = sessionStorage.getItem(STORAGE_KEY);
+          if (raw) saved = JSON.parse(raw) || {};
+        } catch (_) {}
+        const sp = new URLSearchParams(window.location.search || '');
+        let hasIncoming = false;
+        UTM_KEYS.forEach((k) => {
+          const v = (sp.get(k) || '').trim();
+          if (v) {
+            saved[k] = v.slice(0, 80);
+            hasIncoming = true;
+          } else if (typeof saved[k] !== 'string') {
+            saved[k] = '';
+          }
+        });
+        if (hasIncoming) {
+          try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch (_) {}
+        }
+        return saved;
+      }
+
+      const utmState = resolveUtmParams();
+      const analytics = {
+        version: '13.0',
+        utm: utmState,
+        events: [],
+        track(eventName, payload) {
+          const evt = Object.assign(
+            {
+              event: String(eventName),
+              ts: new Date().toISOString(),
+              utm_source: utmState.utm_source || 'direct',
+              utm_medium: utmState.utm_medium || '',
+              utm_campaign: utmState.utm_campaign || '',
+              utm_content: utmState.utm_content || 'lp_top'
+            },
+            payload || {}
+          );
+          this.events.push(evt);
+          if (Array.isArray(window.dataLayer)) {
+            window.dataLayer.push(evt);
+          }
+          if (typeof window.gtag === 'function') {
+            try { window.gtag('event', evt.event, evt); } catch (_) {}
+          }
+          if (typeof window.clarity === 'function') {
+            try {
+              window.clarity('event', evt.event);
+              if (utmState.utm_source) window.clarity('set', 'utm_source', utmState.utm_source);
+              if (utmState.utm_content) window.clarity('set', 'utm_content', utmState.utm_content);
+            } catch (_) {}
+          }
+          return evt;
+        },
+        getSummaryLine() {
+          const src = utmState.utm_source || 'direct';
+          const cnt = utmState.utm_content || 'lp_top';
+          return '流入経路：' + src + ' / 企画：' + cnt;
+        }
+      };
+      window.TAKUMI_ANALYTICS = analytics;
+
       const allVideos = Array.from(document.querySelectorAll('video'));
+      let hero50Fired = false;
       allVideos.forEach((v) => {
         v.addEventListener('play', () => {
           allVideos.forEach((other) => {
             if (other !== v && !other.paused) other.pause();
           });
+          if (v.id === 'hero-video') {
+            analytics.track('hero_video_play', { video_id: v.id });
+          } else {
+            const clinic = v.id.includes('ac') ? 'ac_chiropractic_nakameguro' : 'rooton_chiropractic';
+            const aspect = v.id.includes('9x16') ? '9:16' : '16:9';
+            analytics.track('case_video_play', { video_id: v.id, clinic: clinic, aspect: aspect });
+          }
+        });
+        if (v.id === 'hero-video') {
+          v.addEventListener('timeupdate', () => {
+            if (!hero50Fired && v.duration > 0 && v.currentTime / v.duration >= 0.5) {
+              hero50Fired = true;
+              analytics.track('hero_video_50pct', { video_id: v.id, current_sec: Math.round(v.currentTime) });
+            }
+          });
+          v.addEventListener('ended', () => {
+            analytics.track('hero_video_complete', { video_id: v.id });
+          });
+        }
+      });
+
+      // Section action click tracking
+      document.querySelectorAll('[data-track-loc], .header-nav a').forEach((el) => {
+        el.addEventListener('click', () => {
+          analytics.track('section_action_click', {
+            location: el.getAttribute('data-track-loc') || 'header_nav',
+            label: (el.innerText || '').trim().slice(0, 32),
+            plan: el.getAttribute('data-select-plan') || ''
+          });
         });
       });
 
-      // Scroll progress hairline + mobile quick-apply bar
+      // Scroll progress hairline + 25/50/75/100% milestones + mobile quick-apply bar
       const scrollProgress = document.getElementById('scroll-progress');
       const mobBar = document.getElementById('mob-sticky-bar');
       const applySec = document.getElementById('apply');
       const heroSec = document.querySelector('.hero');
+      const scrollMilestones = { 25: false, 50: false, 75: false, 100: false };
 
       function updateScrollUI() {
         const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
         const pct = Math.max(0, Math.min(1, window.scrollY / docH));
         if (scrollProgress) scrollProgress.style.transform = 'scaleX(' + pct.toFixed(4) + ')';
+        const pct100 = pct * 100;
+        [25, 50, 75, 100].forEach((m) => {
+          const threshold = m === 100 ? 98 : m;
+          if (!scrollMilestones[m] && pct100 >= threshold) {
+            scrollMilestones[m] = true;
+            analytics.track('scroll_' + m, { depth_pct: m });
+          }
+        });
         if (mobBar && heroSec && applySec) {
           const heroDone = heroSec.getBoundingClientRect().bottom < 80;
           const applyR = applySec.getBoundingClientRect();
@@ -1765,17 +1909,34 @@
         });
       }
 
-      // Form submit validation & copyable summary
+      // Form submit validation, form_start/form_submit telemetry & copyable summary with UTM attribution
       const form = document.getElementById('apply-form');
       const errBanner = document.getElementById('err-banner');
       const summaryCard = document.getElementById('summary-card');
       const summaryPre = document.getElementById('summary-pre');
       const copyBtn = document.getElementById('copy-summary-btn');
       const copyFeedback = document.getElementById('copy-feedback');
+      let formStarted = false;
+
+      function markFormStart(triggerField) {
+        if (formStarted) return;
+        formStarted = true;
+        analytics.track('form_start', { trigger: triggerField || 'apply_form' });
+      }
 
       if (form) {
+        form.addEventListener('focusin', (e) => {
+          if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) {
+            markFormStart(e.target.id || e.target.tagName);
+          }
+        });
+        form.querySelectorAll('.choice-btn').forEach((btn) => {
+          btn.addEventListener('click', () => markFormStart('choice_btn'));
+        });
+
         form.addEventListener('submit', (e) => {
           e.preventDefault();
+          markFormStart('submit_attempt');
           const clinic = document.getElementById('clinic-name').value.trim();
           const owner = document.getElementById('owner-name').value.trim();
           const email = document.getElementById('owner-email').value.trim();
@@ -1806,11 +1967,18 @@
             'HP / Instagram：' + (url || '未記入'),
             '雰囲気：' + state.mood,
             '経歴・強み：' + (strength || '未記入'),
-            '添付確認：' + (state.files.length ? state.files.length + '件選択済' : 'あとから提出')
+            '添付確認：' + (state.files.length ? state.files.length + '件選択済' : 'あとから提出'),
+            analytics.getSummaryLine()
           ];
           summaryPre.textContent = lines.join('\n');
           summaryCard.classList.add('show');
           copyFeedback.textContent = '';
+          analytics.track('form_submit', {
+            plan: state.plan,
+            mood: state.mood,
+            has_url: Boolean(url),
+            files_count: state.files.length
+          });
           summaryCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         });
       }

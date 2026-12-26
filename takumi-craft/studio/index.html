@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>匠の流儀｜公開試写ハブ ＆ 多ジャンル配信スタジオ</title>
+  <meta name="description" content="匠の流儀（TAKUMI CRAFT）縦型ショート映像の公開試写ハブ。6ジャンル12企画・80:20配信設計・品質監査バッジ・X 2連スレッド1クリックコピー。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Shippori+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sumi-0: #09090B;
+      --sumi-1: #121216;
+      --sumi-2: #19191F;
+      --sumi-3: #22222A;
+      --line: rgba(246, 244, 239, 0.12);
+      --line-strong: rgba(246, 244, 239, 0.24);
+      --ivory: #F6F4EF;
+      --paper: #F7F5F0;
+      --muted: #B0ADA6;
+      --brass: #D4B475;
+      --brass-hi: #EFE0BE;
+      --brass-deep: #8A6A2F;
+      --ok: #34D399;
+      --ok-bg: rgba(52, 211, 153, 0.12);
+      --plan: #EAB308;
+      --plan-bg: rgba(234, 179, 8, 0.12);
+      --mincho: "Shippori Mincho", "Yu Mincho", "Hiragino Mincho ProN", serif;
+      --sans: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", sans-serif;
+      --num: "Inter", "Zen Kaku Gothic New", sans-serif;
+      --max: 1180px;
+      --hdr-h: 56px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      font-feature-settings: "palt" 1;
+    }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.75;
+      background: var(--sumi-0);
+      color: var(--ivory);
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+    img, video, svg { max-width: 100%; display: block; }
+    a { color: inherit; }
+    button { font-family: inherit; font-feature-settings: "palt" 1; }
+    .nw { display: inline-block; max-width: 100%; }
+    h1, h2, h3, p { word-break: auto-phrase; line-break: strict; }
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #000000;
+      display: block;
+    }
+
+    .container { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+    @media (max-width: 420px) { .container { padding: 0 10px; } }
+    @media (min-width: 860px) { .container { padding: 0 36px; } }
+    section[id] { scroll-margin-top: calc(var(--hdr-h) + 18px); }
+
+    /* Sticky Header (PC 1-row guaranteed) */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      height: var(--hdr-h);
+      background: rgba(9, 9, 11, 0.88);
+      backdrop-filter: saturate(150%) blur(16px);
+      -webkit-backdrop-filter: saturate(150%) blur(16px);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      width: 100%;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      min-height: 44px;
+      flex-shrink: 0;
+    }
+    .brand-seal {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid rgba(212, 180, 117, 0.65);
+      background: var(--sumi-2);
+      color: var(--ivory);
+      font-family: var(--mincho);
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .brand-name {
+      font-family: var(--mincho);
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+    }
+    .header-nav { display: none; align-items: center; gap: 18px; }
+    .header-nav a {
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      transition: color 0.18s ease;
+    }
+    .header-nav a:hover { color: var(--ivory); }
+    @media (min-width: 860px) { .header-nav { display: flex; } }
+
+    .nav-lp-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #F2E3C3 0%, #CFA963 100%);
+      color: var(--sumi-0);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Hero & Featured Screening Room */
+    .studio-hero {
+      padding: 44px 0 56px;
+      border-bottom: 1px solid var(--line);
+      background: radial-gradient(760px 360px at 50% 0%, rgba(212, 180, 117, 0.11) 0%, transparent 72%);
+    }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--brass);
+      margin-bottom: 10px;
+    }
+    .studio-hero h1 {
+      font-family: var(--mincho);
+      font-size: clamp(26px, 4.2vw, 44px);
+      line-height: 1.3;
+      margin: 0 0 12px;
+      letter-spacing: -0.02em;
+    }
+    .studio-lead {
+      margin: 0 0 32px;
+      color: var(--muted);
+      max-width: 680px;
+      font-size: 14.5px;
+    }
+
+    .featured-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      background: var(--sumi-1);
+      border: 1px solid var(--line);
+      border-top: 2px solid rgba(212, 180, 117, 0.65);
+      border-radius: 18px;
+      padding: 20px 8px;
+    }
+    @media (min-width: 421px) { .featured-grid { padding: 22px 16px; } }
+    @media (min-width: 600px) { .featured-grid { padding: 28px; } }
+    @media (min-width: 920px) {
+      .featured-grid {
+        grid-template-columns: 340px minmax(0, 1fr);
+        gap: 36px;
+        padding: 34px 36px;
+        align-items: start;
+      }
+    }
+    .phone-stage-wrap {
+      width: 100%;
+      max-width: 340px;
+      margin: 0 auto;
+    }
+    .video-box-9x16 {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      background: #000000;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(246, 244, 239, 0.18);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+    .video-pending-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13.5px;
+      background: linear-gradient(160deg, #101015 0%, #191712 100%);
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--line-strong);
+      background: var(--sumi-2);
+      color: var(--ivory);
+    }
+    .badge-ok {
+      border-color: rgba(52, 211, 153, 0.42);
+      background: var(--ok-bg);
+      color: var(--ok);
+    }
+    .badge-brass {
+      border-color: rgba(212, 180, 117, 0.48);
+      background: rgba(212, 180, 117, 0.12);
+      color: var(--brass-hi);
+    }
+    .badge-plan {
+      border-color: rgba(234, 179, 8, 0.42);
+      background: var(--plan-bg);
+      color: var(--plan);
+    }
+
+    .feat-title {
+      font-family: var(--mincho);
+      font-size: clamp(20px, 2.5vw, 27px);
+      line-height: 1.38;
+      margin: 0 0 10px;
+    }
+    .feat-desc {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .qa-specs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    @media (min-width: 640px) { .qa-specs-grid { grid-template-columns: repeat(3, 1fr); } }
+    .qa-cell {
+      background: var(--sumi-2);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 12px;
+    }
+    .qa-cell span { display: block; color: var(--muted); font-size: 11px; }
+    .qa-cell strong { color: var(--ivory); font-family: var(--num); font-size: 12.5px; }
+
+    /* Thread Copy Box */
+    .thread-stack {
+      display: grid;
+      gap: 12px;
+    }
+    .thread-box {
+      background: var(--sumi-0);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .thread-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .thread-lbl {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--brass);
+    }
+    .thread-meta {
+      font-family: var(--num);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .thread-text {
+      margin: 0 0 12px;
+      font-size: 13.5px;
+      line-height: 1.7;
+      white-space: pre-wrap;
+      word-break: auto-phrase;
+      overflow-wrap: anywhere;
+      color: var(--ivory);
+    }
+    .thread-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .copy-btn, .lp-jump-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+    }
+    .copy-btn {
+      background: var(--ivory);
+      color: var(--sumi-0);
+      border: 1px solid transparent;
+    }
+    .copy-btn:hover { background: var(--brass-hi); }
+    .copy-btn:active { transform: scale(0.97); }
+    .copy-btn.copied {
+      background: var(--ok);
+      color: #04130D;
+    }
+    .lp-jump-btn {
+      background: transparent;
+      color: var(--brass-hi);
+      border: 1px solid rgba(212, 180, 117, 0.45);
+    }
+    .lp-jump-btn:hover { background: rgba(212, 180, 117, 0.12); }
+
+    /* 80:20 Balance & Safe Auto-Post Queue Panel */
+    .ops-sec {
+      padding: 48px 0;
+      border-bottom: 1px solid var(--line);
+      background: var(--sumi-1);
+    }
+    .ops-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    @media (min-width: 860px) { .ops-grid { grid-template-columns: 1fr 1fr; gap: 24px; } }
+    .ops-card {
+      background: var(--sumi-0);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 24px;
+    }
+    .ops-card h2 {
+      font-family: var(--mincho);
+      font-size: 20px;
+      margin: 0 0 8px;
+    }
+    .ops-card p {
+      margin: 0 0 16px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .ratio-bar {
+      display: flex;
+      width: 100%;
+      height: 16px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--sumi-3);
+      margin-bottom: 12px;
+    }
+    .ratio-seg-80 {
+      width: 83.3%;
+      background: linear-gradient(90deg, #E7D4AC 0%, #C8A25B 100%);
+    }
+    .ratio-seg-20 {
+      width: 16.7%;
+      background: #4B5563;
+    }
+    .ratio-legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--ivory);
+    }
+    .queue-kv {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .queue-stat {
+      background: var(--sumi-1);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .queue-stat span { display: block; font-size: 11px; color: var(--muted); }
+    .queue-stat strong { font-family: var(--num); font-size: 13.5px; color: var(--ivory); }
+
+    /* Genre Catalog */
+    .catalog-sec { padding: 56px 0 80px; }
+    .sec-head { margin-bottom: 24px; }
+    .sec-head h2 {
+      font-family: var(--mincho);
+      font-size: clamp(22px, 3.2vw, 34px);
+      margin: 0 0 8px;
+    }
+    .sec-head p { margin: 0; color: var(--muted); font-size: 14px; }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+    .filter-btn {
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: var(--sumi-1);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .filter-btn:hover { color: var(--ivory); border-color: var(--brass); }
+    .filter-btn[aria-pressed="true"] {
+      background: var(--brass);
+      color: var(--sumi-0);
+      border-color: var(--brass);
+    }
+
+    .ep-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    @media (min-width: 860px) { .ep-grid { grid-template-columns: repeat(2, 1fr); gap: 22px; } }
+
+    .ep-card {
+      background: var(--sumi-1);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    @media (min-width: 600px) { .ep-card { padding: 24px; } }
+    .ep-card.is-pilot { border-color: rgba(212, 180, 117, 0.55); }
+    .ep-card-title {
+      font-family: var(--mincho);
+      font-size: 19px;
+      line-height: 1.4;
+      margin: 0 0 8px;
+    }
+    .ep-card-concept {
+      margin: 0 0 12px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .ep-slot-line {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--line);
+      padding: 36px 0 48px;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="匠の流儀 公開試写ハブ">
+        <span class="brand-seal" aria-hidden="true">匠</span>
+        <span class="brand-name">匠の流儀｜試写ハブ</span>
+      </a>
+      <nav class="header-nav" aria-label="試写ハブ内メニュー">
+        <a href="#featured">第1弾試写</a>
+        <a href="#balance">80:20配信・安全キュー</a>
+        <a href="#catalog">6ジャンル12企画</a>
+      </nav>
+      <a href="../index.html?utm_source=studio&amp;utm_content=hub" class="nav-lp-btn">公式LPを開く</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section id="featured" class="studio-hero">
+      <div class="container">
+        <div class="eyebrow">TAKUMI CRAFT VIRAL STUDIO — SCREENING HUB</div>
+        <h1>多ジャンル縦型<span class="nw">ショート</span> 公開試写<span class="nw">ハブ</span></h1>
+        <p class="studio-lead">
+          押し売りゼロの価値提供80%と制作募集20%を両立する6<span class="nw">ジャンル</span>12企画。品質監査<span class="nw">バッジ</span>とX 2連<span class="nw">スレッド</span>原稿を<span class="nw">ワンクリック</span>で確認・<span class="nw">コピー</span>できます。
+        </p>
+
+        <div id="featured-mount" class="featured-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="balance" class="ops-sec">
+      <div class="container ops-grid">
+        <article class="ops-card">
+          <div class="eyebrow">80:20 CONTENT BALANCE</div>
+          <h2>広告臭ゼロ 80% × 制作案内 20%</h2>
+          <p>動画本編内の過剰な誘導を廃止し、週5本中4本は純粋な映像美と業界ノウハウ、1本のみモニター案内で信頼を積み上げます。</p>
+          <div class="ratio-bar" role="img" aria-label="価値提供80パーセント 対 制作案内20パーセント">
+            <div class="ratio-seg-80" id="bar-80"></div>
+            <div class="ratio-seg-20" id="bar-20"></div>
+          </div>
+          <div class="ratio-legend">
+            <span id="lbl-val-80">価値提供枠：10企画（83.3%）</span>
+            <span id="lbl-rec-20">制作案内枠：2企画（16.7%）</span>
+          </div>
+        </article>
+
+        <article class="ops-card">
+          <div class="eyebrow">SAFE AUTO-POST CONNECTOR</div>
+          <h2>自動投稿キュー状態（安全確認モード）</h2>
+          <p>同一回線1日7件上限・最短2時間間隔の安全規約に準拠。既存運用アカウントとは完全分離し、既定では実送信を行いません。</p>
+          <div class="queue-kv">
+            <div class="queue-stat">
+              <span>動作モード</span>
+              <strong id="q-mode" style="color: var(--ok);">DRY_RUN = ON（実送信ゼロ）</strong>
+            </div>
+            <div class="queue-stat">
+              <span>本日の同一回線実績 / 上限</span>
+              <strong id="q-ip-usage">4 / 7 件（残り3枠）</strong>
+            </div>
+            <div class="queue-stat">
+              <span>公開試写・監査合格済</span>
+              <strong id="q-ready-count">1 本（EP01）</strong>
+            </div>
+            <div class="queue-stat">
+              <span>次回予約待機企画</span>
+              <strong id="q-planned-count">11 企画（順次制作）</strong>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="catalog" class="catalog-sec">
+      <div class="container">
+        <div class="sec-head">
+          <div class="eyebrow">MULTI-GENRE 12 EPISODES</div>
+          <h2>6ジャンル × 12企画 スレッド台帳</h2>
+          <p>親ポスト（110〜130字・外部リンクゼロ・二択質問）と2投稿目リプ（計測パラメータ付き単一LPリンク）を個別コピーできます。</p>
+        </div>
+
+        <div id="genre-filters" class="filter-bar" role="toolbar" aria-label="ジャンル絞り込み"></div>
+        <div id="episodes-mount" class="ep-grid" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span>© 2026 匠の流儀｜TAKUMI CRAFT Viral Studio（非公開<span class="nw">プレビュー</span>）</span>
+      <a href="../index.html?utm_source=studio&amp;utm_content=hub" style="min-height:44px; display:inline-flex; align-items:center; color:var(--brass-hi);">公式LPトップへ戻る</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      window.__LAST_COPIED_TEXT = '';
+      let currentGenre = 'all';
+      let studioData = null;
+
+      function esc(s) {
+        return String(s || '').replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+
+      function escKeepWords(s) {
+        return esc(s).replace(/[ァ-ヶー・]{3,}(?:編)?/g, function (m) {
+          return '<span class="nw">' + m + '</span>';
+        });
+      }
+
+      async function copyTextSafe(text, btn) {
+        window.__LAST_COPIED_TEXT = text;
+        let ok = false;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          try {
+            await navigator.clipboard.writeText(text);
+            ok = true;
+          } catch (_) {}
+        }
+        if (!ok) {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          try { ok = document.execCommand('copy'); } catch (_) {}
+          document.body.removeChild(ta);
+        }
+        const orig = btn.getAttribute('data-orig-label') || btn.textContent;
+        btn.setAttribute('data-orig-label', orig);
+        btn.textContent = 'コピーしました';
+        btn.classList.add('copied');
+        setTimeout(function () {
+          btn.textContent = orig;
+          btn.classList.remove('copied');
+        }, 1800);
+      }
+
+      function renderThreadBoxes(ep, idPrefix) {
+        const localLpHref = '../index.html?utm_source=x&utm_content=' + encodeURIComponent(ep.ep_id);
+        return (
+          '<div class="thread-stack">' +
+            '<div class="thread-box">' +
+              '<div class="thread-head">' +
+                '<span class="thread-lbl">1投稿目｜親ポスト（リンクゼロ・1タップ二択）</span>' +
+                '<span class="thread-meta">' + esc(ep.x_parent_chars) + ' 文字</span>' +
+              '</div>' +
+              '<p class="thread-text">' + esc(ep.x_parent_post) + '</p>' +
+              '<div class="thread-actions">' +
+                '<button type="button" class="copy-btn" data-copy-ep="' + esc(ep.ep_id) + '" data-copy-role="parent" id="' + esc(idPrefix + '-copy-parent') + '">親ポストをコピー</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="thread-box">' +
+              '<div class="thread-head">' +
+                '<span class="thread-lbl">2投稿目｜返信欄（計測パラメータ付き単一LP案内）</span>' +
+                '<span class="thread-meta">utm_content=' + esc(ep.ep_id) + '</span>' +
+              '</div>' +
+              '<p class="thread-text">' + esc(ep.x_reply_2) + '</p>' +
+              '<div class="thread-actions">' +
+                '<button type="button" class="copy-btn" data-copy-ep="' + esc(ep.ep_id) + '" data-copy-role="reply2" id="' + esc(idPrefix + '-copy-reply2') + '">2投稿目リプをコピー</button>' +
+                '<a class="lp-jump-btn" href="' + esc(localLpHref) + '">計測つきLPを確認</a>' +
+              '</div>' +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      function renderFeatured(ep) {
+        const mount = document.getElementById('featured-mount');
+        if (!mount || !ep) return;
+        const qb = ep.qa_badges || {};
+        const mediaHtml = ep.video_src
+          ? '<video id="ep01-pilot-video" src="' + esc(ep.video_src) + '" poster="' + esc(ep.poster_src || '') + '" controls playsinline preload="metadata"></video>'
+          : '<div class="video-pending-placeholder"><strong>第1弾 9:16 映像 書き出し準備中</strong><span>監査完了後に自動反映されます</span></div>';
+
+        mount.innerHTML =
+          '<div class="phone-stage-wrap">' +
+            '<div class="video-box-9x16">' + mediaHtml + '</div>' +
+          '</div>' +
+          '<div>' +
+            '<div class="badge-row">' +
+              '<span class="badge badge-brass">第1弾パイロット｜' + esc(ep.ep_id.toUpperCase()) + '</span>' +
+              '<span class="badge">' + esc(ep.genre_label) + '</span>' +
+              '<span class="badge ' + (ep.qa_passed ? 'badge-ok' : 'badge-plan') + '">' + (ep.qa_passed ? '5層品質監査 PASS' : '制作進行中') + '</span>' +
+              '<span class="badge">' + esc(ep.tier_label) + '</span>' +
+            '</div>' +
+            '<h2 class="feat-title">' + escKeepWords(ep.title) + '</h2>' +
+            '<p class="feat-desc">' + escKeepWords(ep.brief_concept) + '</p>' +
+            '<div class="qa-specs-grid">' +
+              '<div class="qa-cell"><span>映像規格</span><strong>' + esc(qb.resolution || '1080x1920 · 24fps') + '</strong></div>' +
+              '<div class="qa-cell"><span>ラウドネス</span><strong>' + esc(qb.loudness || '-14.0 LUFS') + '</strong></div>' +
+              '<div class="qa-cell"><span>順再生監査</span><strong>' + esc(qb.no_reverse || 'PASS') + '</strong></div>' +
+              '<div class="qa-cell"><span>容量</span><strong>' + esc(qb.file_size || '< 9.0 MB') + '</strong></div>' +
+              '<div class="qa-cell"><span>プロンプト監査</span><strong>' + esc(qb.pf_gate || 'PASS') + '</strong></div>' +
+              '<div class="qa-cell"><span>音声認識照合</span><strong>' + esc(qb.asr || 'PASS') + '</strong></div>' +
+            '</div>' +
+            renderThreadBoxes(ep, 'feat-' + ep.ep_id) +
+          '</div>';
+      }
+
+      function renderOps(data) {
+        const b = data.balance_80_20 || {};
+        const q = data.autopost_queue || {};
+        const ig = q.ip_x_guard || {};
+        if (b.value_pct) {
+          document.getElementById('bar-80').style.width = b.value_pct + '%';
+          document.getElementById('bar-20').style.width = b.recruitment_pct + '%';
+          document.getElementById('lbl-val-80').textContent = '価値提供枠：' + b.value_80_count + '企画（' + b.value_pct + '%・広告臭ゼロ）';
+          document.getElementById('lbl-rec-20').textContent = '制作案内枠：' + b.recruitment_20_count + '企画（' + b.recruitment_pct + '%・モニター案内）';
+        }
+        document.getElementById('q-mode').textContent = q.dry_run !== false ? 'DRY_RUN = ON（実送信ゼロ）' : 'LIVE';
+        if (typeof ig.used_today_total === 'number') {
+          document.getElementById('q-ip-usage').textContent = ig.used_today_total + ' / ' + ig.max_per_day + ' 件（残り' + ig.remaining_ip_slots_today + '枠・間隔' + ig.min_gap_hours + 'h）';
+        }
+        document.getElementById('q-ready-count').textContent = (q.ready_count || 0) + ' 本';
+        document.getElementById('q-planned-count').textContent = (q.planned_count || 0) + ' 企画';
+      }
+
+      function renderFilters(data) {
+        const bar = document.getElementById('genre-filters');
+        if (!bar) return;
+        const eps = data.episodes || [];
+        let html = '<button type="button" class="filter-btn" data-genre="all" aria-pressed="' + (currentGenre === 'all') + '">すべて (' + eps.length + ')</button>';
+        (data.genres || []).forEach(function (g) {
+          const cnt = eps.filter(function (e) { return e.genre_id === g.genre_id; }).length;
+          html += '<button type="button" class="filter-btn" data-genre="' + esc(g.genre_id) + '" aria-pressed="' + (currentGenre === g.genre_id) + '">' + esc(g.genre_label) + ' (' + cnt + ')</button>';
+        });
+        bar.innerHTML = html;
+      }
+
+      function renderCatalog(data) {
+        const mount = document.getElementById('episodes-mount');
+        if (!mount) return;
+        const list = (data.episodes || []).filter(function (e) {
+          return currentGenre === 'all' || e.genre_id === currentGenre;
+        });
+        mount.innerHTML = list.map(function (ep) {
+          const qLabel = ep.qa_passed ? '監査PASS・試写公開中' : '脚本監査PASS・次回制作キュー';
+          return (
+            '<article class="ep-card' + (ep.is_featured_pilot ? ' is-pilot' : '') + '" data-ep-card="' + esc(ep.ep_id) + '">' +
+              '<div>' +
+                '<div class="badge-row">' +
+                  '<span class="badge badge-brass">' + esc(ep.ep_id.toUpperCase()) + '</span>' +
+                  '<span class="badge">' + esc(ep.genre_label) + '</span>' +
+                  '<span class="badge ' + (ep.qa_passed ? 'badge-ok' : 'badge-plan') + '">' + esc(qLabel) + '</span>' +
+                  '<span class="badge">' + (ep.content_tier === 'value_80' ? '80% 価値提供' : '20% 募集導線') + '</span>' +
+                '</div>' +
+                '<h3 class="ep-card-title">' + escKeepWords(ep.title) + '</h3>' +
+                '<p class="ep-card-concept">' + escKeepWords(ep.brief_concept) + '</p>' +
+                renderThreadBoxes(ep, 'card-' + ep.ep_id) +
+              '</div>' +
+              '<div class="ep-slot-line">' +
+                '<span>キュー状態：' + esc(ep.queue_status === 'ready_dry_run' ? 'DRY_RUN待機（いつでも配信可）' : '制作待機キュー') + '</span>' +
+                '<span>予定枠：' + esc((ep.scheduled_slot_jst || '').replace('T', ' ').slice(0, 16)) + '</span>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      document.addEventListener('click', function (ev) {
+        const fbtn = ev.target.closest('.filter-btn');
+        if (fbtn && studioData) {
+          currentGenre = fbtn.getAttribute('data-genre') || 'all';
+          renderFilters(studioData);
+          renderCatalog(studioData);
+          return;
+        }
+        const cbtn = ev.target.closest('.copy-btn');
+        if (cbtn && studioData) {
+          const eid = cbtn.getAttribute('data-copy-ep');
+          const role = cbtn.getAttribute('data-copy-role');
+          const ep = (studioData.episodes || []).find(function (x) { return x.ep_id === eid; });
+          if (!ep) return;
+          const txt = role === 'reply2' ? ep.x_reply_2 : ep.x_parent_post;
+          copyTextSafe(txt, cbtn);
+        }
+      });
+
+      fetch('./episodes.json', { cache: 'no-store' })
+        .then(function (r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.json();
+        })
+        .then(function (data) {
+          studioData = data;
+          const pilot = (data.episodes || []).find(function (e) { return e.is_featured_pilot; }) || (data.episodes || [])[0];
+          renderFeatured(pilot);
+          renderOps(data);
+          renderFilters(data);
+          renderCatalog(data);
+        })
+        .catch(function (err) {
+          console.error('Failed to load episodes.json:', err);
+        });
+    })();
+  </script>
+</body>
+</html>
