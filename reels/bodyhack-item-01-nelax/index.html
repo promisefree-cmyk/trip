@@ -4,70 +4,274 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>NELAX 加重アイマスク®｜プロモーション動画・店頭POP ご確認用ページ</title>
+<title>NELAX 加重アイマスク®｜通常投稿・シーズン投稿 一覧ご確認ページ</title>
 <style>
   :root {
     --bg:#131312;
     --card:#1B1A18;
-    --card2:#21201D;
-    --line:rgba(202,182,144,0.26);
+    --card2:#22211E;
+    --line:rgba(222,196,145,0.24);
+    --line-soft:rgba(255,255,255,0.09);
     --gold:#DEC491;
+    --gold-bg:rgba(222,196,145,0.14);
+    --reg:#A9C2D6;
+    --reg-bg:rgba(133,171,199,0.14);
+    --reg-line:rgba(133,171,199,0.38);
+    --new:#F5D8A0;
+    --text:#F4F1EA;
+    --muted:#B0AA9E;
     --paper:#F7F6F3;
-    --text:#F3F0E9;
-    --muted:#ABA59A;
   }
   * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
   body {
     margin:0;
-    padding:26px 16px 72px;
-    background:radial-gradient(circle at top, #2A2620 0%, var(--bg) 52%);
+    padding:24px 14px 72px;
+    background:radial-gradient(circle at top, #2B261F 0%, var(--bg) 52%);
     color:var(--text);
     font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;
-    line-height:1.68;
+    line-height:1.65;
+    overflow-x:hidden;
   }
   .mincho { font-family:"Yu Mincho","Hiragino Mincho ProN",serif; }
-  .wrap { max-width:1060px; margin:0 auto; }
-  .badge {
+  .wrap { max-width:1100px; margin:0 auto; }
+  header.hero {
+    text-align:center;
+    padding:8px 0 22px;
+  }
+  .brand-logo { width:min(210px, 54vw); height:auto; display:block; margin:0 auto 12px; }
+  h1 { font-size:clamp(22px,4vw,32px); font-weight:500; letter-spacing:0.04em; margin:0 0 8px; line-height:1.35; }
+  .hero-sub { color:var(--muted); font-size:13.5px; margin:0 auto; max-width:720px; }
+  .note-pill {
     display:inline-block;
-    padding:4px 14px;
+    margin-top:10px;
+    padding:5px 14px;
     border-radius:999px;
-    border:1px solid rgba(222,196,145,0.65);
-    background:rgba(222,196,145,0.12);
+    border:1px solid var(--line);
+    background:rgba(222,196,145,0.08);
     color:var(--gold);
     font-size:12px;
-    letter-spacing:0.06em;
   }
-  h1 { font-size:clamp(24px,4.2vw,34px); font-weight:500; letter-spacing:0.04em; margin:12px 0 8px; line-height:1.35; }
-  .sub { color:var(--muted); font-size:14px; margin:0 0 26px; max-width:780px; }
+  .summary-grid {
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:12px;
+    margin:18px 0 20px;
+  }
+  @media (max-width:700px) { .summary-grid { grid-template-columns:1fr; gap:10px; } }
+  .sum-card {
+    background:var(--card);
+    border:1px solid var(--line-soft);
+    border-radius:14px;
+    padding:15px 16px;
+    text-align:left;
+    cursor:pointer;
+    color:var(--text);
+    transition:border-color 0.15s ease, transform 0.15s ease;
+    width:100%;
+  }
+  .sum-card:hover { border-color:rgba(222,196,145,0.55); transform:translateY(-1px); }
+  .sum-card.reg { border-left:4px solid var(--reg); }
+  .sum-card.sea { border-left:4px solid var(--gold); }
+  .sum-card.pop { border-left:4px solid rgba(255,255,255,0.45); }
+  .sum-label { font-size:12px; color:var(--muted); letter-spacing:0.04em; }
+  .sum-num { font-size:26px; font-weight:700; margin:2px 0; letter-spacing:0.02em; }
+  .sum-card.reg .sum-num { color:var(--reg); }
+  .sum-card.sea .sum-num { color:var(--gold); }
+  .sum-desc { font-size:12px; color:#D5CFC4; }
+
+  .toolbar {
+    position:sticky;
+    top:0;
+    z-index:30;
+    background:rgba(19,19,18,0.92);
+    backdrop-filter:blur(10px);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:10px;
+    margin-bottom:20px;
+    box-shadow:0 10px 28px rgba(0,0,0,0.42);
+  }
+  .tabs {
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .tab-btn {
+    min-height:44px;
+    padding:8px 14px;
+    border-radius:10px;
+    border:1px solid var(--line-soft);
+    background:var(--card2);
+    color:var(--text);
+    font-size:13px;
+    font-weight:600;
+    cursor:pointer;
+    transition:all 0.15s ease;
+    white-space:nowrap;
+  }
+  .tab-btn:hover { border-color:rgba(222,196,145,0.45); }
+  .tab-btn.active {
+    background:var(--gold);
+    color:#1A1815;
+    border-color:var(--gold);
+  }
+  .sub-chips {
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+    margin-top:8px;
+    padding-top:8px;
+    border-top:1px solid rgba(255,255,255,0.07);
+  }
+  .chip-btn {
+    min-height:36px;
+    padding:5px 11px;
+    border-radius:999px;
+    border:1px solid rgba(222,196,145,0.34);
+    background:rgba(222,196,145,0.07);
+    color:#EFE6D2;
+    font-size:12px;
+    cursor:pointer;
+    white-space:nowrap;
+  }
+  .chip-btn.active {
+    background:rgba(222,196,145,0.28);
+    border-color:var(--gold);
+    color:#FFF6E2;
+    font-weight:700;
+  }
+
   .card {
     background:var(--card);
     border:1px solid var(--line);
     border-radius:16px;
     padding:20px;
-    box-shadow:0 16px 38px rgba(0,0,0,0.34);
+    box-shadow:0 14px 34px rgba(0,0,0,0.32);
     margin-bottom:24px;
   }
-  .card > h2 { font-size:20px; font-weight:500; letter-spacing:0.04em; margin:0 0 6px; color:var(--gold); }
-  .card > .lead { font-size:13px; color:var(--muted); margin:0 0 16px; }
-  .grid-featured { display:grid; grid-template-columns:1fr; gap:18px; }
+  .card.reg-zone { border-color:var(--reg-line); }
+  .card > h2, .sec-title {
+    font-size:clamp(19px,3vw,23px);
+    font-weight:500;
+    letter-spacing:0.03em;
+    margin:0 0 6px;
+    color:var(--gold);
+  }
+  .card.reg-zone > h2, .card.reg-zone .sec-title { color:var(--reg); }
+  .lead { font-size:13px; color:var(--muted); margin:0 0 14px; }
+
+  .pill {
+    display:inline-flex;
+    align-items:center;
+    padding:2px 8px;
+    border-radius:999px;
+    font-size:11.5px;
+    font-weight:700;
+    letter-spacing:0.03em;
+    white-space:nowrap;
+  }
+  .pill-reg { background:var(--reg-bg); color:var(--reg); border:1px solid var(--reg-line); }
+  .pill-sea { background:var(--gold-bg); color:var(--gold); border:1px solid rgba(222,196,145,0.44); }
+  .pill-new { background:rgba(245,216,160,0.20); color:#FFE9BA; border:1px solid rgba(245,216,160,0.55); }
+
+  /* Quick overview table */
+  .overview-summary {
+    cursor:pointer;
+    list-style:none;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+  }
+  .overview-summary::-webkit-details-marker { display:none; }
+  .overview-toggle { font-size:12px; color:var(--gold); white-space:nowrap; }
+  .table-wrap { margin-top:12px; }
+  table.catalog { width:100%; border-collapse:collapse; font-size:13px; }
+  table.catalog th {
+    text-align:left;
+    padding:9px 10px;
+    border-bottom:1px solid rgba(222,196,145,0.28);
+    color:var(--gold);
+    font-size:12px;
+    font-weight:600;
+    white-space:nowrap;
+  }
+  table.catalog td {
+    padding:10px;
+    border-bottom:1px solid rgba(255,255,255,0.07);
+    vertical-align:top;
+  }
+  .col-cat { width:190px; }
+  .row-tag { margin-top:4px; font-size:11.5px; color:#DDD6C9; line-height:1.45; }
+  .row-link { color:#F7F4ED; font-weight:600; text-decoration:none; }
+  .row-link:hover { color:var(--gold); text-decoration:underline; }
+  .row-desc { font-size:12px; color:var(--muted); margin-top:2px; line-height:1.45; }
+  .col-meta { width:115px; font-size:12px; color:#EAE3D5; white-space:nowrap; }
+  .col-meta span { color:var(--muted); }
+  .col-act { width:126px; white-space:nowrap; }
+  .col-act .btn + .btn { margin-left:6px; }
+
+  @media (max-width:740px) {
+    table.catalog thead { display:none; }
+    table.catalog, table.catalog tbody, table.catalog tr, table.catalog td { display:block; width:100%; }
+    table.catalog tr {
+      border:1px solid rgba(255,255,255,0.09);
+      border-radius:12px;
+      padding:10px 12px;
+      margin-bottom:8px;
+      background:var(--card2);
+    }
+    table.catalog td { padding:3px 0; border-bottom:none; }
+    .col-cat { width:auto; display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+    .row-tag { margin-top:0; display:inline; }
+    .col-meta { width:auto; font-size:11.5px; color:var(--muted); }
+    .col-meta br { display:none; }
+    .col-meta span::before { content:" / "; }
+    .col-act { width:auto; padding-top:6px; display:flex; gap:8px; }
+    .col-act .btn + .btn { margin-left:0; }
+  }
+
+  .sub-group { margin-top:22px; padding-top:18px; border-top:1px solid rgba(255,255,255,0.08); }
+  .sub-group:first-of-type { margin-top:8px; padding-top:4px; border-top:none; }
+  .sub-head h3 { margin:0 0 4px; font-size:17px; color:#F5EFE3; display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+  .sub-head .cnt {
+    font-size:12px;
+    padding:1px 9px;
+    border-radius:999px;
+    background:rgba(255,255,255,0.09);
+    color:var(--gold);
+    font-weight:600;
+  }
+  .sub-head p { margin:0 0 12px; font-size:12.5px; color:var(--muted); }
+
   .grid-gallery { display:grid; grid-template-columns:1fr; gap:16px; }
   @media (min-width:780px) { .grid-gallery { grid-template-columns:1fr 1fr; } }
   .ep-card {
     background:var(--card2);
     border:1px solid rgba(255,255,255,0.09);
     border-radius:14px;
-    padding:16px;
+    padding:15px;
+    scroll-margin-top:130px;
+    transition:box-shadow 0.25s ease, border-color 0.25s ease;
   }
   .ep-card.featured {
-    border-color:rgba(222,196,145,0.42);
-    background:linear-gradient(180deg, rgba(222,196,145,0.06) 0%, var(--card2) 45%);
+    border-color:rgba(222,196,145,0.45);
+    background:linear-gradient(180deg, rgba(222,196,145,0.07) 0%, var(--card2) 48%);
   }
-  .ep-head { display:flex; align-items:center; gap:8px; margin-bottom:6px; font-size:12px; }
-  .ep-num { color:var(--gold); letter-spacing:0.08em; font-weight:700; }
+  .ep-card[data-cat="regular"].featured {
+    border-color:rgba(133,171,199,0.46);
+    background:linear-gradient(180deg, rgba(133,171,199,0.08) 0%, var(--card2) 48%);
+  }
+  .ep-card.flash {
+    border-color:#FFE5A8 !important;
+    box-shadow:0 0 0 3px rgba(222,196,145,0.45), 0 14px 36px rgba(0,0,0,0.45);
+  }
+  .ep-head { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:7px; font-size:11.5px; }
   .ep-tag { padding:2px 9px; border-radius:999px; background:rgba(255,255,255,0.08); color:#EFE9DC; }
-  .ep-dur { margin-left:auto; color:var(--muted); }
-  .ep-card h3 { font-size:18px; font-weight:600; margin:0 0 3px; letter-spacing:0.02em; }
-  .ep-meta { font-size:12.5px; color:var(--muted); margin:0 0 12px; }
+  .ep-dur { margin-left:auto; color:var(--muted); white-space:nowrap; }
+  .ep-card h3 { font-size:17px; font-weight:600; margin:0 0 4px; letter-spacing:0.02em; line-height:1.4; }
+  .ep-meta { font-size:12.5px; color:var(--muted); margin:0 0 11px; }
   .pbox16 {
     width:100%;
     background:#0D0D0C;
@@ -82,21 +286,22 @@
     align-items:center;
     justify-content:center;
     min-height:40px;
-    padding:7px 14px;
+    padding:7px 13px;
     border-radius:9px;
     font-size:12.5px;
     font-weight:600;
     text-decoration:none;
     cursor:pointer;
-    border:1px solid rgba(222,196,145,0.55);
+    border:1px solid rgba(222,196,145,0.52);
     background:rgba(222,196,145,0.10);
     color:#F8EED8;
     transition:0.15s ease;
   }
   a.btn:hover, button.btn:hover { background:rgba(222,196,145,0.22); }
-  a.btn-solid { background:var(--gold); color:#191815; border-color:var(--gold); }
-  a.btn-solid:hover { background:#E9D5AC; }
-  details summary { cursor:pointer; color:var(--gold); font-size:13px; padding:4px 0; }
+  a.btn-solid, button.btn-solid { background:var(--gold); color:#191815; border-color:var(--gold); }
+  a.btn-solid:hover, button.btn-solid:hover { background:#E9D5AC; }
+  a.btn-sm, button.btn-sm { min-height:36px; padding:5px 11px; font-size:12px; }
+  details summary { cursor:pointer; color:var(--gold); font-size:12.5px; padding:4px 0; }
   pre {
     margin:8px 0 0;
     padding:12px;
@@ -104,15 +309,12 @@
     background:#10100F;
     border:1px solid rgba(255,255,255,0.10);
     color:#ECE8E0;
-    font-size:12.5px;
+    font-size:12px;
     white-space:pre-wrap;
     word-break:break-word;
     max-height:240px;
     overflow:auto;
   }
-  table { width:100%; border-collapse:collapse; font-size:13px; margin-top:8px; }
-  th, td { text-align:left; padding:9px 10px; border-bottom:1px solid rgba(255,255,255,0.08); }
-  th { color:var(--gold); font-weight:600; font-size:12px; letter-spacing:0.06em; }
   .print-banner {
     display:flex;
     flex-wrap:wrap;
@@ -125,44 +327,477 @@
     padding:14px 16px;
     margin-bottom:16px;
   }
-  .print-banner strong { color:#FFF4DC; font-size:14.5px; display:block; }
+  .print-banner strong { color:#FFF4DC; font-size:14px; display:block; }
   .print-banner span { color:var(--muted); font-size:12.5px; }
   .pop-grid { display:grid; grid-template-columns:1fr; gap:16px; }
-  @media (min-width:620px) { .pop-grid { grid-template-columns:1fr 1fr; } }
+  @media (min-width:640px) { .pop-grid { grid-template-columns:1fr 1fr; } }
   .pop-item { background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.09); border-radius:12px; padding:12px; }
   .pop-item img { width:100%; border-radius:8px; display:block; background:var(--paper); }
   .pop-title { font-size:14px; font-weight:600; margin:10px 0 4px; }
   .pop-desc { font-size:12px; color:var(--muted); margin:0 0 10px; }
+  .hidden { display:none !important; }
+  footer { text-align:center; color:var(--muted); font-size:12px; margin-top:30px; }
 </style>
 </head>
-<body data-build="NELAX_TVCM_12_PLUS_WEEKLY_10_1798076329">
+<body data-build="NELAX_UNIFIED_CATALOG_34_1798314092">
 <div class="wrap">
-  <span class="badge">NELAX 加重アイマスク®｜プロモーション動画 ＆ 店頭POP ご確認用ページ</span>
-  <h1 class="mincho">心地よい眠りが、あなたの日常を彩る。</h1>
-  <p class="sub">季節に合わせたプロモーション動画と投稿文イメージ、店頭用A5 POPの一覧です。<br>※投稿時の文章・表現・公開時期は多少変更となる場合がございます。</p>
+  <header class="hero">
+    <img class="brand-logo" src="nelax_logo_official_white.png?v=1798314092" alt="NELAX">
+    <h1 class="mincho">プロモーション動画・店頭POP 一覧</h1>
+    <p class="hero-sub">常時使える「通常投稿」と、行事・季節に合わせた「シーズン投稿」を整理したご確認用ページです。</p>
+    <div class="note-pill">※投稿時の文章・表現・公開時期は多少変更となる場合がございます。</div>
+  </header>
 
-<!-- NY_VALENTINE_START -->
-  <section class="card" id="ny-valentine-narrated">
-    <h2 class="mincho">新作・ナレーション入り｜正月〜バレンタイン篇（1/1〜2/10・全6本）</h2>
-    <p class="lead">元日からバレンタインまで、季節に合わせてナレーション入りで新しく制作した6編です。※投稿時の文章・表現・公開時期は多少変更となる場合がございます。</p>
-    <div class="grid-gallery">
+  <section class="summary-grid" aria-label="構成サマリー">
+    <button type="button" class="sum-card reg" onclick="setFilter('regular','all', true)">
+      <div class="sum-label">通常投稿（常時配信）</div>
+      <div class="sum-num">8本</div>
+      <div class="sum-desc">日常使いシーン別（新作・ナレ入 6本）＋ 定番ガイド（2本）</div>
+    </button>
+    <button type="button" class="sum-card sea" onclick="setFilter('seasonal','all', true)">
+      <div class="sum-label">シーズン投稿（季節・行事）</div>
+      <div class="sum-num">26本</div>
+      <div class="sum-desc">正月〜バレンタイン（新作 6）／クリスマス（4）／年末年始（10）／年間定番（6）</div>
+    </button>
+    <button type="button" class="sum-card pop" onclick="setFilter('pop','all', true)">
+      <div class="sum-label">店頭案内用 A5 POP</div>
+      <div class="sum-num">印刷データ一式</div>
+      <div class="sum-desc">QRコード付き・シンプル版・A4 2面付け印刷PDF</div>
+    </button>
+  </section>
 
-      <article class="ep-card featured">
+  <nav class="toolbar" aria-label="表示切替">
+    <div class="tabs">
+      <button type="button" class="tab-btn active" data-tab="all" onclick="setFilter('all','all',false)">すべて（34本）</button>
+      <button type="button" class="tab-btn" data-tab="regular" onclick="setFilter('regular','all',false)">通常投稿（8本）</button>
+      <button type="button" class="tab-btn" data-tab="seasonal" onclick="setFilter('seasonal','all',false)">シーズン投稿（26本）</button>
+      <button type="button" class="tab-btn" data-tab="new_narr" onclick="setFilter('new_narr','all',false)">新作・ナレ入（12本）</button>
+      <button type="button" class="tab-btn" data-tab="pop" onclick="setFilter('pop','all',false)">店頭POP</button>
+    </div>
+    <div class="sub-chips" id="season-chips">
+      <button type="button" class="chip-btn active" data-sub="all" onclick="setFilter(currentTab,'all',false)">全シーズン</button>
+      <button type="button" class="chip-btn" data-sub="ny_val" onclick="setFilter('seasonal','ny_val',false)">正月〜バレンタイン（新作6）</button>
+      <button type="button" class="chip-btn" data-sub="xmas" onclick="setFilter('seasonal','xmas',false)">クリスマス（4）</button>
+      <button type="button" class="chip-btn" data-sub="yearend" onclick="setFilter('seasonal','yearend',false)">年末年始（10）</button>
+      <button type="button" class="chip-btn" data-sub="annual" onclick="setFilter('seasonal','annual',false)">冬〜秋・年間定番（6）</button>
+    </div>
+  </nav>
+
+  <section class="card" id="quick-index">
+    <details open>
+      <summary class="overview-summary">
+        <h2 class="mincho sec-title" style="margin:0;">全作品クイック一覧（<span id="visible-count">34</span>本）</h2>
+        <span class="overview-toggle">開く／閉じる</span>
+      </summary>
+      <div class="table-wrap">
+        <table class="catalog">
+          <thead>
+            <tr><th>区分・テーマ</th><th>タイトル・内容</th><th>時期・尺</th><th>操作</th></tr>
+          </thead>
+          <tbody>
+<tr data-cat="regular" data-sub="daily_new" data-narr="1"><td class="col-cat"><span class="pill pill-reg">通常</span><div class="row-tag">昼休み・冷却 <span class="pill pill-new">ナレ入</span></div></td><td class="col-ttl"><a class="row-link" href="#card-dl01" onclick="jumpToCard('card-dl01');return false;">昼12時15分。パソコンを閉じた瞬間の、ひんやり10分。</a><div class="row-desc">パソコン作業が続いた昼休みに。冷凍庫で30分冷やして使う、午前の熱をリセットする休憩提案です。</div></td><td class="col-meta">1/14(木)<br><span>29秒</span></td><td class="col-act"><button class="btn btn-sm" type="button" onclick="jumpToCard('card-dl01')">動画へ</button><a class="btn btn-sm btn-solid" href="../nelax-daily-10/nelax_dl01_lunch_cool.mp4?v=1798314092" download>保存</a></td></tr>
+<tr data-cat="regular" data-sub="daily_new" data-narr="1"><td class="col-cat"><span class="pill pill-reg">通常</span><div class="row-tag">夜PC・冷却 <span class="pill pill-new">ナレ入</span></div></td><td class="col-ttl"><a class="row-link" href="#card-dl02" onclick="jumpToCard('card-dl02');return false;">夜22時。画面を見続けた目に、冷たいごほうび。</a><div class="row-desc">遅くまでパソコンに向かった夜に。冷凍30分の冷感アイシングで、張りつめた1日を静かに閉じます。</div></td><td class="col-meta">1/16(土)<br><span>30秒</span></td><td class="col-act"><button class="btn btn-sm" type="button" onclick="jumpToCard('card-dl02')">動画へ</button><a class="btn btn-sm btn-solid" href="../nelax-daily-10/nelax_dl02_night_cool.mp4?v=1798314092" download>保存</a></td></tr>
+<tr data-cat="regular" data-sub="daily_new" data-narr="1"><td class="col-cat"><span class="pill pill-reg">通常</span><div class="row-tag">つらい夜の温め <span class="pill pill-new">ナレ入</span></div></td><td class="col-ttl"><a class="row-link" href="#card-dl03" onclick="jumpToCard('card-dl03');return false;">いやなことがあった夜は、90秒だけ温める。</a><div class="row-desc">落ち込んだ夜や気疲れした日に。レンジ90秒のじんわり温感で、心の力みまでそっとほどく一本です。</div></td><td class="col-meta">1/21(木)<br><span>26秒</span></td><td class="col-act"><button class="btn btn-sm" type="button" onclick="jumpToCard('card-dl03')">動画へ</button><a class="btn btn-sm btn-solid" href="../nelax-daily-10/nelax_dl03_hardday_hot.mp4?v=1798314092" download>保存</a></td></tr>
+<tr data-cat="regular" data-sub="daily_new" data-narr="1"><td class="col-cat"><span class="pill pill-reg">通常</span><div class="row-tag">15時・集中リセット <span class="pill pill-new">ナレ入</span></div></td><td class="col-ttl"><a class="row-link" href="#card-dl04" onclick="jumpToCard('card-dl04');return false;">15時の集中切れ。コーヒーの前に、5分だけ光を消す。</a><div class="row-desc">午後の眠気や頭のもやに。飲み物に頼る前の「5分間シャットダウン」で、夕方の余裕をつくります。</div></td><td class="col-meta">1/23(土)<br><span>28秒</span></td><td class="col-act"><button class="btn btn-sm" type="button" onclick="jumpToCard('card-dl04')">動画へ</button><a class="btn btn-sm btn-solid" href="../nelax-daily-10/nelax_dl04_3pm_reset.mp4?v=1798314092" download>保存</a></td></tr>
+<tr data-cat="regular" data-sub="daily_new" data-narr="1"><td class="col-cat"><span class="pill pill-reg">通常</span><div class="row-tag">寝る前・脱スマホ <span class="pill pill-new">ナレ入</span></div></td><td class="col-ttl"><a class="row-link" href="#card-dl05" onclick="jumpToCard('card-dl05');return false;">「あと5分」が止まらない夜に、やさしい暗さを。</a><div class="row-desc">つい夜更かししてしまうスマホ習慣に。目の上にのせる瞬間が「今日を終わる合図」になる一本です。</div></td><td class="col-meta">1/28(木)<br><span>27秒</span></td><td class="col-act"><button class="btn btn-sm" type="button" onclick="jumpToCard('card-dl05')">動画へ</button><a class="btn btn-sm btn-solid" href="../nelax-daily-10/nelax_dl05_no_phone.mp4?v=1798314092" download>保存</a></td></tr>
+<tr data-cat="regular" data-sub="daily_new" data-narr="1"><td class="col-cat"><span class="pill pill-reg">通常</span><div class="row-tag">家事後・自分の10分 <span class="pill pill-new">ナレ入</span></div></td><td class="col-ttl"><a class="row-link" href="#card-dl06" onclick="jumpToCard('card-dl06');return false;">全部片づいたあと、やっと自分の10分。</a><div class="row-desc">家族や仕事を優先して自分のことを後回しにしがちな人へ。洗えて毎日使いやすいごほうび提案です。</div></td><td class="col-meta">1/30(土)<br><span>26秒</span></td><td class="col-act"><button class="btn btn-sm" type="button" onclick="jumpToCard('card-dl06')">動画へ</button><a class="btn btn-sm btn-solid" href="../nelax-daily-10/nelax_dl06_self_reward.mp4?v=1798314092" download>保存</a></td></tr>
+<tr data-cat="regular" data-sub="guide" data-narr="0"><td class="col-cat"><span class="pill pill-reg">通常</span><div class="row-tag">ご案内篇</div></td><td class="col-ttl"><a class="row-link" href="#card-ep01" onclick="jumpToCard('card-ep01');return false;">取り扱い開始のご案内</a><div class="row-desc">目を閉じる時間が、少し変わる。</div></td><td class="col-meta">通年<br><span>28秒</span></td><td class="col-act"><button class="btn btn-sm" type="button" onclick="jumpToCard('card-ep01')">動画へ</button><a class="btn btn-sm btn-solid" href="nelax_pv_ep01.mp4?v=1798314092" download>保存</a></td></tr>
+<tr data-cat="regular" data-sub="guide" data-narr="0"><td class="col-cat"><span class="pill pill-reg">通常</span><div class="row-tag">使い方篇</div></td><td class="col-ttl"><a class="row-link" href="#card-ep02" onclick="jumpToCard('card-ep02');return false;">温め・冷やし・洗える使い方</a><div class="row-desc">中身は、つぶ状のガラスビーズ。</div></td><td class="col-meta">通年<br><span>27秒</span></td><td class="col-act"><button class="btn btn-sm" type="button" onclick="jumpToCard('card-ep02')">動画へ</button><a class="btn btn-sm btn-solid" href="nelax_pv_ep02.mp4?v=1798314092" download>保存</a></td></tr>
+<tr data-cat="seasonal" data-sub="ny_val" data-narr="1"><td class="col-cat"><span class="pill pill-sea">シーズン</span><div class="row-tag">元日 <span class="pill pill-new">ナレ入</span></div></td><td class="col-ttl"><a class="row-link" href="#card-nv01" onclick="jumpToCard('card-nv01');return false;">新しい一年の朝を、澄んだ目元で。</a><div class="row-desc">元日の夜明けから初日の出へ。一年の始まりに、心を澄ませる休息習慣を描く一本です。</div></td><td class="col-meta">1/1(金)<br><span>28秒</span></td><td class="col-act"><button class="btn btn-sm" type="button" onclick="jumpToCard('card-nv01')">動画へ</button><a class="btn btn-sm btn-solid" href="../nelax-2027-ny-valentine/nelax_nv01_0101.mp4?v=1798314092" download>保存</a></td></tr>
+<tr data-cat="seasonal" data-sub="ny_val" data-narr="1"><td class="col-cat"><span class="pill pill-sea">シーズン</span><div class="row-tag">年始・手土産 <span class="pill pill-new">ナレ入</span></div></td><td class="col-ttl"><a class="row-link" href="#card-nv02" onclick="jumpToCard('card-nv02');return false;">「ありがとう」を、休める時間で。</a><div class="row-desc">年末年始のご挨拶やご家族への感謝に。届いたその日から温めて使える手土産提案です。</div></td><td class="col-meta">1/5(火)<br><span>30秒</span></td><td class="col-act"><button class="btn btn-sm" type="button" onclick="jumpToCard('card-nv02')">動画へ</button><a class="btn btn-sm btn-solid" href="../nelax-2027-ny-valentine/nelax_nv02_0105.mp4?v=1798314092" download>保存</a></td></tr>
+<tr data-cat="seasonal" data-sub="ny_val" data-narr="1"><td class="col-cat"><span class="pill pill-sea">シーズン</span><div class="row-tag">仕事始め <span class="pill pill-new">ナレ入</span></div></td><td class="col-ttl"><a class="row-link" href="#card-nv03" onclick="jumpToCard('card-nv03');return false;">また、あしたの日常へ。</a><div class="row-desc">仕事始めのペースづくりに。冷やして使う昼の休憩と、外カバー丸洗いの手軽さを紹介します。</div></td><td class="col-meta">1/12(火)<br><span>29秒</span></td><td class="col-act"><button class="btn btn-sm" type="button" onclick="jumpToCard('card-nv03')">動画へ</button><a class="btn btn-sm btn-solid" href="../nelax-2027-ny-valentine/nelax_nv03_0112.mp4?v=1798314092" download>保存</a></td></tr>
+<tr data-cat="seasonal" data-sub="ny_val" data-narr="1"><td class="col-cat"><span class="pill pill-sea">シーズン</span><div class="row-tag">真冬の夜 <span class="pill pill-new">ナレ入</span></div></td><td class="col-ttl"><a class="row-link" href="#card-nv04" onclick="jumpToCard('card-nv04');return false;">真冬の夜、スマホを手放す15分。</a><div class="row-desc">冷え込む1月の夜に。スマホを置いて温かな重みに委ねる、静かな夜の切り替え習慣です。</div></td><td class="col-meta">1/19(火)<br><span>33秒</span></td><td class="col-act"><button class="btn btn-sm" type="button" onclick="jumpToCard('card-nv04')">動画へ</button><a class="btn btn-sm btn-solid" href="../nelax-2027-ny-valentine/nelax_nv04_0119.mp4?v=1798314092" download>保存</a></td></tr>
+<tr data-cat="seasonal" data-sub="ny_val" data-narr="1"><td class="col-cat"><span class="pill pill-sea">シーズン</span><div class="row-tag">冬のぬくもり <span class="pill pill-new">ナレ入</span></div></td><td class="col-ttl"><a class="row-link" href="#card-nv05" onclick="jumpToCard('card-nv05');return false;">いちばん寒い季節の、ごほうび。</a><div class="row-desc">寒さが深まる2月初旬に。好みに合わせて選べる2つの重さと温めケアの心地よさを描きます。</div></td><td class="col-meta">2/2(火)<br><span>31秒</span></td><td class="col-act"><button class="btn btn-sm" type="button" onclick="jumpToCard('card-nv05')">動画へ</button><a class="btn btn-sm btn-solid" href="../nelax-2027-ny-valentine/nelax_nv05_0202.mp4?v=1798314092" download>保存</a></td></tr>
+<tr data-cat="seasonal" data-sub="ny_val" data-narr="1"><td class="col-cat"><span class="pill pill-sea">シーズン</span><div class="row-tag">バレンタイン <span class="pill pill-new">ナレ入</span></div></td><td class="col-ttl"><a class="row-link" href="#card-nv06" onclick="jumpToCard('card-nv06');return false;">甘いものの代わりに、休める夜を。</a><div class="row-desc">バレンタインの贈り物として。毎日いそがしく働く大切な人を労わる、大人のギフト提案です。</div></td><td class="col-meta">2/10(水)<br><span>30秒</span></td><td class="col-act"><button class="btn btn-sm" type="button" onclick="jumpToCard('card-nv06')">動画へ</button><a class="btn btn-sm btn-solid" href="../nelax-2027-ny-valentine/nelax_nv06_0210.mp4?v=1798314092" download>保存</a></td></tr>
+<tr data-cat="seasonal" data-sub="xmas" data-narr="0"><td class="col-cat"><span class="pill pill-sea">シーズン</span><div class="row-tag">開幕</div></td><td class="col-ttl"><a class="row-link" href="#card-day01" onclick="jumpToCard('card-day01');return false;">ゆとりは、夜の静けさから。</a><div class="row-desc">慌ただしい年末に、まず自分の心を整える一本</div></td><td class="col-meta">12/23(水)<br><span>26秒</span></td><td class="col-act"><button class="btn btn-sm" type="button" onclick="jumpToCard('card-day01')">動画へ</button><a class="btn btn-sm btn-solid" href="nelax_cm_day01_1223.mp4?v=1798314092" download>保存</a></td></tr>
+<tr data-cat="seasonal" data-sub="xmas" data-narr="0"><td class="col-cat"><span class="pill pill-sea">シーズン</span><div class="row-tag">聖夜</div></td><td class="col-ttl"><a class="row-link" href="#card-day02" onclick="jumpToCard('card-day02');return false;">聖夜を歩く、心の余白。</a><div class="row-desc">仕事を終えて、大切な人の隣へ戻る夜</div></td><td class="col-meta">12/24(木)<br><span>26秒</span></td><td class="col-act"><button class="btn btn-sm" type="button" onclick="jumpToCard('card-day02')">動画へ</button><a class="btn btn-sm btn-solid" href="nelax_cm_day02_1224.mp4?v=1798314092" download>保存</a></td></tr>
+<tr data-cat="seasonal" data-sub="xmas" data-narr="0"><td class="col-cat"><span class="pill pill-sea">シーズン</span><div class="row-tag">聖日</div></td><td class="col-ttl"><a class="row-link" href="#card-day03" onclick="jumpToCard('card-day03');return false;">家族の朝が、いちばんの贈り物。</a><div class="row-desc">深い眠りの先にある、家族と笑う朝</div></td><td class="col-meta">12/25(金)<br><span>26秒</span></td><td class="col-act"><button class="btn btn-sm" type="button" onclick="jumpToCard('card-day03')">動画へ</button><a class="btn btn-sm btn-solid" href="nelax_cm_day03_1225.mp4?v=1798314092" download>保存</a></td></tr>
+<tr data-cat="seasonal" data-sub="xmas" data-narr="0"><td class="col-cat"><span class="pill pill-sea">シーズン</span><div class="row-tag">クリスマスギフト篇</div></td><td class="col-ttl"><a class="row-link" href="#card-ep03" onclick="jumpToCard('card-ep03');return false;">クリスマス・休める夜を贈る</a><div class="row-desc">今年いちばん、頑張ったあの人へ。</div></td><td class="col-meta">12月<br><span>27秒</span></td><td class="col-act"><button class="btn btn-sm" type="button" onclick="jumpToCard('card-ep03')">動画へ</button><a class="btn btn-sm btn-solid" href="nelax_pv_ep03.mp4?v=1798314092" download>保存</a></td></tr>
+<tr data-cat="seasonal" data-sub="yearend" data-narr="0"><td class="col-cat"><span class="pill pill-sea">シーズン</span><div class="row-tag">仕事納め</div></td><td class="col-ttl"><a class="row-link" href="#card-day04" onclick="jumpToCard('card-day04');return false;">一年分の肩の荷を、下ろす。</a><div class="row-desc">夕暮れが美しく見える、心の広さ</div></td><td class="col-meta">12/26(土)<br><span>26秒</span></td><td class="col-act"><button class="btn btn-sm" type="button" onclick="jumpToCard('card-day04')">動画へ</button><a class="btn btn-sm btn-solid" href="nelax_cm_day04_1226.mp4?v=1798314092" download>保存</a></td></tr>
+<tr data-cat="seasonal" data-sub="yearend" data-narr="0"><td class="col-cat"><span class="pill pill-sea">シーズン</span><div class="row-tag">休日</div></td><td class="col-ttl"><a class="row-link" href="#card-day05" onclick="jumpToCard('card-day05');return false;">いつもの道が、少し好きになる。</a><div class="row-desc">小さな余白が生む、家族のやさしい歩幅</div></td><td class="col-meta">12/27(日)<br><span>26秒</span></td><td class="col-act"><button class="btn btn-sm" type="button" onclick="jumpToCard('card-day05')">動画へ</button><a class="btn btn-sm btn-solid" href="nelax_cm_day05_1227.mp4?v=1798314092" download>保存</a></td></tr>
+<tr data-cat="seasonal" data-sub="yearend" data-narr="0"><td class="col-cat"><span class="pill pill-sea">シーズン</span><div class="row-tag">帰省</div></td><td class="col-ttl"><a class="row-link" href="#card-day06" onclick="jumpToCard('card-day06');return false;">「ただいま」の、手土産に。</a><div class="row-desc">長い移動の先で、家族を想う温もり</div></td><td class="col-meta">12/28(月)<br><span>26秒</span></td><td class="col-act"><button class="btn btn-sm" type="button" onclick="jumpToCard('card-day06')">動画へ</button><a class="btn btn-sm btn-solid" href="nelax_cm_day06_1228.mp4?v=1798314092" download>保存</a></td></tr>
+<tr data-cat="seasonal" data-sub="yearend" data-narr="0"><td class="col-cat"><span class="pill pill-sea">シーズン</span><div class="row-tag">実家</div></td><td class="col-ttl"><a class="row-link" href="#card-day07" onclick="jumpToCard('card-day07');return false;">「いつもありがとう」を、手渡す。</a><div class="row-desc">親の笑顔を見て、自分まで満たされる時間</div></td><td class="col-meta">12/29(火)<br><span>26秒</span></td><td class="col-act"><button class="btn btn-sm" type="button" onclick="jumpToCard('card-day07')">動画へ</button><a class="btn btn-sm btn-solid" href="nelax_cm_day07_1229.mp4?v=1798314092" download>保存</a></td></tr>
+<tr data-cat="seasonal" data-sub="yearend" data-narr="0"><td class="col-cat"><span class="pill pill-sea">シーズン</span><div class="row-tag">年の瀬</div></td><td class="col-ttl"><a class="row-link" href="#card-day08" onclick="jumpToCard('card-day08');return false;">雪の夜に、静かな呼吸を。</a><div class="row-desc">外の喧騒を離れ、深い静けさへ帰る夜</div></td><td class="col-meta">12/30(水)<br><span>26秒</span></td><td class="col-act"><button class="btn btn-sm" type="button" onclick="jumpToCard('card-day08')">動画へ</button><a class="btn btn-sm btn-solid" href="nelax_cm_day08_1230.mp4?v=1798314092" download>保存</a></td></tr>
+<tr data-cat="seasonal" data-sub="yearend" data-narr="0"><td class="col-cat"><span class="pill pill-sea">シーズン</span><div class="row-tag">大晦日</div></td><td class="col-ttl"><a class="row-link" href="#card-day09" onclick="jumpToCard('card-day09');return false;">今年いちばん、頑張った自分へ。</a><div class="row-desc">一年の終わりに、星を見上げる心の余裕</div></td><td class="col-meta">12/31(木)<br><span>26秒</span></td><td class="col-act"><button class="btn btn-sm" type="button" onclick="jumpToCard('card-day09')">動画へ</button><a class="btn btn-sm btn-solid" href="nelax_cm_day09_1231.mp4?v=1798314092" download>保存</a></td></tr>
+<tr data-cat="seasonal" data-sub="yearend" data-narr="0"><td class="col-cat"><span class="pill pill-sea">シーズン</span><div class="row-tag">元日</div></td><td class="col-ttl"><a class="row-link" href="#card-day10" onclick="jumpToCard('card-day10');return false;">新しい朝を、澄んだ目元で。</a><div class="row-desc">初日の出のように希望が満ちる、一年の始まり</div></td><td class="col-meta">01/01(金)<br><span>26秒</span></td><td class="col-act"><button class="btn btn-sm" type="button" onclick="jumpToCard('card-day10')">動画へ</button><a class="btn btn-sm btn-solid" href="nelax_cm_day10_0101.mp4?v=1798314092" download>保存</a></td></tr>
+<tr data-cat="seasonal" data-sub="yearend" data-narr="0"><td class="col-cat"><span class="pill pill-sea">シーズン</span><div class="row-tag">正月</div></td><td class="col-ttl"><a class="row-link" href="#card-day11" onclick="jumpToCard('card-day11');return false;">笑顔のとなりに、心のゆとり。</a><div class="row-desc">三世代で歩く、晴れやかで誇らしい時間</div></td><td class="col-meta">01/02(土)<br><span>26秒</span></td><td class="col-act"><button class="btn btn-sm" type="button" onclick="jumpToCard('card-day11')">動画へ</button><a class="btn btn-sm btn-solid" href="nelax_cm_day11_0102.mp4?v=1798314092" download>保存</a></td></tr>
+<tr data-cat="seasonal" data-sub="yearend" data-narr="0"><td class="col-cat"><span class="pill pill-sea">シーズン</span><div class="row-tag">新章</div></td><td class="col-ttl"><a class="row-link" href="#card-day12" onclick="jumpToCard('card-day12');return false;">また、あしたの日常へ。</a><div class="row-desc">休み明けの朝が楽しみになる、新しい習慣</div></td><td class="col-meta">01/03(日)<br><span>26秒</span></td><td class="col-act"><button class="btn btn-sm" type="button" onclick="jumpToCard('card-day12')">動画へ</button><a class="btn btn-sm btn-solid" href="nelax_cm_day12_0103.mp4?v=1798314092" download>保存</a></td></tr>
+<tr data-cat="seasonal" data-sub="yearend" data-narr="0"><td class="col-cat"><span class="pill pill-sea">シーズン</span><div class="row-tag">年末年始・帰省篇</div></td><td class="col-ttl"><a class="row-link" href="#card-ep04" onclick="jumpToCard('card-ep04');return false;">年末年始・帰省の手土産</a><div class="row-desc">久しぶりの実家に、何を持って帰ろう。</div></td><td class="col-meta">年末年始<br><span>26秒</span></td><td class="col-act"><button class="btn btn-sm" type="button" onclick="jumpToCard('card-ep04')">動画へ</button><a class="btn btn-sm btn-solid" href="nelax_pv_ep04.mp4?v=1798314092" download>保存</a></td></tr>
+<tr data-cat="seasonal" data-sub="annual" data-narr="0"><td class="col-cat"><span class="pill pill-sea">シーズン</span><div class="row-tag">夜のリラックス篇</div></td><td class="col-ttl"><a class="row-link" href="#card-ep05" onclick="jumpToCard('card-ep05');return false;">真冬の夜・スマホを手放す15分</a><div class="row-desc">寝る前のスマホを、15分だけ置いてみる。</div></td><td class="col-meta">通年（夜間の発信向け）<br><span>26秒</span></td><td class="col-act"><button class="btn btn-sm" type="button" onclick="jumpToCard('card-ep05')">動画へ</button><a class="btn btn-sm btn-solid" href="nelax_pv_ep05.mp4?v=1798314092" download>保存</a></td></tr>
+<tr data-cat="seasonal" data-sub="annual" data-narr="0"><td class="col-cat"><span class="pill pill-sea">シーズン</span><div class="row-tag">バレンタインギフト篇</div></td><td class="col-ttl"><a class="row-link" href="#card-ep06" onclick="jumpToCard('card-ep06');return false;">バレンタイン・想いを届ける</a><div class="row-desc">毎日いそがしく働く、大切な人へ。</div></td><td class="col-meta">2月前半〜2月14日<br><span>27秒</span></td><td class="col-act"><button class="btn btn-sm" type="button" onclick="jumpToCard('card-ep06')">動画へ</button><a class="btn btn-sm btn-solid" href="nelax_pv_ep06.mp4?v=1798314092" download>保存</a></td></tr>
+<tr data-cat="seasonal" data-sub="annual" data-narr="0"><td class="col-cat"><span class="pill pill-sea">シーズン</span><div class="row-tag">春の新生活ギフト篇</div></td><td class="col-ttl"><a class="row-link" href="#card-ep07" onclick="jumpToCard('card-ep07');return false;">春の新生活・門出のお祝い</a><div class="row-desc">新しい環境は、思ったより目と頭が疲れるもの。</div></td><td class="col-meta">3月〜4月<br><span>26秒</span></td><td class="col-act"><button class="btn btn-sm" type="button" onclick="jumpToCard('card-ep07')">動画へ</button><a class="btn btn-sm btn-solid" href="nelax_pv_ep07.mp4?v=1798314092" download>保存</a></td></tr>
+<tr data-cat="seasonal" data-sub="annual" data-narr="0"><td class="col-cat"><span class="pill pill-sea">シーズン</span><div class="row-tag">母の日・父の日ギフト篇</div></td><td class="col-ttl"><a class="row-link" href="#card-ep08" onclick="jumpToCard('card-ep08');return false;">母の日・父の日・感謝の贈り物</a><div class="row-desc">自分のことは、いつも後回しな人へ。</div></td><td class="col-meta">5月〜6月<br><span>26秒</span></td><td class="col-act"><button class="btn btn-sm" type="button" onclick="jumpToCard('card-ep08')">動画へ</button><a class="btn btn-sm btn-solid" href="nelax_pv_ep08.mp4?v=1798314092" download>保存</a></td></tr>
+<tr data-cat="seasonal" data-sub="annual" data-narr="0"><td class="col-cat"><span class="pill pill-sea">シーズン</span><div class="row-tag">夏のデスクワーク休憩篇</div></td><td class="col-ttl"><a class="row-link" href="#card-ep09" onclick="jumpToCard('card-ep09');return false;">夏・ひんやりデスクワーク休憩</a><div class="row-desc">午後のパソコン作業で、目元がじんわり熱い日。</div></td><td class="col-meta">7月〜8月<br><span>26秒</span></td><td class="col-act"><button class="btn btn-sm" type="button" onclick="jumpToCard('card-ep09')">動画へ</button><a class="btn btn-sm btn-solid" href="nelax_pv_ep09.mp4?v=1798314092" download>保存</a></td></tr>
+<tr data-cat="seasonal" data-sub="annual" data-narr="0"><td class="col-cat"><span class="pill pill-sea">シーズン</span><div class="row-tag">秋の夜長篇</div></td><td class="col-ttl"><a class="row-link" href="#card-ep10" onclick="jumpToCard('card-ep10');return false;">秋の夜長・自分を労わる習慣</a><div class="row-desc">日が短くなると、夜が少し長くなる。</div></td><td class="col-meta">9月〜11月<br><span>26秒</span></td><td class="col-act"><button class="btn btn-sm" type="button" onclick="jumpToCard('card-ep10')">動画へ</button><a class="btn btn-sm btn-solid" href="nelax_pv_ep10.mp4?v=1798314092" download>保存</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section class="card reg-zone" id="zone-regular">
+    <h2 class="mincho">通常投稿｜常時使える動画（8本）</h2>
+    <p class="lead">季節を問わず通年で配信できる、日常シーン別の新作と基本ガイドのまとめです。</p>
+
+    <div class="sub-group" id="sec-daily-new" data-cat="regular" data-sub="daily_new">
+      <div class="sub-head">
+        <h3>日常使いシーン別（新作・ナレーション入り） <span class="cnt">6本</span></h3>
+        <p>昼休みの冷却、夜のパソコン作業後、移動中や休日のひと息など、時期を問わず使える動画です。</p>
+      </div>
+      <div class="grid-gallery">
+
+      <article class="ep-card featured" id="card-dl01" data-cat="regular" data-sub="daily_new" data-narr="1" data-new="1">
         <div class="ep-head">
-          <span class="ep-num">1/1(金)</span>
-          <span class="ep-tag">元日・ナレーション入</span>
-          <span class="ep-dur">28秒</span>
+          <span class="pill pill-reg">通常</span>
+          <span class="ep-tag">昼休み・冷却</span>
+          <span class="pill pill-new">新作・ナレ入</span>
+          <span class="ep-dur">1/14(木)｜29秒</span>
+        </div>
+        <h3>昼12時15分。パソコンを閉じた瞬間の、ひんやり10分。</h3>
+        <p class="ep-meta">パソコン作業が続いた昼休みに。冷凍庫で30分冷やして使う、午前の熱をリセットする休憩提案です。</p>
+        <div class="pbox16">
+          <video controls playsinline preload="metadata" poster="../nelax-daily-10/cover_dl01.jpg?v=1798314092">
+            <source src="../nelax-daily-10/nelax_dl01_lunch_cool.mp4?v=1798314092" type="video/mp4">
+          </video>
+        </div>
+        <div class="btn-row" style="margin-top:10px;">
+          <a class="btn btn-solid" href="../nelax-daily-10/nelax_dl01_lunch_cool.mp4?v=1798314092" download>動画を保存</a>
+          <a class="btn" href="../nelax-daily-10/cover_dl01.jpg?v=1798314092" download>表紙画像</a>
+          <button class="btn" type="button" onclick="copyText('cap_dl01', this)">投稿文イメージをコピー</button>
+        </div>
+        <details style="margin-top:10px;">
+          <summary>投稿文イメージを表示</summary>
+          <pre id="cap_dl01">※PR（紹介リンクを含みます）
+
+昼休み、目を閉じてもパソコン画面がまだ残る日。
+そんな時こそ「冷やす休憩」をひとつ。
+
+内袋を冷凍庫で30分冷やしたつぶ状のガラスビーズを、そっと目の上へ。
+約300gのひんやりした重みで、午後への切り替えが心地よく。
+（※内袋は洗えません・外カバーのみ丸洗いOK）
+
+▼ 商品の詳細はこちら
+https://letters.co.jp/invite/rzZIzWYD9WqMO8BtH7eRMw
+▼ 使い方と特徴まとめ
+https://rootonchiro.com/column/nelax-weighted-eye-mask/
+※一般のリラックス雑貨（医療機器ではありません）
+
+#デスクワーク休憩 #昼休み #アイシング #NELAX #仕事効率化 #PR</pre>
+        </details>
+      </article>
+
+      <article class="ep-card featured" id="card-dl02" data-cat="regular" data-sub="daily_new" data-narr="1" data-new="1">
+        <div class="ep-head">
+          <span class="pill pill-reg">通常</span>
+          <span class="ep-tag">夜PC・冷却</span>
+          <span class="pill pill-new">新作・ナレ入</span>
+          <span class="ep-dur">1/16(土)｜30秒</span>
+        </div>
+        <h3>夜22時。画面を見続けた目に、冷たいごほうび。</h3>
+        <p class="ep-meta">遅くまでパソコンに向かった夜に。冷凍30分の冷感アイシングで、張りつめた1日を静かに閉じます。</p>
+        <div class="pbox16">
+          <video controls playsinline preload="metadata" poster="../nelax-daily-10/cover_dl02.jpg?v=1798314092">
+            <source src="../nelax-daily-10/nelax_dl02_night_cool.mp4?v=1798314092" type="video/mp4">
+          </video>
+        </div>
+        <div class="btn-row" style="margin-top:10px;">
+          <a class="btn btn-solid" href="../nelax-daily-10/nelax_dl02_night_cool.mp4?v=1798314092" download>動画を保存</a>
+          <a class="btn" href="../nelax-daily-10/cover_dl02.jpg?v=1798314092" download>表紙画像</a>
+          <button class="btn" type="button" onclick="copyText('cap_dl02', this)">投稿文イメージをコピー</button>
+        </div>
+        <details style="margin-top:10px;">
+          <summary>投稿文イメージを表示</summary>
+          <pre id="cap_dl02">※PR（紹介リンクを含みます）
+
+夜22時。仕事は終わったのに、目の奥だけまだ熱い。
+
+冷凍庫で30分冷やしたNELAXを目の上にのせるだけで、
+張りつめた一日に静かなスイッチオフを。
+こんな夜にひとつあるだけで、体がふっと喜びます。
+
+▼ 商品の詳細はこちら
+https://letters.co.jp/invite/rzZIzWYD9WqMO8BtH7eRMw
+▼ 使い方と特徴まとめ
+https://rootonchiro.com/column/nelax-weighted-eye-mask/
+※一般のリラックス雑貨（医療機器ではありません）
+
+#夜のリセット #残業おつかれさま #冷却アイマスク #NELAX #自分時間 #PR</pre>
+        </details>
+      </article>
+
+      <article class="ep-card featured" id="card-dl03" data-cat="regular" data-sub="daily_new" data-narr="1" data-new="1">
+        <div class="ep-head">
+          <span class="pill pill-reg">通常</span>
+          <span class="ep-tag">つらい夜の温め</span>
+          <span class="pill pill-new">新作・ナレ入</span>
+          <span class="ep-dur">1/21(木)｜26秒</span>
+        </div>
+        <h3>いやなことがあった夜は、90秒だけ温める。</h3>
+        <p class="ep-meta">落ち込んだ夜や気疲れした日に。レンジ90秒のじんわり温感で、心の力みまでそっとほどく一本です。</p>
+        <div class="pbox16">
+          <video controls playsinline preload="metadata" poster="../nelax-daily-10/cover_dl03.jpg?v=1798314092">
+            <source src="../nelax-daily-10/nelax_dl03_hardday_hot.mp4?v=1798314092" type="video/mp4">
+          </video>
+        </div>
+        <div class="btn-row" style="margin-top:10px;">
+          <a class="btn btn-solid" href="../nelax-daily-10/nelax_dl03_hardday_hot.mp4?v=1798314092" download>動画を保存</a>
+          <a class="btn" href="../nelax-daily-10/cover_dl03.jpg?v=1798314092" download>表紙画像</a>
+          <button class="btn" type="button" onclick="copyText('cap_dl03', this)">投稿文イメージをコピー</button>
+        </div>
+        <details style="margin-top:10px;">
+          <summary>投稿文イメージを表示</summary>
+          <pre id="cap_dl03">※PR（紹介リンクを含みます）
+
+いやなことがあった夜や、うまくいかなかった日ほど、なぜか目が冴えてしまう。
+
+そんな夜は内袋を取り出してレンジで90秒。
+じんわり温かいガラスビーズの重みが、誰にも言えない疲れをそっと包んでくれます。
+
+▼ 商品の詳細はこちら
+https://letters.co.jp/invite/rzZIzWYD9WqMO8BtH7eRMw
+▼ 使い方と特徴まとめ
+https://rootonchiro.com/column/nelax-weighted-eye-mask/
+※一般のリラックス雑貨（医療機器ではありません）
+
+#おつかれさま #夜のルーティン #温活 #心にゆとり #NELAX #PR</pre>
+        </details>
+      </article>
+
+      <article class="ep-card featured" id="card-dl04" data-cat="regular" data-sub="daily_new" data-narr="1" data-new="1">
+        <div class="ep-head">
+          <span class="pill pill-reg">通常</span>
+          <span class="ep-tag">15時・集中リセット</span>
+          <span class="pill pill-new">新作・ナレ入</span>
+          <span class="ep-dur">1/23(土)｜28秒</span>
+        </div>
+        <h3>15時の集中切れ。コーヒーの前に、5分だけ光を消す。</h3>
+        <p class="ep-meta">午後の眠気や頭のもやに。飲み物に頼る前の「5分間シャットダウン」で、夕方の余裕をつくります。</p>
+        <div class="pbox16">
+          <video controls playsinline preload="metadata" poster="../nelax-daily-10/cover_dl04.jpg?v=1798314092">
+            <source src="../nelax-daily-10/nelax_dl04_3pm_reset.mp4?v=1798314092" type="video/mp4">
+          </video>
+        </div>
+        <div class="btn-row" style="margin-top:10px;">
+          <a class="btn btn-solid" href="../nelax-daily-10/nelax_dl04_3pm_reset.mp4?v=1798314092" download>動画を保存</a>
+          <a class="btn" href="../nelax-daily-10/cover_dl04.jpg?v=1798314092" download>表紙画像</a>
+          <button class="btn" type="button" onclick="copyText('cap_dl04', this)">投稿文イメージをコピー</button>
+        </div>
+        <details style="margin-top:10px;">
+          <summary>投稿文イメージを表示</summary>
+          <pre id="cap_dl04">※PR（紹介リンクを含みます）
+
+午後3時。コーヒーを追加しても、なぜか頭がすっきりしない。
+そんな時に足りないのは「少しの暗さと静けさ」かもしれません。
+
+光を遮る約300gの重みで、デスクのまま5分リセット。
+夕方まで余裕を残したい人の新しい休憩習慣です。
+
+▼ 商品の詳細はこちら
+https://letters.co.jp/invite/rzZIzWYD9WqMO8BtH7eRMw
+▼ 使い方と特徴まとめ
+https://rootonchiro.com/column/nelax-weighted-eye-mask/
+※一般のリラックス雑貨（医療機器ではありません）
+
+#パワーナップ #午後3時 #デスクワーク #集中力 #NELAX #PR</pre>
+        </details>
+      </article>
+
+      <article class="ep-card featured" id="card-dl05" data-cat="regular" data-sub="daily_new" data-narr="1" data-new="1">
+        <div class="ep-head">
+          <span class="pill pill-reg">通常</span>
+          <span class="ep-tag">寝る前・脱スマホ</span>
+          <span class="pill pill-new">新作・ナレ入</span>
+          <span class="ep-dur">1/28(木)｜27秒</span>
+        </div>
+        <h3>「あと5分」が止まらない夜に、やさしい暗さを。</h3>
+        <p class="ep-meta">つい夜更かししてしまうスマホ習慣に。目の上にのせる瞬間が「今日を終わる合図」になる一本です。</p>
+        <div class="pbox16">
+          <video controls playsinline preload="metadata" poster="../nelax-daily-10/cover_dl05.jpg?v=1798314092">
+            <source src="../nelax-daily-10/nelax_dl05_no_phone.mp4?v=1798314092" type="video/mp4">
+          </video>
+        </div>
+        <div class="btn-row" style="margin-top:10px;">
+          <a class="btn btn-solid" href="../nelax-daily-10/nelax_dl05_no_phone.mp4?v=1798314092" download>動画を保存</a>
+          <a class="btn" href="../nelax-daily-10/cover_dl05.jpg?v=1798314092" download>表紙画像</a>
+          <button class="btn" type="button" onclick="copyText('cap_dl05', this)">投稿文イメージをコピー</button>
+        </div>
+        <details style="margin-top:10px;">
+          <summary>投稿文イメージを表示</summary>
+          <pre id="cap_dl05">※PR（紹介リンクを含みます）
+
+「あと5分だけ」が、気づいたら30分。
+
+そんな夜は、意志の力に頼るより「のせるだけで画面を見られなくなる習慣」を。
+温めたNELAXが、今日を気持ちよく終わらせる合図になります。
+
+▼ 商品の詳細はこちら
+https://letters.co.jp/invite/rzZIzWYD9WqMO8BtH7eRMw
+▼ 使い方と特徴まとめ
+https://rootonchiro.com/column/nelax-weighted-eye-mask/
+※一般のリラックス雑貨（医療機器ではありません）
+
+#デジタルデトックス #寝る前ルーティン #夜の習慣 #NELAX #丁寧な暮らし #PR</pre>
+        </details>
+      </article>
+
+      <article class="ep-card featured" id="card-dl06" data-cat="regular" data-sub="daily_new" data-narr="1" data-new="1">
+        <div class="ep-head">
+          <span class="pill pill-reg">通常</span>
+          <span class="ep-tag">家事後・自分の10分</span>
+          <span class="pill pill-new">新作・ナレ入</span>
+          <span class="ep-dur">1/30(土)｜26秒</span>
+        </div>
+        <h3>全部片づいたあと、やっと自分の10分。</h3>
+        <p class="ep-meta">家族や仕事を優先して自分のことを後回しにしがちな人へ。洗えて毎日使いやすいごほうび提案です。</p>
+        <div class="pbox16">
+          <video controls playsinline preload="metadata" poster="../nelax-daily-10/cover_dl06.jpg?v=1798314092">
+            <source src="../nelax-daily-10/nelax_dl06_self_reward.mp4?v=1798314092" type="video/mp4">
+          </video>
+        </div>
+        <div class="btn-row" style="margin-top:10px;">
+          <a class="btn btn-solid" href="../nelax-daily-10/nelax_dl06_self_reward.mp4?v=1798314092" download>動画を保存</a>
+          <a class="btn" href="../nelax-daily-10/cover_dl06.jpg?v=1798314092" download>表紙画像</a>
+          <button class="btn" type="button" onclick="copyText('cap_dl06', this)">投稿文イメージをコピー</button>
+        </div>
+        <details style="margin-top:10px;">
+          <summary>投稿文イメージを表示</summary>
+          <pre id="cap_dl06">※PR（紹介リンクを含みます）
+
+家事も用事も、全部片づいたあと。
+今日も自分のことを後回しにしていませんか。
+
+ソファで温めたNELAXをのせるだけの10分間。
+外カバーは丸洗いできるので（※内袋は洗えません）、毎日気兼ねなく使えます。
+
+▼ 商品の詳細はこちら
+https://letters.co.jp/invite/rzZIzWYD9WqMO8BtH7eRMw
+▼ 使い方と特徴まとめ
+https://rootonchiro.com/column/nelax-weighted-eye-mask/
+※一般のリラックス雑貨（医療機器ではありません）
+
+#自分へのごほうび #家事の合間 #おうち時間 #NELAX #暮らしを整える #PR</pre>
+        </details>
+      </article>
+      </div>
+    </div>
+
+    <div class="sub-group" id="sec-guide" data-cat="regular" data-sub="guide">
+      <div class="sub-head">
+        <h3>定番ガイド（ご案内・使い方） <span class="cnt">2本</span></h3>
+        <p>取り扱い開始のご案内や、温め・冷やし・洗える基本の使い方紹介です。</p>
+      </div>
+      <div class="grid-gallery">
+
+      <article class="ep-card" id="card-ep01" data-cat="regular" data-sub="guide" data-narr="0" data-new="0">
+        <div class="ep-head">
+          <span class="pill pill-reg">通常</span>
+          <span class="ep-tag">ご案内篇</span>
+          
+          <span class="ep-dur">通年｜28秒</span>
+        </div>
+        <h3>取り扱い開始のご案内</h3>
+        <p class="ep-meta">目を閉じる時間が、少し変わる。</p>
+        <div class="pbox16">
+          <video controls playsinline preload="metadata" poster="cover_ep01.jpg?v=1798314092">
+            <source src="nelax_pv_ep01.mp4?v=1798314092" type="video/mp4">
+          </video>
+        </div>
+        <div class="btn-row" style="margin-top:10px;">
+          <a class="btn btn-solid" href="nelax_pv_ep01.mp4?v=1798314092" download>動画を保存</a>
+          <a class="btn" href="cover_ep01.jpg?v=1798314092" download>表紙画像</a>
+          <button class="btn" type="button" onclick="copyText('cap_ep01', this)">投稿文イメージをコピー</button>
+        </div>
+        <details style="margin-top:10px;">
+          <summary>投稿文イメージを表示</summary>
+          <pre id="cap_ep01">※PR（紹介リンクを含みます）
+
+目を閉じる時間が、少し変わる。
+
+約300gのやわらかな重みで、光をそっと遮る
+加重アイマスク「NELAX」のお取り扱いを始めました。
+
+休むための道具を、暮らしの中にひとつ。
+
+▼ 商品の詳細はこちら
+https://letters.co.jp/invite/rzZIzWYD9WqMO8BtH7eRMw
+※一般のリラックス雑貨（医療機器ではありません）
+
+#NELAX #アイマスク #夜のルーティン #休息時間 #Mrボディハック #PR</pre>
+        </details>
+      </article>
+
+      <article class="ep-card" id="card-ep02" data-cat="regular" data-sub="guide" data-narr="0" data-new="0">
+        <div class="ep-head">
+          <span class="pill pill-reg">通常</span>
+          <span class="ep-tag">使い方篇</span>
+          
+          <span class="ep-dur">通年｜27秒</span>
+        </div>
+        <h3>温め・冷やし・洗える使い方</h3>
+        <p class="ep-meta">中身は、つぶ状のガラスビーズ。</p>
+        <div class="pbox16">
+          <video controls playsinline preload="metadata" poster="cover_ep02.jpg?v=1798314092">
+            <source src="nelax_pv_ep02.mp4?v=1798314092" type="video/mp4">
+          </video>
+        </div>
+        <div class="btn-row" style="margin-top:10px;">
+          <a class="btn btn-solid" href="nelax_pv_ep02.mp4?v=1798314092" download>動画を保存</a>
+          <a class="btn" href="cover_ep02.jpg?v=1798314092" download>表紙画像</a>
+          <button class="btn" type="button" onclick="copyText('cap_ep02', this)">投稿文イメージをコピー</button>
+        </div>
+        <details style="margin-top:10px;">
+          <summary>投稿文イメージを表示</summary>
+          <pre id="cap_ep02">※PR（紹介リンクを含みます）
+
+中身は、つぶ状のガラスビーズ。
+
+内袋を取り出して、
+・レンジで90秒あたためて、じんわり。
+・冷凍庫で30分冷やして、ひんやり。
+
+外カバーのみ丸洗いできるので（※内袋は洗えません）、
+季節を問わず清潔に使い続けられます。
+（※軽めの約200gタイプも選べます）
+
+▼ 詳細はこちら
+https://letters.co.jp/invite/rzZIzWYD9WqMO8BtH7eRMw
+※一般のリラックス雑貨（医療機器ではありません）
+
+#NELAX #加重アイマスク #温活 #アイシング #暮らしの道具 #PR</pre>
+        </details>
+      </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="zone-seasonal">
+    <h2 class="mincho">シーズン投稿｜季節・イベント別（26本）</h2>
+    <p class="lead">お正月・バレンタイン・クリスマス・年末年始など、行事や季節感に合わせた動画のまとめです。</p>
+
+    <div class="sub-group" id="sec-ny-val" data-cat="seasonal" data-sub="ny_val">
+      <div class="sub-head">
+        <h3>正月〜バレンタイン篇（新作・ナレーション入り／1/1〜2/10） <span class="cnt">6本</span></h3>
+        <p>元日からバレンタインまで、季節の行事や大切な方への贈り物に合わせて新しく制作した6編です。</p>
+      </div>
+      <div class="grid-gallery">
+
+      <article class="ep-card featured" id="card-nv01" data-cat="seasonal" data-sub="ny_val" data-narr="1" data-new="1">
+        <div class="ep-head">
+          <span class="pill pill-sea">シーズン</span>
+          <span class="ep-tag">元日</span>
+          <span class="pill pill-new">新作・ナレ入</span>
+          <span class="ep-dur">1/1(金)｜28秒</span>
         </div>
         <h3>新しい一年の朝を、澄んだ目元で。</h3>
         <p class="ep-meta">元日の夜明けから初日の出へ。一年の始まりに、心を澄ませる休息習慣を描く一本です。</p>
         <div class="pbox16">
-          <video controls playsinline preload="metadata" poster="../nelax-2027-ny-valentine/cover_nv01.jpg?v=1798296731">
-            <source src="../nelax-2027-ny-valentine/nelax_nv01_0101.mp4?v=1798296731" type="video/mp4">
+          <video controls playsinline preload="metadata" poster="../nelax-2027-ny-valentine/cover_nv01.jpg?v=1798314092">
+            <source src="../nelax-2027-ny-valentine/nelax_nv01_0101.mp4?v=1798314092" type="video/mp4">
           </video>
         </div>
         <div class="btn-row" style="margin-top:10px;">
-          <a class="btn btn-solid" href="../nelax-2027-ny-valentine/nelax_nv01_0101.mp4?v=1798296731" download>動画を保存</a>
-          <a class="btn" href="../nelax-2027-ny-valentine/cover_nv01.jpg?v=1798296731" download>表紙画像</a>
+          <a class="btn btn-solid" href="../nelax-2027-ny-valentine/nelax_nv01_0101.mp4?v=1798314092" download>動画を保存</a>
+          <a class="btn" href="../nelax-2027-ny-valentine/cover_nv01.jpg?v=1798314092" download>表紙画像</a>
           <button class="btn" type="button" onclick="copyText('cap_nv01', this)">投稿文イメージをコピー</button>
         </div>
         <details style="margin-top:10px;">
@@ -183,22 +818,23 @@ https://letters.co.jp/invite/rzZIzWYD9WqMO8BtH7eRMw
         </details>
       </article>
 
-      <article class="ep-card featured">
+      <article class="ep-card featured" id="card-nv02" data-cat="seasonal" data-sub="ny_val" data-narr="1" data-new="1">
         <div class="ep-head">
-          <span class="ep-num">1/5(火)</span>
-          <span class="ep-tag">年始・手土産・ナレーション入</span>
-          <span class="ep-dur">30秒</span>
+          <span class="pill pill-sea">シーズン</span>
+          <span class="ep-tag">年始・手土産</span>
+          <span class="pill pill-new">新作・ナレ入</span>
+          <span class="ep-dur">1/5(火)｜30秒</span>
         </div>
         <h3>「ありがとう」を、休める時間で。</h3>
         <p class="ep-meta">年末年始のご挨拶やご家族への感謝に。届いたその日から温めて使える手土産提案です。</p>
         <div class="pbox16">
-          <video controls playsinline preload="metadata" poster="../nelax-2027-ny-valentine/cover_nv02.jpg?v=1798296731">
-            <source src="../nelax-2027-ny-valentine/nelax_nv02_0105.mp4?v=1798296731" type="video/mp4">
+          <video controls playsinline preload="metadata" poster="../nelax-2027-ny-valentine/cover_nv02.jpg?v=1798314092">
+            <source src="../nelax-2027-ny-valentine/nelax_nv02_0105.mp4?v=1798314092" type="video/mp4">
           </video>
         </div>
         <div class="btn-row" style="margin-top:10px;">
-          <a class="btn btn-solid" href="../nelax-2027-ny-valentine/nelax_nv02_0105.mp4?v=1798296731" download>動画を保存</a>
-          <a class="btn" href="../nelax-2027-ny-valentine/cover_nv02.jpg?v=1798296731" download>表紙画像</a>
+          <a class="btn btn-solid" href="../nelax-2027-ny-valentine/nelax_nv02_0105.mp4?v=1798314092" download>動画を保存</a>
+          <a class="btn" href="../nelax-2027-ny-valentine/cover_nv02.jpg?v=1798314092" download>表紙画像</a>
           <button class="btn" type="button" onclick="copyText('cap_nv02', this)">投稿文イメージをコピー</button>
         </div>
         <details style="margin-top:10px;">
@@ -218,22 +854,23 @@ https://letters.co.jp/invite/rzZIzWYD9WqMO8BtH7eRMw
         </details>
       </article>
 
-      <article class="ep-card featured">
+      <article class="ep-card featured" id="card-nv03" data-cat="seasonal" data-sub="ny_val" data-narr="1" data-new="1">
         <div class="ep-head">
-          <span class="ep-num">1/12(火)</span>
-          <span class="ep-tag">仕事始め・ナレーション入</span>
-          <span class="ep-dur">29秒</span>
+          <span class="pill pill-sea">シーズン</span>
+          <span class="ep-tag">仕事始め</span>
+          <span class="pill pill-new">新作・ナレ入</span>
+          <span class="ep-dur">1/12(火)｜29秒</span>
         </div>
         <h3>また、あしたの日常へ。</h3>
         <p class="ep-meta">仕事始めのペースづくりに。冷やして使う昼の休憩と、外カバー丸洗いの手軽さを紹介します。</p>
         <div class="pbox16">
-          <video controls playsinline preload="metadata" poster="../nelax-2027-ny-valentine/cover_nv03.jpg?v=1798296731">
-            <source src="../nelax-2027-ny-valentine/nelax_nv03_0112.mp4?v=1798296731" type="video/mp4">
+          <video controls playsinline preload="metadata" poster="../nelax-2027-ny-valentine/cover_nv03.jpg?v=1798314092">
+            <source src="../nelax-2027-ny-valentine/nelax_nv03_0112.mp4?v=1798314092" type="video/mp4">
           </video>
         </div>
         <div class="btn-row" style="margin-top:10px;">
-          <a class="btn btn-solid" href="../nelax-2027-ny-valentine/nelax_nv03_0112.mp4?v=1798296731" download>動画を保存</a>
-          <a class="btn" href="../nelax-2027-ny-valentine/cover_nv03.jpg?v=1798296731" download>表紙画像</a>
+          <a class="btn btn-solid" href="../nelax-2027-ny-valentine/nelax_nv03_0112.mp4?v=1798314092" download>動画を保存</a>
+          <a class="btn" href="../nelax-2027-ny-valentine/cover_nv03.jpg?v=1798314092" download>表紙画像</a>
           <button class="btn" type="button" onclick="copyText('cap_nv03', this)">投稿文イメージをコピー</button>
         </div>
         <details style="margin-top:10px;">
@@ -253,22 +890,23 @@ https://letters.co.jp/invite/rzZIzWYD9WqMO8BtH7eRMw
         </details>
       </article>
 
-      <article class="ep-card featured">
+      <article class="ep-card featured" id="card-nv04" data-cat="seasonal" data-sub="ny_val" data-narr="1" data-new="1">
         <div class="ep-head">
-          <span class="ep-num">1/19(火)</span>
-          <span class="ep-tag">真冬の夜・ナレーション入</span>
-          <span class="ep-dur">33秒</span>
+          <span class="pill pill-sea">シーズン</span>
+          <span class="ep-tag">真冬の夜</span>
+          <span class="pill pill-new">新作・ナレ入</span>
+          <span class="ep-dur">1/19(火)｜33秒</span>
         </div>
         <h3>真冬の夜、スマホを手放す15分。</h3>
         <p class="ep-meta">冷え込む1月の夜に。スマホを置いて温かな重みに委ねる、静かな夜の切り替え習慣です。</p>
         <div class="pbox16">
-          <video controls playsinline preload="metadata" poster="../nelax-2027-ny-valentine/cover_nv04.jpg?v=1798296731">
-            <source src="../nelax-2027-ny-valentine/nelax_nv04_0119.mp4?v=1798296731" type="video/mp4">
+          <video controls playsinline preload="metadata" poster="../nelax-2027-ny-valentine/cover_nv04.jpg?v=1798314092">
+            <source src="../nelax-2027-ny-valentine/nelax_nv04_0119.mp4?v=1798314092" type="video/mp4">
           </video>
         </div>
         <div class="btn-row" style="margin-top:10px;">
-          <a class="btn btn-solid" href="../nelax-2027-ny-valentine/nelax_nv04_0119.mp4?v=1798296731" download>動画を保存</a>
-          <a class="btn" href="../nelax-2027-ny-valentine/cover_nv04.jpg?v=1798296731" download>表紙画像</a>
+          <a class="btn btn-solid" href="../nelax-2027-ny-valentine/nelax_nv04_0119.mp4?v=1798314092" download>動画を保存</a>
+          <a class="btn" href="../nelax-2027-ny-valentine/cover_nv04.jpg?v=1798314092" download>表紙画像</a>
           <button class="btn" type="button" onclick="copyText('cap_nv04', this)">投稿文イメージをコピー</button>
         </div>
         <details style="margin-top:10px;">
@@ -288,22 +926,23 @@ https://letters.co.jp/invite/rzZIzWYD9WqMO8BtH7eRMw
         </details>
       </article>
 
-      <article class="ep-card featured">
+      <article class="ep-card featured" id="card-nv05" data-cat="seasonal" data-sub="ny_val" data-narr="1" data-new="1">
         <div class="ep-head">
-          <span class="ep-num">2/2(火)</span>
-          <span class="ep-tag">冬のぬくもり・ナレーション入</span>
-          <span class="ep-dur">31秒</span>
+          <span class="pill pill-sea">シーズン</span>
+          <span class="ep-tag">冬のぬくもり</span>
+          <span class="pill pill-new">新作・ナレ入</span>
+          <span class="ep-dur">2/2(火)｜31秒</span>
         </div>
         <h3>いちばん寒い季節の、ごほうび。</h3>
         <p class="ep-meta">寒さが深まる2月初旬に。好みに合わせて選べる2つの重さと温めケアの心地よさを描きます。</p>
         <div class="pbox16">
-          <video controls playsinline preload="metadata" poster="../nelax-2027-ny-valentine/cover_nv05.jpg?v=1798296731">
-            <source src="../nelax-2027-ny-valentine/nelax_nv05_0202.mp4?v=1798296731" type="video/mp4">
+          <video controls playsinline preload="metadata" poster="../nelax-2027-ny-valentine/cover_nv05.jpg?v=1798314092">
+            <source src="../nelax-2027-ny-valentine/nelax_nv05_0202.mp4?v=1798314092" type="video/mp4">
           </video>
         </div>
         <div class="btn-row" style="margin-top:10px;">
-          <a class="btn btn-solid" href="../nelax-2027-ny-valentine/nelax_nv05_0202.mp4?v=1798296731" download>動画を保存</a>
-          <a class="btn" href="../nelax-2027-ny-valentine/cover_nv05.jpg?v=1798296731" download>表紙画像</a>
+          <a class="btn btn-solid" href="../nelax-2027-ny-valentine/nelax_nv05_0202.mp4?v=1798314092" download>動画を保存</a>
+          <a class="btn" href="../nelax-2027-ny-valentine/cover_nv05.jpg?v=1798314092" download>表紙画像</a>
           <button class="btn" type="button" onclick="copyText('cap_nv05', this)">投稿文イメージをコピー</button>
         </div>
         <details style="margin-top:10px;">
@@ -323,22 +962,23 @@ https://letters.co.jp/invite/rzZIzWYD9WqMO8BtH7eRMw
         </details>
       </article>
 
-      <article class="ep-card featured">
+      <article class="ep-card featured" id="card-nv06" data-cat="seasonal" data-sub="ny_val" data-narr="1" data-new="1">
         <div class="ep-head">
-          <span class="ep-num">2/10(水)</span>
-          <span class="ep-tag">バレンタイン・ナレーション入</span>
-          <span class="ep-dur">30秒</span>
+          <span class="pill pill-sea">シーズン</span>
+          <span class="ep-tag">バレンタイン</span>
+          <span class="pill pill-new">新作・ナレ入</span>
+          <span class="ep-dur">2/10(水)｜30秒</span>
         </div>
         <h3>甘いものの代わりに、休める夜を。</h3>
         <p class="ep-meta">バレンタインの贈り物として。毎日いそがしく働く大切な人を労わる、大人のギフト提案です。</p>
         <div class="pbox16">
-          <video controls playsinline preload="metadata" poster="../nelax-2027-ny-valentine/cover_nv06.jpg?v=1798296731">
-            <source src="../nelax-2027-ny-valentine/nelax_nv06_0210.mp4?v=1798296731" type="video/mp4">
+          <video controls playsinline preload="metadata" poster="../nelax-2027-ny-valentine/cover_nv06.jpg?v=1798314092">
+            <source src="../nelax-2027-ny-valentine/nelax_nv06_0210.mp4?v=1798314092" type="video/mp4">
           </video>
         </div>
         <div class="btn-row" style="margin-top:10px;">
-          <a class="btn btn-solid" href="../nelax-2027-ny-valentine/nelax_nv06_0210.mp4?v=1798296731" download>動画を保存</a>
-          <a class="btn" href="../nelax-2027-ny-valentine/cover_nv06.jpg?v=1798296731" download>表紙画像</a>
+          <a class="btn btn-solid" href="../nelax-2027-ny-valentine/nelax_nv06_0210.mp4?v=1798314092" download>動画を保存</a>
+          <a class="btn" href="../nelax-2027-ny-valentine/cover_nv06.jpg?v=1798314092" download>表紙画像</a>
           <button class="btn" type="button" onclick="copyText('cap_nv06', this)">投稿文イメージをコピー</button>
         </div>
         <details style="margin-top:10px;">
@@ -357,35 +997,37 @@ https://letters.co.jp/invite/rzZIzWYD9WqMO8BtH7eRMw
 #バレンタインギフト #大切な人へ #大人の贈り物 #休息時間 #NELAX #PR</pre>
         </details>
       </article>
+      </div>
     </div>
-  </section>
-<!-- NY_VALENTINE_END -->
 
-  <section class="card">
-    <h2 class="mincho">ホリデーシリーズ｜クリスマス篇（12/23〜12/25・全3本）</h2>
-    <p class="lead">慌ただしい年末の夕方から、聖夜、そして家族で迎える朝まで。眠りがもたらす心の余白を描いた3編です。</p>
-    <div class="grid-featured">
-      
-      <article class="ep-card featured">
+    <div class="sub-group" id="sec-xmas" data-cat="seasonal" data-sub="xmas">
+      <div class="sub-head">
+        <h3>クリスマス篇（12/23〜12/25） <span class="cnt">4本</span></h3>
+        <p>聖夜のギフトやご家族との朝を描くクリスマス向けシリーズです。</p>
+      </div>
+      <div class="grid-gallery">
+
+      <article class="ep-card" id="card-day01" data-cat="seasonal" data-sub="xmas" data-narr="0" data-new="0">
         <div class="ep-head">
-          <span class="ep-num">12/23(水)</span>
+          <span class="pill pill-sea">シーズン</span>
           <span class="ep-tag">開幕</span>
-          <span class="ep-dur">26秒</span>
+          
+          <span class="ep-dur">12/23(水)｜26秒</span>
         </div>
         <h3>ゆとりは、夜の静けさから。</h3>
         <p class="ep-meta">慌ただしい年末に、まず自分の心を整える一本</p>
         <div class="pbox16">
-          <video controls playsinline preload="metadata" poster="cover_day01.jpg?v=1798076329">
-            <source src="nelax_cm_day01_1223.mp4?v=1798076329" type="video/mp4">
+          <video controls playsinline preload="metadata" poster="cover_day01.jpg?v=1798314092">
+            <source src="nelax_cm_day01_1223.mp4?v=1798314092" type="video/mp4">
           </video>
         </div>
         <div class="btn-row" style="margin-top:10px;">
-          <a class="btn btn-solid" href="nelax_cm_day01_1223.mp4?v=1798076329" download>動画を保存</a>
-          <a class="btn" href="cover_day01.jpg?v=1798076329" download>表紙画像</a>
-          <button class="btn" onclick="copyText('cap_day01', this)">投稿文をコピー</button>
+          <a class="btn btn-solid" href="nelax_cm_day01_1223.mp4?v=1798314092" download>動画を保存</a>
+          <a class="btn" href="cover_day01.jpg?v=1798314092" download>表紙画像</a>
+          <button class="btn" type="button" onclick="copyText('cap_day01', this)">投稿文イメージをコピー</button>
         </div>
         <details style="margin-top:10px;">
-          <summary>投稿文を表示</summary>
+          <summary>投稿文イメージを表示</summary>
           <pre id="cap_day01">※PR（紹介リンクを含みます）
 
 街がせわしなくなる12月の夕方。
@@ -402,26 +1044,27 @@ https://letters.co.jp/invite/rzZIzWYD9WqMO8BtH7eRMw
         </details>
       </article>
 
-      <article class="ep-card featured">
+      <article class="ep-card" id="card-day02" data-cat="seasonal" data-sub="xmas" data-narr="0" data-new="0">
         <div class="ep-head">
-          <span class="ep-num">12/24(木)</span>
+          <span class="pill pill-sea">シーズン</span>
           <span class="ep-tag">聖夜</span>
-          <span class="ep-dur">26秒</span>
+          
+          <span class="ep-dur">12/24(木)｜26秒</span>
         </div>
         <h3>聖夜を歩く、心の余白。</h3>
         <p class="ep-meta">仕事を終えて、大切な人の隣へ戻る夜</p>
         <div class="pbox16">
-          <video controls playsinline preload="metadata" poster="cover_day02.jpg?v=1798076329">
-            <source src="nelax_cm_day02_1224.mp4?v=1798076329" type="video/mp4">
+          <video controls playsinline preload="metadata" poster="cover_day02.jpg?v=1798314092">
+            <source src="nelax_cm_day02_1224.mp4?v=1798314092" type="video/mp4">
           </video>
         </div>
         <div class="btn-row" style="margin-top:10px;">
-          <a class="btn btn-solid" href="nelax_cm_day02_1224.mp4?v=1798076329" download>動画を保存</a>
-          <a class="btn" href="cover_day02.jpg?v=1798076329" download>表紙画像</a>
-          <button class="btn" onclick="copyText('cap_day02', this)">投稿文をコピー</button>
+          <a class="btn btn-solid" href="nelax_cm_day02_1224.mp4?v=1798314092" download>動画を保存</a>
+          <a class="btn" href="cover_day02.jpg?v=1798314092" download>表紙画像</a>
+          <button class="btn" type="button" onclick="copyText('cap_day02', this)">投稿文イメージをコピー</button>
         </div>
         <details style="margin-top:10px;">
-          <summary>投稿文を表示</summary>
+          <summary>投稿文イメージを表示</summary>
           <pre id="cap_day02">※PR（紹介リンクを含みます）
 
 今日もやることに追われた一日。
@@ -438,26 +1081,27 @@ https://letters.co.jp/invite/rzZIzWYD9WqMO8BtH7eRMw
         </details>
       </article>
 
-      <article class="ep-card featured">
+      <article class="ep-card" id="card-day03" data-cat="seasonal" data-sub="xmas" data-narr="0" data-new="0">
         <div class="ep-head">
-          <span class="ep-num">12/25(金)</span>
+          <span class="pill pill-sea">シーズン</span>
           <span class="ep-tag">聖日</span>
-          <span class="ep-dur">26秒</span>
+          
+          <span class="ep-dur">12/25(金)｜26秒</span>
         </div>
         <h3>家族の朝が、いちばんの贈り物。</h3>
         <p class="ep-meta">深い眠りの先にある、家族と笑う朝</p>
         <div class="pbox16">
-          <video controls playsinline preload="metadata" poster="cover_day03.jpg?v=1798076329">
-            <source src="nelax_cm_day03_1225.mp4?v=1798076329" type="video/mp4">
+          <video controls playsinline preload="metadata" poster="cover_day03.jpg?v=1798314092">
+            <source src="nelax_cm_day03_1225.mp4?v=1798314092" type="video/mp4">
           </video>
         </div>
         <div class="btn-row" style="margin-top:10px;">
-          <a class="btn btn-solid" href="nelax_cm_day03_1225.mp4?v=1798076329" download>動画を保存</a>
-          <a class="btn" href="cover_day03.jpg?v=1798076329" download>表紙画像</a>
-          <button class="btn" onclick="copyText('cap_day03', this)">投稿文をコピー</button>
+          <a class="btn btn-solid" href="nelax_cm_day03_1225.mp4?v=1798314092" download>動画を保存</a>
+          <a class="btn" href="cover_day03.jpg?v=1798314092" download>表紙画像</a>
+          <button class="btn" type="button" onclick="copyText('cap_day03', this)">投稿文イメージをコピー</button>
         </div>
         <details style="margin-top:10px;">
-          <summary>投稿文を表示</summary>
+          <summary>投稿文イメージを表示</summary>
           <pre id="cap_day03">※PR（紹介リンクを含みます）
 
 灯りが静まったクリスマスの夜。
@@ -473,443 +1117,28 @@ https://letters.co.jp/invite/rzZIzWYD9WqMO8BtH7eRMw
 #クリスマス #家族の時間 #朝の風景 #心にゆとり #NELAX #PR</pre>
         </details>
       </article>
-    </div>
-  </section>
 
-  <section class="card">
-    <h2 class="mincho">ホリデーシリーズ｜年末年始篇（12/26〜1/3・全9本）</h2>
-    <p class="lead">仕事納め・休日・帰省・実家の時間・大晦日・元日・新しい日常の始まりまで、日々の情景に寄り添う9編です。</p>
-    <div class="grid-gallery">
-      
-      <article class="ep-card">
+      <article class="ep-card" id="card-ep03" data-cat="seasonal" data-sub="xmas" data-narr="0" data-new="0">
         <div class="ep-head">
-          <span class="ep-num">12/26(土)</span>
-          <span class="ep-tag">仕事納め</span>
-          <span class="ep-dur">26秒</span>
-        </div>
-        <h3>一年分の肩の荷を、下ろす。</h3>
-        <p class="ep-meta">夕暮れが美しく見える、心の広さ</p>
-        <div class="pbox16">
-          <video controls playsinline preload="metadata" poster="cover_day04.jpg?v=1798076329">
-            <source src="nelax_cm_day04_1226.mp4?v=1798076329" type="video/mp4">
-          </video>
-        </div>
-        <div class="btn-row" style="margin-top:10px;">
-          <a class="btn btn-solid" href="nelax_cm_day04_1226.mp4?v=1798076329" download>動画を保存</a>
-          <a class="btn" href="cover_day04.jpg?v=1798076329" download>表紙画像</a>
-          <button class="btn" onclick="copyText('cap_day04', this)">投稿文をコピー</button>
-        </div>
-        <details style="margin-top:10px;">
-          <summary>投稿文を表示</summary>
-          <pre id="cap_day04">※PR（紹介リンクを含みます）
-
-手帳を閉じた、年末の夕方。
-ずっと張り詰めていた目と心を休めると、
-帰り道の夕焼けまで、驚くほど美しく見えてきます。
-
-今年も一年、お疲れさまでした。
-
-▼ 商品の詳細はこちら
-https://letters.co.jp/invite/rzZIzWYD9WqMO8BtH7eRMw
-※一般のリラックス雑貨（医療機器ではありません）
-
-#仕事納め #年末の過ごし方 #セルフケア #夕焼け #NELAX #PR</pre>
-        </details>
-      </article>
-
-      <article class="ep-card">
-        <div class="ep-head">
-          <span class="ep-num">12/27(日)</span>
-          <span class="ep-tag">休日</span>
-          <span class="ep-dur">26秒</span>
-        </div>
-        <h3>いつもの道が、少し好きになる。</h3>
-        <p class="ep-meta">小さな余白が生む、家族のやさしい歩幅</p>
-        <div class="pbox16">
-          <video controls playsinline preload="metadata" poster="cover_day05.jpg?v=1798076329">
-            <source src="nelax_cm_day05_1227.mp4?v=1798076329" type="video/mp4">
-          </video>
-        </div>
-        <div class="btn-row" style="margin-top:10px;">
-          <a class="btn btn-solid" href="nelax_cm_day05_1227.mp4?v=1798076329" download>動画を保存</a>
-          <a class="btn" href="cover_day05.jpg?v=1798076329" download>表紙画像</a>
-          <button class="btn" onclick="copyText('cap_day05', this)">投稿文をコピー</button>
-        </div>
-        <details style="margin-top:10px;">
-          <summary>投稿文を表示</summary>
-          <pre id="cap_day05">※PR（紹介リンクを含みます）
-
-年末の片づけを少しだけ後回しにして、
-昼下がりに20分だけ目を閉じてみる。
-それだけで、家族の歩幅に合わせてゆっくり歩ける午後になります。
-
-心が休まると、いつもの景色がやさしく変わります。
-
-▼ 商品の詳細はこちら
-https://letters.co.jp/invite/rzZIzWYD9WqMO8BtH7eRMw
-※一般のリラックス雑貨（医療機器ではありません）
-
-#休日の過ごし方 #家族の風景 #丁寧な暮らし #心にゆとり #NELAX #PR</pre>
-        </details>
-      </article>
-
-      <article class="ep-card">
-        <div class="ep-head">
-          <span class="ep-num">12/28(月)</span>
-          <span class="ep-tag">帰省</span>
-          <span class="ep-dur">26秒</span>
-        </div>
-        <h3>「ただいま」の、手土産に。</h3>
-        <p class="ep-meta">長い移動の先で、家族を想う温もり</p>
-        <div class="pbox16">
-          <video controls playsinline preload="metadata" poster="cover_day06.jpg?v=1798076329">
-            <source src="nelax_cm_day06_1228.mp4?v=1798076329" type="video/mp4">
-          </video>
-        </div>
-        <div class="btn-row" style="margin-top:10px;">
-          <a class="btn btn-solid" href="nelax_cm_day06_1228.mp4?v=1798076329" download>動画を保存</a>
-          <a class="btn" href="cover_day06.jpg?v=1798076329" download>表紙画像</a>
-          <button class="btn" onclick="copyText('cap_day06', this)">投稿文をコピー</button>
-        </div>
-        <details style="margin-top:10px;">
-          <summary>投稿文を表示</summary>
-          <pre id="cap_day06">※PR（紹介リンクを含みます）
-
-車窓に流れる、なつかしい山なみ。
-久しぶりの実家に、いつものお菓子もいいけれど、
-今年は「ほっと休める時間」を持って帰ろう。
-
-玄関で靴を並べる瞬間から、あたたかいお正月が始まります。
-
-▼ 商品の詳細はこちら
-https://letters.co.jp/invite/rzZIzWYD9WqMO8BtH7eRMw
-※一般のリラックス雑貨（医療機器ではありません）
-
-#帰省 #手土産 #実家の時間 #年末年始 #NELAX #PR</pre>
-        </details>
-      </article>
-
-      <article class="ep-card">
-        <div class="ep-head">
-          <span class="ep-num">12/29(火)</span>
-          <span class="ep-tag">実家</span>
-          <span class="ep-dur">26秒</span>
-        </div>
-        <h3>「いつもありがとう」を、手渡す。</h3>
-        <p class="ep-meta">親の笑顔を見て、自分まで満たされる時間</p>
-        <div class="pbox16">
-          <video controls playsinline preload="metadata" poster="cover_day07.jpg?v=1798076329">
-            <source src="nelax_cm_day07_1229.mp4?v=1798076329" type="video/mp4">
-          </video>
-        </div>
-        <div class="btn-row" style="margin-top:10px;">
-          <a class="btn btn-solid" href="nelax_cm_day07_1229.mp4?v=1798076329" download>動画を保存</a>
-          <a class="btn" href="cover_day07.jpg?v=1798076329" download>表紙画像</a>
-          <button class="btn" onclick="copyText('cap_day07', this)">投稿文をコピー</button>
-        </div>
-        <details style="margin-top:10px;">
-          <summary>投稿文を表示</summary>
-          <pre id="cap_day07">※PR（紹介リンクを含みます）
-
-変わらない光がさす、実家の縁側。
-自分のことはいつも後回しの両親へ、
-「ゆっくり休んでね」の気持ちをそのまま手渡す。
-
-ほっとした笑顔を見ると、選んだ自分まであたたかくなります。
-
-▼ 商品の詳細はこちら
-https://letters.co.jp/invite/rzZIzWYD9WqMO8BtH7eRMw
-※一般のリラックス雑貨（医療機器ではありません）
-
-#両親へのプレゼント #帰省土産 #家族の笑顔 #感謝 #NELAX #PR</pre>
-        </details>
-      </article>
-
-      <article class="ep-card">
-        <div class="ep-head">
-          <span class="ep-num">12/30(水)</span>
-          <span class="ep-tag">年の瀬</span>
-          <span class="ep-dur">26秒</span>
-        </div>
-        <h3>雪の夜に、静かな呼吸を。</h3>
-        <p class="ep-meta">外の喧騒を離れ、深い静けさへ帰る夜</p>
-        <div class="pbox16">
-          <video controls playsinline preload="metadata" poster="cover_day08.jpg?v=1798076329">
-            <source src="nelax_cm_day08_1230.mp4?v=1798076329" type="video/mp4">
-          </video>
-        </div>
-        <div class="btn-row" style="margin-top:10px;">
-          <a class="btn btn-solid" href="nelax_cm_day08_1230.mp4?v=1798076329" download>動画を保存</a>
-          <a class="btn" href="cover_day08.jpg?v=1798076329" download>表紙画像</a>
-          <button class="btn" onclick="copyText('cap_day08', this)">投稿文をコピー</button>
-        </div>
-        <details style="margin-top:10px;">
-          <summary>投稿文を表示</summary>
-          <pre id="cap_day08">※PR（紹介リンクを含みます）
-
-年の瀬のざわめきから少し離れて、
-光を遮り、ゆっくり息を吐く。
-音のない雪の夜のような静けさが、明日の気持ちを軽く整えてくれます。
-
-今夜も、やさしい夢を。
-
-▼ 商品の詳細はこちら
-https://letters.co.jp/invite/rzZIzWYD9WqMO8BtH7eRMw
-※一般のリラックス雑貨（医療機器ではありません）
-
-#年の瀬 #冬の夜 #静かな時間 #夜のリラックス #NELAX #PR</pre>
-        </details>
-      </article>
-
-      <article class="ep-card">
-        <div class="ep-head">
-          <span class="ep-num">12/31(木)</span>
-          <span class="ep-tag">大晦日</span>
-          <span class="ep-dur">26秒</span>
-        </div>
-        <h3>今年いちばん、頑張った自分へ。</h3>
-        <p class="ep-meta">一年の終わりに、星を見上げる心の余裕</p>
-        <div class="pbox16">
-          <video controls playsinline preload="metadata" poster="cover_day09.jpg?v=1798076329">
-            <source src="nelax_cm_day09_1231.mp4?v=1798076329" type="video/mp4">
-          </video>
-        </div>
-        <div class="btn-row" style="margin-top:10px;">
-          <a class="btn btn-solid" href="nelax_cm_day09_1231.mp4?v=1798076329" download>動画を保存</a>
-          <a class="btn" href="cover_day09.jpg?v=1798076329" download>表紙画像</a>
-          <button class="btn" onclick="copyText('cap_day09', this)">投稿文をコピー</button>
-        </div>
-        <details style="margin-top:10px;">
-          <summary>投稿文を表示</summary>
-          <pre id="cap_day09">※PR（紹介リンクを含みます）
-
-今年一年を静かに振り返る、大晦日の夜。
-頑張った日の数だけ、休む時間も大切にしてほしい。
-
-澄みきった星空のように、晴れやかな気持ちで新しい年を迎えられますように。
-
-▼ 商品の詳細はこちら
-https://letters.co.jp/invite/rzZIzWYD9WqMO8BtH7eRMw
-※一般のリラックス雑貨（医療機器ではありません）
-
-#大晦日 #一年を振り返る #自分へのねぎらい #星空 #NELAX #PR</pre>
-        </details>
-      </article>
-
-      <article class="ep-card">
-        <div class="ep-head">
-          <span class="ep-num">01/01(金)</span>
-          <span class="ep-tag">元日</span>
-          <span class="ep-dur">26秒</span>
-        </div>
-        <h3>新しい朝を、澄んだ目元で。</h3>
-        <p class="ep-meta">初日の出のように希望が満ちる、一年の始まり</p>
-        <div class="pbox16">
-          <video controls playsinline preload="metadata" poster="cover_day10.jpg?v=1798076329">
-            <source src="nelax_cm_day10_0101.mp4?v=1798076329" type="video/mp4">
-          </video>
-        </div>
-        <div class="btn-row" style="margin-top:10px;">
-          <a class="btn btn-solid" href="nelax_cm_day10_0101.mp4?v=1798076329" download>動画を保存</a>
-          <a class="btn" href="cover_day10.jpg?v=1798076329" download>表紙画像</a>
-          <button class="btn" onclick="copyText('cap_day10', this)">投稿文をコピー</button>
-        </div>
-        <details style="margin-top:10px;">
-          <summary>投稿文を表示</summary>
-          <pre id="cap_day10">※PR（紹介リンクを含みます）
-
-あけましておめでとうございます。
-夜明け前の静けさの先で迎える、一年の最初の朝。
-心地よい眠りを味方につけて、毎日が光あふれる一年になりますように。
-
-本年もどうぞよろしくお願いいたします。
-
-▼ 商品の詳細はこちら
-https://letters.co.jp/invite/rzZIzWYD9WqMO8BtH7eRMw
-※一般のリラックス雑貨（医療機器ではありません）
-
-#元日 #初日の出 #お正月 #新年の抱負 #NELAX #PR</pre>
-        </details>
-      </article>
-
-      <article class="ep-card">
-        <div class="ep-head">
-          <span class="ep-num">01/02(土)</span>
-          <span class="ep-tag">正月</span>
-          <span class="ep-dur">26秒</span>
-        </div>
-        <h3>笑顔のとなりに、心のゆとり。</h3>
-        <p class="ep-meta">三世代で歩く、晴れやかで誇らしい時間</p>
-        <div class="pbox16">
-          <video controls playsinline preload="metadata" poster="cover_day11.jpg?v=1798076329">
-            <source src="nelax_cm_day11_0102.mp4?v=1798076329" type="video/mp4">
-          </video>
-        </div>
-        <div class="btn-row" style="margin-top:10px;">
-          <a class="btn btn-solid" href="nelax_cm_day11_0102.mp4?v=1798076329" download>動画を保存</a>
-          <a class="btn" href="cover_day11.jpg?v=1798076329" download>表紙画像</a>
-          <button class="btn" onclick="copyText('cap_day11', this)">投稿文をコピー</button>
-        </div>
-        <details style="margin-top:10px;">
-          <summary>投稿文を表示</summary>
-          <pre id="cap_day11">※PR（紹介リンクを含みます）
-
-凛とした空気に、やわらかな冬の日差し。
-よく眠って体と心にゆとりがあると、
-家族や大切な人と過ごす時間が、もっと愛おしく感じられます。
-
-笑顔あふれるお正月を。
-
-▼ 商品の詳細はこちら
-https://letters.co.jp/invite/rzZIzWYD9WqMO8BtH7eRMw
-※一般のリラックス雑貨（医療機器ではありません）
-
-#お正月の風景 #家族の時間 #三世代 #心にゆとり #NELAX #PR</pre>
-        </details>
-      </article>
-
-      <article class="ep-card">
-        <div class="ep-head">
-          <span class="ep-num">01/03(日)</span>
-          <span class="ep-tag">新章</span>
-          <span class="ep-dur">26秒</span>
-        </div>
-        <h3>また、あしたの日常へ。</h3>
-        <p class="ep-meta">休み明けの朝が楽しみになる、新しい習慣</p>
-        <div class="pbox16">
-          <video controls playsinline preload="metadata" poster="cover_day12.jpg?v=1798076329">
-            <source src="nelax_cm_day12_0103.mp4?v=1798076329" type="video/mp4">
-          </video>
-        </div>
-        <div class="btn-row" style="margin-top:10px;">
-          <a class="btn btn-solid" href="nelax_cm_day12_0103.mp4?v=1798076329" download>動画を保存</a>
-          <a class="btn" href="cover_day12.jpg?v=1798076329" download>表紙画像</a>
-          <button class="btn" onclick="copyText('cap_day12', this)">投稿文をコピー</button>
-        </div>
-        <details style="margin-top:10px;">
-          <summary>投稿文を表示</summary>
-          <pre id="cap_day12">※PR（紹介リンクを含みます）
-
-長いお休みの終わり。
-ちょっぴり憂うつだった休み明けも、
-眠りの時間を味方につければ、朝がすっと楽しみになる。
-
-さあ、彩り豊かな新しい毎日をはじめましょう。
-
-▼ 商品の詳細はこちら
-https://letters.co.jp/invite/rzZIzWYD9WqMO8BtH7eRMw
-※一般のリラックス雑貨（医療機器ではありません）
-
-#正月休み最終日 #朝の習慣 #新しい毎日 #心にゆとり #NELAX #PR</pre>
-        </details>
-      </article>
-    </div>
-  </section>
-
-  <section class="card">
-    <h2 class="mincho">通年・季節プロモーションシリーズ（全10本）</h2>
-    <p class="lead">商品のご案内・温冷の使い方から、バレンタイン・新生活・母の日／父の日・夏・秋まで、一年を通して展開する10編です。</p>
-    <details>
-      <summary>通年・季節シリーズ全10本を表示する</summary>
-      <div class="grid-gallery" style="margin-top:14px;">
-        
-      <article class="ep-card">
-        <div class="ep-head">
-          <span class="ep-num">EP01</span>
-          <span class="ep-tag">通年｜ご案内</span>
-          <span class="ep-dur">28秒</span>
-        </div>
-        <h3>取り扱い開始のご案内</h3>
-        <p class="ep-meta">ご案内篇｜公開時期：通年（初回ご案内）</p>
-        <div class="pbox16">
-          <video controls playsinline preload="metadata" poster="cover_ep01.jpg?v=1798076329">
-            <source src="nelax_pv_ep01.mp4?v=1798076329" type="video/mp4">
-          </video>
-        </div>
-        <div class="btn-row" style="margin-top:10px;">
-          <a class="btn btn-solid" href="nelax_pv_ep01.mp4?v=1798076329" download>動画を保存</a>
-          <a class="btn" href="cover_ep01.jpg?v=1798076329" download>表紙画像</a>
-          <button class="btn" onclick="copyText('cap_ep01', this)">投稿文をコピー</button>
-        </div>
-        <details style="margin-top:10px;">
-          <summary>投稿文を表示</summary>
-          <pre id="cap_ep01">※PR（紹介リンクを含みます）
-
-目を閉じる時間が、少し変わる。
-
-約300gのやわらかな重みで、光をそっと遮る
-加重アイマスク「NELAX」のお取り扱いを始めました。
-
-休むための道具を、暮らしの中にひとつ。
-
-▼ 商品の詳細はこちら
-https://letters.co.jp/invite/rzZIzWYD9WqMO8BtH7eRMw
-※一般のリラックス雑貨（医療機器ではありません）
-
-#NELAX #アイマスク #夜のルーティン #休息時間 #Mrボディハック #PR</pre>
-        </details>
-      </article>
-
-      <article class="ep-card">
-        <div class="ep-head">
-          <span class="ep-num">EP02</span>
-          <span class="ep-tag">通年｜使い方</span>
-          <span class="ep-dur">27秒</span>
-        </div>
-        <h3>温め・冷やし・洗える使い方</h3>
-        <p class="ep-meta">使い方篇｜公開時期：通年（温冷・お手入れ案内）</p>
-        <div class="pbox16">
-          <video controls playsinline preload="metadata" poster="cover_ep02.jpg?v=1798076329">
-            <source src="nelax_pv_ep02.mp4?v=1798076329" type="video/mp4">
-          </video>
-        </div>
-        <div class="btn-row" style="margin-top:10px;">
-          <a class="btn btn-solid" href="nelax_pv_ep02.mp4?v=1798076329" download>動画を保存</a>
-          <a class="btn" href="cover_ep02.jpg?v=1798076329" download>表紙画像</a>
-          <button class="btn" onclick="copyText('cap_ep02', this)">投稿文をコピー</button>
-        </div>
-        <details style="margin-top:10px;">
-          <summary>投稿文を表示</summary>
-          <pre id="cap_ep02">※PR（紹介リンクを含みます）
-
-中身は、つぶ状のガラスビーズ。
-
-内袋を取り出して、
-・レンジで90秒あたためて、じんわり。
-・冷凍庫で30分冷やして、ひんやり。
-
-外カバーのみ丸洗いできるので（※内袋は洗えません）、
-季節を問わず清潔に使い続けられます。
-（※軽めの約200gタイプも選べます）
-
-▼ 詳細はこちら
-https://letters.co.jp/invite/rzZIzWYD9WqMO8BtH7eRMw
-※一般のリラックス雑貨（医療機器ではありません）
-
-#NELAX #加重アイマスク #温活 #アイシング #暮らしの道具 #PR</pre>
-        </details>
-      </article>
-
-      <article class="ep-card">
-        <div class="ep-head">
-          <span class="ep-num">EP03</span>
-          <span class="ep-tag">12月｜クリスマス</span>
-          <span class="ep-dur">27秒</span>
+          <span class="pill pill-sea">シーズン</span>
+          <span class="ep-tag">クリスマスギフト篇</span>
+          
+          <span class="ep-dur">12月｜27秒</span>
         </div>
         <h3>クリスマス・休める夜を贈る</h3>
-        <p class="ep-meta">クリスマスギフト篇｜公開時期：12月前半〜12月25日</p>
+        <p class="ep-meta">今年いちばん、頑張ったあの人へ。</p>
         <div class="pbox16">
-          <video controls playsinline preload="metadata" poster="cover_ep03.jpg?v=1798076329">
-            <source src="nelax_pv_ep03.mp4?v=1798076329" type="video/mp4">
+          <video controls playsinline preload="metadata" poster="cover_ep03.jpg?v=1798314092">
+            <source src="nelax_pv_ep03.mp4?v=1798314092" type="video/mp4">
           </video>
         </div>
         <div class="btn-row" style="margin-top:10px;">
-          <a class="btn btn-solid" href="nelax_pv_ep03.mp4?v=1798076329" download>動画を保存</a>
-          <a class="btn" href="cover_ep03.jpg?v=1798076329" download>表紙画像</a>
-          <button class="btn" onclick="copyText('cap_ep03', this)">投稿文をコピー</button>
+          <a class="btn btn-solid" href="nelax_pv_ep03.mp4?v=1798314092" download>動画を保存</a>
+          <a class="btn" href="cover_ep03.jpg?v=1798314092" download>表紙画像</a>
+          <button class="btn" type="button" onclick="copyText('cap_ep03', this)">投稿文イメージをコピー</button>
         </div>
         <details style="margin-top:10px;">
-          <summary>投稿文を表示</summary>
+          <summary>投稿文イメージを表示</summary>
           <pre id="cap_ep03">※PR（紹介リンクを含みます）
 
 今年いちばん、頑張ったあの人へ。
@@ -928,27 +1157,369 @@ https://letters.co.jp/invite/rzZIzWYD9WqMO8BtH7eRMw
 #クリスマスプレゼント #贈り物 #休む時間 #NELAX #丁寧な暮らし #PR</pre>
         </details>
       </article>
+      </div>
+    </div>
 
-      <article class="ep-card">
+    <div class="sub-group" id="sec-yearend" data-cat="seasonal" data-sub="yearend">
+      <div class="sub-head">
+        <h3>年末年始篇（12/26〜1/3） <span class="cnt">10本</span></h3>
+        <p>仕事納めから帰省の手土産、大晦日、三が日まで年末年始の毎日を彩るシリーズです。</p>
+      </div>
+      <div class="grid-gallery">
+
+      <article class="ep-card" id="card-day04" data-cat="seasonal" data-sub="yearend" data-narr="0" data-new="0">
         <div class="ep-head">
-          <span class="ep-num">EP04</span>
-          <span class="ep-tag">年末年始｜帰省</span>
-          <span class="ep-dur">26秒</span>
+          <span class="pill pill-sea">シーズン</span>
+          <span class="ep-tag">仕事納め</span>
+          
+          <span class="ep-dur">12/26(土)｜26秒</span>
         </div>
-        <h3>年末年始・帰省の手土産</h3>
-        <p class="ep-meta">年末年始・帰省篇｜公開時期：12月26日〜1月上旬</p>
+        <h3>一年分の肩の荷を、下ろす。</h3>
+        <p class="ep-meta">夕暮れが美しく見える、心の広さ</p>
         <div class="pbox16">
-          <video controls playsinline preload="metadata" poster="cover_ep04.jpg?v=1798076329">
-            <source src="nelax_pv_ep04.mp4?v=1798076329" type="video/mp4">
+          <video controls playsinline preload="metadata" poster="cover_day04.jpg?v=1798314092">
+            <source src="nelax_cm_day04_1226.mp4?v=1798314092" type="video/mp4">
           </video>
         </div>
         <div class="btn-row" style="margin-top:10px;">
-          <a class="btn btn-solid" href="nelax_pv_ep04.mp4?v=1798076329" download>動画を保存</a>
-          <a class="btn" href="cover_ep04.jpg?v=1798076329" download>表紙画像</a>
-          <button class="btn" onclick="copyText('cap_ep04', this)">投稿文をコピー</button>
+          <a class="btn btn-solid" href="nelax_cm_day04_1226.mp4?v=1798314092" download>動画を保存</a>
+          <a class="btn" href="cover_day04.jpg?v=1798314092" download>表紙画像</a>
+          <button class="btn" type="button" onclick="copyText('cap_day04', this)">投稿文イメージをコピー</button>
         </div>
         <details style="margin-top:10px;">
-          <summary>投稿文を表示</summary>
+          <summary>投稿文イメージを表示</summary>
+          <pre id="cap_day04">※PR（紹介リンクを含みます）
+
+手帳を閉じた、年末の夕方。
+ずっと張り詰めていた目と心を休めると、
+帰り道の夕焼けまで、驚くほど美しく見えてきます。
+
+今年も一年、お疲れさまでした。
+
+▼ 商品の詳細はこちら
+https://letters.co.jp/invite/rzZIzWYD9WqMO8BtH7eRMw
+※一般のリラックス雑貨（医療機器ではありません）
+
+#仕事納め #年末の過ごし方 #セルフケア #夕焼け #NELAX #PR</pre>
+        </details>
+      </article>
+
+      <article class="ep-card" id="card-day05" data-cat="seasonal" data-sub="yearend" data-narr="0" data-new="0">
+        <div class="ep-head">
+          <span class="pill pill-sea">シーズン</span>
+          <span class="ep-tag">休日</span>
+          
+          <span class="ep-dur">12/27(日)｜26秒</span>
+        </div>
+        <h3>いつもの道が、少し好きになる。</h3>
+        <p class="ep-meta">小さな余白が生む、家族のやさしい歩幅</p>
+        <div class="pbox16">
+          <video controls playsinline preload="metadata" poster="cover_day05.jpg?v=1798314092">
+            <source src="nelax_cm_day05_1227.mp4?v=1798314092" type="video/mp4">
+          </video>
+        </div>
+        <div class="btn-row" style="margin-top:10px;">
+          <a class="btn btn-solid" href="nelax_cm_day05_1227.mp4?v=1798314092" download>動画を保存</a>
+          <a class="btn" href="cover_day05.jpg?v=1798314092" download>表紙画像</a>
+          <button class="btn" type="button" onclick="copyText('cap_day05', this)">投稿文イメージをコピー</button>
+        </div>
+        <details style="margin-top:10px;">
+          <summary>投稿文イメージを表示</summary>
+          <pre id="cap_day05">※PR（紹介リンクを含みます）
+
+年末の片づけを少しだけ後回しにして、
+昼下がりに20分だけ目を閉じてみる。
+それだけで、家族の歩幅に合わせてゆっくり歩ける午後になります。
+
+心が休まると、いつもの景色がやさしく変わります。
+
+▼ 商品の詳細はこちら
+https://letters.co.jp/invite/rzZIzWYD9WqMO8BtH7eRMw
+※一般のリラックス雑貨（医療機器ではありません）
+
+#休日の過ごし方 #家族の風景 #丁寧な暮らし #心にゆとり #NELAX #PR</pre>
+        </details>
+      </article>
+
+      <article class="ep-card" id="card-day06" data-cat="seasonal" data-sub="yearend" data-narr="0" data-new="0">
+        <div class="ep-head">
+          <span class="pill pill-sea">シーズン</span>
+          <span class="ep-tag">帰省</span>
+          
+          <span class="ep-dur">12/28(月)｜26秒</span>
+        </div>
+        <h3>「ただいま」の、手土産に。</h3>
+        <p class="ep-meta">長い移動の先で、家族を想う温もり</p>
+        <div class="pbox16">
+          <video controls playsinline preload="metadata" poster="cover_day06.jpg?v=1798314092">
+            <source src="nelax_cm_day06_1228.mp4?v=1798314092" type="video/mp4">
+          </video>
+        </div>
+        <div class="btn-row" style="margin-top:10px;">
+          <a class="btn btn-solid" href="nelax_cm_day06_1228.mp4?v=1798314092" download>動画を保存</a>
+          <a class="btn" href="cover_day06.jpg?v=1798314092" download>表紙画像</a>
+          <button class="btn" type="button" onclick="copyText('cap_day06', this)">投稿文イメージをコピー</button>
+        </div>
+        <details style="margin-top:10px;">
+          <summary>投稿文イメージを表示</summary>
+          <pre id="cap_day06">※PR（紹介リンクを含みます）
+
+車窓に流れる、なつかしい山なみ。
+久しぶりの実家に、いつものお菓子もいいけれど、
+今年は「ほっと休める時間」を持って帰ろう。
+
+玄関で靴を並べる瞬間から、あたたかいお正月が始まります。
+
+▼ 商品の詳細はこちら
+https://letters.co.jp/invite/rzZIzWYD9WqMO8BtH7eRMw
+※一般のリラックス雑貨（医療機器ではありません）
+
+#帰省 #手土産 #実家の時間 #年末年始 #NELAX #PR</pre>
+        </details>
+      </article>
+
+      <article class="ep-card" id="card-day07" data-cat="seasonal" data-sub="yearend" data-narr="0" data-new="0">
+        <div class="ep-head">
+          <span class="pill pill-sea">シーズン</span>
+          <span class="ep-tag">実家</span>
+          
+          <span class="ep-dur">12/29(火)｜26秒</span>
+        </div>
+        <h3>「いつもありがとう」を、手渡す。</h3>
+        <p class="ep-meta">親の笑顔を見て、自分まで満たされる時間</p>
+        <div class="pbox16">
+          <video controls playsinline preload="metadata" poster="cover_day07.jpg?v=1798314092">
+            <source src="nelax_cm_day07_1229.mp4?v=1798314092" type="video/mp4">
+          </video>
+        </div>
+        <div class="btn-row" style="margin-top:10px;">
+          <a class="btn btn-solid" href="nelax_cm_day07_1229.mp4?v=1798314092" download>動画を保存</a>
+          <a class="btn" href="cover_day07.jpg?v=1798314092" download>表紙画像</a>
+          <button class="btn" type="button" onclick="copyText('cap_day07', this)">投稿文イメージをコピー</button>
+        </div>
+        <details style="margin-top:10px;">
+          <summary>投稿文イメージを表示</summary>
+          <pre id="cap_day07">※PR（紹介リンクを含みます）
+
+変わらない光がさす、実家の縁側。
+自分のことはいつも後回しの両親へ、
+「ゆっくり休んでね」の気持ちをそのまま手渡す。
+
+ほっとした笑顔を見ると、選んだ自分まであたたかくなります。
+
+▼ 商品の詳細はこちら
+https://letters.co.jp/invite/rzZIzWYD9WqMO8BtH7eRMw
+※一般のリラックス雑貨（医療機器ではありません）
+
+#両親へのプレゼント #帰省土産 #家族の笑顔 #感謝 #NELAX #PR</pre>
+        </details>
+      </article>
+
+      <article class="ep-card" id="card-day08" data-cat="seasonal" data-sub="yearend" data-narr="0" data-new="0">
+        <div class="ep-head">
+          <span class="pill pill-sea">シーズン</span>
+          <span class="ep-tag">年の瀬</span>
+          
+          <span class="ep-dur">12/30(水)｜26秒</span>
+        </div>
+        <h3>雪の夜に、静かな呼吸を。</h3>
+        <p class="ep-meta">外の喧騒を離れ、深い静けさへ帰る夜</p>
+        <div class="pbox16">
+          <video controls playsinline preload="metadata" poster="cover_day08.jpg?v=1798314092">
+            <source src="nelax_cm_day08_1230.mp4?v=1798314092" type="video/mp4">
+          </video>
+        </div>
+        <div class="btn-row" style="margin-top:10px;">
+          <a class="btn btn-solid" href="nelax_cm_day08_1230.mp4?v=1798314092" download>動画を保存</a>
+          <a class="btn" href="cover_day08.jpg?v=1798314092" download>表紙画像</a>
+          <button class="btn" type="button" onclick="copyText('cap_day08', this)">投稿文イメージをコピー</button>
+        </div>
+        <details style="margin-top:10px;">
+          <summary>投稿文イメージを表示</summary>
+          <pre id="cap_day08">※PR（紹介リンクを含みます）
+
+年の瀬のざわめきから少し離れて、
+光を遮り、ゆっくり息を吐く。
+音のない雪の夜のような静けさが、明日の気持ちを軽く整えてくれます。
+
+今夜も、やさしい夢を。
+
+▼ 商品の詳細はこちら
+https://letters.co.jp/invite/rzZIzWYD9WqMO8BtH7eRMw
+※一般のリラックス雑貨（医療機器ではありません）
+
+#年の瀬 #冬の夜 #静かな時間 #夜のリラックス #NELAX #PR</pre>
+        </details>
+      </article>
+
+      <article class="ep-card" id="card-day09" data-cat="seasonal" data-sub="yearend" data-narr="0" data-new="0">
+        <div class="ep-head">
+          <span class="pill pill-sea">シーズン</span>
+          <span class="ep-tag">大晦日</span>
+          
+          <span class="ep-dur">12/31(木)｜26秒</span>
+        </div>
+        <h3>今年いちばん、頑張った自分へ。</h3>
+        <p class="ep-meta">一年の終わりに、星を見上げる心の余裕</p>
+        <div class="pbox16">
+          <video controls playsinline preload="metadata" poster="cover_day09.jpg?v=1798314092">
+            <source src="nelax_cm_day09_1231.mp4?v=1798314092" type="video/mp4">
+          </video>
+        </div>
+        <div class="btn-row" style="margin-top:10px;">
+          <a class="btn btn-solid" href="nelax_cm_day09_1231.mp4?v=1798314092" download>動画を保存</a>
+          <a class="btn" href="cover_day09.jpg?v=1798314092" download>表紙画像</a>
+          <button class="btn" type="button" onclick="copyText('cap_day09', this)">投稿文イメージをコピー</button>
+        </div>
+        <details style="margin-top:10px;">
+          <summary>投稿文イメージを表示</summary>
+          <pre id="cap_day09">※PR（紹介リンクを含みます）
+
+今年一年を静かに振り返る、大晦日の夜。
+頑張った日の数だけ、休む時間も大切にしてほしい。
+
+澄みきった星空のように、晴れやかな気持ちで新しい年を迎えられますように。
+
+▼ 商品の詳細はこちら
+https://letters.co.jp/invite/rzZIzWYD9WqMO8BtH7eRMw
+※一般のリラックス雑貨（医療機器ではありません）
+
+#大晦日 #一年を振り返る #自分へのねぎらい #星空 #NELAX #PR</pre>
+        </details>
+      </article>
+
+      <article class="ep-card" id="card-day10" data-cat="seasonal" data-sub="yearend" data-narr="0" data-new="0">
+        <div class="ep-head">
+          <span class="pill pill-sea">シーズン</span>
+          <span class="ep-tag">元日</span>
+          
+          <span class="ep-dur">01/01(金)｜26秒</span>
+        </div>
+        <h3>新しい朝を、澄んだ目元で。</h3>
+        <p class="ep-meta">初日の出のように希望が満ちる、一年の始まり</p>
+        <div class="pbox16">
+          <video controls playsinline preload="metadata" poster="cover_day10.jpg?v=1798314092">
+            <source src="nelax_cm_day10_0101.mp4?v=1798314092" type="video/mp4">
+          </video>
+        </div>
+        <div class="btn-row" style="margin-top:10px;">
+          <a class="btn btn-solid" href="nelax_cm_day10_0101.mp4?v=1798314092" download>動画を保存</a>
+          <a class="btn" href="cover_day10.jpg?v=1798314092" download>表紙画像</a>
+          <button class="btn" type="button" onclick="copyText('cap_day10', this)">投稿文イメージをコピー</button>
+        </div>
+        <details style="margin-top:10px;">
+          <summary>投稿文イメージを表示</summary>
+          <pre id="cap_day10">※PR（紹介リンクを含みます）
+
+あけましておめでとうございます。
+夜明け前の静けさの先で迎える、一年の最初の朝。
+心地よい眠りを味方につけて、毎日が光あふれる一年になりますように。
+
+本年もどうぞよろしくお願いいたします。
+
+▼ 商品の詳細はこちら
+https://letters.co.jp/invite/rzZIzWYD9WqMO8BtH7eRMw
+※一般のリラックス雑貨（医療機器ではありません）
+
+#元日 #初日の出 #お正月 #新年の抱負 #NELAX #PR</pre>
+        </details>
+      </article>
+
+      <article class="ep-card" id="card-day11" data-cat="seasonal" data-sub="yearend" data-narr="0" data-new="0">
+        <div class="ep-head">
+          <span class="pill pill-sea">シーズン</span>
+          <span class="ep-tag">正月</span>
+          
+          <span class="ep-dur">01/02(土)｜26秒</span>
+        </div>
+        <h3>笑顔のとなりに、心のゆとり。</h3>
+        <p class="ep-meta">三世代で歩く、晴れやかで誇らしい時間</p>
+        <div class="pbox16">
+          <video controls playsinline preload="metadata" poster="cover_day11.jpg?v=1798314092">
+            <source src="nelax_cm_day11_0102.mp4?v=1798314092" type="video/mp4">
+          </video>
+        </div>
+        <div class="btn-row" style="margin-top:10px;">
+          <a class="btn btn-solid" href="nelax_cm_day11_0102.mp4?v=1798314092" download>動画を保存</a>
+          <a class="btn" href="cover_day11.jpg?v=1798314092" download>表紙画像</a>
+          <button class="btn" type="button" onclick="copyText('cap_day11', this)">投稿文イメージをコピー</button>
+        </div>
+        <details style="margin-top:10px;">
+          <summary>投稿文イメージを表示</summary>
+          <pre id="cap_day11">※PR（紹介リンクを含みます）
+
+凛とした空気に、やわらかな冬の日差し。
+よく眠って体と心にゆとりがあると、
+家族や大切な人と過ごす時間が、もっと愛おしく感じられます。
+
+笑顔あふれるお正月を。
+
+▼ 商品の詳細はこちら
+https://letters.co.jp/invite/rzZIzWYD9WqMO8BtH7eRMw
+※一般のリラックス雑貨（医療機器ではありません）
+
+#お正月の風景 #家族の時間 #三世代 #心にゆとり #NELAX #PR</pre>
+        </details>
+      </article>
+
+      <article class="ep-card" id="card-day12" data-cat="seasonal" data-sub="yearend" data-narr="0" data-new="0">
+        <div class="ep-head">
+          <span class="pill pill-sea">シーズン</span>
+          <span class="ep-tag">新章</span>
+          
+          <span class="ep-dur">01/03(日)｜26秒</span>
+        </div>
+        <h3>また、あしたの日常へ。</h3>
+        <p class="ep-meta">休み明けの朝が楽しみになる、新しい習慣</p>
+        <div class="pbox16">
+          <video controls playsinline preload="metadata" poster="cover_day12.jpg?v=1798314092">
+            <source src="nelax_cm_day12_0103.mp4?v=1798314092" type="video/mp4">
+          </video>
+        </div>
+        <div class="btn-row" style="margin-top:10px;">
+          <a class="btn btn-solid" href="nelax_cm_day12_0103.mp4?v=1798314092" download>動画を保存</a>
+          <a class="btn" href="cover_day12.jpg?v=1798314092" download>表紙画像</a>
+          <button class="btn" type="button" onclick="copyText('cap_day12', this)">投稿文イメージをコピー</button>
+        </div>
+        <details style="margin-top:10px;">
+          <summary>投稿文イメージを表示</summary>
+          <pre id="cap_day12">※PR（紹介リンクを含みます）
+
+長いお休みの終わり。
+ちょっぴり憂うつだった休み明けも、
+眠りの時間を味方につければ、朝がすっと楽しみになる。
+
+さあ、彩り豊かな新しい毎日をはじめましょう。
+
+▼ 商品の詳細はこちら
+https://letters.co.jp/invite/rzZIzWYD9WqMO8BtH7eRMw
+※一般のリラックス雑貨（医療機器ではありません）
+
+#正月休み最終日 #朝の習慣 #新しい毎日 #心にゆとり #NELAX #PR</pre>
+        </details>
+      </article>
+
+      <article class="ep-card" id="card-ep04" data-cat="seasonal" data-sub="yearend" data-narr="0" data-new="0">
+        <div class="ep-head">
+          <span class="pill pill-sea">シーズン</span>
+          <span class="ep-tag">年末年始・帰省篇</span>
+          
+          <span class="ep-dur">年末年始｜26秒</span>
+        </div>
+        <h3>年末年始・帰省の手土産</h3>
+        <p class="ep-meta">久しぶりの実家に、何を持って帰ろう。</p>
+        <div class="pbox16">
+          <video controls playsinline preload="metadata" poster="cover_ep04.jpg?v=1798314092">
+            <source src="nelax_pv_ep04.mp4?v=1798314092" type="video/mp4">
+          </video>
+        </div>
+        <div class="btn-row" style="margin-top:10px;">
+          <a class="btn btn-solid" href="nelax_pv_ep04.mp4?v=1798314092" download>動画を保存</a>
+          <a class="btn" href="cover_ep04.jpg?v=1798314092" download>表紙画像</a>
+          <button class="btn" type="button" onclick="copyText('cap_ep04', this)">投稿文イメージをコピー</button>
+        </div>
+        <details style="margin-top:10px;">
+          <summary>投稿文イメージを表示</summary>
           <pre id="cap_ep04">※PR（紹介リンクを含みます）
 
 久しぶりの実家に、何を持って帰ろう。
@@ -967,27 +1538,37 @@ https://letters.co.jp/invite/rzZIzWYD9WqMO8BtH7eRMw
 #帰省土産 #年末年始 #家族への贈り物 #NELAX #お正月 #PR</pre>
         </details>
       </article>
+      </div>
+    </div>
 
-      <article class="ep-card">
+    <div class="sub-group" id="sec-annual" data-cat="seasonal" data-sub="annual">
+      <div class="sub-head">
+        <h3>冬〜秋・年間イベント定番 <span class="cnt">6本</span></h3>
+        <p>真冬の夜・バレンタイン・春の新生活・母の日/父の日・夏・秋の年間リピート向け作品です。</p>
+      </div>
+      <div class="grid-gallery">
+
+      <article class="ep-card" id="card-ep05" data-cat="seasonal" data-sub="annual" data-narr="0" data-new="0">
         <div class="ep-head">
-          <span class="ep-num">EP05</span>
-          <span class="ep-tag">通年｜冬の夜</span>
-          <span class="ep-dur">26秒</span>
+          <span class="pill pill-sea">シーズン</span>
+          <span class="ep-tag">夜のリラックス篇</span>
+          
+          <span class="ep-dur">通年（夜間の発信向け）｜26秒</span>
         </div>
         <h3>真冬の夜・スマホを手放す15分</h3>
-        <p class="ep-meta">夜のリラックス篇｜公開時期：通年（夜間の発信向け）</p>
+        <p class="ep-meta">寝る前のスマホを、15分だけ置いてみる。</p>
         <div class="pbox16">
-          <video controls playsinline preload="metadata" poster="cover_ep05.jpg?v=1798076329">
-            <source src="nelax_pv_ep05.mp4?v=1798076329" type="video/mp4">
+          <video controls playsinline preload="metadata" poster="cover_ep05.jpg?v=1798314092">
+            <source src="nelax_pv_ep05.mp4?v=1798314092" type="video/mp4">
           </video>
         </div>
         <div class="btn-row" style="margin-top:10px;">
-          <a class="btn btn-solid" href="nelax_pv_ep05.mp4?v=1798076329" download>動画を保存</a>
-          <a class="btn" href="cover_ep05.jpg?v=1798076329" download>表紙画像</a>
-          <button class="btn" onclick="copyText('cap_ep05', this)">投稿文をコピー</button>
+          <a class="btn btn-solid" href="nelax_pv_ep05.mp4?v=1798314092" download>動画を保存</a>
+          <a class="btn" href="cover_ep05.jpg?v=1798314092" download>表紙画像</a>
+          <button class="btn" type="button" onclick="copyText('cap_ep05', this)">投稿文イメージをコピー</button>
         </div>
         <details style="margin-top:10px;">
-          <summary>投稿文を表示</summary>
+          <summary>投稿文イメージを表示</summary>
           <pre id="cap_ep05">※PR（紹介リンクを含みます）
 
 寝る前のスマホを、15分だけ置いてみる。
@@ -1006,26 +1587,27 @@ https://letters.co.jp/invite/rzZIzWYD9WqMO8BtH7eRMw
         </details>
       </article>
 
-      <article class="ep-card">
+      <article class="ep-card" id="card-ep06" data-cat="seasonal" data-sub="annual" data-narr="0" data-new="0">
         <div class="ep-head">
-          <span class="ep-num">EP06</span>
-          <span class="ep-tag">2月｜バレンタイン</span>
-          <span class="ep-dur">27秒</span>
+          <span class="pill pill-sea">シーズン</span>
+          <span class="ep-tag">バレンタインギフト篇</span>
+          
+          <span class="ep-dur">2月前半〜2月14日｜27秒</span>
         </div>
         <h3>バレンタイン・想いを届ける</h3>
-        <p class="ep-meta">バレンタインギフト篇｜公開時期：2月前半〜2月14日</p>
+        <p class="ep-meta">毎日いそがしく働く、大切な人へ。</p>
         <div class="pbox16">
-          <video controls playsinline preload="metadata" poster="cover_ep06.jpg?v=1798076329">
-            <source src="nelax_pv_ep06.mp4?v=1798076329" type="video/mp4">
+          <video controls playsinline preload="metadata" poster="cover_ep06.jpg?v=1798314092">
+            <source src="nelax_pv_ep06.mp4?v=1798314092" type="video/mp4">
           </video>
         </div>
         <div class="btn-row" style="margin-top:10px;">
-          <a class="btn btn-solid" href="nelax_pv_ep06.mp4?v=1798076329" download>動画を保存</a>
-          <a class="btn" href="cover_ep06.jpg?v=1798076329" download>表紙画像</a>
-          <button class="btn" onclick="copyText('cap_ep06', this)">投稿文をコピー</button>
+          <a class="btn btn-solid" href="nelax_pv_ep06.mp4?v=1798314092" download>動画を保存</a>
+          <a class="btn" href="cover_ep06.jpg?v=1798314092" download>表紙画像</a>
+          <button class="btn" type="button" onclick="copyText('cap_ep06', this)">投稿文イメージをコピー</button>
         </div>
         <details style="margin-top:10px;">
-          <summary>投稿文を表示</summary>
+          <summary>投稿文イメージを表示</summary>
           <pre id="cap_ep06">※PR（紹介リンクを含みます）
 
 毎日いそがしく働く、大切な人へ。
@@ -1045,26 +1627,27 @@ https://letters.co.jp/invite/rzZIzWYD9WqMO8BtH7eRMw
         </details>
       </article>
 
-      <article class="ep-card">
+      <article class="ep-card" id="card-ep07" data-cat="seasonal" data-sub="annual" data-narr="0" data-new="0">
         <div class="ep-head">
-          <span class="ep-num">EP07</span>
-          <span class="ep-tag">春｜新生活</span>
-          <span class="ep-dur">26秒</span>
+          <span class="pill pill-sea">シーズン</span>
+          <span class="ep-tag">春の新生活ギフト篇</span>
+          
+          <span class="ep-dur">3月〜4月｜26秒</span>
         </div>
         <h3>春の新生活・門出のお祝い</h3>
-        <p class="ep-meta">春の新生活ギフト篇｜公開時期：3月〜4月</p>
+        <p class="ep-meta">新しい環境は、思ったより目と頭が疲れるもの。</p>
         <div class="pbox16">
-          <video controls playsinline preload="metadata" poster="cover_ep07.jpg?v=1798076329">
-            <source src="nelax_pv_ep07.mp4?v=1798076329" type="video/mp4">
+          <video controls playsinline preload="metadata" poster="cover_ep07.jpg?v=1798314092">
+            <source src="nelax_pv_ep07.mp4?v=1798314092" type="video/mp4">
           </video>
         </div>
         <div class="btn-row" style="margin-top:10px;">
-          <a class="btn btn-solid" href="nelax_pv_ep07.mp4?v=1798076329" download>動画を保存</a>
-          <a class="btn" href="cover_ep07.jpg?v=1798076329" download>表紙画像</a>
-          <button class="btn" onclick="copyText('cap_ep07', this)">投稿文をコピー</button>
+          <a class="btn btn-solid" href="nelax_pv_ep07.mp4?v=1798314092" download>動画を保存</a>
+          <a class="btn" href="cover_ep07.jpg?v=1798314092" download>表紙画像</a>
+          <button class="btn" type="button" onclick="copyText('cap_ep07', this)">投稿文イメージをコピー</button>
         </div>
         <details style="margin-top:10px;">
-          <summary>投稿文を表示</summary>
+          <summary>投稿文イメージを表示</summary>
           <pre id="cap_ep07">※PR（紹介リンクを含みます）
 
 新しい環境は、思ったより目と頭が疲れるもの。
@@ -1083,26 +1666,27 @@ https://letters.co.jp/invite/rzZIzWYD9WqMO8BtH7eRMw
         </details>
       </article>
 
-      <article class="ep-card">
+      <article class="ep-card" id="card-ep08" data-cat="seasonal" data-sub="annual" data-narr="0" data-new="0">
         <div class="ep-head">
-          <span class="ep-num">EP08</span>
-          <span class="ep-tag">5〜6月｜感謝</span>
-          <span class="ep-dur">26秒</span>
+          <span class="pill pill-sea">シーズン</span>
+          <span class="ep-tag">母の日・父の日ギフト篇</span>
+          
+          <span class="ep-dur">5月〜6月｜26秒</span>
         </div>
         <h3>母の日・父の日・感謝の贈り物</h3>
-        <p class="ep-meta">母の日・父の日ギフト篇｜公開時期：5月〜6月</p>
+        <p class="ep-meta">自分のことは、いつも後回しな人へ。</p>
         <div class="pbox16">
-          <video controls playsinline preload="metadata" poster="cover_ep08.jpg?v=1798076329">
-            <source src="nelax_pv_ep08.mp4?v=1798076329" type="video/mp4">
+          <video controls playsinline preload="metadata" poster="cover_ep08.jpg?v=1798314092">
+            <source src="nelax_pv_ep08.mp4?v=1798314092" type="video/mp4">
           </video>
         </div>
         <div class="btn-row" style="margin-top:10px;">
-          <a class="btn btn-solid" href="nelax_pv_ep08.mp4?v=1798076329" download>動画を保存</a>
-          <a class="btn" href="cover_ep08.jpg?v=1798076329" download>表紙画像</a>
-          <button class="btn" onclick="copyText('cap_ep08', this)">投稿文をコピー</button>
+          <a class="btn btn-solid" href="nelax_pv_ep08.mp4?v=1798314092" download>動画を保存</a>
+          <a class="btn" href="cover_ep08.jpg?v=1798314092" download>表紙画像</a>
+          <button class="btn" type="button" onclick="copyText('cap_ep08', this)">投稿文イメージをコピー</button>
         </div>
         <details style="margin-top:10px;">
-          <summary>投稿文を表示</summary>
+          <summary>投稿文イメージを表示</summary>
           <pre id="cap_ep08">※PR（紹介リンクを含みます）
 
 自分のことは、いつも後回しな人へ。
@@ -1121,26 +1705,27 @@ https://letters.co.jp/invite/rzZIzWYD9WqMO8BtH7eRMw
         </details>
       </article>
 
-      <article class="ep-card">
+      <article class="ep-card" id="card-ep09" data-cat="seasonal" data-sub="annual" data-narr="0" data-new="0">
         <div class="ep-head">
-          <span class="ep-num">EP09</span>
-          <span class="ep-tag">夏｜冷やしケア</span>
-          <span class="ep-dur">26秒</span>
+          <span class="pill pill-sea">シーズン</span>
+          <span class="ep-tag">夏のデスクワーク休憩篇</span>
+          
+          <span class="ep-dur">7月〜8月｜26秒</span>
         </div>
         <h3>夏・ひんやりデスクワーク休憩</h3>
-        <p class="ep-meta">夏のデスクワーク休憩篇｜公開時期：7月〜8月</p>
+        <p class="ep-meta">午後のパソコン作業で、目元がじんわり熱い日。</p>
         <div class="pbox16">
-          <video controls playsinline preload="metadata" poster="cover_ep09.jpg?v=1798076329">
-            <source src="nelax_pv_ep09.mp4?v=1798076329" type="video/mp4">
+          <video controls playsinline preload="metadata" poster="cover_ep09.jpg?v=1798314092">
+            <source src="nelax_pv_ep09.mp4?v=1798314092" type="video/mp4">
           </video>
         </div>
         <div class="btn-row" style="margin-top:10px;">
-          <a class="btn btn-solid" href="nelax_pv_ep09.mp4?v=1798076329" download>動画を保存</a>
-          <a class="btn" href="cover_ep09.jpg?v=1798076329" download>表紙画像</a>
-          <button class="btn" onclick="copyText('cap_ep09', this)">投稿文をコピー</button>
+          <a class="btn btn-solid" href="nelax_pv_ep09.mp4?v=1798314092" download>動画を保存</a>
+          <a class="btn" href="cover_ep09.jpg?v=1798314092" download>表紙画像</a>
+          <button class="btn" type="button" onclick="copyText('cap_ep09', this)">投稿文イメージをコピー</button>
         </div>
         <details style="margin-top:10px;">
-          <summary>投稿文を表示</summary>
+          <summary>投稿文イメージを表示</summary>
           <pre id="cap_ep09">※PR（紹介リンクを含みます）
 
 午後のパソコン作業で、目元がじんわり熱い日。
@@ -1158,26 +1743,27 @@ https://letters.co.jp/invite/rzZIzWYD9WqMO8BtH7eRMw
         </details>
       </article>
 
-      <article class="ep-card">
+      <article class="ep-card" id="card-ep10" data-cat="seasonal" data-sub="annual" data-narr="0" data-new="0">
         <div class="ep-head">
-          <span class="ep-num">EP10</span>
-          <span class="ep-tag">秋｜夜の習慣</span>
-          <span class="ep-dur">26秒</span>
+          <span class="pill pill-sea">シーズン</span>
+          <span class="ep-tag">秋の夜長篇</span>
+          
+          <span class="ep-dur">9月〜11月｜26秒</span>
         </div>
         <h3>秋の夜長・自分を労わる習慣</h3>
-        <p class="ep-meta">秋の夜長篇｜公開時期：9月〜11月</p>
+        <p class="ep-meta">日が短くなると、夜が少し長くなる。</p>
         <div class="pbox16">
-          <video controls playsinline preload="metadata" poster="cover_ep10.jpg?v=1798076329">
-            <source src="nelax_pv_ep10.mp4?v=1798076329" type="video/mp4">
+          <video controls playsinline preload="metadata" poster="cover_ep10.jpg?v=1798314092">
+            <source src="nelax_pv_ep10.mp4?v=1798314092" type="video/mp4">
           </video>
         </div>
         <div class="btn-row" style="margin-top:10px;">
-          <a class="btn btn-solid" href="nelax_pv_ep10.mp4?v=1798076329" download>動画を保存</a>
-          <a class="btn" href="cover_ep10.jpg?v=1798076329" download>表紙画像</a>
-          <button class="btn" onclick="copyText('cap_ep10', this)">投稿文をコピー</button>
+          <a class="btn btn-solid" href="nelax_pv_ep10.mp4?v=1798314092" download>動画を保存</a>
+          <a class="btn" href="cover_ep10.jpg?v=1798314092" download>表紙画像</a>
+          <button class="btn" type="button" onclick="copyText('cap_ep10', this)">投稿文イメージをコピー</button>
         </div>
         <details style="margin-top:10px;">
-          <summary>投稿文を表示</summary>
+          <summary>投稿文イメージを表示</summary>
           <pre id="cap_ep10">※PR（紹介リンクを含みます）
 
 日が短くなると、夜が少し長くなる。
@@ -1195,65 +1781,53 @@ https://letters.co.jp/invite/rzZIzWYD9WqMO8BtH7eRMw
         </details>
       </article>
       </div>
-      <p class="lead" style="margin:18px 0 6px;">定番5編（ご案内・使い方・夜のリラックス等）を軸に、季節のギフト時期に合わせて年間を通じて継続的に発信する運用構成です。</p>
-      <table>
-        <thead>
-          <tr><th>時期</th><th>優先作品</th><th>テーマ</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>12月前半〜25日</td><td><strong>EP03</strong></td><td>クリスマスギフト訴求</td></tr>
-<tr><td>12月26日〜1月上旬</td><td><strong>EP04</strong></td><td>年末年始・帰省の手土産</td></tr>
-<tr><td>1月中旬〜1月末</td><td><strong>EP01, EP02, EP05</strong></td><td>ご案内・使い方・冬の夜ケア</td></tr>
-<tr><td>2月前半〜14日</td><td><strong>EP06</strong></td><td>バレンタインギフト</td></tr>
-<tr><td>3月〜4月</td><td><strong>EP07</strong></td><td>春の新生活ギフト</td></tr>
-<tr><td>5月〜6月</td><td><strong>EP08</strong></td><td>母の日・父の日ギフト</td></tr>
-<tr><td>7月〜8月</td><td><strong>EP09</strong></td><td>夏・冷やしデスクワーク休憩</td></tr>
-<tr><td>9月〜11月</td><td><strong>EP10, EP01, EP02</strong></td><td>秋の夜長・定番展開</td></tr>
-        </tbody>
-      </table>
-    </details>
-    <div style="margin-top:16px;">
-      <strong style="font-size:13px;color:var(--gold);">商品ご案内リンク（SNS投稿文 共通設定）</strong>
-      <pre id="affUrl">https://letters.co.jp/invite/rzZIzWYD9WqMO8BtH7eRMw</pre>
-      <div style="margin-top:8px;">
-        <button class="btn" onclick="copyText('affUrl', this)">URLをコピー</button>
-      </div>
     </div>
   </section>
 
-  <section class="card">
+  <section class="card" id="zone-pop">
     <h2 class="mincho">店頭案内用 A5 POP（148mm × 210mm）</h2>
     <div class="print-banner">
       <div>
         <strong>A4 2面付け 印刷用PDF（原寸印刷後、中央線で2分割）</strong>
         <span>QRコード付きA5 POPをA4横1枚に2面配置した店頭印刷データです。</span>
       </div>
-      <a class="btn btn-solid" href="nelax_a5_pop_a4_2up_print.pdf?v=1798076329" target="_blank">A4 2面付け印刷PDFを開く</a>
+      <a class="btn btn-solid" href="nelax_a5_pop_a4_2up_print.pdf?v=1798314092" target="_blank">A4 2面付け印刷PDFを開く</a>
     </div>
     <div class="pop-grid">
       <div class="pop-item">
-        <img src="nelax_a5_pop_with_qr.png?v=1798076329" alt="NELAX 加重アイマスク 店頭用 A5 POP QRコード付き">
+        <img src="nelax_a5_pop_with_qr.png?v=1798314092" alt="NELAX 加重アイマスク 店頭用 A5 POP QRコード付き">
         <div class="pop-title">パターンB｜QRコード付き</div>
         <p class="pop-desc">商品詳細ページへ案内するQRコードを配置した店頭POPです。</p>
         <div class="btn-row">
-          <a class="btn btn-solid" href="nelax_a5_pop_with_qr.pdf?v=1798076329" target="_blank">A5 PDF</a>
-          <a class="btn" href="nelax_a5_pop_with_qr.png?v=1798076329" target="_blank">高精細PNG</a>
+          <a class="btn btn-solid" href="nelax_a5_pop_with_qr.pdf?v=1798314092" target="_blank">A5 PDF</a>
+          <a class="btn" href="nelax_a5_pop_with_qr.png?v=1798314092" target="_blank">高精細PNG</a>
         </div>
       </div>
       <div class="pop-item">
-        <img src="nelax_a5_pop_clinic_ready.png?v=1798076329" alt="NELAX 加重アイマスク 店頭用 A5 POP シンプル版">
+        <img src="nelax_a5_pop_clinic_ready.png?v=1798314092" alt="NELAX 加重アイマスク 店頭用 A5 POP シンプル版">
         <div class="pop-title">パターンA｜シンプル版（QRなし）</div>
         <p class="pop-desc">店頭でのお声がけ案内に特化したシンプルな店頭POPです。</p>
         <div class="btn-row">
-          <a class="btn btn-solid" href="nelax_a5_pop_clinic_ready.pdf?v=1798076329" target="_blank">A5 PDF</a>
-          <a class="btn" href="nelax_a5_pop_clinic_ready.png?v=1798076329" target="_blank">高精細PNG</a>
+          <a class="btn btn-solid" href="nelax_a5_pop_clinic_ready.pdf?v=1798314092" target="_blank">A5 PDF</a>
+          <a class="btn" href="nelax_a5_pop_clinic_ready.png?v=1798314092" target="_blank">高精細PNG</a>
         </div>
       </div>
     </div>
+    <div style="margin-top:18px;">
+      <strong style="font-size:13px;color:var(--gold);">商品ご案内リンク（SNS投稿文 共通設定）</strong>
+      <pre id="affUrl">https://letters.co.jp/invite/rzZIzWYD9WqMO8BtH7eRMw</pre>
+      <div style="margin-top:8px;">
+        <button class="btn" type="button" onclick="copyText('affUrl', this)">URLをコピー</button>
+      </div>
+    </div>
   </section>
-  <p style="text-align:center;color:var(--muted);font-size:12px;margin-top:28px;">制作・ご案内：Mrボディハック（@mrbodyhack）｜※本ページは関係者様ご確認用（検索非公開）です</p>
+
+  <footer>制作・ご案内：Mrボディハック（@mrbodyhack）｜※本ページは関係者様ご確認用（検索非公開）です</footer>
 </div>
 <script>
+let currentTab = 'all';
+let currentSub = 'all';
+
 const allVideos = Array.from(document.querySelectorAll('video'));
 allVideos.forEach((v) => {
   v.addEventListener('play', () => {
@@ -1262,6 +1836,76 @@ allVideos.forEach((v) => {
     });
   });
 });
+
+function matchesItem(el, tab, sub) {
+  const cat = el.dataset.cat;
+  const esub = el.dataset.sub;
+  const narr = el.dataset.narr === '1';
+  if (tab === 'pop') return false;
+  if (tab === 'regular') return cat === 'regular';
+  if (tab === 'new_narr') return narr;
+  if (tab === 'seasonal') return cat === 'seasonal' && (sub === 'all' || esub === sub);
+  return true;
+}
+
+function setFilter(tab, sub, shouldScroll) {
+  currentTab = tab;
+  currentSub = (tab === 'seasonal' || tab === 'all') ? (sub || 'all') : 'all';
+
+  document.querySelectorAll('.tab-btn').forEach((b) => {
+    b.classList.toggle('active', b.dataset.tab === currentTab);
+  });
+  const chipsWrap = document.getElementById('season-chips');
+  chipsWrap.classList.toggle('hidden', currentTab === 'regular' || currentTab === 'new_narr' || currentTab === 'pop');
+  document.querySelectorAll('.chip-btn').forEach((b) => {
+    b.classList.toggle('active', b.dataset.sub === currentSub);
+  });
+
+  const quick = document.getElementById('quick-index');
+  const zReg = document.getElementById('zone-regular');
+  const zSea = document.getElementById('zone-seasonal');
+  const zPop = document.getElementById('zone-pop');
+
+  let visCount = 0;
+  document.querySelectorAll('table.catalog tbody tr').forEach((tr) => {
+    const ok = matchesItem(tr, currentTab, currentSub);
+    tr.classList.toggle('hidden', !ok);
+    if (ok) visCount++;
+  });
+  document.querySelectorAll('.ep-card').forEach((card) => {
+    const ok = matchesItem(card, currentTab, currentSub);
+    card.classList.toggle('hidden', !ok);
+  });
+  document.querySelectorAll('.sub-group').forEach((sg) => {
+    const hasVis = sg.querySelectorAll('.ep-card:not(.hidden)').length > 0;
+    sg.classList.toggle('hidden', !hasVis);
+  });
+
+  quick.classList.toggle('hidden', currentTab === 'pop');
+  zReg.classList.toggle('hidden', zReg.querySelectorAll('.ep-card:not(.hidden)').length === 0);
+  zSea.classList.toggle('hidden', zSea.querySelectorAll('.ep-card:not(.hidden)').length === 0);
+  zPop.classList.toggle('hidden', !(currentTab === 'all' || currentTab === 'pop'));
+  document.getElementById('visible-count').textContent = String(visCount);
+
+  if (shouldScroll) {
+    const target = currentTab === 'regular' ? zReg : (currentTab === 'seasonal' ? zSea : (currentTab === 'pop' ? zPop : quick));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
+function jumpToCard(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  if (el.classList.contains('hidden')) {
+    setFilter('all', 'all', false);
+  }
+  el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  el.classList.remove('flash');
+  void el.offsetWidth;
+  el.classList.add('flash');
+  setTimeout(() => el.classList.remove('flash'), 1800);
+}
+
 function copyText(id, btn) {
   const el = document.getElementById(id);
   navigator.clipboard.writeText(el.innerText).then(() => {
