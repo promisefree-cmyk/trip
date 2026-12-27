@@ -201,8 +201,8 @@
       border-radius: 12px; padding: 12px 14px;
       display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
     }
-    .audit-stat .lbl { font-size: 13px; color: var(--ink-soft); }
-    .audit-stat .num { font-family: var(--serif); font-size: 24px; font-weight: 700; line-height: 1; }
+    .audit-stat .lbl { font-size: 13px; color: var(--ink-soft); white-space: nowrap; }
+    .audit-stat .num { font-family: var(--serif); font-size: 24px; font-weight: 700; line-height: 1; white-space: nowrap; }
     .audit-stat.severe .num { color: var(--red-soft); }
     .audit-stat.mid .num { color: var(--gold); }
     .audit-stat.good .num { color: #8CE0B3; }
@@ -251,6 +251,7 @@
     @media (max-width: 640px) {
       .cut-row { grid-template-columns: 1fr; gap: 3px; }
       header.hero { padding: 20px 16px; }
+      .audit-summary { grid-template-columns: 1fr; }
     }
   </style>
 </head>
