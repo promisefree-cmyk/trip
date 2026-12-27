@@ -830,6 +830,7 @@
             ${a.mediaState !== "approved" ? `<button type="button" class="btn btn-sm btn-ok js-media-approve" data-asset-id="${esc(a.assetId)}">OK（承認）</button>` : ""}
             <button type="button" class="btn btn-sm btn-iron js-media-toggle-edit" data-asset-id="${esc(a.assetId)}">${isEditOpen ? "閉じる" : "修正依頼"}</button>
             ${a.externalPreviewUrl ? `<a class="btn btn-sm btn-ghost" href="${esc(safeUrl(a.externalPreviewUrl))}" target="_blank" rel="noopener noreferrer">試写</a>` : ""}
+            <button type="button" class="btn btn-sm btn-danger js-media-discard" data-asset-id="${esc(a.assetId)}">不要・削除</button>
           </div>
           ${isEditOpen ? `
             <form class="inline-form js-media-edit-form" data-asset-id="${esc(a.assetId)}">
@@ -898,6 +899,7 @@
             <button type="button" class="btn btn-sm btn-iron js-queue-expand" data-queue-key="${esc(it.accountId)}:${esc(it.id)}">
               ${isExp ? "編集を閉じる" : "文面・日時を編集"}
             </button>
+            ${it.status !== "completed" && it.status !== "running" ? `<button type="button" class="btn btn-sm btn-danger js-queue-delete" data-account-id="${esc(it.accountId)}" data-item-id="${esc(it.id)}">削除</button>` : ""}
           </div>
           ${isExp ? `
             <form class="inline-form js-queue-save-form" data-account-id="${esc(it.accountId)}" data-item-id="${esc(it.id)}" data-updated-at="${esc(it.updatedAt || "")}">
@@ -1442,6 +1444,78 @@
         const aid = mToggle.dataset.assetId;
         state.expandedMediaEditId = state.expandedMediaEditId === aid ? null : aid;
         renderInspector();
+        return;
+      }
+
+      // Media discard (2-tap confirm, 5s arm window)
+      const mDiscard = ev.target.closest(".js-media-discard");
+      if (mDiscard) {
+        const armedUntil = Number(mDiscard.dataset.armedUntil || 0);
+        if (armedUntil <= Date.now()) {
+          mDiscard.dataset.armedUntil = String(Date.now() + 5000);
+          mDiscard.classList.add("is-armed");
+          mDiscard.textContent = "本当に削除？もう一度押す";
+          window.setTimeout(() => {
+            if (mDiscard.isConnected && !mDiscard.disabled && Number(mDiscard.dataset.armedUntil || 0) <= Date.now()) {
+              mDiscard.dataset.armedUntil = "";
+              mDiscard.classList.remove("is-armed");
+              mDiscard.textContent = "不要・削除";
+            }
+          }, 5100);
+          return;
+        }
+        mDiscard.dataset.armedUntil = "";
+        mDiscard.classList.remove("is-armed");
+        mDiscard.disabled = true;
+        mDiscard.textContent = "削除中…";
+        try {
+          const res = await apiFetch(`/api/desk/sns/media/${encodeURIComponent(mDiscard.dataset.assetId)}/review`, {
+            method: "POST",
+            body: JSON.stringify({ action: "discard", project_id: pid }),
+          });
+          showToast(res.message || "不要な作品を一覧から削除しました。");
+          await refreshDeskState(true);
+        } catch (err) {
+          showToast(`削除エラー：${err.message}`);
+          mDiscard.disabled = false;
+          mDiscard.textContent = "不要・削除";
+        }
+        return;
+      }
+
+      // Queue delete (2-tap confirm, 5s arm window)
+      const qDel = ev.target.closest(".js-queue-delete");
+      if (qDel) {
+        const armedUntil = Number(qDel.dataset.armedUntil || 0);
+        if (armedUntil <= Date.now()) {
+          qDel.dataset.armedUntil = String(Date.now() + 5000);
+          qDel.classList.add("is-armed");
+          qDel.textContent = "本当に削除？もう一度押す";
+          window.setTimeout(() => {
+            if (qDel.isConnected && !qDel.disabled && Number(qDel.dataset.armedUntil || 0) <= Date.now()) {
+              qDel.dataset.armedUntil = "";
+              qDel.classList.remove("is-armed");
+              qDel.textContent = "削除";
+            }
+          }, 5100);
+          return;
+        }
+        qDel.dataset.armedUntil = "";
+        qDel.classList.remove("is-armed");
+        qDel.disabled = true;
+        qDel.textContent = "削除中…";
+        try {
+          const res = await apiFetch(
+            `/api/desk/sns/queue/${encodeURIComponent(qDel.dataset.accountId)}/${encodeURIComponent(qDel.dataset.itemId)}`,
+            { method: "DELETE" }
+          );
+          showToast(res.message || "予約を削除しました。");
+          await refreshDeskState(true);
+        } catch (err) {
+          showToast(`削除エラー：${err.message}`);
+          qDel.disabled = false;
+          qDel.textContent = "削除";
+        }
         return;
       }
 
