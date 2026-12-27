@@ -1,11 +1,11 @@
-const CACHE_NAME = 'fascia-3d-v20261126a';
+const CACHE_NAME = 'fascia-3d-v20261228-kinematics-v2';
 const APP_SCOPE_PATH = new URL('./', self.location.href).pathname;
 const EXCLUDED_PATHS = ['/studio.html', '/VideoMasterStudio.html'];
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches
       .open(CACHE_NAME)
-      .then((cache) => cache.addAll(['./favicon.svg', './manifest.json']).catch(() => {}))
+      .then((cache) => cache.addAll(['./favicon.svg', './manifest.json?v=20261228k']).catch(() => {}))
       .then(() => self.skipWaiting()),
   );
 });
@@ -25,6 +25,9 @@ self.addEventListener('activate', (event) => {
 });
 function isExcluded(url) {
   const lowerPath = url.pathname.toLowerCase();
+  if (lowerPath.includes('/audio/') || /\.(mp3|m4a|wav|ogg)$/i.test(lowerPath)) {
+    return true;
+  }
   return EXCLUDED_PATHS.some((p) => lowerPath.endsWith(p.toLowerCase()));
 }
 function isImmutableOrModelAsset(url, isSameOrigin) {

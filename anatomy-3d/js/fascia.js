@@ -1,9 +1,9 @@
-import * as posture from './posture.js?v=20261123c';
+import * as posture from './posture.js?v=20261228k';
 import {
   createSelfCareGuide3D,
   sampleSurfaceStrokeByRaycaster,
   resolveCareProfile,
-} from './selfcare_guide3d.js?v=20261123c';
+} from './selfcare_guide3d.js?v=20261228k';
 const POSE_GLSL =
   typeof posture.POSE_GLSL === 'string' && posture.POSE_GLSL.includes('poseDeform')
     ? posture.POSE_GLSL
@@ -173,7 +173,8 @@ const OVERLAY_FS = /* glsl */ `
   uniform float uFade;
   uniform float uProgress;
   uniform float uSize;
-  uniform float uRole;         // 0: ライン経線シース, 1: 🔴shortenCore, 2: 🌹shortenLinked, 3: 🔵lengthenAntagonist, 4: 🩵lengthenLinked
+  uniform float uDarkTheme;
+  uniform float uRole;         // 0: ライン経線シース, 1: shortenCore, 2: shortenLinked, 3: lengthenAntagonist, 4: lengthenLinked
   uniform float uTierWeight;   // 各段階の重み 0..1
   uniform float uLineWave;     // -1(伸び縦スジ) .. +1(縮み横じわ) ライン経線呼吸波
   uniform float uLayerAlpha;   // 2層シースルー／表層・深層フィルタ係数 0..1
@@ -190,20 +191,20 @@ const OVERLAY_FS = /* glsl */ `
   uniform float uHasSpot;
   uniform float uContractCycle;
   uniform vec3 uColor;
-  uniform vec3 uCoreDark;        // #6B0F1A 深いボルドールビー陰影
-  uniform vec3 uCoreMid;         // #B91C1C 深紅ルビー
-  uniform vec3 uCoreHot;         // #DC2626 コアクリムゾンレッド
-  uniform vec3 uCoreRose;        // #F87171 横じわ尾根のソフトコーラルローズ
-  uniform vec3 uLinkRedDark;     // #9F1239 深いローズクリムゾン陰影
-  uniform vec3 uLinkRedMid;      // #E11D48 鮮やかなローズクリムゾン
-  uniform vec3 uLinkRedBright;   // #F43F5E ブライトローズレッド
-  uniform vec3 uLinkRedRidge;    // #FDA4AF 連動横じわ尾根のローズピンク
-  uniform vec3 uAntagBlueDark;   // #1E3A8A 深いロイヤルコバルト陰影
-  uniform vec3 uAntagBlueMid;    // #1D4ED8 ロイヤルコバルトブルー
-  uniform vec3 uAntagBlueRidge;  // #93C5FD 縦スジコラーゲンハイライト
-  uniform vec3 uLinkBlueDark;    // #075985 深いセルリアン陰影
-  uniform vec3 uLinkBlueMid;     // #0284C7 セルリアンスカイブルー
-  uniform vec3 uLinkBlueRidge;   // #7DD3FC 連動縦スジスカイハイライト
+  uniform vec3 uCoreDark;
+  uniform vec3 uCoreMid;
+  uniform vec3 uCoreHot;
+  uniform vec3 uCoreRose;
+  uniform vec3 uLinkRedDark;
+  uniform vec3 uLinkRedMid;
+  uniform vec3 uLinkRedBright;
+  uniform vec3 uLinkRedRidge;
+  uniform vec3 uAntagBlueDark;
+  uniform vec3 uAntagBlueMid;
+  uniform vec3 uAntagBlueRidge;
+  uniform vec3 uLinkBlueDark;
+  uniform vec3 uLinkBlueMid;
+  uniform vec3 uLinkBlueRidge;
   uniform vec3 uAxisL;
   uniform vec3 uAxisR;
   uniform vec3 uCenterL;
@@ -215,11 +216,6 @@ const OVERLAY_FS = /* glsl */ `
   varying vec3 vWPos;
   varying vec3 vWNormal;
   ${GLSL_NOISE}
-  float fxLine(float x, float w) {
-    float d = abs(fract(x + 0.5) - 0.5);
-    float fw = max(fwidth(x), 1e-4);
-    return 1.0 - smoothstep(w, w + fw * 1.5, d);
-  }
   vec3 fxPerturb(vec3 pos, vec3 n, float h) {
     vec3 dpx = dFdx(pos);
     vec3 dpy = dFdy(pos);
@@ -228,8 +224,10 @@ const OVERLAY_FS = /* glsl */ `
     vec3 r1 = cross(dpy, n);
     vec3 r2 = cross(n, dpx);
     float det = dot(dpx, r1);
+    float safeDet = max(abs(det), 1e-5);
     vec3 grad = sign(det) * (dhx * r1 + dhy * r2);
-    return normalize(abs(det) * n - grad);
+    vec3 outN = n * safeDet - grad * 0.80;
+    return length(outN) > 1e-6 ? normalize(outN) : n;
   }
   void main() {
     if (uLayerAlpha <= 0.001) discard;
@@ -238,7 +236,7 @@ const OVERLAY_FS = /* glsl */ `
     float chir = mix(-1.0, 1.0, isL);
     vec3 axis = normalize(mix(uAxisR, uAxisL, isL));
     vec3 ctr = mix(uCenterR, uCenterL, isL);
-    vec3 N = normalize(vWNormal);
+    vec3 N0 = normalize(vWNormal);
     vec3 V = normalize(cameraPosition - vWPos);
     vec3 r = vWPos - ctr;
     float s = dot(r, axis);
@@ -247,111 +245,97 @@ const OVERLAY_FS = /* glsl */ `
     vec3 b2 = cross(axis, b1);
     float c1 = dot(r, b1);
     float c2 = dot(r, b2);
-    float wA = pow(abs(dot(N, b2)), 2.0) + 1e-3;
-    float wB = pow(abs(dot(N, b1)), 2.0) + 1e-3;
+    float wA = pow(abs(dot(N0, b2)), 2.0) + 1e-3;
+    float wB = pow(abs(dot(N0, b1)), 2.0) + 1e-3;
     float tc = (c1 * wA + c2 * wB) / (wA + wB);
-    float n1 = fxNoise(vWPos * 5.0);
-    float facing = clamp(dot(N, V), 0.0, 1.0);
-    float rim = pow(1.0 - facing, 2.20);
-    vec3 L = normalize(V * 0.7 + vec3(0.2, 0.75, 0.3));
-    float dif0 = max(dot(N, L), 0.0);
+    float n1 = fxNoise(vWPos * 6.0);
     float relAmt = clamp(uRelease, 0.0, 1.0);
-    float prog = clamp(uProgress, 0.0, 1.0);
     float cyc = clamp(uContractCycle, 0.0, 1.0);
     float sNorm = clamp(s / max(uSize * 0.68, 0.14), -1.0, 1.0);
     float absS = abs(sNorm);
-    float bellyFocus = clamp(1.0 - (0.32 + 0.22 * cyc) * absS * absS, 0.0, 1.0);
-    float endBellyMask = 1.0 - 0.38 * smoothstep(0.82, 1.0, absS);
-    float lockAmt = 0.0;
-    float lockAge = 0.0;
-    if (uLockMax > 0.001) {
-      vec3 org = mix(uLockOrigR, uLockOrigL, isL);
-      vec2 nf = mix(uLockRange.xy, uLockRange.zw, isL);
-      float d = distance(vWPos, org) + (fxNoise(vWPos * 9.0) - 0.5) * 0.12;
-      float front = mix(nf.x - 0.04, nf.y + 0.05, uLock);
-      lockAmt = smoothstep(front + 0.04, front - 0.04, d) * uLockMax * (1.0 - 0.78 * relAmt);
-      lockAge = clamp((front - d) / max(0.35 * (nf.y - nf.x), 0.06), 0.0, 1.0);
-    }
-    vec3 col = vec3(0.0);
-    float rawAlpha = 0.0;
+    float endSoft = 1.0 - 0.34 * smoothstep(0.78, 1.0, absS);
     float tierW = clamp(uTierWeight, 0.0, 1.0);
-    float fiberLong = fxLine(tc * 36.0 + n1 * 0.12, 0.16);
-    float paperGrain = (fxNoise(vWPos * 11.0) - 0.5) * 0.10 + (n1 - 0.5) * 0.08;
-    float washLight = clamp(0.36 + 0.44 * bellyFocus + 0.24 * dif0 + paperGrain, 0.0, 1.0);
-    vec3 reliefSage = mix(vec3(0.42, 0.56, 0.44), vec3(0.76, 0.84, 0.74), clamp(0.45 + 0.35 * dif0 + 0.20 * bellyFocus, 0.0, 1.0));
+    float diagShort1 = s * 46.0 - chir * tc * 32.0 - uTime * 0.92 + n1 * 1.1;
+    float diagShort2 = s * 82.0 + chir * tc * 24.0 - uTime * 1.18;
+    float shortWave = 0.5 + 0.5 * (sin(diagShort1) * 0.65 + sin(diagShort2) * 0.35);
+    float shortCrest = pow(shortWave, 2.0);
+    float diagLong1 = tc * 48.0 + s * 20.0 - uTime * 0.85 + n1 * 0.8;
+    float diagLong2 = tc * 88.0 - s * 16.0 - uTime * 1.05;
+    float longWave = 0.5 + 0.5 * (sin(diagLong1) * 0.64 + sin(diagLong2) * 0.36);
+    float longCrest = pow(longWave, 1.9);
+    float isStretchRole = step(2.5, uRole);
+    float isActiveRole = step(0.5, uRole);
+    float activeCrest = mix(shortCrest, longCrest, isStretchRole);
+    float wH = mix(0.0018, 0.0044, isActiveRole) * activeCrest;
+    vec3 N = fxPerturb(vWPos, N0, wH);
+    float facing = clamp(abs(dot(N, V)), 0.0, 1.0);
+    float fresnel = pow(1.0 - facing, 2.15);
+    float silkRim = pow(1.0 - facing, 1.50);
+    vec3 LKey = normalize(vec3(-0.46, 0.72, 0.52));
+    vec3 LRim = normalize(vec3(0.20, 0.52, -0.82));
+    float dif0 = clamp(dot(N, LKey) * 0.5 + 0.5, 0.0, 1.0);
+    vec3 H = normalize(LKey + V);
+    float silkSheen = pow(max(dot(N, H), 0.0), 22.0) * (0.40 + 0.60 * silkRim);
+    float rimLit = max(dot(N, LRim), 0.0);
+    vec3 pearlLight = mix(vec3(0.78, 0.72, 0.63), vec3(0.95, 0.91, 0.84), dif0);
+    vec3 pearlDark  = mix(vec3(0.56, 0.62, 0.59), vec3(0.88, 0.92, 0.89), dif0);
+    vec3 pearlBase  = mix(pearlLight, pearlDark, uDarkTheme);
+    vec3 pearlSpec  = mix(vec3(0.96, 0.93, 0.86), vec3(0.90, 0.96, 0.93), uDarkTheme);
+    vec3 reliefSage = mix(vec3(0.24, 0.40, 0.30), vec3(0.60, 0.74, 0.64), dif0);
+    vec3 col = pearlBase;
+    float rawAlpha = 0.0;
     if (uRole < 0.5) {
-      float nonSpotSheet = (uHasSpot > 0.5 && uSelected < 0.5) ? 0.28 : 1.0;
+      float nonSpotSheet = (uHasSpot > 0.5 && uSelected < 0.5) ? 0.24 : 1.0;
       float sheetMask = uFiber * nonSpotSheet;
       if (sheetMask > 0.001) {
-        vec3 shadeCol = uColor * 0.68;
-        vec3 midCol   = mix(uColor, vec3(0.96, 0.93, 0.86), 0.18);
-        vec3 edgeInk  = uColor * 0.42;
-        vec3 sheetCol = mix(shadeCol, midCol, washLight);
-        sheetCol = mix(sheetCol, edgeInk, rim * 0.36);
-        col = sheetCol;
-        rawAlpha = sheetMask * (0.66 + 0.14 * bellyFocus + 0.14 * rim) * endBellyMask;
+        vec3 lineTint = mix(pearlBase, uColor, 0.44);
+        col = mix(lineTint, pearlSpec, clamp(activeCrest * 0.28 + fresnel * 0.45, 0.0, 0.76));
+        rawAlpha = sheetMask * (0.14 + 0.16 * fresnel + 0.07 * activeCrest) * endSoft;
       }
+    } else if (uRole < 1.5) {
+      float wStr = max(uWrinkle, tierW * 0.92);
+      vec3 redTint = mix(uCoreDark, uCoreHot, 0.35 + 0.65 * dif0);
+      vec3 silkCol = mix(redTint, pearlBase, 0.26);
+      silkCol = mix(silkCol, uCoreRose, clamp(shortCrest * 0.50 + fresnel * 0.30, 0.0, 0.78));
+      if (relAmt > 0.001) silkCol = mix(silkCol, reliefSage, clamp(relAmt * 0.72, 0.0, 0.76));
+      col = silkCol;
+      rawAlpha = wStr * (0.14 + 0.09 * shortCrest + 0.16 * fresnel + 0.04 * cyc) * endSoft;
+    } else if (uRole < 2.5) {
+      float lStr = max(max(uWrinkle, uYore), tierW * 0.84);
+      vec3 redLink = mix(uLinkRedDark, uLinkRedBright, 0.35 + 0.65 * dif0);
+      vec3 silkCol = mix(redLink, pearlBase, 0.34);
+      silkCol = mix(silkCol, uLinkRedRidge, clamp(shortCrest * 0.46 + fresnel * 0.30, 0.0, 0.76));
+      if (relAmt > 0.001) silkCol = mix(silkCol, reliefSage, clamp(relAmt * 0.68, 0.0, 0.72));
+      col = silkCol;
+      rawAlpha = lStr * (0.11 + 0.08 * shortCrest + 0.14 * fresnel) * endSoft;
+    } else if (uRole < 3.5) {
+      float sStr = max(uStretch, tierW * 0.90);
+      vec3 blueTint = mix(uAntagBlueDark, uAntagBlueMid, 0.35 + 0.65 * dif0);
+      vec3 silkCol = mix(blueTint, pearlBase, 0.26);
+      silkCol = mix(silkCol, uAntagBlueRidge, clamp(longCrest * 0.50 + fresnel * 0.32, 0.0, 0.80));
+      col = silkCol;
+      rawAlpha = sStr * (0.14 + 0.09 * longCrest + 0.16 * fresnel + 0.03 * cyc) * endSoft;
+    } else {
+      float cStr = max(uStretch, tierW * 0.82);
+      vec3 blueLink = mix(uLinkBlueDark, uLinkBlueMid, 0.35 + 0.65 * dif0);
+      vec3 silkCol = mix(blueLink, pearlBase, 0.34);
+      silkCol = mix(silkCol, uLinkBlueRidge, clamp(longCrest * 0.46 + fresnel * 0.32, 0.0, 0.78));
+      col = silkCol;
+      rawAlpha = cStr * (0.11 + 0.08 * longCrest + 0.14 * fresnel) * endSoft;
     }
-    else if (uRole < 1.5) {
-      float wStr = max(uWrinkle, tierW * 0.94);
-      float coreWash = clamp(0.46 * bellyFocus + 0.28 * dif0 + 0.16 * cyc + 0.14 * lockAge + paperGrain, 0.0, 1.0);
-      vec3 wCol = mix(uCoreDark, uCoreMid, smoothstep(0.08, 0.58, coreWash));
-      wCol = mix(wCol, uCoreHot, smoothstep(0.35, 0.88, coreWash));
-      wCol = mix(wCol, uCoreRose, clamp(0.28 * bellyFocus * dif0, 0.0, 0.42));
-      wCol = mix(wCol, uCoreDark * 0.78, rim * 0.38);
-      if (relAmt > 0.001) {
-        wCol = mix(wCol, reliefSage, clamp(relAmt * 0.82, 0.0, 0.85));
-      }
-      col = wCol;
-      rawAlpha = clamp(wStr * (0.76 + 0.10 * bellyFocus + 0.12 * rim) * endBellyMask, 0.0, 0.88);
-    }
-    else if (uRole < 2.5) {
-      float lStr = max(max(uWrinkle, uYore), tierW * 0.88);
-      float ambMix = clamp(0.44 * bellyFocus + 0.32 * dif0 + 0.16 * cyc + paperGrain, 0.0, 1.0);
-      vec3 rCol = mix(uLinkRedDark, uLinkRedMid, smoothstep(0.06, 0.62, ambMix));
-      rCol = mix(rCol, uLinkRedBright, smoothstep(0.38, 0.90, ambMix));
-      rCol = mix(rCol, uLinkRedRidge, clamp(0.22 * bellyFocus * dif0, 0.0, 0.34));
-      rCol = mix(rCol, uLinkRedDark * 0.82, rim * 0.34);
-      if (relAmt > 0.001) {
-        rCol = mix(rCol, reliefSage, clamp(relAmt * 0.78, 0.0, 0.82));
-      }
-      col = rCol;
-      rawAlpha = clamp(lStr * (0.64 + 0.10 * bellyFocus + 0.12 * rim) * endBellyMask, 0.0, 0.78);
-    }
-    else if (uRole < 3.5) {
-      float sStr = max(uStretch, tierW * 0.92);
-      float terraMix = clamp(0.42 * bellyFocus + 0.36 * dif0 + 0.14 * cyc + paperGrain, 0.0, 1.0);
-      vec3 bCol = mix(uAntagBlueDark, uAntagBlueMid, smoothstep(0.08, 0.68, terraMix));
-      bCol = mix(bCol, uAntagBlueRidge, clamp(0.30 * dif0 + 0.16 * bellyFocus, 0.0, 0.46));
-      bCol = mix(bCol, uAntagBlueDark * 0.80, rim * 0.36);
-      col = bCol;
-      rawAlpha = clamp(sStr * (0.70 + 0.10 * bellyFocus + 0.12 * rim) * endBellyMask, 0.0, 0.84);
-    }
-    else {
-      float cStr = max(uStretch, tierW * 0.86);
-      float coralMix = clamp(0.40 * bellyFocus + 0.38 * dif0 + paperGrain, 0.0, 1.0);
-      vec3 iCol = mix(uLinkBlueDark, uLinkBlueMid, smoothstep(0.08, 0.70, coralMix));
-      iCol = mix(iCol, uLinkBlueRidge, clamp(0.28 * dif0 + 0.14 * bellyFocus, 0.0, 0.42));
-      iCol = mix(iCol, uLinkBlueDark * 0.82, rim * 0.32);
-      col = iCol;
-      rawAlpha = clamp(cStr * (0.56 + 0.10 * bellyFocus + 0.12 * rim) * endBellyMask, 0.0, 0.72);
-    }
+    col += pearlSpec * (silkSheen * 0.26 + fresnel * rimLit * mix(0.08, 0.20, uDarkTheme));
     if (uSelected > 0.5) {
-      float pulse = 0.5 + 0.5 * sin(uTime * 4.6);
-      float selRim = pow(1.0 - facing, 1.65);
-      vec3 spotCore = (uRole >= 2.5)
-        ? vec3(0.02, 0.26, 0.96)
-        : vec3(0.90, 0.06, 0.04);
-      spotCore = mix(spotCore, reliefSage, relAmt * 0.72);
-      vec3 litCore = spotCore * (0.88 + 0.34 * dif0) * (0.88 + 0.28 * pulse);
-      vec3 darkEdge = spotCore * 0.30;
-      vec3 glowCol = mix(litCore, darkEdge, clamp(selRim * 0.56, 0.0, 0.72));
-      col = mix(col, clamp(glowCol, 0.0, 1.0), 0.92);
-      rawAlpha = clamp(0.84 + 0.12 * selRim + 0.04 * pulse, 0.0, 0.97);
+      float pulse = 0.5 + 0.5 * sin(uTime * 3.0);
+      float selRim = pow(1.0 - facing, 1.90);
+      vec3 spotTint = (uRole >= 2.5) ? uAntagBlueRidge : uCoreRose;
+      spotTint = mix(spotTint, reliefSage, relAmt * 0.65);
+      col = mix(col, mix(spotTint, pearlSpec, 0.35), clamp(selRim * 0.45 + activeCrest * 0.24, 0.0, 0.65));
+      rawAlpha = max(rawAlpha, 0.14 + 0.18 * selRim + 0.06 * activeCrest + 0.03 * pulse);
     }
-    float nonSelDim = (uHasSpot > 0.5 && uSelected < 0.5) ? 0.14 : 1.0;
+    float nonSelDim = (uHasSpot > 0.5 && uSelected < 0.5) ? 0.18 : 1.0;
     vec3 clampedCol = clamp(col, 0.0, 1.0);
-    float alpha = clamp(rawAlpha * 1.16 * sideW * uFade * nonSelDim * uLayerAlpha, 0.0, 0.95);
+    float alpha = clamp(rawAlpha * sideW * uFade * nonSelDim * uLayerAlpha, 0.0, 0.38);
+    if (alpha < 0.005) discard;
     gl_FragColor = vec4(clampedCol, alpha);
     #include <colorspace_fragment>
     gl_FragColor.rgb *= gl_FragColor.a;
@@ -370,12 +354,11 @@ const SHEET_VS = /* glsl */ `
     vUv = uv;
     vec4 wp = modelMatrix * vec4(position, 1.0);
     vec3 n = normalize(mat3(modelMatrix) * normal);
-    float cyc = clamp(uContractCycle, 0.0, 1.0);
     float mLocal = mix(uModeA, uModeB, smoothstep(0.15, 0.85, uv.y));
     float shortW = clamp(-mLocal, 0.0, 1.0);
     float longW  = clamp(mLocal, 0.0, 1.0);
     float spanEnv = sin(uv.y * 3.14159265);
-    float wavePleat = 0.0;
+    float wavePleat = sin(uv.y * 28.0 - abs(uv.x - 0.5) * 10.0 - uTime * 0.92) * 0.0014 * shortW * spanEnv;
     float tautPull  = -0.0005 * longW * spanEnv;
     vec3 restP = wp.xyz + n * (wavePleat + tautPull);
     vWNormal = poseDeformNormal(restP, n);
@@ -393,6 +376,7 @@ const SHEET_FS = /* glsl */ `
   uniform float uModeB;
   uniform float uAlpha;
   uniform float uLayerAlpha;
+  uniform float uDarkTheme;
   uniform float uTime;
   uniform float uFade;
   uniform float uProgress;
@@ -401,11 +385,6 @@ const SHEET_FS = /* glsl */ `
   varying vec3 vWPos;
   varying vec3 vWNormal;
   ${GLSL_NOISE}
-  float fxSheetLine(float x, float w) {
-    float d = abs(fract(x + 0.5) - 0.5);
-    float fw = max(fwidth(x), 1e-4);
-    return 1.0 - smoothstep(w, w + fw * 1.5, d);
-  }
   vec3 fxSheetPerturb(vec3 pos, vec3 n, float h) {
     vec3 dpx = dFdx(pos);
     vec3 dpy = dFdy(pos);
@@ -414,34 +393,61 @@ const SHEET_FS = /* glsl */ `
     vec3 r1 = cross(dpy, n);
     vec3 r2 = cross(n, dpx);
     float det = dot(dpx, r1);
+    float safeDet = max(abs(det), 1e-5);
     vec3 grad = sign(det) * (dhx * r1 + dhy * r2);
-    return normalize(abs(det) * n - grad);
+    vec3 outN = n * safeDet - grad * 0.85;
+    return length(outN) > 1e-6 ? normalize(outN) : n;
   }
   void main() {
     if (uLayerAlpha <= 0.001) discard;
-    float edgeU = smoothstep(0.0, 0.15, vUv.x) * smoothstep(0.0, 0.15, 1.0 - vUv.x);
+    float edgeU = smoothstep(0.0, 0.16, vUv.x) * smoothstep(0.0, 0.16, 1.0 - vUv.x);
     float edgeV = smoothstep(0.0, 0.14, vUv.y) * smoothstep(0.0, 0.14, 1.0 - vUv.y);
-    if (edgeU * edgeV <= 0.002) discard;
-    vec3 N = normalize(vWNormal);
-    if (!gl_FrontFacing) N = -N;
+    if (edgeU * edgeV <= 0.003) discard;
+    vec3 N0 = normalize(vWNormal);
+    if (!gl_FrontFacing) N0 = -N0;
     vec3 V = normalize(cameraPosition - vWPos);
-    float facing = clamp(abs(dot(N, V)), 0.0, 1.0);
-    float rim = pow(1.0 - facing, 2.0);
-    vec3 L = normalize(V * 0.7 + vec3(0.2, 0.75, 0.3));
-    float cyc = clamp(uContractCycle, 0.0, 1.0);
     float tV = smoothstep(0.12, 0.88, vUv.y);
-    vec3 baseCol = mix(uColorA, uColorB, tV);
-    vec3 ridgeCol = mix(uRidgeA, uRidgeB, tV);
-    float n1 = fxNoise(vWPos * 7.5);
-    float dif = max(dot(N, L), 0.0);
+    float mLocal = mix(uModeA, uModeB, tV);
+    float shortW = clamp(-mLocal, 0.0, 1.0);
+    float longW  = clamp(mLocal, 0.0, 1.0);
+    float n1 = fxNoise(vWPos * 7.0);
+    float uSym = abs(vUv.x - 0.5);
+    float diagShort = 0.5 + 0.5 * (
+      sin(vUv.y * 42.0 - uSym * 20.0 - uTime * 0.92 + n1 * 0.8) * 0.65 +
+      sin(vUv.y * 76.0 + (vUv.x - 0.5) * 16.0 - uTime * 1.15) * 0.35
+    );
+    float diagLong = 0.5 + 0.5 * (
+      sin(vUv.x * 38.0 + vUv.y * 18.0 - uTime * 0.85 + n1 * 0.6) * 0.65 +
+      sin(vUv.x * 70.0 - vUv.y * 14.0 - uTime * 1.05) * 0.35
+    );
+    float wrinkleMix = mix(diagLong, diagShort, smoothstep(-0.2, 0.2, shortW - longW));
+    float wrinkleCrest = pow(wrinkleMix, 1.95);
+    vec3 N = fxSheetPerturb(vWPos, N0, wrinkleCrest * 0.0046);
+    float facing = clamp(abs(dot(N, V)), 0.0, 1.0);
+    float fresnel = pow(1.0 - facing, 2.05);
+    float silkRim = pow(1.0 - facing, 1.45);
+    vec3 LKey = normalize(vec3(-0.46, 0.72, 0.52));
+    vec3 LRim = normalize(vec3(0.20, 0.52, -0.82));
+    float dif = clamp(dot(N, LKey) * 0.5 + 0.5, 0.0, 1.0);
+    vec3 H = normalize(LKey + V);
+    float silkSheen = pow(max(dot(N, H), 0.0), 22.0) * (0.42 + 0.58 * silkRim);
+    float rimLit = max(dot(N, LRim), 0.0);
+    vec3 pearlBase = mix(
+      mix(vec3(0.79, 0.73, 0.64), vec3(0.95, 0.91, 0.85), dif),
+      mix(vec3(0.58, 0.64, 0.61), vec3(0.89, 0.93, 0.90), dif),
+      uDarkTheme
+    );
+    vec3 pearlSpec = mix(vec3(0.97, 0.94, 0.88), vec3(0.92, 0.97, 0.94), uDarkTheme);
+    vec3 baseTint = mix(uColorA, uColorB, tV);
+    vec3 ridgeTint = mix(uRidgeA, uRidgeB, tV);
+    vec3 col = mix(pearlBase, baseTint * (0.68 + 0.42 * dif), 0.46);
+    col = mix(col, mix(ridgeTint, pearlSpec, 0.50), clamp(wrinkleCrest * 0.52 + fresnel * 0.34, 0.0, 0.82));
+    col += pearlSpec * (silkSheen * 0.28 + fresnel * rimLit * mix(0.08, 0.20, uDarkTheme));
     float centerBand = sin(vUv.x * 3.14159265);
-    float wash = clamp(0.38 + 0.38 * dif + 0.18 * centerBand + (n1 - 0.5) * 0.10, 0.0, 1.0);
-    vec3 col = mix(baseCol * 0.78, baseCol * 1.04, wash);
-    col = mix(col, ridgeCol, clamp(0.24 * dif * centerBand, 0.0, 0.36));
-    col = mix(col, baseCol * 0.58, rim * 0.34);
-    float texAlpha = 0.62 + 0.14 * centerBand + 0.14 * rim;
+    float texAlpha = 0.22 + 0.10 * wrinkleCrest + 0.18 * fresnel + 0.04 * centerBand;
     vec3 clampedCol = clamp(col, 0.0, 1.0);
-    float alpha = clamp(texAlpha * edgeU * edgeV * uAlpha * uLayerAlpha * uFade, 0.0, 0.84);
+    float alpha = clamp(texAlpha * edgeU * edgeV * uAlpha * uLayerAlpha * uFade, 0.0, 0.44);
+    if (alpha < 0.005) discard;
     gl_FragColor = vec4(clampedCol, alpha);
     #include <colorspace_fragment>
     gl_FragColor.rgb *= gl_FragColor.a;
@@ -529,20 +535,53 @@ export function createFascia({ THREE, scene, getMeshes, getCenter, getBasis }) {
     uLockG: { value: 0 },
     uProgress: { value: 0 },
     uHasSpot: { value: 0 },
-    uCoreDark: { value: new THREE.Color('#752C1E') },
-    uCoreMid: { value: new THREE.Color('#B95C48') },
-    uCoreHot: { value: new THREE.Color('#CC6F5B') },
-    uCoreRose: { value: new THREE.Color('#E5A898') },
-    uLinkRedDark: { value: new THREE.Color('#8F3E2E') },
-    uLinkRedMid: { value: new THREE.Color('#CA7562') },
-    uLinkRedBright: { value: new THREE.Color('#D88977') },
-    uLinkRedRidge: { value: new THREE.Color('#EBB7A9') },
-    uAntagBlueDark: { value: new THREE.Color('#264C69') },
-    uAntagBlueMid: { value: new THREE.Color('#4F84AA') },
-    uAntagBlueRidge: { value: new THREE.Color('#9DC1DB') },
-    uLinkBlueDark: { value: new THREE.Color('#355D7B') },
-    uLinkBlueMid: { value: new THREE.Color('#6A99BA') },
-    uLinkBlueRidge: { value: new THREE.Color('#B4D0E4') },
+    uDarkTheme: { value: scene?.userData?.isDarkTheme ? 1.0 : 0.0 },
+    uCoreDark: { value: new THREE.Color('#7C2719') },
+    uCoreMid: { value: new THREE.Color('#C04D37') },
+    uCoreHot: { value: new THREE.Color('#D4624B') },
+    uCoreRose: { value: new THREE.Color('#F2C1B3') },
+    uLinkRedDark: { value: new THREE.Color('#8D3727') },
+    uLinkRedMid: { value: new THREE.Color('#CA634E') },
+    uLinkRedBright: { value: new THREE.Color('#DA7C68') },
+    uLinkRedRidge: { value: new THREE.Color('#F4CCC0') },
+    uAntagBlueDark: { value: new THREE.Color('#234466') },
+    uAntagBlueMid: { value: new THREE.Color('#4776A2') },
+    uAntagBlueRidge: { value: new THREE.Color('#C0D9EE') },
+    uLinkBlueDark: { value: new THREE.Color('#305475') },
+    uLinkBlueMid: { value: new THREE.Color('#5C8BB2') },
+    uLinkBlueRidge: { value: new THREE.Color('#CDE0F0') },
+  };
+  const syncDarkThemeFromScene = () => {
+    if (scene && scene.userData && typeof scene.userData.isDarkTheme === 'boolean') {
+      shared.uDarkTheme.value = scene.userData.isDarkTheme ? 1.0 : 0.0;
+    }
+  };
+  if (scene && scene.userData) {
+    const prevHook = scene.userData.onDarkThemeChange;
+    scene.userData.onDarkThemeChange = (isDark) => {
+      shared.uDarkTheme.value = isDark ? 1.0 : 0.0;
+      if (typeof prevHook === 'function') prevHook(isDark);
+    };
+  }
+  const syncViewerRoles = () => {
+    const fn = scene?.userData?.syncViewerMuscleRoles;
+    if (typeof fn !== 'function') return;
+    if (!state.mode || state.mode === 'line') {
+      fn(null);
+      return;
+    }
+    const roleMap = new Map();
+    for (const [id, e] of state.muscles.entries()) {
+      if (e.role >= 1) {
+        roleMap.set(id, {
+          role: e.role,
+          sideL: e.u?.uSide?.value?.x ?? 1,
+          sideR: e.u?.uSide?.value?.y ?? 1,
+          release: e.u?.uRelease?.value ?? 0,
+        });
+      }
+    }
+    fn(roleMap);
   };
   const PREMUL = {
     transparent: true,
@@ -1103,6 +1142,7 @@ export function createFascia({ THREE, scene, getMeshes, getCenter, getBasis }) {
       uModeB: { value: -1 },
       uAlpha: { value: 0.78 },
       uLayerAlpha: { value: 1 },
+      uDarkTheme: shared.uDarkTheme,
       uTime: shared.uTime,
       uFade: shared.uFade,
       uProgress: shared.uProgress,
@@ -1254,6 +1294,7 @@ export function createFascia({ THREE, scene, getMeshes, getCenter, getBasis }) {
       uLockOrigR: { value: new V3() },
       uLockRange: { value: new THREE.Vector4(0, 1, 0, 1) },
       uSide: { value: new THREE.Vector2(1, 1) },
+      uDarkTheme: shared.uDarkTheme,
       uTime: shared.uTime,
       uFade: shared.uFade,
       uProgress: shared.uProgress,
@@ -1821,11 +1862,21 @@ export function createFascia({ THREE, scene, getMeshes, getCenter, getBasis }) {
         linkedLongIds = [...extraCool].slice(0, 2);
       }
     }
+    const muscleSides = spec.muscleSides && typeof spec.muscleSides === 'object' ? spec.muscleSides : null;
     const setup = (id, role, weight) => {
       const e = addMuscle(id);
       if (!e) return null;
       e.u.uColor.value.copy(lineColor);
-      e.u.uSide.value.copy(sideVec);
+      const ms = muscleSides?.[id];
+      if (ms === 'L') {
+        e.u.uSide.value.set(1, 0);
+      } else if (ms === 'R') {
+        e.u.uSide.value.set(0, 1);
+      } else if (ms === 'both') {
+        e.u.uSide.value.set(1, 1);
+      } else {
+        e.u.uSide.value.copy(sideVec);
+      }
       if (role > 0 && (e.role === 0 || role < e.role)) {
         e.role = role;
         e.tierWeight = weight;
@@ -2020,6 +2071,7 @@ export function createFascia({ THREE, scene, getMeshes, getCenter, getBasis }) {
       e.u.uSelected.value = 1.0;
       e.u.uSide.value.set(effectiveSide === 'R' ? 0 : 1, effectiveSide === 'L' ? 0 : 1);
     }
+    syncViewerRoles();
     commitNodes();
   }
   function clearTriggerPoint() {
@@ -2448,6 +2500,7 @@ export function createFascia({ THREE, scene, getMeshes, getCenter, getBasis }) {
     for (const e of state.muscles.values()) {
       if (e.u.uRelease) e.u.uRelease.value = 0;
     }
+    scene?.userData?.setViewerMuscleRelease?.(null, 0);
   }
   function updateReleaseTool(t, dt) {
     if (!releaseState.active || !selfCareGuide) return;
@@ -2458,11 +2511,13 @@ export function createFascia({ THREE, scene, getMeshes, getCenter, getBasis }) {
     if (entryMain && entryMain.u.uRelease) {
       entryMain.u.uRelease.value = relaxProgress;
     }
+    scene?.userData?.setViewerMuscleRelease?.(releaseState.muscleId, relaxProgress);
     if (releaseState.strokeTarget) {
       const entrySub = state.muscles.get(releaseState.strokeTarget);
       if (entrySub && entrySub.u.uRelease) {
         entrySub.u.uRelease.value = relaxProgress * 0.75;
       }
+      scene?.userData?.setViewerMuscleRelease?.(releaseState.strokeTarget, relaxProgress * 0.75);
     }
   }
   /** 固まりの広がり始め（前の chain 筋の中心）と、到達距離の範囲を求める */
@@ -2661,6 +2716,7 @@ export function createFascia({ THREE, scene, getMeshes, getCenter, getBasis }) {
       syncSheetUniforms();
     }
     syncMeshVisibility();
+    syncViewerRoles();
     updateNodes();
   }
   /** 0..1 癖を続けた時間（しわ → ねじれ → 固まり） */
@@ -2709,9 +2765,11 @@ export function createFascia({ THREE, scene, getMeshes, getCenter, getBasis }) {
     shared.uLockG.value = 0;
     shared.uProgress.value = 0;
     shared.uHasSpot.value = 0;
+    scene?.userData?.syncViewerMuscleRoles?.(null);
   }
   /** 毎フレーム（main.js → viewer.onFrame から） */
   function update(time, delta) {
+    syncDarkThemeFromScene();
     const rawDt = Math.min(0.1, Math.max(0, Number.isFinite(delta) ? delta : 1 / 60));
     const dt = state.paused ? 0 : rawDt;
     if (!state.paused) {
@@ -2725,6 +2783,9 @@ export function createFascia({ THREE, scene, getMeshes, getCenter, getBasis }) {
     if (state.nodeCount > 0 && !releaseState.active) {
       updateNodes();
     }
+  }
+  function setDarkTheme(isDark) {
+    shared.uDarkTheme.value = isDark ? 1.0 : 0.0;
   }
   function setMuscleOverlayVisible(visible) {
     state.muscleOverlayVisible = Boolean(visible);
@@ -2745,6 +2806,7 @@ export function createFascia({ THREE, scene, getMeshes, getCenter, getBasis }) {
     for (const m of ovMatPool) m.dispose();
     ovMatPool.length = 0;
     ovMeshPool.length = 0;
+    EMPTY_POOL_GEO.dispose();
     if (nodeGeo) {
       nodeGeo.dispose();
       nodeCore.material.dispose();
@@ -2771,6 +2833,7 @@ export function createFascia({ THREE, scene, getMeshes, getCenter, getBasis }) {
     showMuscleChain,
     setLayerFilter,
     getLayerFilter: () => state.layerMode,
+    setDarkTheme,
     setMuscleOverlayVisible,
     setPaused,
     addFasciaSheetBridge,

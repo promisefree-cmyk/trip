@@ -1,4 +1,10 @@
+// =============================================================================
+// fascia_envelope_defs.js — 全11アナトミートレイン筋膜ライン定義・42箇所骨ピン留め部・体表エンベロープ抽出
+// （unified_fascia_sheets.js 用の軽量コアモジュール：旧単体版の重複 242KB 読み込みを完全排除）
+// =============================================================================
+
 import * as THREE from 'three';
+
 export const BONE = Object.freeze({
   PELVIS: 0,
   LUMBAR: 1,
@@ -23,7 +29,9 @@ export const BONE = Object.freeze({
   RADIUS_L: 20,
   HAND_L: 21,
 });
+
 export const BONY_STATIONS = [
+  // 下肢・骨盤（右側）
   { id: 'mt5-r', label: '右 第5中足骨底（足の外側）', pos: [-0.48, -3.22, +0.02], bone: BONE.FOOT_R, lines: ['LL'] },
   { id: 'mt1-r', label: '右 第1中足骨底（足裏あぶみ・土踏まず）', pos: [-0.29, -3.18, +0.15], bone: BONE.FOOT_R, lines: ['LL', 'SPL', 'SFL', 'DFL'] },
   { id: 'calc-r', label: '右 踵骨（かかとの付着部）', pos: [-0.34, -3.20, -0.18], bone: BONE.FOOT_R, lines: ['SBL'] },
@@ -36,6 +44,8 @@ export const BONY_STATIONS = [
   { id: 'ltroc-r', label: '右 小転子（腸腰筋膜の付着部）', pos: [-0.22, -0.16, -0.06], bone: BONE.FEMUR_R, lines: ['DFL'] },
   { id: 'asis-r', label: '右 上前腸骨棘（骨盤の前かど）', pos: [-0.38, +0.26, +0.16], bone: BONE.PELVIS, lines: ['LL', 'SPL', 'SFL'] },
   { id: 'crest-r', label: '右 腸骨稜（骨盤の上の縁）', pos: [-0.50, +0.56, -0.06], bone: BONE.PELVIS, lines: ['LL', 'DFL'] },
+
+  // 下肢・骨盤（左側）
   { id: 'mt5-l', label: '左 第5中足骨底（足の外側）', pos: [+0.48, -3.22, +0.02], bone: BONE.FOOT_L, lines: ['LL'] },
   { id: 'calc-l', label: '左 踵骨（かかとの付着部）', pos: [+0.34, -3.20, -0.18], bone: BONE.FOOT_L, lines: ['SBL'] },
   { id: 'mal-l', label: '左 外果（外くるぶし後方）', pos: [+0.44, -3.06, -0.20], bone: BONE.SHANK_L, lines: ['LL'] },
@@ -44,6 +54,8 @@ export const BONY_STATIONS = [
   { id: 'gt-l', label: '左 大転子（太もも外側のピン留め部）', pos: [+0.56, -0.04, -0.10], bone: BONE.FEMUR_L, lines: ['LL', 'BFL'] },
   { id: 'asis-l', label: '左 上前腸骨棘（骨盤の前かど）', pos: [+0.38, +0.26, +0.16], bone: BONE.PELVIS, lines: ['LL', 'SPL', 'SFL'] },
   { id: 'crest-l', label: '左 腸骨稜（骨盤の上の縁）', pos: [+0.50, +0.56, -0.06], bone: BONE.PELVIS, lines: ['LL', 'DFL'] },
+
+  // 体幹・頭頸部コアのピン留め部
   { id: 'pubis', label: '恥骨結合（お腹・内もものピン留め部）', pos: [0.0, -0.06, +0.14], bone: BONE.PELVIS, lines: ['DFL', 'SFL', 'FFL'] },
   { id: 'sacrum-tlf', label: '仙骨〜胸腰筋膜（背面のピン留め部）', pos: [0.0, +0.34, -0.18], bone: BONE.PELVIS, lines: ['SBL', 'BFL'] },
   { id: 'isch-r', label: '右 坐骨結節（もも裏筋膜の付着部）', pos: [-0.16, -0.18, -0.18], bone: BONE.PELVIS, lines: ['SBL'] },
@@ -61,6 +73,8 @@ export const BONY_STATIONS = [
   { id: 'inion', label: '後頭隆起（首うしろ〜頭皮腱膜の付着部）', pos: [0.0, +2.74, -0.19], bone: BONE.HEAD, lines: ['SBL', 'SBAL'] },
   { id: 'brow', label: '眉の上・前頭骨（バック・ライン上端）', pos: [0.0, +2.92, +0.16], bone: BONE.HEAD, lines: ['SBL'] },
   { id: 'mandible-ang', label: '下あご角・舌骨（深層あごラインの付着部）', pos: [-0.13, +2.56, +0.06], bone: BONE.HEAD, lines: ['DFL'] },
+
+  // 上肢・肩甲帯のピン留め部
   { id: 'coracoid-r', label: '右 烏口突起（鎖骨下のピン留め部）', pos: [-0.50, +1.96, +0.06], bone: BONE.GIRDLE_R, lines: ['DFAL'] },
   { id: 'acromion-r', label: '右 肩峰・肩甲棘（肩の屋根）', pos: [-0.71, +2.08, -0.10], bone: BONE.GIRDLE_R, lines: ['SBAL'] },
   { id: 'medscap-r', label: '右 肩甲骨内側縁（背中側の付着部）', pos: [-0.27, +1.80, -0.22], bone: BONE.GIRDLE_R, lines: ['DBAL', 'SPL'] },
@@ -69,11 +83,13 @@ export const BONY_STATIONS = [
   { id: 'latepi-r', label: '右 外側上顆（肘の外側の付着部）', pos: [-0.94, +0.93, -0.12], bone: BONE.HUMERUS_R, lines: ['SBAL'] },
   { id: 'thenar-r', label: '右 橈骨茎状突起〜母指球（親指側の付着部）', pos: [-1.06, -0.12, +0.12], bone: BONE.HAND_R, lines: ['DFAL', 'SFAL'] },
   { id: 'hypothenar-r', label: '右 尺骨頭〜小指球（小指側の付着部）', pos: [-1.02, -0.16, +0.03], bone: BONE.HAND_R, lines: ['DBAL', 'SBAL'] },
+
   { id: 'coracoid-l', label: '左 烏口突起（鎖骨下のピン留め部）', pos: [+0.50, +1.96, +0.06], bone: BONE.GIRDLE_L, lines: ['DFAL'] },
   { id: 'acromion-l', label: '左 肩峰・肩甲棘（肩の屋根）', pos: [+0.71, +2.08, -0.10], bone: BONE.GIRDLE_L, lines: ['SBAL'] },
   { id: 'medscap-l', label: '左 肩甲骨内側縁（背中側の付着部）', pos: [+0.27, +1.80, -0.22], bone: BONE.GIRDLE_L, lines: ['DBAL', 'SPL'] },
   { id: 'thenar-l', label: '左 橈骨茎状突起〜母指球', pos: [+1.06, -0.12, +0.12], bone: BONE.HAND_L, lines: ['DFAL', 'SFAL'] },
 ];
+
 export const FASCIA_LINE_DEFS = [
   { id: 'LL', name: 'ラテラル・ライン（体側・腸脛靱帯）', shortName: 'ラテラル（体側）', group: '体幹・脚の基本5ライン', subtitle: '足底あぶみ〜腓骨筋膜〜腸脛靱帯・大腿筋膜張筋膜〜脇腹〜ろっ骨〜首のX字帯', defaultOn: true, baseOpacity: 1.0, accentHex: '#0284C7' },
   { id: 'DFL', name: 'ディープ・フロント（体の芯・内もも〜横隔膜〜あご）', shortName: 'ディープ・フロント', group: '体幹・脚の基本5ライン', subtitle: '土踏まず奥〜内転筋膜〜腸腰筋膜・腰方形筋膜〜横隔膜ドーム〜首の奥・あご', defaultOn: true, baseOpacity: 0.84, accentHex: '#0D9488' },
@@ -87,6 +103,7 @@ export const FASCIA_LINE_DEFS = [
   { id: 'BFL', name: 'バック機能ライン（わき下・広背筋膜〜反対のお尻横）', shortName: 'バック機能（背面対角）', group: '対角スイング機能2ライン', subtitle: '腕の付け根〜広背筋膜〜腰のひし形膜を斜めに横断〜反対側の大殿筋・外もも', defaultOn: true, baseOpacity: 0.92, accentHex: '#1D4ED8' },
   { id: 'FFL', name: 'フロント機能ライン（胸の下部〜恥骨〜反対の内もも）', shortName: 'フロント機能（前面対角）', group: '対角スイング機能2ライン', subtitle: '腕の付け根〜大胸筋下部〜腹直筋鞘・恥骨を斜めに横断〜反対側の内もも膜', defaultOn: true, baseOpacity: 0.92, accentHex: '#14B8A6' },
 ];
+
 const ARM_MUSCLE_SET = new Set([
   'deltoid', 'supraspinatus', 'infraspinatus', 'teres-minor', 'teres-major', 'subscapularis',
   'biceps-brachii', 'brachialis', 'coracobrachialis', 'triceps-brachii', 'anconeus',
@@ -100,13 +117,16 @@ const ARM_MUSCLE_SET = new Set([
   'abductor-digiti-minimi-hand', 'flexor-digiti-minimi-brevis-hand',
   'opponens-digiti-minimi-hand', 'lumbricals-hand', 'palmar-interossei', 'dorsal-interossei-hand',
 ]);
+
 function isArmBoneId(id = '') {
   return /(humerus|radius|ulna|carpal|scaphoid|lunate|triquetral|pisiform|trapezium|trapezoid|capitate|hamate|thumb|finger|hand)/.test(id);
 }
+
 function smoothstep(e0, e1, x) {
   const t = THREE.MathUtils.clamp((x - e0) / (e1 - e0), 0, 1);
   return t * t * (3 - 2 * t);
 }
+
 function getLegAxisCenter(isRight, y) {
   const s = isRight ? -1 : +1;
   let ax = 0.30;
@@ -126,6 +146,7 @@ function getLegAxisCenter(isRight, y) {
   }
   return { cx: s * ax, cz };
 }
+
 function getTorsoAxisCenter(y) {
   let cz = -0.04;
   if (y < 0.55) cz = -0.045;
@@ -134,6 +155,7 @@ function getTorsoAxisCenter(y) {
   else cz = -0.045;
   return { cx: 0, cz };
 }
+
 function getArmAxisCenter(isRight, y) {
   const s = isRight ? -1 : +1;
   let ax = 0.72;
@@ -156,6 +178,7 @@ function getArmAxisCenter(isRight, y) {
   }
   return { cx: s * ax, cz };
 }
+
 function fallbackLegRadius(y, theta) {
   if (y < -3.05) return 0.11;
   if (y < -2.65) return 0.085;
@@ -164,6 +187,7 @@ function fallbackLegRadius(y, theta) {
   const tThigh = THREE.MathUtils.clamp((y - -1.45) / (-0.05 - -1.45), 0, 1);
   return THREE.MathUtils.lerp(0.155, 0.255, tThigh);
 }
+
 function fallbackTorsoRadius(y, theta) {
   const cosT = Math.cos(theta);
   const sinT = Math.sin(theta);
@@ -187,6 +211,7 @@ function fallbackTorsoRadius(y, theta) {
   const rz = 0.27;
   return (rx * rz) / Math.hypot(rx * sinT, rz * cosT);
 }
+
 function fallbackArmRadius(y, theta) {
   const cosT = Math.cos(theta);
   const sinT = Math.sin(theta);
@@ -202,6 +227,7 @@ function fallbackArmRadius(y, theta) {
   const t = THREE.MathUtils.clamp((y - 0.92) / 1.12, 0, 1);
   return THREE.MathUtils.lerp(0.082, 0.118, t);
 }
+
 function finalizeCylindricalGrid(rawGrid, ny, nth, yMin, yMax, fallbackFn) {
   const filled = new Float32Array(rawGrid.length);
   for (let iy = 0; iy < ny; iy++) {
@@ -231,6 +257,7 @@ function finalizeCylindricalGrid(rawGrid, ny, nth, yMin, yMax, fallbackFn) {
       filled[iy * nth + it] = wSum > 0 ? Math.max(fb * 0.85, best / wSum) : fb;
     }
   }
+
   let cur = filled;
   for (let pass = 0; pass < 3; pass++) {
     const next = new Float32Array(cur.length);
@@ -253,44 +280,54 @@ function finalizeCylindricalGrid(rawGrid, ny, nth, yMin, yMax, fallbackFn) {
   }
   return cur;
 }
+
 function sampleCylGrid(grid, ny, nth, yMin, yMax, y, theta) {
   const fy = THREE.MathUtils.clamp(((y - yMin) / (yMax - yMin)) * ny - 0.5, 0, ny - 1.0001);
   const iy0 = Math.floor(fy);
   const iy1 = Math.min(ny - 1, iy0 + 1);
   const ty = fy - iy0;
+
   let normTh = (theta + Math.PI) / (Math.PI * 2);
   normTh = normTh - Math.floor(normTh);
   const ft = normTh * nth - 0.5;
   const it0 = ((Math.floor(ft) % nth) + nth) % nth;
   const it1 = (it0 + 1) % nth;
   const tt = ft - Math.floor(ft);
+
   const r00 = grid[iy0 * nth + it0];
   const r10 = grid[iy0 * nth + it1];
   const r01 = grid[iy1 * nth + it0];
   const r11 = grid[iy1 * nth + it1];
+
   const r0 = r00 + (r10 - r00) * tt;
   const r1 = r01 + (r11 - r01) * tt;
   return r0 + (r1 - r0) * ty;
 }
+
 export function buildBodyEnvelope(muscleRoot, skeletonRoot) {
   const LEG_NY = 96;
   const LEG_NTH = 72;
   const LEG_YMIN = -3.29;
   const LEG_YMAX = +0.18;
+
   const TOR_NY = 116;
   const TOR_NTH = 72;
   const TOR_YMIN = -0.28;
   const TOR_YMAX = +3.12;
+
   const ARM_NY = 84;
   const ARM_NTH = 60;
   const ARM_YMIN = -0.36;
   const ARM_YMAX = +2.14;
+
   const rawLegR = new Float32Array(LEG_NY * LEG_NTH);
   const rawLegL = new Float32Array(LEG_NY * LEG_NTH);
   const rawTorso = new Float32Array(TOR_NY * TOR_NTH);
   const rawArmR = new Float32Array(ARM_NY * ARM_NTH);
   const rawArmL = new Float32Array(ARM_NY * ARM_NTH);
+
   const tmpV = new THREE.Vector3();
+
   const feedGroup = (rootObj, kind) => {
     if (!rootObj) return;
     rootObj.updateMatrixWorld(true);
@@ -300,9 +337,11 @@ export function buildBodyEnvelope(muscleRoot, skeletonRoot) {
       const isArmItem =
         (kind === 'muscle' && ARM_MUSCLE_SET.has(id)) ||
         (kind === 'bone' && isArmBoneId(id));
+
       const isAxillarySpanMuscle =
         id === 'latissimus-dorsi' || id === 'pectoralis-major' || id === 'pectoralis-minor';
       const isScapulaOrClavicle = id.includes('scapula') || id.includes('clavicle');
+
       const pos = obj.geometry.attributes.position;
       const step = pos.count > 8000 ? 2 : 1;
       for (let i = 0; i < pos.count; i += step) {
@@ -310,6 +349,7 @@ export function buildBodyEnvelope(muscleRoot, skeletonRoot) {
         const wx = tmpV.x;
         const wy = tmpV.y;
         const wz = tmpV.z;
+
         if ((isArmItem || (isScapulaOrClavicle && Math.abs(wx) > 0.60)) && wy >= ARM_YMIN && wy <= ARM_YMAX) {
           const iy = Math.min(ARM_NY - 1, Math.max(0, Math.floor(((wy - ARM_YMIN) / (ARM_YMAX - ARM_YMIN)) * ARM_NY)));
           if (wx < -0.52) {
@@ -336,7 +376,9 @@ export function buildBodyEnvelope(muscleRoot, skeletonRoot) {
             }
           }
         }
+
         if (isArmItem) continue;
+
         if (wy >= LEG_YMIN && wy <= LEG_YMAX) {
           const iy = Math.min(LEG_NY - 1, Math.max(0, Math.floor(((wy - LEG_YMIN) / (LEG_YMAX - LEG_YMIN)) * LEG_NY)));
           if (wx < -0.015 && wx > -0.68) {
@@ -363,10 +405,12 @@ export function buildBodyEnvelope(muscleRoot, skeletonRoot) {
             }
           }
         }
+
         if (wy >= TOR_YMIN && wy <= TOR_YMAX) {
           if (isAxillarySpanMuscle && wy > 1.32 && Math.abs(wx) > 0.545) continue;
           if (isScapulaOrClavicle && Math.abs(wx) > 0.56) continue;
           if (Math.abs(wx) > 0.63) continue;
+
           const iy = Math.min(TOR_NY - 1, Math.max(0, Math.floor(((wy - TOR_YMIN) / (TOR_YMAX - TOR_YMIN)) * TOR_NY)));
           const { cx, cz } = getTorsoAxisCenter(wy);
           const dx = wx - cx;
@@ -380,15 +424,19 @@ export function buildBodyEnvelope(muscleRoot, skeletonRoot) {
       }
     });
   };
+
   feedGroup(muscleRoot, 'muscle');
   feedGroup(skeletonRoot, 'bone');
+
   const legR = finalizeCylindricalGrid(rawLegR, LEG_NY, LEG_NTH, LEG_YMIN, LEG_YMAX, fallbackLegRadius);
   const legL = finalizeCylindricalGrid(rawLegL, LEG_NY, LEG_NTH, LEG_YMIN, LEG_YMAX, fallbackLegRadius);
   const torso = finalizeCylindricalGrid(rawTorso, TOR_NY, TOR_NTH, TOR_YMIN, TOR_YMAX, fallbackTorsoRadius);
   const armR = finalizeCylindricalGrid(rawArmR, ARM_NY, ARM_NTH, ARM_YMIN, ARM_YMAX, fallbackArmRadius);
   const armL = finalizeCylindricalGrid(rawArmL, ARM_NY, ARM_NTH, ARM_YMIN, ARM_YMAX, fallbackArmRadius);
+
   const pLegTmp = new THREE.Vector3();
   const pTorTmp = new THREE.Vector3();
+
   return {
     sampleLeg(isRight, y, theta, offset = 0.0055, out = new THREE.Vector3()) {
       const grid = isRight ? legR : legL;
@@ -396,17 +444,20 @@ export function buildBodyEnvelope(muscleRoot, skeletonRoot) {
       const r = sampleCylGrid(grid, LEG_NY, LEG_NTH, LEG_YMIN, LEG_YMAX, y, theta) + offset;
       return out.set(cx + r * Math.cos(theta), y, cz + r * Math.sin(theta));
     },
+
     sampleTorso(y, theta, offset = 0.006, out = new THREE.Vector3()) {
       const { cx, cz } = getTorsoAxisCenter(y);
       const r = sampleCylGrid(torso, TOR_NY, TOR_NTH, TOR_YMIN, TOR_YMAX, y, theta) + offset;
       return out.set(cx + r * Math.cos(theta), y, cz + r * Math.sin(theta));
     },
+
     sampleArm(isRight, y, theta, offset = 0.0055, out = new THREE.Vector3()) {
       const grid = isRight ? armR : armL;
       const { cx, cz } = getArmAxisCenter(isRight, y);
       const r = sampleCylGrid(grid, ARM_NY, ARM_NTH, ARM_YMIN, ARM_YMAX, y, theta) + offset;
       return out.set(cx + r * Math.cos(theta), y, cz + r * Math.sin(theta));
     },
+
     sampleContinuum(side, y, thetaLeg, thetaTorso, offset = 0.006, out = new THREE.Vector3()) {
       const isRight = side === 'R';
       if (y <= -0.14) {

@@ -1,10 +1,11 @@
-import * as dataModule from './data.js?v=20261123c';
-import { createFascia } from './fascia.js?v=20261123c';
-import * as posture from './posture.js?v=20261123c';
-import { resolveCareProfile } from './selfcare_guide3d.js?v=20261123c';
-import { createUnifiedFasciaSheets } from './unified_fascia_sheets.js?v=20261123c';
-import { createUI } from './ui.js?v=20261123c';
-import { createViewer } from './viewer.js?v=20261123c';
+import * as dataModule from './data.js?v=20261228k';
+import { createFascia } from './fascia.js?v=20261228k';
+import * as posture from './posture.js?v=20261228k';
+import { resolveCareProfile } from './selfcare_guide3d.js?v=20261228k';
+import { createUnifiedFasciaSheets } from './unified_fascia_sheets.js?v=20261228k';
+import { createUI } from './ui.js?v=20261228k';
+import { createViewer } from './viewer.js?v=20261228k';
+const ASSET_VERSION = '20261228k';
 const TRIGGER_LINES = dataModule.TRIGGER_LINES || dataModule.GOLDEN_LINES || [];
 const LINES = dataModule.LINES || [];
 const HABITS = dataModule.HABITS || [];
@@ -17,9 +18,7 @@ const getMuscleLayer =
     ? dataModule.getMuscleLayer
     : (id) => MUSCLE_LAYERS[id] || 'surface';
 const computeMyofascialChain =
-  typeof dataModule.computeMyofascialChain === 'function'
-    ? dataModule.computeMyofascialChain
-    : null;
+  typeof dataModule.computeMyofascialChain === 'function' ? dataModule.computeMyofascialChain : null;
 const setPose = typeof posture.setPose === 'function' ? posture.setPose : () => {};
 const setHabitPhasePose = typeof posture.setHabitPhasePose === 'function' ? posture.setHabitPhasePose : () => {};
 const updatePose = typeof posture.update === 'function' ? posture.update : () => {};
@@ -28,9 +27,16 @@ const clearSelfCarePose = typeof posture.clearSelfCarePose === 'function' ? post
 const isPoseAnimating = typeof posture.isPoseAnimating === 'function' ? posture.isPoseAnimating : () => false;
 const setPosePaused = typeof posture.setPaused === 'function' ? posture.setPaused : () => {};
 const isPosePaused = typeof posture.isPaused === 'function' ? posture.isPaused : () => false;
+const getCyclePhase01 =
+  typeof posture.getCyclePhase01 === 'function'
+    ? posture.getCyclePhase01
+    : () => {
+        const v = posture.poseUniforms?.uContractCycle?.value;
+        return Number.isFinite(v) ? v : null;
+      };
 let cachedAnatomyDetails = null;
 const preloadAnatomyDetails = () =>
-  import('./anatomy_details.js?v=20261123c')
+  import(`./anatomy_details.js?v=${ASSET_VERSION}`)
     .then((m) => {
       cachedAnatomyDetails = m;
       return m;
@@ -114,7 +120,7 @@ const jaMessage = (err) =>
   err && err.ja && err.message ? err.message : '読み込みに失敗しました。ページを再読み込みしてください。';
 async function loadNames() {
   try {
-    const res = await fetch('models/atlas_metadata.json?v=20261123c');
+    const res = await fetch(`models/atlas_metadata.json?v=${ASSET_VERSION}`);
     if (!res.ok) throw new Error(String(res.status));
     const meta = await res.json();
     const names = {};
@@ -147,6 +153,39 @@ const UPPER_ARM_SHOULDER_HABIT_IDS = new Set([
   'cook-pan-hold',
   'therapist-press',
 ]);
+const NECK_UPPER_BUST_HABIT_IDS = new Set([
+  'phone-neck',
+  'desk-round',
+  'arms-fold',
+  'laptop-low-screen',
+  'teeth-clench-night',
+  'izakaya-end-seat',
+  'dining-tv-left',
+  'nail-eye-fine',
+  'hair-cut-arm',
+  'bag-shoulder-r',
+  'cook-pan-hold',
+  'delivery-carry-box',
+  'mouse-wrist-strain',
+  'laundry-reach',
+  'overhead-tool',
+  'volleyball-smash',
+  'tennis-baseball-arm',
+  'gym-bench-push',
+]);
+const NECK_BUST_CORE_IDS = new Set([
+  'phone-neck',
+  'desk-round',
+  'arms-fold',
+  'laptop-low-screen',
+  'teeth-clench-night',
+  'izakaya-end-seat',
+  'dining-tv-left',
+  'nail-eye-fine',
+  'bag-shoulder-r',
+]);
+const NECK_OBLIQUE_CARE_RE =
+  /scalenus|scalene|sternocleidomastoid|pectoralis-minor|pectoralis-major|subclavius|platysma|masseter|temporalis|levator-scapulae|trapezius|rectus-capitis-posterior|obliquus-capitis|splenius|semispinalis/;
 const BEND_LOWBACK_HABIT_IDS = new Set([
   'phone-neck',
   'laptop-low-screen',
@@ -167,6 +206,12 @@ const BEND_LOWBACK_HABIT_IDS = new Set([
   'sway-back',
   'gym-bench-push',
 ]);
+const FALLBACK_HOTSPOT_ANCHORS = [
+  { id: 'neck-shoulder', label: '首・肩', candidates: ['trapezius', 'sternocleidomastoid', 'deltoid'], side: 'L' },
+  { id: 'low-back', label: '腰', candidates: ['external-oblique', 'quadratus-lumborum', 'rectus-abdominis'], side: 'L' },
+  { id: 'hip', label: '股関節', candidates: ['tensor-fasciae-latae', 'gluteus-medius', 'rectus-femoris'], side: 'L' },
+  { id: 'ankle', label: '足首', candidates: ['tibialis-anterior', 'fibularis-longus', 'gastrocnemius'], side: 'L' },
+];
 function getSelfCareMuscles(habit) {
   if (!habit) return [];
   if (Array.isArray(habit.triggerPoints) && habit.triggerPoints.length) {
@@ -181,14 +226,18 @@ function getSelfCareMuscles(habit) {
   }
   const tl = habit.triggerLine || habit.goldenLine;
   if (Array.isArray(tl?.triggerPoints) && tl.triggerPoints.length) {
-    const fromTp = tl.triggerPoints.map((tp) => (typeof tp === 'string' ? tp : tp?.muscleId || tp?.id)).filter(Boolean);
+    const fromTp = tl.triggerPoints
+      .map((tp) => (typeof tp === 'string' ? tp : tp?.muscleId || tp?.id))
+      .filter(Boolean);
     if (fromTp.length) return fromTp;
   }
   if (Array.isArray(tl?.rootMuscles) && tl.rootMuscles.length) {
     return tl.rootMuscles.filter(Boolean);
   }
   if (Array.isArray(sc?.steps) && sc.steps.length) {
-    const fromSteps = sc.steps.map((s) => (typeof s === 'string' ? s : s?.muscleId || s?.muscle || s?.id)).filter(Boolean);
+    const fromSteps = sc.steps
+      .map((s) => (typeof s === 'string' ? s : s?.muscleId || s?.muscle || s?.id))
+      .filter(Boolean);
     if (fromSteps.length) return fromSteps;
   }
   return Array.isArray(habit.shortenCore) && habit.shortenCore.length
@@ -199,16 +248,13 @@ function getSelfCareMuscles(habit) {
 }
 function viewForHabit(habit, lines) {
   if (!habit) return 'front';
-  if (habit.id === 'volleyball-smash' || habit.id === 'tennis-baseball-arm') return 'right';
+  if (NECK_UPPER_BUST_HABIT_IDS.has(habit.id)) {
+    return habit.side === 'L' ? 'neck-oblique-left' : 'neck-oblique-right';
+  }
   if (habit.id === 'leg-cross-r') return 'hip-cross-right';
   if (habit.id === 'floor-sit-cross') return 'front';
-  if (habit.id === 'cook-pan-hold') return 'front-left';
-  if (habit.id === 'desk-round') return 'front';
-  if (habit.id === 'gym-bench-push') return 'side';
   if (habit.id === 'sleep-side-curl' || habit.id === 'phone-bed-side') return 'front';
-  if (habit.id === 'laundry-reach' || habit.id === 'overhead-tool') return 'left';
   if (habit.id === 'leg-cross-l') return 'left';
-  if (habit.id === 'mouse-wrist-strain') return 'right';
   if (BEND_LOWBACK_HABIT_IDS.has(habit.id) || habit.id === 'drive-long') {
     return habit.side === 'R' ? 'right' : 'left';
   }
@@ -225,11 +271,9 @@ async function start() {
   let ui = null;
   try {
     const searchParams = new URLSearchParams(window.location.search);
-    const initialTheme =
-      String(searchParams.get('theme') || '').toLowerCase() === 'dark' ? 'dark' : 'light';
+    const initialTheme = String(searchParams.get('theme') || '').toLowerCase() === 'dark' ? 'dark' : 'light';
     const rawLayer = String(searchParams.get('layer') || '').toLowerCase();
-    const initialLayer =
-      rawLayer === 'muscle' || rawLayer === 'both' ? rawLayer : 'fascia';
+    const initialLayer = rawLayer === 'fascia' || rawLayer === 'muscle' || rawLayer === 'both' ? rawLayer : 'both';
     document.documentElement.setAttribute('data-theme', initialTheme);
     const { meta, names } = await loadNames();
     for (const occ of OCCUPATIONS) {
@@ -273,11 +317,12 @@ async function start() {
     fascia.setLayerFilter?.('see-through', MUSCLE_LAYERS);
     let currentUnifiedLayer = initialLayer;
     let isSpotlightingMuscle = false;
+    let manualPhaseLocked = false;
     const syncSheetBlendForCurrentState = () => {
       if (isSpotlightingMuscle) {
-        unifiedSheets.setOverlayBlendScale?.(0.24);
+        unifiedSheets.setOverlayBlendScale?.(0.32);
       } else {
-        unifiedSheets.setOverlayBlendScale?.(currentUnifiedLayer === 'both' ? 0.62 : 1.0);
+        unifiedSheets.setOverlayBlendScale?.(currentUnifiedLayer === 'both' ? 0.78 : 1.0);
       }
     };
     /** ［ 筋膜 ｜ 筋肉 ｜ 両方 ］を1ミリもポーズ・カメラ・手順を崩さず瞬時に切り替え */
@@ -304,15 +349,73 @@ async function start() {
     applyTheme(initialTheme);
     applyUnifiedLayer(initialLayer);
     setTimeout(preloadAnatomyDetails, 1200);
+    /* ---------- 3D人体ホットスポット2D投影（公式API優先＋安全フォールバック） ---------- */
+    const fallbackProjVec = viewer.THREE ? new viewer.THREE.Vector3() : null;
+    const computeFallbackBodyHotspots2D = () => {
+      if (!viewer.camera || !fallbackProjVec || typeof viewer.getCenter !== 'function') return [];
+      const w = stage.clientWidth || window.innerWidth || 375;
+      const h = stage.clientHeight || 360;
+      const out = [];
+      for (const anchor of FALLBACK_HOTSPOT_ANCHORS) {
+        let center = null;
+        for (const cid of anchor.candidates) {
+          const c = viewer.getCenter(cid, anchor.side) || viewer.getCenter(cid, 'both');
+          if (c && Number.isFinite(c.x) && Number.isFinite(c.y) && Number.isFinite(c.z)) {
+            center = c;
+            break;
+          }
+        }
+        if (!center) continue;
+        fallbackProjVec.set(center.x, center.y, center.z);
+        if (anchor.id === 'ankle') fallbackProjVec.y -= 0.14;
+        fallbackProjVec.project(viewer.camera);
+        const visible = fallbackProjVec.z >= -1 && fallbackProjVec.z <= 1;
+        out.push({
+          id: anchor.id,
+          label: anchor.label,
+          x: (fallbackProjVec.x * 0.5 + 0.5) * w,
+          y: (-fallbackProjVec.y * 0.5 + 0.5) * h,
+          visible,
+        });
+      }
+      return out;
+    };
+    const syncBodyHotspotsNow = () => {
+      if (!ui?.getUiState?.()?.isHomeHotspots) return;
+      let pts = null;
+      try {
+        pts = viewer.getBodyHotspots2D?.();
+      } catch {
+        pts = null;
+      }
+      if (!Array.isArray(pts) || !pts.length) {
+        pts = computeFallbackBodyHotspots2D();
+      }
+      if (pts && pts.length) {
+        ui.updateBodyHotspots?.(pts);
+      }
+    };
     viewer.setKeepAwakePredicate?.(() => {
       if (viewer.hasHighlight?.()) return true;
       if (isPosePaused()) return false;
       return Boolean(fascia.isBusy?.() || isPoseAnimating());
     });
+    let mode = null; // 'line' | 'habit' | 'story' | 'part' | null
+    let currentHabit = null;
+    let currentStory = null;
+    let currentStepIdx = -1;
+    let lastPart = null;
     viewer.onFrame((time, delta) => {
       updatePose(time, delta);
       fascia.update(time, delta);
       unifiedSheets.update(time, delta, viewer.camera?.quaternion || null);
+      if (mode === 'habit' && currentHabit && !isPosePaused() && !manualPhaseLocked) {
+        const phase01 = getCyclePhase01();
+        if (phase01 !== null && Number.isFinite(phase01)) {
+          ui.setScrubPhase?.(phase01);
+        }
+      }
+      syncBodyHotspotsNow();
     });
     const syncDeepContext = (ids = []) => {
       const cleanIds = [...new Set((ids || []).filter(Boolean))];
@@ -323,13 +426,12 @@ async function start() {
       }
       viewer.setActiveDeepContext?.(deepIds);
     };
-    let mode = null; // 'line' | 'habit' | 'story' | 'part' | null
-    let currentHabit = null;
-    let currentStory = null;
-    let currentStepIdx = -1;
-    let lastPart = null;
     const clearAll = ({ camera = true } = {}) => {
       isSpotlightingMuscle = false;
+      manualPhaseLocked = false;
+      setPosePaused(false);
+      fascia.setPaused?.(false);
+      ui.setPaused?.(false);
       setPose(null, 0);
       clearSelfCarePose();
       fascia.clearReleaseTool?.();
@@ -340,7 +442,11 @@ async function start() {
       viewer.setXRayMode?.(false);
       viewer.setActiveRoleIds?.([]);
       viewer.setActiveDeepContext?.([]);
-      viewer.resetLook({ camera });
+      viewer.setHeadVeilVisible?.(true);
+      viewer.resetLook({ camera, view: 'front-hero' });
+      if (camera) {
+        viewer.view?.('front-hero', { resetFraming: true });
+      }
       mode = null;
       currentHabit = null;
       currentStory = null;
@@ -351,6 +457,9 @@ async function start() {
       const line = lineById.get(typeof id === 'object' ? id?.id : id);
       if (!line) return;
       isSpotlightingMuscle = false;
+      manualPhaseLocked = false;
+      setPosePaused(false);
+      ui.setPaused?.(false);
       syncSheetBlendForCurrentState();
       setPose(null, 0);
       clearSelfCarePose();
@@ -358,6 +467,7 @@ async function start() {
       fascia.clearTriggerPoint?.();
       fascia.clear();
       viewer.setXRayMode?.(false);
+      viewer.setHeadVeilVisible?.(false);
       viewer.highlight([]);
       syncDeepContext(line.track || []);
       viewer.ghostOthers(line.track);
@@ -393,7 +503,7 @@ async function start() {
       'gastrocnemius',
       'tibialis-anterior',
     ];
-    const getHabitColoredRoleIds = (habit) => {
+    const getHabitShortRoleIds = (habit) => {
       if (!habit) return [];
       const tl = habit.triggerLine || habit.goldenLine;
       const sCore = habit.shortenCore?.length
@@ -402,22 +512,35 @@ async function start() {
           ? tl.shortenCore
           : habit.shorten || [];
       const sLink = habit.shortenLinked?.length ? habit.shortenLinked : tl?.shortenLinked || [];
+      return [...new Set([...sCore, ...sLink].filter(Boolean))];
+    };
+    const getHabitLongRoleIds = (habit) => {
+      if (!habit) return [];
+      const tl = habit.triggerLine || habit.goldenLine;
       const lAnt = habit.lengthenAntagonist?.length
         ? habit.lengthenAntagonist
         : tl?.lengthenAntagonist?.length
           ? tl.lengthenAntagonist
           : habit.lengthen || [];
       const lLink = habit.lengthenLinked?.length ? habit.lengthenLinked : tl?.lengthenLinked || [];
-      return [...new Set([...sCore, ...sLink, ...lAnt, ...lLink].filter(Boolean))];
+      return [...new Set([...lAnt, ...lLink].filter(Boolean))];
+    };
+    const getHabitColoredRoleIds = (habit) => {
+      if (!habit) return [];
+      return [...new Set([...getHabitShortRoleIds(habit), ...getHabitLongRoleIds(habit)])];
     };
     const getHabitActiveRoleIds = (habit) => {
       if (!habit) return [];
       const tl = habit.triggerLine || habit.goldenLine;
+      const hasExplicitRoles = Boolean(habit.shortenCore?.length && habit.lengthenAntagonist?.length);
+      const chainIds = hasExplicitRoles
+        ? habit.selfCare?.fasciaChain || habit.chain || []
+        : tl?.fasciaChain || tl?.arrowPath || [];
       return [
         ...new Set([
           ...getHabitColoredRoleIds(habit),
           ...(habit.yore || []),
-          ...(tl?.fasciaChain || tl?.arrowPath || []),
+          ...chainIds,
           ...getSelfCareMuscles(habit),
         ]),
       ];
@@ -437,7 +560,10 @@ async function start() {
       if (!habit) return [];
       const colored = getHabitColoredRoleIds(habit);
       const base = colored.length ? [...colored] : [...getHabitActiveRoleIds(habit)];
-      if (base.some((m) => /carpi|brachioradialis|pronator|supinator|digitorum|pollicis|palmaris/.test(m))) {
+      if (
+        !NECK_BUST_CORE_IDS.has(habit.id) &&
+        base.some((m) => /carpi|brachioradialis|pronator|supinator|digitorum|pollicis|palmaris/.test(m))
+      ) {
         if (habit.side === 'L') base.push('left-third-metacarpal-bone');
         else if (habit.side === 'R') base.push('right-third-metacarpal-bone');
         else base.push('right-third-metacarpal-bone', 'left-third-metacarpal-bone');
@@ -489,10 +615,15 @@ async function start() {
           'left-big-toe-distal-phalanx',
         );
       }
+      if (NECK_BUST_CORE_IDS.has(habit.id)) {
+        base.push('frontal-bone', 'mandible', 'sternocleidomastoid', 'pectoralis-major', 'trapezius');
+      }
       if (
-        (Number(habit.pose?.headForward || 0) >= 0.35 || Math.abs(Number(habit.pose?.headPitch || 0)) >= 0.30) &&
+        (Number(habit.pose?.headForward || 0) >= 0.35 || Math.abs(Number(habit.pose?.headPitch || 0)) >= 0.3) &&
         base.some((m) =>
-          /capitis|colli|cervicis|sternocleidomastoid|scalene|masseter|temporalis|platysma|occipital|splenius|semispinalis/.test(m),
+          /capitis|colli|cervicis|sternocleidomastoid|scalene|masseter|temporalis|platysma|occipital|splenius|semispinalis/.test(
+            m,
+          ),
         )
       ) {
         base.push('mandible');
@@ -504,6 +635,9 @@ async function start() {
     };
     const focusSideForHabit = (habit) => {
       if (!habit) return 'both';
+      if (habit.muscleSides && typeof habit.muscleSides === 'object') {
+        return 'both';
+      }
       if (
         habit.id === 'leg-cross-r' ||
         habit.id === 'floor-sit-cross' ||
@@ -515,11 +649,15 @@ async function start() {
       }
       return habit.side || 'both';
     };
-    const DEFAULT_HABIT_PROGRESS = 0.68;
+    const DEFAULT_HABIT_PROGRESS = 0.75;
     const selectHabit = (id) => {
       const habit = typeof id === 'object' && id ? id : habitById.get(id);
       if (!habit) return;
       isSpotlightingMuscle = false;
+      manualPhaseLocked = false;
+      setPosePaused(false);
+      fascia.setPaused?.(false);
+      ui.setPaused?.(false);
       syncSheetBlendForCurrentState();
       const lines = (habit.lines || []).map((lid) => lineById.get(lid)).filter(Boolean);
       const ids = buildHabitKeepIds(habit);
@@ -532,6 +670,7 @@ async function start() {
       fascia.clear();
       fascia.clearTriggerPoint?.();
       viewer.setXRayMode?.(false);
+      viewer.setHeadVeilVisible?.(false);
       viewer.highlight([]);
       syncDeepContext(getHabitColoredRoleIds(habit));
       viewer.ghostOthers([...ids]);
@@ -540,27 +679,34 @@ async function start() {
       unifiedSheets.showHabit(habit);
       ui.showHabit(habit);
       const focusIds = getHabitFocusIds(habit);
+      const portraitBust = NECK_UPPER_BUST_HABIT_IDS.has(habit.id);
       viewer.focus(focusIds.length ? focusIds : [...ids], {
         view: viewForHabit(habit, lines),
         side: focusSideForHabit(habit),
+        ...(portraitBust ? { portraitBust: true } : {}),
       });
       mode = 'habit';
       lastPart = null;
     };
     const returnToTriggerLine = (habit = currentHabit) => {
       isSpotlightingMuscle = false;
+      manualPhaseLocked = false;
+      setPosePaused(false);
+      fascia.setPaused?.(false);
+      ui.setPaused?.(false);
       syncSheetBlendForCurrentState();
       clearSelfCarePose();
       fascia.clearReleaseTool?.();
       fascia.clearTriggerPoint?.();
       viewer.setXRayMode?.(false);
+      viewer.setHeadVeilVisible?.(false);
       viewer.highlight([]);
       if (!habit) return;
       if (currentHabit !== habit || mode !== 'habit') {
         selectHabit(habit);
         return;
       }
-      setPose(habit.pose || null, 0.12 + 0.98 * DEFAULT_HABIT_PROGRESS, { habitId: habit.id });
+      setPose(habit.pose || null, 0.12 + 0.98 * DEFAULT_HABIT_PROGRESS, { habitId: habit.id, cyclic: true });
       const lines = (habit.lines || []).map((lid) => lineById.get(lid)).filter(Boolean);
       const ids = buildHabitKeepIds(habit);
       syncDeepContext(getHabitColoredRoleIds(habit));
@@ -569,9 +715,11 @@ async function start() {
       fascia.setProgress(DEFAULT_HABIT_PROGRESS);
       unifiedSheets.showHabit(habit);
       const focusIds = getHabitFocusIds(habit);
+      const portraitBust = NECK_UPPER_BUST_HABIT_IDS.has(habit.id);
       viewer.focus(focusIds.length ? focusIds : [...ids], {
         view: viewForHabit(habit, lines),
         side: focusSideForHabit(habit),
+        ...(portraitBust ? { portraitBust: true } : {}),
       });
     };
     const resolveReleaseConfig = (habit, muscleId, payload = null) => {
@@ -584,13 +732,12 @@ async function start() {
           : null) ||
         tl?.triggerPoints ||
         [];
-      const tpEntry = tpList.find((tp) => (typeof tp === 'object' ? (tp.id || tp.muscleId) === muscleId : false)) || {};
+      const tpEntry =
+        tpList.find((tp) => (typeof tp === 'object' ? (tp.id || tp.muscleId) === muscleId : false)) || {};
       let strokeTarget = pObj.strokeTarget || tpEntry.strokeTarget || null;
       if (!strokeTarget && habit) {
         const scMuscles = getSelfCareMuscles(habit);
-        const pathSeq = scMuscles.length
-          ? scMuscles
-          : tl?.fasciaChain || tl?.arrowPath || habit.chain || [];
+        const pathSeq = scMuscles.length ? scMuscles : tl?.fasciaChain || tl?.arrowPath || habit.chain || [];
         const idx = pathSeq.indexOf(muscleId);
         if (idx >= 0 && idx < pathSeq.length - 1) {
           strokeTarget = pathSeq[idx + 1];
@@ -605,7 +752,9 @@ async function start() {
         (pObj.toolSwitchOnly ? null : pObj.motion || tpEntry.motion) ||
         profile.motion ||
         (tool === 'hand' ? 'stroke' : 'roll');
-      const speed = Number.isFinite(Number(pObj.speed ?? tpEntry.speed)) ? Number(pObj.speed ?? tpEntry.speed) : 1.0;
+      const speed = Number.isFinite(Number(pObj.speed ?? tpEntry.speed))
+        ? Number(pObj.speed ?? tpEntry.speed)
+        : 1.0;
       const scale = Number.isFinite(Number(pObj.scale ?? tpEntry.scale))
         ? Number(pObj.scale ?? tpEntry.scale)
         : profile.scale || 1.0;
@@ -630,14 +779,17 @@ async function start() {
       if (relCfg?.view) return relCfg.view;
       const id = muscleId || '';
       const s = relCfg?.side || habit?.side;
+      if (NECK_OBLIQUE_CARE_RE.test(id)) {
+        return s === 'L' ? 'neck-oblique-left' : 'neck-oblique-right';
+      }
       if (/plantar|flexor-digitorum-brevis|abductor-hallucis|quadratus-plantae/.test(id)) {
         return s === 'L' ? 'sole-left' : 'sole-right';
       }
-      if (/rhomboid|infraspinatus|supraspinatus|teres|levator-scapulae/.test(id)) {
+      if (/rhomboid|infraspinatus|supraspinatus|teres/.test(id)) {
         return s === 'L' ? 'back-left' : 'back-right';
       }
       if (
-        /abductor-pollicis|opponens-pollicis|flexor-pollicis|brachioradialis|flexor-carpi|extensor-carpi|pronator|supinator|pectoralis-minor|subclavius|sternocleidomastoid|scalenus|scalene|biceps-brachii/.test(
+        /abductor-pollicis|opponens-pollicis|flexor-pollicis|brachioradialis|flexor-carpi|extensor-carpi|pronator|supinator|biceps-brachii/.test(
           id,
         )
       ) {
@@ -688,23 +840,9 @@ async function start() {
     };
     const isLengthenRoleMuscle = (habit, muscleId) => {
       if (!habit || !muscleId) return false;
-      const tl = habit.triggerLine || habit.goldenLine;
-      const longList = [
-        ...(habit.lengthenAntagonist || []),
-        ...(tl?.lengthenAntagonist || []),
-        ...(habit.lengthen || []),
-        ...(habit.lengthenLinked || []),
-        ...(tl?.lengthenLinked || []),
-      ];
-      const shortList = [
-        ...(habit.shortenCore || []),
-        ...(tl?.shortenCore || []),
-        ...(habit.shorten || []),
-        ...(habit.shortenLinked || []),
-        ...(tl?.shortenLinked || []),
-      ];
+      const shortList = getHabitShortRoleIds(habit);
       if (shortList.includes(muscleId)) return false;
-      return longList.includes(muscleId);
+      return getHabitLongRoleIds(habit).includes(muscleId);
     };
     const focusTriggerPoint = (muscleId, habit = currentHabit, releaseCfg = null, explicitRole = null) => {
       if (!muscleId) {
@@ -725,10 +863,17 @@ async function start() {
       } else {
         syncDeepContext([muscleId, strokeTarget].filter(Boolean));
       }
+      const mappedSide = currentHabit?.muscleSides?.[muscleId];
       const habitSide = currentHabit?.side === 'L' || currentHabit?.side === 'R' ? currentHabit.side : 'both';
-      const spotSide = relCfg?.side === 'L' || relCfg?.side === 'R' ? relCfg.side : habitSide;
+      const spotSide =
+        mappedSide === 'L' || mappedSide === 'R' || mappedSide === 'both'
+          ? mappedSide
+          : relCfg?.side === 'L' || relCfg?.side === 'R'
+            ? relCfg.side
+            : habitSide;
       const viewSide = spotSide === 'both' ? 'R' : spotSide;
-      const isLong = explicitRole === 'long' || (explicitRole !== 'short' && isLengthenRoleMuscle(currentHabit, muscleId));
+      const isLong =
+        explicitRole === 'long' || (explicitRole !== 'short' && isLengthenRoleMuscle(currentHabit, muscleId));
       const glowHex = isLong ? '#0E62F6' : '#EC2418';
       fascia.showTriggerPoint?.(muscleId, spotSide);
       viewer.highlight([muscleId], glowHex, { side: spotSide });
@@ -742,6 +887,7 @@ async function start() {
         return;
       }
       syncSelfCareHabitBase(habit);
+      viewer.setHeadVeilVisible?.(false);
       isSpotlightingMuscle = true;
       syncSheetBlendForCurrentState();
       if (currentHabit) {
@@ -758,13 +904,18 @@ async function start() {
       } else {
         syncDeepContext([muscleId, strokeTarget].filter(Boolean));
       }
-      const targetSide = relCfg?.side || currentHabit?.side || 'both';
+      const mappedSide = currentHabit?.muscleSides?.[muscleId];
+      const targetSide =
+        mappedSide === 'L' || mappedSide === 'R' || mappedSide === 'both'
+          ? mappedSide
+          : relCfg?.side || currentHabit?.side || 'both';
       const focusSide = targetSide === 'both' ? 'R' : targetSide;
       fascia.showTriggerPoint?.(muscleId, focusSide);
       viewer.highlight([muscleId], '#EC2418', { side: focusSide });
       const baseFocusIds = [muscleId, strokeTarget].filter(Boolean);
       let landmarkIds;
       let closeSelfCare = false;
+      let isNeckPortrait = false;
       let focusBoxSide = 'both';
       if (/plantar|flexor-digitorum-brevis|abductor-hallucis|quadratus-plantae/.test(muscleId)) {
         landmarkIds = [
@@ -786,9 +937,10 @@ async function start() {
         ];
         closeSelfCare = true;
         focusBoxSide = focusSide;
-      } else if (/pectoralis-minor|subclavius|sternocleidomastoid|scalenus|scalene|platysma|masseter|temporalis/.test(muscleId)) {
-        landmarkIds = ['mandible', 'sternocleidomastoid', 'pectoralis-major', 'deltoid'];
+      } else if (NECK_OBLIQUE_CARE_RE.test(muscleId)) {
+        landmarkIds = ['frontal-bone', 'mandible', 'sternocleidomastoid', 'pectoralis-major', 'trapezius', 'deltoid'];
         closeSelfCare = true;
+        isNeckPortrait = true;
       } else if (/rhomboid/.test(muscleId)) {
         landmarkIds = ['trapezius', 'rhomboid-major', 'infraspinatus', 'latissimus-dorsi'];
         closeSelfCare = true;
@@ -838,7 +990,13 @@ async function start() {
         ? [...new Set([muscleId, ...landmarkIds])]
         : [...new Set([...baseFocusIds, ...landmarkIds])];
       const view = viewForReleaseTarget(muscleId, currentHabit, { ...relCfg, side: focusSide });
-      viewer.focus(focusIds, { view, side: focusBoxSide, selfCareModal: true, closeSelfCare });
+      viewer.focus(focusIds, {
+        view,
+        side: focusBoxSide,
+        selfCareModal: true,
+        closeSelfCare,
+        ...(isNeckPortrait ? { portraitBust: true } : {}),
+      });
       lastPart = muscleId;
     };
     const resolveTriggerPointPayload = (payload, defaultFirst = false) => {
@@ -900,6 +1058,7 @@ async function start() {
       ];
       const ids = new Set([...(line?.track || []), ...activeStepIds]);
       isSpotlightingMuscle = false;
+      manualPhaseLocked = false;
       syncSheetBlendForCurrentState();
       clearSelfCarePose();
       setPose(step.pose || null, 1, { cyclic: false });
@@ -924,9 +1083,13 @@ async function start() {
     const selectStory = (id) => {
       const story = storyById.get(typeof id === 'object' ? id?.id : id);
       if (!story) return;
+      manualPhaseLocked = false;
+      setPosePaused(false);
+      ui.setPaused?.(false);
       fascia.clearReleaseTool?.();
       fascia.clearTriggerPoint?.();
       viewer.setXRayMode?.(false);
+      viewer.setHeadVeilVisible?.(false);
       currentStory = story;
       currentStepIdx = -1;
       currentHabit = null;
@@ -1027,7 +1190,10 @@ async function start() {
         viewer.highlight([id], kind === 'muscle' ? '#EC2418' : '#CFA058', { side: resolvedSide });
         if (focusCamera) {
           viewer.focus([id], {
-            view: kind === 'muscle' ? viewForReleaseTarget(id, currentHabit, { side: resolvedSide === 'both' ? 'R' : resolvedSide }) : undefined,
+            view:
+              kind === 'muscle'
+                ? viewForReleaseTarget(id, currentHabit, { side: resolvedSide === 'both' ? 'R' : resolvedSide })
+                : undefined,
             side: resolvedSide,
             inspectorOpen: true,
             wholeMuscle: true,
@@ -1044,15 +1210,118 @@ async function start() {
         });
       }, '部位タップ連鎖'),
     );
+    /* ---------- UIイベント購読 ---------- */
     ui.on('theme', safe(applyTheme, 'テーマ切替'));
     ui.on('unified-layer', safe(applyUnifiedLayer, '筋膜・筋肉レイヤー切替'));
+    let hotspotSyncTimer = null;
+    const scheduleHotspotSync = () => {
+      viewer.wake?.();
+      requestAnimationFrame(() => syncBodyHotspotsNow());
+      if (hotspotSyncTimer) clearTimeout(hotspotSyncTimer);
+      hotspotSyncTimer = setTimeout(() => {
+        viewer.wake?.();
+        syncBodyHotspotsNow();
+        hotspotSyncTimer = null;
+      }, 350);
+    };
+    ui.on('sheet-state', safe(scheduleHotspotSync, 'ボトムシート高さ変更'));
+    ui.on('hotspots-need-sync', safe(scheduleHotspotSync, 'ホットスポット再同期'));
+    ui.on(
+      'pose-scrub',
+      safe((payload) => {
+        const hb = (payload?.habitId && habitById.get(payload.habitId)) || currentHabit;
+        if (!hb) return;
+        const phase01 = Math.max(0, Math.min(1, Number(payload?.phase01) || 0));
+        manualPhaseLocked = true;
+        setPosePaused(true);
+        fascia.setPaused?.(true);
+        setHabitPhasePose(hb.id, hb.pose || null, phase01);
+        fascia.setProgress?.(phase01);
+        viewer.wake?.();
+      }, '姿勢比較スライダー'),
+    );
     ui.on(
       'play-toggle',
       safe((paused) => {
+        if (!paused && manualPhaseLocked && mode === 'habit' && currentHabit) {
+          manualPhaseLocked = false;
+          setPosePaused(false);
+          fascia.setPaused?.(false);
+          setPose(currentHabit.pose || null, 0.12 + 0.98 * DEFAULT_HABIT_PROGRESS, {
+            habitId: currentHabit.id,
+            cyclic: true,
+          });
+          fascia.setProgress?.(DEFAULT_HABIT_PROGRESS);
+          viewer.wake?.();
+          return;
+        }
         setPosePaused(paused);
         fascia.setPaused?.(paused);
         viewer.wake?.();
       }, '一時停止・再生切替'),
+    );
+    ui.on(
+      'tour-chapter',
+      safe((payload) => {
+        const hb = (payload?.habitId && habitById.get(payload.habitId)) || currentHabit;
+        if (!hb) return;
+        const chapter = Number(payload?.chapter) || 1;
+        const side = focusSideForHabit(hb);
+        const lines = (hb.lines || []).map((lid) => lineById.get(lid)).filter(Boolean);
+        if (chapter === 1) {
+          const shortIds = getHabitShortRoleIds(hb).slice(0, 3);
+          manualPhaseLocked = true;
+          setPosePaused(false);
+          fascia.setPaused?.(false);
+          setHabitPhasePose(hb.id, hb.pose || null, 0.85);
+          fascia.setProgress?.(0.85);
+          ui.setScrubPhase?.(0.85);
+          if (shortIds.length) {
+            isSpotlightingMuscle = true;
+            syncSheetBlendForCurrentState();
+            viewer.highlight(shortIds, '#EC2418', { side });
+            const view = viewForReleaseTarget(shortIds[0], hb, { side: side === 'both' ? 'R' : side });
+            viewer.focus(shortIds, { view, side, inspectorOpen: true, wholeMuscle: true });
+          }
+          viewer.wake?.();
+          return;
+        }
+        if (chapter === 2) {
+          const longIds = getHabitLongRoleIds(hb).slice(0, 3);
+          manualPhaseLocked = true;
+          setPosePaused(false);
+          fascia.setPaused?.(false);
+          setHabitPhasePose(hb.id, hb.pose || null, 0.9);
+          fascia.setProgress?.(0.9);
+          ui.setScrubPhase?.(0.9);
+          if (longIds.length) {
+            isSpotlightingMuscle = true;
+            syncSheetBlendForCurrentState();
+            viewer.highlight(longIds, '#0E62F6', { side });
+            const view = viewForReleaseTarget(longIds[0], hb, { side: side === 'both' ? 'R' : side });
+            viewer.focus(longIds, { view, side, inspectorOpen: true, wholeMuscle: true });
+          } else {
+            viewer.highlight([]);
+            const focusIds = getHabitFocusIds(hb);
+            viewer.focus(focusIds, { view: viewForHabit(hb, lines), side });
+          }
+          viewer.wake?.();
+          return;
+        }
+        returnToTriggerLine(hb);
+        viewer.wake?.();
+      }, '音声ガイドツアー連動'),
+    );
+    ui.on(
+      'tour-end',
+      safe((payload) => {
+        if (mode !== 'habit' || !currentHabit) return;
+        if (payload?.habitId && payload.habitId !== currentHabit.id) return;
+        if (manualPhaseLocked || isSpotlightingMuscle) {
+          returnToTriggerLine(currentHabit);
+          viewer.wake?.();
+        }
+      }, '音声ガイドツアー終了'),
     );
     ui.on('line', safe(selectLine, 'ライン選択'));
     ui.on(
@@ -1106,6 +1375,10 @@ async function start() {
       const { habit, muscleId } = resolveTriggerPointPayload(payload, defaultFirst);
       const targetHabit = habit || currentHabit;
       if (!targetHabit) return;
+      manualPhaseLocked = false;
+      setPosePaused(false);
+      fascia.setPaused?.(false);
+      ui.setPaused?.(false);
       syncSelfCareHabitBase(targetHabit);
       fascia.clearReleaseTool?.();
       fascia.clearTriggerPoint?.();
@@ -1118,6 +1391,7 @@ async function start() {
             : 'R';
       const relCfg = rawRelCfg ? { ...rawRelCfg, side: effSide } : null;
       const xrayAlpha = Number(targetHabit?.triggerLine?.xrayOpacity ?? targetHabit?.goldenLine?.xrayOpacity) || 0.22;
+      viewer.setHeadVeilVisible?.(false);
       viewer.setXRayMode?.(true, { skinOpacity: xrayAlpha });
       if (muscleId && relCfg) {
         setSelfCarePose(
@@ -1164,11 +1438,20 @@ async function start() {
       }, '部位バナーを閉じる'),
     );
     ui.on(
+      'home-return',
+      safe(() => {
+        clearAll({ camera: true });
+        viewer.showAll?.();
+        scheduleHotspotSync();
+      }, 'ホーム全身ビューへ戻す'),
+    );
+    ui.on(
       'reset',
       safe(() => {
         clearAll({ camera: true });
         viewer.showAll();
         ui.resetHome?.();
+        scheduleHotspotSync();
       }, 'ホームリセット'),
     );
     ui.hideLoading();
@@ -1183,6 +1466,7 @@ async function start() {
       '';
     if (resolvedHabitId && habitById.has(resolvedHabitId)) {
       selectHabit(resolvedHabitId);
+      ui.openHabitDetails?.();
       if (searchParams.get('step') === '3' || searchParams.get('selfcare') === '1') {
         const scIdx = Number(searchParams.get('sc') || 0) || 0;
         ui.openSelfCare?.(resolvedHabitId, scIdx);
@@ -1190,8 +1474,11 @@ async function start() {
     } else if (lineParam && lineById.has(lineParam)) {
       selectLine(lineParam);
     } else {
+      viewer.setHeadVeilVisible?.(true);
       setPose(null, 0, { immediate: true });
       unifiedSheets.showAllLines();
+      viewer.view?.('front-hero', { resetFraming: true, immediate: true });
+      scheduleHotspotSync();
     }
     const isLocalDev = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
     if (isLocalDev) {
@@ -1250,7 +1537,7 @@ async function start() {
     box.setAttribute('role', 'alert');
     box.style.cssText =
       'position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;' +
-      'color:#1E2420;background:#FAF8F5;font:15px/1.6 system-ui,sans-serif;text-align:center;z-index:9999';
+      'color:#18221D;background:#FAF8F5;font:15px/1.6 system-ui,sans-serif;text-align:center;z-index:9999';
     document.body.appendChild(box);
   }
 }

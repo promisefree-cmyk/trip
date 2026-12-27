@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-export const POSTURE_VERSION = '20261123c';
+export const POSTURE_VERSION = '20261228-kinematics-v2';
 const POSE_KEYS = [
   'trunkFlex',   // -0.5..1   背中が丸まる（胸椎・腰椎屈曲）
   'headForward', // 0..1      頭が前に出る（スマホ首・ストレートネック）
@@ -1035,7 +1035,7 @@ function resolveRigRoleArg(rigRole) {
  * 指定されたポーズ係数を用いてワールド座標 v3 を変形し、新しい THREE.Vector3 を返す。
  * GLSL の poseDeform と 100% 同一数式・同一順序で同期。
  */
-function evalDeform(v3, poseObj, rigRole = null) {
+export function evalDeform(v3, poseObj, rigRole = null) {
   const p = new THREE.Vector3(v3.x, v3.y, v3.z);
   const trunkFlex   = poseObj.trunkFlex   || 0;
   const headForward = poseObj.headForward || 0;
@@ -1591,7 +1591,7 @@ const OVERHEAD_END_HABITS = new Set([
 /**
  * 動作ID（habitId）と入力pose、経過フェーズ(phase)または明示的正規化フェーズ(explicitU01: 0..1)から、
  * その原因動作ならではのリアルな3D作業姿勢＆全身連動アニメーション（頭上真上サーブ＆スパイク、
- * 骨干渉ゼロの椅子足組み・床あぐら、体幹の反り⇄前傾の運動連鎖等 全45動作）を算出して out に書き込む。
+ * 骨干渉ゼロの椅子足組み・床あぐら、体幹の反り⇄前傾の運動連鎖等 全47動作）を算出して out に書き込む。
  * @param {number|null} phase アニメーション位相（null の場合は初期カメラフレーミング用の代表姿勢）
  * @param {object} raw 入力ベース姿勢
  * @param {object} out 出力先ポーズオブジェクト
@@ -1599,6 +1599,61 @@ const OVERHEAD_END_HABITS = new Set([
  * @param {number} [k=1] 適用強度
  * @param {number|null} [explicitU01=null] 明示的フェーズ 0.0(開始) .. 1.0(終点)
  */
+const MULTI_PHASE_TRACKS = {
+  'tennis-baseball-arm': [
+    // Ready stance -> Trophy/Cocking (R elbow flexed ~90°) -> Overhead Impact (R elbow FULL EXTENSION >=170°) -> Deceleration follow-through -> Recovery
+    { u: 0.00, trunkFlex: 0.08, hipHinge: 0.14, pelvisTilt: -0.10, headPitch: -0.10, trunkRotate: -0.12, sideBend: 0.04, hipShift: 0.0, kneeBend: 0.20, legSpread: 0.28, legSwingL: 0.10, legSwingR: -0.10, ankleFlexL: 0.12, ankleFlexR: 0.12, shoulderIn: 0.16, armRaiseR: 0.55, armSpreadR: 0.18, elFlexR: 0.65, foreYawR: 0.20, pronateR: 0.45, wristExtR: 0.10, armRaiseL: 0.72, armSpreadL: 0.14, elFlexL: 0.36, foreYawL: 0.14, pronateL: 0.55 },
+    { u: 0.24, trunkFlex: -0.26, hipHinge: -0.10, pelvisTilt: -0.34, headPitch: -0.44, trunkRotate: -0.52, sideBend: 0.22, hipShift: -0.12, kneeBend: 0.42, legSpread: 0.34, legSwingL: 0.08, legSwingR: -0.18, ankleFlexL: 0.22, ankleFlexR: 0.20, shoulderIn: 0.08, armRaiseR: 1.72, armSpreadR: 0.68, elFlexR: 1.48, foreYawR: -0.18, pronateR: 0.10, wristExtR: 0.42, armRaiseL: 2.28, armSpreadL: 0.12, elFlexL: 0.08, foreYawL: 0.0, pronateL: 0.40 },
+    { u: 0.52, trunkFlex: -0.12, hipHinge: 0.04, pelvisTilt: -0.18, headPitch: -0.32, trunkRotate: 0.12, sideBend: 0.16, hipShift: 0.08, kneeBend: 0.06, legSpread: 0.30, legSwingL: -0.12, legSwingR: -0.22, ankleFlexL: -0.18, ankleFlexR: -0.24, shoulderIn: 0.06, armRaiseR: 2.74, armSpreadR: 0.16, elFlexR: 0.0, foreYawR: 0.0, pronateR: 0.65, wristExtR: 0.06, armRaiseL: 0.72, armSpreadL: 0.24, elFlexL: 0.68, foreYawL: 0.36, pronateL: 0.58 },
+    { u: 0.82, trunkFlex: 0.24, hipHinge: 0.28, pelvisTilt: 0.10, headPitch: 0.16, trunkRotate: 0.74, sideBend: -0.18, hipShift: 0.24, kneeBend: 0.26, legSpread: 0.32, legSwingL: 0.30, legSwingR: -0.34, ankleFlexL: 0.16, ankleFlexR: -0.44, shoulderIn: 0.56, armRaiseR: 0.38, armSpreadR: -0.34, elFlexR: 0.54, foreYawR: 0.66, pronateR: 0.98, wristExtR: -0.36, armRaiseL: 0.14, armSpreadL: 0.22, elFlexL: 0.88, foreYawL: 0.42, pronateL: 0.62 },
+    { u: 1.00, trunkFlex: 0.08, hipHinge: 0.14, pelvisTilt: -0.10, headPitch: -0.10, trunkRotate: -0.12, sideBend: 0.04, hipShift: 0.0, kneeBend: 0.20, legSpread: 0.28, legSwingL: 0.10, legSwingR: -0.10, ankleFlexL: 0.12, ankleFlexR: 0.12, shoulderIn: 0.16, armRaiseR: 0.55, armSpreadR: 0.18, elFlexR: 0.65, foreYawR: 0.20, pronateR: 0.45, wristExtR: 0.10, armRaiseL: 0.72, armSpreadL: 0.14, elFlexL: 0.36, foreYawL: 0.14, pronateL: 0.55 },
+  ],
+  'golf-swing-rot': [
+    // Address -> Top of Backswing (LEAD LEFT ELBOW 100% STRAIGHT!) -> Impact (BOTH elbows straight!) -> Finish -> Return
+    { u: 0.00, hipHinge: 0.32, trunkFlex: 0.06, pelvisTilt: -0.16, kneeBend: 0.24, legSpread: 0.34, ankleFlexL: 0.14, ankleFlexR: 0.14, trunkRotate: 0.0, sideBend: -0.06, hipShift: 0.0, shoulderIn: 0.26, armRaiseL: 0.68, armRaiseR: 0.68, armSpreadL: -0.16, armSpreadR: -0.16, elFlexL: 0.0, elFlexR: 0.04, foreYawL: 0.0, foreYawR: 0.04, pronateL: 0.48, pronateR: 0.50, wristExtL: 0.16, wristExtR: 0.16 },
+    { u: 0.38, hipHinge: 0.30, trunkFlex: 0.04, pelvisTilt: -0.18, kneeBend: 0.26, legSpread: 0.34, ankleFlexL: 0.16, ankleFlexR: 0.12, trunkRotate: -0.98, sideBend: -0.22, hipShift: -0.16, shoulderIn: 0.16, armRaiseL: 1.62, armRaiseR: 1.24, armSpreadL: -0.34, armSpreadR: 0.26, elFlexL: 0.0, elFlexR: 1.38, foreYawL: 0.0, foreYawR: 0.30, pronateL: 0.46, pronateR: 0.52, wristExtL: 0.34, wristExtR: 0.48 },
+    { u: 0.58, hipHinge: 0.28, trunkFlex: 0.04, pelvisTilt: -0.20, kneeBend: 0.20, legSpread: 0.34, ankleFlexL: 0.12, ankleFlexR: 0.04, trunkRotate: 0.22, sideBend: -0.18, hipShift: 0.16, shoulderIn: 0.22, armRaiseL: 0.68, armRaiseR: 0.66, armSpreadL: -0.12, armSpreadR: -0.14, elFlexL: 0.0, elFlexR: 0.02, foreYawL: 0.0, foreYawR: 0.0, pronateL: 0.54, pronateR: 0.52, wristExtL: 0.10, wristExtR: 0.22 },
+    { u: 0.86, hipHinge: 0.04, trunkFlex: -0.14, pelvisTilt: -0.32, kneeBend: 0.08, legSpread: 0.30, ankleFlexL: 0.02, ankleFlexR: -0.46, trunkRotate: 0.96, sideBend: 0.16, hipShift: 0.28, shoulderIn: 0.24, armRaiseL: 1.22, armRaiseR: 1.56, armSpreadL: 0.24, armSpreadR: -0.30, elFlexL: 1.28, elFlexR: 0.44, foreYawL: 0.26, foreYawR: 0.18, pronateL: 0.60, pronateR: 0.52, wristExtL: 0.22, wristExtR: 0.18 },
+    { u: 1.00, hipHinge: 0.32, trunkFlex: 0.06, pelvisTilt: -0.16, kneeBend: 0.24, legSpread: 0.34, ankleFlexL: 0.14, ankleFlexR: 0.14, trunkRotate: 0.0, sideBend: -0.06, hipShift: 0.0, shoulderIn: 0.26, armRaiseL: 0.68, armRaiseR: 0.68, armSpreadL: -0.16, armSpreadR: -0.16, elFlexL: 0.0, elFlexR: 0.04, foreYawL: 0.0, foreYawR: 0.04, pronateL: 0.48, pronateR: 0.50, wristExtL: 0.16, wristExtR: 0.16 },
+  ],
+  'gym-squat-lift': [
+    // Standing -> Eccentric Descent to Deep Squat Bottom -> Concentric Drive Back Up -> Standing Lockout
+    { u: 0.00, kneeBend: 0.0, ankleFlexL: 0.0, ankleFlexR: 0.0, legSpread: 0.30, hipHinge: 0.0, trunkFlex: 0.0, pelvisTilt: -0.06, headPitch: 0.0, armRaiseL: 0.18, armRaiseR: 0.18, armSpreadL: 0.12, armSpreadR: 0.12, elFlexL: 0.10, elFlexR: 0.10, foreYawL: 0.0, foreYawR: 0.0, pronateL: 0.50, pronateR: 0.50 },
+    { u: 0.48, kneeBend: 0.96, ankleFlexL: 0.38, ankleFlexR: 0.38, legSpread: 0.44, hipHinge: 0.56, trunkFlex: 0.06, pelvisTilt: -0.18, headPitch: -0.22, armRaiseL: 1.06, armRaiseR: 1.06, armSpreadL: 0.10, armSpreadR: 0.10, elFlexL: 0.08, elFlexR: 0.08, foreYawL: 0.06, foreYawR: 0.06, pronateL: 0.88, pronateR: 0.88 },
+    { u: 0.88, kneeBend: 0.0, ankleFlexL: 0.0, ankleFlexR: 0.0, legSpread: 0.30, hipHinge: 0.0, trunkFlex: 0.0, pelvisTilt: -0.06, headPitch: 0.0, armRaiseL: 0.18, armRaiseR: 0.18, armSpreadL: 0.12, armSpreadR: 0.12, elFlexL: 0.10, elFlexR: 0.10, foreYawL: 0.0, foreYawR: 0.0, pronateL: 0.50, pronateR: 0.50 },
+    { u: 1.00, kneeBend: 0.0, ankleFlexL: 0.0, ankleFlexR: 0.0, legSpread: 0.30, hipHinge: 0.0, trunkFlex: 0.0, pelvisTilt: -0.06, headPitch: 0.0, armRaiseL: 0.18, armRaiseR: 0.18, armSpreadL: 0.12, armSpreadR: 0.12, elFlexL: 0.10, elFlexR: 0.10, foreYawL: 0.0, foreYawR: 0.0, pronateL: 0.50, pronateR: 0.50 },
+  ],
+};
+
+function samplePoseTrack(u, track, out, kFull) {
+  const uc = clamp(u, 0.0, 1.0);
+  let k0 = track[0];
+  let k1 = track[track.length - 1];
+  for (let i = 0; i < track.length - 1; i++) {
+    if (uc >= track[i].u && uc <= track[i + 1].u) {
+      k0 = track[i];
+      k1 = track[i + 1];
+      break;
+    }
+  }
+  const span = Math.max(1e-6, k1.u - k0.u);
+  const t = clamp((uc - k0.u) / span, 0.0, 1.0);
+  const te = t * t * (3.0 - 2.0 * t); // Hermite smoothstep per phase segment
+  for (const key of POSE_KEYS) {
+    const v0 = k0[key] || 0;
+    const v1 = k1[key] || 0;
+    out[key] = (v0 + (v1 - v0) * te) * kFull;
+  }
+  out.armsFold = 0;
+  out.sit = 0;
+}
+
+export function evaluateHabitPose(habitId, u01, k = 1.0) {
+  const out = {};
+  computeHabitActionPose(0.0, {}, out, habitId, k, u01);
+  return out;
+}
+
 function computeHabitActionPose(phase, raw, out, habitId, k = 1.0, explicitU01 = null) {
   const kFull = k <= 1e-4 ? 0.0 : Math.min(1.0, Math.max(0.2, k) / 0.72);
   let u;
@@ -1610,7 +1665,13 @@ function computeHabitActionPose(phase, raw, out, habitId, k = 1.0, explicitU01 =
     sw = -Math.cos(theta); // u=0 -> -1, u=0.5 -> 0, u=1 -> +1
     co = Math.sin(theta);  // u=0,1 -> 0, u=0.5 -> +1
   } else if (phase === null) {
-    if (OVERHEAD_START_HABITS.has(habitId)) {
+    if (habitId === 'tennis-baseball-arm') {
+      u = 0.52;
+    } else if (habitId === 'golf-swing-rot') {
+      u = 0.38;
+    } else if (habitId === 'gym-squat-lift') {
+      u = 0.48;
+    } else if (OVERHEAD_START_HABITS.has(habitId)) {
       u = 0.08;
     } else if (OVERHEAD_END_HABITS.has(habitId)) {
       u = 0.90;
@@ -1781,24 +1842,24 @@ function computeHabitActionPose(phase, raw, out, habitId, k = 1.0, explicitU01 =
     case 'desk-round': {
       out.armsFold    = 0;
       out.sit         = 1.0 * kFull;
-      out.hipHinge    = 0;
-      out.trunkFlex   = mix(0.03, 0.08, e) * kFull;
-      out.headForward = mix(0.08, 0.22, e) * kFull;
-      out.headPitch   = mix(0.02, 0.06, e) * kFull;
-      out.shoulderIn  = mix(0.16, 0.52, e) * kFull;
-      out.pelvisTilt  = mix(0.06, 0.14, e) * kFull;
-      out.armSpreadL  = mix(0.04, 0.58, e) * kFull;
-      out.armSpreadR  = mix(0.06, 0.72, e) * kFull;
-      out.armRaiseL   = mix(0.14, 0.30, e) * kFull;
-      out.armRaiseR   = mix(0.16, 0.36, e) * kFull;
-      out.elFlexL     = mix(0.84, 1.02, e) * kFull;
-      out.elFlexR     = mix(0.82, 0.96, e) * kFull;
-      out.foreYawL    = mix(0.24, 0.42, e) * kFull;
-      out.foreYawR    = mix(0.22, 0.08, e) * kFull;
-      out.pronateL    = 0.96 * kFull;
-      out.pronateR    = 0.98 * kFull;
-      out.wristExtL   = mix(0.10, 0.24, e) * kFull;
-      out.wristExtR   = mix(0.12, 0.34, e) * kFull;
+      out.hipHinge    = mix(0.0, 0.14, e) * kFull;
+      out.trunkFlex   = mix(0.04, 0.34, e) * kFull;
+      out.headForward = mix(0.08, 0.68, e) * kFull;
+      out.headPitch   = mix(0.02, 0.14, e) * kFull;
+      out.shoulderIn  = mix(0.14, 0.82, e) * kFull;
+      out.pelvisTilt  = mix(0.04, 0.30, e) * kFull;
+      out.armSpreadL  = mix(0.04, 0.16, e) * kFull;
+      out.armSpreadR  = mix(0.06, 0.22, e) * kFull;
+      out.armRaiseL   = mix(0.24, 0.44, e) * kFull;
+      out.armRaiseR   = mix(0.26, 0.48, e) * kFull;
+      out.elFlexL     = mix(0.84, 1.04, e) * kFull;
+      out.elFlexR     = mix(0.84, 1.00, e) * kFull;
+      out.foreYawL    = mix(0.30, 0.48, e) * kFull;
+      out.foreYawR    = mix(0.22, 0.18, e) * kFull;
+      out.pronateL    = 0.94 * kFull;
+      out.pronateR    = 0.96 * kFull;
+      out.wristExtL   = mix(0.08, 0.24, e) * kFull;
+      out.wristExtR   = mix(0.10, 0.36, e) * kFull;
       break;
     }
     case 'phone-neck': {
@@ -2297,25 +2358,65 @@ function computeHabitActionPose(phase, raw, out, habitId, k = 1.0, explicitU01 =
     }
     case 'sleep-side-curl': {
       out.armsFold    = 0;
-      out.lieSide     = mix(1.06, 1.12, e) * kFull;
-      out.sit         = mix(0.26, 1.02, e) * kFull;
-      out.kneeBend    = mix(0.06, 0.56, e) * kFull;
-      out.ankleFlexL  = mix(-0.08, -0.20, e) * kFull;
-      out.ankleFlexR  = mix(-0.08, -0.20, e) * kFull;
-      out.trunkFlex   = mix(0.08, 0.62, e) * kFull;
-      out.headForward = mix(0.10, 0.42, e) * kFull;
-      out.shoulderIn  = mix(0.28, 0.72, e) * kFull;
-      out.sideBend    = mix(-0.08, -0.32, e) * kFull;
-      out.pelvisTilt  = mix(0.08, 0.48, e) * kFull;
-      out.legSwingR   = mix(0.02, 0.24, e) * kFull;
-      out.armRaiseL   = mix(0.42, 0.78, e) * kFull;
-      out.armRaiseR   = mix(0.40, 0.76, e) * kFull;
-      out.elFlexL     = mix(0.72, 1.22, e) * kFull;
-      out.elFlexR     = mix(0.70, 1.20, e) * kFull;
-      out.foreYawL    = mix(0.32, 0.50, e) * kFull;
-      out.foreYawR    = mix(0.36, 0.54, e) * kFull;
+      out.lieSide     = mix(1.00, 1.06, e) * kFull;
+      out.sit         = mix(0.32, 0.54, e) * kFull;
+      out.kneeBend    = mix(0.18, 0.36, e) * kFull;
+      out.ankleFlexL  = mix(-0.08, -0.16, e) * kFull;
+      out.ankleFlexR  = mix(-0.08, -0.16, e) * kFull;
+      out.trunkFlex   = mix(0.06, 0.24, e) * kFull;
+      out.headForward = mix(0.08, 0.34, e) * kFull;
+      out.shoulderIn  = mix(0.22, 0.86, e) * kFull;
+      out.sideBend    = mix(0.02, 0.28, e) * kFull;   // +左(下側・低枕方向)へ首が落ち、上側(右)の僧帽筋・肩甲挙筋が引かれる！
+      out.trunkRotate = mix(0.02, 0.22, e) * kFull;   // 上側(右胸)が前へ倒れ込む
+      out.pelvisTilt  = mix(0.06, 0.20, e) * kFull;
+      out.armRaiseL   = mix(0.30, 0.60, e) * kFull;   // 下側(左)の腕：体の下で前へ圧迫
+      out.armRaiseR   = mix(0.26, 0.86, e) * kFull;   // 上側(右)の腕：胸の前へドスンと巻き込む
+      out.elFlexL     = mix(0.62, 0.96, e) * kFull;
+      out.elFlexR     = mix(0.52, 1.12, e) * kFull;
+      out.foreYawL    = mix(0.26, 0.44, e) * kFull;
+      out.foreYawR    = mix(0.34, 0.62, e) * kFull;
+      out.pronateL    = 0.48 * kFull;
+      out.pronateR    = 0.62 * kFull;
+      break;
+    }
+    case 'izakaya-end-seat': {
+      out.armsFold    = 0;
+      out.sit         = 1.0 * kFull;
+      out.pelvisTilt  = mix(0.08, 0.22, e) * kFull;
+      out.trunkFlex   = mix(0.06, 0.18, e) * kFull;
+      out.trunkRotate = mix(0.38, 0.96, e) * kFull;
+      out.sideBend    = mix(-0.04, -0.14, e) * kFull;
+      out.headForward = mix(0.14, 0.34, e) * kFull;
+      out.shoulderIn  = mix(0.22, 0.48, e) * kFull;
+      out.armRaiseR   = mix(0.30, 0.52, e) * kFull;
+      out.armSpreadR  = mix(0.08, 0.20, e) * kFull;
+      out.elFlexR     = mix(0.82, 1.12, e) * kFull;
+      out.foreYawR    = mix(0.28, 0.46, e) * kFull;
+      out.pronateR    = 0.66 * kFull;
+      out.armRaiseL   = mix(0.22, 0.14, e) * kFull;
+      out.elFlexL     = mix(0.68, 0.82, e) * kFull;
+      out.foreYawL    = 0.34 * kFull;
       out.pronateL    = 0.56 * kFull;
-      out.pronateR    = 0.56 * kFull;
+      break;
+    }
+    case 'dining-tv-left': {
+      out.armsFold    = 0;
+      out.sit         = 1.0 * kFull;
+      out.pelvisTilt  = mix(0.06, 0.16, e) * kFull;
+      out.trunkFlex   = mix(0.06, 0.16, e) * kFull;
+      out.trunkRotate = mix(0.32, 0.86, e) * kFull;
+      out.sideBend    = mix(0.05, 0.18, e) * kFull;
+      out.headForward = mix(0.10, 0.26, e) * kFull;
+      out.headPitch   = mix(-0.04, -0.12, e) * kFull;
+      out.shoulderIn  = mix(0.18, 0.36, e) * kFull;
+      out.armRaiseL   = 0.32 * kFull;
+      out.armRaiseR   = 0.34 * kFull;
+      out.elFlexL     = 0.88 * kFull;
+      out.elFlexR     = 0.90 * kFull;
+      out.foreYawL    = 0.38 * kFull;
+      out.foreYawR    = 0.38 * kFull;
+      out.pronateL    = 0.72 * kFull;
+      out.pronateR    = 0.72 * kFull;
       break;
     }
     case 'phone-bed-side': {
@@ -2414,59 +2515,11 @@ function computeHabitActionPose(phase, raw, out, habitId, k = 1.0, explicitU01 =
       break;
     }
     case 'golf-swing-rot': {
-      const sN = -sw;
-      out.armsFold    = 0;
-      out.hipHinge    = (0.28 - 0.18 * Math.max(0, sw) - 0.06 * e) * kFull;
-      out.trunkFlex   = mix(0.08, -0.16, e) * kFull;
-      out.pelvisTilt  = mix(-0.18, -0.38, e) * kFull;
-      out.kneeBend    = mix(0.24, 0.08, e) * kFull;
-      out.ankleFlexL  = mix(0.14, 0.0, e) * kFull;
-      out.ankleFlexR  = mix(0.10, -0.48, e) * kFull;
-      out.trunkRotate = (0.12 + 0.84 * sw) * kFull;
-      out.sideBend    = -0.20 * sw * kFull;
-      out.hipShift    = (0.10 + 0.28 * sw) * kFull;
-      out.shoulderIn  = 0.58 * kFull;
-      out.armSpreadL  = (-0.28 + 0.22 * sw + 0.05 * sw * sw) * kFull;
-      out.armSpreadR  = (-0.28 + 0.22 * sN + 0.05 * sN * sN) * kFull;
-      out.armRaiseL   = (0.54 + 0.54 * Math.abs(sw) - 0.16 * sw) * kFull;
-      out.armRaiseR   = (0.54 + 0.54 * Math.abs(sN) - 0.16 * sN) * kFull;
-      out.elFlexL     = (0.44 + 0.44 * Math.max(0, sw) - 0.30 * Math.max(0, -sw)) * kFull;
-      out.elFlexR     = (0.44 + 0.44 * Math.max(0, sN) - 0.30 * Math.max(0, -sN)) * kFull;
-      out.foreYawL    = (0.46 - 0.24 * sw) * kFull;
-      out.foreYawR    = (0.46 - 0.24 * sN) * kFull;
-      out.pronateL    = 0.56 * kFull;
-      out.pronateR    = 0.56 * kFull;
-      out.wristExtL   = 0.18 * kFull;
-      out.wristExtR   = 0.18 * kFull;
+      samplePoseTrack(u, MULTI_PHASE_TRACKS['golf-swing-rot'], out, kFull);
       break;
     }
     case 'tennis-baseball-arm': {
-      out.armsFold    = 0;
-      out.trunkFlex   = mix(-0.30, 0.20, e) * kFull;
-      out.hipHinge    = mix(-0.14, 0.24, e) * kFull;
-      out.pelvisTilt  = mix(-0.42, 0.12, e) * kFull;
-      out.headForward = mix(0.0, 0.20, e) * kFull;
-      out.headPitch   = mix(-0.50, 0.14, e) * kFull;
-      out.trunkRotate = mix(-0.44, 0.70, e) * kFull;
-      out.sideBend    = mix(0.20, -0.18, e) * kFull;
-      out.hipShift    = mix(-0.14, 0.24, e) * kFull;
-      out.kneeBend    = (mix(0.10, 0.28, e) - 0.06 * co) * kFull;
-      out.legSwingL   = mix(-0.14, 0.34, e) * kFull;
-      out.legSwingR   = mix(-0.20, -0.32, e) * kFull;
-      out.ankleFlexL  = mix(-0.22, 0.16, e) * kFull;
-      out.ankleFlexR  = mix(-0.26, -0.46, e) * kFull;
-      out.shoulderIn  = mix(0.24, 0.64, e) * kFull;
-      out.armRaiseR   = (mix(2.70, 0.36, e) + 0.14 * co) * kFull;
-      out.armSpreadR  = (mix(0.08, -0.28, e) + 0.18 * co) * kFull;
-      out.elFlexR     = (mix(0.03, 0.64, e) + 0.14 * co) * kFull;
-      out.foreYawR    = mix(0.02, 0.74, e) * kFull;
-      out.pronateR    = mix(0.36, 0.98, e) * kFull;
-      out.wristExtR   = mix(0.20, -0.38, e) * kFull;
-      out.armRaiseL   = mix(1.48, 0.14, e) * kFull;
-      out.armSpreadL  = mix(0.14, 0.20, e) * kFull;
-      out.elFlexL     = mix(0.26, 0.96, e) * kFull;
-      out.foreYawL    = mix(0.12, 0.42, e) * kFull;
-      out.pronateL    = 0.62 * kFull;
+      samplePoseTrack(u, MULTI_PHASE_TRACKS['tennis-baseball-arm'], out, kFull);
       break;
     }
     case 'volleyball-smash': {
@@ -2637,26 +2690,7 @@ function computeHabitActionPose(phase, raw, out, habitId, k = 1.0, explicitU01 =
       break;
     }
     case 'gym-squat-lift': {
-      out.armsFold    = 0;
-      out.sit         = 0;
-      out.kneeBend    = mix(0.04, 0.88, e) * kFull;
-      out.ankleFlexL  = mix(0.0, 0.38, e) * kFull;
-      out.ankleFlexR  = mix(0.0, 0.38, e) * kFull;
-      out.legSpread   = mix(0.24, 0.44, e) * kFull;
-      out.hipHinge    = mix(0.02, 0.50, e) * kFull;
-      out.trunkFlex   = mix(-0.06, 0.08, e) * kFull;
-      out.pelvisTilt  = mix(-0.12, -0.36, e) * kFull;
-      out.headPitch   = mix(0.0, -0.18, e) * kFull;
-      out.armRaiseL   = mix(0.20, 0.94, e) * kFull;
-      out.armRaiseR   = mix(0.20, 0.94, e) * kFull;
-      out.armSpreadL  = 0.14 * kFull;
-      out.armSpreadR  = 0.14 * kFull;
-      out.elFlexL     = mix(0.92, 0.34, e) * kFull;
-      out.elFlexR     = mix(0.92, 0.34, e) * kFull;
-      out.foreYawL    = 0.24 * kFull;
-      out.foreYawR    = 0.24 * kFull;
-      out.pronateL    = 0.92 * kFull;
-      out.pronateR    = 0.92 * kFull;
+      samplePoseTrack(u, MULTI_PHASE_TRACKS['gym-squat-lift'], out, kFull);
       break;
     }
     case 'swim-crawl-yoga': {
@@ -2771,6 +2805,16 @@ function computeHabitActionPose(phase, raw, out, habitId, k = 1.0, explicitU01 =
 }
 let playbackPaused = false;
 let pausedFreezeActive = false;
+let needsUniformSync = false;
+let idleBreathPhase = 0;
+/**
+ * 現在の正規化アニメーションサイクル位相 (0.0..1.0) を返す。
+ * @returns {number}
+ */
+export function getCyclePhase01() {
+  const v = Number(poseUniforms.uContractCycle?.value);
+  return Number.isFinite(v) ? clamp(v, 0.0, 1.0) : 0.0;
+}
 /**
  * 曲げ伸ばし（伸縮）反復アニメーションの有効・無効を切り替える。
  * @param {boolean} enabled
@@ -3175,12 +3219,13 @@ export function isPoseAnimating() {
 }
 /**
  * 動作（habitId）の正規化フェーズ phase01 (0.0=最初 / 1.0=最後) の姿勢を、
- * スプリング補間なし・反復サイクル停止で 100% 決定論的に即時反映する（一覧カタログ撮影・比較検証用）。
+ * スプリング補間なし・反復サイクル停止で 100% 決定論的に即時反映する（スライダー連続ドラッグ・比較検証対応）。
  * @param {string|null} habitId 動作ID
  * @param {object|null} rawPose 入力ベース姿勢
  * @param {number} [phase01=1.0] 正規化フェーズ (0.0 .. 1.0)
  */
 export function setHabitPhasePose(habitId, rawPose, phase01 = 1.0) {
+  pausedFreezeActive = false;
   activeSelfCareConfig = null;
   cyclicEnabled = false;
   const uClamped = clamp(Number.isFinite(Number(phase01)) ? Number(phase01) : 1.0, 0.0, 1.0);
@@ -3204,6 +3249,7 @@ export function setHabitPhasePose(habitId, rawPose, phase01 = 1.0) {
   }
   poseUniforms.uContractCycle.value = hasActiveTargetPose ? uClamped : 0.0;
   syncUniformsFromCurrent();
+  needsUniformSync = true;
   return { ...currentPose };
 }
 /**
@@ -3232,6 +3278,7 @@ export function setPose(pose, amount = 1, opts = {}) {
     computeHabitActionPose(null, rawInputPose, baseTargetPose, activeHabitId, k);
   } else {
     for (const key of POSE_KEYS) baseTargetPose[key] = 0;
+    idleBreathPhase = 0;
   }
   let magSq = 0;
   for (const key of POSE_KEYS) {
@@ -3253,15 +3300,21 @@ export function setPose(pose, amount = 1, opts = {}) {
     }
     syncUniformsFromCurrent();
   }
+  needsUniformSync = true;
 }
 /**
  * 毎フレーム呼び出し、現在の uniform 値を目標姿勢へ滑らかに追従させる。
  * 動作（habit）選択中は、その原因動作ならではのリアルな作業姿勢と連続アクションアニメーションを実行する。
+ * 立位静止中（hasActiveTargetPose === false）は、胸郭のごく微細な呼吸リズム（0.008）で静かな生命感を保つ。
  * @param {number} time 経過秒数
  * @param {number} delta フレーム時間差（秒）
  */
 export function update(time, delta) {
   if (!Number.isFinite(delta) || delta <= 0) {
+    if (needsUniformSync) {
+      syncUniformsFromCurrent();
+      needsUniformSync = false;
+    }
     return;
   }
   if (playbackPaused && pausedFreezeActive) {
@@ -3288,6 +3341,11 @@ export function update(time, delta) {
     for (const key of POSE_KEYS) {
       targetPose[key] = baseTargetPose[key];
     }
+    if (!hasActiveTargetPose && !playbackPaused && lockedContractCycle === null) {
+      idleBreathPhase = (idleBreathPhase + dt * 1.12) % (Math.PI * 2);
+      const breath01 = 0.5 - 0.5 * Math.cos(idleBreathPhase);
+      targetPose.trunkFlex = baseTargetPose.trunkFlex - 0.008 * breath01;
+    }
     poseUniforms.uContractCycle.value =
       lockedContractCycle !== null ? lockedContractCycle : hasActiveTargetPose ? 1.0 : 0.0;
   }
@@ -3306,6 +3364,7 @@ export function update(time, delta) {
     velocityPose[key] = (v0 - omega * temp) * exp;
   }
   syncUniformsFromCurrent();
+  needsUniformSync = false;
 }
 /** 姿勢を初期立位にリセットする補助関数 */
 export function resetPose(immediate = false) {

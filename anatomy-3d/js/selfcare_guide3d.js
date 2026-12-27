@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-export const SELFCARE_GUIDE_VERSION = '20261123c';
+export const SELFCARE_GUIDE_VERSION = '20261228k';
 export const R_BALL = 0.102;
 export const R_ROLLER = 0.096;
 export const L_ROLLER = 0.38;
@@ -654,20 +654,20 @@ function cloneGroupMirroredX(srcGroup) {
   return dst;
 }
 /**
- * シンプル一体成形 3Dハンドアイコン：
- *   - 'thumb'（👆 1点ピンポイント押しアイコン：継ぎ目ゼロ単一メッシュ）
- *   - 'fingers'（🤚 指の腹さすり・円ほぐしアイコン：継ぎ目ゼロ単一メッシュ）
+ * 半透明マット磁器・アラバスター彫刻 3Dハンド：
+ *   - 'thumb'（1点ピンポイント押し：継ぎ目ゼロ単一彫刻メッシュ）
+ *   - 'fingers'（指の腹さすり・円ほぐし：継ぎ目ゼロ単一彫刻メッシュ）
  * ローカル座標: (0,0,0) = 体表接触点, +Z = 外向き法線, +Y = ストローク進行方向, +X = 横軸
  */
 function buildSculptedHands() {
   const velvetHandMat = new THREE.MeshStandardMaterial({
-    color: 0xf4cba4,
-    emissive: 0x854d2b,
-    emissiveIntensity: 0.16,
-    roughness: 0.80,
+    color: 0xe6dccb,
+    emissive: 0x382d23,
+    emissiveIntensity: 0.06,
+    roughness: 0.64,
     metalness: 0.0,
     transparent: true,
-    opacity: 1.0,
+    opacity: 0.93,
     depthTest: true,
     depthWrite: true,
   });
@@ -680,41 +680,39 @@ function buildSculptedHands() {
       .replace(
         '#include <dithering_fragment>',
         `
-        float tipDist = length(vHandLocalPos - vec3(0.0, 0.010, 0.024));
-        float tipGlow = smoothstep(0.115, 0.014, tipDist);
-        gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(0.95, 0.48, 0.36), tipGlow * 0.42);
-        float ndv = abs(dot(normalize(vNormal), normalize(vViewPosition)));
-        float rimEdge = smoothstep(0.38, 0.04, ndv);
-        gl_FragColor.rgb = mix(gl_FragColor.rgb, gl_FragColor.rgb * 0.68 + vec3(0.15, 0.08, 0.04), rimEdge * 0.36);
+        float tipDist = length(vHandLocalPos - vec3(0.0, 0.010, 0.022));
+        float tipWarm = smoothstep(0.122, 0.010, tipDist);
+        vec3 nH = normalize(vNormal);
+        vec3 vH = normalize(vViewPosition);
+        vec3 lKeyH = normalize(vec3(-0.46, 0.72, 0.52));
+        vec3 lRimH = normalize(vec3(0.32, 0.45, -0.83));
+        float ndv = clamp(abs(dot(nH, vH)), 0.0, 1.0);
+        float hlKey = clamp(dot(nH, lKeyH) * 0.5 + 0.5, 0.0, 1.0);
+        float rimLit = max(dot(nH, lRimH), 0.0);
+        float fresH = pow(1.0 - ndv, 2.05);
+        float rimBand = smoothstep(0.66, 0.06, ndv);
+        float silhouetteEdge = smoothstep(0.34, 0.03, ndv);
+        float fingerCrease = smoothstep(0.08, 0.44, length(fwidth(nH)));
+        float sculptShad = 0.78 + 0.28 * pow(hlKey, 1.20);
+        gl_FragColor.rgb *= sculptShad * (1.0 - fingerCrease * 0.24);
+        vec3 terracottaTouch = vec3(0.76, 0.34, 0.24);
+        gl_FragColor.rgb = mix(gl_FragColor.rgb, terracottaTouch, tipWarm * 0.34);
+        vec3 warmPorcelainShadow = gl_FragColor.rgb * vec3(0.62, 0.55, 0.48) + vec3(0.026, 0.020, 0.014);
+        vec3 warmStoneEdge = vec3(0.42, 0.35, 0.29);
+        vec3 alabasterPearlRim = vec3(0.95, 0.91, 0.84);
+        gl_FragColor.rgb = mix(gl_FragColor.rgb, warmPorcelainShadow, clamp(rimBand * 0.52 + fingerCrease * 0.18, 0.0, 0.65));
+        gl_FragColor.rgb = mix(gl_FragColor.rgb, warmStoneEdge, silhouetteEdge * 0.28);
+        gl_FragColor.rgb = mix(gl_FragColor.rgb, alabasterPearlRim, fresH * (0.18 + 0.16 * rimLit));
         #include <dithering_fragment>
         `,
       );
   };
-  const outlineHandMat = new THREE.MeshBasicMaterial({
-    color: 0x523624,
-    side: THREE.BackSide,
-    transparent: true,
-    opacity: 1.0,
-    depthTest: true,
-    depthWrite: true,
-    toneMapped: false,
-  });
-  outlineHandMat.onBeforeCompile = (shader) => {
-    shader.vertexShader = shader.vertexShader.replace(
-      '#include <begin_vertex>',
-      '#include <begin_vertex>\ntransformed += normalize(normal) * 0.0046;',
-    );
-  };
-  const addHandWithOutline = (group, geo) => {
-    const outlineMesh = new THREE.Mesh(geo, outlineHandMat);
-    outlineMesh.renderOrder = 51;
-    outlineMesh.raycast = noRaycast;
-    outlineMesh.frustumCulled = false;
+  const addSculptedHandMesh = (group, geo) => {
     const bodyMesh = new THREE.Mesh(geo, velvetHandMat);
     bodyMesh.renderOrder = 52;
     bodyMesh.raycast = noRaycast;
     bodyMesh.frustumCulled = false;
-    group.add(outlineMesh, bodyMesh);
+    group.add(bodyMesh);
   };
   const HAND_SCALE_THUMB = 1.76;
   const HAND_SCALE_FINGERS = 1.92;
@@ -748,7 +746,7 @@ function buildSculptedHands() {
     },
   });
   geoThumbPress.scale(HAND_SCALE_THUMB, HAND_SCALE_THUMB, HAND_SCALE_THUMB);
-  addHandWithOutline(thumbPoseGroup, geoThumbPress);
+  addSculptedHandMesh(thumbPoseGroup, geoThumbPress);
   const fingersPoseGroup = new THREE.Group();
   fingersPoseGroup.name = 'hand-pose-fingers';
   const geoOpenHand = buildSeamlessPillowedHandGeometry({
@@ -776,7 +774,7 @@ function buildSculptedHands() {
     },
   });
   geoOpenHand.scale(HAND_SCALE_FINGERS, HAND_SCALE_FINGERS, HAND_SCALE_FINGERS);
-  addHandWithOutline(fingersPoseGroup, geoOpenHand);
+  addSculptedHandMesh(fingersPoseGroup, geoOpenHand);
   const thumbPoseGroupL = cloneGroupMirroredX(thumbPoseGroup);
   const fingersPoseGroupL = cloneGroupMirroredX(fingersPoseGroup);
   return { thumbPoseGroup, fingersPoseGroup, thumbPoseGroupL, fingersPoseGroupL };
@@ -889,12 +887,13 @@ function buildMotionIndicators() {
     const rTube = 0.0058 * (1.0 - ci * 0.06);
     const chevGeo = new THREE.TubeGeometry(chevCurve, 24, rTube, 8, false);
     const chevMat = new THREE.MeshStandardMaterial({
-      color: ci === 1 ? 0xe58e7a : 0xd19c50,
-      emissive: ci === 1 ? 0xa34f3c : 0x8f6220,
-      emissiveIntensity: 0.28,
-      roughness: 0.36,
+      color: ci === 1 ? 0xd27a66 : 0xc5a059,
+      emissive: ci === 1 ? 0x6e3226 : 0x5f481f,
+      emissiveIntensity: 0.14,
+      roughness: 0.60,
+      metalness: 0.0,
       transparent: true,
-      opacity: 0.88 - ci * 0.12,
+      opacity: 0.84 - ci * 0.12,
       depthTest: true,
       depthWrite: false,
     });
@@ -915,12 +914,13 @@ function buildMotionIndicators() {
   const circleGroup = new THREE.Group();
   circleGroup.visible = false;
   const arcMat = new THREE.MeshStandardMaterial({
-    color: 0xd99452,
-    emissive: 0x915822,
-    emissiveIntensity: 0.28,
-    roughness: 0.36,
+    color: 0xc5a059,
+    emissive: 0x614a21,
+    emissiveIntensity: 0.14,
+    roughness: 0.60,
+    metalness: 0.0,
     transparent: true,
-    opacity: 0.88,
+    opacity: 0.84,
     depthTest: true,
     depthWrite: false,
   });
@@ -956,12 +956,13 @@ function buildMotionIndicators() {
   glideGroup.visible = false;
   const holdRingGeo = new THREE.TorusGeometry(0.052, 0.0058, 12, 48);
   const holdRingMat = new THREE.MeshStandardMaterial({
-    color: 0xe3856f,
-    emissive: 0xa14430,
-    emissiveIntensity: 0.30,
-    roughness: 0.34,
+    color: 0xd27a66,
+    emissive: 0x6b3024,
+    emissiveIntensity: 0.14,
+    roughness: 0.58,
+    metalness: 0.0,
     transparent: true,
-    opacity: 0.92,
+    opacity: 0.86,
     depthTest: true,
     depthWrite: false,
   });
@@ -973,12 +974,13 @@ function buildMotionIndicators() {
   glideGroup.add(holdRingMesh);
   const glideArrows = [-1, 1].map((dirSign) => {
     const gMat = new THREE.MeshStandardMaterial({
-      color: 0xd49b4b,
-      emissive: 0x8f5e1c,
-      emissiveIntensity: 0.28,
-      roughness: 0.36,
+      color: 0xc5a059,
+      emissive: 0x614a21,
+      emissiveIntensity: 0.14,
+      roughness: 0.60,
+      metalness: 0.0,
       transparent: true,
-      opacity: 0.88,
+      opacity: 0.84,
       depthTest: true,
       depthWrite: false,
     });
@@ -1234,11 +1236,11 @@ export function createSelfCareGuide3D({ parent }) {
   ballSpinGroup.position.set(0, 0, R_BALL + 0.008);
   const ballGeo = new THREE.SphereGeometry(R_BALL, 40, 32);
   const ballMat = new THREE.MeshStandardMaterial({
-    color: 0xd4a24c,
-    emissive: 0x8f5b18,
-    emissiveIntensity: 0.18,
-    roughness: 0.46,
-    metalness: 0.02,
+    color: 0xcfc1ac, // 上質なマットセラミック・ウォームサンド質感
+    emissive: 0x3b3328,
+    emissiveIntensity: 0.08,
+    roughness: 0.68,
+    metalness: 0.0,
     transparent: true,
     opacity: 1.0,
     depthTest: true,
@@ -1260,10 +1262,11 @@ export function createSelfCareGuide3D({ parent }) {
   }
   const seamGeo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(seamPts, true), 96, 0.008, 8, true);
   const seamMat = new THREE.MeshStandardMaterial({
-    color: 0xfaf8f4,
-    emissive: 0xefe8dc,
-    emissiveIntensity: 0.24,
-    roughness: 0.40,
+    color: 0xf4efe6, // 象牙リネンシーム
+    emissive: 0x8f8678,
+    emissiveIntensity: 0.07,
+    roughness: 0.68,
+    metalness: 0.0,
     transparent: true,
     opacity: 1.0,
     depthTest: true,
@@ -1283,11 +1286,11 @@ export function createSelfCareGuide3D({ parent }) {
   const coreOuterGeo = new THREE.CylinderGeometry(R_ROLLER * 0.82, R_ROLLER * 0.82, L_ROLLER + 0.055, 36);
   coreOuterGeo.rotateZ(Math.PI / 2);
   const coreOuterMat = new THREE.MeshStandardMaterial({
-    color: 0x5a4a3f,
-    emissive: 0x3d3129,
-    emissiveIntensity: 0.12,
-    roughness: 0.52,
-    metalness: 0.16,
+    color: 0x5c574f, // マットウォームストーン芯材
+    emissive: 0x262420,
+    emissiveIntensity: 0.07,
+    roughness: 0.72,
+    metalness: 0.0,
     transparent: true,
     opacity: 1.0,
     depthTest: true,
@@ -1301,9 +1304,9 @@ export function createSelfCareGuide3D({ parent }) {
   const coreHoleGeo = new THREE.CylinderGeometry(R_ROLLER * 0.56, R_ROLLER * 0.56, L_ROLLER + 0.060, 28);
   coreHoleGeo.rotateZ(Math.PI / 2);
   const coreHoleMat = new THREE.MeshStandardMaterial({
-    color: 0x3b2f28,
-    roughness: 0.88,
-    metalness: 0.04,
+    color: 0x3b3833,
+    roughness: 0.86,
+    metalness: 0.0,
     transparent: true,
     opacity: 1.0,
     depthTest: true,
@@ -1318,11 +1321,11 @@ export function createSelfCareGuide3D({ parent }) {
   const rollerBodyGeo = new THREE.CylinderGeometry(R_ROLLER, R_ROLLER, segWidth, 36);
   rollerBodyGeo.rotateZ(Math.PI / 2);
   const rollerBodyMat = new THREE.MeshStandardMaterial({
-    color: 0xce7e6b,
-    emissive: 0x8f4232,
-    emissiveIntensity: 0.16,
-    roughness: 0.46,
-    metalness: 0.04,
+    color: 0x7e9487, // 上質なセージリネン・マットセラミック質感
+    emissive: 0x253029,
+    emissiveIntensity: 0.08,
+    roughness: 0.68,
+    metalness: 0.0,
     transparent: true,
     opacity: 1.0,
     depthTest: true,
@@ -1344,11 +1347,11 @@ export function createSelfCareGuide3D({ parent }) {
   rollerSpinGroup.add(segInst);
   const bumpGeo = new THREE.BoxGeometry(segWidth * 0.72, 0.022, 0.017);
   const bumpMat = new THREE.MeshStandardMaterial({
-    color: 0xe6a898,
-    emissive: 0xa35847,
-    emissiveIntensity: 0.18,
-    roughness: 0.38,
-    metalness: 0.04,
+    color: 0xbcc9c0, // 柔らかなセージマットセラミック突起
+    emissive: 0x39443d,
+    emissiveIntensity: 0.07,
+    roughness: 0.68,
+    metalness: 0.0,
     transparent: true,
     opacity: 1.0,
     depthTest: true,
@@ -1380,25 +1383,76 @@ export function createSelfCareGuide3D({ parent }) {
   toolRig.add(handToolGroup);
   const indicators = buildMotionIndicators();
   toolRig.add(indicators.root);
-  const rippleGeo = new THREE.RingGeometry(0.068, 0.094, 40);
-  const rippleMeshes = [0, 1, 2].map((i) => {
-    const mat = new THREE.MeshBasicMaterial({
-      color: 0xd98a6c,
-      side: THREE.DoubleSide,
-      transparent: true,
-      opacity: 0.56,
-      depthTest: true,
-      depthWrite: false,
-      toneMapped: false,
-    });
-    const m = new THREE.Mesh(rippleGeo, mat);
-    m.position.z = 0.006 + i * 0.001;
-    m.renderOrder = 30;
-    m.raycast = noRaycast;
-    m.frustumCulled = false;
-    toolRig.add(m);
-    return m;
+  const rippleUniforms = {
+    uTime: { value: 0 },
+    uSpeed: { value: 1.0 },
+    uInnerColor: { value: new THREE.Color('#E8BD87') }, // シャンパンゴールド内縁ハイライト
+    uOuterColor: { value: new THREE.Color('#B58635') }, // 品格あるブラスゴールド
+    uOpacityScale: { value: 0.92 },
+  };
+  const silkRippleGeo = new THREE.PlaneGeometry(0.48, 0.48);
+  const silkRippleMat = new THREE.ShaderMaterial({
+    uniforms: rippleUniforms,
+    vertexShader: /* glsl */ `
+      varying vec2 vUv;
+      void main() {
+        vUv = uv;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }
+    `,
+    fragmentShader: /* glsl */ `
+      uniform float uTime;
+      uniform float uSpeed;
+      uniform vec3 uInnerColor;
+      uniform vec3 uOuterColor;
+      uniform float uOpacityScale;
+      varying vec2 vUv;
+      void main() {
+        vec2 p = vUv * 2.0 - 1.0;
+        float r = length(p);
+        if (r > 0.99) discard;
+        float waveRate = 0.36 * uSpeed;
+        float ringAccum = 0.0;
+        float coreCrispAccum = 0.0;
+        float colorMixAccum = 0.0;
+        for (int i = 0; i < 3; i++) {
+          float phase = fract(uTime * waveRate + float(i) * 0.333333);
+          float eased = 1.0 - pow(1.0 - phase, 1.85);
+          float targetR = mix(0.10, 0.91, eased);
+          float ringWidth = mix(0.028, 0.052, eased);
+          float distR = r - targetR;
+          float band = exp(-pow(distR / ringWidth, 2.0));
+          float innerSilk = exp(-pow(distR / (ringWidth * 0.42), 2.0));
+          float fadeIn = smoothstep(0.0, 0.14, phase);
+          float fadeOut = pow(1.0 - smoothstep(0.26, 1.0, phase), 1.45);
+          float env = fadeIn * fadeOut;
+          ringAccum += band * env;
+          coreCrispAccum += innerSilk * env;
+          colorMixAccum += band * env * eased;
+        }
+        float pressHalo = exp(-r * r * 18.0) * 0.28;
+        float edgeMask = 1.0 - smoothstep(0.76, 0.98, r);
+        float alpha = clamp((ringAccum * 0.76 + pressHalo) * edgeMask * uOpacityScale, 0.0, 0.84);
+        if (alpha < 0.005) discard;
+        float tCol = clamp(ringAccum > 1e-4 ? (colorMixAccum / ringAccum) : 0.0, 0.0, 1.0);
+        vec3 col = mix(uInnerColor, uOuterColor, smoothstep(0.10, 0.88, tCol));
+        col = mix(col, vec3(0.98, 0.93, 0.82), clamp(coreCrispAccum * 0.36, 0.0, 0.42));
+        gl_FragColor = vec4(col, alpha);
+        #include <colorspace_fragment>
+      }
+    `,
+    transparent: true,
+    depthTest: true,
+    depthWrite: false,
+    side: THREE.DoubleSide,
   });
+  const silkRippleMesh = new THREE.Mesh(silkRippleGeo, silkRippleMat);
+  silkRippleMesh.name = 'concentric-silk-ripple';
+  silkRippleMesh.position.set(0, 0, 0.008);
+  silkRippleMesh.renderOrder = 32;
+  silkRippleMesh.raycast = noRaycast;
+  silkRippleMesh.frustumCulled = false;
+  toolRig.add(silkRippleMesh);
   const st = {
     active: false,
     tool: 'ball',
@@ -1492,11 +1546,10 @@ export function createSelfCareGuide3D({ parent }) {
     indicators.strokeGroup.visible = !isCircle && !isGlide;
     indicators.circleGroup.visible = isCircle;
     indicators.glideGroup.visible = isGlide;
-    const rippleMain = st.tool === 'hand' ? 0xe58b78 : st.tool === 'roller' ? 0xce7e6b : 0xcfa058;
-    const rippleSub = st.tool === 'hand' ? 0xd49b4b : st.tool === 'roller' ? 0xb8624f : 0xb87d2b;
-    rippleMeshes.forEach((m, idx) => {
-      m.material.color.setHex(idx % 2 === 0 ? rippleMain : rippleSub);
-    });
+    rippleUniforms.uInnerColor.value.set('#E8BD87');
+    rippleUniforms.uOuterColor.value.set(st.tool === 'hand' ? '#BA8938' : '#B58635');
+    rippleUniforms.uOpacityScale.value = st.tool === 'hand' ? 0.92 : st.tool === 'roller' ? 0.90 : 0.92;
+    silkRippleMesh.scale.set(st.tool === 'roller' ? 1.38 : 1.0, 1.0, 1.0);
     supportPanel.group.visible = false;
     rootGroup.visible = true;
     update(0, 0);
@@ -1669,15 +1722,8 @@ export function createSelfCareGuide3D({ parent }) {
         arr.userData.mat.opacity = 0.30 + 0.62 * activeDir;
       });
     }
-    for (let i = 0; i < rippleMeshes.length; i++) {
-      const rp = (((t * (st.tool === 'hand' ? 0.48 : 0.54) * spd + i / rippleMeshes.length) % 1.0) + 1.0) % 1.0;
-      const rScale = 0.80 + rp * (st.tool === 'roller' ? 1.42 : st.tool === 'hand' ? 0.92 : 1.12);
-      const baseOp = st.tool === 'hand' ? 0.52 : 0.64;
-      const rAlpha = (1.0 - rp) * (baseOp - i * 0.11);
-      const rm = rippleMeshes[i];
-      rm.scale.set(st.tool === 'roller' ? rScale * 1.45 : rScale, rScale, 1);
-      rm.material.opacity = Math.max(0, rAlpha);
-    }
+    rippleUniforms.uTime.value = t;
+    rippleUniforms.uSpeed.value = spd;
   }
   function clear() {
     st.active = false;

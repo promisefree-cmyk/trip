@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import * as posture from './posture.js?v=20261123c';
-import { BONE, BONY_STATIONS, buildBodyEnvelope, FASCIA_LINE_DEFS } from './fascia_envelope_defs.js?v=20261123c';
+import * as posture from './posture.js?v=20261228k';
+import { BONE, BONY_STATIONS, buildBodyEnvelope, FASCIA_LINE_DEFS } from './fascia_envelope_defs.js?v=20261228k';
 export { FASCIA_LINE_DEFS };
 const SEG_COUNT = 32;
 function clamp(x, min, max) {
@@ -945,18 +945,18 @@ const UNIFIED_FASCIA_VS = /* glsl */ `
     vec3 wn0 = normalize(mat3(modelMatrix) * normal);
     vec3 wp = poseDeformSheet(wp0, aRigA, aRigB, aAnkleW);
     vec3 wn = poseDeformSheetNormal(wp0, wn0, aRigA, aRigB, aAnkleW);
-    float shortAmt = clamp((-strain - 0.012) / 0.14, 0.0, 1.35);
+    float shortAmt = clamp((-strain - 0.012) / 0.14, 0.0, 1.25);
     if (shortAmt > 0.001) {
       float edgeGuard = sin(clamp(uv.x, 0.0, 1.0) * 3.14159265);
       float endGuard = smoothstep(0.0, 0.06, uv.y) * (1.0 - smoothstep(0.94, 1.0, uv.y));
-      float wavePhase = uv.y * 135.0 + sin(uv.x * 9.42) * 0.85;
-      float wrinkleDisp = sin(wavePhase) * 0.0040 * shortAmt * (0.35 + 0.65 * edgeGuard) * endGuard;
+      float wavePhase = uv.y * 108.0 - abs(uv.x - 0.5) * 14.0 - uTime * 0.95;
+      float wrinkleDisp = sin(wavePhase) * 0.0024 * shortAmt * (0.35 + 0.65 * edgeGuard) * endGuard;
       wp += wn * wrinkleDisp;
-      wn = normalize(wn + vec3(0.0, cos(wavePhase) * 0.24 * shortAmt * endGuard, 0.0));
+      wn = normalize(wn + vec3(0.0, cos(wavePhase) * 0.16 * shortAmt * endGuard, 0.0));
     }
-    float stretchAmt = clamp((strain - 0.012) / 0.16, 0.0, 1.35);
+    float stretchAmt = clamp((strain - 0.012) / 0.16, 0.0, 1.25);
     if (stretchAmt > 0.001) {
-      wp += wn * (0.0012 * stretchAmt);
+      wp += wn * (0.0010 * stretchAmt);
     }
     vWorldPos = wp;
     vWorldNormal = wn;
@@ -966,100 +966,151 @@ const UNIFIED_FASCIA_VS = /* glsl */ `
 const UNIFIED_FASCIA_FS = /* glsl */ `
   uniform float uDarkTheme;
   uniform float uBaseOpacity;
+  uniform float uOverlayBlend;
+  uniform float uActiveMode;
   uniform float uTime;
   varying vec2 vUv;
   varying vec3 vWorldPos;
   varying vec3 vWorldNormal;
   varying float vStrain;
   varying vec4 vMeta;
+  vec3 fasciaPerturbNormal(vec3 pos, vec3 n, float h) {
+    vec3 dpx = dFdx(pos);
+    vec3 dpy = dFdy(pos);
+    float dhx = dFdx(h);
+    float dhy = dFdy(h);
+    vec3 r1 = cross(dpy, n);
+    vec3 r2 = cross(n, dpx);
+    float det = dot(dpx, r1);
+    float safeDet = max(abs(det), 1e-5);
+    vec3 grad = sign(det) * (dhx * r1 + dhy * r2);
+    vec3 rawN = n * safeDet - grad * 0.85;
+    return length(rawN) > 1e-6 ? normalize(rawN) : n;
+  }
   void main() {
-    vec3 N = normalize(vWorldNormal);
-    if (!gl_FrontFacing) N = -N;
+    vec3 N0 = normalize(vWorldNormal);
+    if (!gl_FrontFacing) N0 = -N0;
     vec3 V = normalize(cameraPosition - vWorldPos);
-    float facing = clamp(abs(dot(N, V)), 0.0, 1.0);
-    float fresnel = pow(1.0 - facing, 2.05);
-    vec3 L1 = normalize(vec3(-0.45, 0.68, 0.58));
-    vec3 L2 = normalize(vec3(0.55, 0.22, 0.60));
-    float diff = clamp(dot(N, L1) * 0.5 + 0.5, 0.0, 1.0) * 0.76 + max(dot(N, L2), 0.0) * 0.24;
-    vec3 H = normalize(L1 + V);
-    float spec = pow(max(dot(N, H), 0.0), 28.0);
     float u = vUv.x;
     float v = vUv.y;
+    float uSym = abs(u - 0.5);
     float fiberType = vMeta.x;
     float yBranchZone = vMeta.y;
-    float stretchT = clamp((vStrain - 0.010) / 0.145, 0.0, 1.20);
-    float shortT   = clamp((-vStrain - 0.010) / 0.135, 0.0, 1.20);
-    float crimpAmp = mix(0.016, 0.0, clamp(stretchT * 1.35, 0.0, 1.0)) + 0.022 * shortT;
-    float uCrimped = u + sin(v * 92.0) * crimpAmp;
-    float f1 = 0.5 + 0.5 * sin(uCrimped * 88.0);
-    float f2 = 0.5 + 0.5 * sin(uCrimped * 196.0 + 1.3);
-    float longFibers = pow(f1, 1.6) * 0.68 + f2 * 0.32;
+    float stretchT = clamp((vStrain - 0.010) / 0.140, 0.0, 1.10);
+    float shortT   = clamp((-vStrain - 0.010) / 0.130, 0.0, 1.10);
+    float activeBoost = clamp(max(stretchT, shortT), 0.0, 1.0);
     float denseBandMask = clamp(fiberType, 0.0, 1.0) * (1.0 - step(1.5, fiberType));
-    longFibers = mix(longFibers, pow(f1, 1.15) * 0.78 + f2 * 0.35, denseBandMask * 0.65);
+    float crimpAmp = mix(0.010, 0.0, clamp(stretchT * 1.35, 0.0, 1.0)) + 0.016 * shortT;
+    float uCrimped = u + sin(v * 68.0) * crimpAmp;
+    float f1 = 0.5 + 0.5 * sin(uCrimped * 64.0);
+    float f2 = 0.5 + 0.5 * sin(uCrimped * 136.0 + 1.15);
+    float longFibers = pow(f1, 1.45) * 0.68 + f2 * 0.32;
     if (yBranchZone > 0.01) {
       float splitDist = mix(0.14, 0.33, yBranchZone);
       float antBranch = exp(-pow((u - (0.5 + splitDist)) / 0.15, 2.0));
       float postBranch = exp(-pow((u - (0.5 - splitDist)) / 0.16, 2.0));
-      float medSheet = 0.48;
-      longFibers *= mix(1.0, clamp(medSheet + (antBranch + postBranch) * 0.72, 0.42, 1.25), yBranchZone);
+      longFibers *= mix(1.0, clamp(0.52 + (antBranch + postBranch) * 0.65, 0.45, 1.18), yBranchZone);
     }
     float basketMask = step(1.5, fiberType);
-    float diagA = 0.5 + 0.5 * sin((u * 38.0 + v * 76.0));
-    float diagB = 0.5 + 0.5 * sin((u * 38.0 - v * 76.0));
-    float basketWeave = pow(diagA, 2.2) * 0.52 + pow(diagB, 2.2) * 0.52;
-    float retinaculum = vMeta.z * (0.5 + 0.5 * sin(v * 260.0));
-    float collagenTex = mix(longFibers, longFibers * 0.42 + basketWeave * 0.78, basketMask);
-    collagenTex = clamp(collagenTex + retinaculum * 0.35, 0.0, 1.25);
-    float crossWrinkleWave = 0.5 + 0.5 * sin(v * 135.0 + sin(u * 9.42) * 0.85);
-    float wrinkleCrest = pow(crossWrinkleWave, 1.75);
-    float wrinkleTrough = 1.0 - crossWrinkleWave;
-    float flowWave = 0.5 + 0.5 * sin(v * 34.0 - uTime * 2.4);
-    float tensionGlint = pow(f1, 2.6) * (0.55 + 0.45 * flowWave) * clamp(stretchT, 0.0, 1.0);
-    vec3 neutralLightBg = mix(vec3(0.42, 0.53, 0.62), vec3(0.78, 0.85, 0.90), 0.30 + 0.70 * diff);
-    neutralLightBg = mix(neutralLightBg, vec3(0.22, 0.34, 0.44), fresnel * 0.62);
-    vec3 neutralDarkBg = mix(vec3(0.56, 0.65, 0.76), vec3(0.90, 0.95, 1.00), 0.30 + 0.70 * diff);
-    neutralDarkBg = mix(neutralDarkBg, vec3(0.78, 0.88, 0.98), fresnel * 0.52);
-    vec3 baseCol = mix(neutralLightBg, neutralDarkBg, uDarkTheme);
-    baseCol += (collagenTex - 0.45) * mix(0.19, 0.18, uDarkTheme);
-    vec3 stretchCoreLight = mix(vec3(0.024, 0.56, 0.82), vec3(0.07, 0.30, 0.82), clamp(stretchT * 0.75, 0.0, 1.0));
-    vec3 stretchFiberLight = vec3(0.28, 0.86, 0.98);
-    vec3 stretchColLight = mix(stretchCoreLight * (0.72 + 0.38 * diff), stretchFiberLight, collagenTex * 0.58 + tensionGlint * 0.42);
-    vec3 stretchCoreDark = mix(vec3(0.03, 0.64, 0.88), vec3(0.11, 0.42, 0.94), clamp(stretchT * 0.70, 0.0, 1.0));
-    vec3 stretchFiberDark = vec3(0.52, 0.94, 1.00);
-    vec3 stretchColDark = mix(stretchCoreDark * (0.75 + 0.35 * diff), stretchFiberDark, collagenTex * 0.62 + tensionGlint * 0.45);
-    vec3 stretchCol = mix(stretchColLight, stretchColDark, uDarkTheme);
-    vec3 shortBaseLight = vec3(0.76, 0.11, 0.24) * (0.76 + 0.32 * diff);
-    vec3 shortCrestLight = vec3(0.98, 0.52, 0.60);
-    vec3 shortValleyLight = vec3(0.42, 0.04, 0.12);
-    vec3 shortColLight = mix(shortBaseLight, shortCrestLight, wrinkleCrest * 0.56);
-    shortColLight = mix(shortColLight, shortValleyLight, pow(wrinkleTrough, 2.0) * 0.52);
-    vec3 shortBaseDark = vec3(0.88, 0.18, 0.32) * (0.78 + 0.30 * diff);
-    vec3 shortCrestDark = vec3(1.00, 0.68, 0.75);
-    vec3 shortValleyDark = vec3(0.45, 0.06, 0.15);
-    vec3 shortColDark = mix(shortBaseDark, shortCrestDark, wrinkleCrest * 0.60);
-    shortColDark = mix(shortColDark, shortValleyDark, pow(wrinkleTrough, 2.0) * 0.48);
-    vec3 shortCol = mix(shortColLight, shortColDark, uDarkTheme);
-    vec3 col = baseCol;
-    col = mix(col, stretchCol, smoothstep(0.0, 0.85, stretchT));
-    col = mix(col, shortCol, smoothstep(0.0, 0.85, shortT));
-    col += vec3(1.0, 0.99, 0.97) * spec * mix(0.22, 0.34, denseBandMask);
-    float edgeDist = min(u, 1.0 - u) * 2.0;
-    float edgeFade = smoothstep(0.0, 0.11, edgeDist);
-    float borderLine = exp(-pow((edgeDist - 0.10) / 0.048, 2.0));
-    float endFade = smoothstep(0.0, 0.035, v) * (1.0 - smoothstep(0.965, 1.0, v));
-    float activeBoost = clamp(max(stretchT, shortT), 0.0, 1.0);
-    float baseAlpha = mix(0.35, 0.38, uDarkTheme) + denseBandMask * 0.11;
-    float strainAlpha = baseAlpha + activeBoost * 0.36 + fresnel * 0.24 + borderLine * 0.26 + collagenTex * 0.09;
-    float faceMul = gl_FrontFacing ? 1.0 : 0.62;
-    float alpha = clamp(strainAlpha * edgeFade * endFade * uBaseOpacity * vMeta.w * faceMul, 0.0, 0.90);
-    if (alpha < 0.012) discard;
-    vec3 rimTint = mix(
-      mix(vec3(0.28, 0.38, 0.48), vec3(0.82, 0.90, 0.98), uDarkTheme),
-      col * 1.18,
+    float diagWeaveA = 0.5 + 0.5 * sin(u * 30.0 + v * 58.0);
+    float diagWeaveB = 0.5 + 0.5 * sin(u * 30.0 - v * 58.0);
+    float basketWeave = pow(diagWeaveA, 1.9) * 0.5 + pow(diagWeaveB, 1.9) * 0.5;
+    float retinaculum = vMeta.z * (0.5 + 0.5 * sin(v * 185.0));
+    float collagenTex = clamp(mix(longFibers, longFibers * 0.48 + basketWeave * 0.68, basketMask) + retinaculum * 0.24, 0.0, 1.15);
+    float diagPhaseShort1 = v * 62.0 - uSym * 26.0 - uTime * 0.92;
+    float diagPhaseShort2 = v * 104.0 + (u - 0.5) * 22.0 - uTime * 1.18;
+    float shortWrinkle = 0.5 + 0.5 * (sin(diagPhaseShort1) * 0.66 + sin(diagPhaseShort2) * 0.34);
+    float shortCrest = pow(shortWrinkle, 2.0);
+    float shortValley = pow(1.0 - shortWrinkle, 1.85);
+    float diagPhaseStretch1 = u * 46.0 + v * 28.0 - uTime * 0.88;
+    float diagPhaseStretch2 = u * 84.0 - v * 22.0 - uTime * 1.08;
+    float stretchWrinkle = 0.5 + 0.5 * (sin(diagPhaseStretch1) * 0.64 + sin(diagPhaseStretch2) * 0.36);
+    float stretchCrest = pow(stretchWrinkle, 1.9);
+    float stretchValley = pow(1.0 - stretchWrinkle, 1.85);
+    float neutralSilkWave = 0.5 + 0.5 * sin(v * 44.0 + (u - 0.5) * 18.0 - uTime * 0.48);
+    float neutralCrest = pow(neutralSilkWave, 2.2);
+    float wrinkleHeight = mix(
+      neutralCrest * 0.0020,
+      mix(stretchWrinkle, shortWrinkle, step(stretchT, shortT)) * 0.0052,
       activeBoost
     );
-    col = mix(col, rimTint, borderLine * 0.38);
-    gl_FragColor = vec4(col, alpha);
+    vec3 N = fasciaPerturbNormal(vWorldPos, N0, wrinkleHeight);
+    float facing = clamp(abs(dot(N, V)), 0.0, 1.0);
+    float fresnel = pow(1.0 - facing, 2.15);
+    float silkRim = pow(1.0 - facing, 1.45);
+    vec3 L1 = normalize(vec3(-0.46, 0.72, 0.52));
+    vec3 L2 = normalize(vec3(0.56, 0.22, 0.62));
+    vec3 L3 = normalize(vec3(0.16, 0.54, -0.82));
+    float diff = clamp(dot(N, L1) * 0.5 + 0.5, 0.0, 1.0) * 0.74 + max(dot(N, L2), 0.0) * 0.26;
+    float rimLit = max(dot(N, L3), 0.0);
+    vec3 H = normalize(L1 + V);
+    float silkSheen = pow(max(dot(N, H), 0.0), 22.0) * (0.42 + 0.58 * silkRim);
+    float flowBand = 0.5 + 0.5 * sin(v * 18.0 + uSym * 6.5 - uTime * 1.28);
+    float flowSilk = pow(flowBand, 2.2) * 0.30 * activeBoost;
+    vec3 pearlCenterLight = mix(vec3(0.73, 0.68, 0.60), vec3(0.87, 0.83, 0.76), 0.30 + 0.70 * diff);
+    vec3 pearlCrestLight  = vec3(0.98, 0.96, 0.92);
+    vec3 pearlEdgeLight   = vec3(0.50, 0.43, 0.36);
+    vec3 neutralLightBg   = mix(pearlCenterLight, pearlCrestLight, clamp(fresnel * 0.48 + neutralCrest * 0.34 + silkSheen * 0.35, 0.0, 0.85));
+    neutralLightBg = mix(neutralLightBg, pearlEdgeLight, clamp(silkRim * 0.34 * (1.0 - diff * 0.45) + (1.0 - collagenTex) * 0.22, 0.0, 0.55));
+    vec3 pearlCenterDark  = mix(vec3(0.72, 0.78, 0.75), vec3(0.92, 0.95, 0.93), 0.35 + 0.65 * diff);
+    vec3 pearlCrestDark   = vec3(0.98, 0.99, 0.98);
+    vec3 neutralDarkBg    = mix(pearlCenterDark, pearlCrestDark, clamp(fresnel * 0.62 + neutralCrest * 0.34, 0.0, 0.90));
+    vec3 baseCol = mix(neutralLightBg, neutralDarkBg, uDarkTheme);
+    baseCol += (collagenTex - 0.5) * mix(0.14, 0.13, uDarkTheme);
+    vec3 stretchCoreLight  = vec3(0.20, 0.42, 0.64) * (0.80 + 0.28 * diff);
+    vec3 stretchCrestLight = vec3(0.78, 0.88, 0.97);
+    vec3 stretchValLight   = vec3(0.11, 0.26, 0.44);
+    vec3 stretchColLight   = mix(stretchCoreLight, stretchCrestLight, clamp(stretchCrest * 0.50 + flowSilk * 0.36 + fresnel * 0.30, 0.0, 0.82));
+    stretchColLight = mix(stretchColLight, stretchValLight, stretchValley * 0.34);
+    vec3 stretchCoreDark   = vec3(0.32, 0.55, 0.78) * (0.84 + 0.24 * diff);
+    vec3 stretchCrestDark  = vec3(0.84, 0.92, 0.98);
+    vec3 stretchValDark    = vec3(0.16, 0.32, 0.52);
+    vec3 stretchColDark    = mix(stretchCoreDark, stretchCrestDark, clamp(stretchCrest * 0.54 + flowSilk * 0.40 + fresnel * 0.36, 0.0, 0.86));
+    stretchColDark = mix(stretchColDark, stretchValDark, stretchValley * 0.28);
+    vec3 stretchCol = mix(stretchColLight, stretchColDark, uDarkTheme);
+    vec3 shortCoreLight  = vec3(0.74, 0.24, 0.16) * (0.80 + 0.28 * diff);
+    vec3 shortCrestLight = vec3(0.95, 0.72, 0.64);
+    vec3 shortValLight   = vec3(0.46, 0.12, 0.08);
+    vec3 shortColLight   = mix(shortCoreLight, shortCrestLight, clamp(shortCrest * 0.48 + flowSilk * 0.36 + fresnel * 0.28, 0.0, 0.82));
+    shortColLight = mix(shortColLight, shortValLight, shortValley * 0.34);
+    vec3 shortCoreDark   = vec3(0.82, 0.34, 0.24) * (0.84 + 0.24 * diff);
+    vec3 shortCrestDark  = vec3(0.97, 0.80, 0.72);
+    vec3 shortValDark    = vec3(0.50, 0.16, 0.11);
+    vec3 shortColDark    = mix(shortCoreDark, shortCrestDark, clamp(shortCrest * 0.54 + flowSilk * 0.40 + fresnel * 0.34, 0.0, 0.86));
+    shortColDark = mix(shortColDark, shortValDark, shortValley * 0.28);
+    vec3 shortCol = mix(shortColLight, shortColDark, uDarkTheme);
+    vec3 col = baseCol;
+    col = mix(col, stretchCol, smoothstep(0.0, 0.68, stretchT) * 0.88);
+    col = mix(col, shortCol, smoothstep(0.0, 0.68, shortT) * 0.88);
+    vec3 pearlSpecTint = mix(vec3(0.99, 0.97, 0.93), vec3(0.96, 0.99, 0.97), uDarkTheme);
+    col += pearlSpecTint * (silkSheen * mix(0.26, 0.38, denseBandMask) + fresnel * rimLit * mix(0.10, 0.22, uDarkTheme));
+    float edgeDist = min(u, 1.0 - u) * 2.0;
+    float edgeFade = smoothstep(0.0, 0.12, edgeDist);
+    float borderLine = exp(-pow((edgeDist - 0.11) / 0.06, 2.0));
+    float endFade = smoothstep(0.0, 0.04, v) * (1.0 - smoothstep(0.96, 1.0, v));
+    float wrinkleVis = mix(stretchCrest, shortCrest, step(stretchT, shortT));
+    float isFasciaOnly = smoothstep(0.78, 0.94, uOverlayBlend);
+    float presence = max(uActiveMode, isFasciaOnly);
+    float idleThinAlpha = 0.16 + fresnel * 0.22 + borderLine * 0.16 + neutralCrest * 0.06 + collagenTex * 0.05;
+    float neutralActiveAlpha = mix(0.42, 0.46, uDarkTheme)
+      + denseBandMask * 0.08
+      + fresnel * mix(0.24, 0.30, uDarkTheme)
+      + borderLine * mix(0.22, 0.24, uDarkTheme)
+      + neutralCrest * 0.08
+      + collagenTex * 0.07;
+    float neutralAlpha = mix(idleThinAlpha, neutralActiveAlpha, presence);
+    float tensionAlpha = activeBoost * (0.28 + 0.16 * wrinkleVis + 0.09 * flowBand + 0.16 * fresnel);
+    float faceMul = gl_FrontFacing ? 1.0 : 0.45;
+    float maxCap = mix(0.64, 0.84, isFasciaOnly);
+    float alpha = clamp((neutralAlpha + tensionAlpha) * edgeFade * endFade * uBaseOpacity * vMeta.w * faceMul, 0.0, maxCap);
+    if (alpha < 0.006) discard;
+    vec3 rimTint = mix(
+      mix(vec3(0.58, 0.51, 0.43), vec3(0.92, 0.96, 0.94), uDarkTheme),
+      mix(col, pearlSpecTint, 0.34),
+      activeBoost
+    );
+    col = mix(col, rimTint, clamp(borderLine * 0.44 + fresnel * 0.28, 0.0, 0.62));
+    gl_FragColor = vec4(clamp(col, 0.0, 1.0), alpha);
   }
 `;
 const SPAN_MUSCLE_MAP = {
@@ -1220,11 +1271,14 @@ function buildUnifiedSheetMesh({
       uPoseI: posture.poseUniforms.uPoseI,
       uDarkTheme: sharedUniforms.uDarkTheme,
       uTime: sharedUniforms.uTime,
+      uOverlayBlend: sharedUniforms.uOverlayBlend,
+      uActiveMode: sharedUniforms.uActiveMode,
       uBaseOpacity: { value: lineDef ? lineDef.baseOpacity : 0.9 },
       uSegStrain: { value: segStrainArray },
     },
     transparent: true,
     depthWrite: false,
+    toneMapped: false,
     side: THREE.DoubleSide,
   });
   const mesh = new THREE.Mesh(geom, mat);
@@ -1311,6 +1365,8 @@ export function createUnifiedFasciaSheets({ scene, muscleRoot, skeletonRoot }) {
   const sharedUniforms = {
     uDarkTheme: { value: 0 },
     uTime: { value: 0 },
+    uOverlayBlend: { value: 1.0 },
+    uActiveMode: { value: 0.0 },
   };
   const group = new THREE.Group();
   group.name = 'unified-fascia-continuum';
@@ -2197,19 +2253,19 @@ export function createUnifiedFasciaSheets({ scene, muscleRoot, skeletonRoot }) {
   }
   const stationsGroup = new THREE.Group();
   stationsGroup.name = 'unified-bony-stations';
-  const pinCoreGeom = new THREE.SphereGeometry(0.016, 12, 10);
-  const pinRingGeom = new THREE.TorusGeometry(0.026, 0.0038, 8, 20);
+  const pinCoreGeom = new THREE.SphereGeometry(0.011, 12, 10);
+  const pinRingGeom = new THREE.TorusGeometry(0.018, 0.0028, 8, 20);
   const pinCoreMat = new THREE.MeshStandardMaterial({
     color: new THREE.Color('#B88E3E'),
-    roughness: 0.34,
-    metalness: 0.35,
+    roughness: 0.56,
+    metalness: 0.18,
     emissive: new THREE.Color('#5A4114'),
-    emissiveIntensity: 0.28,
+    emissiveIntensity: 0.12,
   });
   const pinRingMat = new THREE.MeshBasicMaterial({
     color: new THREE.Color('#C5A059'),
     transparent: true,
-    opacity: 0.80,
+    opacity: 0.52,
   });
   const maxStations = BONY_STATIONS.length;
   const coreInst = new THREE.InstancedMesh(pinCoreGeom, pinCoreMat, maxStations);
@@ -2249,20 +2305,30 @@ export function createUnifiedFasciaSheets({ scene, muscleRoot, skeletonRoot }) {
   let overlayBlendScale = 1.0;
   let currentMode = 'idle'; // 'idle' | 'habit' | 'line' | 'step' | 'chain'
   const applySheetBaseOpacities = () => {
+    sharedUniforms.uOverlayBlend.value = overlayBlendScale;
+    sharedUniforms.uActiveMode.value = currentMode === 'idle' ? 0.0 : 1.0;
     for (const sh of sheets) {
       const boost = currentMode === 'line' && activeLines.has(sh.lineId) ? 0.08 : 0.0;
-      sh.material.uniforms.uBaseOpacity.value = Math.min(0.96, (sh.baseOpacity + boost) * overlayBlendScale);
+      const effectiveBlend =
+        overlayBlendScale < 0.4
+          ? overlayBlendScale
+          : currentMode === 'idle'
+            ? overlayBlendScale
+            : Math.max(overlayBlendScale, 0.78);
+      sh.material.uniforms.uBaseOpacity.value = Math.min(0.96, (sh.baseOpacity + boost) * effectiveBlend);
     }
   };
   const syncVisibility = () => {
     group.visible = systemVisible;
+    sharedUniforms.uActiveMode.value = currentMode === 'idle' ? 0.0 : 1.0;
     for (const sh of sheets) {
       sh.mesh.visible = systemVisible && activeLines.has(sh.lineId);
     }
     activeStationNodes = [];
+    const allowStations = showStations && overlayBlendScale >= 0.85;
     for (const node of stationNodes) {
       const relevant = node.def.lines.some((lid) => activeLines.has(lid));
-      node.active = systemVisible && showStations && relevant;
+      node.active = systemVisible && allowStations && relevant;
       if (node.active) activeStationNodes.push(node);
     }
     const visCount = activeStationNodes.length;
@@ -2286,6 +2352,7 @@ export function createUnifiedFasciaSheets({ scene, muscleRoot, skeletonRoot }) {
   const applyRoleColoring = ({
     lineIds = [],
     side = 'both',
+    muscleSides = null,
     shortenCore = [],
     shortenLinked = [],
     lengthenAntagonist = [],
@@ -2326,6 +2393,8 @@ export function createUnifiedFasciaSheets({ scene, muscleRoot, skeletonRoot }) {
         let shortScore = 0;
         let longScore = 0;
         for (const m of mList) {
+          const mSide = muscleSides?.[m];
+          if (mSide && mSide !== 'both' && sh.sideTag !== 'both' && sh.sideTag !== mSide) continue;
           if (sCoreSet.has(m)) shortScore = Math.max(shortScore, 1.0);
           else if (sLinkSet.has(m)) shortScore = Math.max(shortScore, 0.78);
           if (lAntSet.has(m)) longScore = Math.max(longScore, 1.0);
@@ -2429,6 +2498,7 @@ export function createUnifiedFasciaSheets({ scene, muscleRoot, skeletonRoot }) {
       const n = Number(scale);
       overlayBlendScale = Number.isFinite(n) ? clamp(n, 0.15, 1.0) : 1.0;
       applySheetBaseOpacities();
+      syncVisibility();
     },
     showAllLines() {
       currentMode = 'idle';
@@ -2467,6 +2537,7 @@ export function createUnifiedFasciaSheets({ scene, muscleRoot, skeletonRoot }) {
       applyRoleColoring({
         lineIds: habit.lines || [],
         side: habit.side || 'both',
+        muscleSides: habit.muscleSides || null,
         shortenCore: sCore,
         shortenLinked: sLink,
         lengthenAntagonist: lAnt,

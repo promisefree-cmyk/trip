@@ -1,15 +1,32 @@
+// =============================================================================
+// fascia_check_list.js — 全45アニメーション 最初(0%)・最後(100%) ＆ 3D再生 一覧チェック表
+//
+// 設計:
+// 1. メインアプリ (index.html) と 100% 同一の統合3Dエンジン (viewer.js / posture.js /
+//    fascia.js / unified_fascia_sheets.js / data.js) を共有し、重複アセット読み込みゼロを実現。
+// 2. WebGLコンテキストはページ全体で「常に1つだけ」を生成。
+// 3. IntersectionObserver でスクロール表示域に入ったカードから1フレーム1件ずつ非同期に
+//    「最初(0%)」「最後(100%)」を撮影するため初期表示が瞬時に開く。
+// 4. 既存の OK確認済みデータ (STORAGE_KEY = 'anatomy_unified_check_selected_v2') を完全保持したまま、
+//    直すところの指示メモ＆文章の直接編集 (EDIT_STORAGE_KEY = 'anatomy_unified_check_edits_v2') を自動保存。
+// =============================================================================
+
 import * as dataModule from './data.js?v=20261123c';
 import { createFascia } from './fascia.js?v=20261123c';
 import * as posture from './posture.js?v=20261123c';
 import { createUnifiedFasciaSheets } from './unified_fascia_sheets.js?v=20261123c';
 import { createViewer } from './viewer.js?v=20261123c';
+
 const HABITS = dataModule.HABITS || [];
 const LINES = dataModule.LINES || [];
 const MUSCLE_LAYERS = dataModule.MUSCLE_LAYERS || {};
 const lineById = new Map(LINES.map((l) => [l.id, l]));
+
 const STORAGE_KEY = 'anatomy_unified_check_selected_v2';
 const SEED_19OK_KEY = 'anatomy_unified_check_seed_19ok_v1';
 const EDIT_STORAGE_KEY = 'anatomy_unified_check_edits_v2';
+
+// 2026-11-20 確認済みの19件（未設定ブラウザでも最初からOK確認済み状態を共有）
 const DEFAULT_CONFIRMED_HABIT_IDS = [
   'hair-cut-arm',
   'hair-shampoo-bend',
@@ -31,6 +48,8 @@ const DEFAULT_CONFIRMED_HABIT_IDS = [
   'arms-fold',
   'sleep-side-curl',
 ];
+
+// 2026-11-20 ご指示に基づき動き・対象筋・イラスト・解説を作り直した5件
 const RECENTLY_UPDATED_HABIT_IDS = new Set([
   'desk-round',
   'leg-cross-r',
@@ -38,6 +57,7 @@ const RECENTLY_UPDATED_HABIT_IDS = new Set([
   'sway-back',
   'sleep-side-curl',
 ]);
+
 const LINE_VIEW = {
   SBL: 'back',
   SFL: 'front',
@@ -51,6 +71,7 @@ const LINE_VIEW = {
   BFL: 'back',
   FFL: 'front',
 };
+
 const BEND_LOWBACK_HABIT_IDS = new Set([
   'phone-neck',
   'laptop-low-screen',
@@ -71,6 +92,7 @@ const BEND_LOWBACK_HABIT_IDS = new Set([
   'sway-back',
   'gym-bench-push',
 ]);
+
 function viewForHabit(habit) {
   if (!habit) return 'front';
   if (habit.id === 'volleyball-smash' || habit.id === 'tennis-baseball-arm') return 'right';
@@ -93,6 +115,7 @@ function viewForHabit(habit) {
   if (v === 'left' || v === 'right') v = habit.side === 'R' ? 'right' : 'left';
   return v;
 }
+
 function getHabitRoleIds(habit) {
   if (!habit) return [];
   const tl = habit.triggerLine || habit.goldenLine;
@@ -113,6 +136,7 @@ function getHabitRoleIds(habit) {
     ),
   ];
 }
+
 async function loadNames() {
   try {
     const res = await fetch('models/atlas_metadata.json?v=20261123c');
@@ -127,10 +151,12 @@ async function loadNames() {
     return { meta: null, names: {} };
   }
 }
+
 function shortJaName(id, names) {
   const raw = names[id] || id || '';
   return String(raw).replace(/[（(][^）)]*[）)]/gu, '').trim() || raw;
 }
+
 function loadSelectedSet() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
@@ -152,12 +178,15 @@ function loadSelectedSet() {
     return new Set(DEFAULT_CONFIRMED_HABIT_IDS);
   }
 }
+
 function saveSelectedSet(set) {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify([...set]));
   } catch {
+    // ignore storage quota errors
   }
 }
+
 function loadEditsMap() {
   try {
     const raw = localStorage.getItem(EDIT_STORAGE_KEY);
@@ -169,12 +198,15 @@ function loadEditsMap() {
     return {};
   }
 }
+
 function saveEditsMap(obj) {
   try {
     localStorage.setItem(EDIT_STORAGE_KEY, JSON.stringify(obj));
   } catch {
+    // ignore storage quota errors
   }
 }
+
 let toastTimer = null;
 function showCopyToast(message) {
   let toast = document.getElementById('copy-toast');
@@ -193,6 +225,7 @@ function showCopyToast(message) {
     toast.hidden = true;
   }, 2600);
 }
+
 async function initCheckListPage() {
   const container = document.getElementById('checklist-container');
   const bakeBanner = document.getElementById('bake-banner');
@@ -214,6 +247,7 @@ async function initCheckListPage() {
   const btnLiveResetCam = document.getElementById('btn-live-reset-cam');
   const liveSlider = document.getElementById('live-scrub-slider');
   const liveReadout = document.getElementById('live-scrub-readout');
+
   let currentLayer = 'fascia';
   let isDark = false;
   const VALID_FILTERS = new Set([
@@ -231,7 +265,9 @@ async function initCheckListPage() {
   let currentFilter = VALID_FILTERS.has(urlFilter) ? urlFilter : 'all';
   const selectedSet = loadSelectedSet();
   const editsStore = loadEditsMap();
+
   const { meta, names } = await loadNames();
+
   const classifyHabitTab = (hb) => {
     if (!hb) return 'daily';
     if (hb.group === 'デスクワーク' || hb.category === 'desk') return 'desk';
@@ -239,13 +275,16 @@ async function initCheckListPage() {
     if (hb.category === 'work') return 'work';
     return 'daily';
   };
+
   const catCounts = { all: HABITS.length, desk: 0, work: 0, daily: 0, sport: 0 };
   for (const hb of HABITS) {
     const tabKey = classifyHabitTab(hb);
     if (catCounts[tabKey] !== undefined) catCounts[tabKey]++;
   }
+
   const cardMap = new Map();
   const snapCache = new Map(); // key: `${id}|${layer}|${dark}` -> { url0, url100 }
+
   const hasTextOverride = (entry, rec) => {
     if (!rec || typeof rec !== 'object') return false;
     const hasLabel = typeof rec.label === 'string' && rec.label.trim() !== '' && rec.label !== entry.origLabel;
@@ -253,12 +292,14 @@ async function initCheckListPage() {
     const hasFeel = typeof rec.feel === 'string' && rec.feel.trim() !== '' && rec.feel !== entry.origFeel;
     return hasLabel || hasOneLine || hasFeel;
   };
+
   const hasCardEdit = (entry) => {
     const rec = editsStore[entry.habit.id];
     if (!rec || typeof rec !== 'object') return false;
     const hasNote = typeof rec.note === 'string' && rec.note.trim().length > 0;
     return hasNote || hasTextOverride(entry, rec);
   };
+
   const cleanupEditRecord = (entry) => {
     const id = entry.habit.id;
     const rec = editsStore[id];
@@ -282,7 +323,9 @@ async function initCheckListPage() {
       delete editsStore[id];
     }
   };
+
   let applyFilterFn = () => {};
+
   const updateFilterTabLabels = (okCount, editCount) => {
     const uncheckedCount = Math.max(0, catCounts.all - okCount);
     const labels = {
@@ -301,12 +344,14 @@ async function initCheckListPage() {
       if (labels[f]) btn.textContent = labels[f];
     });
   };
+
   const syncCardVisualState = (entry) => {
     const id = entry.habit.id;
     const picked = selectedSet.has(id);
     const rec = editsStore[id] || {};
     const edited = hasCardEdit(entry);
     const textChanged = hasTextOverride(entry, rec);
+
     entry.cardEl.classList.toggle('is-picked', picked);
     entry.cardEl.classList.toggle('has-edit', edited);
     entry.pickBtn.classList.toggle('is-picked', picked);
@@ -314,16 +359,19 @@ async function initCheckListPage() {
     entry.editBadgeEl.hidden = !edited;
     entry.okBadgeEl.hidden = !picked;
     entry.resetTextBtn.hidden = !textChanged;
+
     const dispLabel =
       typeof rec.label === 'string' && rec.label.trim() !== '' ? rec.label : entry.origLabel;
     const dispOneLine =
       typeof rec.oneLine === 'string' && rec.oneLine.trim() !== '' ? rec.oneLine : entry.origOneLine;
     const dispFeel =
       typeof rec.feel === 'string' && rec.feel.trim() !== '' ? rec.feel : entry.origFeel;
+
     entry.titleEl.textContent = dispLabel;
     entry.oneLineEl.textContent = dispOneLine;
     entry.feelEl.textContent = dispFeel;
   };
+
   const updateGlobalSummaryUI = () => {
     let editCount = 0;
     for (const entry of cardMap.values()) {
@@ -343,6 +391,7 @@ async function initCheckListPage() {
     btnClearSelected.hidden = okCount === 0;
     updateFilterTabLabels(okCount, editCount);
   };
+
   HABITS.forEach((hb, idx) => {
     const numStr = `#${String(idx + 1).padStart(2, '0')}`;
     const tl = hb.triggerLine || hb.goldenLine || {};
@@ -375,16 +424,19 @@ async function initCheckListPage() {
         return lObj ? `${lid}（${lObj.tag || lObj.name}）` : lid;
       })
       .join(' ／ ');
+
     const origLabel = hb.label || '';
     const origOneLine =
       hb.oneLine ||
       tl.causalSummary ||
       `${origLabel}の姿勢が続くと、${shortList || '縮む側'}が固まって${longList || '反対側'}が引っぱられます。`;
     const origFeel = hb.feel || hb.symptom || '—';
+
     const card = document.createElement('article');
     card.className = 'check-card';
     card.dataset.habitId = hb.id;
     card.dataset.category = classifyHabitTab(hb);
+
     card.innerHTML = `
       <div class="card-top-row">
         <div class="card-title-group">
@@ -447,6 +499,7 @@ async function initCheckListPage() {
               <p class="info-text js-oneline-text"></p>
             </div>
           </details>
+
           <div class="revision-box">
             <div class="revision-head">
               <label class="revision-label" for="memo-${hb.id}">直すところの指示メモ</label>
@@ -480,6 +533,7 @@ async function initCheckListPage() {
         </div>
       </div>
     `;
+
     const titleEl = card.querySelector('.card-title');
     const editBadgeEl = card.querySelector('.edit-status-badge');
     const okBadgeEl = card.querySelector('.ok-status-badge');
@@ -494,6 +548,7 @@ async function initCheckListPage() {
     const ph0 = card.querySelector('[data-stage="0"] .snap-placeholder');
     const img100 = card.querySelector('[data-stage="100"] .snap-img');
     const ph100 = card.querySelector('[data-stage="100"] .snap-placeholder');
+
     const infoDrawer = card.querySelector('.js-info-drawer');
     const infoDrawerLabel = card.querySelector('.js-info-drawer-label');
     if (infoDrawer && infoDrawerLabel) {
@@ -508,15 +563,18 @@ async function initCheckListPage() {
     const inputLabel = card.querySelector('.js-edit-label');
     const inputOneLine = card.querySelector('.js-edit-oneline');
     const inputFeel = card.querySelector('.js-edit-feel');
+
     img0.alt = `${numStr} ${origLabel} 最初(0%)`;
     img100.alt = `${numStr} ${origLabel} 最後(100%)`;
     if (stage0) stage0.style.cursor = 'pointer';
     if (stage100) stage100.style.cursor = 'pointer';
+
     const saved = editsStore[hb.id] || {};
     memoTextarea.value = typeof saved.note === 'string' ? saved.note : '';
     inputLabel.value = typeof saved.label === 'string' && saved.label.trim() !== '' ? saved.label : origLabel;
     inputOneLine.value = typeof saved.oneLine === 'string' && saved.oneLine.trim() !== '' ? saved.oneLine : origOneLine;
     inputFeel.value = typeof saved.feel === 'string' && saved.feel.trim() !== '' ? saved.feel : origFeel;
+
     const entry = {
       idx,
       numStr,
@@ -547,6 +605,7 @@ async function initCheckListPage() {
       inputOneLine,
       inputFeel,
     };
+
     pickBtn.addEventListener('click', () => {
       if (selectedSet.has(hb.id)) selectedSet.delete(hb.id);
       else selectedSet.add(hb.id);
@@ -554,6 +613,7 @@ async function initCheckListPage() {
       updateGlobalSummaryUI();
       if (currentFilter === 'ok-checked') applyFilterFn();
     });
+
     memoTextarea.addEventListener('input', () => {
       const rec = editsStore[hb.id] || {};
       rec.note = memoTextarea.value;
@@ -562,6 +622,7 @@ async function initCheckListPage() {
       saveEditsMap(editsStore);
       updateGlobalSummaryUI();
     });
+
     toggleInlineBtn.addEventListener('click', () => {
       const willOpen = inlinePanel.hidden;
       inlinePanel.hidden = !willOpen;
@@ -570,6 +631,7 @@ async function initCheckListPage() {
       toggleInlineBtn.setAttribute('aria-expanded', String(willOpen));
       toggleInlineBtn.textContent = willOpen ? '文章の編集欄を閉じる' : '文章を直接編集';
     });
+
     const handleInlineFieldInput = () => {
       const rec = editsStore[hb.id] || {};
       rec.label = inputLabel.value;
@@ -580,9 +642,11 @@ async function initCheckListPage() {
       saveEditsMap(editsStore);
       updateGlobalSummaryUI();
     };
+
     inputLabel.addEventListener('input', handleInlineFieldInput);
     inputOneLine.addEventListener('input', handleInlineFieldInput);
     inputFeel.addEventListener('input', handleInlineFieldInput);
+
     resetTextBtn.addEventListener('click', () => {
       inputLabel.value = origLabel;
       inputOneLine.value = origOneLine;
@@ -599,10 +663,14 @@ async function initCheckListPage() {
       if (currentFilter === 'needs-edit') applyFilterFn();
       showCopyToast(`${numStr} の文章を元の文に戻しました`);
     });
+
     container.appendChild(card);
     cardMap.set(hb.id, entry);
   });
+
   updateGlobalSummaryUI();
+
+  // 一括コピー：修正指示・文章編集まとめ
   if (btnCopyEdits) {
     btnCopyEdits.addEventListener('click', async () => {
       const blocks = [];
@@ -640,6 +708,8 @@ async function initCheckListPage() {
       }
     });
   }
+
+  // OK確認済み一覧コピー＆全解除
   btnCopySelected.addEventListener('click', async () => {
     const linesOut = [];
     for (const [id, entry] of cardMap) {
@@ -659,12 +729,15 @@ async function initCheckListPage() {
       window.prompt('以下をコピーしてください：', text);
     }
   });
+
   btnClearSelected.addEventListener('click', () => {
     selectedSet.clear();
     saveSelectedSet(selectedSet);
     updateGlobalSummaryUI();
     if (currentFilter === 'ok-checked') applyFilterFn();
   });
+
+  // 単一共有 WebGL ビューアの構築
   const viewer = await createViewer(offscreenHost, {
     metadata: meta || undefined,
     onProgress: (pct, msg) => {
@@ -673,20 +746,24 @@ async function initCheckListPage() {
       if (msg) bakeStatusText.textContent = msg;
     },
   });
+
   const fascia = createFascia({
     THREE: viewer.THREE,
     scene: viewer.scene,
     getMeshes: viewer.getMeshes,
     getCenter: viewer.getCenter,
   });
+
   const unifiedSheets = createUnifiedFasciaSheets({
     scene: viewer.scene,
     ...viewer.getRoots(),
   });
+
   viewer.setMuscleLayers?.(MUSCLE_LAYERS);
   viewer.setFasciaLayerMode?.('see-through');
   viewer.setLayer?.('bone', 'on');
   fascia.setLayerFilter?.('see-through', MUSCLE_LAYERS);
+
   const syncViewerLayerAndTheme = () => {
     const showSheets = currentLayer === 'fascia' || currentLayer === 'both';
     const showMuscles = currentLayer === 'muscle' || currentLayer === 'both';
@@ -698,13 +775,18 @@ async function initCheckListPage() {
     fascia.setMuscleOverlayVisible?.(showMuscles);
   };
   syncViewerLayerAndTheme();
+
   bakeBanner.hidden = true;
+
+  // ライブ再生状態管理
   let activeLiveId = null;
   let livePlaying = true;
   let liveScrub01 = null;
   let liveCycleRad = 0.55;
   let didInitialAutoOpen = false;
+
   viewer.setKeepAwakePredicate?.(() => Boolean(activeLiveId));
+
   viewer.onFrame((time, delta) => {
     if (!activeLiveId) return;
     const entry = cardMap.get(activeLiveId);
@@ -723,6 +805,7 @@ async function initCheckListPage() {
     fascia.update(time, delta);
     unifiedSheets.update(time, delta, viewer.camera?.quaternion || null);
   });
+
   const applyHabitToScene = (hb, immediateCam = true) => {
     const habitLines = (hb.lines || []).map((lid) => lineById.get(lid)).filter(Boolean);
     const roleIds = getHabitRoleIds(hb);
@@ -735,12 +818,16 @@ async function initCheckListPage() {
     fascia.setProgress(0.85);
     unifiedSheets.showHabit(hb);
     syncViewerLayerAndTheme();
+
     const vDir = viewForHabit(hb);
     viewer.view(vDir, { immediate: immediateCam, resetFraming: true });
   };
+
+  // オフスクリーン遅延ベイクキュー
   const bakeQueue = [];
   const queuedSet = new Set();
   let bakingActive = false;
+
   const enqueueBake = (habitId) => {
     const entry = cardMap.get(habitId);
     if (!entry || entry.cardEl.hidden) return;
@@ -760,6 +847,7 @@ async function initCheckListPage() {
     bakeQueue.push({ habitId, cacheKey });
     pumpBakeQueue();
   };
+
   const captureSinglePhase = (hb, phase01) => {
     posture.setHabitPhasePose(hb.id, hb.pose || null, phase01);
     for (let i = 0; i < 8; i += 1) {
@@ -769,6 +857,7 @@ async function initCheckListPage() {
     viewer.renderer.render(viewer.scene, viewer.camera);
     return viewer.renderer.domElement.toDataURL('image/webp', 0.86);
   };
+
   const pumpBakeQueue = () => {
     if (bakingActive || activeLiveId !== null || bakeQueue.length === 0) return;
     bakingActive = true;
@@ -811,6 +900,7 @@ async function initCheckListPage() {
       }
     });
   };
+
   const matchesFilter = (entry, filterKey) => {
     if (filterKey === 'all') return true;
     if (filterKey === 'unchecked') return !selectedSet.has(entry.habit.id);
@@ -819,6 +909,7 @@ async function initCheckListPage() {
     if (filterKey === 'ok-checked') return selectedSet.has(entry.habit.id);
     return entry.cardEl.dataset.category === filterKey;
   };
+
   if (currentFilter !== 'all') {
     document.querySelectorAll('.filter-tab').forEach((t) => {
       const active = t.dataset.filter === currentFilter;
@@ -829,6 +920,8 @@ async function initCheckListPage() {
       entry.cardEl.hidden = !matchesFilter(entry, currentFilter);
     }
   }
+
+  // スクロール可視域に入ったカードだけオンデマンド撮影
   const visibleIds = new Set();
   const cardObserver = new IntersectionObserver(
     (entries) => {
@@ -848,9 +941,12 @@ async function initCheckListPage() {
     },
     { rootMargin: '520px 0px' },
   );
+
   for (const entry of cardMap.values()) {
     cardObserver.observe(entry.cardEl);
   }
+
+  // ライブ3Dドックの開閉
   const closeLiveDock = () => {
     if (!activeLiveId) return;
     const prevEntry = cardMap.get(activeLiveId);
@@ -867,6 +963,7 @@ async function initCheckListPage() {
     viewer.camera.updateProjectionMatrix();
     pumpBakeQueue();
   };
+
   const openLiveDock = (habitId) => {
     if (activeLiveId === habitId) {
       closeLiveDock();
@@ -881,14 +978,17 @@ async function initCheckListPage() {
     }
     const entry = cardMap.get(habitId);
     if (!entry) return;
+
     activeLiveId = habitId;
     livePlaying = true;
     liveScrub01 = null;
     liveCycleRad = 0.55;
     btnLivePlay.textContent = '一時停止';
+
     entry.liveSlot.appendChild(liveDock);
     liveDock.hidden = false;
     liveStageWrap.appendChild(viewer.renderer.domElement);
+
     const rect = liveStageWrap.getBoundingClientRect();
     const w = Math.max(280, Math.round(rect.width) || 440);
     const h = Math.max(260, Math.round(rect.height) || 340);
@@ -897,8 +997,10 @@ async function initCheckListPage() {
     viewer.renderer.domElement.style.height = '100%';
     viewer.camera.aspect = w / h;
     viewer.camera.updateProjectionMatrix();
+
     entry.liveBtn.classList.add('is-active');
     entry.liveBtn.textContent = '× 3Dライブ再生を閉じる';
+
     applyHabitToScene(entry.habit, true);
     posture.setPaused?.(false);
     posture.setPose(entry.habit.pose || null, 1.0, {
@@ -908,6 +1010,7 @@ async function initCheckListPage() {
     });
     viewer.wake?.();
   };
+
   for (const [id, entry] of cardMap) {
     entry.liveBtn.addEventListener('click', () => openLiveDock(id));
     entry.stage0?.addEventListener('click', () => {
@@ -917,6 +1020,7 @@ async function initCheckListPage() {
       if (activeLiveId !== id) openLiveDock(id);
     });
   }
+
   btnLiveZero.addEventListener('click', () => {
     liveScrub01 = 0.0;
     livePlaying = false;
@@ -925,6 +1029,7 @@ async function initCheckListPage() {
     liveReadout.textContent = '0%';
     viewer.wake?.();
   });
+
   btnLiveHundred.addEventListener('click', () => {
     liveScrub01 = 1.0;
     livePlaying = false;
@@ -933,6 +1038,7 @@ async function initCheckListPage() {
     liveReadout.textContent = '100%';
     viewer.wake?.();
   });
+
   btnLivePlay.addEventListener('click', () => {
     if (!activeLiveId) return;
     if (liveScrub01 !== null || !livePlaying) {
@@ -949,6 +1055,7 @@ async function initCheckListPage() {
     }
     viewer.wake?.();
   });
+
   btnLiveResetCam.addEventListener('click', () => {
     if (!activeLiveId) return;
     const entry = cardMap.get(activeLiveId);
@@ -957,6 +1064,7 @@ async function initCheckListPage() {
       viewer.wake?.();
     }
   });
+
   liveSlider.addEventListener('input', () => {
     const val = Number(liveSlider.value) || 0;
     liveScrub01 = Math.min(1, Math.max(0, val / 100));
@@ -965,6 +1073,7 @@ async function initCheckListPage() {
     liveReadout.textContent = `${val}%`;
     viewer.wake?.();
   });
+
   const refreshVisibleSnapshots = () => {
     bakeQueue.length = 0;
     queuedSet.clear();
@@ -979,6 +1088,8 @@ async function initCheckListPage() {
       }
     }
   };
+
+  // ［ 筋膜 ｜ 筋肉 ｜ 両方 ］3段階スライドスイッチ切替
   btnLayerMode?.querySelectorAll('[data-layer-pill]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const next = btn.dataset.layerPill || 'fascia';
@@ -995,6 +1106,8 @@ async function initCheckListPage() {
       refreshVisibleSnapshots();
     });
   });
+
+  // ［ 通常 ｜ ダーク ］切替
   btnTheme.addEventListener('click', () => {
     isDark = !isDark;
     document.body.classList.toggle('theme-dark', isDark);
@@ -1004,6 +1117,7 @@ async function initCheckListPage() {
     syncViewerLayerAndTheme();
     refreshVisibleSnapshots();
   });
+
   applyFilterFn = () => {
     if (activeLiveId) {
       const liveEntry = cardMap.get(activeLiveId);
@@ -1016,6 +1130,8 @@ async function initCheckListPage() {
       entry.cardEl.hidden = !show;
     }
   };
+
+  // 分類フィルタタブ
   document.querySelectorAll('.filter-tab').forEach((tab) => {
     tab.addEventListener('click', () => {
       currentFilter = tab.dataset.filter || 'all';
@@ -1027,6 +1143,8 @@ async function initCheckListPage() {
       applyFilterFn();
     });
   });
+
+  // ローカルテストブリッジ
   if (location.hostname === '127.0.0.1' || location.hostname === 'localhost') {
     window.__checkListBridge = {
       viewer,
@@ -1041,6 +1159,7 @@ async function initCheckListPage() {
     };
   }
 }
+
 initCheckListPage().catch((err) => {
   console.error('[fascia_check_list] 初期化エラー:', err);
 });

@@ -3,7 +3,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import * as posture from './posture.js?v=20261123c';
+import * as posture from './posture.js?v=20261228k';
 const injectPose = typeof posture.injectPose === 'function' ? posture.injectPose : () => {};
 const deformPoint = typeof posture.deformPoint === 'function' ? posture.deformPoint : (p) => p.clone();
 const getRigRole =
@@ -11,7 +11,7 @@ const getRigRole =
     ? posture.getRigRole
     : () => new THREE.Vector4(-1, -1, -1, -1);
 const MODEL_BASE = 'models/';
-const ASSET_QUERY = '?v=20261123c';
+const ASSET_QUERY = '?v=20261228k';
 const IDLE_TIMEOUT_MS = 1800; // アニメーション停止中・静止閲覧時に1.8秒カメラ静止で省電力スリープへ移行（触れれば0msで60fps即復帰）
 const IDLE_FRAME_INTERVAL_MS = 1000; // 静止待機中は描画をほぼ停止しスマホの発熱・電池消費を最小化
 const FALLBACK_BYTES = {
@@ -106,6 +106,11 @@ const BODY_CENTER = new THREE.Vector3(0, 0, 0);
 const BODY_HALF_HEIGHT = 3.35;
 const BODY_HALF_WIDTH = 1.3;
 const VIEW_DIRS = {
+  'front-hero': new THREE.Vector3(-0.24, 0.03, 0.97).normalize(), // ホーム全身3/4斜め立ち（画像1）
+  'neck-oblique-right': new THREE.Vector3(-0.74, 0.08, 0.67).normalize(), // 右斜め前からの首・胸・肩クローズアップ（画像2）
+  'neck-oblique-left': new THREE.Vector3(0.74, 0.08, 0.67).normalize(), // 左斜め前からの首・胸・肩クローズアップ
+  'oblique-back-right': new THREE.Vector3(-0.62, 0.08, -0.78).normalize(), // 肩甲骨・僧帽筋・広背筋の右斜め後ろ立体角度
+  'oblique-back-left': new THREE.Vector3(0.62, 0.08, -0.78).normalize(), // 左斜め後ろ立体角度
   front: new THREE.Vector3(0, 0, 1),
   back: new THREE.Vector3(0, 0, -1),
   side: new THREE.Vector3(0.992, 0.03, 0.10).normalize(), // 真横（側面）から頭の前傾・骨盤・背骨カーブを一目で確認
@@ -121,6 +126,11 @@ const VIEW_DIRS = {
   'prone-side': new THREE.Vector3(-0.88, 0.16, 0.45).normalize(), // うつ伏せ太もも前ローラー＋床マットが立体的に見える右斜め横
 };
 const VIEW_BADGE_MAP = {
+  'front-hero': 'front',
+  'neck-oblique-right': 'right',
+  'neck-oblique-left': 'left',
+  'oblique-back-right': 'back',
+  'oblique-back-left': 'back',
   'front-right': 'front',
   'front-left': 'front',
   'back-right': 'back',
@@ -260,144 +270,279 @@ const ILLUST_FRAG = /* glsl */ `
     vec3 nG = normalize( normal );
     vec3 vG = normalize( vViewPosition );
     float facingG = clamp( abs( dot( nG, vG ) ), 0.0, 1.0 );
-    float fresG = pow( 1.0 - facingG, mix( 2.10, 1.75, uXRay ) );
-    vec3 linenFillLight = mix( vec3( 0.78, 0.71, 0.62 ), vec3( 0.90, 0.85, 0.78 ), 0.45 + 0.55 * facingG );
-    vec3 sepiaRimLight  = vec3( 0.205, 0.145, 0.098 );
-    vec3 slateFillDark  = mix( vec3( 0.20, 0.28, 0.42 ), vec3( 0.36, 0.46, 0.62 ), 0.45 + 0.55 * facingG );
-    vec3 slateRimDark   = vec3( 0.68, 0.78, 0.92 );
-    vec3 linenFill = mix( linenFillLight, slateFillDark, uDarkMode );
-    vec3 sepiaRim  = mix( sepiaRimLight, slateRimDark, uDarkMode );
-    vec3 stdGhost  = mix( linenFill, sepiaRim, clamp( fresG * 0.80, 0.0, 0.84 ) );
-    float stdA     = uUninvolved > 0.5 ? ( 0.065 + 0.245 * fresG ) : ( 0.085 + 0.265 * fresG );
+    float fresG = pow( 1.0 - facingG, mix( 1.95, 1.70, uXRay ) );
+    vec3 ivoryFillLight = mix( vec3( 0.78, 0.73, 0.65 ), vec3( 0.90, 0.87, 0.80 ), 0.42 + 0.58 * facingG );
+    vec3 sepiaRimLight  = vec3( 0.36, 0.28, 0.21 );
+    vec3 obsFillDark    = mix( vec3( 0.042, 0.060, 0.052 ), vec3( 0.105, 0.138, 0.124 ), 0.42 + 0.58 * facingG );
+    vec3 obsRimDark     = vec3( 0.34, 0.41, 0.37 );
+    vec3 linenFill = mix( ivoryFillLight, obsFillDark, uDarkMode );
+    vec3 sepiaRim  = mix( sepiaRimLight, obsRimDark, uDarkMode );
+    vec3 stdGhost  = mix( linenFill, sepiaRim, clamp( fresG * mix( 0.62, 0.72, uDarkMode ), 0.0, 0.76 ) );
+    float stdA     = uUninvolved > 0.5
+      ? ( 0.036 + 0.074 * pow( fresG, 1.45 ) )
+      : ( 0.048 + 0.092 * pow( fresG, 1.40 ) );
     if ( uVeilMode > 2.5 ) {
-      vec3 veilFill = mix( vec3( 0.88, 0.84, 0.78 ), vec3( 0.26, 0.36, 0.52 ), uDarkMode );
-      vec3 veilRim  = mix( vec3( 0.32, 0.25, 0.19 ), vec3( 0.66, 0.78, 0.92 ), uDarkMode );
-      stdGhost = mix( veilFill, veilRim, clamp( fresG * 0.74, 0.0, 0.80 ) );
-      stdA = 0.048 + 0.125 * pow( fresG, 1.25 );
+      vec3 veilFill = mix( vec3( 0.87, 0.83, 0.76 ), vec3( 0.07, 0.10, 0.09 ), uDarkMode );
+      vec3 veilRim  = mix( vec3( 0.42, 0.34, 0.26 ), vec3( 0.46, 0.53, 0.49 ), uDarkMode );
+      stdGhost = mix( veilFill, veilRim, clamp( fresG * 0.68, 0.0, 0.74 ) );
+      stdA = 0.038 + 0.088 * pow( fresG, 1.38 );
     } else if ( uVeilMode > 1.5 ) {
-      stdGhost = mix( mix( vec3( 0.86, 0.81, 0.74 ), slateFillDark, uDarkMode ), sepiaRim, clamp( fresG * 0.78, 0.0, 0.82 ) );
-      stdA = 0.022 + 0.155 * pow( fresG, 1.35 );
+      stdGhost = mix( linenFill, sepiaRim, clamp( fresG * 0.70, 0.0, 0.74 ) );
+      stdA = 0.020 + 0.092 * pow( fresG, 1.48 );
     } else if ( uVeilMode > 0.5 ) {
-      if ( uRoleInvolved > 0.5 ) {
-        stdGhost = mix( vec3( 0.78, 0.58, 0.40 ), mix( vec3( 0.36, 0.22, 0.12 ), slateRimDark, uDarkMode * 0.5 ), fresG * 0.68 );
-        stdA = 0.13 + 0.24 * fresG;
-      } else {
-        stdGhost = mix( linenFill, sepiaRim, clamp( fresG * 0.78, 0.0, 0.82 ) );
-        stdA = 0.055 + 0.235 * fresG;
-      }
+      stdGhost = mix( linenFill, sepiaRim, clamp( fresG * 0.66, 0.0, 0.72 ) );
+      stdA = 0.042 + 0.088 * pow( fresG, 1.42 );
     }
-    vec3 xrFill  = mix( vec3( 0.88, 0.83, 0.75 ), slateFillDark, uDarkMode );
-    vec3 xrEdge  = mix( vec3( 0.30, 0.21, 0.13 ), slateRimDark, uDarkMode );
-    vec3 xrGhost = mix( xrFill, xrEdge, clamp( fresG * 0.82, 0.0, 0.86 ) );
+    vec3 xrFill  = mix( vec3( 0.86, 0.81, 0.73 ), obsFillDark, uDarkMode );
+    vec3 xrEdge  = mix( vec3( 0.38, 0.29, 0.21 ), obsRimDark, uDarkMode );
+    vec3 xrGhost = mix( xrFill, xrEdge, clamp( fresG * 0.72, 0.0, 0.78 ) );
     outgoingLight = mix( stdGhost, xrGhost, uXRay );
-    float xrA = clamp( uXRaySkinAlpha * ( 0.28 + 1.55 * fresG ), 0.028, 0.38 );
+    float xrA = clamp( uXRaySkinAlpha * ( 0.20 + 0.88 * fresG ), 0.022, 0.22 );
     diffuseColor.a = mix( stdA, xrA, uXRay );
   } else if ( uAtlasMeta.x > 0.5 ) {
     vec3 nB = normalize( normal );
     vec3 vB = normalize( vViewPosition );
     vec3 lKey = normalize( uIllustLight );
-    vec3 lFill = normalize( vec3( 4.2, -1.2, 3.6 ) );
-    float hlB = dot( nB, lKey ) * 0.5 + 0.5;
+    vec3 lFill = normalize( vec3( 4.2, -0.8, 3.8 ) );
+    vec3 lRim  = normalize( vec3( 0.6, 3.8, -5.6 ) );
+    float ndlKeyB = dot( nB, lKey );
+    float hlB = clamp( ndlKeyB * 0.5 + 0.5, 0.0, 1.0 );
     float fillB = max( dot( nB, lFill ), 0.0 );
+    float rimLitB = max( dot( nB, lRim ), 0.0 );
     float facingB = clamp( abs( dot( nB, vB ) ), 0.0, 1.0 );
-    float cavAO = 0.84 + 0.16 * pow( facingB, 0.42 );
-    vec3 boneWarm   = mix( vec3( 0.945, 0.910, 0.845 ), vec3( 0.92, 0.90, 0.86 ), uDarkMode );
-    vec3 boneShadow = mix( vec3( 0.665, 0.560, 0.425 ), vec3( 0.52, 0.50, 0.48 ), uDarkMode );
-    float litB = clamp( pow( hlB, 1.18 ) * 0.84 + fillB * 0.20, 0.0, 1.0 );
+    float cavAO = 0.70 + 0.30 * pow( facingB, 0.58 );
+    float underBoneAO = 1.0 - 0.18 * smoothstep( 0.02, 0.78, -nB.y );
+    float nEdgeB = smoothstep( 0.11, 0.48, length( fwidth( nB ) ) );
+    float jointAO = 1.0 - nEdgeB * 0.34;
+    float boneGrain = ( sin( vAtlasPos.x * 78.0 + vAtlasPos.y * 54.0 ) * cos( vAtlasPos.z * 66.0 ) ) * 0.016;
+    vec3 boneWarm   = mix( vec3( 0.839, 0.776, 0.665 ), vec3( 0.815, 0.755, 0.640 ), uDarkMode );
+    vec3 boneMid    = mix( vec3( 0.565, 0.480, 0.352 ), vec3( 0.495, 0.422, 0.310 ), uDarkMode );
+    vec3 boneShadow = mix( vec3( 0.181, 0.136, 0.087 ), vec3( 0.112, 0.085, 0.054 ), uDarkMode );
+    float litB = clamp( pow( hlB, 1.26 ) * 0.80 + fillB * 0.20 + boneGrain, 0.0, 1.0 );
     if ( uIllust > 0.5 ) {
-      float bandB = 0.25 + smoothstep( 0.22, 0.38, litB ) * 0.42 + smoothstep( 0.58, 0.74, litB ) * 0.33;
-      litB = mix( litB, bandB, 0.65 );
+      float bandB = 0.22 + smoothstep( 0.16, 0.44, litB ) * 0.44 + smoothstep( 0.52, 0.80, litB ) * 0.34;
+      litB = mix( litB, bandB, 0.22 );
     }
-    vec3 colB = mix( boneShadow, boneWarm, litB ) * cavAO;
-    float nEdgeB = smoothstep( 0.16, 0.54, length( fwidth( nB ) ) );
-    float contourB = clamp( pow( 1.0 - facingB, 2.25 ) * mix( 0.72, 0.46, uDarkMode ) + nEdgeB * 0.30, 0.0, 0.86 );
-    vec3 sepiaInkB = mix( vec3( 0.155, 0.105, 0.068 ), vec3( 0.24, 0.26, 0.32 ), uDarkMode );
-    vec3 baseBoneOut = mix( colB, sepiaInkB, contourB ) + totalEmissiveRadiance * 0.25;
+    vec3 colB = mix( boneShadow, boneMid, smoothstep( 0.0, 0.48, litB ) );
+    colB = mix( colB, boneWarm, smoothstep( 0.42, 1.0, litB ) );
+    colB *= cavAO * underBoneAO * jointAO;
+    vec3 hBone = normalize( lKey + vB );
+    float boneSheen = pow( max( dot( nB, hBone ), 0.0 ), 28.0 ) * max( ndlKeyB, 0.0 ) * 0.075;
+    colB += vec3( 0.94, 0.90, 0.82 ) * boneSheen;
+    float fresB = pow( 1.0 - facingB, 2.55 );
+    colB += vec3( 0.90, 0.85, 0.76 ) * fresB * rimLitB * mix( 0.08, 0.24, uDarkMode );
+    float contourB = clamp( pow( 1.0 - facingB, 2.95 ) * mix( 0.30, 0.18, uDarkMode ) + nEdgeB * 0.16, 0.0, 0.44 );
+    vec3 sepiaInkB = mix( vec3( 0.12, 0.088, 0.058 ), vec3( 0.075, 0.062, 0.048 ), uDarkMode );
+    vec3 baseBoneOut = mix( colB, sepiaInkB, contourB ) + totalEmissiveRadiance * 0.16;
     if ( uSelected > 0.5 ) {
-      float selRimB = pow( 1.0 - facingB, 1.9 );
-      vec3 boneSelBase = vec3( 0.62, 0.38, 0.10 );
-      vec3 boneSelRim  = vec3( 0.88, 0.64, 0.26 );
-      baseBoneOut = mix( baseBoneOut, boneSelBase, 0.45 ) + boneSelRim * ( 0.14 + 0.28 * selRimB );
+      float selRimB = pow( 1.0 - facingB, 1.95 );
+      vec3 boneSelBase = vec3( 0.56, 0.36, 0.13 );
+      vec3 boneSelRim  = vec3( 0.84, 0.64, 0.30 );
+      baseBoneOut = mix( baseBoneOut, boneSelBase, 0.36 ) + boneSelRim * ( 0.08 + 0.18 * selRimB );
     }
     if ( uXRay > 0.01 ) {
-      float rimX = pow( 1.0 - facingB, 2.05 );
-      vec3 xrBoneLit  = vec3( 0.95, 0.91, 0.84 );
-      vec3 xrBoneMid  = vec3( 0.74, 0.63, 0.49 );
-      vec3 xrBoneInk  = vec3( 0.18, 0.12, 0.07 );
-      vec3 xrBoneCol  = mix( xrBoneMid, xrBoneLit, litB );
-      xrBoneCol = mix( xrBoneCol, xrBoneInk, clamp( rimX * 0.82 + nEdgeB * 0.30, 0.0, 0.88 ) );
-      baseBoneOut = mix( baseBoneOut, xrBoneCol, uXRay );
+      float rimX = pow( 1.0 - facingB, 2.35 );
+      vec3 xrBoneCol = baseBoneOut * 1.04 + vec3( 0.86, 0.80, 0.68 ) * rimX * mix( 0.04, 0.12, uDarkMode );
+      baseBoneOut = mix( baseBoneOut, xrBoneCol, uXRay * 0.55 );
     }
     outgoingLight = baseBoneOut;
   } else {
     vec3 nBase = normalize( normal );
     vec3 v0 = normalize( vViewPosition );
     vec3 lKey = normalize( uIllustLight );
-    vec3 lFill = normalize( vec3( 4.2, 1.2, 3.2 ) );
+    vec3 lFill = normalize( vec3( 4.2, 1.1, 3.6 ) );
+    vec3 lRim  = normalize( vec3( 0.7, 3.6, -5.6 ) );
     vec3 absPos = vec3( abs( vAtlasPos.x ), vAtlasPos.y, vAtlasPos.z );
     vec3 relM = absPos - uAtlasCenter;
-    float sProj = dot( relM, uAtlasAxis );
+    vec3 axisN = normalize( uAtlasAxis );
+    float sProj = dot( relM, axisN );
     float spanLen = max( uAtlasSpan.y - uAtlasSpan.x, 0.08 );
     float uLong = clamp( ( sProj - uAtlasSpan.x ) / spanLen, 0.0, 1.0 );
+    vec3 perpM = relM - axisN * sProj;
+    vec3 refUpM = abs( axisN.y ) < 0.92 ? vec3( 0.0, 1.0, 0.0 ) : vec3( 1.0, 0.0, 0.0 );
+    vec3 orthoA = normalize( cross( refUpM, axisN ) );
+    vec3 orthoB = cross( axisN, orthoA );
+    float pA = dot( perpM, orthoA );
+    float pB = dot( perpM, orthoB );
+    vec3 wAtlasN = normalize( vAtlasNorm );
+    float wProjA = pow( abs( dot( wAtlasN, orthoB ) ), 2.0 ) + 0.05;
+    float wProjB = pow( abs( dot( wAtlasN, orthoA ) ), 2.0 ) + 0.05;
+    float blendAB = wProjB / ( wProjA + wProjB );
+    float fiberWarp = sin( sProj * 8.5 + ( pA + pB ) * 10.5 ) * 0.58 + sin( sProj * 18.0 - pA * 14.0 ) * 0.22;
+    float macroPhA = pA * 42.0 + pB * 21.0 + fiberWarp;
+    float macroPhB = pB * 44.0 - pA * 19.0 - fiberWarp * 0.85;
+    float fwMA = fwidth( macroPhA );
+    float fwMB = fwidth( macroPhB );
+    float aaMA = 1.0 - smoothstep( 2.20, 6.20, fwMA );
+    float aaMB = 1.0 - smoothstep( 2.20, 6.20, fwMB );
+    float ridgeMA = pow( 0.5 + 0.5 * sin( macroPhA ), 0.68 );
+    float ridgeMB = pow( 0.5 + 0.5 * sin( macroPhB ), 0.68 );
+    float microPhA = pA * 102.0 + pB * 48.0 + fiberWarp * 1.55;
+    float microPhB = pB * 106.0 - pA * 44.0 - fiberWarp * 1.35;
+    float fwMiA = fwidth( microPhA );
+    float fwMiB = fwidth( microPhB );
+    float aaMiA = 1.0 - smoothstep( 1.80, 5.20, fwMiA );
+    float aaMiB = 1.0 - smoothstep( 1.80, 5.20, fwMiB );
+    float fineMiA = 0.5 + 0.5 * sin( microPhA );
+    float fineMiB = 0.5 + 0.5 * sin( microPhB );
+    float aaMacro = mix( aaMA, aaMB, blendAB );
+    float aaMicro = mix( aaMiA, aaMiB, blendAB );
+    float macroBand = mix( 0.5, mix( ridgeMA, ridgeMB, blendAB ), aaMacro );
+    float microBand = mix( 0.5, mix( fineMiA, fineMiB, blendAB ), aaMicro );
+    float fiberBand = clamp( macroBand * 0.72 + microBand * 0.28, 0.0, 1.0 );
+    float fiberRelief = ( fiberBand - 0.5 ) * 2.0; // -1..+1 のくっきり筋束凹凸
     float endDist = min( uLong, 1.0 - uLong );
-    float mtjBody = ( 1.0 - smoothstep( 0.02, 0.20, endDist ) ) * 0.62;
-    float mtjTip  = ( 1.0 - smoothstep( 0.0, 0.065, endDist ) ) * 0.16;
-    float nuchalTendonSoft = 1.0 - smoothstep( 2.34, 2.43, vAtlasPos.y );
-    float endTendon = clamp( mtjBody + mtjTip, 0.0, 0.72 ) * mix( 1.0, 0.28, uIsFacialMuscle ) * nuchalTendonSoft;
+    float mtjJagged = ( macroBand - 0.5 ) * 0.056 + ( microBand - 0.5 ) * 0.022;
+    float endDistJ = endDist + mtjJagged;
+    float mtjBody = ( 1.0 - smoothstep( 0.015, 0.24, endDistJ ) ) * 0.80;
+    float mtjTip  = ( 1.0 - smoothstep( 0.0, 0.088, endDistJ ) ) * 0.28;
+    float nuchalTendonSoft = 1.0 - smoothstep( 2.38, 2.52, vAtlasPos.y );
+    float endTendon = clamp( mtjBody + mtjTip, 0.0, 0.94 ) * mix( 1.0, 0.28, uIsFacialMuscle ) * mix( 0.55, 1.0, nuchalTendonSoft );
     float tendonMask = clamp( max( uAtlasMeta.y, endTendon ), 0.0, 1.0 );
-    float cavityAO = 1.0;
+    float fiberWeight = mix( 1.0, 0.34, tendonMask ) * mix( 1.0, 0.36, uIsFacialMuscle );
+    float bumpHeight = ( macroBand * 0.78 + microBand * 0.22 ) * 0.0082 * fiberWeight;
+    vec3 posView = -vViewPosition;
+    vec3 dPosX = dFdx( posView );
+    vec3 dPosY = dFdy( posView );
+    float dHX = dFdx( bumpHeight );
+    float dHY = dFdy( bumpHeight );
+    vec3 r1 = cross( dPosY, nBase );
+    vec3 r2 = cross( nBase, dPosX );
+    float det = dot( dPosX, r1 );
+    float safeDet = max( abs( det ), 1e-5 );
+    vec3 surfGrad = sign( det ) * ( dHX * r1 + dHY * r2 );
+    vec3 bumpRaw = nBase * safeDet - surfGrad * 1.15;
+    vec3 nBump = length( bumpRaw ) > 1e-6 ? normalize( bumpRaw ) : nBase;
+    vec3 nFiber = normalize( mix( nBase, nBump, 0.86 * aaMacro ) );
     float facingGeo = clamp( abs( dot( nBase, v0 ) ), 0.0, 1.0 );
-    float underAO = 1.0 - 0.10 * smoothstep( 0.05, 0.75, -nBase.y );
-    float sulcusAO = ( 0.76 + 0.24 * pow( facingGeo, 0.48 ) ) * cavityAO * underAO;
-    vec3 tendonCol = vec3( 0.91, 0.87, 0.79 ); // #F4EFE6 象牙腱
-    vec3 surfCol = mix( diffuseColor.rgb, tendonCol, tendonMask );
-    float hlM = clamp( dot( nBase, lKey ) * 0.5 + 0.5, 0.0, 1.0 );
-    float fillM = max( dot( nBase, lFill ), 0.0 );
-    float diffAmt = clamp( pow( hlM, 1.24 ) * 0.82 + fillM * 0.20, 0.0, 1.0 );
+    float nCurvM = smoothstep( 0.14, 0.56, length( fwidth( nBase ) ) );
+    float underAO = 1.0 - 0.14 * smoothstep( 0.04, 0.78, -nBase.y );
+    float sulcusAO = ( 0.72 + 0.28 * pow( facingGeo, 0.52 ) ) * underAO * ( 1.0 - nCurvM * 0.22 );
+    float ndlKeyM = dot( nFiber, lKey );
+    float hlM = clamp( ndlKeyM * 0.5 + 0.5, 0.0, 1.0 );
+    float fillM = max( dot( nFiber, lFill ), 0.0 );
+    float rimLitM = max( dot( nFiber, lRim ), 0.0 );
+    float diffAmt = clamp( pow( hlM, 1.22 ) * 0.78 + fillM * 0.22, 0.0, 1.0 );
     if ( uIllust > 0.5 ) {
-      float bandM = 0.28 + smoothstep( 0.20, 0.36, diffAmt ) * 0.42 + smoothstep( 0.58, 0.74, diffAmt ) * 0.30;
-      diffAmt = mix( diffAmt, bandM, 0.60 );
+      float bandM = 0.24 + smoothstep( 0.16, 0.42, diffAmt ) * 0.44 + smoothstep( 0.52, 0.78, diffAmt ) * 0.32;
+      diffAmt = mix( diffAmt, bandM, 0.22 );
     }
-    vec3 shadowMul = mix( vec3( 0.64, 0.52, 0.45 ), vec3( 0.74, 0.68, 0.60 ), tendonMask );
-    vec3 shadowTone = surfCol * shadowMul;
-    vec3 litTone = mix( surfCol * 1.08, vec3( 0.95, 0.91, 0.85 ), 0.18 );
-    vec3 colM = mix( shadowTone, litTone, diffAmt ) * sulcusAO;
-    float contourM = pow( 1.0 - facingGeo, 2.45 ) * 0.52;
-    vec3 sepiaEdgeM = vec3( 0.22, 0.15, 0.10 );
-    vec3 baseMusOut = mix( colM, sepiaEdgeM, contourM ) + totalEmissiveRadiance * 0.25;
+    vec3 tAxisV = normalize( vAtlasAxisView );
+    vec3 hKeyV = normalize( lKey + v0 );
+    float thDot = dot( tAxisV, hKeyV );
+    float sinTH = sqrt( max( 1.0 - thDot * thDot, 0.0 ) );
+    float anisoSheen = pow( sinTH, 20.0 ) * max( ndlKeyM, 0.0 ) * ( 0.45 + 0.55 * macroBand );
+    vec3 tendonBaseCol = vec3( 0.823, 0.761, 0.665 );
+    vec3 tendonGroove  = vec3( 0.445, 0.376, 0.286 );
+    vec3 tendonRidge   = vec3( 0.905, 0.860, 0.782 );
+    int resolvedPalette = 0; // 0:通常ホーム, 1:原因コア赤, 2:連動赤, 3:症状青, 4:連動青, 5:反対側退避リネン
+    float activeSideMatch = 1.0;
     if ( uSelected > 0.5 ) {
       float isLeftV = step( 0.0, vAtlasPos.x );
       float nearMid = 1.0 - smoothstep( 0.012, 0.042, abs( vAtlasPos.x ) );
       float sideMatch = abs( uSelectSide ) < 0.2
         ? 1.0
         : max( nearMid, uSelectSide > 0.0 ? isLeftV : ( 1.0 - isLeftV ) );
+      activeSideMatch = sideMatch;
       if ( sideMatch > 0.5 ) {
-        float pulse = 0.5 + 0.5 * sin( uPulseTime * 4.6 );
-        float selRim = pow( 1.0 - facingGeo, 1.65 );
-        vec3 defBase = vec3( 0.85, 0.045, 0.025 );
-        vec3 baseHue = uSelectCustom > 0.5 ? uSelectColor : defBase;
-        vec3 litCore  = baseHue * ( 0.92 + 0.42 * diffAmt ) * ( 0.86 + 0.34 * pulse ) + baseHue * 0.18 * pulse;
-        vec3 lightRim = baseHue * 0.26;
-        vec3 darkRim  = mix( baseHue * 1.35, vec3( 1.0, 0.94, 0.72 ), 0.45 );
-        vec3 rimTarget = mix( lightRim, darkRim, uDarkMode );
-        vec3 selCol = mix( litCore, rimTarget, clamp( selRim * mix( 0.62, 0.55, uDarkMode ), 0.0, 0.78 ) );
-        baseMusOut = mix( baseMusOut, clamp( selCol, 0.0, 1.35 ), 0.97 );
+        vec3 rawHue = uSelectCustom > 0.5 ? uSelectColor : vec3( 0.72, 0.12, 0.08 );
+        float isBlueSel = smoothstep( 0.06, 0.24, rawHue.b - rawHue.r );
+        resolvedPalette = isBlueSel > 0.5 ? 3 : 1;
       } else {
-        vec3 linenLow = vec3( 0.72, 0.65, 0.56 );
-        vec3 linenHi  = vec3( 0.90, 0.86, 0.79 );
-        vec3 warmLinen = mix( linenLow, linenHi, diffAmt ) * sulcusAO;
-        baseMusOut = mix( baseMusOut, warmLinen, 0.92 );
+        resolvedPalette = 5;
+      }
+    } else if ( uRoleMode > 0.5 ) {
+      float sideW = mix( uRoleSide.y, uRoleSide.x, smoothstep( -0.012, 0.012, vAtlasPos.x ) );
+      activeSideMatch = sideW;
+      if ( sideW > 0.5 ) {
+        if ( uRoleMode < 1.5 ) resolvedPalette = 1;
+        else if ( uRoleMode < 2.5 ) resolvedPalette = 2;
+        else if ( uRoleMode < 3.5 ) resolvedPalette = 3;
+        else resolvedPalette = 4;
+      } else {
+        resolvedPalette = 5;
       }
     } else if ( uUninvolved > 0.5 || uHasSelection > 0.5 ) {
-      vec3 linenLow = vec3( 0.72, 0.65, 0.56 );
-      vec3 linenHi  = vec3( 0.90, 0.86, 0.79 );
-      vec3 warmLinen = mix( linenLow, linenHi, diffAmt ) * sulcusAO;
-      warmLinen = mix( warmLinen, sepiaEdgeM, pow( 1.0 - facingGeo, 2.35 ) * 0.44 );
-      baseMusOut = mix( baseMusOut, warmLinen, 0.90 );
+      resolvedPalette = 5;
     }
-    if ( uXRay > 0.01 && uSelected < 0.5 ) {
-      float rimMX = pow( 1.0 - facingGeo, 2.1 );
-      vec3 xrMusCol = mix( vec3( 0.88, 0.83, 0.75 ), vec3( 0.30, 0.21, 0.13 ), rimMX * 0.72 );
+    vec3 cGroove;
+    vec3 cBase;
+    vec3 cRidge;
+    vec3 sheenTint;
+    float tendonBlendStrength = 0.86;
+    if ( resolvedPalette == 1 ) {
+      cGroove = vec3( 0.156, 0.014, 0.007 );
+      cBase   = vec3( 0.480, 0.056, 0.027 );
+      cRidge  = vec3( 0.701, 0.144, 0.080 );
+      sheenTint = vec3( 0.92, 0.60, 0.48 );
+      tendonBlendStrength = 0.80;
+    } else if ( resolvedPalette == 2 ) {
+      cGroove = vec3( 0.138, 0.019, 0.011 );
+      cBase   = vec3( 0.395, 0.072, 0.039 );
+      cRidge  = vec3( 0.590, 0.168, 0.102 );
+      sheenTint = vec3( 0.90, 0.64, 0.54 );
+      tendonBlendStrength = 0.82;
+    } else if ( resolvedPalette == 3 ) {
+      cGroove = vec3( 0.013, 0.038, 0.084 );
+      cBase   = vec3( 0.044, 0.127, 0.262 );
+      cRidge  = vec3( 0.127, 0.270, 0.468 );
+      sheenTint = vec3( 0.64, 0.80, 0.95 );
+      tendonBlendStrength = 0.80;
+    } else if ( resolvedPalette == 4 ) {
+      cGroove = vec3( 0.020, 0.048, 0.094 );
+      cBase   = vec3( 0.068, 0.156, 0.276 );
+      cRidge  = vec3( 0.168, 0.302, 0.478 );
+      sheenTint = vec3( 0.68, 0.82, 0.94 );
+      tendonBlendStrength = 0.82;
+    } else if ( resolvedPalette == 5 ) {
+      cGroove = mix( vec3( 0.34, 0.29, 0.23 ), vec3( 0.08, 0.10, 0.09 ), uDarkMode );
+      cBase   = mix( vec3( 0.58, 0.52, 0.44 ), vec3( 0.17, 0.20, 0.18 ), uDarkMode );
+      cRidge  = mix( vec3( 0.78, 0.72, 0.64 ), vec3( 0.29, 0.33, 0.30 ), uDarkMode );
+      sheenTint = mix( vec3( 0.90, 0.86, 0.78 ), vec3( 0.56, 0.62, 0.58 ), uDarkMode );
+      tendonBlendStrength = 0.70;
+    } else {
+      cBase   = diffuseColor.rgb;
+      cGroove = cBase * vec3( 0.34, 0.24, 0.22 );
+      cRidge  = mix( cBase * 1.34, vec3( 0.72, 0.30, 0.22 ), 0.26 );
+      sheenTint = vec3( 0.94, 0.80, 0.72 );
+      tendonBlendStrength = 0.88;
+    }
+    if ( uRoleRelease > 0.005 && ( resolvedPalette == 1 || resolvedPalette == 2 ) ) {
+      float relW = clamp( uRoleRelease * 0.55, 0.0, 0.58 );
+      cGroove = mix( cGroove, vec3( 0.065, 0.125, 0.095 ), relW );
+      cBase   = mix( cBase,   vec3( 0.215, 0.345, 0.265 ), relW );
+      cRidge  = mix( cRidge,  vec3( 0.420, 0.560, 0.460 ), relW );
+    }
+    float fRamp = clamp( 0.5 + fiberRelief * 0.58 * fiberWeight, 0.0, 1.0 );
+    vec3 muscleCol = fRamp < 0.5
+      ? mix( cGroove, cBase, smoothstep( 0.0, 0.5, fRamp ) )
+      : mix( cBase, cRidge, smoothstep( 0.5, 1.0, fRamp ) );
+    float tRamp = clamp( 0.5 + fiberRelief * 0.26, 0.0, 1.0 );
+    vec3 tendonCol = mix( tendonGroove, mix( tendonBaseCol, tendonRidge, tRamp ), 0.35 + 0.65 * tRamp );
+    float effTendon = smoothstep( 0.12, 0.92, tendonMask ) * tendonBlendStrength;
+    vec3 surfCol = mix( muscleCol, tendonCol, effTendon );
+    float grooveAO = 1.0 - pow( 1.0 - macroBand, 1.9 ) * 0.24 * fiberWeight;
+    float fiberShade = ( 1.0 + fiberRelief * 0.26 * fiberWeight ) * grooveAO;
+    float calmBreath = ( uSelected > 0.5 && activeSideMatch > 0.5 )
+      ? ( 0.97 + 0.04 * ( 0.5 + 0.5 * sin( uPulseTime * 2.2 ) ) )
+      : 1.0;
+    vec3 shadowMul = mix( vec3( 0.34, 0.28, 0.27 ), vec3( 0.52, 0.46, 0.39 ), effTendon );
+    vec3 shadowTone = surfCol * shadowMul;
+    vec3 litTone = mix( surfCol * 1.18, vec3( 0.93, 0.88, 0.81 ), mix( 0.04, 0.14, effTendon ) );
+    vec3 colM = mix( shadowTone, litTone, diffAmt ) * sulcusAO * fiberShade * calmBreath;
+    colM += mix( sheenTint, vec3( 0.96, 0.92, 0.85 ), effTendon ) * anisoSheen * mix( 0.135, 0.145, effTendon );
+    float fresM = pow( 1.0 - facingGeo, 2.50 );
+    colM += mix( vec3( 0.90, 0.84, 0.78 ), vec3( 0.82, 0.87, 0.84 ), uDarkMode ) * fresM * rimLitM * mix( 0.07, 0.22, uDarkMode );
+    float contourM = pow( 1.0 - facingGeo, 2.95 ) * mix( 0.26, 0.16, uDarkMode );
+    vec3 edgeShadeM = mix( cGroove * 0.72, vec3( 0.08, 0.07, 0.06 ), uDarkMode * 0.55 );
+    vec3 baseMusOut = mix( colM, edgeShadeM, contourM ) + totalEmissiveRadiance * 0.14;
+    if ( uXRay > 0.01 && uSelected < 0.5 && uRoleMode < 0.5 ) {
+      float rimMX = pow( 1.0 - facingGeo, 2.2 );
+      vec3 xrMusCol = mix(
+        mix( vec3( 0.84, 0.79, 0.71 ), vec3( 0.14, 0.18, 0.16 ), uDarkMode ),
+        mix( vec3( 0.34, 0.25, 0.18 ), vec3( 0.52, 0.58, 0.54 ), uDarkMode ),
+        rimMX * 0.62
+      );
       baseMusOut = mix( baseMusOut, xrMusCol, uXRay * 0.82 );
     }
     outgoingLight = baseMusOut;
@@ -416,41 +561,41 @@ function muscleIdVariation(id = '') {
   return { u1, u2, u3 };
 }
 /**
- * Proposal A: Rooton 公式HP連動のやさしい水彩シャンパン・ウォームブラッシュ筋配色
- * 生々しい赤肉感を排し、清潔で温かみのあるサロン水彩イラスト調に統一
+ * 美術館標本級カラーパレット：
+ * 象牙骨（#ECE4D5）・象牙腱（#EAE2D5）と豊かな立体コントラストを描く解剖学テラコッタローズ（#BA6D5A 基準）
  */
 function atlasColorOf(base, kind, id = '') {
-  if (kind === 'bone') return new THREE.Color('#f7f3ea');
+  if (kind === 'bone') return new THREE.Color('#ECE4D5');
   const isTendon = /tendon|aponeurosis|linea-alba|ligament|retinaculum/.test(id);
-  if (isTendon) return new THREE.Color('#f4efe6');
+  if (isTendon) return new THREE.Color('#EAE2D5');
   const c = base.clone();
   const hsl = {};
   c.getHSL(hsl, THREE.SRGBColorSpace);
   const { u1, u2, u3 } = muscleIdVariation(id);
   if (HEAD_FACIAL_MUSCLE_IDS.has(id)) {
-    const hf = (0.046 + u1 * 0.012 + 1.0) % 1.0;
-    const sf = THREE.MathUtils.clamp(0.34 + u2 * 0.06, 0.28, 0.40);
-    const lf = THREE.MathUtils.clamp(0.76 + u3 * 0.05, 0.72, 0.80);
+    const hf = (0.032 + u1 * 0.012 + 1.0) % 1.0;
+    const sf = THREE.MathUtils.clamp(0.42 + u2 * 0.05, 0.38, 0.47);
+    const lf = THREE.MathUtils.clamp(0.56 + u3 * 0.04, 0.52, 0.61);
     return new THREE.Color().setHSL(hf, sf, lf, THREE.SRGBColorSpace);
   }
   const isDeep = inferDefaultFasciaLayer(id) === 'deep';
-  const idBlendL = u3 * 0.75 + (hsl.l - 0.5) * 0.25;
-  const h = (0.048 + u1 * 0.016 + 1.0) % 1.0; // 温かいテラコッタ・ピーチベージュ域
-  const s = THREE.MathUtils.clamp(0.36 + u2 * 0.08, 0.30, 0.43);
-  const lBase = isDeep ? 0.725 : 0.765;
-  const l = THREE.MathUtils.clamp(lBase + idBlendL * 0.065, 0.69, 0.81);
+  const idBlendL = u3 * 0.78 + (hsl.l - 0.5) * 0.22;
+  const h = (0.031 + u1 * 0.015 + 1.0) % 1.0; // 温かく品格のある解剖学テラコッタローズ (#BA6D5A 域)
+  const s = THREE.MathUtils.clamp(0.43 + u2 * 0.06, 0.39, 0.48);
+  const lBase = isDeep ? 0.50 : 0.54;
+  const l = THREE.MathUtils.clamp(lBase + idBlendL * 0.055, isDeep ? 0.45 : 0.49, isDeep ? 0.56 : 0.60);
   return new THREE.Color().setHSL(h, s, l, THREE.SRGBColorSpace);
 }
-/** 水彩サロンイラスト配色 */
+/** 美術館イラスト標本配色 */
 function illustColorOf(base, kind, id = '') {
-  if (kind === 'bone') return new THREE.Color('#f7f3ea');
+  if (kind === 'bone') return new THREE.Color('#ECE4D5');
   const isTendon = /tendon|aponeurosis|linea-alba|ligament|retinaculum/.test(id);
-  if (isTendon) return new THREE.Color('#f4efe6');
+  if (isTendon) return new THREE.Color('#EAE2D5');
   const { u1, u2, u3 } = muscleIdVariation(id);
   const isDeep = inferDefaultFasciaLayer(id) === 'deep';
-  const h = (0.048 + u1 * 0.014 + 1.0) % 1.0;
-  const s = THREE.MathUtils.clamp(0.38 + u2 * 0.06, 0.32, 0.44);
-  const l = THREE.MathUtils.clamp((isDeep ? 0.74 : 0.78) + u3 * 0.05, 0.71, 0.82);
+  const h = (0.032 + u1 * 0.014 + 1.0) % 1.0;
+  const s = THREE.MathUtils.clamp(0.43 + u2 * 0.05, 0.39, 0.48);
+  const l = THREE.MathUtils.clamp((isDeep ? 0.52 : 0.56) + u3 * 0.045, 0.47, 0.62);
   return new THREE.Color().setHSL(h, s, l, THREE.SRGBColorSpace);
 }
 /** 表示用の日本語エラー（main.js はこのメッセージのみ画面に出す） */
@@ -555,10 +700,10 @@ export async function createViewer(container, { onProgress, metadata } = {}) {
   }
   let isDarkTheme = false;
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth < 768 ? 1.65 : 2));
-  renderer.setClearColor(0xf6f2ea, 1); // ライトモード初期背景 #F6F2EA（ダーク切替時は #0B132B に連動）
+  renderer.setClearColor(0xf6f3ec, 1); // ライトモード初期背景 #F6F3EC（ダーク切替時は #111614 オブシディアン深緑黒へ連動）
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.02;
+  renderer.toneMappingExposure = 1.00;
   const canvas = renderer.domElement;
   canvas.style.display = 'block';
   canvas.style.width = '100%';
@@ -574,7 +719,7 @@ export async function createViewer(container, { onProgress, metadata } = {}) {
       const pmrem = new THREE.PMREMGenerator(renderer);
       envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
       scene.environment = envTex;
-      scene.environmentIntensity = 0.35;
+      scene.environmentIntensity = isDarkTheme ? 0.48 : 0.36;
       pmrem.dispose();
     } catch (err) {
       console.warn('[viewer] 環境テクスチャの生成をスキップしました', err);
@@ -614,13 +759,13 @@ export async function createViewer(container, { onProgress, metadata } = {}) {
   controls.minDistance = 0.45;
   controls.maxDistance = 40;
   controls.touches = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN };
-  const hemi = new THREE.HemisphereLight(0xfffcf5, 0xd8cbb8, 1.06);
+  const hemi = new THREE.HemisphereLight(0xfffaf0, 0xd8cbb8, 1.02);
   scene.add(hemi);
-  const key = new THREE.DirectionalLight(0xfffaf0, 1.85); // キー：左上前方・柔らかな陽光
+  const key = new THREE.DirectionalLight(0xfff6e8, 1.78); // キー：斜め上45°・美術館暖白ソフトボックス (4600K)
   key.position.set(-4, 7, 6);
-  const fill = new THREE.DirectionalLight(0xf6efe4, 0.96); // フィル：右前方・和紙バウンス光
+  const fill = new THREE.DirectionalLight(0xf3ece0, 0.88); // フィル：右前方・和紙バウンス光
   fill.position.set(5, 2, 4);
-  const rim = new THREE.DirectionalLight(0xfffdf9, 0.85); // リム：背面上方
+  const rim = new THREE.DirectionalLight(0xfffaf2, 0.68); // リム：背面上方・繊細な輪郭リム
   rim.position.set(1, 5, -7);
   const lightRig = new THREE.Group();
   lightRig.add(key, fill, rim);
@@ -631,6 +776,79 @@ export async function createViewer(container, { onProgress, metadata } = {}) {
   camera.add(lightRig);
   lightRig.position.set(0, 0, -8);
   scene.add(camera);
+  /** 足元の接地ソフトコンタクトシャドウ（多重楕円グラデーション CanvasTexture） */
+  const createContactShadowTexture = () => {
+    const c = document.createElement('canvas');
+    c.width = 256;
+    c.height = 256;
+    const ctx = c.getContext('2d');
+    if (ctx) {
+      ctx.clearRect(0, 0, 256, 256);
+      const drawSoftEllipse = (cx, cy, rx, ry, peakAlpha) => {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.scale(rx, ry);
+        const grad = ctx.createRadialGradient(0, 0, 0.02, 0, 0, 1.0);
+        grad.addColorStop(0.0, `rgba(255,255,255,${peakAlpha})`);
+        grad.addColorStop(0.42, `rgba(255,255,255,${(peakAlpha * 0.54).toFixed(3)})`);
+        grad.addColorStop(0.74, `rgba(255,255,255,${(peakAlpha * 0.16).toFixed(3)})`);
+        grad.addColorStop(1.0, 'rgba(255,255,255,0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(0, 0, 1.0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      };
+      drawSoftEllipse(128, 128, 118, 86, 0.42);
+      drawSoftEllipse(128, 128, 84, 56, 0.34);
+      drawSoftEllipse(94, 130, 36, 44, 0.56);
+      drawSoftEllipse(162, 130, 36, 44, 0.56);
+    }
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.needsUpdate = true;
+    return tex;
+  };
+  const contactShadowTex = createContactShadowTexture();
+  const contactShadowGeo = new THREE.PlaneGeometry(1.92, 1.50);
+  contactShadowGeo.rotateX(-Math.PI / 2);
+  const contactShadowMat = new THREE.MeshBasicMaterial({
+    map: contactShadowTex,
+    color: new THREE.Color(0x4a3b2c), // ライト時：温かなセピア薄影
+    transparent: true,
+    opacity: 0.28,
+    depthWrite: false,
+    depthTest: true,
+  });
+  const contactShadowMesh = new THREE.Mesh(contactShadowGeo, contactShadowMat);
+  contactShadowMesh.name = 'museum-contact-shadow';
+  contactShadowMesh.position.set(0, -3.31, 0.02);
+  contactShadowMesh.raycast = () => {};
+  contactShadowMesh.renderOrder = 0;
+  contactShadowMesh.frustumCulled = false;
+  scene.add(contactShadowMesh);
+  let contactShadowOpacity = 0.28;
+  const applyLightingTheme = (dark) => {
+    const d = Boolean(dark);
+    renderer.setClearColor(d ? 0x111614 : 0xf6f3ec, 1);
+    renderer.toneMappingExposure = d ? 1.05 : 1.00;
+    scene.environmentIntensity = d ? 0.48 : 0.36;
+    hemi.color.setHex(d ? 0xf4efe4 : 0xfffaf0);
+    hemi.groundColor.setHex(d ? 0x222d28 : 0xd8cbb8);
+    hemi.intensity = d ? 0.72 : 1.00;
+    key.color.setHex(d ? 0xfff5e4 : 0xfff6e8);
+    key.intensity = d ? 1.98 : 1.82;
+    fill.color.setHex(d ? 0xcfdad5 : 0xf3ece0);
+    fill.intensity = d ? 0.78 : 0.88;
+    rim.color.setHex(d ? 0xf2f6f2 : 0xfffaf2);
+    rim.intensity = d ? 1.24 : 0.72;
+    contactShadowMat.color.setHex(d ? 0x050807 : 0x4a3b2c);
+    scene.userData.isDarkTheme = d;
+    if (typeof scene.userData.onDarkThemeChange === 'function') {
+      scene.userData.onDarkThemeChange(d);
+    }
+  };
+  applyLightingTheme(isDarkTheme);
   let meta = metadata;
   if (!meta) {
     try {
@@ -721,6 +939,7 @@ export async function createViewer(container, { onProgress, metadata } = {}) {
     uSkullThrough: { value: 0 },
   };
   let headSculptLoaded = false;
+  const embeddedTextures = new Set();
   if (headSculptScene) {
     headSculptScene.name = 'head-sculpt';
     const headRigRole = getRigRole('frontal-bone', 'bone');
@@ -729,6 +948,7 @@ export async function createViewer(container, { onProgress, metadata } = {}) {
       const isVeil = /veil/i.test(obj.name || '');
       const oldMats = Array.isArray(obj.material) ? obj.material : [obj.material];
       const embeddedMap = oldMats[0]?.map || null;
+      if (embeddedMap) embeddedTextures.add(embeddedMap);
       oldMats.forEach((m) => {
         if (m && m.map === embeddedMap) m.map = null;
         m?.dispose?.();
@@ -804,38 +1024,39 @@ varying vec3 vCoreWorldPos;`,
                 float fillM = max( dot( nBase, lFill ), 0.0 );
                 float diffAmt = clamp( pow( hlM, 1.24 ) * 0.82 + fillM * 0.20, 0.0, 1.0 );
                 if ( uIllust > 0.5 ) {
-                  float bandM = 0.28 + smoothstep( 0.20, 0.36, diffAmt ) * 0.42 + smoothstep( 0.58, 0.74, diffAmt ) * 0.30;
-                  diffAmt = mix( diffAmt, bandM, 0.60 );
+                  float bandM = 0.24 + smoothstep( 0.16, 0.42, diffAmt ) * 0.44 + smoothstep( 0.52, 0.78, diffAmt ) * 0.32;
+                  diffAmt = mix( diffAmt, bandM, 0.24 );
                 }
-                vec3 shadowMul = mix( vec3( 0.64, 0.52, 0.45 ), vec3( 0.74, 0.68, 0.60 ), isTendonTex );
+                vec3 shadowMul = mix( vec3( 0.60, 0.47, 0.40 ), vec3( 0.72, 0.66, 0.58 ), isTendonTex );
                 vec3 shadowTone = surfCol * shadowMul;
-                vec3 litTone = mix( surfCol * 1.08, vec3( 0.95, 0.91, 0.85 ), 0.18 );
+                vec3 litTone = mix( surfCol * 1.06, vec3( 0.94, 0.89, 0.82 ), 0.14 );
                 vec3 colM = mix( shadowTone, litTone, diffAmt ) * sulcusAO;
                 float rimGateC = smoothstep( 0.12, 0.72, neckFadeC );
-                float contourM = pow( 1.0 - facingGeo, 2.45 ) * 0.44 * rimGateC;
-                vec3 sepiaEdgeM = vec3( 0.22, 0.15, 0.10 );
+                float contourM = pow( 1.0 - facingGeo, 2.85 ) * 0.28 * rimGateC;
+                vec3 sepiaEdgeM = vec3( 0.28, 0.19, 0.14 );
                 outgoingLight = mix( colM, sepiaEdgeM, contourM );
                 diffuseColor.a = neckFadeC;
               }
               #include <opaque_fragment>`,
             );
         };
-        coreMat.customProgramCacheKey = () => 'av-head-sculpt-core-salon-v11';
+        coreMat.customProgramCacheKey = () => 'av-head-sculpt-core-salon-v13';
         obj.material = coreMat;
         obj.userData.isHeadVeil = false;
+        obj.visible = false; // A1方針：頭蓋骨の美しさを活かすためピンク不透明コアは常に非表示
         obj.renderOrder = 2;
       } else {
         const veilMat = new THREE.MeshStandardMaterial({
-          map: embeddedMap,
-          color: 0xffffff,
+          map: null,
+          color: 0xf2ece2,
           vertexColors: false,
           transparent: true,
           depthWrite: false,
-          alphaTest: 0.005,
+          alphaTest: 0.004,
           side: THREE.FrontSide,
-          roughness: 0.56,
+          roughness: 0.42,
           metalness: 0.0,
-          envMapIntensity: 0.22,
+          envMapIntensity: 0.25,
         });
         veilMat.name = 'sculpt:head-veil';
         veilMat.onBeforeCompile = (shader) => {
@@ -855,17 +1076,7 @@ varying vec3 vVeilWorldPos;`,
             .replace(
               '#include <begin_vertex>',
               `#include <begin_vertex>
-              vVeilWorldPos = ( modelMatrix * vec4( position, 1.0 ) ).xyz;
-              {
-                float stV = clamp( max( uSkullThrough, uXRay ), 0.0, 1.0 );
-                vec3 wN = normalize( mat3( modelMatrix ) * normal );
-                vec3 invS = vec3(
-                  1.0 / max( length( modelMatrix[0].xyz ), 1e-6 ),
-                  1.0 / max( length( modelMatrix[1].xyz ), 1e-6 ),
-                  1.0 / max( length( modelMatrix[2].xyz ), 1e-6 )
-                );
-                transformed -= ( wN * invS ) * ( 0.0026 * stV );
-              }`,
+              vVeilWorldPos = ( modelMatrix * vec4( position, 1.0 ) ).xyz;`,
             );
           shader.fragmentShader = shader.fragmentShader
             .replace(
@@ -880,94 +1091,37 @@ varying vec3 vVeilWorldPos;`,
             .replace(
               '#include <opaque_fragment>',
               `{
-                float jawCutY = 2.476
-                  + 0.026 * ( 1.0 - smoothstep( 0.04, 0.28, vVeilWorldPos.z ) )
-                  + 0.068 * ( 1.0 - smoothstep( -0.16, 0.04, vVeilWorldPos.z ) );
-                float st = clamp( max( uSkullThrough, uXRay ), 0.0, 1.0 );
-                float vis = 1.0 - st;
+                float jawCutY = 2.478
+                  + 0.024 * ( 1.0 - smoothstep( 0.04, 0.28, vVeilWorldPos.z ) )
+                  + 0.070 * ( 1.0 - smoothstep( -0.16, 0.04, vVeilWorldPos.z ) );
                 float postSoftV = 1.0 - smoothstep( -0.20, 0.02, vVeilWorldPos.z );
-                float neckGateNorm = smoothstep( jawCutY + 0.003, jawCutY + 0.020 + 0.026 * postSoftV, vVeilWorldPos.y );
-                float jawCutSt = jawCutY + 0.066 * postSoftV;
-                float neckGateSt = smoothstep( jawCutSt - 0.010, jawCutSt + 0.024, vVeilWorldPos.y );
-                float neckGate = mix( neckGateNorm, neckGateSt, st );
+                float neckGate = smoothstep( jawCutY - 0.004, jawCutY + 0.026 + 0.022 * postSoftV, vVeilWorldPos.y );
                 if ( neckGate < 0.006 ) discard;
-                float axR = abs( vVeilWorldPos.x );
-                float ryR = vVeilWorldPos.y;
-                float rzR = vVeilWorldPos.z;
-                float frontFace = smoothstep( 0.24, 0.30, rzR );
-                float eyeDomeMask = smoothstep( 0.070, 0.086, axR )
-                                  * ( 1.0 - smoothstep( 0.156, 0.174, axR ) )
-                                  * smoothstep( 2.844, 2.856, ryR )
-                                  * ( 1.0 - smoothstep( 2.882, 2.896, ryR ) )
-                                  * frontFace * vis;
-                float sxEye = vVeilWorldPos.x >= 0.0 ? 1.0 : -1.0;
-                vec3 wEyeDomeN = normalize( vec3( ( axR - 0.120 ) * 2.1 * sxEye, ( ryR - 2.872 ) * 4.6, 0.27 ) );
-                vec3 vEyeDomeN = normalize( ( viewMatrix * vec4( wEyeDomeN, 0.0 ) ).xyz );
-                vec3 nV = normalize( mix( normalize( normal ), vEyeDomeN, eyeDomeMask * 0.92 ) );
+                vec3 nV = normalize( normal );
                 vec3 vV = normalize( vViewPosition );
                 vec3 lKey = normalize( uIllustLight );
-                vec3 lFill = normalize( vec3( 4.2, 1.2, 3.2 ) );
+                vec3 lRim = normalize( vec3( 0.6, 3.6, -5.6 ) );
                 float hlV = clamp( dot( nV, lKey ) * 0.5 + 0.5, 0.0, 1.0 );
-                float fillV = max( dot( nV, lFill ), 0.0 );
-                float diffV = clamp( pow( hlV, 1.18 ) * 0.80 + fillV * 0.20, 0.0, 1.0 );
+                float rimLitV = max( dot( nV, lRim ), 0.0 );
                 float facingV = clamp( abs( dot( nV, vV ) ), 0.0, 1.0 );
-                float fresV = pow( 1.0 - facingV, 2.30 );
-                float curvAO = 0.84 + 0.16 * pow( facingV, 0.46 );
-                float tEyeX = clamp( ( axR - 0.078 ) / ( 0.166 - 0.078 ), 0.0, 1.0 );
-                float yLash = 2.8636 + 0.0020 * smoothstep( 0.0, 0.90, tEyeX ) - 0.0024 * sin( 3.14159265 * tEyeX );
-                float lashSpan = smoothstep( 0.075, 0.086, axR ) * ( 1.0 - smoothstep( 0.156, 0.168, axR ) ) * frontFace;
-                float lashVec = exp( -pow( ( ryR - yLash ) / 0.0016, 2.0 ) ) * lashSpan;
-                float lashOuter = exp( -pow( ( ryR - ( yLash - 0.0005 ) ) / 0.0023, 2.0 ) ) * lashSpan * smoothstep( 0.52, 0.96, tEyeX );
-                float lashTotal = clamp( lashVec + lashOuter * 0.40, 0.0, 1.0 ) * vis;
-                float yFold = yLash + 0.0114 + 0.0026 * sin( 3.14159265 * tEyeX );
-                float foldSpan = smoothstep( 0.082, 0.092, axR ) * ( 1.0 - smoothstep( 0.150, 0.162, axR ) ) * frontFace;
-                float foldVec = exp( -pow( ( ryR - yFold ) / 0.0014, 2.0 ) ) * foldSpan * vis;
-                float upperLidWarm = smoothstep( yLash - 0.0034, yLash + 0.0005, ryR )
-                                   * ( 1.0 - smoothstep( yFold - 0.0015, yFold + 0.0080, ryR ) ) * lashSpan * vis;
-                float lidAntiGlare = smoothstep( yLash - 0.0036, yLash - 0.0004, ryR )
-                                   * ( 1.0 - smoothstep( yFold + 0.0010, yFold + 0.0085, ryR ) ) * lashSpan * vis;
-                float tBrowX = clamp( ( axR - 0.050 ) / ( 0.174 - 0.050 ), 0.0, 1.0 );
-                float yBrow = 2.899 + 0.0095 * sin( 3.14159265 * pow( tBrowX, 0.82 ) ) - 0.004 * smoothstep( 0.70, 1.0, tBrowX );
-                float browVec = exp( -pow( ( ryR - yBrow ) / 0.0044, 2.0 ) )
-                              * smoothstep( 0.048, 0.066, axR ) * ( 1.0 - smoothstep( 0.154, 0.174, axR ) ) * frontFace * vis;
-                float tLipX = clamp( axR / 0.084, 0.0, 1.0 );
-                float yStom = 2.5992 + 0.0018 * smoothstep( 0.0, 0.95, tLipX );
-                float stomVec = exp( -pow( ( ryR - yStom ) / 0.0014, 2.0 ) )
-                              * ( 1.0 - smoothstep( 0.070, 0.084, axR ) ) * smoothstep( 0.28, 0.34, rzR ) * vis;
-                vec3 texCol = diffuseColor.rgb;
-                float rawA = diffuseColor.a * vis;
-                vec3 sepiaContour = vec3( 0.205, 0.145, 0.098 );
-                vec3 lashInk      = vec3( 0.25, 0.165, 0.125 );
-                vec3 softTaupe    = vec3( 0.50, 0.37, 0.31 );
-                vec3 lidWarmTone  = vec3( 0.745, 0.595, 0.535 );
-                texCol = mix( texCol, lidWarmTone, upperLidWarm * 0.58 );
-                texCol = mix( texCol, softTaupe, clamp( foldVec * 0.40 + browVec * 0.42, 0.0, 0.65 ) );
-                texCol = mix( texCol, lashInk, clamp( lashTotal * 0.85 + stomVec * 0.68, 0.0, 0.90 ) );
-                rawA = max( rawA, max( lashTotal * 0.95, max( foldVec * 0.84, max( stomVec * 0.92, browVec * 0.38 ) ) ) );
-                float inkMask = clamp( lashTotal + stomVec + foldVec * 0.5, 0.0, 1.0 );
-                float glareBlock = max( inkMask, lidAntiGlare );
-                float effDiffV = mix( diffV, min( diffV, 0.56 ), lidAntiGlare * 0.86 );
-                vec3 vShadow = texCol * vec3( 0.77, 0.68, 0.61 );
-                vec3 vLit    = mix( texCol * 1.02, vec3( 0.94, 0.89, 0.84 ), 0.08 * ( 1.0 - glareBlock ) );
-                vec3 salonVeilCol = mix( vShadow, vLit, mix( effDiffV, 0.40, inkMask * 0.68 ) ) * curvAO;
-                float fresGate = smoothstep( 0.04, 0.18, rawA ) * smoothstep( 0.18, 0.72, neckGateNorm );
-                salonVeilCol = mix( salonVeilCol, sepiaContour, clamp( fresV * 0.42 * fresGate, 0.0, 0.55 ) );
-                float normalA = clamp( rawA + fresV * 0.11 * fresGate, 0.0, 0.93 ) * neckGateNorm;
-                vec3 linenFill = mix(
-                  mix( vec3( 0.84, 0.79, 0.72 ), vec3( 0.92, 0.88, 0.82 ), 0.45 + 0.55 * facingV ),
-                  mix( vec3( 0.24, 0.34, 0.50 ), vec3( 0.38, 0.50, 0.68 ), 0.45 + 0.55 * facingV ),
-                  uDarkMode
-                );
-                vec3 rimVeilCol = mix( sepiaContour, vec3( 0.66, 0.78, 0.92 ), uDarkMode );
-                vec3 linenGhostCol = mix( linenFill, rimVeilCol, clamp( fresV * 0.76, 0.0, 0.82 ) );
-                float throughA = ( 0.048 + 0.155 * fresV ) * neckGateSt;
-                outgoingLight = mix( salonVeilCol, linenGhostCol, st );
-                diffuseColor.a = mix( normalA, throughA, st );
+                float fresV = pow( 1.0 - facingV, 2.05 );
+                float edgeLineV = pow( 1.0 - facingV, 3.10 );
+                vec3 alabasterLight = mix( vec3( 0.80, 0.75, 0.68 ), vec3( 0.92, 0.89, 0.84 ), hlV );
+                vec3 contourLight   = vec3( 0.34, 0.28, 0.22 );
+                vec3 frostDark      = mix( vec3( 0.14, 0.18, 0.16 ), vec3( 0.34, 0.40, 0.37 ), hlV );
+                vec3 contourDark    = vec3( 0.72, 0.78, 0.74 );
+                vec3 baseFill = mix( alabasterLight, frostDark, uDarkMode );
+                vec3 edgeCol  = mix( contourLight, contourDark, uDarkMode );
+                vec3 veilCol  = mix( baseFill, edgeCol, clamp( fresV * 0.52 + edgeLineV * 0.36, 0.0, 0.82 ) );
+                veilCol += mix( vec3( 0.95, 0.92, 0.86 ), vec3( 0.86, 0.91, 0.88 ), uDarkMode ) * fresV * rimLitV * mix( 0.10, 0.24, uDarkMode );
+                float veilAlpha = ( 0.045 + 0.185 * fresV + 0.110 * edgeLineV ) * neckGate;
+                outgoingLight = veilCol;
+                diffuseColor.a = clamp( veilAlpha, 0.0, 0.34 );
               }
               #include <opaque_fragment>`,
             );
         };
-        veilMat.customProgramCacheKey = () => 'av-head-sculpt-veil-salon-v16';
+        veilMat.customProgramCacheKey = () => 'av-head-sculpt-veil-alabaster-v18';
         obj.material = veilMat;
         obj.userData.isHeadVeil = true;
         obj.renderOrder = 5;
@@ -1216,7 +1370,9 @@ varying vec3 vVeilWorldPos;`,
       nextArr[i * 3 + 2] = tmpConformV.z;
     }
     if (!changed) return;
+    const prevGeo = obj.geometry;
     obj.geometry = obj.geometry.clone();
+    if (prevGeo && prevGeo !== obj.geometry) replacedGeos.add(prevGeo);
     obj.geometry.setAttribute('position', new THREE.BufferAttribute(nextArr, 3));
     obj.geometry.deleteAttribute('normal');
     obj.geometry.computeVertexNormals();
@@ -1249,7 +1405,9 @@ varying vec3 vVeilWorldPos;`,
       nextArr[i * 3 + 2] = tmpConformV.z;
     }
     const prevNorm = obj.geometry.attributes.normal;
+    const prevGeo = obj.geometry;
     obj.geometry = obj.geometry.clone();
+    if (prevGeo && prevGeo !== obj.geometry) replacedGeos.add(prevGeo);
     obj.geometry.setAttribute('position', new THREE.BufferAttribute(nextArr, 3));
     obj.geometry.deleteAttribute('normal');
     obj.geometry.computeVertexNormals();
@@ -1420,7 +1578,9 @@ varying vec3 vVeilWorldPos;`,
     }
     if (!changed) return;
     const prevNorm = obj.geometry.attributes.normal;
+    const prevGeo = obj.geometry;
     obj.geometry = obj.geometry.clone();
+    if (prevGeo && prevGeo !== obj.geometry) replacedGeos.add(prevGeo);
     obj.geometry.setAttribute('position', new THREE.BufferAttribute(nextArr, 3));
     obj.geometry.deleteAttribute('normal');
     obj.geometry.computeVertexNormals();
@@ -1689,8 +1849,11 @@ varying vec3 vVeilWorldPos;`,
       nextGeom.computeBoundingBox();
       nextGeom.computeBoundingSphere();
     }
+    const prevGeo = obj.geometry;
     obj.geometry = nextGeom;
+    if (prevGeo && prevGeo !== nextGeom) replacedGeos.add(prevGeo);
   };
+  const replacedGeos = new Set();
   const register = (group, kind) => {
     const srcMeshes = [];
     group.traverse((obj) => {
@@ -1714,9 +1877,9 @@ varying vec3 vVeilWorldPos;`,
       old.forEach((m) => m?.dispose?.());
       const mat = new THREE.MeshStandardMaterial({
         color: atlasColor.clone(),
-        roughness: kind === 'bone' ? 0.58 : 0.42,
+        roughness: kind === 'bone' ? 0.76 : 0.62,
         metalness: 0,
-        envMapIntensity: kind === 'bone' ? 0.55 : 0.52,
+        envMapIntensity: kind === 'bone' ? 0.42 : 0.45,
       });
       mat.name = `${kind}:${id}`;
       const matUniforms = {
@@ -1733,6 +1896,9 @@ varying vec3 vVeilWorldPos;`,
         uUninvolved: { value: 0 },
         uIsFacialMuscle: { value: kind === 'muscle' && HEAD_FACIAL_MUSCLE_IDS.has(id) ? 1 : 0 },
         uRoleInvolved: { value: 0 },
+        uRoleMode: { value: 0 },
+        uRoleSide: { value: new THREE.Vector2(1, 1) },
+        uRoleRelease: { value: 0 },
         uSelected: { value: 0 },
         uSelectSide: { value: 0 },
         uSelectCustom: { value: 0 },
@@ -1748,20 +1914,20 @@ varying vec3 vVeilWorldPos;`,
         shader.vertexShader = shader.vertexShader
           .replace(
             '#include <common>',
-            '#include <common>\nvarying vec3 vAtlasPos;\nvarying vec3 vAtlasAxisView;\nuniform vec3 uAtlasAxis;',
+            '#include <common>\nvarying vec3 vAtlasPos;\nvarying vec3 vAtlasNorm;\nvarying vec3 vAtlasAxisView;\nuniform vec3 uAtlasAxis;',
           )
           .replace(
             '#include <begin_vertex>',
-            '#include <begin_vertex>\nvAtlasPos = ( modelMatrix * vec4( position, 1.0 ) ).xyz;\nvAtlasAxisView = normalize( normalMatrix * vec3( position.x < 0.0 ? -uAtlasAxis.x : uAtlasAxis.x, uAtlasAxis.y, uAtlasAxis.z ) );',
+            '#include <begin_vertex>\nvAtlasPos = ( modelMatrix * vec4( position, 1.0 ) ).xyz;\n{\n  vec3 aNrm = normalize( mat3( modelMatrix ) * normal );\n  vAtlasNorm = vec3( vAtlasPos.x < 0.0 ? -aNrm.x : aNrm.x, aNrm.y, aNrm.z );\n}\nvAtlasAxisView = normalize( normalMatrix * vec3( position.x < 0.0 ? -uAtlasAxis.x : uAtlasAxis.x, uAtlasAxis.y, uAtlasAxis.z ) );',
           );
         shader.fragmentShader = shader.fragmentShader
           .replace(
             '#include <common>',
-            '#include <common>\nvarying vec3 vAtlasPos;\nvarying vec3 vAtlasAxisView;\nuniform float uIllust;\nuniform vec3 uIllustLight;\nuniform float uXRay;\nuniform float uXRaySkinAlpha;\nuniform float uBoneMuted;\nuniform float uHasActiveRoles;\nuniform float uHasSelection;\nuniform float uPulseTime;\nuniform float uDarkMode;\nuniform float uVeilMode;\nuniform float uUninvolved;\nuniform float uIsFacialMuscle;\nuniform float uRoleInvolved;\nuniform float uSelected;\nuniform float uSelectSide;\nuniform float uSelectCustom;\nuniform vec3 uSelectColor;\nuniform vec3 uAtlasCenter;\nuniform vec3 uAtlasAxis;\nuniform vec2 uAtlasSpan;\nuniform vec2 uAtlasMeta;',
+            '#include <common>\nvarying vec3 vAtlasPos;\nvarying vec3 vAtlasNorm;\nvarying vec3 vAtlasAxisView;\nuniform float uIllust;\nuniform vec3 uIllustLight;\nuniform float uXRay;\nuniform float uXRaySkinAlpha;\nuniform float uBoneMuted;\nuniform float uHasActiveRoles;\nuniform float uHasSelection;\nuniform float uPulseTime;\nuniform float uDarkMode;\nuniform float uVeilMode;\nuniform float uUninvolved;\nuniform float uIsFacialMuscle;\nuniform float uRoleInvolved;\nuniform float uRoleMode;\nuniform vec2 uRoleSide;\nuniform float uRoleRelease;\nuniform float uSelected;\nuniform float uSelectSide;\nuniform float uSelectCustom;\nuniform vec3 uSelectColor;\nuniform vec3 uAtlasCenter;\nuniform vec3 uAtlasAxis;\nuniform vec2 uAtlasSpan;\nuniform vec2 uAtlasMeta;',
           )
           .replace('#include <opaque_fragment>', `${ILLUST_FRAG}\n#include <opaque_fragment>`);
       };
-      mat.customProgramCacheKey = () => 'av-base-atlas-v19';
+      mat.customProgramCacheKey = () => 'av-base-atlas-v21';
       obj.material = mat;
       obj.userData.matUniforms = matUniforms;
       if (!obj.geometry.attributes.normal) obj.geometry.computeVertexNormals();
@@ -1788,6 +1954,13 @@ varying vec3 vVeilWorldPos;`,
   };
   register(muscleRoot, 'muscle');
   register(skeletonRoot, 'bone');
+  {
+    const activeGeos = new Set(allMeshes.map((m) => m.geometry));
+    for (const g of replacedGeos) {
+      if (!activeGeos.has(g)) g?.dispose?.();
+    }
+    replacedGeos.clear();
+  }
   if (!allMeshes.length) throw jaError('人体モデルの中身が空でした。');
   for (const [id, acc] of centerAccum) {
     const all = acc.cntBoth ? acc.sumBoth.clone().divideScalar(acc.cntBoth) : new THREE.Vector3();
@@ -2273,36 +2446,24 @@ varying vec3 vExtWorldPos;`,
               vec3 nE = normalize( normal );
               vec3 vE = normalize( vViewPosition );
               vec3 lKey = normalize( uIllustLight );
-              vec3 lFill = normalize( vec3( 4.2, 1.2, 3.2 ) );
               float hlE = clamp( dot( nE, lKey ) * 0.5 + 0.5, 0.0, 1.0 );
-              float fillE = max( dot( nE, lFill ), 0.0 );
-              float diffE = clamp( pow( hlE, 1.18 ) * 0.80 + fillE * 0.20, 0.0, 1.0 );
               float facingE = clamp( abs( dot( nE, vE ) ), 0.0, 1.0 );
-              float fresE = pow( 1.0 - facingE, 2.25 );
-              float curvAO = 0.85 + 0.15 * pow( facingE, 0.46 );
-              vec3 sepiaContour = vec3( 0.205, 0.145, 0.098 );
-              vec3 peachShadow = diffuseColor.rgb * vec3( 0.72, 0.61, 0.55 );
-              vec3 peachLit    = mix( diffuseColor.rgb * 1.03, vec3( 0.950, 0.895, 0.855 ), 0.16 );
-              vec3 salonVeilCol = mix( peachShadow, peachLit, diffE ) * curvAO;
-              float fresGate = smoothstep( 0.12, 0.68, collarGate );
-              salonVeilCol = mix( salonVeilCol, sepiaContour, clamp( fresE * 0.44 * fresGate, 0.0, 0.56 ) );
-              float baseVeilA = mix( 0.91, 0.95, smoothstep( 0.0, 1.0, 1.0 - facingE ) );
-              float normalA = clamp( baseVeilA + fresE * 0.04 * fresGate, 0.0, 0.96 ) * collarGate;
-              vec3 linenFill = mix(
-                mix( vec3( 0.82, 0.77, 0.69 ), vec3( 0.91, 0.87, 0.80 ), 0.45 + 0.55 * facingE ),
-                mix( vec3( 0.24, 0.34, 0.50 ), vec3( 0.38, 0.50, 0.68 ), 0.45 + 0.55 * facingE ),
-                uDarkMode
-              );
-              vec3 rimVeilCol = mix( sepiaContour, vec3( 0.66, 0.78, 0.92 ), uDarkMode );
-              vec3 linenGhostCol = mix( linenFill, rimVeilCol, clamp( fresE * 0.76, 0.0, 0.82 ) );
-              float throughA = ( 0.048 + 0.155 * fresE ) * collarGate;
-              outgoingLight = mix( salonVeilCol, linenGhostCol, st );
-              diffuseColor.a = mix( normalA, throughA, st );
+              float fresE = pow( 1.0 - facingE, 2.15 );
+              vec3 alabasterLight = mix( vec3( 0.80, 0.75, 0.68 ), vec3( 0.92, 0.89, 0.83 ), hlE );
+              vec3 contourLight   = vec3( 0.34, 0.28, 0.22 );
+              vec3 frostDark      = mix( vec3( 0.14, 0.18, 0.16 ), vec3( 0.32, 0.38, 0.35 ), hlE );
+              vec3 contourDark    = vec3( 0.70, 0.76, 0.72 );
+              vec3 baseExt = mix( alabasterLight, frostDark, uDarkMode );
+              vec3 edgeExt = mix( contourLight, contourDark, uDarkMode );
+              vec3 veilCol = mix( baseExt, edgeExt, clamp( fresE * 0.62, 0.0, 0.74 ) );
+              float extAlpha = ( 0.032 + 0.145 * fresE ) * collarGate;
+              outgoingLight = veilCol;
+              diffuseColor.a = clamp( extAlpha, 0.0, 0.24 );
             }
             #include <opaque_fragment>`,
           );
       };
-      extMat.customProgramCacheKey = () => `av-extremity-veil-${label}-v2`;
+      extMat.customProgramCacheKey = () => `av-extremity-veil-${label}-v4`;
       const veilMesh = new THREE.Mesh(geo, extMat);
       veilMesh.name = `extremity-veil-${label}`;
       veilMesh.raycast = () => {}; // タップ判定を透過し、指先・母指球・足底などの筋肉・骨タップを妨げない
@@ -2332,9 +2493,13 @@ varying vec3 vExtWorldPos;`,
   const hidden = new Set();
   /** ghostOthers で「残す」ID 集合（null = ゴーストなし） */
   let keep = null;
-  /** ライン・クセ・連鎖に関係する筋肉 ID 集合（空でない時はそれ以外の筋肉を94%無彩色ダークスレート化） */
+  /** ライン・クセ・連鎖に関係する筋肉 ID 集合（空でない時はそれ以外の筋肉を極薄ゴースト退避） */
   const activeRoleIds = new Set();
-  /** id -> THREE.Color | null（null = ローズクリムゾンで発光） */
+  /** id -> { role: 1|2|3|4, sideL: 0|1, sideR: 0|1, release: 0..1 }（本体筋肉メッシュへの赤/青彫刻ロール直結） */
+  const muscleRoles = new Map();
+  /** 頭部アラバスター輪郭ヴェールの表示モード（A1方針：'auto' | 'show' | 'hide'） */
+  let headVeilMode = 'auto';
+  /** id -> THREE.Color | null（null = テラコッタ深紅で強調） */
   const highlights = new Map();
   let highlightSide = 'both'; // 'L' | 'R' | 'both'
   let style = 'real';
@@ -2347,14 +2512,14 @@ varying vec3 vExtWorldPos;`,
   const customMuscleLayers = new Map();
   /** 'see-through'（重ね透視：初期デフォルト） | 'surface'（表層のみ） | 'deep'（深層のみ） */
   let fasciaLayerMode = 'see-through';
-  /** 現在アクティブな深層筋 ID 集合（'see-through' モード時の自動コラーゲンベール透視トリガー） */
+  /** 現在アクティブな深層筋 ID 集合（'see-through' モード時の自動透視補助） */
   const activeDeepSet = new Set();
   const resolveMuscleLayer = (id) => customMuscleLayers.get(id) || inferDefaultFasciaLayer(id);
   const applyState = () => {
     const illust = style === 'illust';
     const isUnifiedFascia = unifiedLayerMode === 'fascia';
     const hasSel = highlights.size > 0 ? 1 : 0;
-    const hasActiveRoles = activeRoleIds.size > 0;
+    const hasActiveRoles = activeRoleIds.size > 0 || muscleRoles.size > 0;
     styleUniforms.uHasSelection.value = isUnifiedFascia ? 0 : hasSel;
     styleUniforms.uHasActiveRoles.value = !isUnifiedFascia && hasActiveRoles ? 1 : 0;
     styleUniforms.uBoneMuted.value = 0;
@@ -2368,19 +2533,20 @@ varying vec3 vExtWorldPos;`,
       xrayMode ||
       fasciaLayerMode === 'deep' ||
       layer.muscle === 'ghost';
-    headSculptUniforms.uSkullThrough.value = shouldSeeSkullThrough ? 1 : 0;
+    const showHeadVeil =
+      headVeilMode === 'show' ? true : headVeilMode === 'hide' ? false : !shouldSeeSkullThrough;
+    headSculptUniforms.uSkullThrough.value = showHeadVeil ? 0 : 1;
     extremityVeilUniforms.uDeepLayer.value = isUnifiedFascia || fasciaLayerMode === 'deep' ? 1 : 0;
+    if (headSculptScene) {
+      headSculptScene.visible = showHeadVeil && layer.muscle !== 'off';
+    }
     if (headSculptLoaded) {
       for (const hm of headSculptMeshes) {
-        if (hm.userData.isHeadVeil) {
-          hm.visible = layer.muscle !== 'off';
-        } else {
-          hm.visible = layer.muscle !== 'off' && !shouldSeeSkullThrough;
-        }
+        hm.visible = hm.userData.isHeadVeil ? showHeadVeil && layer.muscle !== 'off' : false;
       }
     }
     for (const em of extremityVeilMeshes) {
-      em.visible = layer.muscle !== 'off';
+      em.visible = showHeadVeil && layer.muscle !== 'off';
     }
     for (const mesh of allMeshes) {
       const { structureId: id, kind, matUniforms } = mesh.userData;
@@ -2388,6 +2554,8 @@ varying vec3 vExtWorldPos;`,
       const mode = layer[kind];
       const mLayer = kind === 'muscle' ? (mesh.userData.fasciaLayer || resolveMuscleLayer(id)) : 'bone';
       const isHighlighted = highlights.has(id);
+      const roleEntry = kind === 'muscle' ? muscleRoles.get(id) || null : null;
+      const isRoleAssigned = Boolean(roleEntry && roleEntry.role >= 1);
       if (isUnifiedFascia && !(kind === 'muscle' && isHighlighted)) {
         if (kind === 'bone') {
           mesh.visible = true;
@@ -2397,6 +2565,9 @@ varying vec3 vExtWorldPos;`,
             matUniforms.uVeilMode.value = 0;
             matUniforms.uUninvolved.value = 0;
             matUniforms.uRoleInvolved.value = 0;
+            matUniforms.uRoleMode.value = 0;
+            matUniforms.uRoleSide.value.set(1, 1);
+            matUniforms.uRoleRelease.value = 0;
             matUniforms.uSelected.value = 0;
             matUniforms.uSelectSide.value = 0;
             matUniforms.uSelectCustom.value = 0;
@@ -2426,6 +2597,9 @@ varying vec3 vExtWorldPos;`,
             matUniforms.uVeilMode.value = 3;
             matUniforms.uUninvolved.value = 1;
             matUniforms.uRoleInvolved.value = 0;
+            matUniforms.uRoleMode.value = 0;
+            matUniforms.uRoleSide.value.set(1, 1);
+            matUniforms.uRoleRelease.value = 0;
             matUniforms.uSelected.value = 0;
             matUniforms.uSelectSide.value = 0;
             matUniforms.uSelectCustom.value = 0;
@@ -2436,7 +2610,7 @@ varying vec3 vExtWorldPos;`,
             mat.transparent = true;
             mat.needsUpdate = true;
           }
-          mat.opacity = 0.10;
+          mat.opacity = 0.08;
           mat.depthWrite = false;
           mesh.renderOrder = 1;
           mat.color.copy(baseColor).lerp(GHOST_TONE, 0.55);
@@ -2446,37 +2620,35 @@ varying vec3 vExtWorldPos;`,
         continue;
       }
       const hideByFasciaMode = kind === 'muscle' && !isHighlighted && fasciaLayerMode === 'surface' && mLayer === 'deep';
-      const hideSkullBehindSculpt = headSculptLoaded && !shouldSeeSkullThrough && CRANIAL_FACIAL_BONE_IDS.has(id);
+      const isActiveRole = activeRoleIds.has(id) || isRoleAssigned;
       const isHighlightedOrActiveRole =
         isHighlighted ||
-        activeRoleIds.has(id) ||
+        isActiveRole ||
         (keep !== null && keep.has(id));
       const hideIdleFacialStrip =
         kind === 'muscle' &&
-        (headSculptLoaded
-          ? !isHighlightedOrActiveRole &&
-            !(fasciaLayerMode === 'deep' && mLayer === 'deep') &&
-            HEAD_FACIAL_MUSCLE_IDS.has(id)
-          : !isHighlightedOrActiveRole && IDLE_HIDDEN_FACIAL_STRIP_IDS.has(id));
+        !isHighlighted &&
+        !isActiveRole &&
+        !(fasciaLayerMode === 'deep' && mLayer === 'deep') &&
+        HEAD_FACIAL_MUSCLE_IDS.has(id);
       mesh.visible =
         kind === 'bone'
-          ? !hideSkullBehindSculpt
+          ? true
           : mode !== 'off' &&
             !hidden.has(id) &&
             !hideByFasciaMode &&
             !hideIdleFacialStrip;
       const customCol = isHighlighted ? highlights.get(id) : null;
-      const isRoleInvolved = kind === 'muscle' && (hasActiveRoles ? activeRoleIds.has(id) : (keep !== null ? keep.has(id) : false));
+      const isRoleInvolved = kind === 'muscle' && (hasActiveRoles ? isActiveRole : (keep !== null ? keep.has(id) : false));
       const isUninvolvedMuscle =
         kind === 'muscle' &&
         !isHighlighted &&
-        (hasActiveRoles ? !activeRoleIds.has(id) : (keep !== null ? !keep.has(id) : false));
+        (hasActiveRoles ? !isActiveRole : (keep !== null ? !keep.has(id) : false));
       const xrayMuscleGhost = xrayMode && kind === 'muscle' && !isHighlighted;
       const dimOthersForSpotlight = hasSel > 0 && kind === 'muscle' && !isHighlighted;
       let ghost = false;
-      let veilMode = 0; // 0: 通常ゴースト, 1: 重ね透視コラーゲンベール, 2: 深層モード極薄ガラス輪郭シルエット
-      const uninvolvedOrNonSelected =
-        isUninvolvedMuscle || dimOthersForSpotlight;
+      let veilMode = 0; // 0: 通常ゴースト, 1: 深層補助透視ゴースト, 2: 深層モード極薄輪郭
+      const uninvolvedOrNonSelected = isUninvolvedMuscle || dimOthersForSpotlight;
       if (kind === 'muscle') {
         if (isHighlighted) {
           ghost = false;
@@ -2493,12 +2665,12 @@ varying vec3 vExtWorldPos;`,
           ghost = mode === 'ghost' || uninvolvedOrNonSelected || xrayMuscleGhost;
           veilMode = 0;
         } else {
-          if (hasActiveDeep && mLayer === 'surface') {
+          if (isActiveRole && !dimOthersForSpotlight && !xrayMuscleGhost && mode !== 'ghost') {
+            ghost = false;
+            veilMode = 0;
+          } else if (hasActiveDeep && mLayer === 'surface' && !isActiveRole) {
             ghost = true;
             veilMode = 1;
-          } else if (hasActiveDeep && mLayer === 'deep' && activeDeepSet.has(id)) {
-            ghost = mode === 'ghost' || dimOthersForSpotlight || xrayMuscleGhost;
-            veilMode = 0;
           } else {
             ghost = mode === 'ghost' || uninvolvedOrNonSelected || xrayMuscleGhost;
             veilMode = 0;
@@ -2512,6 +2684,9 @@ varying vec3 vExtWorldPos;`,
         matUniforms.uVeilMode.value = veilMode;
         matUniforms.uUninvolved.value = isUninvolvedMuscle ? 1 : 0;
         matUniforms.uRoleInvolved.value = isRoleInvolved ? 1 : 0;
+        matUniforms.uRoleMode.value = !ghost && roleEntry ? roleEntry.role : 0;
+        matUniforms.uRoleSide.value.set(roleEntry ? roleEntry.sideL : 1, roleEntry ? roleEntry.sideR : 1);
+        matUniforms.uRoleRelease.value = !ghost && roleEntry ? roleEntry.release || 0 : 0;
         matUniforms.uSelected.value = isHighlighted && !ghost ? 1 : 0;
         matUniforms.uSelectSide.value = isHighlighted ? selSideVal : 0;
         matUniforms.uSelectCustom.value = customCol ? 1 : 0;
@@ -2534,13 +2709,13 @@ varying vec3 vExtWorldPos;`,
         if (xrayMode && kind === 'muscle') {
           mat.opacity = xraySkinOpacity;
         } else if (dimOthersForSpotlight) {
-          mat.opacity = 0.14;
+          mat.opacity = 0.09;
         } else if (veilMode === 2) {
           mat.opacity = 0.06;
         } else if (veilMode === 1) {
-          mat.opacity = 0.18;
+          mat.opacity = 0.09;
         } else {
-          mat.opacity = GHOST_OPACITY[kind];
+          mat.opacity = kind === 'muscle' ? 0.10 : GHOST_OPACITY[kind];
         }
       } else {
         mat.opacity = 1;
@@ -2553,9 +2728,9 @@ varying vec3 vExtWorldPos;`,
         } else if (veilMode === 2) {
           mat.color.copy(baseColor).lerp(DEEP_SILHOUETTE_TONE, 0.72);
         } else if (veilMode === 1) {
-          mat.color.copy(baseColor).lerp(VEIL_TONE, 0.38);
+          mat.color.copy(baseColor).lerp(VEIL_TONE, 0.45);
         } else {
-          mat.color.copy(baseColor).lerp(GHOST_TONE, 0.45);
+          mat.color.copy(baseColor).lerp(GHOST_TONE, 0.50);
         }
         mat.emissive.setRGB(0, 0, 0);
         mat.emissiveIntensity = 0;
@@ -2564,9 +2739,9 @@ varying vec3 vExtWorldPos;`,
         mat.emissive.setRGB(0, 0, 0);
         mat.emissiveIntensity = 0;
       } else if (xrayMode && kind === 'bone') {
-        mat.color.copy(baseColor).lerp(XRAY_GHOST_TONE, 0.28);
-        mat.emissive.copy(XRAY_BONE_EMISSIVE);
-        mat.emissiveIntensity = 0.20;
+        mat.color.copy(baseColor);
+        mat.emissive.setRGB(0, 0, 0);
+        mat.emissiveIntensity = 0;
       } else {
         mat.color.copy(baseColor);
         mat.emissive.setRGB(0, 0, 0);
@@ -2703,27 +2878,7 @@ varying vec3 vExtWorldPos;`,
           }
         })
       : null;
-  const ensureUiBoxObserved = () => {
-    if (!cachedUiEl) cachedUiEl = document.getElementById('ui-root');
-    if (!cachedUiEl) return;
-    if (!cachedToastEl) cachedToastEl = cachedUiEl.querySelector('.toast');
-    if (!cachedScModalEl) cachedScModalEl = cachedUiEl.querySelector('.selfcare-modal');
-    if (!cachedRailEl) cachedRailEl = cachedUiEl.querySelector('.rail');
-    if (!cachedLegendEl) cachedLegendEl = cachedUiEl.querySelector('.legend');
-    if (cachedToastEl && observedToastEl !== cachedToastEl) {
-      observedToastEl = cachedToastEl;
-      uiBoxObserver?.observe(cachedToastEl);
-    }
-    if (cachedScModalEl && observedScModalEl !== cachedScModalEl) {
-      observedScModalEl = cachedScModalEl;
-      uiBoxObserver?.observe(cachedScModalEl);
-    }
-    if (cachedLegendEl && observedLegendEl !== cachedLegendEl) {
-      observedLegendEl = cachedLegendEl;
-      cachedLegendBottom = Math.round(cachedLegendEl.getBoundingClientRect().bottom);
-      uiBoxObserver?.observe(cachedLegendEl);
-    }
-  };
+  const ensureUiBoxObserved = () => {};
   const readTopUiClearPx = () => 0;
   const readRightRailClearPx = () => 0;
   const readSheetVis = () => 0;
@@ -2807,7 +2962,7 @@ varying vec3 vExtWorldPos;`,
     }
   };
   syncCameraViewOffset(true);
-  flyTo(homeTarget(), VIEW_DIRS.front, homeDistance(), true);
+  flyTo(homeTarget(), VIEW_DIRS['front-hero'], homeDistance(), true);
   controls.addEventListener('start', () => {
     tween = null; // ユーザー操作が入ったら補間を中断
     isHomeFullBodyFraming = false;
@@ -3005,19 +3160,19 @@ varying vec3 vExtWorldPos;`,
     }
     return primary ? { id: primary.id, side: primary.side, point: primary.point } : null;
   };
-  canvas.addEventListener('pointerdown', (e) => {
+  const onCanvasPointerDown = (e) => {
     activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (activePointers.size === 1 && e.button === 0) {
       tapCandidate = { pointerId: e.pointerId, x: e.clientX, y: e.clientY, time: performance.now(), moved: false };
     } else {
       tapCandidate = null; // 2本指（ピンチ）や右クリックはタップにしない
     }
-  });
-  canvas.addEventListener('pointermove', (e) => {
+  };
+  const onCanvasPointerMove = (e) => {
     if (tapCandidate && tapCandidate.pointerId === e.pointerId) {
       if (Math.hypot(e.clientX - tapCandidate.x, e.clientY - tapCandidate.y) > TAP_MOVE_PX) tapCandidate.moved = true;
     }
-  });
+  };
   const endPointer = (e, cancelled) => {
     activePointers.delete(e.pointerId);
     const tc = tapCandidate;
@@ -3036,11 +3191,16 @@ varying vec3 vExtWorldPos;`,
       }
     }
   };
-  canvas.addEventListener('pointerup', (e) => endPointer(e, false));
-  canvas.addEventListener('pointercancel', (e) => endPointer(e, true));
-  canvas.addEventListener('pointerleave', (e) => {
+  const onCanvasPointerUp = (e) => endPointer(e, false);
+  const onCanvasPointerCancel = (e) => endPointer(e, true);
+  const onCanvasPointerLeave = (e) => {
     if (e.pointerType === 'mouse') activePointers.delete(e.pointerId);
-  });
+  };
+  canvas.addEventListener('pointerdown', onCanvasPointerDown);
+  canvas.addEventListener('pointermove', onCanvasPointerMove);
+  canvas.addEventListener('pointerup', onCanvasPointerUp);
+  canvas.addEventListener('pointercancel', onCanvasPointerCancel);
+  canvas.addEventListener('pointerleave', onCanvasPointerLeave);
   const resize = (entry = null) => {
     refreshCachedStageSize(entry);
     const { w, h } = size();
@@ -3111,6 +3271,17 @@ varying vec3 vExtWorldPos;`,
     }
   };
   document.addEventListener('visibilitychange', onVisibilityChange);
+  const computeTargetContactShadowOpacity = () => {
+    const uC = posture.poseUniforms?.uPoseC?.value;
+    const uH = posture.poseUniforms?.uPoseH?.value;
+    const sitV = Math.abs(uC?.x || 0);
+    const proneV = Math.abs(uC?.y || 0);
+    const lieSideV = Math.abs(uH?.z || 0);
+    const floorSitV = Math.abs(uH?.w || 0);
+    const nonStand = Math.max(sitV, proneV, lieSideV, floorSitV);
+    const standFactor = nonStand <= 0.05 ? 1.0 : 1.0 - smoothstep01(0.05, 0.32, nonStand);
+    return standFactor * (isDarkTheme ? 0.42 : 0.28);
+  };
   const renderTick = () => {
     if (document.hidden || contextLost) return;
     const externalBusy = typeof keepAwakePredicate === 'function' ? Boolean(keepAwakePredicate()) : false;
@@ -3118,12 +3289,13 @@ varying vec3 vExtWorldPos;`,
     const nowMs = performance.now();
     ensureUiBoxObserved();
     const xraySettling = Math.abs(styleUniforms.uXRay.value - xrayTarget) > 1e-3;
+    const shadowSettling = Math.abs(contactShadowOpacity - computeTargetContactShadowOpacity()) > 2e-3;
     const scModalOpen = Boolean(cachedScModalEl && !cachedScModalEl.hidden);
     const busyNow = externalBusy || scModalOpen;
     const camMoved =
       camera.position.distanceToSquared(lastCamPos) > 1e-7 ||
       controls.target.distanceToSquared(lastCamTarget) > 1e-7;
-    if (tween !== null || xraySettling || camMoved || (busyNow && !wasExternalBusy)) {
+    if (tween !== null || xraySettling || shadowSettling || camMoved || (busyNow && !wasExternalBusy)) {
       lastActivityMs = nowMs;
     }
     wasExternalBusy = busyNow;
@@ -3156,6 +3328,14 @@ varying vec3 vExtWorldPos;`,
         console.error('[viewer] onFrame コールバックでエラー', err);
       }
     }
+    const targetShadowOp = computeTargetContactShadowOpacity();
+    const kShadow = delta > 0 ? 1 - Math.exp(-delta * 10) : 1;
+    contactShadowOpacity += (targetShadowOp - contactShadowOpacity) * kShadow;
+    if (Math.abs(targetShadowOp - contactShadowOpacity) < 1e-3) {
+      contactShadowOpacity = targetShadowOp;
+    }
+    contactShadowMat.opacity = contactShadowOpacity;
+    contactShadowMesh.visible = contactShadowOpacity > 0.004;
     renderer.render(scene, camera);
   };
   const onContextLost = (e) => {
@@ -3169,6 +3349,7 @@ varying vec3 vExtWorldPos;`,
     contextLost = false;
     clock.getDelta();
     buildEnvTexture();
+    applyLightingTheme(isDarkTheme);
     applyState();
     resize(null);
     wakeRenderLoop();
@@ -3217,6 +3398,54 @@ varying vec3 vExtWorldPos;`,
     }
     return box.isEmpty() ? fallbackBox : box;
   };
+  const BODY_HOTSPOT_DEFS = [
+    { id: 'neck-shoulder', label: '首・肩', anchor3D: [0.26, 2.24, 0.08], side: 'right' },
+    { id: 'low-back', label: '腰', anchor3D: [0.34, 0.62, 0.16], side: 'right' },
+    { id: 'hip', label: '股関節', anchor3D: [0.44, -0.08, 0.12], side: 'right' },
+    { id: 'ankle', label: '足首', anchor3D: [0.39, -2.96, 0.06], side: 'right' },
+  ];
+  const hotspotRestTmp = new THREE.Vector3();
+  const hotspotCamTmp = new THREE.Vector3();
+  const hotspotNdcTmp = new THREE.Vector3();
+  const getBodyHotspots2D = () => {
+    const { w, h } = size();
+    if (!w || !h) {
+      return BODY_HOTSPOT_DEFS.map((d) => ({
+        id: d.id,
+        label: d.label,
+        x: 0,
+        y: 0,
+        visible: false,
+        side: d.side,
+      }));
+    }
+    camera.updateMatrixWorld();
+    return BODY_HOTSPOT_DEFS.map((d) => {
+      hotspotRestTmp.set(d.anchor3D[0], d.anchor3D[1], d.anchor3D[2]);
+      const deformed = deformPoint(hotspotRestTmp, undefined, false);
+      hotspotCamTmp.copy(deformed).applyMatrix4(camera.matrixWorldInverse);
+      const inFront = hotspotCamTmp.z < -camera.near;
+      hotspotNdcTmp.copy(deformed).project(camera);
+      const x = (hotspotNdcTmp.x * 0.5 + 0.5) * w;
+      const y = (-hotspotNdcTmp.y * 0.5 + 0.5) * h;
+      const inScreen =
+        inFront &&
+        hotspotNdcTmp.z >= -1 &&
+        hotspotNdcTmp.z <= 1 &&
+        x >= 0 &&
+        x <= w &&
+        y >= 0 &&
+        y <= h;
+      return {
+        id: d.id,
+        label: d.label,
+        x,
+        y,
+        visible: inScreen,
+        side: d.side,
+      };
+    });
+  };
   const api = {
     THREE,
     scene,
@@ -3231,6 +3460,8 @@ varying vec3 vExtWorldPos;`,
       const rigRole = meshesById.get(id)?.[0]?.userData.rigRole;
       return c ? deformPoint(c, rigRole, true) : null;
     },
+    /** 3D人体ダイレクト・タッチ用の4部位を現在姿勢＆現在カメラで2Dステージ座標へ投影して返す */
+    getBodyHotspots2D,
     allIds: () => [...meshesById.keys()],
     /** 構造の日本語情報（nameJa, groupJa, color, kind） */
     info: (id) => info.get(id) || null,
@@ -3359,8 +3590,80 @@ varying vec3 vExtWorldPos;`,
       wakeRenderLoop();
     },
     /**
+     * ユーザー決定 A1：ホーム画面だけうっすらアラバスター顔の輪郭を残し、原因・ケア画面では頭蓋骨を100%露出する
+     * @param {boolean|null|undefined} visible true=ホーム用輪郭表示 / false=頭蓋骨100%露出 / null=自動
+     */
+    setHeadVeilVisible(visible) {
+      wakeRenderLoop();
+      if (visible === null || visible === undefined) {
+        headVeilMode = 'auto';
+      } else {
+        headVeilMode = Boolean(visible) ? 'show' : 'hide';
+      }
+      applyState();
+      return Boolean(headSculptScene?.visible);
+    },
+    getHeadVeilVisible: () => Boolean(headSculptScene?.visible),
+    /**
+     * 筋肉メッシュ本体への原因（赤:1/2）・症状（青:3/4）ロール色を同期する（100%不透明彫刻筋線維で直接描画）
+     * @param {Map<string, object>|Record<string, object>|null} roleMapOrObj
+     */
+    setMuscleRoles(roleMapOrObj) {
+      wakeRenderLoop();
+      muscleRoles.clear();
+      if (roleMapOrObj instanceof Map) {
+        for (const [id, infoObj] of roleMapOrObj.entries()) {
+          if (!meshesById.has(id) || !infoObj) continue;
+          const r = Number(infoObj.role) || 0;
+          if (r >= 1) {
+            muscleRoles.set(id, {
+              role: r,
+              sideL: infoObj.sideL !== undefined ? Number(infoObj.sideL) : infoObj.side === 'R' ? 0 : 1,
+              sideR: infoObj.sideR !== undefined ? Number(infoObj.sideR) : infoObj.side === 'L' ? 0 : 1,
+              release: Number(infoObj.release) || 0,
+            });
+          }
+        }
+      } else if (roleMapOrObj && typeof roleMapOrObj === 'object') {
+        for (const [id, infoObj] of Object.entries(roleMapOrObj)) {
+          if (!meshesById.has(id) || !infoObj) continue;
+          const r = Number(infoObj.role) || 0;
+          if (r >= 1) {
+            muscleRoles.set(id, {
+              role: r,
+              sideL: infoObj.sideL !== undefined ? Number(infoObj.sideL) : infoObj.side === 'R' ? 0 : 1,
+              sideR: infoObj.sideR !== undefined ? Number(infoObj.sideR) : infoObj.side === 'L' ? 0 : 1,
+              release: Number(infoObj.release) || 0,
+            });
+          }
+        }
+      }
+      applyState();
+    },
+    /** セルフケア緩和進捗 (0..1) を対象筋（または全筋）へ反映 */
+    setMuscleRelease(muscleId, releaseAmt = 0) {
+      const val = THREE.MathUtils.clamp(Number(releaseAmt) || 0, 0, 1);
+      if (!muscleId) {
+        for (const [id, entry] of muscleRoles.entries()) {
+          entry.release = 0;
+          for (const m of meshesById.get(id) || []) {
+            if (m.userData.matUniforms) m.userData.matUniforms.uRoleRelease.value = 0;
+          }
+        }
+        for (const m of allMeshes) {
+          if (m.userData.matUniforms) m.userData.matUniforms.uRoleRelease.value = 0;
+        }
+        return;
+      }
+      const entry = muscleRoles.get(muscleId);
+      if (entry) entry.release = val;
+      for (const m of meshesById.get(muscleId) || []) {
+        if (m.userData.matUniforms) m.userData.matUniforms.uRoleRelease.value = val;
+      }
+    },
+    /**
      * ライン・クセ・連鎖に関係する筋肉 ID 配列を設定する。
-     * 1つ以上ある間は関係のない筋肉を 94% マットな無彩色ダークスレートへ退避させ、空配列で元のサーモンピンクに戻す。
+     * 1つ以上ある間は関係のない筋肉を極薄ゴーストへ退避させ、アクティブ筋＋骨を主役化する。
      * @param {Iterable<string>|null|undefined} ids
      */
     setActiveRoleIds(ids = []) {
@@ -3375,13 +3678,13 @@ varying vec3 vExtWorldPos;`,
     },
     /**
      * 指定 ID を発光させる。ids が空なら発光を全解除。
-     * color 省略時はローズクリムゾン（#E11D48）で発光。
+     * color 省略時はテラコッタ深紅系で強調。
      */
-    highlight(ids, color = '#CFA058', opts = {}) {
+    highlight(ids, color = '#B8432E', opts = {}) {
       wakeRenderLoop();
       highlights.clear();
       highlightSide = opts?.side === 'L' || opts?.side === 'R' ? opts.side : 'both';
-      const c = color ? new THREE.Color(color) : new THREE.Color('#CFA058');
+      const c = color ? new THREE.Color(color) : new THREE.Color('#B8432E');
       for (const id of idsToSet(ids)) highlights.set(id, c);
       applyState();
     },
@@ -3394,31 +3697,33 @@ varying vec3 vExtWorldPos;`,
       applyState();
     },
     /**
-     * 見た目（ゴースト・役割スレート退避・発光・深層透視コンテキスト）を初期化し、カメラを全身正面へ戻す。
+     * 見た目（ゴースト・役割退避・発光・深層透視コンテキスト）を初期化し、カメラをホーム3/4斜め全身へ戻す。
      * @param {{ camera?: boolean }} [opts] camera:false でカメラは動かさない
      */
     resetLook({ camera: moveCamera = true } = {}) {
       wakeRenderLoop();
       keep = null;
       activeRoleIds.clear();
+      muscleRoles.clear();
       highlights.clear();
       activeDeepSet.clear();
+      headVeilMode = 'auto';
       xrayMode = false;
       xrayTarget = 0;
       applyState();
       if (moveCamera) {
         isHomeFullBodyFraming = true;
         homeZoomSettling = false;
-        flyTo(homeTarget(), VIEW_DIRS.front, homeDistance());
-        checkViewChange('front');
+        flyTo(homeTarget(), VIEW_DIRS['front-hero'], homeDistance());
+        checkViewChange('front-hero');
       }
     },
     home() {
       wakeRenderLoop();
       isHomeFullBodyFraming = true;
       homeZoomSettling = false;
-      flyTo(homeTarget(), VIEW_DIRS.front, homeDistance());
-      checkViewChange('front');
+      flyTo(homeTarget(), VIEW_DIRS['front-hero'], homeDistance());
+      checkViewChange('front-hero');
     },
     hide(ids) {
       const list = Array.isArray(ids) ? ids : [ids];
@@ -3445,6 +3750,7 @@ varying vec3 vExtWorldPos;`,
       wakeRenderLoop();
       hidden.clear();
       activeRoleIds.clear();
+      muscleRoles.clear();
       applyState();
     },
     isHidden: (id) => hidden.has(id),
@@ -3486,12 +3792,12 @@ varying vec3 vExtWorldPos;`,
       return unifiedLayerMode;
     },
     getUnifiedLayerMode: () => unifiedLayerMode,
-    /** ライト（#F6F2EA）⇄ ダーク（#0B132B）3D背景＆シェーダー連動 */
+    /** ライト（#F6F3EC アイボリー白）⇄ ダーク（#111614 美術館オブシディアン深緑黒）3D背景・3点照明・環境光・接地影連動 */
     setDarkTheme(dark) {
       const next = Boolean(dark);
       isDarkTheme = next;
       styleUniforms.uDarkMode.value = next ? 1 : 0;
-      renderer.setClearColor(next ? 0x0b132b : 0xf6f2ea, 1);
+      applyLightingTheme(next);
       wakeRenderLoop();
       return isDarkTheme;
     },
@@ -3501,7 +3807,7 @@ varying vec3 vExtWorldPos;`,
     /**
      * 指定構造が画面に収まるようスムーズに寄る。
      * @param {string[]} ids 空なら全身
-     * @param {{ view?: 'front'|'back'|'left'|'right', inspectorOpen?: boolean, selfCareModal?: boolean }} [opts] 寄るときの向き（省略時は現在の向き）
+     * @param {{ view?: string, side?: 'L'|'R'|'both', portraitBust?: boolean, closeSelfCare?: boolean, inspectorOpen?: boolean, selfCareModal?: boolean, wholeMuscle?: boolean }} [opts]
      */
     focus(ids, opts = {}) {
       wakeRenderLoop();
@@ -3520,12 +3826,30 @@ varying vec3 vExtWorldPos;`,
       isHomeFullBodyFraming = false;
       homeZoomSettling = false;
       const side = opts.side === 'L' || opts.side === 'R' ? opts.side : 'both';
+      const isPortraitBust = Boolean(opts.portraitBust);
+      const isCloseSelfCare = Boolean(opts.closeSelfCare);
       const isWholeMuscle = Boolean(opts.wholeMuscle || opts.inspectorOpen);
       const box = boundsOf(valid, side, isWholeMuscle);
       if (box.isEmpty()) return;
       const center = box.getCenter(new THREE.Vector3());
       const sz = box.getSize(new THREE.Vector3());
-      if (!opts.inspectorOpen && !opts.selfCareModal && box.max.y > 2.45 && sz.y < 2.25) {
+      if (isPortraitBust && box.max.y > 1.80) {
+        const crownPt = deformPoint(
+          new THREE.Vector3(0, 3.28, 0.04),
+          getRigRole('frontal-bone', 'bone'),
+          true,
+        );
+        if (crownPt.y > 2.25) {
+          box.max.y = Math.max(box.max.y, crownPt.y + 0.06);
+        }
+        if (box.min.y < 1.46) {
+          box.min.y = 1.46;
+        }
+        if (box.min.z < -0.52) box.min.z = -0.52;
+        if (box.max.z > 0.56) box.max.z = 0.56;
+        box.getCenter(center);
+        box.getSize(sz);
+      } else if (!opts.inspectorOpen && !opts.selfCareModal && box.max.y > 2.45 && sz.y < 2.25) {
         const crownPt = deformPoint(
           new THREE.Vector3(0, 3.34, 0.04),
           getRigRole('frontal-bone', 'bone'),
@@ -3541,24 +3865,36 @@ varying vec3 vExtWorldPos;`,
       const hDirLen = Math.hypot(dir.x, dir.z) || 1;
       const horiz = (sz.x * Math.abs(dir.z) + sz.z * Math.abs(dir.x)) / hDirLen;
       const depthSpan = (sz.x * Math.abs(dir.x) + sz.z * Math.abs(dir.z)) / hDirLen;
-      const minFloorH = opts.closeSelfCare ? 0.36 : isWholeMuscle ? 0.86 : 0.56;
-      const minFloorW = opts.closeSelfCare ? 0.32 : isWholeMuscle ? 0.72 : 0.48;
+      const minFloorH = isCloseSelfCare ? 0.30 : isPortraitBust ? 0.48 : isWholeMuscle ? 0.86 : 0.56;
+      const minFloorW = isCloseSelfCare ? 0.26 : isPortraitBust ? 0.40 : isWholeMuscle ? 0.72 : 0.48;
       const halfH = Math.max(sz.y * 0.5, minFloorH);
       const halfW = Math.max(horiz * 0.5, minFloorW);
-      const padMul = opts.selfCareModal ? 1.26 : isWholeMuscle ? 1.62 : 1.28;
+      const padMul = isCloseSelfCare
+        ? 1.12
+        : isPortraitBust
+          ? 1.08
+          : opts.selfCareModal
+            ? 1.24
+            : isWholeMuscle
+              ? 1.56
+              : 1.24;
+      const depthMul = isPortraitBust || isCloseSelfCare ? 0.34 : 0.48;
       const rawDist =
-        fitClearDistance(halfH * padMul, halfW * (padMul + 0.08), 0, true) +
-        depthSpan * 0.48;
-      const minDist = opts.closeSelfCare
-        ? 2.65
-        : opts.selfCareModal
-          ? Math.max(3.8, homeDistance() * 0.44)
-          : isWholeMuscle
-            ? Math.max(3.65, homeDistance() * 0.42)
-            : 2.65;
+        fitClearDistance(halfH * padMul, halfW * (padMul + 0.06), 0, true) +
+        depthSpan * depthMul;
+      const minDist = isCloseSelfCare
+        ? 1.95
+        : isPortraitBust
+          ? 2.15
+          : opts.selfCareModal
+            ? Math.max(3.6, homeDistance() * 0.42)
+            : isWholeMuscle
+              ? Math.max(3.45, homeDistance() * 0.40)
+              : 2.55;
       const dist = THREE.MathUtils.clamp(rawDist, minDist, homeDistance() * 1.12);
       flyTo(center, dir, dist);
     },
+    getViewDirs: () => Object.keys(VIEW_DIRS),
     /** 視点切り替え（注視点・距離は保ったまま向きだけスムーズに回す。opts.immediate=true で即時反映、opts.resetFraming=true で全身中央に戻す） */
     view(name, opts = {}) {
       wakeRenderLoop();
@@ -3632,11 +3968,21 @@ varying vec3 vExtWorldPos;`,
       window.removeEventListener('orientationchange', onOrientationChange);
       canvas.removeEventListener('webglcontextlost', onContextLost, false);
       canvas.removeEventListener('webglcontextrestored', onContextRestored, false);
+      canvas.removeEventListener('pointerdown', onCanvasPointerDown);
+      canvas.removeEventListener('pointermove', onCanvasPointerMove);
+      canvas.removeEventListener('pointerup', onCanvasPointerUp);
+      canvas.removeEventListener('pointercancel', onCanvasPointerCancel);
+      canvas.removeEventListener('pointerleave', onCanvasPointerLeave);
       stageResizeObserver?.disconnect();
       stageIntersectionObserver?.disconnect();
       uiBoxObserver?.disconnect();
       controls.dispose();
       envTex?.dispose?.();
+      for (const tex of embeddedTextures) tex?.dispose?.();
+      embeddedTextures.clear();
+      contactShadowMesh.geometry.dispose();
+      contactShadowMesh.material.dispose();
+      contactShadowTex.dispose();
       for (const m of allMeshes) {
         m.geometry.dispose();
         m.material.dispose();
@@ -3650,9 +3996,13 @@ varying vec3 vExtWorldPos;`,
         em.geometry.dispose();
         em.material.dispose();
       }
+      scene.userData.syncViewerMuscleRoles = null;
+      scene.userData.setViewerMuscleRelease = null;
       renderer.dispose();
       canvas.remove();
     },
   };
+  scene.userData.syncViewerMuscleRoles = api.setMuscleRoles;
+  scene.userData.setViewerMuscleRelease = api.setMuscleRelease;
   return api;
 }
