@@ -71,13 +71,13 @@
       display: inline-flex; align-items: center; gap: 6px;
       background: var(--gold); color: #0C1411;
       text-decoration: none; font-weight: 800; font-size: 14px;
-      padding: 11px 20px; border-radius: 999px;
+      padding: 11px 20px; border-radius: 999px; min-height: 44px;
     }
     .btn-ghost {
       display: inline-flex; align-items: center; gap: 6px;
       background: rgba(30, 68, 51, 0.45); color: var(--ink);
       text-decoration: none; font-weight: 600; font-size: 13.5px;
-      padding: 10px 18px; border-radius: 999px;
+      padding: 10px 18px; border-radius: 999px; min-height: 44px;
       border: 1px solid rgba(229, 200, 130, 0.30);
     }
     .pillars {
@@ -192,6 +192,61 @@
       text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border);
     }
     table.mini th { color: var(--gold); font-size: 12.5px; }
+    .audit-summary {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px; margin-bottom: 14px;
+    }
+    .audit-stat {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px 14px;
+      display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+    }
+    .audit-stat .lbl { font-size: 13px; color: var(--ink-soft); }
+    .audit-stat .num { font-family: var(--serif); font-size: 24px; font-weight: 700; line-height: 1; }
+    .audit-stat.severe .num { color: var(--red-soft); }
+    .audit-stat.mid .num { color: var(--gold); }
+    .audit-stat.good .num { color: #8CE0B3; }
+    .audit-toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 14px;
+    }
+    .audit-toolbar p { margin: 0; font-size: 13.5px; color: var(--ink-soft); max-width: 720px; }
+    .audit-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 18px 20px; margin-bottom: 14px;
+    }
+    .audit-card.severe { border-color: rgba(243, 154, 160, 0.34); }
+    .audit-card.mid { border-color: rgba(229, 200, 130, 0.32); }
+    .audit-card.good { border-color: rgba(140, 224, 179, 0.28); }
+    .audit-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; margin-bottom: 12px;
+    }
+    .audit-head h3 { margin: 0; font-family: var(--serif); font-size: 17.5px; color: var(--ink); }
+    .audit-badge {
+      display: inline-block; font-size: 12px; font-weight: 700;
+      padding: 3px 10px; border-radius: 999px;
+    }
+    .audit-badge.severe { color: var(--red-soft); background: rgba(200, 44, 51, 0.16); border: 1px solid rgba(243, 154, 160, 0.32); }
+    .audit-badge.mid { color: var(--gold); background: rgba(229, 200, 130, 0.12); border: 1px solid rgba(229, 200, 130, 0.32); }
+    .audit-badge.good { color: #8CE0B3; background: rgba(30, 68, 51, 0.50); border: 1px solid rgba(140, 224, 179, 0.30); }
+    .audit-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+    .audit-list li {
+      background: rgba(9, 17, 16, 0.55); border: 1px solid rgba(244, 239, 230, 0.08);
+      border-radius: 10px; padding: 10px 12px; font-size: 13.5px; color: var(--ink-soft);
+    }
+    .audit-list li strong { color: var(--ink); margin-right: 6px; }
+    .audit-note-tag {
+      display: inline-block; font-size: 11.5px; font-weight: 700; color: var(--gold);
+      background: rgba(229, 200, 130, 0.10); border: 1px solid rgba(229, 200, 130, 0.28);
+      border-radius: 999px; padding: 1px 8px; margin-left: 6px;
+    }
+    .good-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .good-chips li {
+      font-size: 13px; color: var(--ink);
+      background: rgba(30, 68, 51, 0.38); border: 1px solid rgba(140, 224, 179, 0.22);
+      border-radius: 999px; padding: 5px 12px;
+    }
     footer { margin-top: 34px; text-align: center; font-size: 12px; color: var(--ink-dim); }
     @media (max-width: 640px) {
       .cut-row { grid-template-columns: 1fr; gap: 3px; }
@@ -251,7 +306,7 @@
         <div class="frame-box is-after">
           <div class="frame-cap"><span class="tag-a">修正後・インパクト</span><span>現行質感×骨格ガイド</span></div>
           <img src="images/after_golf_impact.webp" alt="ゴルフ インパクト 修正後" />
-          <p class="frame-note">広い足幅で地面を踏み、左ひじ真っすぐのままボール真後ろへ入ります。</p>
+          <p class="frame-note">広い足幅で地面を踏み、左ひじ真っすぐのままボール真後ろへ入ります。<br /><span style="color:var(--gold);">※動画化する際は、インパクトでの骨盤の開き（左向き）をさらに強めてアドレスとの差を明確にします。</span></p>
         </div>
       </div>
     </article>
@@ -293,6 +348,76 @@
         </div>
       </div>
     </article>
+
+    <section aria-labelledby="audit-30-title">
+      <h2 class="section-title" id="audit-30-title">全30動作・人の目総点検の結果（優先修正リスト）</h2>
+      <div class="audit-toolbar">
+        <p>現行30動作のコマ一覧を「手元と小物・動作のやり切り・カメラ角度・接地・色漏れ・3秒で分かるか」の6項目で目視点検しました。違和感が出やすい順に並べています。</p>
+        <a class="btn-ghost" href="https://promisefree-cmyk.github.io/trip/anatomy-dailies/" target="_blank" rel="noopener">全30動作のコマ一覧を見る →</a>
+      </div>
+      <div class="audit-summary">
+        <div class="audit-stat severe"><span class="lbl">最優先で直す</span><span class="num">8<span style="font-size:13px;margin-left:2px;">本</span></span></div>
+        <div class="audit-stat mid"><span class="lbl">中程度の手直し</span><span class="num">9<span style="font-size:13px;margin-left:2px;">本</span></span></div>
+        <div class="audit-stat good"><span class="lbl">このまま活かせる</span><span class="num">13<span style="font-size:13px;margin-left:2px;">本</span></span></div>
+      </div>
+
+      <article class="audit-card severe">
+        <div class="audit-head">
+          <h3>最優先で直す8本（即違和感が出やすい）</h3>
+          <span class="audit-badge severe">重症・優先対応</span>
+        </div>
+        <ul class="audit-list">
+          <li data-motion="sitting"><strong>1. 座り・足組み：</strong>椅子がなく空中に浮いて座り、足も組まずに空中で上げただけになっています。</li>
+          <li data-motion="chair_stand"><strong>2. 椅子から立つ：</strong>座ったまま少し前へ傾くだけで、最後まで立ち上がっていません。</li>
+          <li data-motion="heavy_lift"><strong>3. 重い物を持ち上げる：</strong>箱も荷物もなく、手ぶらで中腰のままになっています。</li>
+          <li data-motion="forward_bend"><strong>4. 前屈：</strong>10度ほどしか前に倒れず、前屈に見えません。</li>
+          <li data-motion="cramp"><strong>5. 足がつる：</strong>ふくらはぎの話なのに前もも全体が青く、足も不自然に浮いています。</li>
+          <li data-motion="wrist_forearm"><strong>6. 手首・前腕：</strong>無関係な二の腕うしろ（三頭筋）まで青く誤着色されています。<span class="audit-note-tag">上の2番で修正案作成済</span></li>
+          <li data-motion="jaw_breath"><strong>7. 食いしばり・呼吸：</strong>あごの動きなのに、二の腕や肩のうしろ全体が青く誤着色されています。</li>
+          <li data-motion="side_carry"><strong>8. 片側持ち：</strong>バッグも荷物もなく手ぶらで、左半身（腕〜背中〜お尻）が塗りつぶし状に青くなっています。</li>
+        </ul>
+      </article>
+
+      <article class="audit-card mid">
+        <div class="audit-head">
+          <h3>中程度・手直しで一段良くなる9本</h3>
+          <span class="audit-badge mid">フォーム・構図・色漏れ</span>
+        </div>
+        <ul class="audit-list">
+          <li data-motion="golf_swing"><strong>ゴルフスイング：</strong>骨盤が正面固定のまま腕だけ引いています。<span class="audit-note-tag">上の1番で修正案作成済・動画化時に骨盤の左開きを強化</span></li>
+          <li data-motion="rounded_shoulder"><strong>巻き肩：</strong>二の腕うしろへ青い色が漏れています。</li>
+          <li data-motion="sofa_slouch"><strong>ソファー腰：</strong>ソファーではなく硬い四角いイスで、二の腕うしろへ青い色が漏れています。</li>
+          <li data-motion="knee_in"><strong>階段の膝内入り：</strong>真横からのカメラで内入りが見えず、ほぼ静止しています。</li>
+          <li data-motion="trunk_twist"><strong>体幹ひねり：</strong>腕を気をつけのまま首だけ少し横を向いています。</li>
+          <li data-motion="frozen_shoulder"><strong>四十肩・片腕上げ：</strong>真上まで楽々上がり切ってしまい、引っかかりに見えません。</li>
+          <li data-motion="runner_knee"><strong>ランナー膝：</strong>動きがほぼ静止画に近く、走りや負担の瞬間が伝わりにくいです。</li>
+          <li data-motion="sciatica"><strong>お尻の張り：</strong>動きがほぼ静止画に近く、変化が分かりにくいです。</li>
+          <li data-motion="side_sleep"><strong>横向き寝：</strong>下半身が切れて腰のねじれが見えず、やや腹ばい気味に見えます。</li>
+        </ul>
+      </article>
+
+      <article class="audit-card good">
+        <div class="audit-head">
+          <h3>このまま活かせる良好な13本</h3>
+          <span class="audit-badge good">現行品質OK</span>
+        </div>
+        <ul class="good-chips">
+          <li data-motion="desk">デスク姿勢</li>
+          <li data-motion="neck_crick">首の寝違え</li>
+          <li data-motion="back_hand">背中に手が回らない</li>
+          <li data-motion="overhead_arch">万歳で腰が反る</li>
+          <li data-motion="rib_flare">肋骨の開き</li>
+          <li data-motion="swayback">スウェイバック</li>
+          <li data-motion="supine_gap">仰向けの腰すき間</li>
+          <li data-motion="hip_pinch">股関節の詰まり</li>
+          <li data-motion="heel_toe">かかと着地とつま先蹴り</li>
+          <li data-motion="flat_foot">扁平足</li>
+          <li data-motion="o_x_leg">O脚・X脚</li>
+          <li data-motion="agura_hip">あぐら</li>
+          <li data-motion="squat_valgus">スクワット膝内入り拡大（※全身版は上の3番で修正案作成済）</li>
+        </ul>
+      </article>
+    </section>
 
     <h2 class="section-title" id="scripts">公開予定の状況と、書き換え済み台本</h2>
     <div class="queue-strip">
