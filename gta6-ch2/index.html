@@ -472,21 +472,44 @@
     }
 
     /* Secondary sub-pin for active step */
-    .sub-pin-wrap { background: transparent; border: none; }
+    .sub-pin-wrap { background: transparent; border: none; overflow: visible !important; }
+    .sub-dot {
+      position: absolute;
+      left: -5px;
+      top: -5px;
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: #38bdf8;
+      border: 2px solid #fff;
+      box-shadow: 0 0 8px rgba(56, 189, 248, 0.9);
+      pointer-events: none;
+    }
+    .sub-leader {
+      position: absolute;
+      left: 0;
+      top: 0;
+      overflow: visible;
+      pointer-events: none;
+    }
     .sub-pin {
+      position: absolute;
+      left: 0;
+      top: 0;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
       white-space: nowrap;
-      background: #0284c7;
+      background: rgba(2, 132, 199, 0.96);
       color: #fff;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
-      padding: 3px 8px;
+      padding: 2px 7px;
       border-radius: 999px;
-      border: 2px solid #e0f2fe;
-      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.55);
+      border: 1.5px solid #e0f2fe;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.55);
       transform: translate(-50%, -50%);
+      pointer-events: none;
     }
 
     /* Popups */
@@ -562,6 +585,10 @@
       }
       .map-float { top: 8px; right: 8px; }
       .float-btn { font-size: 11px; padding: 5px 8px; }
+    }
+    @media (max-width: 520px) {
+      .progress-bar { display: none; }
+      .topbar-title { font-size: 12px; }
     }
   </style>
 </head>
@@ -1134,26 +1161,92 @@
           }
         }
 
-        // Secondary sub-pins for the active step
+        // Secondary sub-pins for the active step (exact dot + collision-free pill label)
+        activeSubMarkers = [];
         if (stepObj.subs && stepObj.subs.length) {
           stepObj.subs.forEach((sub) => {
             L.polyline(
               [[stepObj.lat, stepObj.lng], [sub.lat, sub.lng]],
-              { color: "#38bdf8", weight: 3, opacity: 0.9, dashArray: "5, 6" }
+              { color: "#38bdf8", weight: 2.5, opacity: 0.85, dashArray: "5, 6" }
             ).addTo(subPinsLayer);
 
-            L.marker([sub.lat, sub.lng], {
+            const sm = L.marker([sub.lat, sub.lng], {
               icon: L.divIcon({
                 className: "sub-pin-wrap",
-                html: `<div class="sub-pin">★ ${esc(sub.label)}</div>`,
+                html: `<svg class="sub-leader" width="1" height="1"><line x1="0" y1="0" x2="0" y2="0" stroke="#e0f2fe" stroke-width="1.5" stroke-dasharray="3,2"/></svg><div class="sub-dot"></div><div class="sub-pin">★ ${esc(sub.label)}</div>`,
                 iconSize: [0, 0],
                 iconAnchor: [0, 0]
               }),
-              zIndexOffset: 1100
+              zIndexOffset: 1100,
+              interactive: false
             }).addTo(subPinsLayer);
+            activeSubMarkers.push({ marker: sm, lat: sub.lat, lng: sub.lng });
           });
         }
+        requestAnimationFrame(layoutSubPinLabels);
       }
+
+      let activeSubMarkers = [];
+      function rectOverlap(a, b, pad = 5) {
+        return !(a.r + pad < b.l || b.r + pad < a.l || a.b + pad < b.t || b.b + pad < a.t);
+      }
+      function layoutSubPinLabels() {
+        const s = STEPS[currentStep - 1];
+        if (!s || !activeSubMarkers.length) return;
+        const mainPt = map.latLngToContainerPoint([s.lat, s.lng]);
+        const occupied = [{ l: mainPt.x - 28, t: mainPt.y - 28, r: mainPt.x + 28, b: mainPt.y + 28 }];
+        const size = map.getSize();
+        const padX = 12, padY = 12;
+
+        // Sort top-to-bottom so nearby pins stack deterministically
+        const items = activeSubMarkers.map((item) => {
+          const el = item.marker.getElement();
+          const pill = el && el.querySelector(".sub-pin");
+          const line = el && el.querySelector(".sub-leader line");
+          const pt = map.latLngToContainerPoint([item.lat, item.lng]);
+          const w = pill ? pill.offsetWidth || 120 : 120;
+          const h = pill ? pill.offsetHeight || 22 : 22;
+          return { pill, line, pt, w, h };
+        }).sort((a, b) => a.pt.y - b.pt.y || a.pt.x - b.pt.x);
+
+        items.forEach(({ pill, line, pt, w, h }) => {
+          if (!pill) return;
+          // Prefer short offsets in all directions, expanding cleanly when clustered
+          const candidates = [];
+          const dxBase = Math.round(w / 2) + 34;
+          [
+            [0, -24], [0, 26], [dxBase, 0], [-dxBase, 0],
+            [0, -54], [0, 56], [dxBase, -30], [-dxBase, -30], [dxBase, 30], [-dxBase, 30],
+            [0, -84], [0, 86], [dxBase, -60], [-dxBase, -60], [dxBase, 60], [-dxBase, 60],
+            [0, -114], [0, 116], [dxBase + 20, -90], [-(dxBase + 20), 90]
+          ].forEach(([dx, dy]) => candidates.push([dx, dy]));
+
+          let best = candidates[0];
+          let bestRect = null;
+          for (const [dx, dy] of candidates) {
+            const cx = pt.x + dx;
+            const cy = pt.y + dy;
+            const rect = { l: cx - w / 2, t: cy - h / 2, r: cx + w / 2, b: cy + h / 2 };
+            const inView = rect.l >= padX && rect.r <= size.x - padX && rect.t >= padY && rect.b <= size.y - padY;
+            const hit = occupied.some((o) => rectOverlap(rect, o, 5));
+            if (!hit && inView) { best = [dx, dy]; bestRect = rect; break; }
+            if (!hit && !bestRect) { best = [dx, dy]; bestRect = rect; }
+          }
+          if (!bestRect) {
+            best = [0, 32 * occupied.length];
+            bestRect = { l: pt.x + best[0] - w / 2, t: pt.y + best[1] - h / 2, r: pt.x + best[0] + w / 2, b: pt.y + best[1] + h / 2 };
+          }
+          occupied.push(bestRect);
+          pill.style.left = `${best[0]}px`;
+          pill.style.top = `${best[1]}px`;
+          if (line) {
+            const dist = Math.hypot(best[0], best[1]);
+            line.setAttribute("x2", dist > 14 ? String(best[0]) : "0");
+            line.setAttribute("y2", dist > 14 ? String(best[1]) : "0");
+          }
+        });
+      }
+      map.on("zoomend moveend", layoutSubPinLabels);
 
       function focusCurrentMap(animate = true) {
         const s = STEPS[currentStep - 1];
@@ -1163,9 +1256,9 @@
           const pts = [[s.lat, s.lng], ...s.subs.map((x) => [x.lat, x.lng])];
           const b = L.latLngBounds(pts);
           if (animate) {
-            map.flyToBounds(b, { padding: [55, 55], maxZoom: 15, duration: 0.65 });
+            map.flyToBounds(b, { padding: [65, 65], maxZoom: 16, duration: 0.65 });
           } else {
-            map.fitBounds(b, { padding: [55, 55], maxZoom: 15 });
+            map.fitBounds(b, { padding: [65, 65], maxZoom: 16 });
           }
         } else {
           if (animate) {
