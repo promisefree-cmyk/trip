@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#0C1411" />
-  <title>現行3Dデザイン｜動きと色の修正比較ラボ</title>
+  <title>現行3Dデザイン｜修正動画4本＆最優先8動作 比較ラボ</title>
   <style>
     :root {
       --bg: #0C1411;
@@ -64,7 +64,7 @@
       margin: 0 0 18px;
       color: var(--ink-soft);
       font-size: 14.5px;
-      max-width: 820px;
+      max-width: 840px;
     }
     .cta-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
     .btn-primary {
@@ -98,7 +98,13 @@
       display: flex; align-items: center; gap: 10px;
     }
     .section-title::before {
-      content: ""; width: 4px; height: 22px; border-radius: 99px; background: var(--gold);
+      content: ""; width: 4px; height: 22px; border-radius: 99px; background: var(--gold); flex-shrink: 0;
+    }
+    .section-sub {
+      margin: 0 0 14px;
+      font-size: 13.5px;
+      color: var(--ink-soft);
+      max-width: 820px;
     }
     .legend-bar {
       display: flex; flex-wrap: wrap; gap: 14px;
@@ -118,6 +124,11 @@
     }
     .cmp-head h3 { margin: 0; font-family: var(--serif); font-size: 19px; color: var(--ink); }
     .cmp-head .sub { font-size: 13px; color: var(--gold); font-weight: 700; }
+    .vid-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
     .cmp-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -140,11 +151,19 @@
     }
     .frame-cap .tag-b { color: var(--red-soft); }
     .frame-cap .tag-a { color: var(--gold); }
-    .frame-box img { width: 100%; height: auto; display: block; }
+    .frame-box img,
+    .frame-box video {
+      width: 100%; height: auto; display: block; background: #091110;
+    }
+    .frame-box video {
+      aspect-ratio: 9 / 16;
+      object-fit: cover;
+    }
     .frame-note {
       padding: 9px 12px; font-size: 12.5px; color: var(--ink-soft); margin: 0;
       border-top: 1px solid var(--border);
     }
+    .note-gold { color: var(--gold); }
     .queue-strip {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 12px; margin-bottom: 18px;
@@ -193,7 +212,7 @@
     }
     table.mini th { color: var(--gold); font-size: 12.5px; }
     .audit-summary {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
       gap: 10px; margin-bottom: 14px;
     }
     .audit-stat {
@@ -203,9 +222,9 @@
     }
     .audit-stat .lbl { font-size: 13px; color: var(--ink-soft); white-space: nowrap; }
     .audit-stat .num { font-family: var(--serif); font-size: 24px; font-weight: 700; line-height: 1; white-space: nowrap; }
-    .audit-stat.severe .num { color: var(--red-soft); }
-    .audit-stat.mid .num { color: var(--gold); }
-    .audit-stat.good .num { color: #8CE0B3; }
+    .audit-stat.done .num { color: #8CE0B3; }
+    .audit-stat.kf .num { color: var(--gold); }
+    .audit-stat.mid .num { color: var(--blue-soft); }
     .audit-toolbar {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
       gap: 10px; margin-bottom: 14px;
@@ -215,9 +234,10 @@
       background: var(--surface); border: 1px solid var(--border);
       border-radius: 16px; padding: 18px 20px; margin-bottom: 14px;
     }
-    .audit-card.severe { border-color: rgba(243, 154, 160, 0.34); }
-    .audit-card.mid { border-color: rgba(229, 200, 130, 0.32); }
-    .audit-card.good { border-color: rgba(140, 224, 179, 0.28); }
+    .audit-card.done { border-color: rgba(140, 224, 179, 0.34); }
+    .audit-card.kf { border-color: rgba(229, 200, 130, 0.34); }
+    .audit-card.mid { border-color: rgba(168, 204, 233, 0.30); }
+    .audit-card.good { border-color: rgba(140, 224, 179, 0.24); }
     .audit-head {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
       gap: 8px; margin-bottom: 12px;
@@ -227,20 +247,16 @@
       display: inline-block; font-size: 12px; font-weight: 700;
       padding: 3px 10px; border-radius: 999px;
     }
-    .audit-badge.severe { color: var(--red-soft); background: rgba(200, 44, 51, 0.16); border: 1px solid rgba(243, 154, 160, 0.32); }
-    .audit-badge.mid { color: var(--gold); background: rgba(229, 200, 130, 0.12); border: 1px solid rgba(229, 200, 130, 0.32); }
-    .audit-badge.good { color: #8CE0B3; background: rgba(30, 68, 51, 0.50); border: 1px solid rgba(140, 224, 179, 0.30); }
+    .audit-badge.done { color: #8CE0B3; background: rgba(30, 68, 51, 0.56); border: 1px solid rgba(140, 224, 179, 0.34); }
+    .audit-badge.kf { color: var(--gold); background: rgba(229, 200, 130, 0.12); border: 1px solid rgba(229, 200, 130, 0.34); }
+    .audit-badge.mid { color: var(--blue-soft); background: rgba(100, 135, 168, 0.16); border: 1px solid rgba(168, 204, 233, 0.32); }
+    .audit-badge.good { color: #8CE0B3; background: rgba(30, 68, 51, 0.42); border: 1px solid rgba(140, 224, 179, 0.26); }
     .audit-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
     .audit-list li {
       background: rgba(9, 17, 16, 0.55); border: 1px solid rgba(244, 239, 230, 0.08);
       border-radius: 10px; padding: 10px 12px; font-size: 13.5px; color: var(--ink-soft);
     }
     .audit-list li strong { color: var(--ink); margin-right: 6px; }
-    .audit-note-tag {
-      display: inline-block; font-size: 11.5px; font-weight: 700; color: var(--gold);
-      background: rgba(229, 200, 130, 0.10); border: 1px solid rgba(229, 200, 130, 0.28);
-      border-radius: 999px; padding: 1px 8px; margin-left: 6px;
-    }
     .good-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
     .good-chips li {
       font-size: 13px; color: var(--ink);
@@ -259,139 +275,383 @@
   <div class="wrap">
     <header class="hero">
       <span class="eyebrow">現行ダークデザイン統一・確認用ページ（非公開）</span>
-      <h1>現行3Dデザインの質感のまま、動きと色だけを正確に直す比較ラボ</h1>
+      <h1>現行3Dデザインのまま、最優先8動作を直し、4本を動画化しました</h1>
       <p class="lead">
-        先ほど誤ってお見せした古い白背景デザインと簡易3Dは完全に削除し、今後二度と使わないルールへ切り替えました。
-        このページでは<strong>現行のダーク背景・リアル筋線維デザインをそのまま維持</strong>し、骨格の正しい角度をガイドにして「動き」と「色分け」だけを直した前後比較を確認できます（動画枠はまだ未消費です）。
+        現行のダーク背景・リアル筋線維デザインをそのまま維持し、新しい「人の目」6項目チェックで
+        <strong>最優先の8動作＋ゴルフ（右かかと浮き・骨盤左開き）・スクワット（胸の前で手を握る姿勢）</strong>をすべて修正しました。
+        まずは優先度の高い4本を実際に動く動画としてここに並べています。本番の無料3D図鑑はまだ上書きしていないため、ご確認後に反映します。
       </p>
       <div class="cta-row">
-        <a class="btn-primary" href="https://rootonchiro.com/3d-anatomy/" target="_blank" rel="noopener">現行の無料3D図鑑を見る →</a>
-        <a class="btn-ghost" href="https://promisefree-cmyk.github.io/trip/anatomy-pro-studio/" target="_blank" rel="noopener">現行のPRO版を見る</a>
-        <a class="btn-ghost" href="#scripts">書き換え済み台本へ</a>
+        <a class="btn-primary" href="#videos">修正動画4本を見る ↓</a>
+        <a class="btn-ghost" href="#keyframes">全10動作の静止画比較 ↓</a>
+        <a class="btn-ghost" href="#audit-30-title">全30動作の仕分け ↓</a>
+        <a class="btn-ghost" href="#scripts">書き換え済み台本 ↓</a>
       </div>
       <div class="pillars">
         <div class="pillar">
-          <h2>現行の質感を100%維持</h2>
-          <p>ダーク背景、細かな筋線維、白い腱膜、骨格のライティングはそのまま。古い白背景や簡易モデルには絶対に戻しません。</p>
+          <h2>動画も小物・フォーム・色漏れを6項目で検査</h2>
+          <p>黒い実物スツールや段ボール箱を固定し、動き出しからやり切りまで連続コマで確認。手首や食いしばりで無関係な二の腕うしろが青くなる誤着色も消しました。</p>
         </div>
         <div class="pillar">
-          <h2>骨格ガイド × 2枚キーフレーム固定</h2>
-          <p>正しい関節角度を裏側のガイドとして使い、開始画と到達画を現行質感で固定してから動画化するため、ひじの曲がりや誤着色を防げます。</p>
+          <h2>本番サイト＆予約予定は安全のためそのまま</h2>
+          <p>ご確認が済むまで本番の無料3D図鑑には反映しません。一時停止中の動画回や自動作成タスクもそのまま止めてあります。</p>
         </div>
       </div>
     </header>
 
-    <h2 class="section-title">現行3Dデザイン 修正前 → 修正後の比較</h2>
+    <h2 class="section-title" id="videos">修正後の3D動画プレビュー（4本・現行 vs 修正後）</h2>
+    <p class="section-sub">自動ループ再生で左右を見比べられます。スマホではタップして全画面や一時停止もできます。</p>
     <div class="legend-bar">
       <span><i class="dot" style="background:var(--red);"></i>赤：付着部が近づく（短縮）</span>
       <span><i class="dot" style="background:var(--blue);"></i>青：付着部が離れる（伸張）</span>
-      <span>全画像・現行のダーク背景リアル筋線維トーンに統一</span>
     </div>
 
     <article class="card">
       <div class="cmp-head">
-        <h3>1. ゴルフスイング（現行 #20）</h3>
-        <span class="sub">左ひじ真っすぐ・胸と骨盤の回旋・肩の傾き</span>
+        <h3>動画1. ゴルフスイング（現行 #20）</h3>
+        <span class="sub">左ひじ真っすぐ・右かかと浮き・前向きループ再生</span>
+      </div>
+      <div class="vid-grid">
+        <div class="frame-box">
+          <div class="frame-cap"><span class="tag-b">修正前（現行）</span><span>約10.5秒</span></div>
+          <video src="videos/before_golf_swing.mp4?v=1" poster="images/before_golf_peak.webp" autoplay loop muted playsinline controls preload="metadata"></video>
+          <p class="frame-note">骨盤が正面固定のまま、両腕だけ体前へ引き寄せていました。</p>
+        </div>
+        <div class="frame-box is-after">
+          <div class="frame-cap"><span class="tag-a">修正後（試作）</span><span>約8.5秒</span></div>
+          <video src="videos/after_golf_swing.mp4?v=1" poster="images/poster_golf_swing.webp" autoplay loop muted playsinline controls preload="metadata"></video>
+          <p class="frame-note">構え→トップ→ダウンスイング→インパクトを前向きに再生。左ひじ真っすぐのまま右かかとが浮き、骨盤が左へ開いてボール真後ろへ入ります。</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="cmp-head">
+        <h3>動画2. 手首・前腕（現行 #6）</h3>
+        <span class="sub">上腕うしろの誤着色ゼロ・前腕だけ正確に色分け</span>
+      </div>
+      <div class="vid-grid">
+        <div class="frame-box">
+          <div class="frame-cap"><span class="tag-b">修正前（現行）</span><span>約10.2秒</span></div>
+          <video src="videos/before_wrist_forearm.mp4?v=1" poster="images/before_wrist_peak.webp" autoplay loop muted playsinline controls preload="metadata"></video>
+          <p class="frame-note">動かしているのは手首なのに、二の腕うしろ（三頭筋）まで青く塗られていました。</p>
+        </div>
+        <div class="frame-box is-after">
+          <div class="frame-cap"><span class="tag-a">修正後（試作）</span><span>約10.4秒</span></div>
+          <video src="videos/after_wrist_forearm.mp4?v=1" poster="images/poster_wrist_forearm.webp" autoplay loop muted playsinline controls preload="metadata"></video>
+          <p class="frame-note">指を握り込んで手首を軽く曲げる動きに連動し、前腕の外側（青）と内側（赤）だけが変化。二の腕うしろは終始無着色です。</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="cmp-head">
+        <h3>動画3. 椅子からの立ち上がり（現行 #18）</h3>
+        <span class="sub">実物スツールから完全に直立するまでやり切り</span>
+      </div>
+      <div class="vid-grid">
+        <div class="frame-box">
+          <div class="frame-cap"><span class="tag-b">修正前（現行）</span><span>約10.0秒</span></div>
+          <video src="videos/before_chair_stand.mp4?v=1" poster="images/before_chair_stand_peak.webp" autoplay loop muted playsinline controls preload="metadata"></video>
+          <p class="frame-note">座ったまま少し前へ傾くだけで、最後まで立ち上がっていませんでした。</p>
+        </div>
+        <div class="frame-box is-after">
+          <div class="frame-cap"><span class="tag-a">修正後（試作）</span><span>約10.4秒</span></div>
+          <video src="videos/after_chair_stand.mp4?v=1" poster="images/after_chair_stand_start.webp" autoplay loop muted playsinline controls preload="metadata"></video>
+          <p class="frame-note">黒い実物スツールをその場に残したまま、両足裏ベタ接地でお尻を離し、ひざ・股関節が伸びた直立姿勢までしっかり立ち上がります。</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="cmp-head">
+        <h3>動画4. 重い物の持ち上げ（現行 #17）</h3>
+        <span class="sub">実物段ボール箱を両手で握って床から持ち上げ</span>
+      </div>
+      <div class="vid-grid">
+        <div class="frame-box">
+          <div class="frame-cap"><span class="tag-b">修正前（現行）</span><span>約10.0秒</span></div>
+          <video src="videos/before_heavy_lift.mp4?v=1" poster="images/before_heavy_lift_peak.webp" autoplay loop muted playsinline controls preload="metadata"></video>
+          <p class="frame-note">箱も荷物もなく、手ぶらで中腰のままになっていました。</p>
+        </div>
+        <div class="frame-box is-after">
+          <div class="frame-cap"><span class="tag-a">修正後（試作）</span><span>約10.4秒</span></div>
+          <video src="videos/after_heavy_lift.mp4?v=1" poster="images/after_heavy_lift_start.webp" autoplay loop muted playsinline controls preload="metadata"></video>
+          <p class="frame-note">足元の実物段ボール箱に両手を伸ばして側面をしっかり握り、床から持ち上げます。伸びる腰うしろ・お尻・もも裏が青く変化します。</p>
+        </div>
+      </div>
+    </article>
+
+    <h2 class="section-title" id="keyframes">最優先8動作 ＋ ゴルフ・スクワット 静止画の前後比較</h2>
+    <p class="section-sub">残り5本の最優先動作（座り・前屈・足がつる・食いしばり・片側持ち）は、動画化の前に静止画キーフレームを先に固めて6項目チェックを通しました。</p>
+
+    <article class="card">
+      <div class="cmp-head">
+        <h3>1. ゴルフスイング（現行 #20・動画化済）</h3>
+        <span class="sub">右かかと浮き・骨盤の左開き・前傾シャフトを強化</span>
       </div>
       <div class="cmp-grid">
         <div class="frame-box">
           <div class="frame-cap"><span class="tag-b">修正前（現行）</span><span>4.3秒付近</span></div>
-          <img src="images/before_golf_peak.webp" alt="ゴルフ 修正前" />
+          <img src="images/before_golf_peak.webp" alt="ゴルフ 修正前" loading="lazy" />
           <p class="frame-note">骨盤が正面に固まったまま、両腕だけ体前へ引き寄せられています。</p>
         </div>
         <div class="frame-box is-after">
-          <div class="frame-cap"><span class="tag-a">修正後・トップ</span><span>現行質感×骨格ガイド</span></div>
-          <img src="images/after_golf_top.webp" alt="ゴルフ トップ 修正後" />
+          <div class="frame-cap"><span class="tag-a">修正後・トップ</span><span>現行質感</span></div>
+          <img src="images/after_golf_top.webp?v=2" alt="ゴルフ トップ 修正後" loading="lazy" />
           <p class="frame-note">左ひじを真っすぐ伸ばしたまま、脇〜背中の伸び（青）を自然に表現。</p>
         </div>
         <div class="frame-box is-after">
-          <div class="frame-cap"><span class="tag-a">修正後・インパクト</span><span>現行質感×骨格ガイド</span></div>
-          <img src="images/after_golf_impact.webp" alt="ゴルフ インパクト 修正後" />
-          <p class="frame-note">広い足幅で地面を踏み、左ひじ真っすぐのままボール真後ろへ入ります。<br /><span style="color:var(--gold);">※動画化する際は、インパクトでの骨盤の開き（左向き）をさらに強めてアドレスとの差を明確にします。</span></p>
+          <div class="frame-cap"><span class="tag-a">修正後・インパクト</span><span>強化版</span></div>
+          <img src="images/after_golf_impact.webp?v=3" alt="ゴルフ インパクト 強化版" loading="lazy" />
+          <p class="frame-note">右かかとを浮かせて右ひざを内側へ送り込み、骨盤が左へ開いたインパクト。左ひじ真っすぐ・右肩低めでボール真後ろを捉えます。</p>
         </div>
       </div>
     </article>
 
     <article class="card">
       <div class="cmp-head">
-        <h3>2. 手首・前腕（現行 #14）</h3>
-        <span class="sub">上腕うしろの誤着色をなくし、前腕だけ正確に色分け</span>
+        <h3>2. 手首・前腕（現行 #6・動画化済）</h3>
+        <span class="sub">上腕うしろの誤着色をゼロに修正</span>
       </div>
       <div class="cmp-grid">
         <div class="frame-box">
           <div class="frame-cap"><span class="tag-b">修正前（現行）</span><span>4.2秒付近</span></div>
-          <img src="images/before_wrist_peak.webp" alt="手首前腕 修正前" />
+          <img src="images/before_wrist_peak.webp" alt="手首前腕 修正前" loading="lazy" />
           <p class="frame-note">動かしているのは手首なのに、上腕のうしろ（三頭筋）まで青く塗られていました。</p>
         </div>
         <div class="frame-box is-after">
-          <div class="frame-cap"><span class="tag-a">修正後</span><span>現行質感×誤着色ゼロ</span></div>
-          <img src="images/after_wrist_forearm.webp" alt="手首前腕 修正後" />
-          <p class="frame-note">上腕はニュートラルに戻し、前腕の外側（伸張・青）と内側（短縮・赤）だけ正確に表示。</p>
+          <div class="frame-cap"><span class="tag-a">修正後</span><span>誤着色ゼロ</span></div>
+          <img src="images/after_wrist_forearm.webp?v=2" alt="手首前腕 修正後" loading="lazy" />
+          <p class="frame-note">上腕は無着色に戻し、前腕の外側（伸張・青）と内側（短縮・赤）だけ正確に色分け。</p>
         </div>
       </div>
     </article>
 
     <article class="card">
       <div class="cmp-head">
-        <h3>3. スクワット（下降ブレーキ局面）</h3>
-        <span class="sub">全身の深いしゃがみ・両足裏ベタ接地・遠心性の伸び</span>
+        <h3>3. 座り・足組み（現行 #14・静止画修正済）</h3>
+        <span class="sub">実物スツール＋実際に脚を組み左足裏フラット接地</span>
+      </div>
+      <div class="cmp-grid">
+        <div class="frame-box">
+          <div class="frame-cap"><span class="tag-b">修正前（現行）</span><span>4.5秒付近</span></div>
+          <img src="images/before_sitting_peak.webp" alt="座り足組み 修正前" loading="lazy" />
+          <p class="frame-note">椅子がなく空中に浮いて座り、脚も組まず空中で少し上げただけでした。</p>
+        </div>
+        <div class="frame-box is-after">
+          <div class="frame-cap"><span class="tag-a">修正後・開始</span><span>実物スツール</span></div>
+          <img src="images/after_sitting_start.webp" alt="座り足組み 開始" loading="lazy" />
+          <p class="frame-note">黒い実物スツールに安定して座り、両足裏を床へ平らに置いたニュートラル姿勢。</p>
+        </div>
+        <div class="frame-box is-after">
+          <div class="frame-cap"><span class="tag-a">修正後・足組み</span><span>6項目合格</span></div>
+          <img src="images/after_sitting_peak.webp" alt="座り足組み 修正後" loading="lazy" />
+          <p class="frame-note">右脚を左ももの上へしっかり乗せて組み、左足裏は床へ接地。右の付け根前が赤、支える左のお尻外側〜腰横が青。</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="cmp-head">
+        <h3>4. 椅子から立つ（現行 #18・動画化済）</h3>
+        <span class="sub">座面から完全に立ち上がり直立まで表現</span>
+      </div>
+      <div class="cmp-grid">
+        <div class="frame-box">
+          <div class="frame-cap"><span class="tag-b">修正前（現行）</span><span>4.0秒付近</span></div>
+          <img src="images/before_chair_stand_peak.webp" alt="椅子から立つ 修正前" loading="lazy" />
+          <p class="frame-note">座ったまま少し前傾するだけで、最後まで立ち上がっていませんでした。</p>
+        </div>
+        <div class="frame-box is-after">
+          <div class="frame-cap"><span class="tag-a">修正後・開始</span><span>実物スツール</span></div>
+          <img src="images/after_chair_stand_start.webp" alt="椅子から立つ 開始" loading="lazy" />
+          <p class="frame-note">同じ位置にスツールを固定して真横アングルで座り状態を確保。</p>
+        </div>
+        <div class="frame-box is-after">
+          <div class="frame-cap"><span class="tag-a">修正後・立ち上がり完了</span><span>直立</span></div>
+          <img src="images/after_chair_stand_peak.webp" alt="椅子から立つ 修正後" loading="lazy" />
+          <p class="frame-note">スツールを後ろに残して完全に直立し、お尻とスツールの間に明確なすき間。お尻〜もも裏（青）と前側（赤系）を整理。</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="cmp-head">
+        <h3>5. 重い物の持ち上げ（現行 #17・動画化済）</h3>
+        <span class="sub">実物の段ボール箱を両手で持って床から持ち上げ</span>
+      </div>
+      <div class="cmp-grid">
+        <div class="frame-box">
+          <div class="frame-cap"><span class="tag-b">修正前（現行）</span><span>4.0秒付近</span></div>
+          <img src="images/before_heavy_lift_peak.webp" alt="重い物持ち上げ 修正前" loading="lazy" />
+          <p class="frame-note">箱も荷物もなく、手ぶらで中腰のままになっていました。</p>
+        </div>
+        <div class="frame-box is-after">
+          <div class="frame-cap"><span class="tag-a">修正後・開始</span><span>実物段ボール</span></div>
+          <img src="images/after_heavy_lift_start.webp" alt="重い物持ち上げ 開始" loading="lazy" />
+          <p class="frame-note">足元の床に置いた無地の段ボール箱と直立姿勢からスタート。</p>
+        </div>
+        <div class="frame-box is-after">
+          <div class="frame-cap"><span class="tag-a">修正後・持ち上げ</span><span>6項目合格</span></div>
+          <img src="images/after_heavy_lift_peak.webp" alt="重い物持ち上げ 修正後" loading="lazy" />
+          <p class="frame-note">両手で箱をしっかり握って床から浮かせ、腰うしろ〜お尻〜もも裏が青、付け根前が赤に分かれます。</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="cmp-head">
+        <h3>6. 前屈・前かがみ腰（現行 #12・静止画修正済）</h3>
+        <span class="sub">深い角度まで折り畳み、手先をすね付近へ</span>
+      </div>
+      <div class="cmp-grid">
+        <div class="frame-box">
+          <div class="frame-cap"><span class="tag-b">修正前（現行）</span><span>4.2秒付近</span></div>
+          <img src="images/before_forward_bend_peak.webp" alt="前屈 修正前" loading="lazy" />
+          <p class="frame-note">10度ほどしか前に倒れず、前屈に見えませんでした。</p>
+        </div>
+        <div class="frame-box is-after">
+          <div class="frame-cap"><span class="tag-a">修正後・深前屈</span><span>6項目合格</span></div>
+          <img src="images/after_forward_bend_peak.webp" alt="前屈 修正後" loading="lazy" />
+          <p class="frame-note">股関節と背中から深く倒れ、両腕がすね付近まで垂れる明確な前屈。両足裏フラット接地でもも裏〜腰うしろが青。</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="cmp-head">
+        <h3>7. 足がつる・ふくらはぎ（現行 #25・静止画修正済）</h3>
+        <span class="sub">前ももの誤着色を消し、つま先接地でかかと引き上げ</span>
+      </div>
+      <div class="cmp-grid">
+        <div class="frame-box">
+          <div class="frame-cap"><span class="tag-b">修正前（現行）</span><span>4.2秒付近</span></div>
+          <img src="images/before_cramp_peak.webp" alt="足がつる 修正前" loading="lazy" />
+          <p class="frame-note">ふくらはぎの話なのに前もも全体が青く、足も不自然に浮いていました。</p>
+        </div>
+        <div class="frame-box is-after">
+          <div class="frame-cap"><span class="tag-a">修正後・つま先接地</span><span>誤着色ゼロ</span></div>
+          <img src="images/after_cramp_peak.webp" alt="足がつる 修正後" loading="lazy" />
+          <p class="frame-note">足指を床に着けたままかかとを引き上げ。前ももは無着色に戻し、前すね〜足の甲が青、足裏が赤に明確分離。<br /><span class="note-gold">※動画化の際はふくらはぎ裏側の赤味もさらに強めます。</span></p>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="cmp-head">
+        <h3>8. 食いしばり・浅い呼吸（現行 #5・静止画修正済）</h3>
+        <span class="sub">腕や肩うしろの誤着色を消し、あご〜首に限定</span>
+      </div>
+      <div class="cmp-grid">
+        <div class="frame-box">
+          <div class="frame-cap"><span class="tag-b">修正前（現行）</span><span>2.3秒付近</span></div>
+          <img src="images/before_jaw_breath_peak.webp" alt="食いしばり 修正前" loading="lazy" />
+          <p class="frame-note">あごの動きなのに、二の腕や肩のうしろ全体が青く誤着色されていました。</p>
+        </div>
+        <div class="frame-box is-after">
+          <div class="frame-cap"><span class="tag-a">修正後</span><span>誤着色ゼロ</span></div>
+          <img src="images/after_jaw_breath_peak.webp" alt="食いしばり 修正後" loading="lazy" />
+          <p class="frame-note">肩・二の腕うしろを完全に無着色へ戻し、首うしろ（青）とこめかみ・あご・首前（赤系）に正確に限定。</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="cmp-head">
+        <h3>9. 片側持ち・抱っこ（現行 #15・静止画修正済）</h3>
+        <span class="sub">実物トートバッグ＋左半身の塗りつぶし青化を撤廃</span>
+      </div>
+      <div class="cmp-grid">
+        <div class="frame-box">
+          <div class="frame-cap"><span class="tag-b">修正前（現行）</span><span>4.5秒付近</span></div>
+          <img src="images/before_side_carry_peak.webp" alt="片側持ち 修正前" loading="lazy" />
+          <p class="frame-note">バッグがなく手ぶらのまま、左腕〜背中〜お尻まで塗りつぶし状に青くなっていました。</p>
+        </div>
+        <div class="frame-box is-after">
+          <div class="frame-cap"><span class="tag-a">修正後・開始</span><span>実物トート</span></div>
+          <img src="images/after_side_carry_start.webp" alt="片側持ち 開始" loading="lazy" />
+          <p class="frame-note">右手に無地の黒いトートバッグを持ち、肩と骨盤が水平な基準姿勢。</p>
+        </div>
+        <div class="frame-box is-after">
+          <div class="frame-cap"><span class="tag-a">修正後・片側負荷</span><span>色漏れゼロ</span></div>
+          <img src="images/after_side_carry_peak.webp" alt="片側持ち 修正後" loading="lazy" />
+          <p class="frame-note">左腕・左手・ふくらはぎは無着色のまま、伸びる左わき腹とお尻外側だけ青く局所化。<br /><span class="note-gold">※動画化の際は右肩の下がりと骨盤の左シフトをさらに強めます。</span></p>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="cmp-head">
+        <h3>10. スクワット（下降局面・参考 #27・静止画修正済）</h3>
+        <span class="sub">胸の前で両手を握る自然なフォーム・両足裏全面接地</span>
       </div>
       <div class="cmp-grid">
         <div class="frame-box">
           <div class="frame-cap"><span class="tag-b">参考：現行 #27</span><span>膝の内入り拡大のみ</span></div>
-          <img src="images/before_squat_peak.webp" alt="スクワット 現行参考" />
+          <img src="images/before_squat_peak.webp" alt="スクワット 現行参考" loading="lazy" />
           <p class="frame-note">現行では全身のしゃがみ局面がなく、膝の内入りだけ切り抜かれていました。</p>
         </div>
         <div class="frame-box is-after">
-          <div class="frame-cap"><span class="tag-a">修正後・最下点</span><span>現行質感×全身骨格</span></div>
-          <img src="images/after_squat_bottom.webp?v=2" alt="スクワット 最下点 修正後" />
+          <div class="frame-cap"><span class="tag-a">修正後・最下点</span><span>自然な手元</span></div>
+          <img src="images/after_squat_bottom.webp?v=2" alt="スクワット 最下点 修正後" loading="lazy" />
           <p class="frame-note">胸の前で両手を握り合わせた自然なスクワット姿勢で、足幅・ひざの向き・両足裏の全面接地を正しく表現しています（お尻の外側〜うしろ側が伸びて青みがかる局面）。</p>
         </div>
       </div>
     </article>
 
     <section aria-labelledby="audit-30-title">
-      <h2 class="section-title" id="audit-30-title">全30動作・人の目総点検の結果（優先修正リスト）</h2>
+      <h2 class="section-title" id="audit-30-title">全30動作・人の目総点検と対応状況</h2>
       <div class="audit-toolbar">
-        <p>現行30動作のコマ一覧を「手元と小物・動作のやり切り・カメラ角度・接地・色漏れ・3秒で分かるか」の6項目で目視点検しました。違和感が出やすい順に並べています。</p>
-        <a class="btn-ghost" href="https://promisefree-cmyk.github.io/trip/anatomy-dailies/" target="_blank" rel="noopener">全30動作のコマ一覧を見る →</a>
+        <p>現行30動作を「手元と小物・動作のやり切り・カメラ角度・接地・色漏れ・3秒で分かるか」の6項目で見直し、進み具合ごとに整理しました。</p>
+        <a class="btn-ghost" href="https://promisefree-cmyk.github.io/trip/anatomy-dailies/" target="_blank" rel="noopener">現行30動作のコマ一覧を見る →</a>
       </div>
       <div class="audit-summary">
-        <div class="audit-stat severe"><span class="lbl">最優先で直す</span><span class="num">8<span style="font-size:13px;margin-left:2px;">本</span></span></div>
-        <div class="audit-stat mid"><span class="lbl">中程度の手直し</span><span class="num">9<span style="font-size:13px;margin-left:2px;">本</span></span></div>
-        <div class="audit-stat good"><span class="lbl">このまま活かせる</span><span class="num">13<span style="font-size:13px;margin-left:2px;">本</span></span></div>
+        <div class="audit-stat done"><span class="lbl">動画＆静止画で修正済</span><span class="num">4<span style="font-size:13px;margin-left:2px;">本</span></span></div>
+        <div class="audit-stat kf"><span class="lbl">静止画を修正済</span><span class="num">6<span style="font-size:13px;margin-left:2px;">本</span></span></div>
+        <div class="audit-stat mid"><span class="lbl">中程度候補 ／ 良好維持</span><span class="num">8 / 12<span style="font-size:13px;margin-left:2px;">本</span></span></div>
       </div>
 
-      <article class="audit-card severe">
+      <article class="audit-card done">
         <div class="audit-head">
-          <h3>最優先で直す8本（即違和感が出やすい）</h3>
-          <span class="audit-badge severe">重症・優先対応</span>
+          <h3>動画試作＆6項目チェック合格（4本）</h3>
+          <span class="audit-badge done">上で再生確認できます</span>
         </div>
         <ul class="audit-list">
-          <li data-motion="sitting"><strong>1. 座り・足組み：</strong>椅子がなく空中に浮いて座り、足も組まずに空中で上げただけになっています。</li>
-          <li data-motion="chair_stand"><strong>2. 椅子から立つ：</strong>座ったまま少し前へ傾くだけで、最後まで立ち上がっていません。</li>
-          <li data-motion="heavy_lift"><strong>3. 重い物を持ち上げる：</strong>箱も荷物もなく、手ぶらで中腰のままになっています。</li>
-          <li data-motion="forward_bend"><strong>4. 前屈：</strong>10度ほどしか前に倒れず、前屈に見えません。</li>
-          <li data-motion="cramp"><strong>5. 足がつる：</strong>ふくらはぎの話なのに前もも全体が青く、足も不自然に浮いています。</li>
-          <li data-motion="wrist_forearm"><strong>6. 手首・前腕：</strong>無関係な二の腕うしろ（三頭筋）まで青く誤着色されています。<span class="audit-note-tag">上の2番で修正案作成済</span></li>
-          <li data-motion="jaw_breath"><strong>7. 食いしばり・呼吸：</strong>あごの動きなのに、二の腕や肩のうしろ全体が青く誤着色されています。</li>
-          <li data-motion="side_carry"><strong>8. 片側持ち：</strong>バッグも荷物もなく手ぶらで、左半身（腕〜背中〜お尻）が塗りつぶし状に青くなっています。</li>
+          <li data-motion="golf_swing"><strong>ゴルフスイング：</strong>左ひじ真っすぐ・右かかと浮き・骨盤左開きで前向き動画化済。</li>
+          <li data-motion="wrist_forearm"><strong>手首・前腕：</strong>二の腕うしろの誤着色を消し、前腕だけに絞って動画化済。</li>
+          <li data-motion="chair_stand"><strong>椅子から立つ：</strong>実物スツールを残したまま完全に直立するまで動画化済。</li>
+          <li data-motion="heavy_lift"><strong>重い物の持ち上げ：</strong>実物の段ボール箱を両手で握り床から持ち上げる動きを動画化済。</li>
+        </ul>
+      </article>
+
+      <article class="audit-card kf">
+        <div class="audit-head">
+          <h3>静止画キーフレーム修正＆6項目合格（6本・次で動画化可能）</h3>
+          <span class="audit-badge kf">承認後に動画化</span>
+        </div>
+        <ul class="audit-list">
+          <li data-motion="sitting"><strong>座り・足組み：</strong>実物スツール上で右脚を左ももの上へ組み、左足裏フラット接地へ修正済。</li>
+          <li data-motion="forward_bend"><strong>前屈：</strong>股関節と背中から深く倒れ、手先がすね付近へ届く角度へ修正済。</li>
+          <li data-motion="cramp"><strong>足がつる：</strong>前ももの誤着色を消し、つま先接地でかかとを引き上げる形へ修正済。</li>
+          <li data-motion="jaw_breath"><strong>食いしばり・呼吸：</strong>腕・肩うしろの色漏れを消し、あご〜首へ正確に限定済。</li>
+          <li data-motion="side_carry"><strong>片側持ち：</strong>実物トートバッグを追加し、左半身の塗りつぶし青化を撤廃済。</li>
+          <li data-motion="squat_valgus"><strong>スクワット（全身版）：</strong>胸の前で両手を握り合わせた自然な姿勢と両足裏接地へ修正済。</li>
         </ul>
       </article>
 
       <article class="audit-card mid">
         <div class="audit-head">
-          <h3>中程度・手直しで一段良くなる9本</h3>
+          <h3>中程度・次に手直しすると一段良くなる8本</h3>
           <span class="audit-badge mid">フォーム・構図・色漏れ</span>
         </div>
         <ul class="audit-list">
-          <li data-motion="golf_swing"><strong>ゴルフスイング：</strong>骨盤が正面固定のまま腕だけ引いています。<span class="audit-note-tag">上の1番で修正案作成済・動画化時に骨盤の左開きを強化</span></li>
           <li data-motion="rounded_shoulder"><strong>巻き肩：</strong>二の腕うしろへ青い色が漏れています。</li>
           <li data-motion="sofa_slouch"><strong>ソファー腰：</strong>ソファーではなく硬い四角いイスで、二の腕うしろへ青い色が漏れています。</li>
           <li data-motion="knee_in"><strong>階段の膝内入り：</strong>真横からのカメラで内入りが見えず、ほぼ静止しています。</li>
           <li data-motion="trunk_twist"><strong>体幹ひねり：</strong>腕を気をつけのまま首だけ少し横を向いています。</li>
           <li data-motion="frozen_shoulder"><strong>四十肩・片腕上げ：</strong>真上まで楽々上がり切ってしまい、引っかかりに見えません。</li>
-          <li data-motion="runner_knee"><strong>ランナー膝：</strong>動きがほぼ静止画に近く、走りや負担の瞬間が伝わりにくいです。</li>
+          <li data-motion="runner_knee"><strong>ランナー膝：</strong>動きがほぼ静止画に近く、負担の瞬間が伝わりにくいです。</li>
           <li data-motion="sciatica"><strong>お尻の張り：</strong>動きがほぼ静止画に近く、変化が分かりにくいです。</li>
           <li data-motion="side_sleep"><strong>横向き寝：</strong>下半身が切れて腰のねじれが見えず、やや腹ばい気味に見えます。</li>
         </ul>
@@ -399,7 +659,7 @@
 
       <article class="audit-card good">
         <div class="audit-head">
-          <h3>このまま活かせる良好な13本</h3>
+          <h3>このまま活かせる良好な12本</h3>
           <span class="audit-badge good">現行品質OK</span>
         </div>
         <ul class="good-chips">
@@ -415,7 +675,6 @@
           <li data-motion="flat_foot">扁平足</li>
           <li data-motion="o_x_leg">O脚・X脚</li>
           <li data-motion="agura_hip">あぐら</li>
-          <li data-motion="squat_valgus">スクワット膝内入り拡大（※全身版は上の3番で修正案作成済）</li>
         </ul>
       </article>
     </section>
@@ -436,7 +695,6 @@
       </div>
     </div>
     <section>
-      
       <article class="card script-card">
         <div class="script-head">
           <div>
