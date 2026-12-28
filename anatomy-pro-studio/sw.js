@@ -1,5 +1,5 @@
-const ASSET_VERSION = '20261228v28pro30';
-const CACHE_NAME = 'rooton-pro-studio-v28-swayback';
+const ASSET_VERSION = '20261228v29sev8b';
+const CACHE_NAME = 'rooton-pro-studio-v29-sev8b';
 
 const SHELL_ASSETS = [
   './',
