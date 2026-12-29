@@ -198,6 +198,10 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
       gap: 6px;
+      flex-shrink: 0;
+    }
+    .active-card > * {
+      flex-shrink: 0;
     }
     .photo-strip[hidden] { display: none; }
     .photo-card {
@@ -1058,8 +1062,19 @@
         if (!s || !activeSubMarkers.length) return;
         const mainPt = map.latLngToContainerPoint([s.lat, s.lng]);
         const occupied = [{ l: mainPt.x - 28, t: mainPt.y - 28, r: mainPt.x + 28, b: mainPt.y + 28 }];
+        const mapRect = map.getContainer().getBoundingClientRect();
+        const legendEl = document.querySelector(".map-legend");
+        if (legendEl) {
+          const lr = legendEl.getBoundingClientRect();
+          occupied.push({
+            l: lr.left - mapRect.left - 4,
+            t: lr.top - mapRect.top - 4,
+            r: lr.right - mapRect.left + 4,
+            b: lr.bottom - mapRect.top + 4
+          });
+        }
         const size = map.getSize();
-        const padX = 12, padY = 12;
+        const padX = 12, padTop = 12, padBottom = window.innerWidth <= 820 ? 54 : 16;
 
         const items = activeSubMarkers.map((item) => {
           const el = item.marker.getElement();
@@ -1088,7 +1103,7 @@
             const cx = pt.x + dx;
             const cy = pt.y + dy;
             const rect = { l: cx - w / 2, t: cy - h / 2, r: cx + w / 2, b: cy + h / 2 };
-            const inView = rect.l >= padX && rect.r <= size.x - padX && rect.t >= padY && rect.b <= size.y - padY;
+            const inView = rect.l >= padX && rect.r <= size.x - padX && rect.t >= padTop && rect.b <= size.y - padBottom;
             const hit = occupied.some((o) => rectOverlap(rect, o, 5));
             if (!hit && inView) { best = [dx, dy]; bestRect = rect; break; }
             if (!hit && !bestRect) { best = [dx, dy]; bestRect = rect; }
@@ -1139,13 +1154,18 @@
         const s = STEPS[currentStep - 1];
         if (!s) return;
         map.closePopup();
+        map.invalidateSize({ animate: false });
+        const isMob = window.innerWidth <= 820;
+        const optsBase = isMob
+          ? { paddingTopLeft: [26, 48], paddingBottomRight: [26, 60], maxZoom: 16 }
+          : { padding: [65, 65], maxZoom: 16 };
         if (s.subs && s.subs.length) {
           const pts = [[s.lat, s.lng], ...s.subs.map((x) => [x.lat, x.lng])];
           const b = L.latLngBounds(pts);
           if (animate) {
-            map.flyToBounds(b, { padding: [65, 65], maxZoom: 16, duration: 0.65 });
+            map.flyToBounds(b, { ...optsBase, duration: 0.65 });
           } else {
-            map.fitBounds(b, { padding: [65, 65], maxZoom: 16 });
+            map.fitBounds(b, optsBase);
           }
         } else {
           if (animate) {
@@ -1369,9 +1389,14 @@
 
       // Initialize without animation
       goToStep(currentStep, false);
+      setTimeout(() => {
+        map.invalidateSize({ animate: false });
+        focusCurrentMap(false);
+        layoutSubPinLabels();
+      }, 150);
 
       window.__gta6State = {
-        version: "gta6_emerus_v1",
+        version: "gta6_emerus_v2",
         getStep: () => currentStep,
         goToStep
       };
