@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>可愛い女の子 3Dモデル一覧ギャラリー</title>
+<style>
+  :root {
+    --bg: #0A0E0D;
+    --surface: #121816;
+    --surface-2: #18201D;
+    --border: rgba(230, 201, 131, 0.16);
+    --border-strong: rgba(230, 201, 131, 0.42);
+    --gold: #E6C983;
+    --gold-soft: rgba(230, 201, 131, 0.14);
+    --text: #F4F5F2;
+    --muted: #9AA6A0;
+    --radius: 16px;
+    --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: radial-gradient(1200px 600px at 50% -10%, rgba(230, 201, 131, 0.08), transparent 60%), var(--bg);
+    color: var(--text);
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+
+  header {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 26px 20px 14px;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: var(--gold-soft);
+    border: 1px solid var(--border);
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  h1 {
+    margin: 0 0 6px;
+    font-size: clamp(22px, 3.6vw, 32px);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--text);
+  }
+  .subtitle {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13.5px;
+  }
+
+  .toolbar-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(10, 14, 13, 0.90);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid rgba(255,255,255,0.04);
+    border-bottom: 1px solid var(--border);
+  }
+  .toolbar {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 8px;
+    scrollbar-width: none;
+    max-width: 100%;
+    padding-bottom: 2px;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: 0 0 auto;
+    appearance: none;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .tab:hover { border-color: var(--border-strong); color: var(--text); }
+  .tab.active {
+    background: var(--gold);
+    color: #101412;
+    border-color: var(--gold);
+  }
+  .tab .cnt {
+    font-size: 11px;
+    opacity: 0.8;
+    font-weight: 700;
+  }
+  .view-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+  }
+  .btn-ghost {
+    appearance: none;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    white-space: nowrap;
+  }
+  .btn-ghost:hover { border-color: var(--border-strong); color: var(--gold); }
+  .btn-ghost.active {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: var(--gold-soft);
+  }
+
+  main {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 20px 20px 110px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    grid-auto-flow: dense;
+    gap: 16px;
+  }
+  .grid.large {
+    grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+    gap: 22px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.28);
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow);
+  }
+  .card.picked {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 1px var(--gold), var(--shadow);
+  }
+  .card.wide {
+    grid-column: span 2;
+  }
+
+  .media-box {
+    position: relative;
+    background: #060807;
+    cursor: zoom-in;
+    overflow: hidden;
+    aspect-ratio: 9 / 16;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .card.square .media-box,
+  .card[data-id="M05"] .media-box,
+  .card[data-id="M06"] .media-box,
+  .card[data-id="M07"] .media-box,
+  .card[data-id="M08"] .media-box {
+    background: #E2E5E7;
+  }
+  .card.wide .media-box {
+    aspect-ratio: 16 / 10;
+    background: #E5E7E9;
+  }
+  .media-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    transition: transform 0.28s ease;
+  }
+  .card.square .media-box img {
+    object-fit: cover;
+    object-position: center 20%;
+  }
+  .card:hover .media-box img {
+    transform: scale(1.02);
+  }
+
+  .card-body {
+    padding: 12px 13px 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 100%);
+    border-top: 1px solid rgba(255,255,255,0.05);
+    flex: 1;
+  }
+  .meta-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .id-pill {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    color: var(--gold);
+    background: var(--gold-soft);
+    border: 1px solid var(--border);
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+  .tag-pill {
+    font-size: 11px;
+    color: var(--muted);
+    background: rgba(255,255,255,0.05);
+    padding: 2px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+  .card-title {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.4;
+  }
+  .card-actions {
+    margin-top: auto;
+    display: flex;
+    gap: 8px;
+    padding-top: 4px;
+  }
+  .act-btn {
+    flex: 1;
+    appearance: none;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: rgba(255,255,255,0.03);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 6px;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .act-btn:hover {
+    border-color: var(--border-strong);
+    color: var(--gold);
+  }
+  .act-btn.pick-btn.picked {
+    background: var(--gold);
+    color: #101412;
+    border-color: var(--gold);
+  }
+
+  .tray {
+    position: fixed;
+    left: 50%;
+    bottom: 18px;
+    transform: translateX(-50%) translateY(120px);
+    z-index: 60;
+    background: rgba(18, 24, 22, 0.96);
+    border: 1px solid var(--border-strong);
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(14px);
+    border-radius: 999px;
+    padding: 10px 14px 10px 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: calc(100vw - 24px);
+    transition: transform 0.24s cubic-bezier(.22,1,.36,1);
+  }
+  .tray.visible { transform: translateX(-50%) translateY(0); }
+  .tray-text {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 44vw;
+  }
+  .tray-text strong { color: var(--gold); }
+  .tray-copy {
+    appearance: none;
+    border: none;
+    background: var(--gold);
+    color: #101412;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 8px 13px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .tray-clear {
+    appearance: none;
+    border: 1px solid rgba(255,255,255,0.16);
+    background: transparent;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 7px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(5, 7, 7, 0.95);
+    backdrop-filter: blur(10px);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .lightbox.open { display: flex; }
+  .lb-stage {
+    position: relative;
+    width: 100%;
+    max-width: 1100px;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .lb-stage img {
+    max-width: 100%;
+    max-height: 76vh;
+    object-fit: contain;
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.7);
+  }
+  .lb-nav {
+    position: fixed;
+    top: 46%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--border-strong);
+    background: rgba(18,24,22,0.88);
+    color: var(--text);
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 105;
+  }
+  .lb-prev { left: 14px; }
+  .lb-next { right: 14px; }
+  .lb-close {
+    position: fixed;
+    top: 14px;
+    right: 14px;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.22);
+    background: rgba(18,24,22,0.92);
+    color: var(--text);
+    font-size: 22px;
+    cursor: pointer;
+    z-index: 106;
+  }
+  .lb-bar {
+    width: 100%;
+    max-width: 900px;
+    margin-top: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .lb-info { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .lb-title { font-size: 14px; font-weight: 700; color: var(--text); }
+  .lb-btns { display: flex; gap: 8px; flex-wrap: nowrap; }
+  .lb-btn {
+    appearance: none;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 8px 13px;
+    border-radius: 9px;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .lb-btn.primary {
+    background: var(--gold);
+    color: #101412;
+    border-color: var(--gold);
+  }
+
+  .toast {
+    position: fixed;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-80px);
+    z-index: 150;
+    background: var(--gold);
+    color: #101412;
+    font-size: 13px;
+    font-weight: 800;
+    padding: 9px 18px;
+    border-radius: 999px;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+    transition: transform 0.22s ease;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 680px) {
+    header { padding: 20px 14px 12px; }
+    .toolbar { padding: 10px 14px; }
+    main { padding: 14px 12px 110px; }
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .grid.large {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    .card.wide { grid-column: span 2; }
+    .grid.large .card.wide { grid-column: span 1; }
+    .card-body { padding: 9px 10px 10px; gap: 6px; }
+    .card-title { font-size: 12px; }
+    .act-btn { font-size: 11px; padding: 6px 4px; }
+    .lb-nav { width: 38px; height: 38px; font-size: 18px; }
+    .lb-prev { left: 8px; }
+    .lb-next { right: 8px; }
+    .lb-bar { padding: 11px 12px; }
+    .lb-btns {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      width: 100%;
+      gap: 7px;
+    }
+    .lb-btn { font-size: 11.5px; padding: 8px 6px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">MODEL ARCHIVE · 全63点</div>
+  <h1>可愛い女の子 3Dモデル一覧</h1>
+  <p class="subtitle">タップで拡大・複数選択して番号をまとめてコピーできます。使いたい番号（例：M01・M14）をそのままお伝えください。</p>
+</header>
+
+<div class="toolbar-wrap">
+  <div class="toolbar">
+    <div class="tabs" id="tabs"></div>
+    <div class="view-controls">
+      <button class="btn-ghost active" id="btnCompact" type="button">並べて比較</button>
+      <button class="btn-ghost" id="btnLarge" type="button">大きく表示</button>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="grid" id="grid"></div>
+</main>
+
+<div class="tray" id="tray">
+  <div class="tray-text" id="trayText"></div>
+  <button class="tray-copy" id="trayCopy" type="button">番号をコピー</button>
+  <button class="tray-clear" id="trayClear" type="button">解除</button>
+</div>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lb-close" id="lbClose" type="button" aria-label="閉じる">×</button>
+  <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="前へ">‹</button>
+  <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="次へ">›</button>
+  <div class="lb-stage" id="lbStage">
+    <img id="lbImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
+  </div>
+  <div class="lb-bar">
+    <div class="lb-info">
+      <span class="id-pill" id="lbId"></span>
+      <span class="tag-pill" id="lbTag"></span>
+      <span class="lb-title" id="lbTitle"></span>
+    </div>
+    <div class="lb-btns">
+      <button class="lb-btn" id="lbPick" type="button">候補に追加</button>
+      <button class="lb-btn" id="lbCopy" type="button">番号コピー</button>
+      <a class="lb-btn primary" id="lbDl" href="#" download>画像を保存</a>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">コピーしました</div>
+
+<script>
+const ITEMS = [{"id": "M01", "cat": "master", "title": "基準・ヨガマット全身（明るい部屋）", "tag": "全身基準", "src": "img/m01.webp", "w": 540, "h": 960, "wide": false, "square": false}, {"id": "M02", "cat": "master", "title": "顔アップ基準マスター", "tag": "顔アップ", "src": "img/m02.webp", "w": 960, "h": 960, "wide": false, "square": true}, {"id": "M03", "cat": "master", "title": "4方向ターンアラウンド一覧（白背景）", "tag": "4方向シート", "src": "img/m03.webp", "w": 1280, "h": 714, "wide": true, "square": false}, {"id": "M04", "cat": "master", "title": "セルフケア6ポーズ一覧シート", "tag": "6ポーズ", "src": "img/m04.webp", "w": 1264, "h": 848, "wide": true, "square": false}, {"id": "M05", "cat": "master", "title": "白背景・正面（切り出し）", "tag": "4方向・正面", "src": "img/m05.webp", "w": 720, "h": 960, "wide": false, "square": false}, {"id": "M06", "cat": "master", "title": "白背景・斜め（切り出し）", "tag": "4方向・斜め", "src": "img/m06.webp", "w": 720, "h": 960, "wide": false, "square": false}, {"id": "M07", "cat": "master", "title": "白背景・真横（切り出し）", "tag": "4方向・横", "src": "img/m07.webp", "w": 720, "h": 960, "wide": false, "square": false}, {"id": "M08", "cat": "master", "title": "白背景・背面（切り出し）", "tag": "4方向・背面", "src": "img/m08.webp", "w": 720, "h": 960, "wide": false, "square": false}, {"id": "M09", "cat": "master", "title": "黒スタジオ・クリーム定番ウェア", "tag": "衣装・定番", "src": "img/m09.webp", "w": 540, "h": 960, "wide": false, "square": false}, {"id": "M10", "cat": "master", "title": "黒スタジオ・マットブラックウェア", "tag": "衣装・黒", "src": "img/m10.webp", "w": 540, "h": 960, "wide": false, "square": false}, {"id": "M11", "cat": "master", "title": "黒スタジオ・ダスティローズウェア", "tag": "衣装・ピンク", "src": "img/m11.webp", "w": 540, "h": 960, "wide": false, "square": false}, {"id": "M12", "cat": "master", "title": "黒スタジオ・ミストセージウェア", "tag": "衣装・セージ", "src": "img/m12.webp", "w": 540, "h": 960, "wide": false, "square": false}, {"id": "M13", "cat": "master", "title": "黒スタジオ・オフィスウェア", "tag": "衣装・オフィス", "src": "img/m13.webp", "w": 540, "h": 960, "wide": false, "square": false}, {"id": "M14", "cat": "ar_room", "title": "横向き・前後3D筋肉（赤＆青）多層透視", "tag": "3D筋肉層", "src": "img/m14.webp", "w": 535, "h": 960, "wide": false, "square": false}, {"id": "M15", "cat": "ar_room", "title": "横向き・腕〜肩ライン3D筋肉透視", "tag": "3D腕ライン", "src": "img/m15.webp", "w": 535, "h": 960, "wide": false, "square": false}, {"id": "M16", "cat": "ar_room", "title": "横向き全身・股関節〜体幹3D連動ライン", "tag": "3D全身連動", "src": "img/m16.webp", "w": 535, "h": 960, "wide": false, "square": false}, {"id": "M17", "cat": "ar_room", "title": "正面立ち・お腹＆体幹3D筋肉透視", "tag": "3D体幹", "src": "img/m17.webp", "w": 535, "h": 960, "wide": false, "square": false}, {"id": "M18", "cat": "ar_room", "title": "背面座り・首肩3D骨格＆赤ハイライト", "tag": "3D首肩・背面", "src": "img/m18.webp", "w": 535, "h": 960, "wide": false, "square": false}, {"id": "M19", "cat": "ar_room", "title": "正面立ち・肩胸3D骨格＆赤ハイライト", "tag": "3D胸肩・正面", "src": "img/m19.webp", "w": 535, "h": 960, "wide": false, "square": false}, {"id": "M20", "cat": "ar_room", "title": "正面すくめ・鎖骨＆首肩赤3D透視", "tag": "3Dすくめ", "src": "img/m20.webp", "w": 535, "h": 960, "wide": false, "square": false}, {"id": "M21", "cat": "ar_room", "title": "正面アップ・首肩シアン解放3D透視", "tag": "3Dシアン解放", "src": "img/m21.webp", "w": 535, "h": 960, "wide": false, "square": false}, {"id": "M22", "cat": "ar_room", "title": "正面胸開き・鎖骨〜胸シアン3D透視", "tag": "3D胸開き", "src": "img/m22.webp", "w": 535, "h": 960, "wide": false, "square": false}, {"id": "M23", "cat": "ar_room", "title": "正面立ち・肩首赤ハイライト＆光ライン", "tag": "3D肩こわばり", "src": "img/m23.webp", "w": 535, "h": 960, "wide": false, "square": false}, {"id": "M24", "cat": "ar_room", "title": "背面立ち・骨盤〜脚3D骨格＆赤ハイライト", "tag": "3D骨盤〜脚", "src": "img/m24.webp", "w": 535, "h": 960, "wide": false, "square": false}, {"id": "M25", "cat": "ar_room", "title": "横スクワット・お尻シアン3D透視", "tag": "3Dスクワット", "src": "img/m25.webp", "w": 535, "h": 960, "wide": false, "square": false}, {"id": "M26", "cat": "ar_room", "title": "背面立ち・お尻3D筋肉透視A", "tag": "3Dお尻・背面", "src": "img/m26.webp", "w": 535, "h": 960, "wide": false, "square": false}, {"id": "M27", "cat": "ar_room", "title": "背面立ち・お尻3D筋肉透視B", "tag": "3Dお尻・背面", "src": "img/m27.webp", "w": 535, "h": 960, "wide": false, "square": false}, {"id": "M28", "cat": "ar_room", "title": "背面立ち・骨盤3D骨格ライン（白光）", "tag": "3D骨盤骨格", "src": "img/m28.webp", "w": 535, "h": 960, "wide": false, "square": false}, {"id": "M29", "cat": "ar_room", "title": "背面立ち・骨盤3D骨格ライン（控えめ）", "tag": "3D骨盤骨格", "src": "img/m29.webp", "w": 535, "h": 960, "wide": false, "square": false}, {"id": "M30", "cat": "ar_room", "title": "正面立ち・胸まわり赤透視", "tag": "3D胸まわり", "src": "img/m30.webp", "w": 535, "h": 960, "wide": false, "square": false}, {"id": "M31", "cat": "ar_room", "title": "正面胸開き・肩胸シアン淡透視", "tag": "3Dシアン淡", "src": "img/m31.webp", "w": 535, "h": 960, "wide": false, "square": false}, {"id": "M32", "cat": "studio3d", "title": "黒スタジオ・ダンベル腕3D透視（クリーム）", "tag": "トレ3D・腕", "src": "img/m32.webp", "w": 540, "h": 960, "wide": false, "square": false}, {"id": "M33", "cat": "studio3d", "title": "黒スタジオ・ヒップリフト3D透視（ピンク）", "tag": "トレ3D・お尻", "src": "img/m33.webp", "w": 540, "h": 960, "wide": false, "square": false}, {"id": "M34", "cat": "studio3d", "title": "黒スタジオ・スクワット3D透視（セージ）", "tag": "トレ3D・太もも", "src": "img/m34.webp", "w": 540, "h": 960, "wide": false, "square": false}, {"id": "M35", "cat": "studio3d", "title": "黒スタジオ・座り体幹3D透視（オフィス）", "tag": "日常3D・座り", "src": "img/m35.webp", "w": 540, "h": 960, "wide": false, "square": false}, {"id": "M36", "cat": "studio3d", "title": "ガラス透視3D・足組み骨盤＆もも", "tag": "ガラス3D・足組み", "src": "img/m36.webp", "w": 540, "h": 960, "wide": false, "square": false}, {"id": "M37", "cat": "studio3d", "title": "ガラス透視3D・デスク浅い呼吸（正面）", "tag": "ガラス3D・呼吸", "src": "img/m37.webp", "w": 540, "h": 960, "wide": false, "square": false}, {"id": "M38", "cat": "studio3d", "title": "ガラス透視3D・デスク浅い呼吸（うつむき）", "tag": "ガラス3D・首肩", "src": "img/m38.webp", "w": 540, "h": 960, "wide": false, "square": false}, {"id": "M39", "cat": "studio3d", "title": "ガラス透視3D・反り腰立ち（標準）", "tag": "ガラス3D・反り腰", "src": "img/m39.webp", "w": 540, "h": 960, "wide": false, "square": false}, {"id": "M40", "cat": "studio3d", "title": "ガラス透視3D・反り腰立ち（赤強強調）", "tag": "ガラス3D・反り腰強", "src": "img/m40.webp", "w": 540, "h": 960, "wide": false, "square": false}, {"id": "M41", "cat": "studio3d", "title": "黒スタジオ・横向き寝の肩3D透視", "tag": "日常3D・睡眠肩", "src": "img/m41.webp", "w": 540, "h": 960, "wide": false, "square": false}, {"id": "M42", "cat": "studio3d", "title": "黒スタジオ・首肩こわばり3D透視", "tag": "日常3D・首肩", "src": "img/m42.webp", "w": 540, "h": 960, "wide": false, "square": false}, {"id": "M43", "cat": "poses", "title": "明るい部屋・素体立ち（基準ポーズ）", "tag": "部屋・素体", "src": "img/m43.webp", "w": 535, "h": 960, "wide": false, "square": false}, {"id": "M44", "cat": "poses", "title": "明るい部屋・肩淡シアン立ちA", "tag": "部屋・立ち", "src": "img/m44.webp", "w": 535, "h": 960, "wide": false, "square": false}, {"id": "M45", "cat": "poses", "title": "明るい部屋・首押さえ座りポーズ", "tag": "部屋・首ケア", "src": "img/m45.webp", "w": 535, "h": 960, "wide": false, "square": false}, {"id": "M46", "cat": "poses", "title": "明るい部屋・両手胸当て座りポーズ", "tag": "部屋・胸ケア", "src": "img/m46.webp", "w": 535, "h": 960, "wide": false, "square": false}, {"id": "M47", "cat": "poses", "title": "明るい部屋・肩まわし座りポーズ", "tag": "部屋・肩回し", "src": "img/m47.webp", "w": 535, "h": 960, "wide": false, "square": false}, {"id": "M48", "cat": "poses", "title": "明るい部屋・腰手当て座りポーズ", "tag": "部屋・腰ケア", "src": "img/m48.webp", "w": 535, "h": 960, "wide": false, "square": false}, {"id": "M49", "cat": "poses", "title": "明るい部屋・お腹ひねり座りポーズ", "tag": "部屋・体幹ケア", "src": "img/m49.webp", "w": 535, "h": 960, "wide": false, "square": false}, {"id": "M50", "cat": "poses", "title": "夕方部屋・クリームウェア正面ひざ立ち", "tag": "夕方部屋・正面", "src": "img/m50.webp", "w": 535, "h": 960, "wide": false, "square": false}, {"id": "M51", "cat": "poses", "title": "夕方部屋・クリームウェア背面立ち", "tag": "夕方部屋・背面", "src": "img/m51.webp", "w": 535, "h": 960, "wide": false, "square": false}, {"id": "M52", "cat": "poses", "title": "夕方部屋・クリームウェア後ろスクワット", "tag": "夕方部屋・スクワット", "src": "img/m52.webp", "w": 535, "h": 960, "wide": false, "square": false}, {"id": "M53", "cat": "poses", "title": "ダーク部屋・紺ウェア正面モデル", "tag": "ダーク部屋・正面", "src": "img/m53.webp", "w": 535, "h": 960, "wide": false, "square": false}, {"id": "M54", "cat": "poses", "title": "ダーク部屋・紺ウェア背面立ち", "tag": "ダーク部屋・背面", "src": "img/m54.webp", "w": 535, "h": 960, "wide": false, "square": false}, {"id": "M55", "cat": "poses", "title": "ダーク部屋・紺ウェア後ろスクワット", "tag": "ダーク部屋・スクワット", "src": "img/m55.webp", "w": 535, "h": 960, "wide": false, "square": false}, {"id": "M56", "cat": "poses", "title": "ダーク部屋・紺ウェア基準ポートレート", "tag": "ダーク部屋・基準", "src": "img/m56.webp", "w": 535, "h": 960, "wide": false, "square": false}, {"id": "M57", "cat": "poses", "title": "夜の部屋・オリーブウェア全身", "tag": "夜部屋・全身", "src": "img/m57.webp", "w": 540, "h": 960, "wide": false, "square": false}, {"id": "M58", "cat": "poses", "title": "夜の部屋・スクワット実写ポーズ", "tag": "夜部屋・スクワット", "src": "img/m58.webp", "w": 540, "h": 960, "wide": false, "square": false}, {"id": "M59", "cat": "poses", "title": "温泉モデル・正面笑顔マスター", "tag": "温泉・基準", "src": "img/m59.webp", "w": 540, "h": 960, "wide": false, "square": false}, {"id": "M60", "cat": "poses", "title": "温泉モデル・股関節3D骨格透視", "tag": "温泉・3D透視", "src": "img/m60.webp", "w": 540, "h": 960, "wide": false, "square": false}, {"id": "M61", "cat": "poses", "title": "温泉モデル・胸まわり3D骨格透視", "tag": "温泉・3D透視", "src": "img/m61.webp", "w": 540, "h": 960, "wide": false, "square": false}, {"id": "M62", "cat": "poses", "title": "サウナモデル・背骨〜背中3D透視", "tag": "サウナ・3D透視", "src": "img/m62.webp", "w": 540, "h": 960, "wide": false, "square": false}, {"id": "M63", "cat": "poses", "title": "温泉リラックス・自律神経＆体幹3D透視", "tag": "温泉・3D透視", "src": "img/m63.webp", "w": 540, "h": 960, "wide": false, "square": false}];
+const BLANK_GIF = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+
+const CATEGORIES = [
+  { id: "all",      label: "すべて" },
+  { id: "master",   label: "基準モデル・衣装" },
+  { id: "ar_room",  label: "明るい部屋・3D透視" },
+  { id: "studio3d", label: "黒スタジオ・3D透視" },
+  { id: "poses",    label: "ポーズ・別シチュエーション" },
+];
+
+let activeCat = "all";
+let picked = new Set();
+let filtered = [...ITEMS];
+let lbIndex = 0;
+
+const tabsEl = document.getElementById("tabs");
+const gridEl = document.getElementById("grid");
+const trayEl = document.getElementById("tray");
+const trayText = document.getElementById("trayText");
+const toastEl = document.getElementById("toast");
+
+function showToast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add("show");
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => toastEl.classList.remove("show"), 1800);
+}
+
+async function copyText(txt, msg) {
+  try {
+    await navigator.clipboard.writeText(txt);
+    showToast(msg || "コピーしました");
+  } catch {
+    const ta = document.createElement("textarea");
+    ta.value = txt;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    ta.remove();
+    showToast(msg || "コピーしました");
+  }
+}
+
+function renderTabs() {
+  tabsEl.innerHTML = "";
+  for (const c of CATEGORIES) {
+    const cnt = c.id === "all" ? ITEMS.length : ITEMS.filter(x => x.cat === c.id).length;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "tab" + (activeCat === c.id ? " active" : "");
+    btn.innerHTML = `${c.label} <span class="cnt">${cnt}</span>`;
+    btn.addEventListener("click", () => {
+      activeCat = c.id;
+      renderTabs();
+      renderGrid();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+    tabsEl.appendChild(btn);
+  }
+}
+
+function updateTray() {
+  if (picked.size === 0) {
+    trayEl.classList.remove("visible");
+    return;
+  }
+  const ids = [...picked];
+  trayText.innerHTML = `選択中 <strong>${ids.length}点</strong>：${ids.join("・")}`;
+  trayEl.classList.add("visible");
+}
+
+function togglePick(id) {
+  if (picked.has(id)) picked.delete(id);
+  else picked.add(id);
+  updateTray();
+  document.querySelectorAll(`.card[data-id="${id}"]`).forEach(card => {
+    card.classList.toggle("picked", picked.has(id));
+    const b = card.querySelector(".pick-btn");
+    if (b) {
+      b.classList.toggle("picked", picked.has(id));
+      b.textContent = picked.has(id) ? "✓ 選択中" : "候補に選ぶ";
+    }
+  });
+  if (document.getElementById("lightbox").classList.contains("open")) {
+    const cur = filtered[lbIndex];
+    if (cur && cur.id === id) syncLbPick(cur);
+  }
+}
+
+function renderGrid() {
+  filtered = activeCat === "all" ? [...ITEMS] : ITEMS.filter(x => x.cat === activeCat);
+  gridEl.innerHTML = "";
+  const frag = document.createDocumentFragment();
+  filtered.forEach((item, idx) => {
+    const card = document.createElement("article");
+    card.className = "card"
+      + (item.wide ? " wide" : "")
+      + (item.square ? " square" : "")
+      + (picked.has(item.id) ? " picked" : "");
+    card.dataset.id = item.id;
+    card.innerHTML = `
+      <div class="media-box">
+        <img src="${item.src}" alt="${item.id} ${item.title}" loading="${idx < 10 ? 'eager' : 'lazy'}" decoding="async">
+      </div>
+      <div class="card-body">
+        <div class="meta-top">
+          <span class="id-pill">${item.id}</span>
+          <span class="tag-pill">${item.tag}</span>
+        </div>
+        <h2 class="card-title">${item.title}</h2>
+        <div class="card-actions">
+          <button class="act-btn pick-btn ${picked.has(item.id) ? 'picked' : ''}" type="button">${picked.has(item.id) ? '✓ 選択中' : '候補に選ぶ'}</button>
+          <button class="act-btn zoom-btn" type="button">拡大</button>
+        </div>
+      </div>
+    `;
+    card.querySelector(".media-box").addEventListener("click", () => openLightbox(idx));
+    card.querySelector(".zoom-btn").addEventListener("click", () => openLightbox(idx));
+    card.querySelector(".pick-btn").addEventListener("click", () => togglePick(item.id));
+    frag.appendChild(card);
+  });
+  gridEl.appendChild(frag);
+}
+
+const lbEl = document.getElementById("lightbox");
+const lbImg = document.getElementById("lbImg");
+const lbId = document.getElementById("lbId");
+const lbTag = document.getElementById("lbTag");
+const lbTitle = document.getElementById("lbTitle");
+const lbPick = document.getElementById("lbPick");
+const lbCopy = document.getElementById("lbCopy");
+const lbDl = document.getElementById("lbDl");
+
+function syncLbPick(item) {
+  const on = picked.has(item.id);
+  lbPick.textContent = on ? "✓ 候補から外す" : "候補に追加";
+  lbPick.classList.toggle("primary", on);
+}
+
+function showLbItem(idx) {
+  if (!filtered.length) return;
+  lbIndex = (idx + filtered.length) % filtered.length;
+  const item = filtered[lbIndex];
+  lbImg.src = item.src;
+  lbImg.alt = `${item.id} ${item.title}`;
+  lbId.textContent = item.id;
+  lbTag.textContent = item.tag;
+  lbTitle.textContent = item.title;
+  lbDl.href = item.src;
+  lbDl.download = `${item.id}_${item.title}.webp`;
+  syncLbPick(item);
+}
+
+function openLightbox(idx) {
+  showLbItem(idx);
+  lbEl.classList.add("open");
+  lbEl.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+}
+
+function closeLightbox() {
+  lbEl.classList.remove("open");
+  lbEl.setAttribute("aria-hidden", "true");
+  lbImg.src = BLANK_GIF;
+  document.body.style.overflow = "";
+}
+
+document.getElementById("lbClose").addEventListener("click", closeLightbox);
+document.getElementById("lbPrev").addEventListener("click", () => showLbItem(lbIndex - 1));
+document.getElementById("lbNext").addEventListener("click", () => showLbItem(lbIndex + 1));
+document.getElementById("lbStage").addEventListener("click", (e) => {
+  if (e.target.id === "lbStage") closeLightbox();
+});
+lbPick.addEventListener("click", () => {
+  const item = filtered[lbIndex];
+  if (item) togglePick(item.id);
+});
+lbCopy.addEventListener("click", () => {
+  const item = filtered[lbIndex];
+  if (item) copyText(`${item.id}（${item.title}）`, `${item.id} をコピーしました`);
+});
+
+document.addEventListener("keydown", (e) => {
+  if (!lbEl.classList.contains("open")) return;
+  if (e.key === "Escape") closeLightbox();
+  if (e.key === "ArrowLeft") showLbItem(lbIndex - 1);
+  if (e.key === "ArrowRight") showLbItem(lbIndex + 1);
+});
+
+const btnCompact = document.getElementById("btnCompact");
+const btnLarge = document.getElementById("btnLarge");
+btnCompact.addEventListener("click", () => {
+  gridEl.classList.remove("large");
+  btnCompact.classList.add("active");
+  btnLarge.classList.remove("active");
+});
+btnLarge.addEventListener("click", () => {
+  gridEl.classList.add("large");
+  btnLarge.classList.add("active");
+  btnCompact.classList.remove("active");
+});
+
+document.getElementById("trayCopy").addEventListener("click", () => {
+  const list = [...picked].map(id => {
+    const it = ITEMS.find(x => x.id === id);
+    return it ? `${it.id}（${it.title}）` : id;
+  }).join("\n");
+  copyText(list, `${picked.size}点の番号をコピーしました`);
+});
+document.getElementById("trayClear").addEventListener("click", () => {
+  picked.clear();
+  updateTray();
+  renderGrid();
+});
+
+renderTabs();
+renderGrid();
+</script>
+</body>
+</html>
