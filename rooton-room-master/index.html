@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>公式3D施術室マスター｜案1・案3 比較試写室</title>
+<style>
+  :root {
+    --linen: #FAF8F5;
+    --linen-soft: #F2EDE3;
+    --surface: #FFFFFF;
+    --forest: #1B3B2B;
+    --forest-soft: #264D39;
+    --brass: #B88E3E;
+    --brass-soft: rgba(184, 142, 62, 0.16);
+    --ink: #1C2024;
+    --muted: #5A6268;
+    --line: rgba(27, 59, 43, 0.12);
+    --dark-chip: #1F252C;
+    --radius: 16px;
+    --shadow: 0 12px 32px rgba(27, 59, 43, 0.08);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--linen);
+    color: var(--ink);
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 28px 18px 64px;
+  }
+  header.hero-head {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 26px;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    color: var(--brass);
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 22px;
+    height: 1.5px;
+    background: var(--brass);
+    display: inline-block;
+  }
+  h1 {
+    font-family: "Hiragino Mincho ProN", "Yu Mincho", "Shippori Mincho", Georgia, serif;
+    font-size: clamp(24px, 3.8vw, 36px);
+    font-weight: 600;
+    color: var(--forest);
+    margin: 0;
+    line-height: 1.3;
+    letter-spacing: 0.02em;
+  }
+  .lead {
+    margin: 0;
+    color: var(--muted);
+    font-size: 15px;
+    max-width: 720px;
+  }
+
+  /* Interactive A/B Slider Stage */
+  .stage-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 28px;
+  }
+  .stage-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .stage-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--forest);
+  }
+  .stage-sub {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .cam-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .cam-pill {
+    appearance: none;
+    border: 1px solid var(--line);
+    background: var(--linen-soft);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+    min-height: 36px;
+  }
+  .cam-pill.active {
+    background: var(--forest);
+    color: #FAF8F5;
+    border-color: var(--forest);
+  }
+  .compare-legend {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    padding: 0 2px;
+  }
+  .legend-t1 { color: var(--forest); }
+  .legend-t3 { color: var(--dark-chip); }
+  .slider-shell {
+    position: relative;
+    width: 100%;
+    max-width: 980px;
+    margin: 0 auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #1B2025;
+    user-select: none;
+    touch-action: pan-y;
+    cursor: ew-resize;
+  }
+  .slider-shell.is-vertical {
+    aspect-ratio: 9 / 16;
+    max-width: 390px;
+  }
+  .slider-shell img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+    display: block;
+  }
+  .slider-top-layer {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    clip-path: inset(0 50% 0 0);
+  }
+  .slider-divider {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    background: rgba(250, 248, 245, 0.94);
+    box-shadow: 0 0 12px rgba(0,0,0,0.45);
+    transform: translateX(-1px);
+    pointer-events: none;
+  }
+  .slider-knob {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(250, 248, 245, 0.96);
+    border: 2px solid var(--brass);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.32);
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--forest);
+    font-size: 16px;
+    font-weight: 700;
+    pointer-events: none;
+  }
+  .slider-hint {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin: 10px 0 0;
+  }
+
+  /* Mode Tabs */
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 30px 0 18px;
+  }
+  .section-heading {
+    font-family: "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--forest);
+    margin: 0;
+  }
+  .mode-tabs {
+    display: inline-flex;
+    background: var(--linen-soft);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 4px;
+    gap: 4px;
+  }
+  .mode-tab {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 8px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    min-height: 36px;
+    transition: background 0.2s, color 0.2s;
+  }
+  .mode-tab.active {
+    background: var(--forest);
+    color: #FAF8F5;
+  }
+
+  /* Gallery Cards */
+  .gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .angle-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 16px;
+    box-shadow: 0 6px 20px rgba(27, 59, 43, 0.05);
+  }
+  .angle-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+  }
+  .angle-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--forest);
+  }
+  .angle-idx {
+    display: inline-block;
+    min-width: 24px;
+    height: 24px;
+    line-height: 24px;
+    text-align: center;
+    border-radius: 6px;
+    background: var(--brass-soft);
+    color: var(--forest);
+    font-size: 12px;
+    font-weight: 700;
+    margin-right: 8px;
+  }
+  .angle-use {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .pair-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  body[data-mode="t1"] .pair-grid,
+  body[data-mode="t3"] .pair-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  body[data-mode="t1"] .variant[data-theme="t3"],
+  body[data-mode="t3"] .variant[data-theme="t1"] {
+    display: none;
+  }
+  .variant {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .variant-label {
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--ink);
+  }
+  .swatch {
+    width: 11px;
+    height: 11px;
+    border-radius: 3px;
+    display: inline-block;
+    border: 1px solid rgba(0,0,0,0.18);
+  }
+  .swatch.s1 { background: #E9E2D4; }
+  .swatch.s3 { background: #21272F; }
+  .img-btn {
+    border: none;
+    padding: 0;
+    background: #1B2025;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: zoom-in;
+    display: block;
+    width: 100%;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .img-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.14);
+  }
+  .img-btn img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .img-btn.vertical {
+    max-width: 340px;
+    margin: 0 auto;
+  }
+
+  /* Summary Specs */
+  .spec-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 28px;
+  }
+  .spec-box {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px;
+  }
+  .spec-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--brass);
+    letter-spacing: 0.06em;
+    margin-bottom: 6px;
+  }
+  .spec-val {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--forest);
+    margin-bottom: 4px;
+  }
+  .spec-note {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0;
+  }
+  .next-note {
+    margin-top: 22px;
+    background: var(--forest);
+    color: #FAF8F5;
+    border-radius: 16px;
+    padding: 18px 20px;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  .next-note strong {
+    color: #E7CE93;
+  }
+
+  /* Lightbox */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(13, 17, 20, 0.92);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 9999;
+    cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox-inner {
+    max-width: 96vw;
+    max-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .lightbox img {
+    max-width: 96vw;
+    max-height: 82vh;
+    border-radius: 10px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.55);
+  }
+  .lightbox-cap {
+    color: #F2EDE3;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  @media (max-width: 720px) {
+    .wrap { padding: 18px 12px 48px; }
+    .pair-grid { grid-template-columns: minmax(0, 1fr); }
+    .spec-grid { grid-template-columns: minmax(0, 1fr); }
+    .mode-tabs { width: 100%; justify-content: space-between; }
+    .mode-tab { flex: 1; padding: 8px 6px; font-size: 12px; }
+    .stage-card { padding: 12px; }
+    .angle-card { padding: 12px; }
+  }
+</style>
+</head>
+<body data-mode="both">
+<div class="wrap">
+  <header class="hero-head">
+    <div class="eyebrow">Rooton 3D Room Master</div>
+    <h1>公式3D施術室｜案1・案3 比較試写室</h1>
+    <p class="lead">
+      まったく同じ部屋の形・ベッド位置・6つの固定カメラから、<strong>案1「明るいモダン」</strong>と<strong>案3「ダーク・スタジオ」</strong>を描き出しました。壁や窓の位置が毎回ブレないため、このまま本編動画・解説アニメの共通舞台として使い回せます。
+    </p>
+  </header>
+
+  <section class="stage-card" aria-label="スライダー比較">
+    <div class="stage-top">
+      <div class="stage-title">左右に動かして見比べる</div>
+      <div class="stage-sub" id="active-cam-desc">全体・斜め3/4（メイン紹介・サムネ用）</div>
+    </div>
+    <div class="cam-pills" id="cam-pills"></div>
+    <div class="compare-legend">
+      <span class="legend-t1">← 案1：Rooton 明るいモダン</span>
+      <span class="legend-t3">案3：ダーク・スタジオ →</span>
+    </div>
+    <div class="slider-shell" id="slider-shell">
+      <img id="img-right" src="img/t3_cam01_hero_34.jpg" alt="案3 ダーク・スタジオ">
+      <div class="slider-top-layer" id="slider-top-layer">
+        <img id="img-left" src="img/t1_cam01_hero_34.jpg" alt="案1 Rooton 明るいモダン">
+      </div>
+      <div class="slider-divider" id="slider-divider">
+        <div class="slider-knob">⇄</div>
+      </div>
+    </div>
+    <p class="slider-hint">バーを左右にドラッグ（スマホは指でスライド）すると同じ角度の差が一目で分かります</p>
+  </section>
+
+  <div class="toolbar">
+    <h2 class="section-heading">全6アングル一覧</h2>
+    <div class="mode-tabs" role="tablist" aria-label="表示切替">
+      <button class="mode-tab active" data-set-mode="both" role="tab" aria-selected="true">並べて比較</button>
+      <button class="mode-tab" data-set-mode="t1" role="tab" aria-selected="false">案1だけ見る</button>
+      <button class="mode-tab" data-set-mode="t3" role="tab" aria-selected="false">案3だけ見る</button>
+    </div>
+  </div>
+
+  <div class="gallery" id="gallery"></div>
+
+  <section class="spec-grid" aria-label="固定寸法サマリー">
+    <div class="spec-box">
+      <div class="spec-label">部屋サイズ（固定）</div>
+      <div class="spec-val">幅 4.6m × 奥行 5.6m × 天井 2.85m</div>
+      <p class="spec-note">どのカメラ角度から撮っても壁・窓・木格子の位置は1ミリもズレません。</p>
+    </div>
+    <div class="spec-box">
+      <div class="spec-label">施術ベッド（中央）</div>
+      <div class="spec-val">長さ 1.94m × 幅 0.62m × 高さ 0.58m</div>
+      <p class="spec-note">顔置きクッション分割・胸/腰/脚パッド・掛けタオル・丸椅子まで配置済み。</p>
+    </div>
+    <div class="spec-box">
+      <div class="spec-label">使い分けの目安</div>
+      <div class="spec-val">信頼感の案1 ／ 立体解説の案3</div>
+      <p class="spec-note">同じ3Dデータなので、本業紹介は案1・体の立体解説は案3のように併用も可能です。</p>
+    </div>
+  </section>
+
+  <div class="next-note">
+    <strong>次の調整はとても簡単です：</strong>「案1をベースにしたい」「案3の方が好き」「ベッドの色や観葉植物の位置を少し変えたい」など教えていただければ、元の3D部屋を1回直すだけで<strong>全6アングルが一括で最新化</strong>されます。写真タップで拡大表示できます。
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <div class="lightbox-inner">
+    <img id="lightbox-img" src="" alt="">
+    <div class="lightbox-cap" id="lightbox-cap"></div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const CAMS = [
+    { id: "cam01_hero_34", num: "1", name: "全体・斜め3/4", use: "メイン紹介・サムネ用", vertical: false },
+    { id: "cam02_treatment_side", num: "2", name: "真横・施術解説", use: "横向きフォーム・手技説明用", vertical: false },
+    { id: "cam03_vertical_reel", num: "3", name: "スマホ縦 9:16", use: "リール・ショート動画用", vertical: true },
+    { id: "cam04_head_close", num: "4", name: "首・肩アップ", use: "施術アプローチ・臨床解説用", vertical: false },
+    { id: "cam05_reverse_door", num: "5", name: "入口側リバース", use: "反対視点・対話カット用", vertical: false },
+    { id: "cam06_floorplan_top", num: "6", name: "俯瞰・間取り確認", use: "天井オフ・動線チェック用", vertical: false }
+  ];
+
+  // Pills & Slider
+  const pillsWrap = document.getElementById("cam-pills");
+  const imgLeft = document.getElementById("img-left");
+  const imgRight = document.getElementById("img-right");
+  const shell = document.getElementById("slider-shell");
+  const topLayer = document.getElementById("slider-top-layer");
+  const divider = document.getElementById("slider-divider");
+  const activeDesc = document.getElementById("active-cam-desc");
+
+  function setSliderPos(pct) {
+    const p = Math.max(0, Math.min(100, pct));
+    topLayer.style.clipPath = `inset(0 ${100 - p}% 0 0)`;
+    divider.style.left = `${p}%`;
+  }
+
+  function selectCam(cam) {
+    imgLeft.src = `img/t1_${cam.id}.jpg`;
+    imgRight.src = `img/t3_${cam.id}.jpg`;
+    shell.classList.toggle("is-vertical", cam.vertical);
+    activeDesc.textContent = `${cam.name}（${cam.use}）`;
+    document.querySelectorAll(".cam-pill").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.camId === cam.id);
+    });
+  }
+
+  CAMS.forEach((cam, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "cam-pill" + (idx === 0 ? " active" : "");
+    btn.dataset.camId = cam.id;
+    btn.textContent = `${cam.num}. ${cam.name}`;
+    btn.addEventListener("click", () => selectCam(cam));
+    pillsWrap.appendChild(btn);
+  });
+
+  let dragging = false;
+  function updateFromClientX(clientX) {
+    const rect = shell.getBoundingClientRect();
+    const pct = ((clientX - rect.left) / rect.width) * 100;
+    setSliderPos(pct);
+  }
+  shell.addEventListener("pointerdown", e => {
+    dragging = true;
+    shell.setPointerCapture(e.pointerId);
+    updateFromClientX(e.clientX);
+  });
+  shell.addEventListener("pointermove", e => {
+    if (dragging) updateFromClientX(e.clientX);
+  });
+  shell.addEventListener("pointerup", () => { dragging = false; });
+  shell.addEventListener("pointercancel", () => { dragging = false; });
+  setSliderPos(50);
+
+  // Gallery cards
+  const gallery = document.getElementById("gallery");
+  const lightbox = document.getElementById("lightbox");
+  const lbImg = document.getElementById("lightbox-img");
+  const lbCap = document.getElementById("lightbox-cap");
+
+  function openLightbox(src, cap) {
+    lbImg.src = src;
+    lbCap.textContent = cap;
+    lightbox.classList.add("open");
+    lightbox.setAttribute("aria-hidden", "false");
+  }
+  lightbox.addEventListener("click", () => {
+    lightbox.classList.remove("open");
+    lightbox.setAttribute("aria-hidden", "true");
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") lightbox.classList.remove("open");
+  });
+
+  CAMS.forEach(cam => {
+    const card = document.createElement("article");
+    card.className = "angle-card";
+    const t1Src = `img/t1_${cam.id}.jpg`;
+    const t3Src = `img/t3_${cam.id}.jpg`;
+    const vCls = cam.vertical ? " vertical" : "";
+    card.innerHTML = `
+      <div class="angle-head">
+        <div class="angle-name"><span class="angle-idx">${cam.num}</span>${cam.name}</div>
+        <div class="angle-use">${cam.use}</div>
+      </div>
+      <div class="pair-grid">
+        <div class="variant" data-theme="t1">
+          <div class="variant-label"><span class="swatch s1"></span>案1：Rooton 明るいモダン</div>
+          <button type="button" class="img-btn${vCls}" data-src="${t1Src}" data-cap="${cam.num}. ${cam.name}｜案1 Rooton 明るいモダン">
+            <img src="${t1Src}" alt="${cam.name} 案1 Rooton 明るいモダン" loading="lazy">
+          </button>
+        </div>
+        <div class="variant" data-theme="t3">
+          <div class="variant-label"><span class="swatch s3"></span>案3：ダーク・スタジオ</div>
+          <button type="button" class="img-btn${vCls}" data-src="${t3Src}" data-cap="${cam.num}. ${cam.name}｜案3 ダーク・スタジオ">
+            <img src="${t3Src}" alt="${cam.name} 案3 ダーク・スタジオ" loading="lazy">
+          </button>
+        </div>
+      </div>
+    `;
+    card.querySelectorAll(".img-btn").forEach(btn => {
+      btn.addEventListener("click", () => openLightbox(btn.dataset.src, btn.dataset.cap));
+    });
+    gallery.appendChild(card);
+  });
+
+  // View mode tabs
+  document.querySelectorAll(".mode-tab").forEach(tab => {
+    tab.addEventListener("click", () => {
+      const mode = tab.dataset.setMode;
+      document.body.dataset.mode = mode;
+      document.querySelectorAll(".mode-tab").forEach(t => {
+        const active = t === tab;
+        t.classList.toggle("active", active);
+        t.setAttribute("aria-selected", active ? "true" : "false");
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
