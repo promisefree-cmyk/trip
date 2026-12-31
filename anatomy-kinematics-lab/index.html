@@ -269,6 +269,83 @@
       header.hero { padding: 20px 16px; }
       .audit-summary { grid-template-columns: 1fr; }
     }
+
+    /* === Golf Swing v2 Dual-Sync Showcase === */
+    .gv2-card {
+      background: linear-gradient(160deg, rgba(24,38,33,0.96), rgba(10,17,15,0.98));
+      border: 1px solid rgba(229, 200, 130, 0.42);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+    .gv2-head {
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+      gap: 8px; margin-bottom: 12px;
+    }
+    .gv2-head h3 { margin: 0; font-family: var(--serif); font-size: clamp(18px, 2.6vw, 22px); color: var(--ink); }
+    .gv2-badge {
+      display: inline-block; font-size: 12px; font-weight: 800; color: #0C1411;
+      background: var(--gold); border-radius: 999px; padding: 3px 11px;
+    }
+    .gv2-lead { margin: 0 0 14px; font-size: 13.5px; color: var(--ink-soft); }
+    .gv2-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
+    }
+    .gv2-controls {
+      margin-top: 14px; background: rgba(9,17,16,0.68);
+      border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .gv2-ctrl-row {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    }
+    .gv2-btn {
+      min-height: 44px; padding: 8px 14px; border-radius: 999px;
+      border: 1px solid rgba(229,200,130,0.34); background: var(--surface-2);
+      color: var(--ink); font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .gv2-btn.is-active, .gv2-btn.gv2-play {
+      background: var(--gold); color: #0C1411; border-color: var(--gold);
+    }
+    .gv2-scrub-wrap { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 220px; }
+    .gv2-scrub { flex: 1; accent-color: #E5C882; height: 28px; cursor: pointer; }
+    .gv2-time { font-variant-numeric: tabular-nums; font-size: 12.5px; color: var(--gold); min-width: 82px; text-align: right; }
+    .gv2-board {
+      margin-top: 14px; display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px;
+    }
+    .gv2-panel {
+      background: rgba(9,17,16,0.62); border: 1px solid var(--border);
+      border-radius: 14px; padding: 13px 14px;
+    }
+    .gv2-panel h4 { margin: 0 0 10px; font-size: 13.5px; color: var(--gold); }
+    .gv2-row {
+      display: grid; grid-template-columns: 1fr auto; gap: 4px 10px;
+      padding: 6px 0; border-bottom: 1px solid rgba(244,239,230,0.06);
+      font-size: 12.5px;
+    }
+    .gv2-row:last-child { border-bottom: none; }
+    .gv2-val { font-variant-numeric: tabular-nums; font-weight: 800; }
+    .gv2-val.is-short { color: var(--red-soft); }
+    .gv2-val.is-long { color: var(--blue-soft); }
+    .gv2-val.is-neu { color: var(--ink-dim); }
+    .gv2-bar-track {
+      grid-column: 1 / -1; height: 6px; border-radius: 99px;
+      background: rgba(244,239,230,0.08); overflow: hidden;
+    }
+    .gv2-bar-fill { height: 100%; border-radius: 99px; transition: width 0.08s linear; }
+    .gv2-kin-strip {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; font-size: 12.5px; color: var(--ink-soft);
+    }
+    .gv2-kin-chip {
+      background: rgba(24,38,33,0.72); border: 1px solid var(--border);
+      border-radius: 999px; padding: 4px 10px; font-variant-numeric: tabular-nums;
+    }
+    .gv2-kin-chip strong { color: var(--gold); }
+    @media (max-width: 640px) {
+      .gv2-grid { grid-template-columns: 1fr; }
+      .gv2-card { padding: 14px; }
+    }
   </style>
 </head>
 <body>
@@ -277,7 +354,7 @@
       <span class="eyebrow">現行ダークデザイン統一・本番反映済み（確認用・非公開）</span>
       <h1>最優先8動作＋ゴルフの計9本を修正・動画化し、本番3D図鑑へ反映しました</h1>
       <p class="lead">
-        ご指摘いただいた「段ボール箱が握る前に動いてしまう」点も、<strong>手が届くるまで箱が床にピタッと静止する中間ポーズ</strong>を挟んで物理的に直し切りました。
+        ご指摘いただいた「段ボール箱が握る前に動いてしまう」点も、<strong>手が届くまで箱が床にピタッと静止する中間ポーズ</strong>を挟んで物理的に直し切りました。
         全9本の修正動画をこのページで前後見比べできます（本番の無料3D図鑑・PRO版にも同じ動画と静止画を反映済みです）。
       </p>
       <div class="cta-row">
@@ -297,6 +374,64 @@
         </div>
       </div>
     </header>
+
+    <!-- === GOLF_V2_SYNC_START === -->
+    <section class="gv2-card" id="golf-v2-sync" aria-label="ゴルフスイング正面背面同時検証">
+      <div class="gv2-head">
+        <h3>ゴルフスイング v2｜正面・背面 同時再生＆筋肉・筋膜の数値連動</h3>
+        <span class="gv2-badge">右打ち・144コマ完全同期</span>
+      </div>
+      <p class="gv2-lead">
+        AIの推測塗りをやめ、<strong>右打ちスイングの3D骨格計算</strong>から全84筋の長さ変化と筋膜ラインの負担を数値化し、その値だけで色を切り替えています。
+        下ろし始める前の色ズレはゼロ、インパクトでは<strong>右わき腹が赤（短くなり緊張）・左わき腹が青（引き伸ばされる）</strong>へ1回だけ切り替わります。
+      </p>
+      <div class="gv2-grid">
+        <div class="frame-box is-after">
+          <div class="frame-cap"><span class="tag-a">正面ビュー（数値連動 v2）</span><span>約6.0秒</span></div>
+          <video id="gv2-front" src="videos/after_golf_swing.mp4?v=2" poster="images/poster_golf_swing.webp?v=2" loop muted playsinline preload="metadata"></video>
+          <p class="frame-note">画面の左＝本人の右わき腹。トップ（青）→ 下ろし始めてから1回だけ切り替わり、インパクトは赤。</p>
+        </div>
+        <div class="frame-box is-after">
+          <div class="frame-cap"><span class="tag-a">背面ビュー（数値連動 v2）</span><span>約6.0秒</span></div>
+          <video id="gv2-back" src="videos/after_golf_swing_back.mp4?v=2" poster="images/poster_golf_swing_back.webp?v=2" loop muted playsinline preload="metadata"></video>
+          <p class="frame-note">画面の左＝本人の左背中・左腰／画面の右＝右背中・右腰。トップとインパクトで左右が逆転します。</p>
+        </div>
+      </div>
+
+      <div class="gv2-controls">
+        <div class="gv2-ctrl-row">
+          <button type="button" class="gv2-btn gv2-play" id="gv2-toggle">一時停止</button>
+          <button type="button" class="gv2-btn" data-gv2-phase="address">アドレス</button>
+          <button type="button" class="gv2-btn" data-gv2-phase="top">トップ</button>
+          <button type="button" class="gv2-btn" data-gv2-phase="transition">切り返し</button>
+          <button type="button" class="gv2-btn" data-gv2-phase="impact">インパクト</button>
+          <div class="gv2-scrub-wrap">
+            <input type="range" class="gv2-scrub" id="gv2-scrub" min="0" max="6" step="0.02" value="0" aria-label="再生位置" />
+            <span class="gv2-time" id="gv2-time">0.00s / 6.00s</span>
+          </div>
+        </div>
+        <div class="gv2-kin-strip" id="gv2-kin">
+          <span class="gv2-kin-chip">局面: <strong id="gv2-phase-lbl">アドレス</strong></span>
+          <span class="gv2-kin-chip">骨盤の向き: <strong id="gv2-pelvis">0°</strong></span>
+          <span class="gv2-kin-chip">胸の向き: <strong id="gv2-thorax">0°</strong></span>
+          <span class="gv2-kin-chip">ねじれ差: <strong id="gv2-xfactor">0°</strong></span>
+          <span class="gv2-kin-chip">右わき側傾き: <strong id="gv2-bend">0°</strong></span>
+        </div>
+      </div>
+
+      <div class="gv2-board">
+        <div class="gv2-panel">
+          <h4>左右の筋肉 長さ変化（−赤：短く緊張／＋青：引き伸ばし）</h4>
+          <div id="gv2-muscles"></div>
+        </div>
+        <div class="gv2-panel">
+          <h4>筋膜ラインの負担スコア（0〜100）</h4>
+          <div id="gv2-meridians"></div>
+        </div>
+      </div>
+    </section>
+    <!-- === GOLF_V2_SYNC_END === -->
+
 
     <h2 class="section-title" id="videos">修正後の3D動画プレビュー（9本・現行 vs 修正後・本番反映済）</h2>
     <p class="section-sub">自動ループ再生で左右を見比べられます。スマホではタップして全画面や一時停止もできます。</p>
@@ -318,7 +453,7 @@
         </div>
         <div class="frame-box is-after">
           <div class="frame-cap"><span class="tag-a">修正後（試作）</span><span>約8.5秒</span></div>
-          <video src="videos/after_golf_swing.mp4?v=1" poster="images/poster_golf_swing.webp" autoplay loop muted playsinline controls preload="metadata"></video>
+          <video src="videos/after_golf_swing.mp4?v=2" poster="images/poster_golf_swing.webp?v=2" autoplay loop muted playsinline controls preload="metadata"></video>
           <p class="frame-note">構え→トップ→ダウンスイング→インパクトを前向きに再生。左ひじ真っすぐのまま右かかとが浮き、骨盤が左へ開いてボール真後ろへ入ります。</p>
         </div>
       </div>
@@ -885,5 +1020,152 @@
 
     <footer>確認用ページ／外部検索には掲載されない設定です。</footer>
   </div>
+
+<script>
+(function(){
+  const vF = document.getElementById('gv2-front');
+  const vB = document.getElementById('gv2-back');
+  if (!vF || !vB) return;
+  const toggleBtn = document.getElementById('gv2-toggle');
+  const scrub = document.getElementById('gv2-scrub');
+  const timeEl = document.getElementById('gv2-time');
+  const phaseLbl = document.getElementById('gv2-phase-lbl');
+  const pelEl = document.getElementById('gv2-pelvis');
+  const thoEl = document.getElementById('gv2-thorax');
+  const xfEl = document.getElementById('gv2-xfactor');
+  const bendEl = document.getElementById('gv2-bend');
+  const mBox = document.getElementById('gv2-muscles');
+  const fBox = document.getElementById('gv2-meridians');
+  const phaseBtns = [...document.querySelectorAll('[data-gv2-phase]')];
+
+  let report = null;
+  let phaseSec = { address: 0.0, top: 2.75, transition: 3.50, impact: 5.05, duration: 6.0 };
+  let isPlaying = true;
+  let dragging = false;
+
+  const SHOW_MUSCLES = [
+    'external_oblique_lateral_R', 'external_oblique_lateral_L',
+    'quadratus_lumborum_R', 'quadratus_lumborum_L',
+    'latissimus_dorsi_upper_L', 'rhomboid_R', 'rhomboid_L',
+    'gluteus_maximus_L'
+  ];
+  const SHOW_MERIDIANS = ['BFL', 'SPL', 'LL', 'FFL', 'DFL', 'SBL'];
+
+  function timeToPhi(t) {
+    if (t < 2.667) return Math.max(0, Math.min(1, t / 2.667));
+    if (t < 2.917) return 1.0;
+    if (t < 4.750) return 1.0 + Math.max(0, Math.min(1, (t - 2.917) / (4.750 - 2.917)));
+    if (t < 5.500) return 2.0;
+    return Math.max(0, 2.0 * (1.0 - (t - 5.500) / 0.500));
+  }
+
+  function phaseName(t) {
+    if (t < 0.35 || t >= 5.7) return ['address', 'アドレス'];
+    if (t < 2.62) return ['address', 'バックスイング'];
+    if (t < 2.95) return ['top', 'トップ'];
+    if (t < 4.70) return ['transition', '切り返し〜ダウン'];
+    return ['impact', 'インパクト'];
+  }
+
+  function renderTelemetry(t) {
+    const dur = phaseSec.duration || 6.0;
+    if (!dragging) scrub.value = Math.min(dur, t).toFixed(2);
+    timeEl.textContent = `${t.toFixed(2)}s / ${dur.toFixed(2)}s`;
+    const [pk, pn] = phaseName(t);
+    phaseLbl.textContent = pn;
+    phaseBtns.forEach(b => b.classList.toggle('is-active', b.dataset.gv2Phase === pk));
+    if (!report) return;
+
+    const phi = timeToPhi(t);
+    const idx = Math.max(0, Math.min(report.n_samples - 1, Math.round((phi / 2.0) * (report.n_samples - 1))));
+    const kin = report.kinematics[idx];
+    const fmtYaw = v => v === 0 ? '0°' : (v > 0 ? `右${v.toFixed(0)}°` : `左${Math.abs(v).toFixed(0)}°`);
+    pelEl.textContent = fmtYaw(kin.pelvis_right_yaw_deg);
+    thoEl.textContent = fmtYaw(kin.thorax_right_yaw_deg);
+    xfEl.textContent = `${kin.x_factor_deg > 0 ? '+' : ''}${kin.x_factor_deg.toFixed(0)}°`;
+    bendEl.textContent = `${kin.spine_right_bend_deg > 0 ? '右' : (kin.spine_right_bend_deg < 0 ? '左' : '')}${Math.abs(kin.spine_right_bend_deg).toFixed(0)}°`;
+
+    mBox.innerHTML = SHOW_MUSCLES.map(id => {
+      const m = report.muscles[id];
+      if (!m) return '';
+      const v = m.strain_pct[idx];
+      const cls = v <= -1.6 ? 'is-short' : (v >= 1.6 ? 'is-long' : 'is-neu');
+      const stTxt = v <= -1.6 ? '短く緊張' : (v >= 1.6 ? '引き伸ばし' : '中立');
+      const col = v <= -1.6 ? '#C82C33' : (v >= 1.6 ? '#6487A8' : 'rgba(244,239,230,0.28)');
+      const pct = Math.min(100, Math.abs(v) / 25 * 100).toFixed(1);
+      return `<div class="gv2-row"><span>${m.label_ja}</span><span class="gv2-val ${cls}">${v >= 0 ? '+' : ''}${v.toFixed(1)}%（${stTxt}）</span><div class="gv2-bar-track"><div class="gv2-bar-fill" style="width:${pct}%;background:${col};"></div></div></div>`;
+    }).join('');
+
+    fBox.innerHTML = SHOW_MERIDIANS.map(key => {
+      const curve = report.meridian_curves[key];
+      const lbl = report.meridian_labels_ja[key] || key;
+      if (!curve) return '';
+      const val = curve[idx];
+      const col = val >= 45 ? '#E5C882' : (val >= 28 ? '#8CE0B3' : '#6487A8');
+      return `<div class="gv2-row"><span>${lbl}</span><span class="gv2-val" style="color:${col};">${val.toFixed(0)} / 100</span><div class="gv2-bar-track"><div class="gv2-bar-fill" style="width:${Math.min(100, val).toFixed(1)}%;background:${col};"></div></div></div>`;
+    }).join('');
+  }
+
+  function syncPair(t, doPlay) {
+    vF.currentTime = t;
+    vB.currentTime = t;
+    if (doPlay) {
+      vF.play().catch(() => {});
+      vB.play().catch(() => {});
+    }
+    renderTelemetry(t);
+  }
+
+  toggleBtn.addEventListener('click', () => {
+    if (isPlaying) {
+      isPlaying = false; vF.pause(); vB.pause(); toggleBtn.textContent = '再生';
+    } else {
+      isPlaying = true; vB.currentTime = vF.currentTime; vF.play().catch(() => {}); vB.play().catch(() => {}); toggleBtn.textContent = '一時停止';
+    }
+  });
+
+  phaseBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const key = btn.dataset.gv2Phase;
+      const t = phaseSec[key] ?? 0;
+      isPlaying = false; vF.pause(); vB.pause(); toggleBtn.textContent = '再生';
+      syncPair(t, false);
+    });
+  });
+
+  scrub.addEventListener('input', () => {
+    dragging = true;
+    const t = parseFloat(scrub.value) || 0;
+    syncPair(t, false);
+  });
+  scrub.addEventListener('change', () => {
+    dragging = false;
+    if (isPlaying) { vF.play().catch(() => {}); vB.play().catch(() => {}); }
+  });
+
+  fetch('data/golf_swing_biomechanics_report.json?v=2')
+    .then(r => r.json())
+    .then(d => {
+      report = d;
+      if (d.canonical_phase_sec) phaseSec = d.canonical_phase_sec;
+      scrub.max = String(phaseSec.duration || 6.0);
+      renderTelemetry(vF.currentTime || 0);
+    })
+    .catch(() => {});
+
+  function tick() {
+    if (isPlaying && !dragging && !vF.paused) {
+      if (Math.abs(vB.currentTime - vF.currentTime) > 0.08) vB.currentTime = vF.currentTime;
+      renderTelemetry(vF.currentTime || 0);
+    }
+    requestAnimationFrame(tick);
+  }
+  vF.play().catch(() => { isPlaying = false; toggleBtn.textContent = '再生'; });
+  vB.play().catch(() => {});
+  renderTelemetry(0);
+  requestAnimationFrame(tick);
+})();
+</script>
+
 </body>
 </html>
