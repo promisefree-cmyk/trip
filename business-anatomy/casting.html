@@ -374,7 +374,7 @@
   <header class="masthead">
     <div class="wrap masthead-inner">
       <a class="back-link" href="./">← ビジネスアナトミー企画室へ</a>
-      <span class="header-count">候補チェック <strong id="topCount">0</strong> / 10</span>
+      <a class="header-count" href="./hana.html" style="text-decoration:none;background:var(--crimson);color:#fff;border-color:var(--crimson);">04 ハナ確定ページ →</a>
     </div>
   </header>
 
@@ -457,7 +457,7 @@
 
     function updateBar() {
       const arr = [...picks].sort();
-      topCount.textContent = String(arr.length);
+      if (topCount) topCount.textContent = String(arr.length);
       pickedLabel.textContent = arr.length ? arr.map(id => {
         const m = MODELS.find(x => x.id === id);
         return `${id} ${m ? m.name : ""}`;

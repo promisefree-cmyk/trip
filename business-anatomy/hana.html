@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>04 ハナ 完全設計＆第1話トーク＆AIレーダー｜ビジネスアナトミー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F7F4EE;
+    --surface: #FFFFFF;
+    --surface-soft: #EFEAE0;
+    --ink: #12161E;
+    --ink-soft: #434D5B;
+    --board: #141C24;
+    --crimson: #C83E2B;
+    --gold: #B88E3E;
+    --slate: #2B4C6F;
+    --line: rgba(18, 22, 30, 0.12);
+    --line-strong: rgba(18, 22, 30, 0.22);
+    --radius: 14px;
+    --maxw: 1140px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", system-ui, sans-serif;
+    line-height: 1.7;
+    font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
+  .masthead {
+    border-bottom: 1px solid var(--line-strong);
+    background: rgba(247, 244, 238, 0.96);
+    backdrop-filter: blur(8px);
+    position: sticky; top: 0; z-index: 30;
+  }
+  .masthead-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px; }
+  .back-link { text-decoration: none; color: var(--ink); font-size: 13px; font-weight: 800; min-height: 40px; display: inline-flex; align-items: center; }
+  .back-link:hover { color: var(--crimson); }
+  .nav-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+  .nav-pills a { text-decoration: none; font-size: 12px; font-weight: 800; color: var(--ink); background: var(--surface); border: 1px solid var(--line-strong); padding: 6px 12px; border-radius: 999px; }
+  .hero { padding: 44px 0 34px; border-bottom: 1px solid var(--line); }
+  .eyebrow { font-family: "Inter", sans-serif; font-size: 11.5px; font-weight: 800; letter-spacing: 0.16em; color: var(--crimson); text-transform: uppercase; margin-bottom: 10px; display: inline-flex; align-items: center; gap: 10px; }
+  .eyebrow::before { content: ""; width: 24px; height: 2px; background: var(--crimson); }
+  h1 { font-size: clamp(25px, 5vw, 42px); font-weight: 900; line-height: 1.24; letter-spacing: -0.02em; margin-bottom: 14px; }
+  .hero-lead { max-width: 760px; color: var(--ink-soft); font-size: 15.5px; margin-bottom: 20px; }
+  .sig-banner {
+    background: var(--board); color: #F4F1EA; border-radius: var(--radius); padding: 20px 22px;
+    border-left: 5px solid var(--crimson);
+  }
+  .sig-banner small { font-family: "Inter", sans-serif; font-size: 11px; font-weight: 800; letter-spacing: 0.14em; color: #E2BE74; display: block; margin-bottom: 6px; }
+  .sig-banner p { font-size: clamp(15px, 2.2vw, 18px); font-weight: 800; line-height: 1.55; }
+  section { padding: 44px 0; border-bottom: 1px solid var(--line); }
+  .sec-num { font-family: "Inter", sans-serif; font-size: 12px; font-weight: 800; letter-spacing: 0.15em; color: var(--gold); margin-bottom: 4px; }
+  h2 { font-size: clamp(21px, 3vw, 28px); font-weight: 900; margin-bottom: 6px; }
+  .sec-sub { font-size: 14.2px; color: var(--ink-soft); margin-bottom: 22px; max-width: 760px; }
+  .asset-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .asset-card { background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+  .asset-card.wide { grid-column: 1 / -1; }
+  .photo-btn { border: 0; padding: 0; background: var(--board); width: 100%; aspect-ratio: 16 / 9; cursor: zoom-in; overflow: hidden; display: block; }
+  .photo-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .asset-body { padding: 16px 18px; }
+  .tag { font-family: "Inter", sans-serif; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; padding: 3px 9px; border-radius: 6px; background: var(--surface-soft); color: var(--slate); }
+  .asset-body h3 { font-size: 17.5px; font-weight: 900; margin: 8px 0 4px; }
+  .asset-body p { font-size: 13.5px; color: var(--ink-soft); }
+  .beat-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
+  .beat-card { background: var(--surface); border: 1px solid var(--line-strong); border-left: 4px solid var(--slate); border-radius: 12px; padding: 16px 18px; }
+  .beat-card.sig { background: #FFF8F5; border-color: rgba(200, 62, 43, 0.35); border-left: 5px solid var(--crimson); }
+  .beat-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+  .beat-sec { font-family: "Inter", sans-serif; font-size: 12px; font-weight: 800; color: var(--crimson); background: rgba(200, 62, 43, 0.1); padding: 2px 9px; border-radius: 999px; }
+  .beat-role { font-size: 12.5px; font-weight: 800; color: var(--slate); }
+  .beat-line { font-size: 15.5px; font-weight: 700; margin-bottom: 8px; line-height: 1.6; }
+  .beat-meta { display: flex; flex-direction: column; gap: 2px; font-size: 12.5px; color: var(--ink-soft); }
+  .act-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .act-card { background: var(--surface); border: 1px solid var(--line-strong); border-top: 3px solid var(--gold); border-radius: 12px; padding: 16px; }
+  .act-num { font-family: "Inter", sans-serif; font-size: 11px; font-weight: 800; letter-spacing: 0.12em; color: var(--crimson); }
+  .act-card h3 { font-size: 15.5px; font-weight: 900; margin: 4px 0 8px; }
+  .act-card p { font-size: 13px; color: var(--ink-soft); margin-bottom: 6px; }
+  .act-punch { color: var(--ink) !important; background: var(--surface-soft); padding: 8px 10px; border-radius: 8px; }
+  .radar-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .radar-card { background: var(--surface); border: 1px solid var(--line-strong); border-radius: 12px; padding: 16px; }
+  .radar-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .r-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+  .r-badge { font-size: 11px; font-weight: 800; padding: 2px 9px; border-radius: 999px; background: rgba(200, 62, 43, 0.12); color: var(--crimson); }
+  .r-badge.installed { background: rgba(43, 76, 111, 0.14); color: var(--slate); }
+  .r-stars { font-family: "Inter", sans-serif; font-size: 11.5px; font-weight: 700; color: var(--ink-soft); }
+  .radar-card h3 { font-size: 15.5px; font-weight: 900; margin-bottom: 4px; }
+  .radar-card h3 a { color: var(--ink); text-decoration: none; border-bottom: 1.5px solid var(--gold); }
+  .r-cat { font-size: 12px; font-weight: 700; color: var(--slate); margin-bottom: 6px; }
+  .radar-card p { font-size: 13.5px; color: var(--ink-soft); }
+  .disc-box { margin-top: 18px; background: var(--surface-soft); border-radius: 12px; padding: 16px 18px; }
+  .disc-box h3 { font-size: 15px; font-weight: 900; margin-bottom: 8px; }
+  .disc-box ul { padding-left: 18px; font-size: 13.5px; display: flex; flex-direction: column; gap: 5px; }
+  .disc-box a { color: var(--slate); font-weight: 700; }
+  .footer-bar { padding: 28px 0 48px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; font-size: 13px; color: var(--ink-soft); }
+  .footer-bar a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--ink); color: var(--paper); text-decoration: none; font-weight: 800; }
+  .modal { position: fixed; inset: 0; background: rgba(10, 14, 20, 0.92); display: none; align-items: center; justify-content: center; z-index: 60; padding: 16px; }
+  .modal.open { display: flex; }
+  .modal-box { width: 100%; max-width: 1120px; background: #141C24; border-radius: 16px; overflow: hidden; color: #F4F1EA; border: 1px solid rgba(255,255,255,0.14); }
+  .modal-img-wrap { width: 100%; aspect-ratio: 16 / 9; background: #0A0E14; }
+  .modal-img-wrap img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .modal-foot { padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .modal-title { font-size: 16px; font-weight: 900; }
+  .modal-sub { font-size: 12.5px; color: rgba(244,241,234,0.78); }
+  .modal-nav { display: flex; gap: 8px; }
+  .m-btn { min-height: 44px; min-width: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.08); color: #fff; font-weight: 800; cursor: pointer; font-family: inherit; }
+  .m-btn.close { background: var(--crimson); border-color: var(--crimson); }
+  @media (max-width: 820px) {
+    .asset-grid, .act-grid, .radar-grid { grid-template-columns: 1fr; }
+    .nav-pills { display: none; }
+  }
+</style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="back-link" href="./">← ビジネスアナトミー企画室へ</a>
+      <nav class="nav-pills" aria-label="ページ内移動">
+        <a href="#turnaround">360°＆全身</a>
+        <a href="#poses">解説ポーズ</a>
+        <a href="#script">第1話トーク</a>
+        <a href="#radar">最新AIレーダー</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <div class="eyebrow">Confirmed Host · M04 Hana Master Studio</div>
+      <h1>04 ハナ 完全設計スタジオ</h1>
+      <p class="hero-lead">
+        同一人物ロック済みの全方位360°・全身・解説＆挑発ポーズ全6種と、中田式の熱血トーク設計（日常比喩→アハ体験→笑い＆オチの間→競争心点火）、毎週自動更新の無料AI技術レーダーを1枚にまとめました。
+      </p>
+      <div class="sig-banner">
+        <small>HANA SIGNATURE LINE · 毒3：共犯愛7</small>
+        <p>「でも、この情報を見た99%の人は、自分の携帯にもパソコンにも入れません。だから、私たちに勝ち筋があるんです。今ならまだ間に合います。」</p>
+      </div>
+    </div>
+
+    <section id="turnaround">
+      <div class="sec-num">01 / 360° &amp; FULL BODY</div>
+      <h2>全方位ターンアラウンド ＆ 全身スタイル</h2>
+      <p class="sec-sub">画像をタップすると大きく拡大できます。正面・斜め・横顔・後ろ姿・全身の比率をすべて統一しました。</p>
+      <div class="asset-grid"><article class="asset-card wide"><button class="photo-btn" type="button" data-zoom="0" aria-label="全方位4面ターンアラウンド（正面・斜め・横・背面）を拡大表示"><img src="media/hana/hana_turnaround_360.jpg" alt="全方位4面ターンアラウンド（正面・斜め・横・背面）" width="1280" height="720" loading="eager"></button><div class="asset-body"><div class="asset-kicker"><span class="tag">360° TURNAROUND</span></div><h3>全方位4面ターンアラウンド（正面・斜め・横・背面）</h3><p>髪型の後ろレイヤー・横顔の輪郭・体格バランスを全カットで同一人物固定するための基準シート。</p></div></article><article class="asset-card"><button class="photo-btn" type="button" data-zoom="1" aria-label="全身立ち姿（スタジオ・オープニング／エンディング用）を拡大表示"><img src="media/hana/hana_pose_05_fullbody.jpg" alt="全身立ち姿（スタジオ・オープニング／エンディング用）" width="1280" height="720" loading="eager"></button><div class="asset-body"><div class="asset-kicker"><span class="tag">FULL BODY</span></div><h3>全身立ち姿（スタジオ・オープニング／エンディング用）</h3><p>左側に大きな余白を確保した全身ショット。テーマ宣言や最後の5分アクション案内に活用。</p></div></article><article class="asset-card dna-card"><div class="asset-body" style="padding:22px 24px;display:flex;flex-direction:column;gap:11px;height:100%;"><div class="asset-kicker"><span class="tag" style="background:rgba(200,62,43,0.1);color:var(--crimson);">IDENTITY LOCK DNA</span></div><h3 style="margin-top:2px;">04 ハナ（25才）固定設計</h3><p><strong>顔・表情：</strong>25才日本人女性（オリジナルAI人物）。パッチリした明るい瞳、柔らかいストレート眉、健康的な笑顔、自然な頬ラインとリアルな肌質感（AIテカリ禁止）</p><p><strong>髪型：</strong>ウォームチェスナットブラウンの顔周りレイヤーロング × 軽めのシースルーバング</p><p><strong>衣装統一：</strong>フィット感あるクリーム細リブニット × ライトキャメルカーディガン（肩掛け/着脱可） × ハイウエストベージュタックパンツ × 細ブラウンレザーベルト × アイボリー/キャメルローファー</p><p><strong>体格バランス：</strong>細すぎず肉付きもほどよい健康的でバランスの取れたシルエット（男女双方から好感を持たれる品のある佇まい）</p><p style="margin-top:auto;padding-top:10px;border-top:1px dashed var(--line-strong);font-weight:700;color:var(--ink);">話法比率：毒3 × 共犯愛7（視聴者を必ず『私たち側』へ招待）</p></div></article></div>
+    </section>
+
+    <section id="poses">
+      <div class="sec-num">02 / PRESENTATION POSES</div>
+      <h2>動画で使う4大解説＆クセあり挑発ポーズ</h2>
+      <p class="sec-sub">板書・スマホ・PC・カメラ目線の挑発スマイルを、話のテンポと「間」に合わせて切り替えます。</p>
+      <div class="asset-grid"><article class="asset-card"><button class="photo-btn" type="button" data-zoom="2" aria-label="大型画面・図解指差し講義（アハ体験・仕組み解説）を拡大表示"><img src="media/hana/hana_pose_01_whiteboard.jpg" alt="大型画面・図解指差し講義（アハ体験・仕組み解説）" width="1280" height="720" loading="eager"></button><div class="asset-body"><div class="asset-kicker"><span class="tag">BOARD TEACH</span></div><h3>大型画面・図解指差し講義（アハ体験・仕組み解説）</h3><p>スマホ→PC連携や日常比喩の核心を「え？そういうこと？」と一目で伝えるメイン講義カット。</p></div></article><article class="asset-card"><button class="photo-btn" type="button" data-zoom="3" aria-label="スマホ実演（外出先からAIを動かすシーン）を拡大表示"><img src="media/hana/hana_pose_02_smartphone.jpg" alt="スマホ実演（外出先からAIを動かすシーン）" width="1280" height="720" loading="eager"></button><div class="asset-body"><div class="asset-kicker"><span class="tag">SMARTPHONE DEMO</span></div><h3>スマホ実演（外出先からAIを動かすシーン）</h3><p>画面部分はクリーンな無地ガラス。実際のスマホ操作画面を上から合成して「今すぐ試せる感」を演出。</p></div></article><article class="asset-card"><button class="photo-btn" type="button" data-zoom="4" aria-label="クセあり挑発スマイル（99%はやらないから勝ち筋）を拡大表示"><img src="media/hana/hana_pose_03_cheeky_99pct.jpg" alt="クセあり挑発スマイル（99%はやらないから勝ち筋）" width="1280" height="720" loading="eager"></button><div class="asset-body"><div class="asset-kicker"><span class="tag">SIGNATURE 99% WALL</span></div><h3>クセあり挑発スマイル（99%はやらないから勝ち筋）</h3><p>カメラに一歩寄ったニヤッと表情。「だから私たちに勝ち筋がある。今ならまだ間に合います」の決めカット。</p></div></article><article class="asset-card"><button class="photo-btn" type="button" data-zoom="5" aria-label="デスク＆PC熱血解説（導入フック・実演パート）を拡大表示"><img src="media/hana/hana_pose_04_desk_laptop.jpg" alt="デスク＆PC熱血解説（導入フック・実演パート）" width="1280" height="720" loading="eager"></button><div class="asset-body"><div class="asset-kicker"><span class="tag">DESK LECTURE</span></div><h3>デスク＆PC熱血解説（導入フック・実演パート）</h3><p>「まだチャットだけで閉じてません？」の冒頭ツカミや仕事・生活丸投げの熱量あるトークカット。</p></div></article></div>
+    </section>
+
+    <section id="script">
+      <div class="sec-num">03 / EP01 NAKATA-STYLE SCRIPT</div>
+      <h2>第1話トーク設計（アハ体験 → 笑い → 99%の壁）</h2>
+      <p class="sec-sub">Geminiをチャットだけで使う人の9割が損している理由｜アンチグラビティ完全入門</p>
+      <div class="beat-list"><article class="beat-card"><div class="beat-top"><span class="beat-sec">0:00-0:05</span><span class="beat-role">逆張りフック＆図星</span></div><p class="beat-line">ちょっと待って。まだGeminiに「メール書いて」で閉じてません？それ、スマホを電卓だけで使ってるのと同じです。</p><div class="beat-meta"><span>字幕サブ：※これ、9割の人がやってます</span><span>演出：[明るい強気・カメラ目線][8.0モーラ/秒]</span></div></article><article class="beat-card"><div class="beat-top"><span class="beat-sec">0:05-0:15</span><span class="beat-role">3秒日常比喩（アハ体験）</span></div><p class="beat-line">例えるならね。月収100万の超優秀な秘書を雇ってるのに、毎日「今日の天気は？」しか聞いてない状態。[間 0.40s] …いや、もったいなすぎでしょ！</p><div class="beat-meta"><span>字幕サブ：月収100万の秘書＝天気予報アプリ扱い</span><span>演出：[畳みかけ加速 9.0モーラ/秒 → 間0.40s → 低め言い切り]</span></div></article><article class="beat-card"><div class="beat-top"><span class="beat-sec">0:15-0:27</span><span class="beat-role">仕事・生活の丸投げ実演（え？そこまで？）</span></div><p class="beat-line">アンチグラビティなら、調べる。作る。確認して直す。[間 0.35s] 外からスマホに一言送るだけで、帰ったらPCの中に完成品が置いてある。生活も仕事も、そこまで任せていい時代です。</p><div class="beat-meta"><span>字幕サブ：質問して終わり → 仕事が丸ごと終わる</span><span>演出：[3拍子リズム 短・短・長][弾む笑顔]</span></div></article><article class="beat-card sig"><div class="beat-top"><span class="beat-sec">0:27-0:39</span><span class="beat-role">ハナ名物「99%の壁」クセあり挑発</span></div><p class="beat-line">…でもね、実は安心してるんです。この情報を見た99%の人は、自分の携帯にもパソコンにも入れません。[間 0.45s] だから今日動いた、私たちに勝ち筋があるんです。今ならまだ間に合います。</p><div class="beat-meta"><span>字幕サブ：99%は「へぇ〜」で寝る。残りの1%だけ先行。</span><span>演出：[カメラに一歩近づく・ニヤッと小声独白 → 語尾下げ 5.0モーラ/秒]</span></div></article><article class="beat-card"><div class="beat-top"><span class="beat-sec">0:39-0:46</span><span class="beat-role">ラスト1行（5分アクション＆次話ループ）</span></div><p class="beat-line">今日やるのは1つだけ。毎日めんどくさいコピペを1個メモして、AIに丸投げする準備を始めましょう。やり方は本編で全部見せてます！</p><div class="beat-meta"><span>字幕サブ：まずは1個だけ。今日から「作る側」へ。</span><span>演出：[晴れやかな笑顔・テンポUP]</span></div></article></div>
+      <div class="act-grid"><div class="act-card"><div class="act-num">第1章</div><h3>チャット止まり＝秘書に天気だけ聞く世界</h3><p><strong>3秒比喩：</strong>スマホを電卓だけで使う／優秀な秘書に天気を聞く</p><p class="act-punch"><strong>笑い＆オチ：</strong>いい答え出たな〜で閉じる瞬間、AIの裏側では「いや、仕事させてよ」って泣いてる。</p></div><div class="act-card"><div class="act-num">第2章</div><h3>仕事も生活も丸投げOK！アンチグラビティの正体</h3><p><strong>3秒比喩：</strong>相談窓口ではなく、机の上で手を動かしてくれる専属スタッフ</p><p class="act-punch"><strong>笑い＆オチ：</strong>調べる・作る・テストして直す。しかも残業代ゼロ、文句もゼロ。</p></div><div class="act-card"><div class="act-num">第3章</div><h3>99%がやらないから、私たちに勝ち筋がある</h3><p><strong>3秒比喩：</strong>いいジムを調べ続けて一生行かない99% vs 今日靴だけ履く1%</p><p class="act-punch"><strong>笑い＆オチ：</strong>見終わって「すごーい」で布団に入る99%に、心の中でちょっとお礼を言っておきましょう。…今ならまだ間に合います。</p></div></div>
+    </section>
+
+    <section id="radar">
+      <div class="sec-num">04 / WEEKLY FREE AI RADAR</div>
+      <h2>今無料で試せる最新AI・GitHub技術レーダー</h2>
+      <p class="sec-sub">最終更新：2027-01-01 01:46 JST｜毎週日曜 09:00 に自動更新（手元のRTX 5060 Ti 16GBと相性の良い無料OSSを優先厳選）</p>
+      <div class="radar-grid"><article class="radar-card"><div class="r-top"><span class="r-badge">今すぐ無料で試せる</span><span class="r-stars">★ 7,423 · 更新 2026-12-17</span></div><h3><a href="https://github.com/TMElyralab/MuseTalk" target="_blank" rel="noopener">TMElyralab/MuseTalk</a></h3><div class="r-cat">高速口パク・顔崩れ最小｜完全無料 (MIT / ローカル)</div><p>口元だけを高精度に差し替えるため表情や背景が一切崩れず高速量産向き（無料）</p></article><article class="radar-card"><div class="r-top"><span class="r-badge">今すぐ無料で試せる</span><span class="r-stars">★ 21,755 · 更新 2026-09-21</span></div><h3><a href="https://github.com/Wan-Video/Wan2.2" target="_blank" rel="noopener">Wan-Video/Wan2.2</a></h3><div class="r-cat">音声駆動S2V動画生成｜完全無料 (Apache-2.0 / ローカル)</div><p>長尺解説でも破綻しにくい次世代オープン動画モデル（量子化版で16GB VRAM対応視野）</p></article><article class="radar-card"><div class="r-top"><span class="r-badge installed">導入・統合済</span><span class="r-stars">★ 2,462 · 更新 2026-11-24</span></div><h3><a href="https://github.com/jtydhr88/screenwriting-skills" target="_blank" rel="noopener">jtydhr88/screenwriting-skills</a></h3><div class="r-cat">脚本・笑い・日本語話術｜完全無料 (OSS Agent Skill)</div><p>シットコム笑い力学・間・日本脚本構成を網羅（当環境の脚本スキルへ統合済）</p></article><article class="radar-card"><div class="r-top"><span class="r-badge">今すぐ無料で試せる</span><span class="r-stars">★ 19,982 · 更新 2026-06-01</span></div><h3><a href="https://github.com/KlingAIResearch/LivePortrait" target="_blank" rel="noopener">KlingAIResearch/LivePortrait</a></h3><div class="r-cat">視線・ニヤッ表情制御｜完全無料 (MIT / ローカル)</div><p>「99%はやらない」等の挑発スマイル・うなずき・カメラ目線を自然に精密制御（無料）</p></article><article class="radar-card"><div class="r-top"><span class="r-badge">今すぐ無料で試せる</span><span class="r-stars">★ 1,182 · 更新 2026-03-18</span></div><h3><a href="https://github.com/antgroup/echomimic_v3" target="_blank" rel="noopener">antgroup/echomimic_v3</a></h3><div class="r-cat">表情＆手振りリアル動画｜完全無料 (OSS / ローカル)</div><p>静止画1枚（04ハナ）と音声から、まばたき・首振り・手振り付き解説動画を生成（AAAI 2026）</p></article><article class="radar-card"><div class="r-top"><span class="r-badge installed">導入・統合済</span><span class="r-stars">★ 6,481 · 更新 2025-06-20</span></div><h3><a href="https://github.com/bytedance/LatentSync" target="_blank" rel="noopener">bytedance/LatentSync</a></h3><div class="r-cat">口パク・リップシンク｜完全無料 (Apache-2.0 / ローカル)</div><p>実写顔の質感と歯・口元を保ちながら音声に自然な口パクを同期（ローカル完全無料）</p></article><article class="radar-card"><div class="r-top"><span class="r-badge installed">導入・統合済</span><span class="r-stars">★ 72 · 更新 2026-10-12</span></div><h3><a href="https://github.com/Win-Hao/knowledge-video" target="_blank" rel="noopener">Win-Hao/knowledge-video</a></h3><div class="r-cat">解説動画リズム同期スキル｜完全無料 (OSS Agent Skill)</div><p>話題→台本→ビート同期→図解演出を繋ぐ知識解説動画ワークフロー（要旨はスキル統合済）</p></article></div>
+      <div class="disc-box"><h3>直近45日の急上昇候補（自動発掘）</h3><ul><li><a href="https://github.com/microsoft/SkillOpt" target="_blank" rel="noopener">microsoft/SkillOpt</a>（★20,419・動画・脚本Agentスキル）</li><li><a href="https://github.com/SnailSploit/Claude-Red" target="_blank" rel="noopener">SnailSploit/Claude-Red</a>（★13,758・動画・脚本Agentスキル）</li><li><a href="https://github.com/feichanggege/ecommerce-visual-copywriting-skill" target="_blank" rel="noopener">feichanggege/ecommerce-visual-copywriting-skill</a>（★1,989・動画・脚本Agentスキル）</li><li><a href="https://github.com/aicodedecode/awesome-muse-skills" target="_blank" rel="noopener">aicodedecode/awesome-muse-skills</a>（★1,238・動画・脚本Agentスキル）</li><li><a href="https://github.com/Trystan-SA/product-engineer-skills" target="_blank" rel="noopener">Trystan-SA/product-engineer-skills</a>（★2,094・動画・脚本Agentスキル）</li></ul></div>
+    </section>
+
+    <div class="footer-bar">
+      <span>Business Anatomy · M04 Hana Master Bible (noindex)</span>
+      <a href="./casting.html">モデル10名一覧へ戻る</a>
+    </div>
+  </main>
+
+  <div class="modal" id="lightbox" role="dialog" aria-modal="true" aria-label="拡大表示">
+    <div class="modal-box">
+      <div class="modal-img-wrap"><img id="lbImg" src="" alt=""></div>
+      <div class="modal-foot">
+        <div><div class="modal-title" id="lbTitle"></div><div class="modal-sub" id="lbSub"></div></div>
+        <div class="modal-nav">
+          <button class="m-btn" type="button" id="prevBtn">← 前へ</button>
+          <button class="m-btn" type="button" id="nextBtn">次へ →</button>
+          <button class="m-btn close" type="button" id="closeBtn">閉じる</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ASSETS = [{"src": "media/hana/hana_turnaround_360.jpg", "title": "全方位4面ターンアラウンド（正面・斜め・横・背面）", "sub": "髪型の後ろレイヤー・横顔の輪郭・体格バランスを全カットで同一人物固定するための基準シート。"}, {"src": "media/hana/hana_pose_05_fullbody.jpg", "title": "全身立ち姿（スタジオ・オープニング／エンディング用）", "sub": "左側に大きな余白を確保した全身ショット。テーマ宣言や最後の5分アクション案内に活用。"}, {"src": "media/hana/hana_pose_01_whiteboard.jpg", "title": "大型画面・図解指差し講義（アハ体験・仕組み解説）", "sub": "スマホ→PC連携や日常比喩の核心を「え？そういうこと？」と一目で伝えるメイン講義カット。"}, {"src": "media/hana/hana_pose_02_smartphone.jpg", "title": "スマホ実演（外出先からAIを動かすシーン）", "sub": "画面部分はクリーンな無地ガラス。実際のスマホ操作画面を上から合成して「今すぐ試せる感」を演出。"}, {"src": "media/hana/hana_pose_03_cheeky_99pct.jpg", "title": "クセあり挑発スマイル（99%はやらないから勝ち筋）", "sub": "カメラに一歩寄ったニヤッと表情。「だから私たちに勝ち筋がある。今ならまだ間に合います」の決めカット。"}, {"src": "media/hana/hana_pose_04_desk_laptop.jpg", "title": "デスク＆PC熱血解説（導入フック・実演パート）", "sub": "「まだチャットだけで閉じてません？」の冒頭ツカミや仕事・生活丸投げの熱量あるトークカット。"}];
+    let idx = 0;
+    const lb = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lbImg");
+    const lbTitle = document.getElementById("lbTitle");
+    const lbSub = document.getElementById("lbSub");
+    function openLb(n) {
+      idx = (n + ASSETS.length) % ASSETS.length;
+      const a = ASSETS[idx];
+      lbImg.src = a.src; lbImg.alt = a.title;
+      lbTitle.textContent = a.title; lbSub.textContent = a.sub;
+      lb.classList.add("open");
+    }
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-zoom]");
+      if (btn) openLb(Number(btn.getAttribute("data-zoom")));
+    });
+    document.getElementById("prevBtn").addEventListener("click", () => openLb(idx - 1));
+    document.getElementById("nextBtn").addEventListener("click", () => openLb(idx + 1));
+    document.getElementById("closeBtn").addEventListener("click", () => lb.classList.remove("open"));
+    lb.addEventListener("click", (e) => { if (e.target === lb) lb.classList.remove("open"); });
+    document.addEventListener("keydown", (e) => {
+      if (!lb.classList.contains("open")) return;
+      if (e.key === "Escape") lb.classList.remove("open");
+      if (e.key === "ArrowLeft") openLb(idx - 1);
+      if (e.key === "ArrowRight") openLb(idx + 1);
+    });
+  </script>
+</body>
+</html>
