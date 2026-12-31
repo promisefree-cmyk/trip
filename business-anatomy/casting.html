@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>実写女性ホスト候補 10名オーディション｜ビジネスアナトミー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F7F4EE;
+    --surface: #FFFFFF;
+    --surface-soft: #EFEAE0;
+    --ink: #12161E;
+    --ink-soft: #434D5B;
+    --board: #141C24;
+    --crimson: #C83E2B;
+    --gold: #B88E3E;
+    --slate: #2B4C6F;
+    --line: rgba(18, 22, 30, 0.12);
+    --line-strong: rgba(18, 22, 30, 0.22);
+    --radius: 14px;
+    --maxw: 1180px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", system-ui, sans-serif;
+    line-height: 1.65;
+    font-size: 15px;
+    padding-bottom: 108px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
+
+  .masthead {
+    border-bottom: 1px solid var(--line-strong);
+    background: rgba(247, 244, 238, 0.96);
+    backdrop-filter: blur(8px);
+    position: sticky;
+    top: 0;
+    z-index: 30;
+  }
+  .masthead-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 20px;
+  }
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    gap: 6px;
+    text-decoration: none;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 800;
+  }
+  .back-link:hover { color: var(--crimson); }
+  .header-count {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--slate);
+  }
+  .header-count strong { color: var(--crimson); margin: 0 2px; }
+
+  .hero {
+    padding: 40px 0 30px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 30px;
+  }
+  .eyebrow {
+    font-family: "Inter", sans-serif;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--crimson);
+    margin-bottom: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 24px;
+    height: 2px;
+    background: var(--crimson);
+    display: inline-block;
+  }
+  h1 {
+    font-size: clamp(24px, 5vw, 40px);
+    font-weight: 900;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
+  }
+  .hero-lead {
+    max-width: 760px;
+    color: var(--ink-soft);
+    font-size: 15px;
+    margin-bottom: 18px;
+  }
+  .criteria-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .crit-pill {
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    color: var(--ink);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1.5px solid var(--line-strong);
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+  .card.selected {
+    border-color: var(--crimson);
+    box-shadow: 0 0 0 2px rgba(200, 62, 43, 0.18);
+  }
+  .photo-btn {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    background: var(--board);
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    display: block;
+    cursor: zoom-in;
+    overflow: hidden;
+  }
+  .photo-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.28s ease;
+  }
+  .photo-btn:hover img { transform: scale(1.025); }
+
+  .card-body {
+    padding: 16px 18px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+  }
+  .card-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .name-wrap {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .num {
+    font-family: "Inter", sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--crimson);
+    letter-spacing: 0.02em;
+  }
+  .name {
+    font-size: 19px;
+    font-weight: 900;
+  }
+  .vibe-tag {
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--surface-soft);
+    color: var(--slate);
+    white-space: nowrap;
+  }
+  .hair {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .point {
+    font-size: 13.5px;
+    color: var(--ink-soft);
+  }
+  .card-actions {
+    margin-top: auto;
+    padding-top: 8px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+  }
+  .pick-btn {
+    min-height: 44px;
+    border-radius: 10px;
+    border: 1.5px solid var(--ink);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+  }
+  .card.selected .pick-btn {
+    background: var(--crimson);
+    border-color: var(--crimson);
+    color: #FFFFFF;
+  }
+  .zoom-btn {
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 10px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface-soft);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* Floating shortlist bar */
+  .shortlist-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--board);
+    color: #F4F1EA;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    z-index: 40;
+    padding: 12px 16px;
+  }
+  .shortlist-inner {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .sl-text {
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .sl-text strong {
+    color: #E2BE74;
+    font-family: "Inter", sans-serif;
+    letter-spacing: 0.04em;
+  }
+  .sl-btns {
+    display: flex;
+    gap: 8px;
+  }
+  .sl-btn {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: transparent;
+    color: #F4F1EA;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .sl-btn.primary {
+    background: var(--crimson);
+    border-color: var(--crimson);
+    color: #FFFFFF;
+  }
+
+  /* Lightbox modal */
+  .modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 14, 20, 0.92);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 60;
+    padding: 16px;
+  }
+  .modal.open { display: flex; }
+  .modal-box {
+    width: 100%;
+    max-width: 1080px;
+    background: #141C24;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #F4F1EA;
+  }
+  .modal-img-wrap {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #0A0E14;
+  }
+  .modal-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+  .modal-foot {
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .modal-title { font-size: 17px; font-weight: 900; }
+  .modal-sub { font-size: 13px; color: rgba(244, 241, 234, 0.78); }
+  .modal-nav { display: flex; gap: 8px; }
+  .m-btn {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.08);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .m-btn.close { background: var(--crimson); border-color: var(--crimson); }
+
+  @media (max-width: 820px) {
+    .grid { grid-template-columns: 1fr; }
+    .card-top { flex-wrap: wrap; }
+    .shortlist-inner { justify-content: center; text-align: center; }
+  }
+</style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="back-link" href="./">← ビジネスアナトミー企画室へ</a>
+      <span class="header-count">候補チェック <strong id="topCount">0</strong> / 10</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <div class="eyebrow">Host Casting · 10 Original Models</div>
+      <h1>実写女性ホスト候補 10名</h1>
+      <p class="hero-lead">
+        25才・男女ともに好感度の高い清潔感と華やかさ、ほどよく健康的なバランス体型を基準に、髪型・顔立ち・雰囲気の違う10名を用意しました。
+        画像をタップすると大きく拡大でき、気になった番号をチェックできます。
+      </p>
+      <div class="criteria-row">
+        <span class="crit-pill">25才・実写クオリティ</span>
+        <span class="crit-pill">清潔感・上品さで女子ウケも◎</span>
+        <span class="crit-pill">肉付きほどよい健康美バランス</span>
+        <span class="crit-pill">オリジナルAI人物（実在本人と別）</span>
+      </div>
+    </div>
+
+    <div class="grid" id="modelGrid"></div>
+  </main>
+
+  <div class="shortlist-bar" aria-live="polite">
+    <div class="shortlist-inner">
+      <div class="sl-text">選んだ番号：<strong id="pickedLabel">まだ未選択</strong></div>
+      <div class="sl-btns">
+        <button class="sl-btn" type="button" id="clearBtn">クリア</button>
+        <button class="sl-btn primary" type="button" id="copyBtn">番号をコピー</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="lightbox" role="dialog" aria-modal="true" aria-label="モデル拡大表示">
+    <div class="modal-box">
+      <div class="modal-img-wrap"><img id="lbImg" src="" alt=""></div>
+      <div class="modal-foot">
+        <div>
+          <div class="modal-title" id="lbTitle"></div>
+          <div class="modal-sub" id="lbSub"></div>
+        </div>
+        <div class="modal-nav">
+          <button class="m-btn" type="button" id="prevBtn">← 前へ</button>
+          <button class="m-btn" type="button" id="nextBtn">次へ →</button>
+          <button class="m-btn close" type="button" id="closeBtn">閉じる</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const MODELS = [
+      { id: "01", name: "凛（リン）", hair: "黒髪ストレートロング × シースルーバング", vibe: "王道清楚", point: "透明感あふれるパッチリ目元と品のあるジャケット姿。一番万人受けしやすい王道主役。" },
+      { id: "02", name: "モカ", hair: "ダークチョコゆる巻きロング × エアリー前髪", vibe: "愛され笑顔", point: "柔らかい雰囲気とえくぼ笑顔で、初心者が見ても安心できる親しみやすさ。" },
+      { id: "03", name: "サラ", hair: "エスプレッソ外ハネくびれミディアム", vibe: "知的×甘め", point: "すっきり都会的なのに堅すぎない。AI解説の説得力と可愛さを両立。" },
+      { id: "04", name: "ハナ", hair: "ウォームブラウン顔周りレイヤーロング", vibe: "明るく情熱的", point: "表情がパッと明るく、中田式の熱い解説テンションに一番ハマる華やかさ。" },
+      { id: "05", name: "ユナ", hair: "艶黒ストレート × 顔周りモダンレイヤー", vibe: "洗練クール", point: "ほんのり猫目×黒髪で記憶に残りやすく、同性ファンがつきやすいおしゃれ感。" },
+      { id: "06", name: "ミオ", hair: "アッシュブラウン高めポニーテール × 後れ毛", vibe: "健康的フレッシュ", point: "活発で清潔感たっぷり。男性人気が高く、女性からも好感を持たれやすい万能タイプ。" },
+      { id: "07", name: "レナ", hair: "ダークココア内巻きセミロング", vibe: "アナウンサー風", point: "丁寧で上品な佇まい。ビジネス・法人案件や信頼感を最重視したい時に強い。" },
+      { id: "08", name: "ココ", hair: "ソフトブラウン上品ハーフアップウェーブ", vibe: "柔らかなお姉さん", point: "優しい包容力と落ち着いた華やかさ。長時間動画でも疲れない心地よい雰囲気。" },
+      { id: "09", name: "アオイ", hair: "ダークブラウンくびれロブ × 薄め前髪", vibe: "トレンド感", point: "垢抜けたショート寄りボブで差別化抜群。サムネで一発で視認しやすいシルエット。" },
+      { id: "10", name: "カナ", hair: "艶黒ロング大きめS字カール × かきあげ前髪", vibe: "主役オーラ", point: "YouTube一覧で目を引く華やかさと、話しかけやすい柔らかな笑顔のいいとこ取り。" }
+    ];
+
+    const STORE_KEY = "ba_casting_picks_v1";
+    let picks = new Set(JSON.parse(localStorage.getItem(STORE_KEY) || "[]"));
+    let activeIdx = 0;
+
+    const grid = document.getElementById("modelGrid");
+    const topCount = document.getElementById("topCount");
+    const pickedLabel = document.getElementById("pickedLabel");
+    const copyBtn = document.getElementById("copyBtn");
+    const lightbox = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lbImg");
+    const lbTitle = document.getElementById("lbTitle");
+    const lbSub = document.getElementById("lbSub");
+
+    function save() {
+      localStorage.setItem(STORE_KEY, JSON.stringify([...picks].sort()));
+    }
+
+    function updateBar() {
+      const arr = [...picks].sort();
+      topCount.textContent = String(arr.length);
+      pickedLabel.textContent = arr.length ? arr.map(id => {
+        const m = MODELS.find(x => x.id === id);
+        return `${id} ${m ? m.name : ""}`;
+      }).join(" / ") : "まだ未選択";
+    }
+
+    function render() {
+      grid.innerHTML = MODELS.map((m, idx) => {
+        const sel = picks.has(m.id);
+        return `
+          <article class="card ${sel ? "selected" : ""}" data-id="${m.id}">
+            <button class="photo-btn" type="button" data-zoom="${idx}" aria-label="${m.id} ${m.name}を拡大表示">
+              <img src="media/model_${m.id}.jpg" alt="${m.id} ${m.name}（${m.hair}）" width="1280" height="720" loading="eager">
+            </button>
+            <div class="card-body">
+              <div class="card-top">
+                <div class="name-wrap">
+                  <span class="num">${m.id}</span>
+                  <span class="name">${m.name}</span>
+                </div>
+                <span class="vibe-tag">${m.vibe}</span>
+              </div>
+              <div class="hair">${m.hair}</div>
+              <p class="point">${m.point}</p>
+              <div class="card-actions">
+                <button class="pick-btn" type="button" data-pick="${m.id}">${sel ? "✓ 候補にチェック済" : "候補にチェック"}</button>
+                <button class="zoom-btn" type="button" data-zoom="${idx}">拡大</button>
+              </div>
+            </div>
+          </article>`;
+      }).join("");
+      updateBar();
+    }
+
+    function openLb(idx) {
+      activeIdx = (idx + MODELS.length) % MODELS.length;
+      const m = MODELS[activeIdx];
+      lbImg.src = `media/model_${m.id}.jpg`;
+      lbImg.alt = `${m.id} ${m.name}`;
+      lbTitle.textContent = `${m.id} ${m.name}（${m.vibe}）`;
+      lbSub.textContent = `${m.hair} — ${m.point}`;
+      lightbox.classList.add("open");
+    }
+
+    grid.addEventListener("click", (e) => {
+      const pick = e.target.closest("[data-pick]");
+      if (pick) {
+        const id = pick.getAttribute("data-pick");
+        if (picks.has(id)) picks.delete(id); else picks.add(id);
+        save();
+        render();
+        return;
+      }
+      const zoom = e.target.closest("[data-zoom]");
+      if (zoom) openLb(Number(zoom.getAttribute("data-zoom")));
+    });
+
+    document.getElementById("prevBtn").addEventListener("click", () => openLb(activeIdx - 1));
+    document.getElementById("nextBtn").addEventListener("click", () => openLb(activeIdx + 1));
+    document.getElementById("closeBtn").addEventListener("click", () => lightbox.classList.remove("open"));
+    lightbox.addEventListener("click", (e) => { if (e.target === lightbox) lightbox.classList.remove("open"); });
+    document.addEventListener("keydown", (e) => {
+      if (!lightbox.classList.contains("open")) return;
+      if (e.key === "Escape") lightbox.classList.remove("open");
+      if (e.key === "ArrowLeft") openLb(activeIdx - 1);
+      if (e.key === "ArrowRight") openLb(activeIdx + 1);
+    });
+
+    document.getElementById("clearBtn").addEventListener("click", () => {
+      picks.clear(); save(); render();
+    });
+    copyBtn.addEventListener("click", async () => {
+      const arr = [...picks].sort();
+      const txt = arr.length ? arr.join(", ") : "未選択";
+      try {
+        await navigator.clipboard.writeText(txt);
+        copyBtn.textContent = "コピーしました！";
+        setTimeout(() => copyBtn.textContent = "番号をコピー", 1500);
+      } catch {
+        prompt("選んだ番号をコピーしてください：", txt);
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
