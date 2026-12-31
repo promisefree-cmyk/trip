@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>3D図鑑連動・YouTubeセルフケア動画 デザイン提案＆全10本設計</title>
+<style>
+  :root {
+    --bg: #0A0F0D; --surface: #121A17; --surface-2: #18221E;
+    --border: rgba(229, 200, 130, 0.18); --border-strong: rgba(229, 200, 130, 0.48);
+    --gold: #E5C882; --gold-soft: rgba(229, 200, 130, 0.14);
+    --text: #F4F5F1; --muted: #9FAEA6; --good: #62C397; --warn: #E8A86B;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: radial-gradient(1100px 520px at 50% -10%, rgba(229, 200, 130, 0.09), transparent 60%), var(--bg);
+    color: var(--text);
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", -apple-system, sans-serif;
+    line-height: 1.55; overflow-x: hidden;
+  }
+  header { max-width: 1180px; margin: 0 auto; padding: 26px 18px 14px; }
+  .eyebrow { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: var(--gold); background: var(--gold-soft); border: 1px solid var(--border); padding: 4px 12px; border-radius: 999px; margin-bottom: 10px; }
+  h1 { margin: 0 0 8px; font-size: clamp(20px, 3.6vw, 30px); line-height: 1.3; }
+  .sub { margin: 0; color: var(--muted); font-size: 13.5px; }
+  .nav-wrap { position: sticky; top: 0; z-index: 40; background: rgba(10, 15, 13, 0.92); backdrop-filter: blur(12px); border-top: 1px solid rgba(255,255,255,0.04); border-bottom: 1px solid var(--border); }
+  .nav { max-width: 1180px; margin: 0 auto; padding: 10px 18px; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav-btn { flex: 0 0 auto; appearance: none; border: 1px solid rgba(255,255,255,0.12); background: var(--surface); color: var(--muted); font-size: 13px; font-weight: 700; padding: 8px 15px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+  .nav-btn.active { background: var(--gold); color: #0E1411; border-color: var(--gold); }
+  main { max-width: 1180px; margin: 0 auto; padding: 20px 18px 80px; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .design-list { display: flex; flex-direction: column; gap: 20px; }
+  .design-card { background: var(--surface); border: 1px solid rgba(255,255,255,0.09); border-radius: 18px; overflow: hidden; padding: 18px; }
+  .design-card.is-highlight { border-color: var(--border-strong); box-shadow: 0 10px 30px rgba(0,0,0,0.4); }
+  .dc-badge { display: inline-block; font-size: 11px; font-weight: 800; color: #0E1411; background: var(--gold); padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }
+  .design-card:not(.is-highlight) .dc-badge { background: rgba(255,255,255,0.09); color: var(--text); }
+  .dc-head h2 { margin: 0 0 6px; font-size: clamp(16px, 2.5vw, 20px); line-height: 1.35; }
+  .dc-lead { margin: 0 0 14px; font-size: 13.5px; color: var(--muted); }
+  .thumb-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+  .thumb-fig { margin: 0; cursor: zoom-in; }
+  .thumb-box { background: #060908; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; aspect-ratio: 4 / 5; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  .thumb-box img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .thumb-fig figcaption { margin-top: 6px; font-size: 11.5px; color: var(--muted); text-align: center; }
+  .score-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; padding: 12px 14px; background: var(--surface-2); border-radius: 12px; margin-bottom: 12px; }
+  .sc-row { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; gap: 8px; }
+  .stars { color: var(--gold); letter-spacing: 0.06em; font-size: 13px; white-space: nowrap; }
+  .notes-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .note-box { font-size: 12.5px; padding: 10px 12px; border-radius: 10px; background: rgba(255,255,255,0.03); border-left: 3px solid var(--good); }
+  .note-box.warn { border-left-color: var(--warn); }
+  .section-intro { margin: 0 0 16px; font-size: 13.5px; color: var(--muted); background: var(--surface); border: 1px solid var(--border); padding: 12px 15px; border-radius: 12px; }
+  .vid-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 16px; }
+  .vid-card { background: var(--surface); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+  .vid-card.is-prio { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
+  .vid-img { background: #060807; aspect-ratio: 16 / 10; cursor: zoom-in; overflow: hidden; }
+  .vid-img img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .vid-body { padding: 13px 14px 15px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
+  .vid-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .v-no { font-size: 12px; font-weight: 800; color: var(--gold); background: var(--gold-soft); padding: 2px 9px; border-radius: 6px; }
+  .v-tool { font-size: 11.5px; font-weight: 700; color: var(--text); background: rgba(255,255,255,0.08); padding: 2px 9px; border-radius: 6px; }
+  .vid-body h3 { margin: 0; font-size: 15px; }
+  .v-zone { margin: 0; font-size: 12.5px; color: var(--text); }
+  .v-note { margin: 0; font-size: 12px; color: var(--gold); }
+  .m-pills { margin-top: auto; padding-top: 6px; display: flex; flex-wrap: wrap; gap: 5px; }
+  .m-pill { font-size: 11px; color: var(--muted); background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.07); padding: 2px 8px; border-radius: 999px; }
+  .room-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .room-card { background: var(--surface); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; overflow: hidden; }
+  .room-img { background: #060807; aspect-ratio: 16 / 10; cursor: zoom-in; }
+  .room-img img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .room-body { padding: 13px 15px; }
+  .room-body h3 { margin: 0 0 6px; font-size: 15px; color: var(--gold); }
+  .room-body p { margin: 0; font-size: 13px; color: var(--muted); }
+  .lb { position: fixed; inset: 0; z-index: 100; background: rgba(5, 8, 7, 0.94); backdrop-filter: blur(8px); display: none; flex-direction: column; align-items: center; justify-content: center; padding: 18px; }
+  .lb.open { display: flex; }
+  .lb img { max-width: 100%; max-height: 78vh; object-fit: contain; border-radius: 12px; }
+  .lb-cap { margin-top: 12px; font-size: 14px; font-weight: 700; color: var(--gold); }
+  .lb-x { position: fixed; top: 14px; right: 14px; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.25); background: var(--surface); color: var(--text); font-size: 22px; cursor: pointer; }
+  @media (max-width: 700px) {
+    header { padding: 20px 14px 12px; } .nav { padding: 10px 14px; } main { padding: 16px 12px 72px; }
+    .design-card { padding: 14px; } .thumb-strip { gap: 8px; } .thumb-fig figcaption { font-size: 10.5px; }
+    .score-grid, .notes-grid { grid-template-columns: 1fr; } .vid-grid, .room-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">SELF-CARE YOUTUBE DESIGN LAB</div>
+  <h1>3D図鑑連動 YouTubeセルフケア動画 デザイン提案＆全10本設計</h1>
+  <p class="sub">3D解剖サイトから飛んだときに違和感ゼロで見たくなる「人モデル5案」と、全30動作を網羅する専用セルフケア動画10本の一覧です。画像はタップで拡大できます。</p>
+</header>
+<div class="nav-wrap"><div class="nav">
+  <button class="nav-btn active" data-tab="designs" type="button">モデルデザイン5案比較</button>
+  <button class="nav-btn" data-tab="videos" type="button">制作する全10本マップ（30動作対応）</button>
+  <button class="nav-btn" data-tab="rooms" type="button">背景・空間3パターン</button>
+</div></div>
+<main>
+  <section class="panel active" id="tab-designs"><div class="design-list"><article class="design-card is-highlight"><div class="dc-head"><span class="dc-badge">いち推し・本命（先生メイン）</span><h2>案A：杉山先生（実写・黒スクラブ）× ダーク空間＋部位だけ3D透視</h2><p class="dc-lead">3D解剖図鑑の「黒×金」の世界観をそのまま引き継ぎ、本物の杉山先生が実演。道具を当てた瞬間だけ筋肉がふわっと透ける王道スタイルです。</p></div><div class="thumb-strip"><figure class="thumb-fig" data-zoom="img/care_swayback.webp" data-cap="A：3D図鑑の当て位置"><div class="thumb-box"><img src="img/care_swayback.webp" alt="3D図鑑の当て位置"></div><figcaption>3D図鑑の当て位置</figcaption></figure><figure class="thumb-fig" data-zoom="img/sugi_real_hero.webp" data-cap="A：杉山先生（実写基準）"><div class="thumb-box"><img src="img/sugi_real_hero.webp" alt="杉山先生（実写基準）"></div><figcaption>杉山先生（実写基準）</figcaption></figure><figure class="thumb-fig" data-zoom="img/room_dark.webp" data-cap="A：ダーク施術室（統一空間）"><div class="thumb-box"><img src="img/room_dark.webp" alt="ダーク施術室（統一空間）"></div><figcaption>ダーク施術室（統一空間）</figcaption></figure></div><div class="dc-body"><div class="score-grid"><div class="sc-row"><span>解剖サイトからの自然さ</span><span class="stars">★★★★★</span></div><div class="sc-row"><span>来院予約への信頼感</span><span class="stars">★★★★★</span></div><div class="sc-row"><span>当て位置のわかりやすさ</span><span class="stars">★★★★☆</span></div><div class="sc-row"><span>作画の安定性</span><span class="stars">★★★★★</span></div></div><div class="notes-grid"><div class="note-box good"><strong>強み：</strong>「さっきの3D図鑑の先生本人が教えてくれる」安心感が抜群。黒スクラブ×ダーク空間で移動時の違和感がゼロ。</div><div class="note-box warn"><strong>注意点：</strong>黒スクラブだとお腹や脇の当て位置が少し見えにくいため、当てた2秒だけ薄く透視を重ねて補います。</div></div></div></article><article class="design-card is-highlight"><div class="dc-head"><span class="dc-badge">SNS伸び最強・2人タッグ</span><h2>案B：杉山先生（解説・導入）× 女性モデル（実演・当て位置3D透視）</h2><p class="dc-lead">冒頭のフックとポイント解説は杉山先生本人が担当し、実際にポールやボールに乗る実演カットはフィットウェアの女性モデルが見せる最強ハイブリッド。</p></div><div class="thumb-strip"><figure class="thumb-fig" data-zoom="img/sugi_real_hero.webp" data-cap="B：導入・解説：杉山先生"><div class="thumb-box"><img src="img/sugi_real_hero.webp" alt="導入・解説：杉山先生"></div><figcaption>導入・解説：杉山先生</figcaption></figure><figure class="thumb-fig" data-zoom="img/girl_studio_arm.webp" data-cap="B：実演：黒スタジオ透視"><div class="thumb-box"><img src="img/girl_studio_arm.webp" alt="実演：黒スタジオ透視"></div><figcaption>実演：黒スタジオ透視</figcaption></figure><figure class="thumb-fig" data-zoom="img/girl_room_layers.webp" data-cap="B：実演：多層筋肉透視"><div class="thumb-box"><img src="img/girl_room_layers.webp" alt="実演：多層筋肉透視"></div><figcaption>実演：多層筋肉透視</figcaption></figure></div><div class="dc-body"><div class="score-grid"><div class="sc-row"><span>解剖サイトからの自然さ</span><span class="stars">★★★★★</span></div><div class="sc-row"><span>来院予約への信頼感</span><span class="stars">★★★★☆</span></div><div class="sc-row"><span>当て位置のわかりやすさ</span><span class="stars">★★★★★</span></div><div class="sc-row"><span>SNS再生・保存の伸び</span><span class="stars">★★★★★</span></div></div><div class="notes-grid"><div class="note-box good"><strong>強み：</strong>鎖骨下・脇うしろ・お腹の下・内もも等の当て位置がパッと見で圧倒的に分かりやすく、YouTube単体でも再生・保存が伸びやすい。</div><div class="note-box warn"><strong>注意点：</strong>1本の中で先生→実演モデルの切り替えが入るため、先生の登場カットを最初と最後に固定して統一感を保ちます。</div></div></div></article><article class="design-card"><div class="dc-head"><span class="dc-badge">映画級リアル3D先生</span><h2>案C：杉山先生（リアル3D・CGモデル）× 3D施術室</h2><p class="dc-lead">杉山先生を精巧な3Dモデルとして再現したスタイル。解剖3Dモデルと同じ質感のため、サイトから飛んだ瞬間のつながりが非常に滑らかです。</p></div><div class="thumb-strip"><figure class="thumb-fig" data-zoom="img/sugi_3d_front.webp" data-cap="C：リアル3D（正面）"><div class="thumb-box"><img src="img/sugi_3d_front.webp" alt="リアル3D（正面）"></div><figcaption>リアル3D（正面）</figcaption></figure><figure class="thumb-fig" data-zoom="img/sugi_3d_34.webp" data-cap="C：リアル3D（斜め）"><div class="thumb-box"><img src="img/sugi_3d_34.webp" alt="リアル3D（斜め）"></div><figcaption>リアル3D（斜め）</figcaption></figure><figure class="thumb-fig" data-zoom="img/sugi_meta_front.webp" data-cap="C：精密CG（別トーン）"><div class="thumb-box"><img src="img/sugi_meta_front.webp" alt="精密CG（別トーン）"></div><figcaption>精密CG（別トーン）</figcaption></figure></div><div class="dc-body"><div class="score-grid"><div class="sc-row"><span>解剖サイトからの自然さ</span><span class="stars">★★★★★</span></div><div class="sc-row"><span>来院予約への信頼感</span><span class="stars">★★★★☆</span></div><div class="sc-row"><span>当て位置のわかりやすさ</span><span class="stars">★★★★☆</span></div><div class="sc-row"><span>カメラ角度の自由度</span><span class="stars">★★★★★</span></div></div><div class="notes-grid"><div class="note-box good"><strong>強み：</strong>実写よりカメラアングルの自由度が高く、寝転んだ姿勢や横向き姿勢でも崩れにくい。</div><div class="note-box warn"><strong>注意点：</strong>少しCGキャラ感が出るため、「この先生に実際にお願いしたい」という親近感は実写の案Aが一歩上です。</div></div></div></article><article class="design-card"><div class="dc-head"><span class="dc-badge">親しみアニメ路線</span><h2>案D：杉山先生（親しみ3Dアニメ風）× 明るい施術室</h2><p class="dc-lead">やわらかい3Dアニメ調の杉山先生が、明るい施術室でていねいに案内する親しみ重視のデザイン。</p></div><div class="thumb-strip"><figure class="thumb-fig" data-zoom="img/sugi_pixar_green.webp" data-cap="D：グリーンコート3D"><div class="thumb-box"><img src="img/sugi_pixar_green.webp" alt="グリーンコート3D"></div><figcaption>グリーンコート3D</figcaption></figure><figure class="thumb-fig" data-zoom="img/sugi_pixar_6pose.webp" data-cap="D：動きバリエーション"><div class="thumb-box"><img src="img/sugi_pixar_6pose.webp" alt="動きバリエーション"></div><figcaption>動きバリエーション</figcaption></figure><figure class="thumb-fig" data-zoom="img/room_bright_vert.webp" data-cap="D：明るい施術室"><div class="thumb-box"><img src="img/room_bright_vert.webp" alt="明るい施術室"></div><figcaption>明るい施術室</figcaption></figure></div><div class="dc-body"><div class="score-grid"><div class="sc-row"><span>解剖サイトからの自然さ</span><span class="stars">★★★☆☆</span></div><div class="sc-row"><span>親しみやすさ</span><span class="stars">★★★★★</span></div><div class="sc-row"><span>当て位置のわかりやすさ</span><span class="stars">★★★★☆</span></div><div class="sc-row"><span>幅広い層への受け</span><span class="stars">★★★★★</span></div></div><div class="notes-grid"><div class="note-box good"><strong>強み：</strong>怖さがなく、女性やシニア・お子さま連れの層まで抵抗感ゼロで見てもらえます。</div><div class="note-box warn"><strong>注意点：</strong>黒背景の本格的な3D解剖図鑑から飛ぶと「急にアニメに変わった」と感じやすい点が弱点です。</div></div></div></article><article class="design-card"><div class="dc-head"><span class="dc-badge">解剖直結アート路線</span><h2>案E：全身ガラス透視3Dモデル（黒スタジオ）</h2><p class="dc-lead">顔は自然な人のまま、体だけ半透明ガラスのように筋肉が透けて見えるデザイン。解剖図鑑の延長線として最もシームレスです。</p></div><div class="thumb-strip"><figure class="thumb-fig" data-zoom="img/girl_glass_sway.webp" data-cap="E：反り腰・ガラス透視"><div class="thumb-box"><img src="img/girl_glass_sway.webp" alt="反り腰・ガラス透視"></div><figcaption>反り腰・ガラス透視</figcaption></figure><figure class="thumb-fig" data-zoom="img/girl_glass_breath.webp" data-cap="E：呼吸・ガラス透視"><div class="thumb-box"><img src="img/girl_glass_breath.webp" alt="呼吸・ガラス透視"></div><figcaption>呼吸・ガラス透視</figcaption></figure><figure class="thumb-fig" data-zoom="img/girl_glass_cross.webp" data-cap="E：足組み・ガラス透視"><div class="thumb-box"><img src="img/girl_glass_cross.webp" alt="足組み・ガラス透視"></div><figcaption>足組み・ガラス透視</figcaption></figure></div><div class="dc-body"><div class="score-grid"><div class="sc-row"><span>解剖サイトからの自然さ</span><span class="stars">★★★★★</span></div><div class="sc-row"><span>来院予約への信頼感</span><span class="stars">★★☆☆☆</span></div><div class="sc-row"><span>当て位置のわかりやすさ</span><span class="stars">★★★★★</span></div><div class="sc-row"><span>映像インパクト</span><span class="stars">★★★★★</span></div></div><div class="notes-grid"><div class="note-box good"><strong>強み：</strong>3D解剖図鑑との一体感はNo.1。一目で仕組みが伝わる強烈なビジュアル。</div><div class="note-box warn"><strong>注意点：</strong>杉山先生の顔が出ないため「どこの先生か」が伝わりにくく、メインではなく補助カット向きです。</div></div></div></article></div></section>
+  <section class="panel" id="tab-videos">
+    <p class="section-intro">3D解剖図鑑の<strong>全30動作</strong>は、道具と当て位置で整理すると<strong>10種類のセルフケア</strong>にピッタリ収まります。まず<strong>「動画#01：お腹の下（ストレッチポール深呼吸）＋もも裏」</strong>をパイロット1本目として作り、仕上がりにOKをいただいてから残り9本を一気に量産して3D図鑑へ一斉掲載する流れが最短です。</p>
+    <div class="vid-grid"><article class="vid-card is-prio"><div class="vid-img" data-zoom="img/care_swayback.webp" data-cap="動画#01 お腹の下（深呼吸）＋もも裏ケア"><img src="img/care_swayback.webp" alt="お腹の下（深呼吸）＋もも裏ケア"></div><div class="vid-body"><div class="vid-meta"><span class="v-no">動画 #01</span><span class="v-tool">ストレッチポール</span></div><h3>お腹の下（深呼吸）＋もも裏ケア</h3><p class="v-zone">当て位置：お腹の下（転がさず深呼吸で脱力）＋もも裏</p><p class="v-note">★最優先パイロット1本目（今回ご指摘のお腹ケア専用版）</p><div class="m-pills"><span class="m-pill">反り腰</span><span class="m-pill">前かがみ腰・洗顔</span><span class="m-pill">仰向けで腰が浮く</span></div></div></article><article class="vid-card"><div class="vid-img" data-zoom="img/care_desk.webp" data-cap="動画#02 鎖骨の下・胸の前ケア"><img src="img/care_desk.webp" alt="鎖骨の下・胸の前ケア"></div><div class="vid-body"><div class="vid-meta"><span class="v-no">動画 #02</span><span class="v-tool">テニスボール</span></div><h3>鎖骨の下・胸の前ケア</h3><p class="v-zone">当て位置：鎖骨の下〜胸の前（小胸筋・肩の付け根前）</p><p class="v-note">5つの上半身トラブルを一気にカバーする最重要動画</p><div class="m-pills"><span class="m-pill">首・肩こり</span><span class="m-pill">寝違え・首のひねり</span><span class="m-pill">食いしばり・浅い呼吸</span><span class="m-pill">後ろ手が回らない</span><span class="m-pill">横向き寝の肩だるさ</span></div></div></article><article class="vid-card"><div class="vid-img" data-zoom="img/care_rounded.webp" data-cap="動画#03 脇うしろ・肋骨横ケア"><img src="img/care_rounded.webp" alt="脇うしろ・肋骨横ケア"></div><div class="vid-body"><div class="vid-meta"><span class="v-no">動画 #03</span><span class="v-tool">フォームローラー</span></div><h3>脇うしろ・肋骨横ケア</h3><p class="v-zone">当て位置：脇のうしろ〜肋骨の横（前鋸筋・広背筋）</p><p class="v-note">全6動作をカバーする最大需要ケア</p><div class="m-pills"><span class="m-pill">巻き肩・猫背</span><span class="m-pill">腕が上がりにくい</span><span class="m-pill">バンザイで腰が反る</span><span class="m-pill">抱っこ・片側カバン</span><span class="m-pill">体のひねり</span><span class="m-pill">ゴルフスイング</span></div></div></article><article class="vid-card"><div class="vid-img" data-zoom="img/care_glute.webp" data-cap="動画#04 お尻の奥（大殿筋・梨状筋）ケア"><img src="img/care_glute.webp" alt="お尻の奥（大殿筋・梨状筋）ケア"></div><div class="vid-body"><div class="vid-meta"><span class="v-no">動画 #04</span><span class="v-tool">テニスボール</span></div><h3>お尻の奥（大殿筋・梨状筋）ケア</h3><p class="v-zone">当て位置：お尻の奥の緊張ポイント</p><p class="v-note">座り仕事・立ち疲れの骨盤バランス用</p><div class="m-pills"><span class="m-pill">片足重心・お尻の張り</span><span class="m-pill">足組み・骨盤のねじれ</span></div></div></article><article class="vid-card"><div class="vid-img" data-zoom="img/care_hamstring.webp" data-cap="動画#05 もも裏＋お腹深呼吸ケア"><img src="img/care_hamstring.webp" alt="もも裏＋お腹深呼吸ケア"></div><div class="vid-body"><div class="vid-meta"><span class="v-no">動画 #05</span><span class="v-tool">フォームローラー</span></div><h3>もも裏＋お腹深呼吸ケア</h3><p class="v-zone">当て位置：もも裏（ハムストリング）＋お腹の深呼吸</p><p class="v-note">腰を直接押さずにもも裏から整える専用手順</p><div class="m-pills"><span class="m-pill">腰を丸めて座る・ソファー腰</span><span class="m-pill">重い物の持ち上げ</span></div></div></article><article class="vid-card"><div class="vid-img" data-zoom="img/care_quad.webp" data-cap="動画#06 前もも〜外もも・ポケット横ケア"><img src="img/care_quad.webp" alt="前もも〜外もも・ポケット横ケア"></div><div class="vid-body"><div class="vid-meta"><span class="v-no">動画 #06</span><span class="v-tool">フォームローラー</span></div><h3>前もも〜外もも・ポケット横ケア</h3><p class="v-zone">当て位置：太ももの前側〜外側・ポケット横</p><p class="v-note">下半身の5動作をカバーする主力ケア</p><div class="m-pills"><span class="m-pill">椅子からの立ち上がり</span><span class="m-pill">階段の上り</span><span class="m-pill">股関節の詰まり</span><span class="m-pill">ランニング外膝</span><span class="m-pill">O脚・膝のねじれ</span></div></div></article><article class="vid-card"><div class="vid-img" data-zoom="img/care_adductor.webp" data-cap="動画#07 内もも（引き締め→脱力）ケア"><img src="img/care_adductor.webp" alt="内もも（引き締め→脱力）ケア"></div><div class="vid-body"><div class="vid-meta"><span class="v-no">動画 #07</span><span class="v-tool">ストレッチポール</span></div><h3>内もも（引き締め→脱力）ケア</h3><p class="v-zone">当て位置：内もも（うつ伏せで押してから脱力）</p><p class="v-note">転がさず脱力でゆるめる専用手順</p><div class="m-pills"><span class="m-pill">スクワット膝の内入り</span><span class="m-pill">あぐら・床座り</span></div></div></article><article class="vid-card"><div class="vid-img" data-zoom="img/care_foot.webp" data-cap="動画#08 足裏（土踏まず）〜ふくらはぎケア"><img src="img/care_foot.webp" alt="足裏（土踏まず）〜ふくらはぎケア"></div><div class="vid-body"><div class="vid-meta"><span class="v-no">動画 #08</span><span class="v-tool">テニスボール</span></div><h3>足裏（土踏まず）〜ふくらはぎケア</h3><p class="v-zone">当て位置：足裏の土踏まず・ふくらはぎ中央</p><p class="v-note">足がつる・むくみ・捻挫歴の3動作カバー</p><div class="m-pills"><span class="m-pill">足がつる・ふくらはぎ</span><span class="m-pill">足首のねじれ・すね</span><span class="m-pill">ヒール・つま先重心</span></div></div></article><article class="vid-card"><div class="vid-img" data-zoom="img/care_forearm.webp" data-cap="動画#09 前腕の内側（ひじ下）ケア"><img src="img/care_forearm.webp" alt="前腕の内側（ひじ下）ケア"></div><div class="vid-body"><div class="vid-meta"><span class="v-no">動画 #09</span><span class="v-tool">反対の前腕</span></div><h3>前腕の内側（ひじ下）ケア</h3><p class="v-zone">当て位置：テーブルに置いた前腕の内側をこすりほぐし</p><p class="v-note">道具いらずで机の上で即できる手順</p><div class="m-pills"><span class="m-pill">手首・ひじ・前腕</span></div></div></article><article class="vid-card"><div class="vid-img" data-zoom="img/care_thoracic.webp" data-cap="動画#10 背中の中ほど（みぞおち裏）ケア"><img src="img/care_thoracic.webp" alt="背中の中ほど（みぞおち裏）ケア"></div><div class="vid-body"><div class="vid-meta"><span class="v-no">動画 #10</span><span class="v-tool">フォームローラー</span></div><h3>背中の中ほど（みぞおち裏）ケア</h3><p class="v-zone">当て位置：背中の中ほど・肋骨のうしろ</p><p class="v-note">浅い呼吸・胸式呼吸の改善ガイド</p><div class="m-pills"><span class="m-pill">肋骨の開き・浅い呼吸</span></div></div></article></div>
+  </section>
+  <section class="panel" id="tab-rooms">
+    <p class="section-intro">モデルの背景も「3D図鑑からのつながり」に大きく影響します。お好みの空間を選んでください。</p>
+    <div class="room-grid"><article class="room-card"><div class="room-img" data-zoom="img/room_dark.webp" data-cap="ダーク施術室（おすすめ）"><img src="img/room_dark.webp" alt="ダーク施術室（おすすめ）"></div><div class="room-body"><h3>ダーク施術室（おすすめ）</h3><p>3D解剖図鑑の黒×金と完全に調和し、高級感と専門性が際立ちます。</p></div></article><article class="room-card"><div class="room-img" data-zoom="img/room_bright.webp" data-cap="明るい施術室（ナチュラル）"><img src="img/room_bright.webp" alt="明るい施術室（ナチュラル）"></div><div class="room-body"><h3>明るい施術室（ナチュラル）</h3><p>清潔感と安心感が高く、自宅でも真似しやすい温かみがあります。</p></div></article><article class="room-card"><div class="room-img" data-zoom="img/sugi_real_hero.webp" data-cap="黒スタジオ（無地）"><img src="img/sugi_real_hero.webp" alt="黒スタジオ（無地）"></div><div class="room-body"><h3>黒スタジオ（無地）</h3><p>背景の情報がゼロになるため、姿勢・道具・筋肉透視が最もくっきり見えます。</p></div></article></div>
+  </section>
+</main>
+<div class="lb" id="lb" aria-hidden="true"><button class="lb-x" id="lbX" type="button" aria-label="閉じる">×</button><img id="lbImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""><div class="lb-cap" id="lbCap"></div></div>
+<script>
+document.querySelectorAll(".nav-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+});
+const lb = document.getElementById("lb"), lbImg = document.getElementById("lbImg"), lbCap = document.getElementById("lbCap"), BLANK = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+document.querySelectorAll("[data-zoom]").forEach(el => el.addEventListener("click", () => {
+  lbImg.src = el.dataset.zoom; lbCap.textContent = el.dataset.cap || "";
+  lb.classList.add("open"); lb.setAttribute("aria-hidden", "false"); document.body.style.overflow = "hidden";
+}));
+function closeLb() { lb.classList.remove("open"); lb.setAttribute("aria-hidden", "true"); lbImg.src = BLANK; document.body.style.overflow = ""; }
+document.getElementById("lbX").addEventListener("click", closeLb);
+lb.addEventListener("click", e => { if (e.target === lb) closeLb(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeLb(); });
+</script>
+</body>
+</html>
