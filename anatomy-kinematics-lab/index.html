@@ -5,1145 +5,642 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#0C1411" />
-  <title>現行3Dデザイン｜修正動画4本＆最優先8動作 比較ラボ</title>
+  <title>ゴルフスイング 3D 伸縮検証＆編集ラボ</title>
   <style>
     :root {
       --bg: #0C1411;
       --surface: #121D19;
-      --surface-2: #182621;
+      --surface-2: #182722;
       --ink: #F4EFE6;
-      --ink-soft: #B8B2A6;
+      --ink-soft: #C2BCB0;
       --ink-dim: #8D887E;
-      --border: rgba(244, 239, 230, 0.12);
-      --red: #C82C33;
-      --red-soft: #F39AA0;
-      --blue: #6487A8;
-      --blue-soft: #A8CCE9;
+      --border: rgba(244, 239, 230, 0.13);
       --gold: #E5C882;
-      --forest: #1E4433;
-      --serif: "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+      --red: #C8363B;
+      --red-soft: #F39CA0;
+      --blue: #5A82A8;
+      --blue-soft: #A6CBEB;
+      --ok: #8CE0B3;
       --sans: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
+      --serif: "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
     }
     * { box-sizing: border-box; }
     html, body {
-      margin: 0;
-      background: radial-gradient(circle at 22% 0%, #162620 0%, var(--bg) 52%);
+      margin: 0; padding: 0;
+      background: radial-gradient(circle at 20% 0%, #15251F 0%, var(--bg) 55%);
       color: var(--ink);
       font-family: var(--sans);
-      line-height: 1.65;
+      line-height: 1.45;
       -webkit-font-smoothing: antialiased;
     }
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 24px 16px 64px; }
-    header.hero {
-      background: linear-gradient(155deg, rgba(24,38,33,0.96), rgba(12,20,17,0.98));
-      border: 1px solid rgba(229, 200, 130, 0.24);
-      border-radius: 20px;
-      padding: 28px 24px;
-      margin-bottom: 24px;
+    .app {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 12px 14px 28px;
     }
-    .eyebrow {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      color: var(--gold);
-      background: rgba(229, 200, 130, 0.10);
-      border: 1px solid rgba(229, 200, 130, 0.34);
-      border-radius: 999px;
-      padding: 4px 12px;
+    /* Compact Top Bar */
+    .topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px 12px;
+      background: rgba(18, 29, 25, 0.94);
+      border: 1px solid rgba(229, 200, 130, 0.28);
+      border-radius: 14px;
+      padding: 9px 14px;
       margin-bottom: 12px;
     }
-    h1 {
-      margin: 0 0 10px;
-      font-family: var(--serif);
-      font-size: clamp(22px, 3.4vw, 31px);
-      line-height: 1.35;
-      letter-spacing: 0.01em;
+    .brand { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .brand h1 {
+      margin: 0; font-family: var(--serif); font-size: clamp(16px, 2vw, 20px);
+      letter-spacing: 0.01em; line-height: 1.25;
     }
-    .lead {
-      margin: 0 0 18px;
-      color: var(--ink-soft);
-      font-size: 14.5px;
-      max-width: 840px;
+    .legend { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 12px; color: var(--ink-soft); }
+    .pill-dot {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: rgba(9, 17, 16, 0.6); border: 1px solid var(--border);
+      border-radius: 999px; padding: 3px 9px; white-space: nowrap;
     }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    .btn-primary {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: var(--gold); color: #0C1411;
-      text-decoration: none; font-weight: 800; font-size: 14px;
-      padding: 11px 20px; border-radius: 999px; min-height: 44px;
-    }
-    .btn-ghost {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: rgba(30, 68, 51, 0.45); color: var(--ink);
-      text-decoration: none; font-weight: 600; font-size: 13.5px;
-      padding: 10px 18px; border-radius: 999px; min-height: 44px;
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .nav-links { display: flex; gap: 8px; align-items: center; }
+    .nav-link {
+      font-size: 12px; font-weight: 700; text-decoration: none;
+      color: var(--ink); background: var(--surface-2);
       border: 1px solid rgba(229, 200, 130, 0.30);
+      border-radius: 999px; padding: 6px 12px; white-space: nowrap;
+      min-height: 34px; display: inline-flex; align-items: center;
     }
-    .pillars {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 12px; margin-top: 20px;
+    .nav-link.gold { background: var(--gold); color: #0C1411; border-color: var(--gold); }
+
+    /* Single-Viewport Split-Screen Studio Grid */
+    .cockpit {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(350px, 0.85fr);
+      gap: 12px;
+      align-items: start;
     }
-    .pillar {
-      background: rgba(12, 20, 17, 0.55);
-      border: 1px solid var(--border);
-      border-radius: 14px; padding: 14px 16px;
-    }
-    .pillar h2 { margin: 0 0 5px; font-size: 14.5px; color: var(--gold); }
-    .pillar p { margin: 0; font-size: 13px; color: var(--ink-soft); }
-    .section-title {
-      margin: 34px 0 12px;
-      font-family: var(--serif);
-      font-size: clamp(19px, 2.5vw, 23px);
-      display: flex; align-items: center; gap: 10px;
-    }
-    .section-title::before {
-      content: ""; width: 4px; height: 22px; border-radius: 99px; background: var(--gold); flex-shrink: 0;
-    }
-    .section-sub {
-      margin: 0 0 14px;
-      font-size: 13.5px;
-      color: var(--ink-soft);
-      max-width: 820px;
-    }
-    .legend-bar {
-      display: flex; flex-wrap: wrap; gap: 14px;
-      font-size: 12.5px; color: var(--ink-soft); margin-bottom: 14px;
-    }
-    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
-    .card {
+    .stage {
+      position: sticky; top: 10px;
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 20px;
-      margin-bottom: 18px;
+      border: 1px solid rgba(229, 200, 130, 0.30);
+      border-radius: 16px;
+      padding: 12px;
     }
-    .cmp-head {
-      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
-      gap: 8px; margin-bottom: 12px;
-    }
-    .cmp-head h3 { margin: 0; font-family: var(--serif); font-size: 19px; color: var(--ink); }
-    .cmp-head .sub { font-size: 13px; color: var(--gold); font-weight: 700; }
-    .vid-grid {
+    .videos-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
     }
-    .cmp-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-    }
-    .frame-box {
+    .vbox {
       background: #091110;
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 12px;
       overflow: hidden;
-      display: flex;
-      flex-direction: column;
+      display: flex; flex-direction: column;
     }
-    .frame-box.is-after { border-color: rgba(229, 200, 130, 0.48); }
-    .frame-cap {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 8px 12px; font-size: 12px; font-weight: 700;
+    .vcap {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 5px 10px; font-size: 12px; font-weight: 700; color: var(--gold);
+      background: rgba(24, 39, 34, 0.78);
       border-bottom: 1px solid var(--border);
-      background: rgba(24, 38, 33, 0.72);
     }
-    .frame-cap .tag-b { color: var(--red-soft); }
-    .frame-cap .tag-a { color: var(--gold); }
-    .frame-box img,
-    .frame-box video {
-      width: 100%; height: auto; display: block; background: #091110;
-    }
-    .frame-box video {
+    .vcap span.sub { color: var(--ink-dim); font-weight: 600; font-size: 11px; }
+    .vbox video {
+      width: 100%;
+      max-height: 52vh;
       aspect-ratio: 9 / 16;
-      object-fit: cover;
+      object-fit: contain;
+      background: #091110;
+      display: block;
+      margin: 0 auto;
     }
-    .frame-note {
-      padding: 9px 12px; font-size: 12.5px; color: var(--ink-soft); margin: 0;
-      border-top: 1px solid var(--border);
-    }
-    .note-gold { color: var(--gold); }
-    .queue-strip {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px; margin-bottom: 18px;
-    }
-    .q-item {
-      background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: 12px; padding: 12px 14px; font-size: 13px; color: var(--ink-soft);
-    }
-    .q-item strong { display: block; margin-bottom: 3px; color: var(--ink); font-size: 13.5px; }
-    .q-item.ok strong { color: #8CE0B3; }
-    .q-item.hold strong { color: var(--gold); }
-    .script-head h3 { margin: 8px 0 12px; font-size: 17px; }
-    .ep-pill {
-      display: inline-block; font-size: 12px; font-weight: 800;
-      color: #0C1411; background: var(--gold);
-      padding: 2px 9px; border-radius: 999px; margin-right: 6px;
-    }
-    .status-pill {
-      display: inline-block; font-size: 12px; font-weight: 700;
-      color: #8CE0B3; background: rgba(30, 68, 51, 0.55);
-      border: 1px solid rgba(140, 224, 179, 0.30);
-      padding: 2px 9px; border-radius: 999px;
-    }
-    .status-pill.soft {
-      color: var(--ink-soft); background: rgba(255,255,255,0.04); border-color: var(--border);
-    }
-    .phase-box, .cuts-box {
-      background: rgba(9, 17, 16, 0.55);
+    /* Precision Controls */
+    .controls {
+      margin-top: 10px;
+      background: rgba(9, 17, 16, 0.68);
       border: 1px solid var(--border);
-      border-radius: 12px; padding: 12px 14px; margin-top: 10px;
+      border-radius: 12px;
+      padding: 9px 10px;
+      display: flex; flex-direction: column; gap: 8px;
     }
-    .box-label { margin: 0 0 8px; font-size: 12.5px; font-weight: 800; color: var(--gold); }
-    .phase-box ul { margin: 0 0 8px; padding-left: 18px; font-size: 13.5px; }
-    .phase-box li { margin-bottom: 4px; }
-    .post-note { margin: 4px 0 0; font-size: 13px; color: var(--ink-soft); }
-    .cut-row {
-      display: grid; grid-template-columns: 150px 1fr; gap: 10px;
-      padding: 7px 0; border-bottom: 1px solid rgba(244,239,230,0.06);
+    .ctrl-bar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
     }
-    .cut-row:last-child { border-bottom: none; padding-bottom: 0; }
-    .cut-tag { font-size: 12px; font-weight: 700; color: var(--gold); }
-    .cut-text { margin: 0; font-size: 13.5px; }
-    table.mini { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 8px; }
-    table.mini th, table.mini td {
-      text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border);
+    .btn {
+      min-height: 36px; padding: 5px 11px; border-radius: 999px;
+      border: 1px solid rgba(229, 200, 130, 0.28);
+      background: var(--surface-2); color: var(--ink);
+      font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
     }
-    table.mini th { color: var(--gold); font-size: 12.5px; }
-    .audit-summary {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 10px; margin-bottom: 14px;
-    }
-    .audit-stat {
-      background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: 12px; padding: 12px 14px;
-      display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
-    }
-    .audit-stat .lbl { font-size: 13px; color: var(--ink-soft); white-space: nowrap; }
-    .audit-stat .num { font-family: var(--serif); font-size: 24px; font-weight: 700; line-height: 1; white-space: nowrap; }
-    .audit-stat.done .num { color: #8CE0B3; }
-    .audit-stat.kf .num { color: var(--gold); }
-    .audit-stat.mid .num { color: var(--blue-soft); }
-    .audit-toolbar {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 10px; margin-bottom: 14px;
-    }
-    .audit-toolbar p { margin: 0; font-size: 13.5px; color: var(--ink-soft); max-width: 720px; }
-    .audit-card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 16px; padding: 18px 20px; margin-bottom: 14px;
-    }
-    .audit-card.done { border-color: rgba(140, 224, 179, 0.34); }
-    .audit-card.kf { border-color: rgba(229, 200, 130, 0.34); }
-    .audit-card.mid { border-color: rgba(168, 204, 233, 0.30); }
-    .audit-card.good { border-color: rgba(140, 224, 179, 0.24); }
-    .audit-head {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 8px; margin-bottom: 12px;
-    }
-    .audit-head h3 { margin: 0; font-family: var(--serif); font-size: 17.5px; color: var(--ink); }
-    .audit-badge {
-      display: inline-block; font-size: 12px; font-weight: 700;
-      padding: 3px 10px; border-radius: 999px;
-    }
-    .audit-badge.done { color: #8CE0B3; background: rgba(30, 68, 51, 0.56); border: 1px solid rgba(140, 224, 179, 0.34); }
-    .audit-badge.kf { color: var(--gold); background: rgba(229, 200, 130, 0.12); border: 1px solid rgba(229, 200, 130, 0.34); }
-    .audit-badge.mid { color: var(--blue-soft); background: rgba(100, 135, 168, 0.16); border: 1px solid rgba(168, 204, 233, 0.32); }
-    .audit-badge.good { color: #8CE0B3; background: rgba(30, 68, 51, 0.42); border: 1px solid rgba(140, 224, 179, 0.26); }
-    .audit-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
-    .audit-list li {
-      background: rgba(9, 17, 16, 0.55); border: 1px solid rgba(244, 239, 230, 0.08);
-      border-radius: 10px; padding: 10px 12px; font-size: 13.5px; color: var(--ink-soft);
-    }
-    .audit-list li strong { color: var(--ink); margin-right: 6px; }
-    .good-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-    .good-chips li {
-      font-size: 13px; color: var(--ink);
-      background: rgba(30, 68, 51, 0.38); border: 1px solid rgba(140, 224, 179, 0.22);
-      border-radius: 999px; padding: 5px 12px;
-    }
-    footer { margin-top: 34px; text-align: center; font-size: 12px; color: var(--ink-dim); }
-    @media (max-width: 640px) {
-      .cut-row { grid-template-columns: 1fr; gap: 3px; }
-      header.hero { padding: 20px 16px; }
-      .audit-summary { grid-template-columns: 1fr; }
-    }
-
-    /* === Golf Swing v2 Dual-Sync Showcase === */
-    .gv2-card {
-      background: linear-gradient(160deg, rgba(24,38,33,0.96), rgba(10,17,15,0.98));
-      border: 1px solid rgba(229, 200, 130, 0.42);
-      border-radius: 20px;
-      padding: 20px;
-      margin-bottom: 24px;
-    }
-    .gv2-head {
-      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
-      gap: 8px; margin-bottom: 12px;
-    }
-    .gv2-head h3 { margin: 0; font-family: var(--serif); font-size: clamp(18px, 2.6vw, 22px); color: var(--ink); }
-    .gv2-badge {
-      display: inline-block; font-size: 12px; font-weight: 800; color: #0C1411;
-      background: var(--gold); border-radius: 999px; padding: 3px 11px;
-    }
-    .gv2-lead { margin: 0 0 14px; font-size: 13.5px; color: var(--ink-soft); }
-    .gv2-grid {
-      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
-    }
-    .gv2-controls {
-      margin-top: 14px; background: rgba(9,17,16,0.68);
-      border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px;
-      display: flex; flex-direction: column; gap: 10px;
-    }
-    .gv2-ctrl-row {
-      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
-    }
-    .gv2-btn {
-      min-height: 44px; padding: 8px 14px; border-radius: 999px;
-      border: 1px solid rgba(229,200,130,0.34); background: var(--surface-2);
-      color: var(--ink); font-size: 13px; font-weight: 700; cursor: pointer;
-    }
-    .gv2-btn.is-active, .gv2-btn.gv2-play {
+    .btn:hover { border-color: var(--gold); }
+    .btn.primary, .btn.is-on {
       background: var(--gold); color: #0C1411; border-color: var(--gold);
     }
-    .gv2-scrub-wrap { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 220px; }
-    .gv2-scrub { flex: 1; accent-color: #E5C882; height: 28px; cursor: pointer; }
-    .gv2-time { font-variant-numeric: tabular-nums; font-size: 12.5px; color: var(--gold); min-width: 82px; text-align: right; }
-    .gv2-board {
-      margin-top: 14px; display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px;
+    .btn.spd { padding: 5px 9px; font-size: 11.5px; min-height: 32px; }
+    .scrub-row { display: flex; align-items: center; gap: 8px; }
+    .scrub { flex: 1; accent-color: #E5C882; height: 22px; cursor: pointer; min-width: 120px; }
+    .readout {
+      font-variant-numeric: tabular-nums; font-size: 12px; color: var(--gold);
+      white-space: nowrap; min-width: 126px; text-align: right;
     }
-    .gv2-panel {
-      background: rgba(9,17,16,0.62); border: 1px solid var(--border);
-      border-radius: 14px; padding: 13px 14px;
+    .kin-row { display: flex; flex-wrap: wrap; gap: 6px; font-size: 11.5px; color: var(--ink-soft); }
+    .kchip {
+      background: rgba(24, 39, 34, 0.72); border: 1px solid var(--border);
+      border-radius: 999px; padding: 2px 9px; font-variant-numeric: tabular-nums;
     }
-    .gv2-panel h4 { margin: 0 0 10px; font-size: 13.5px; color: var(--gold); }
-    .gv2-row {
-      display: grid; grid-template-columns: 1fr auto; gap: 4px 10px;
-      padding: 6px 0; border-bottom: 1px solid rgba(244,239,230,0.06);
-      font-size: 12.5px;
+    .kchip strong { color: var(--gold); }
+
+    /* Right Inspector & Editor Panel */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex; flex-direction: column;
+      max-height: calc(100vh - 82px);
     }
-    .gv2-row:last-child { border-bottom: none; }
-    .gv2-val { font-variant-numeric: tabular-nums; font-weight: 800; }
-    .gv2-val.is-short { color: var(--red-soft); }
-    .gv2-val.is-long { color: var(--blue-soft); }
-    .gv2-val.is-neu { color: var(--ink-dim); }
-    .gv2-bar-track {
-      grid-column: 1 / -1; height: 6px; border-radius: 99px;
-      background: rgba(244,239,230,0.08); overflow: hidden;
+    .tabs {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      background: rgba(9, 17, 16, 0.75);
+      border-bottom: 1px solid var(--border);
     }
-    .gv2-bar-fill { height: 100%; border-radius: 99px; transition: width 0.08s linear; }
-    .gv2-kin-strip {
-      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; font-size: 12.5px; color: var(--ink-soft);
+    .tab-btn {
+      min-height: 44px; padding: 8px 6px; border: none; background: transparent;
+      color: var(--ink-soft); font-size: 12.5px; font-weight: 700; cursor: pointer;
+      border-bottom: 2px solid transparent;
     }
-    .gv2-kin-chip {
-      background: rgba(24,38,33,0.72); border: 1px solid var(--border);
-      border-radius: 999px; padding: 4px 10px; font-variant-numeric: tabular-nums;
+    .tab-btn.is-active {
+      color: var(--gold); background: rgba(229, 200, 130, 0.08);
+      border-bottom-color: var(--gold);
     }
-    .gv2-kin-chip strong { color: var(--gold); }
-    @media (max-width: 640px) {
-      .gv2-grid { grid-template-columns: 1fr; }
-      .gv2-card { padding: 14px; }
+    .tab-body {
+      padding: 12px; overflow-y: auto; flex: 1;
+    }
+    .tab-pane { display: none; }
+    .tab-pane.is-active { display: block; }
+
+    /* Editor Toolbar */
+    .ed-toolbar {
+      display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .ed-hint { margin: 0; font-size: 11.5px; color: var(--ink-soft); }
+    .ed-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .copy-msg { font-size: 11.5px; color: var(--ok); font-weight: 700; min-height: 16px; }
+
+    .grp-title {
+      margin: 10px 0 6px; font-size: 12px; font-weight: 800; color: var(--gold);
+      display: flex; align-items: center; gap: 6px;
+    }
+    .grp-title::before { content: ""; width: 3px; height: 13px; border-radius: 99px; background: var(--gold); }
+    .m-card {
+      background: rgba(9, 17, 16, 0.58);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 8px 10px;
+      margin-bottom: 7px;
+    }
+    .m-card.is-edited { border-color: rgba(229, 200, 130, 0.62); }
+    .m-top {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+      font-size: 12.5px; font-weight: 700;
+    }
+    .m-pct { font-variant-numeric: tabular-nums; font-size: 12px; font-weight: 800; }
+    .m-pct.short { color: var(--red-soft); }
+    .m-pct.long { color: var(--blue-soft); }
+    .m-pct.neu { color: var(--ink-dim); }
+    .m-bar { height: 5px; border-radius: 99px; background: rgba(244,239,230,0.08); margin: 4px 0 7px; overflow: hidden; }
+    .m-bar-fill { height: 100%; border-radius: 99px; transition: width 0.08s linear; }
+    .m-edit-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-bottom: 6px;
+    }
+    .ph-box { display: flex; align-items: center; justify-content: space-between; gap: 4px; font-size: 11px; color: var(--ink-soft); }
+    .seg-grp { display: inline-flex; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+    .seg {
+      border: none; background: transparent; color: var(--ink-dim);
+      font-size: 11px; font-weight: 700; padding: 3px 8px; min-height: 26px; cursor: pointer;
+    }
+    .seg.on-red { background: var(--red); color: #fff; }
+    .seg.on-neu { background: rgba(244,239,230,0.18); color: var(--ink); }
+    .seg.on-blue { background: var(--blue); color: #fff; }
+    .m-memo {
+      width: 100%; background: rgba(18, 29, 25, 0.9);
+      border: 1px solid rgba(244,239,230,0.12); border-radius: 7px;
+      color: var(--ink); font-size: 12px; padding: 5px 8px; font-family: var(--sans);
+    }
+    .m-memo::placeholder { color: var(--ink-dim); }
+
+    /* Fascia Meridian Bars */
+    .f-row {
+      background: rgba(9, 17, 16, 0.56); border: 1px solid var(--border);
+      border-radius: 10px; padding: 9px 11px; margin-bottom: 7px;
+    }
+    .f-head { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 5px; }
+    .f-val { font-variant-numeric: tabular-nums; font-weight: 800; }
+
+    /* Archive 8 Grid */
+    .arc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .arc-card {
+      background: rgba(9, 17, 16, 0.6); border: 1px solid var(--border);
+      border-radius: 11px; overflow: hidden;
+    }
+    .arc-cap { padding: 5px 8px; font-size: 12px; font-weight: 700; color: var(--gold); border-bottom: 1px solid var(--border); }
+    .arc-card video { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; display: block; background: #091110; }
+    .arc-note { margin: 0; padding: 6px 8px; font-size: 11px; color: var(--ink-soft); }
+
+    @media (max-width: 980px) {
+      .cockpit { grid-template-columns: 1fr; }
+      .stage { position: static; }
+      .panel { max-height: none; }
+      .vbox video { max-height: 46vh; }
+    }
+    @media (max-width: 520px) {
+      .app { padding: 8px 10px 24px; }
+      .videos-row { gap: 6px; }
+      .btn { min-height: 40px; padding: 6px 10px; font-size: 12px; }
+      .tab-btn { font-size: 12px; }
+      .m-edit-grid { grid-template-columns: 1fr; }
+      .arc-grid { grid-template-columns: 1fr; }
+      .readout { min-width: 0; font-size: 11.5px; }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header class="hero">
-      <span class="eyebrow">現行ダークデザイン統一・本番反映済み（確認用・非公開）</span>
-      <h1>最優先8動作＋ゴルフの計9本を修正・動画化し、本番3D図鑑へ反映しました</h1>
-      <p class="lead">
-        ご指摘いただいた「段ボール箱が握る前に動いてしまう」点も、<strong>手が届くまで箱が床にピタッと静止する中間ポーズ</strong>を挟んで物理的に直し切りました。
-        全9本の修正動画をこのページで前後見比べできます（本番の無料3D図鑑・PRO版にも同じ動画と静止画を反映済みです）。
-      </p>
-      <div class="cta-row">
-        <a class="btn-primary" href="#videos">修正動画9本を見る ↓</a>
-        <a class="btn-ghost" href="https://rootonchiro.com/3d-anatomy/" target="_blank" rel="noopener">本番の無料3D図鑑を開く →</a>
-        <a class="btn-ghost" href="#keyframes">静止画比較 ↓</a>
-        <a class="btn-ghost" href="#audit-30-title">全30動作の仕分け ↓</a>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <h1>ゴルフスイング 3D 伸縮検証＆編集ラボ</h1>
+        <div class="legend">
+          <span class="pill-dot"><i class="dot" style="background:var(--red);"></i>赤：短くなり緊張</span>
+          <span class="pill-dot"><i class="dot" style="background:var(--blue);"></i>青：引き伸ばされる</span>
+        </div>
       </div>
-      <div class="pillars">
-        <div class="pillar">
-          <h2>箱を拾う前の「念力移動」を完全修正（※物理因果チェック追加）</h2>
-          <p>到達（箱は床で完全静止）と持ち上げ（両手が密着したまま上昇）の2段階に分離。新しい6項目チェックにも「手が届く前に小物が動かないか」を永久ルールとして追加しました。</p>
-        </div>
-        <div class="pillar">
-          <h2>本番＆PRO版反映済・SNS予約予定は安全のため維持</h2>
-          <p>本番の無料3D図鑑とPRO版スタジオを最新版へ更新しました。一時停止中のSNS動画回や自動作成タスクはそのまま止めてあります。</p>
-        </div>
+      <div class="nav-links">
+        <a class="nav-link" href="https://promisefree-cmyk.github.io/trip/anatomy-pro-studio/" target="_blank" rel="noopener">PRO版</a>
+        <a class="nav-link gold" href="https://rootonchiro.com/3d-anatomy/" target="_blank" rel="noopener">本番3D図鑑 ↗</a>
       </div>
     </header>
 
-    <!-- === GOLF_V2_SYNC_START === -->
-    <section class="gv2-card" id="golf-v2-sync" aria-label="ゴルフスイング正面背面同時検証">
-      <div class="gv2-head">
-        <h3>ゴルフスイング v2｜正面・背面 同時再生＆筋肉・筋膜の数値連動</h3>
-        <span class="gv2-badge">右打ち・144コマ完全同期</span>
-      </div>
-      <p class="gv2-lead">
-        AIの推測塗りをやめ、<strong>右打ちスイングの3D骨格計算</strong>から全84筋の長さ変化と筋膜ラインの負担を数値化し、その値だけで色を切り替えています。
-        下ろし始める前の色ズレはゼロ、インパクトでは<strong>右わき腹が赤（短くなり緊張）・左わき腹が青（引き伸ばされる）</strong>へ1回だけ切り替わります。
-      </p>
-      <div class="gv2-grid">
-        <div class="frame-box is-after">
-          <div class="frame-cap"><span class="tag-a">正面ビュー（数値連動 v2）</span><span>約6.0秒</span></div>
-          <video id="gv2-front" src="videos/after_golf_swing.mp4?v=2" poster="images/poster_golf_swing.webp?v=2" loop muted playsinline preload="metadata"></video>
-          <p class="frame-note">画面の左＝本人の右わき腹。トップ（青）→ 下ろし始めてから1回だけ切り替わり、インパクトは赤。</p>
-        </div>
-        <div class="frame-box is-after">
-          <div class="frame-cap"><span class="tag-a">背面ビュー（数値連動 v2）</span><span>約6.0秒</span></div>
-          <video id="gv2-back" src="videos/after_golf_swing_back.mp4?v=2" poster="images/poster_golf_swing_back.webp?v=2" loop muted playsinline preload="metadata"></video>
-          <p class="frame-note">画面の左＝本人の左背中・左腰／画面の右＝右背中・右腰。トップとインパクトで左右が逆転します。</p>
-        </div>
-      </div>
-
-      <div class="gv2-controls">
-        <div class="gv2-ctrl-row">
-          <button type="button" class="gv2-btn gv2-play" id="gv2-toggle">一時停止</button>
-          <button type="button" class="gv2-btn" data-gv2-phase="address">アドレス</button>
-          <button type="button" class="gv2-btn" data-gv2-phase="top">トップ</button>
-          <button type="button" class="gv2-btn" data-gv2-phase="transition">切り返し</button>
-          <button type="button" class="gv2-btn" data-gv2-phase="impact">インパクト</button>
-          <div class="gv2-scrub-wrap">
-            <input type="range" class="gv2-scrub" id="gv2-scrub" min="0" max="6" step="0.02" value="0" aria-label="再生位置" />
-            <span class="gv2-time" id="gv2-time">0.00s / 6.00s</span>
+    <main class="cockpit">
+      <!-- Left: Synced Front + Back Videos + Precision Controls -->
+      <section class="stage" aria-label="正面・背面 同時再生ステージ">
+        <div class="videos-row">
+          <div class="vbox">
+            <div class="vcap"><span>正面ビュー</span><span class="sub">画面左＝右わき腹</span></div>
+            <video id="gv-front" src="videos/after_golf_swing.mp4?v=3" poster="images/poster_golf_swing.webp?v=3" loop muted playsinline preload="auto"></video>
+          </div>
+          <div class="vbox">
+            <div class="vcap"><span>背面ビュー</span><span class="sub">画面右＝右腰・右背中</span></div>
+            <video id="gv-back" src="videos/after_golf_swing_back.mp4?v=3" poster="images/poster_golf_swing_back.webp?v=3" loop muted playsinline preload="auto"></video>
           </div>
         </div>
-        <div class="gv2-kin-strip" id="gv2-kin">
-          <span class="gv2-kin-chip">局面: <strong id="gv2-phase-lbl">アドレス</strong></span>
-          <span class="gv2-kin-chip">骨盤の向き: <strong id="gv2-pelvis">0°</strong></span>
-          <span class="gv2-kin-chip">胸の向き: <strong id="gv2-thorax">0°</strong></span>
-          <span class="gv2-kin-chip">ねじれ差: <strong id="gv2-xfactor">0°</strong></span>
-          <span class="gv2-kin-chip">右わき側傾き: <strong id="gv2-bend">0°</strong></span>
-        </div>
-      </div>
 
-      <div class="gv2-board">
-        <div class="gv2-panel">
-          <h4>左右の筋肉 長さ変化（−赤：短く緊張／＋青：引き伸ばし）</h4>
-          <div id="gv2-muscles"></div>
-        </div>
-        <div class="gv2-panel">
-          <h4>筋膜ラインの負担スコア（0〜100）</h4>
-          <div id="gv2-meridians"></div>
-        </div>
-      </div>
-    </section>
-    <!-- === GOLF_V2_SYNC_END === -->
-
-
-    <h2 class="section-title" id="videos">修正後の3D動画プレビュー（9本・現行 vs 修正後・本番反映済）</h2>
-    <p class="section-sub">自動ループ再生で左右を見比べられます。スマホではタップして全画面や一時停止もできます。</p>
-    <div class="legend-bar">
-      <span><i class="dot" style="background:var(--red);"></i>赤：付着部が近づく（短縮）</span>
-      <span><i class="dot" style="background:var(--blue);"></i>青：付着部が離れる（伸張）</span>
-    </div>
-
-    <article class="card">
-      <div class="cmp-head">
-        <h3>動画1. ゴルフスイング（現行 #20）</h3>
-        <span class="sub">左ひじ真っすぐ・右かかと浮き・前向きループ再生</span>
-      </div>
-      <div class="vid-grid">
-        <div class="frame-box">
-          <div class="frame-cap"><span class="tag-b">修正前（現行）</span><span>約10.5秒</span></div>
-          <video src="videos/before_golf_swing.mp4?v=1" poster="images/before_golf_peak.webp" autoplay loop muted playsinline controls preload="metadata"></video>
-          <p class="frame-note">骨盤が正面固定のまま、両腕だけ体前へ引き寄せていました。</p>
-        </div>
-        <div class="frame-box is-after">
-          <div class="frame-cap"><span class="tag-a">修正後（試作）</span><span>約8.5秒</span></div>
-          <video src="videos/after_golf_swing.mp4?v=2" poster="images/poster_golf_swing.webp?v=2" autoplay loop muted playsinline controls preload="metadata"></video>
-          <p class="frame-note">構え→トップ→ダウンスイング→インパクトを前向きに再生。左ひじ真っすぐのまま右かかとが浮き、骨盤が左へ開いてボール真後ろへ入ります。</p>
-        </div>
-      </div>
-    </article>
-
-    <article class="card">
-      <div class="cmp-head">
-        <h3>動画2. 手首・前腕（現行 #6）</h3>
-        <span class="sub">上腕うしろの誤着色ゼロ・前腕だけ正確に色分け</span>
-      </div>
-      <div class="vid-grid">
-        <div class="frame-box">
-          <div class="frame-cap"><span class="tag-b">修正前（現行）</span><span>約10.2秒</span></div>
-          <video src="videos/before_wrist_forearm.mp4?v=1" poster="images/before_wrist_peak.webp" autoplay loop muted playsinline controls preload="metadata"></video>
-          <p class="frame-note">動かしているのは手首なのに、二の腕うしろ（三頭筋）まで青く塗られていました。</p>
-        </div>
-        <div class="frame-box is-after">
-          <div class="frame-cap"><span class="tag-a">修正後（試作）</span><span>約10.4秒</span></div>
-          <video src="videos/after_wrist_forearm.mp4?v=1" poster="images/poster_wrist_forearm.webp" autoplay loop muted playsinline controls preload="metadata"></video>
-          <p class="frame-note">指を握り込んで手首を軽く曲げる動きに連動し、前腕の外側（青）と内側（赤）だけが変化。二の腕うしろは終始無着色です。</p>
-        </div>
-      </div>
-    </article>
-
-    <article class="card">
-      <div class="cmp-head">
-        <h3>動画3. 椅子からの立ち上がり（現行 #18）</h3>
-        <span class="sub">実物スツールから完全に直立するまでやり切り</span>
-      </div>
-      <div class="vid-grid">
-        <div class="frame-box">
-          <div class="frame-cap"><span class="tag-b">修正前（現行）</span><span>約10.0秒</span></div>
-          <video src="videos/before_chair_stand.mp4?v=1" poster="images/before_chair_stand_peak.webp" autoplay loop muted playsinline controls preload="metadata"></video>
-          <p class="frame-note">座ったまま少し前へ傾くだけで、最後まで立ち上がっていませんでした。</p>
-        </div>
-        <div class="frame-box is-after">
-          <div class="frame-cap"><span class="tag-a">修正後（試作）</span><span>約10.4秒</span></div>
-          <video src="videos/after_chair_stand.mp4?v=1" poster="images/after_chair_stand_start.webp" autoplay loop muted playsinline controls preload="metadata"></video>
-          <p class="frame-note">黒い実物スツールをその場に残したまま、両足裏ベタ接地でお尻を離し、ひざ・股関節が伸びた直立姿勢までしっかり立ち上がります。</p>
-        </div>
-      </div>
-    </article>
-
-    <article class="card">
-      <div class="cmp-head">
-        <h3>動画4. 重い物の持ち上げ（現行 #17・物理修正版）</h3>
-        <span class="sub">握るまで箱は床で完全静止 → 両手密着で持ち上げ</span>
-      </div>
-      <div class="vid-grid">
-        <div class="frame-box">
-          <div class="frame-cap"><span class="tag-b">修正前（現行）</span><span>約10.0秒</span></div>
-          <video src="videos/before_heavy_lift.mp4?v=1" poster="images/before_heavy_lift_peak.webp" autoplay loop muted playsinline controls preload="metadata"></video>
-          <p class="frame-note">箱も荷物もなく、手ぶらで中腰のままになっていました。</p>
-        </div>
-        <div class="frame-box is-after">
-          <div class="frame-cap"><span class="tag-a">修正後（物理修正版）</span><span>約12.7秒</span></div>
-          <video src="videos/after_heavy_lift.mp4?v=2" poster="images/after_heavy_lift_start.webp" autoplay loop muted playsinline controls preload="metadata"></video>
-          <p class="frame-note">両手が届くまで段ボール箱は床の上でピタッと静止し、側面をしっかり握ってから初めて持ち上げます。腰うしろ・お尻・もも裏が青く変化します。</p>
-        </div>
-      </div>
-    </article>
-
-    <article class="card">
-      <div class="cmp-head">
-        <h3>動画5. 座り・足組み（現行 #14）</h3>
-        <span class="sub">黒い実物スツール＋実際に脚を組み左足裏フラット接地</span>
-      </div>
-      <div class="vid-grid">
-        <div class="frame-box">
-          <div class="frame-cap"><span class="tag-b">修正前（現行）</span><span>約11.3秒</span></div>
-          <video src="videos/before_sitting.mp4?v=1" poster="images/before_sitting_peak.webp" autoplay loop muted playsinline controls preload="metadata"></video>
-          <p class="frame-note">椅子がなく空中に浮いて座り、脚も組まず空中で上げただけでした。</p>
-        </div>
-        <div class="frame-box is-after">
-          <div class="frame-cap"><span class="tag-a">修正後（本番反映済）</span><span>約10.5秒</span></div>
-          <video src="videos/after_sitting.mp4?v=1" poster="images/after_sitting_start.webp" autoplay loop muted playsinline controls preload="metadata"></video>
-          <p class="frame-note">実物スツールの上で右脚を左ももの上へしっかり乗せて組み、支える左足裏は床へ接地。右の付け根前が赤、左お尻外側〜腰横が青。</p>
-        </div>
-      </div>
-    </article>
-
-    <article class="card">
-      <div class="cmp-head">
-        <h3>動画6. 前屈・前かがみ腰（現行 #12）</h3>
-        <span class="sub">深い角度まで折り畳み、手先をすね付近へ</span>
-      </div>
-      <div class="vid-grid">
-        <div class="frame-box">
-          <div class="frame-cap"><span class="tag-b">修正前（現行）</span><span>約10.4秒</span></div>
-          <video src="videos/before_forward_bend.mp4?v=1" poster="images/before_forward_bend_peak.webp" autoplay loop muted playsinline controls preload="metadata"></video>
-          <p class="frame-note">10度ほどしか前に倒れず、前屈に見えませんでした。</p>
-        </div>
-        <div class="frame-box is-after">
-          <div class="frame-cap"><span class="tag-a">修正後（本番反映済）</span><span>約10.5秒</span></div>
-          <video src="videos/after_forward_bend.mp4?v=1" poster="images/after_forward_bend_peak.webp" autoplay loop muted playsinline controls preload="metadata"></video>
-          <p class="frame-note">両足裏ベタ接地のまま股関節と背中から深く倒れ、両腕がすね付近まで下がる明確な前屈。腰うしろ〜もも裏が青く変化します。</p>
-        </div>
-      </div>
-    </article>
-
-    <article class="card">
-      <div class="cmp-head">
-        <h3>動画7. 足がつる・ふくらはぎ（現行 #25）</h3>
-        <span class="sub">前ももの誤着色ゼロ・つま先接地でかかと引き上げ</span>
-      </div>
-      <div class="vid-grid">
-        <div class="frame-box">
-          <div class="frame-cap"><span class="tag-b">修正前（現行）</span><span>約10.6秒</span></div>
-          <video src="videos/before_cramp.mp4?v=1" poster="images/before_cramp_peak.webp" autoplay loop muted playsinline controls preload="metadata"></video>
-          <p class="frame-note">ふくらはぎの話なのに前もも全体が青く、足も不自然に浮いていました。</p>
-        </div>
-        <div class="frame-box is-after">
-          <div class="frame-cap"><span class="tag-a">修正後（本番反映済）</span><span>約10.5秒</span></div>
-          <video src="videos/after_cramp.mp4?v=1" poster="images/after_cramp_peak.webp" autoplay loop muted playsinline controls preload="metadata"></video>
-          <p class="frame-note">足指を床に着けたままかかとを引き上げ。前ももは無着色のまま、前すね〜足の甲が青、足裏が赤に明確分離。</p>
-        </div>
-      </div>
-    </article>
-
-    <article class="card">
-      <div class="cmp-head">
-        <h3>動画8. 食いしばり・浅い呼吸（現行 #5）</h3>
-        <span class="sub">腕や肩うしろの誤着色ゼロ・あご〜首に限定</span>
-      </div>
-      <div class="vid-grid">
-        <div class="frame-box">
-          <div class="frame-cap"><span class="tag-b">修正前（現行）</span><span>約6.3秒</span></div>
-          <video src="videos/before_jaw_breath.mp4?v=1" poster="images/before_jaw_breath_peak.webp" autoplay loop muted playsinline controls preload="metadata"></video>
-          <p class="frame-note">あごの動きなのに、二の腕や肩のうしろ全体が青く誤着色されていました。</p>
-        </div>
-        <div class="frame-box is-after">
-          <div class="frame-cap"><span class="tag-a">修正後（本番反映済）</span><span>約10.0秒</span></div>
-          <video src="videos/after_jaw_breath.mp4?v=2" poster="images/jaw_breath_v2_poster.webp" autoplay loop muted playsinline controls preload="metadata"></video>
-          <p class="frame-note">角度固定のまま食いしばりと呼吸に合わせて、こめかみ・あご・首前が赤系、首うしろが青。肩や二の腕うしろは終始無着色です。</p>
-        </div>
-      </div>
-    </article>
-
-    <article class="card">
-      <div class="cmp-head">
-        <h3>動画9. 片側持ち・抱っこ（現行 #15）</h3>
-        <span class="sub">実物トートバッグ＋左半身の塗りつぶし青化を撤廃</span>
-      </div>
-      <div class="vid-grid">
-        <div class="frame-box">
-          <div class="frame-cap"><span class="tag-b">修正前（現行）</span><span>約11.0秒</span></div>
-          <video src="videos/before_side_carry.mp4?v=1" poster="images/before_side_carry_peak.webp" autoplay loop muted playsinline controls preload="metadata"></video>
-          <p class="frame-note">バッグがなく手ぶらのまま、左腕〜背中〜お尻まで塗りつぶし状に青くなっていました。</p>
-        </div>
-        <div class="frame-box is-after">
-          <div class="frame-cap"><span class="tag-a">修正後（本番反映済）</span><span>約10.5秒</span></div>
-          <video src="videos/after_side_carry.mp4?v=1" poster="images/after_side_carry_start.webp" autoplay loop muted playsinline controls preload="metadata"></video>
-          <p class="frame-note">右手に実物の黒いトートバッグを保持し、左腕・左手・ふくらはぎは無着色のまま、伸びる左わき腹とお尻外側だけ青く局所化。</p>
-        </div>
-      </div>
-    </article>
-
-    <h2 class="section-title" id="keyframes">最優先8動作 ＋ ゴルフ・スクワット 静止画の前後比較</h2>
-    <p class="section-sub">残り5本の最優先動作（座り・前屈・足がつる・食いしばり・片側持ち）は、動画化の前に静止画キーフレームを先に固めて6項目チェックを通しました。</p>
-
-    <article class="card">
-      <div class="cmp-head">
-        <h3>1. ゴルフスイング（現行 #20・動画化済）</h3>
-        <span class="sub">右かかと浮き・骨盤の左開き・前傾シャフトを強化</span>
-      </div>
-      <div class="cmp-grid">
-        <div class="frame-box">
-          <div class="frame-cap"><span class="tag-b">修正前（現行）</span><span>4.3秒付近</span></div>
-          <img src="images/before_golf_peak.webp" alt="ゴルフ 修正前" loading="lazy" />
-          <p class="frame-note">骨盤が正面に固まったまま、両腕だけ体前へ引き寄せられています。</p>
-        </div>
-        <div class="frame-box is-after">
-          <div class="frame-cap"><span class="tag-a">修正後・トップ</span><span>現行質感</span></div>
-          <img src="images/after_golf_top.webp?v=2" alt="ゴルフ トップ 修正後" loading="lazy" />
-          <p class="frame-note">左ひじを真っすぐ伸ばしたまま、脇〜背中の伸び（青）を自然に表現。</p>
-        </div>
-        <div class="frame-box is-after">
-          <div class="frame-cap"><span class="tag-a">修正後・インパクト</span><span>強化版</span></div>
-          <img src="images/after_golf_impact.webp?v=3" alt="ゴルフ インパクト 強化版" loading="lazy" />
-          <p class="frame-note">右かかとを浮かせて右ひざを内側へ送り込み、骨盤が左へ開いたインパクト。左ひじ真っすぐ・右肩低めでボール真後ろを捉えます。</p>
-        </div>
-      </div>
-    </article>
-
-    <article class="card">
-      <div class="cmp-head">
-        <h3>2. 手首・前腕（現行 #6・動画化済）</h3>
-        <span class="sub">上腕うしろの誤着色をゼロに修正</span>
-      </div>
-      <div class="cmp-grid">
-        <div class="frame-box">
-          <div class="frame-cap"><span class="tag-b">修正前（現行）</span><span>4.2秒付近</span></div>
-          <img src="images/before_wrist_peak.webp" alt="手首前腕 修正前" loading="lazy" />
-          <p class="frame-note">動かしているのは手首なのに、上腕のうしろ（三頭筋）まで青く塗られていました。</p>
-        </div>
-        <div class="frame-box is-after">
-          <div class="frame-cap"><span class="tag-a">修正後</span><span>誤着色ゼロ</span></div>
-          <img src="images/after_wrist_forearm.webp?v=2" alt="手首前腕 修正後" loading="lazy" />
-          <p class="frame-note">上腕は無着色に戻し、前腕の外側（伸張・青）と内側（短縮・赤）だけ正確に色分け。</p>
-        </div>
-      </div>
-    </article>
-
-    <article class="card">
-      <div class="cmp-head">
-        <h3>3. 座り・足組み（現行 #14・静止画修正済）</h3>
-        <span class="sub">実物スツール＋実際に脚を組み左足裏フラット接地</span>
-      </div>
-      <div class="cmp-grid">
-        <div class="frame-box">
-          <div class="frame-cap"><span class="tag-b">修正前（現行）</span><span>4.5秒付近</span></div>
-          <img src="images/before_sitting_peak.webp" alt="座り足組み 修正前" loading="lazy" />
-          <p class="frame-note">椅子がなく空中に浮いて座り、脚も組まず空中で少し上げただけでした。</p>
-        </div>
-        <div class="frame-box is-after">
-          <div class="frame-cap"><span class="tag-a">修正後・開始</span><span>実物スツール</span></div>
-          <img src="images/after_sitting_start.webp" alt="座り足組み 開始" loading="lazy" />
-          <p class="frame-note">黒い実物スツールに安定して座り、両足裏を床へ平らに置いたニュートラル姿勢。</p>
-        </div>
-        <div class="frame-box is-after">
-          <div class="frame-cap"><span class="tag-a">修正後・足組み</span><span>6項目合格</span></div>
-          <img src="images/after_sitting_peak.webp" alt="座り足組み 修正後" loading="lazy" />
-          <p class="frame-note">右脚を左ももの上へしっかり乗せて組み、左足裏は床へ接地。右の付け根前が赤、支える左のお尻外側〜腰横が青。</p>
-        </div>
-      </div>
-    </article>
-
-    <article class="card">
-      <div class="cmp-head">
-        <h3>4. 椅子から立つ（現行 #18・動画化済）</h3>
-        <span class="sub">座面から完全に立ち上がり直立まで表現</span>
-      </div>
-      <div class="cmp-grid">
-        <div class="frame-box">
-          <div class="frame-cap"><span class="tag-b">修正前（現行）</span><span>4.0秒付近</span></div>
-          <img src="images/before_chair_stand_peak.webp" alt="椅子から立つ 修正前" loading="lazy" />
-          <p class="frame-note">座ったまま少し前傾するだけで、最後まで立ち上がっていませんでした。</p>
-        </div>
-        <div class="frame-box is-after">
-          <div class="frame-cap"><span class="tag-a">修正後・開始</span><span>実物スツール</span></div>
-          <img src="images/after_chair_stand_start.webp" alt="椅子から立つ 開始" loading="lazy" />
-          <p class="frame-note">同じ位置にスツールを固定して真横アングルで座り状態を確保。</p>
-        </div>
-        <div class="frame-box is-after">
-          <div class="frame-cap"><span class="tag-a">修正後・立ち上がり完了</span><span>直立</span></div>
-          <img src="images/after_chair_stand_peak.webp" alt="椅子から立つ 修正後" loading="lazy" />
-          <p class="frame-note">スツールを後ろに残して完全に直立し、お尻とスツールの間に明確なすき間。お尻〜もも裏（青）と前側（赤系）を整理。</p>
-        </div>
-      </div>
-    </article>
-
-    <article class="card">
-      <div class="cmp-head">
-        <h3>5. 重い物の持ち上げ（現行 #17・動画化済）</h3>
-        <span class="sub">実物の段ボール箱を両手で持って床から持ち上げ</span>
-      </div>
-      <div class="cmp-grid">
-        <div class="frame-box">
-          <div class="frame-cap"><span class="tag-b">修正前（現行）</span><span>4.0秒付近</span></div>
-          <img src="images/before_heavy_lift_peak.webp" alt="重い物持ち上げ 修正前" loading="lazy" />
-          <p class="frame-note">箱も荷物もなく、手ぶらで中腰のままになっていました。</p>
-        </div>
-        <div class="frame-box is-after">
-          <div class="frame-cap"><span class="tag-a">修正後・開始</span><span>実物段ボール</span></div>
-          <img src="images/after_heavy_lift_start.webp" alt="重い物持ち上げ 開始" loading="lazy" />
-          <p class="frame-note">足元の床に置いた無地の段ボール箱と直立姿勢からスタート。</p>
-        </div>
-        <div class="frame-box is-after">
-          <div class="frame-cap"><span class="tag-a">修正後・接触</span><span>箱は床に静止</span></div>
-          <img src="images/after_heavy_lift_touch.webp" alt="重い物持ち上げ 接触" loading="lazy" />
-          <p class="frame-note">両手が届くまで箱は床の上から1ミリも動かさず、側面をしっかり握った瞬間を経由します。</p>
-        </div>
-        <div class="frame-box is-after">
-          <div class="frame-cap"><span class="tag-a">修正後・持ち上げ</span><span>6項目合格</span></div>
-          <img src="images/after_heavy_lift_peak.webp" alt="重い物持ち上げ 修正後" loading="lazy" />
-          <p class="frame-note">両手で箱をしっかり握って床から浮かせ、腰うしろ〜お尻〜もも裏が青、付け根前が赤に分かれます。</p>
-        </div>
-      </div>
-    </article>
-
-    <article class="card">
-      <div class="cmp-head">
-        <h3>6. 前屈・前かがみ腰（現行 #12・静止画修正済）</h3>
-        <span class="sub">深い角度まで折り畳み、手先をすね付近へ</span>
-      </div>
-      <div class="cmp-grid">
-        <div class="frame-box">
-          <div class="frame-cap"><span class="tag-b">修正前（現行）</span><span>4.2秒付近</span></div>
-          <img src="images/before_forward_bend_peak.webp" alt="前屈 修正前" loading="lazy" />
-          <p class="frame-note">10度ほどしか前に倒れず、前屈に見えませんでした。</p>
-        </div>
-        <div class="frame-box is-after">
-          <div class="frame-cap"><span class="tag-a">修正後・深前屈</span><span>6項目合格</span></div>
-          <img src="images/after_forward_bend_peak.webp" alt="前屈 修正後" loading="lazy" />
-          <p class="frame-note">股関節と背中から深く倒れ、両腕がすね付近まで垂れる明確な前屈。両足裏フラット接地でもも裏〜腰うしろが青。</p>
-        </div>
-      </div>
-    </article>
-
-    <article class="card">
-      <div class="cmp-head">
-        <h3>7. 足がつる・ふくらはぎ（現行 #25・静止画修正済）</h3>
-        <span class="sub">前ももの誤着色を消し、つま先接地でかかと引き上げ</span>
-      </div>
-      <div class="cmp-grid">
-        <div class="frame-box">
-          <div class="frame-cap"><span class="tag-b">修正前（現行）</span><span>4.2秒付近</span></div>
-          <img src="images/before_cramp_peak.webp" alt="足がつる 修正前" loading="lazy" />
-          <p class="frame-note">ふくらはぎの話なのに前もも全体が青く、足も不自然に浮いていました。</p>
-        </div>
-        <div class="frame-box is-after">
-          <div class="frame-cap"><span class="tag-a">修正後・つま先接地</span><span>誤着色ゼロ</span></div>
-          <img src="images/after_cramp_peak.webp" alt="足がつる 修正後" loading="lazy" />
-          <p class="frame-note">足指を床に着けたままかかとを引き上げ。前ももは無着色に戻し、前すね〜足の甲が青、足裏が赤に明確分離。<br /><span class="note-gold">※動画化の際はふくらはぎ裏側の赤味もさらに強めます。</span></p>
-        </div>
-      </div>
-    </article>
-
-    <article class="card">
-      <div class="cmp-head">
-        <h3>8. 食いしばり・浅い呼吸（現行 #5・静止画修正済）</h3>
-        <span class="sub">腕や肩うしろの誤着色を消し、あご〜首に限定</span>
-      </div>
-      <div class="cmp-grid">
-        <div class="frame-box">
-          <div class="frame-cap"><span class="tag-b">修正前（現行）</span><span>2.3秒付近</span></div>
-          <img src="images/before_jaw_breath_peak.webp" alt="食いしばり 修正前" loading="lazy" />
-          <p class="frame-note">あごの動きなのに、二の腕や肩のうしろ全体が青く誤着色されていました。</p>
-        </div>
-        <div class="frame-box is-after">
-          <div class="frame-cap"><span class="tag-a">修正後</span><span>誤着色ゼロ</span></div>
-          <img src="images/after_jaw_breath_peak.webp" alt="食いしばり 修正後" loading="lazy" />
-          <p class="frame-note">肩・二の腕うしろを完全に無着色へ戻し、首うしろ（青）とこめかみ・あご・首前（赤系）に正確に限定。</p>
-        </div>
-      </div>
-    </article>
-
-    <article class="card">
-      <div class="cmp-head">
-        <h3>9. 片側持ち・抱っこ（現行 #15・静止画修正済）</h3>
-        <span class="sub">実物トートバッグ＋左半身の塗りつぶし青化を撤廃</span>
-      </div>
-      <div class="cmp-grid">
-        <div class="frame-box">
-          <div class="frame-cap"><span class="tag-b">修正前（現行）</span><span>4.5秒付近</span></div>
-          <img src="images/before_side_carry_peak.webp" alt="片側持ち 修正前" loading="lazy" />
-          <p class="frame-note">バッグがなく手ぶらのまま、左腕〜背中〜お尻まで塗りつぶし状に青くなっていました。</p>
-        </div>
-        <div class="frame-box is-after">
-          <div class="frame-cap"><span class="tag-a">修正後・開始</span><span>実物トート</span></div>
-          <img src="images/after_side_carry_start.webp" alt="片側持ち 開始" loading="lazy" />
-          <p class="frame-note">右手に無地の黒いトートバッグを持ち、肩と骨盤が水平な基準姿勢。</p>
-        </div>
-        <div class="frame-box is-after">
-          <div class="frame-cap"><span class="tag-a">修正後・片側負荷</span><span>色漏れゼロ</span></div>
-          <img src="images/after_side_carry_peak.webp" alt="片側持ち 修正後" loading="lazy" />
-          <p class="frame-note">左腕・左手・ふくらはぎは無着色のまま、伸びる左わき腹とお尻外側だけ青く局所化。<br /><span class="note-gold">※動画化の際は右肩の下がりと骨盤の左シフトをさらに強めます。</span></p>
-        </div>
-      </div>
-    </article>
-
-    <article class="card">
-      <div class="cmp-head">
-        <h3>10. スクワット（下降局面・参考 #27・静止画修正済）</h3>
-        <span class="sub">胸の前で両手を握る自然なフォーム・両足裏全面接地</span>
-      </div>
-      <div class="cmp-grid">
-        <div class="frame-box">
-          <div class="frame-cap"><span class="tag-b">参考：現行 #27</span><span>膝の内入り拡大のみ</span></div>
-          <img src="images/before_squat_peak.webp" alt="スクワット 現行参考" loading="lazy" />
-          <p class="frame-note">現行では全身のしゃがみ局面がなく、膝の内入りだけ切り抜かれていました。</p>
-        </div>
-        <div class="frame-box is-after">
-          <div class="frame-cap"><span class="tag-a">修正後・最下点</span><span>自然な手元</span></div>
-          <img src="images/after_squat_bottom.webp?v=2" alt="スクワット 最下点 修正後" loading="lazy" />
-          <p class="frame-note">胸の前で両手を握り合わせた自然なスクワット姿勢で、足幅・ひざの向き・両足裏の全面接地を正しく表現しています（お尻の外側〜うしろ側が伸びて青みがかる局面）。</p>
-        </div>
-      </div>
-    </article>
-
-    <section aria-labelledby="audit-30-title">
-      <h2 class="section-title" id="audit-30-title">全30動作・人の目総点検と対応状況</h2>
-      <div class="audit-toolbar">
-        <p>現行30動作を「手元と小物・動作のやり切り・カメラ角度・接地・色漏れ・3秒で分かるか」の6項目で見直し、進み具合ごとに整理しました。</p>
-        <a class="btn-ghost" href="https://promisefree-cmyk.github.io/trip/anatomy-dailies/" target="_blank" rel="noopener">現行30動作のコマ一覧を見る →</a>
-      </div>
-      <div class="audit-summary">
-        <div class="audit-stat done"><span class="lbl">動画化＆本番反映済</span><span class="num">9<span style="font-size:13px;margin-left:2px;">本</span></span></div>
-        <div class="audit-stat kf"><span class="lbl">静止画を修正済</span><span class="num">1<span style="font-size:13px;margin-left:2px;">本</span></span></div>
-        <div class="audit-stat mid"><span class="lbl">中程度候補 ／ 良好維持</span><span class="num">8 / 12<span style="font-size:13px;margin-left:2px;">本</span></span></div>
-      </div>
-
-      <article class="audit-card done">
-        <div class="audit-head">
-          <h3>動画化＆本番3D図鑑へ反映済（9本）</h3>
-          <span class="audit-badge done">本番＆PRO版 反映済</span>
-        </div>
-        <ul class="audit-list">
-          <li data-motion="golf_swing"><strong>ゴルフスイング：</strong>左ひじ真っすぐ・右かかと浮き・骨盤左開きで前向き動画化済。</li>
-          <li data-motion="wrist_forearm"><strong>手首・前腕：</strong>二の腕うしろの誤着色を消し、前腕だけに絞って動画化済。</li>
-          <li data-motion="chair_stand"><strong>椅子から立つ：</strong>実物スツールを残したまま完全に直立するまで動画化済。</li>
-          <li data-motion="heavy_lift"><strong>重い物の持ち上げ：</strong>握るまで箱を床に完全静止させ、両手密着で持ち上げる2段階動画へ物理修正済。</li>
-          <li data-motion="sitting"><strong>座り・足組み：</strong>実物スツール上で右脚を左ももの上へ組み、左足裏フラット接地で動画化済。</li>
-          <li data-motion="forward_bend"><strong>前屈：</strong>股関節と背中から深く倒れ、手先がすね付近へ届く角度で動画化済。</li>
-          <li data-motion="cramp"><strong>足がつる：</strong>前ももの誤着色を消し、つま先接地でかかとを引き上げる形で動画化済。</li>
-          <li data-motion="jaw_breath"><strong>食いしばり・呼吸：</strong>腕・肩うしろの色漏れを消し、あご〜首へ正確に限定して動画化済。</li>
-          <li data-motion="side_carry"><strong>片側持ち：</strong>実物トートバッグを追加し、左半身の塗りつぶし青化を撤廃して動画化済。</li>
-        </ul>
-      </article>
-
-      <article class="audit-card kf">
-        <div class="audit-head">
-          <h3>静止画キーフレーム修正済（1本）</h3>
-          <span class="audit-badge kf">全身版の参考案</span>
-        </div>
-        <ul class="audit-list">
-          <li data-motion="squat_valgus"><strong>スクワット（全身版）：</strong>胸の前で両手を握り合わせた自然な姿勢と両足裏接地へ修正済。</li>
-        </ul>
-      </article>
-
-      <article class="audit-card mid">
-        <div class="audit-head">
-          <h3>中程度・次に手直しすると一段良くなる8本</h3>
-          <span class="audit-badge mid">フォーム・構図・色漏れ</span>
-        </div>
-        <ul class="audit-list">
-          <li data-motion="rounded_shoulder"><strong>巻き肩：</strong>二の腕うしろへ青い色が漏れています。</li>
-          <li data-motion="sofa_slouch"><strong>ソファー腰：</strong>ソファーではなく硬い四角いイスで、二の腕うしろへ青い色が漏れています。</li>
-          <li data-motion="knee_in"><strong>階段の膝内入り：</strong>真横からのカメラで内入りが見えず、ほぼ静止しています。</li>
-          <li data-motion="trunk_twist"><strong>体幹ひねり：</strong>腕を気をつけのまま首だけ少し横を向いています。</li>
-          <li data-motion="frozen_shoulder"><strong>四十肩・片腕上げ：</strong>真上まで楽々上がり切ってしまい、引っかかりに見えません。</li>
-          <li data-motion="runner_knee"><strong>ランナー膝：</strong>動きがほぼ静止画に近く、負担の瞬間が伝わりにくいです。</li>
-          <li data-motion="sciatica"><strong>お尻の張り：</strong>動きがほぼ静止画に近く、変化が分かりにくいです。</li>
-          <li data-motion="side_sleep"><strong>横向き寝：</strong>下半身が切れて腰のねじれが見えず、やや腹ばい気味に見えます。</li>
-        </ul>
-      </article>
-
-      <article class="audit-card good">
-        <div class="audit-head">
-          <h3>このまま活かせる良好な12本</h3>
-          <span class="audit-badge good">現行品質OK</span>
-        </div>
-        <ul class="good-chips">
-          <li data-motion="desk">デスク姿勢</li>
-          <li data-motion="neck_crick">首の寝違え</li>
-          <li data-motion="back_hand">背中に手が回らない</li>
-          <li data-motion="overhead_arch">万歳で腰が反る</li>
-          <li data-motion="rib_flare">肋骨の開き</li>
-          <li data-motion="swayback">スウェイバック</li>
-          <li data-motion="supine_gap">仰向けの腰すき間</li>
-          <li data-motion="hip_pinch">股関節の詰まり</li>
-          <li data-motion="heel_toe">かかと着地とつま先蹴り</li>
-          <li data-motion="flat_foot">扁平足</li>
-          <li data-motion="o_x_leg">O脚・X脚</li>
-          <li data-motion="agura_hip">あぐら</li>
-        </ul>
-      </article>
-    </section>
-
-    <h2 class="section-title" id="scripts">公開予定の状況と、書き換え済み台本</h2>
-    <div class="queue-strip">
-      <div class="q-item ok">
-        <strong>本日の腕立て伏せ（予定どおり）</strong>
-        12:00の公開予定はそのまま維持しています。
-      </div>
-      <div class="q-item hold">
-        <strong>動きのずれていた回（一時停止中）</strong>
-        スクワット・ランジ・腕トレ・お尻トレの各回は確認完了まで停止中です。
-      </div>
-      <div class="q-item hold">
-        <strong>続きの自動作成（一時停止中）</strong>
-        EP16以降の自動生成も確認完了まで止めています。
-      </div>
-    </div>
-    <section>
-      <article class="card script-card">
-        <div class="script-head">
-          <div>
-            <span class="ep-pill">EP08</span>
-            <span class="status-pill">一時停止中（書き換え済み）</span>
+        <div class="controls">
+          <div class="ctrl-bar">
+            <button type="button" class="btn primary" id="btn-play">一時停止</button>
+            <button type="button" class="btn" id="btn-prev" aria-label="1コマ戻る">◀ 1コマ</button>
+            <button type="button" class="btn" id="btn-next" aria-label="1コマ進む">1コマ ▶</button>
+            <button type="button" class="btn spd" data-spd="0.25">0.25x</button>
+            <button type="button" class="btn spd" data-spd="0.5">0.5x</button>
+            <button type="button" class="btn spd is-on" data-spd="1">1.0x</button>
           </div>
-          <h3>ランジ×もも裏の張り｜終わった後の骨盤の傾きを3D解剖</h3>
-        </div>
-        <div class="phase-box">
-          <p class="box-label">運動局面の整理（動作中 と 終わった後を分離）</p>
-          <ul><li><strong>踏み込んで沈む局面（下降）：</strong>前脚の股関節・膝・足首が屈曲 ／ 伸びながらブレーキ（遠心性）（前脚の大腿四頭筋・大殿筋（後ろ脚の腸腰筋・大腿直筋は伸張位でブレーキ））</li><li><strong>立ち上がる局面（上昇）：</strong>前脚の膝と股関節が同時に伸展 ／ 一緒に短くなりながら押し上げ（求心性協働）（大腿四頭筋・大殿筋・ハムストリングス）</li></ul>
-          <p class="post-note"><strong>運動後に残りやすいクセ：</strong>運動後に股関節の前側（大腿直筋・腸腰筋）が硬く残ると、普段の立位で骨盤が前へ傾いたまま戻りにくくなる。</p>
-          <p class="post-note"><strong>普段の張りのしくみ：</strong>骨盤前傾が安静時も続くと坐骨の位置が後ろ上へ持ち上がり、もも裏（ハムストリングス）の起始と停止が常に離れて張りを感じやすい。</p>
-        </div>
-        <div class="cuts-box">
-          <p class="box-label">書き換え済みナレーション（冒頭〜4カット）</p>
-          <div class="cut-row"><span class="cut-tag">01｜局面と残りを分けて見る</span><p class="cut-text">ランジは立つ時、もも裏も一緒に働く動き。終わって張る理由は、骨盤の傾き残りです。</p></div><div class="cut-row"><span class="cut-tag">02｜硬さが残りやすい場所</span><p class="cut-text">踏み込みのブレーキと立ち上がりで、足の付け根の前や前ももに、硬さが残りやすくなります。</p></div><div class="cut-row"><span class="cut-tag">03｜安静時に伸び続ける理由</span><p class="cut-text">終わった後も、骨盤が前へかたむいたままだと、立っている間、もも裏がのばされ続けます。</p></div><div class="cut-row"><span class="cut-tag">04｜10秒で傾きを戻す</span><p class="cut-text">張る側をのばす前に、足の付け根をおさえて脚をうしろへひらき、骨盤のかたむきを戻します。</p></div>
-        </div>
-      </article>
-      <article class="card script-card">
-        <div class="script-head">
-          <div>
-            <span class="ep-pill">EP10</span>
-            <span class="status-pill">一時停止中（書き換え済み）</span>
+          <div class="ctrl-bar">
+            <button type="button" class="btn" data-phase="address">アドレス</button>
+            <button type="button" class="btn" data-phase="top">トップ</button>
+            <button type="button" class="btn" data-phase="transition">切り返し</button>
+            <button type="button" class="btn" data-phase="impact">インパクト</button>
           </div>
-          <h3>腕トレ×二の腕うしろの重さ｜曲げ伸ばし局面と残る肘クセを3D解剖</h3>
-        </div>
-        <div class="phase-box">
-          <p class="box-label">運動局面の整理（動作中 と 終わった後を分離）</p>
-          <ul><li><strong>肘を曲げる局面（上昇）：</strong>肘関節屈曲・前腕回外 ／ 短くなりながら巻き上げ（求心性）（上腕二頭筋・上腕筋・腕橈骨筋）</li><li><strong>肘を伸ばして降ろす局面（下降）：</strong>肘関節伸展 ／ 伸びながらブレーキ（遠心性）（上腕二頭筋・上腕筋）</li></ul>
-          <p class="post-note"><strong>運動後に残りやすいクセ：</strong>使いすぎた後に力こぶ（上腕二頭筋）が硬く残ると、普段の安静時に肘が軽く曲がったまま伸び切りにくくなる。</p>
-          <p class="post-note"><strong>普段の張りのしくみ：</strong>安静時に肘がわずかに曲がった姿勢が続くと、二の腕うしろ（上腕三頭筋）が常に引き伸ばされ気味で重だるさを感じやすい。</p>
-        </div>
-        <div class="cuts-box">
-          <p class="box-label">書き換え済みナレーション（冒頭〜4カット）</p>
-          <div class="cut-row"><span class="cut-tag">01｜局面と残りを分けて見る</span><p class="cut-text">アームカールは降ろす時も、力こぶがブレーキ。終わって肘が曲がったまま残るのが、落とし穴です。</p></div><div class="cut-row"><span class="cut-tag">02｜硬さが残りやすい場所</span><p class="cut-text">曲げる時は短く、降ろす時はのびながら耐えるため、前側の力こぶに硬さが残りやすくなります。</p></div><div class="cut-row"><span class="cut-tag">03｜安静時に伸び続ける理由</span><p class="cut-text">そのまま普段からひじが軽く曲がると、二の腕うしろが常にのばされ気味で、だるくなります。</p></div><div class="cut-row"><span class="cut-tag">04｜10秒で肘クセを戻す</span><p class="cut-text">うしろ側を強くもむ前に、力こぶをおさえてひじをのばし、手のひらを外へひらきます。</p></div>
-        </div>
-      </article>
-      <article class="card script-card">
-        <div class="script-head">
-          <div>
-            <span class="ep-pill">EP12</span>
-            <span class="status-pill">一時停止中（書き換え済み）</span>
+          <div class="scrub-row">
+            <input type="range" class="scrub" id="scrub" min="0" max="6" step="0.01" value="0" aria-label="再生位置" />
+            <span class="readout" id="readout">f=0 · 0.00s / 6.00s</span>
           </div>
-          <h3>お尻トレ×股関節前の詰まり｜押し上げ局面と後ろの滑りを3D解剖</h3>
-        </div>
-        <div class="phase-box">
-          <p class="box-label">運動局面の整理（動作中 と 終わった後を分離）</p>
-          <ul><li><strong>お尻を持ち上げる局面（上昇）：</strong>股関節の伸展・骨盤後傾方向への制御 ／ 短くなりながら押し上げ（求心性）（大殿筋・ハムストリングス）</li><li><strong>お尻を降ろす局面（下降）：</strong>股関節の屈曲 ／ 伸びながらブレーキ（遠心性）（大殿筋・ハムストリングス）</li></ul>
-          <p class="post-note"><strong>運動後に残りやすいクセ：</strong>お尻（大殿筋・深層外旋筋）が硬く残ると、股関節の後方への滑りが硬くなり、歩行や立ち上がりで骨頭が前へ押し出されやすくなる。</p>
-          <p class="post-note"><strong>普段の張りのしくみ：</strong>股関節後方の滑りが落ちたまま普段の動作を繰り返すと、足の付け根の前側（腸腰筋・大腿直筋まわり）に張り・詰まり感が溜まりやすい。</p>
-        </div>
-        <div class="cuts-box">
-          <p class="box-label">書き換え済みナレーション（冒頭〜4カット）</p>
-          <div class="cut-row"><span class="cut-tag">01｜局面と残りを分けて見る</span><p class="cut-text">お尻トレのあと付け根が張る人、原因はお尻の硬さ残りと、股関節の滑りの変化です。</p></div><div class="cut-row"><span class="cut-tag">02｜押し上げと下降の働き</span><p class="cut-text">お尻は上げる時に短く、降ろす時はブレーキ。繰り返し後に、奥から外側まで硬さが残ります。</p></div><div class="cut-row"><span class="cut-tag">03｜普段の動きで前が張る理由</span><p class="cut-text">お尻の奥が硬く残ると、股関節のうしろの滑りが悪くなり、普段の動きで前が張りやすくなります。</p></div><div class="cut-row"><span class="cut-tag">04｜10秒で滑りを整える</span><p class="cut-text">付け根をのばす前に、お尻の外側うえをおさえて、ひざを小さく、内と外へゆらします。</p></div>
-        </div>
-      </article>
-      <article class="card script-card">
-        <div class="script-head">
-          <div>
-            <span class="ep-pill">EP13</span>
-            <span class="status-pill">一時停止中（書き換え済み）</span>
+          <div class="kin-row">
+            <span class="kchip">局面: <strong id="k-phase">アドレス</strong></span>
+            <span class="kchip">骨盤: <strong id="k-pelvis">0°</strong></span>
+            <span class="kchip">胸: <strong id="k-thorax">0°</strong></span>
+            <span class="kchip">ねじれ差: <strong id="k-xf">0°</strong></span>
+            <span class="kchip">側傾き: <strong id="k-bend">0°</strong></span>
           </div>
-          <h3>筋トレすれば良くなるは思い込み！スクワットの正しい伸縮を3D解剖</h3>
         </div>
-        <div class="phase-box">
-          <p class="box-label">運動局面の整理（動作中 と 終わった後を分離）</p>
-          <ul><li><strong>しゃがむ局面（下降）：</strong>股関節屈曲・膝屈曲・足関節背屈 ／ 伸びながらブレーキ（遠心性）（大腿四頭筋・大殿筋（体幹は等尺性保持））</li><li><strong>立ち上がる局面（上昇）：</strong>股関節伸展・膝伸展・足関節底屈 ／ 一緒に短くなりながら押し上げ（求心性協働）（大腿四頭筋・大殿筋・ハムストリングス）</li></ul>
-          <p class="post-note"><strong>運動後に残りやすいクセ：</strong>前もも・股関節前側ばかりに頼って運動後に硬く残ると、安静時の立位で骨盤が前傾したまま戻りにくくなる。</p>
-          <p class="post-note"><strong>普段の張りのしくみ：</strong>骨盤前傾が日常も続くと坐骨が後ろ上へ持ち上がり、もも裏（ハムストリングス）が安静時に伸ばされ続けて張りやすくなる。</p>
-        </div>
-        <div class="cuts-box">
-          <p class="box-label">書き換え済みナレーション（冒頭〜4カット）</p>
-          <div class="cut-row"><span class="cut-tag">01｜常識を疑う</span><p class="cut-text">筋トレすれば良くなる。実は、終わった後のケアを知らないと、張りが残ります。</p></div><div class="cut-row"><span class="cut-tag">02｜しゃがむ時と立つ時</span><p class="cut-text">しゃがむ時は前ももがのびてブレーキ。立つ時は、お尻やもも裏と一緒に押します。</p></div><div class="cut-row"><span class="cut-tag">03｜終わって残る骨盤の傾き</span><p class="cut-text">前ももが硬く残って骨盤が前に傾くと、普段からもも裏が、のばされ続けます。</p></div><div class="cut-row"><span class="cut-tag">04｜10秒で傾きを戻す</span><p class="cut-text">足の付け根をおさえて脚をうしろへ。終わったあとの、大切な10秒です。</p></div>
-        </div>
-      </article>
-    </section>
+      </section>
 
-    <section class="card">
-      <h3 style="margin:0 0 6px;font-family:var(--serif);font-size:18px;">EP16〜22（新ルール検査済み・制作待ち一覧）</h3>
-      <p style="margin:0 0 8px;font-size:13px;color:var(--ink-soft);">ご承認後に、現行デザイン＋新解説ルールで順次制作します。</p>
-      <div style="overflow-x:auto;">
-        <table class="mini">
-          <thead><tr><th>回</th><th>テーマ</th><th>状態</th></tr></thead>
-          <tbody><tr><td>EP16</td><td>その肩こり常識、親から聞いただけかも？肩が上がる上下の緊張を3D解剖</td><td><span class="status-pill soft">新ルール検査済み・制作待ち</span></td></tr><tr><td>EP17</td><td>無意識の腕組みが肩を固める！肩甲下筋と背中の綱引きを3D解剖</td><td><span class="status-pill soft">新ルール検査済み・制作待ち</span></td></tr><tr><td>EP18</td><td>横向き寝は抱き枕を使って！体のねじれから腰を守る3D解剖</td><td><span class="status-pill soft">新ルール検査済み・制作待ち</span></td></tr><tr><td>EP19</td><td>あぐらで腰が重くなる本当の理由！骨盤が倒れる内側を3D解剖</td><td><span class="status-pill soft">新ルール検査済み・制作待ち</span></td></tr><tr><td>EP20</td><td>寝る時の腕枕は要注意！朝に肩が重い本当の理由を3D解剖</td><td><span class="status-pill soft">新ルール検査済み・制作待ち</span></td></tr><tr><td>EP21</td><td>スマホを見るたび頭が重くなる！首の前側が固まる理由を3D解剖</td><td><span class="status-pill soft">新ルール検査済み・制作待ち</span></td></tr><tr><td>EP22</td><td>朝イチの飛び起き注意！うつ伏せ寝と腰の罠を3D解剖で防ぐ</td><td><span class="status-pill soft">新ルール検査済み・制作待ち</span></td></tr></tbody>
-        </table>
-      </div>
-    </section>
+      <!-- Right: 3-Tab Inspector & Color Editor -->
+      <aside class="panel" aria-label="筋肉の色編集とデータ">
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab-btn is-active" role="tab" data-tab="editor">筋肉の色・編集</button>
+          <button type="button" class="tab-btn" role="tab" data-tab="fascia">筋膜ライン負担</button>
+          <button type="button" class="tab-btn" role="tab" data-tab="archive">他8動作アーカイブ</button>
+        </div>
 
-    <footer>確認用ページ／外部検索には掲載されない設定です。</footer>
+        <div class="tab-body">
+          <!-- Tab 1: Muscle Color Editor -->
+          <div class="tab-pane is-active" id="pane-editor">
+            <div class="ed-toolbar">
+              <p class="ed-hint">トップ／インパクトの色を赤・中立・青で切替え、変更分を1タップでコピーできます。</p>
+              <div class="ed-actions">
+                <button type="button" class="btn primary" id="btn-copy">修正指示をコピー</button>
+                <button type="button" class="btn" id="btn-reset">初期値に戻す</button>
+              </div>
+              <div class="copy-msg" id="copy-msg" aria-live="polite"></div>
+            </div>
+            <div id="editor-list"></div>
+          </div>
+
+          <!-- Tab 2: Anatomy Trains Burden -->
+          <div class="tab-pane" id="pane-fascia">
+            <p class="ed-hint" style="margin:0 0 10px;">再生位置に連動した筋膜ラインごとの負担スコア（0〜100）です。</p>
+            <div id="fascia-list"></div>
+          </div>
+
+          <!-- Tab 3: Archive 8 Fixed Motions -->
+          <div class="tab-pane" id="pane-archive">
+            <p class="ed-hint" style="margin:0 0 10px;">修正済み・本番反映済みの他8動作です（再生時のみ読み込みます）。</p>
+            <div class="arc-grid">
+              <div class="arc-card"><div class="arc-cap">手首・前腕</div><video src="videos/after_wrist_forearm.mp4?v=1" poster="images/poster_wrist_forearm.webp" loop muted playsinline controls preload="none"></video><p class="arc-note">前腕の内（赤）と外（青）だけ色分け。</p></div>
+              <div class="arc-card"><div class="arc-cap">椅子立ち上がり</div><video src="videos/after_chair_stand.mp4?v=1" poster="images/after_chair_stand_start.webp" loop muted playsinline controls preload="none"></video><p class="arc-note">スツールから直立まで完了。</p></div>
+              <div class="arc-card"><div class="arc-cap">重い物持ち上げ</div><video src="videos/after_heavy_lift.mp4?v=2" poster="images/after_heavy_lift_start.webp" loop muted playsinline controls preload="none"></video><p class="arc-note">手が届くまで箱は床で静止。</p></div>
+              <div class="arc-card"><div class="arc-cap">座り・足組み</div><video src="videos/after_sitting.mp4?v=1" poster="images/after_sitting_start.webp" loop muted playsinline controls preload="none"></video><p class="arc-note">脚を実際に組んで接地。</p></div>
+              <div class="arc-card"><div class="arc-cap">前屈・前かがみ</div><video src="videos/after_forward_bend.mp4?v=1" poster="images/after_forward_bend_peak.webp" loop muted playsinline controls preload="none"></video><p class="arc-note">深く折り畳んで腰うしろ青。</p></div>
+              <div class="arc-card"><div class="arc-cap">足がつる・ふくらはぎ</div><video src="videos/after_cramp.mp4?v=1" poster="images/after_cramp_peak.webp" loop muted playsinline controls preload="none"></video><p class="arc-note">つま先接地でかかと引き上げ。</p></div>
+              <div class="arc-card"><div class="arc-cap">食いしばり・浅い呼吸</div><video src="videos/after_jaw_breath.mp4?v=1" poster="images/jaw_breath_v2_poster.webp" loop muted playsinline controls preload="none"></video><p class="arc-note">あご〜首に限定して着色。</p></div>
+              <div class="arc-card"><div class="arc-cap">片側持ち</div><video src="videos/after_side_carry.mp4?v=1" poster="images/after_side_carry_start.webp" loop muted playsinline controls preload="none"></video><p class="arc-note">バッグを保持して左右差表示。</p></div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
   </div>
 
 <script>
 (function(){
-  const vF = document.getElementById('gv2-front');
-  const vB = document.getElementById('gv2-back');
-  if (!vF || !vB) return;
-  const toggleBtn = document.getElementById('gv2-toggle');
-  const scrub = document.getElementById('gv2-scrub');
-  const timeEl = document.getElementById('gv2-time');
-  const phaseLbl = document.getElementById('gv2-phase-lbl');
-  const pelEl = document.getElementById('gv2-pelvis');
-  const thoEl = document.getElementById('gv2-thorax');
-  const xfEl = document.getElementById('gv2-xfactor');
-  const bendEl = document.getElementById('gv2-bend');
-  const mBox = document.getElementById('gv2-muscles');
-  const fBox = document.getElementById('gv2-meridians');
-  const phaseBtns = [...document.querySelectorAll('[data-gv2-phase]')];
+  const FPS = 24;
+  const STORE_KEY = 'mbh_golf_v3_muscle_edits';
+  const vF = document.getElementById('gv-front');
+  const vB = document.getElementById('gv-back');
+  const btnPlay = document.getElementById('btn-play');
+  const btnPrev = document.getElementById('btn-prev');
+  const btnNext = document.getElementById('btn-next');
+  const scrub = document.getElementById('scrub');
+  const readout = document.getElementById('readout');
+  const kPhase = document.getElementById('k-phase');
+  const kPel = document.getElementById('k-pelvis');
+  const kTho = document.getElementById('k-thorax');
+  const kXf = document.getElementById('k-xf');
+  const kBend = document.getElementById('k-bend');
+  const spdBtns = [...document.querySelectorAll('[data-spd]')];
+  const phBtns = [...document.querySelectorAll('[data-phase]')];
+  const tabBtns = [...document.querySelectorAll('.tab-btn')];
+  const tabPanes = [...document.querySelectorAll('.tab-pane')];
+  const editorList = document.getElementById('editor-list');
+  const fasciaList = document.getElementById('fascia-list');
+  const btnCopy = document.getElementById('btn-copy');
+  const btnReset = document.getElementById('btn-reset');
+  const copyMsg = document.getElementById('copy-msg');
 
+  const GROUPS = [
+    {
+      title: '正面（わき腹・胸・わき下）',
+      items: [
+        { id: 'external_oblique_lateral_R', label: '右わき腹（画面左）', defTop: 'blue', defImp: 'red' },
+        { id: 'external_oblique_lateral_L', label: '左わき腹（画面右）', defTop: 'red', defImp: 'blue' },
+        { id: 'pectoralis_major_sternal_R', label: '右むね（画面左）', defTop: 'blue', defImp: 'red' },
+        { id: 'pectoralis_major_sternal_L', label: '左むね（画面右）', defTop: 'red', defImp: 'neu' },
+        { id: 'latissimus_dorsi_upper_L', label: '左わき下・広背筋上部', defTop: 'blue', defImp: 'neu' },
+      ]
+    },
+    {
+      title: '背面（背中・腰・おしり）',
+      items: [
+        { id: 'rhomboid_L', label: '左うしろ背中（画面左）', defTop: 'blue', defImp: 'neu' },
+        { id: 'rhomboid_R', label: '右うしろ背中（画面右）', defTop: 'red', defImp: 'neu' },
+        { id: 'quadratus_lumborum_R', label: '右腰・背中下部（画面右）', defTop: 'neu', defImp: 'red' },
+        { id: 'quadratus_lumborum_L', label: '左腰・背中下部（画面左）', defTop: 'neu', defImp: 'blue' },
+        { id: 'gluteus_maximus_R', label: '右おしり（画面右）', defTop: 'blue', defImp: 'neu' },
+        { id: 'gluteus_maximus_L', label: '左おしり（画面左）', defTop: 'neu', defImp: 'red' },
+      ]
+    }
+  ];
+
+  const ALL_ITEMS = GROUPS.flatMap(g => g.items);
+  const SHOW_MERIDIANS = ['BFL', 'SPL', 'LL', 'FFL', 'DFL', 'SBL'];
+  let phaseSec = { address: 0.0, top: 2.75, transition: 3.50, impact: 5.04, duration: 6.0 };
   let report = null;
-  let phaseSec = { address: 0.0, top: 2.75, transition: 3.50, impact: 5.05, duration: 6.0 };
   let isPlaying = true;
   let dragging = false;
 
-  const SHOW_MUSCLES = [
-    'external_oblique_lateral_R', 'external_oblique_lateral_L',
-    'quadratus_lumborum_R', 'quadratus_lumborum_L',
-    'latissimus_dorsi_upper_L', 'rhomboid_R', 'rhomboid_L',
-    'gluteus_maximus_L'
-  ];
-  const SHOW_MERIDIANS = ['BFL', 'SPL', 'LL', 'FFL', 'DFL', 'SBL'];
+  function loadEdits() {
+    try { return JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; }
+    catch { return {}; }
+  }
+  function saveEdits(ed) {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(ed)); } catch {}
+  }
+  let edits = loadEdits();
+
+  function stateLabel(s) { return s === 'red' ? '赤（短く緊張）' : (s === 'blue' ? '青（引き伸ばし）' : '中立'); }
+
+  function buildEditor() {
+    editorList.innerHTML = GROUPS.map(g => {
+      const cards = g.items.map(it => {
+        const cur = edits[it.id] || {};
+        const topS = cur.top || it.defTop;
+        const impS = cur.imp || it.defImp;
+        const memo = cur.memo || '';
+        const changed = (topS !== it.defTop) || (impS !== it.defImp) || memo.trim().length > 0;
+        const seg = (ph, val) => `
+          <div class="seg-grp" data-mid="${it.id}" data-ph="${ph}">
+            <button type="button" class="seg ${val==='red'?'on-red':''}" data-val="red">赤</button>
+            <button type="button" class="seg ${val==='neu'?'on-neu':''}" data-val="neu">中</button>
+            <button type="button" class="seg ${val==='blue'?'on-blue':''}" data-val="blue">青</button>
+          </div>`;
+        return `
+          <div class="m-card ${changed?'is-edited':''}" id="mc-${it.id}">
+            <div class="m-top"><span>${it.label}</span><span class="m-pct neu" id="mp-${it.id}">0.0%</span></div>
+            <div class="m-bar"><div class="m-bar-fill" id="mb-${it.id}" style="width:0%;"></div></div>
+            <div class="m-edit-grid">
+              <div class="ph-box"><span>トップ</span>${seg('top', topS)}</div>
+              <div class="ph-box"><span>インパクト</span>${seg('imp', impS)}</div>
+            </div>
+            <input type="text" class="m-memo" data-memo="${it.id}" value="${memo.replace(/"/g,'&quot;')}" placeholder="メモ（例：もう少し早めに赤く）" />
+          </div>`;
+      }).join('');
+      return `<div class="grp-title">${g.title}</div>${cards}`;
+    }).join('');
+
+    editorList.querySelectorAll('.seg-grp button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const grp = btn.closest('.seg-grp');
+        const mid = grp.dataset.mid;
+        const ph = grp.dataset.ph;
+        const val = btn.dataset.val;
+        edits[mid] = edits[mid] || {};
+        edits[mid][ph] = val;
+        saveEdits(edits);
+        buildEditor();
+        renderTelemetry(vF.currentTime || 0);
+      });
+    });
+    editorList.querySelectorAll('.m-memo').forEach(inp => {
+      inp.addEventListener('input', () => {
+        const mid = inp.dataset.memo;
+        edits[mid] = edits[mid] || {};
+        edits[mid].memo = inp.value;
+        saveEdits(edits);
+        const card = document.getElementById(`mc-${mid}`);
+        const item = ALL_ITEMS.find(x => x.id === mid);
+        const cur = edits[mid];
+        const changed = ((cur.top||item.defTop)!==item.defTop) || ((cur.imp||item.defImp)!==item.defImp) || (cur.memo||'').trim().length>0;
+        if (card) card.classList.toggle('is-edited', changed);
+      });
+    });
+  }
 
   function timeToPhi(t) {
     if (t < 2.667) return Math.max(0, Math.min(1, t / 2.667));
     if (t < 2.917) return 1.0;
     if (t < 4.750) return 1.0 + Math.max(0, Math.min(1, (t - 2.917) / (4.750 - 2.917)));
     if (t < 5.500) return 2.0;
-    return Math.max(0, 2.0 * (1.0 - (t - 5.500) / 0.500));
+    return 0.0;
   }
-
-  function phaseName(t) {
-    if (t < 0.35 || t >= 5.7) return ['address', 'アドレス'];
-    if (t < 2.62) return ['address', 'バックスイング'];
-    if (t < 2.95) return ['top', 'トップ'];
-    if (t < 4.70) return ['transition', '切り返し〜ダウン'];
+  function phaseInfo(t) {
+    if (t >= 5.50) return ['address', 'リセット'];
+    if (t < 0.25) return ['address', 'アドレス'];
+    if (t < 2.64) return ['address', '振り上げ中'];
+    if (t < 2.94) return ['top', 'トップ'];
+    if (t < 4.72) return ['transition', '切り返し〜ダウン'];
     return ['impact', 'インパクト'];
   }
 
   function renderTelemetry(t) {
     const dur = phaseSec.duration || 6.0;
-    if (!dragging) scrub.value = Math.min(dur, t).toFixed(2);
-    timeEl.textContent = `${t.toFixed(2)}s / ${dur.toFixed(2)}s`;
-    const [pk, pn] = phaseName(t);
-    phaseLbl.textContent = pn;
-    phaseBtns.forEach(b => b.classList.toggle('is-active', b.dataset.gv2Phase === pk));
-    if (!report) return;
+    const clamped = Math.max(0, Math.min(dur, t));
+    if (!dragging) scrub.value = clamped.toFixed(2);
+    const frame = Math.min(143, Math.round(clamped * FPS));
+    readout.textContent = `f=${frame} · ${clamped.toFixed(2)}s / ${dur.toFixed(2)}s`;
+    const [pk, pn] = phaseInfo(clamped);
+    kPhase.textContent = pn;
+    phBtns.forEach(b => b.classList.toggle('is-on', b.dataset.phase === pk));
 
-    const phi = timeToPhi(t);
+    if (!report) return;
+    const phi = timeToPhi(clamped);
     const idx = Math.max(0, Math.min(report.n_samples - 1, Math.round((phi / 2.0) * (report.n_samples - 1))));
     const kin = report.kinematics[idx];
-    const fmtYaw = v => v === 0 ? '0°' : (v > 0 ? `右${v.toFixed(0)}°` : `左${Math.abs(v).toFixed(0)}°`);
-    pelEl.textContent = fmtYaw(kin.pelvis_right_yaw_deg);
-    thoEl.textContent = fmtYaw(kin.thorax_right_yaw_deg);
-    xfEl.textContent = `${kin.x_factor_deg > 0 ? '+' : ''}${kin.x_factor_deg.toFixed(0)}°`;
-    bendEl.textContent = `${kin.spine_right_bend_deg > 0 ? '右' : (kin.spine_right_bend_deg < 0 ? '左' : '')}${Math.abs(kin.spine_right_bend_deg).toFixed(0)}°`;
+    const fmtY = v => v === 0 ? '0°' : (v > 0 ? `右${v.toFixed(0)}°` : `左${Math.abs(v).toFixed(0)}°`);
+    kPel.textContent = fmtY(kin.pelvis_right_yaw_deg);
+    kTho.textContent = fmtY(kin.thorax_right_yaw_deg);
+    kXf.textContent = `${kin.x_factor_deg > 0 ? '+' : ''}${kin.x_factor_deg.toFixed(0)}°`;
+    kBend.textContent = `${kin.spine_right_bend_deg > 0 ? '右' : (kin.spine_right_bend_deg < 0 ? '左' : '')}${Math.abs(kin.spine_right_bend_deg).toFixed(0)}°`;
 
-    mBox.innerHTML = SHOW_MUSCLES.map(id => {
-      const m = report.muscles[id];
-      if (!m) return '';
+    ALL_ITEMS.forEach(it => {
+      const m = report.muscles[it.id];
+      const mp = document.getElementById(`mp-${it.id}`);
+      const mb = document.getElementById(`mb-${it.id}`);
+      if (!m || !mp || !mb) return;
       const v = m.strain_pct[idx];
-      const cls = v <= -1.6 ? 'is-short' : (v >= 1.6 ? 'is-long' : 'is-neu');
-      const stTxt = v <= -1.6 ? '短く緊張' : (v >= 1.6 ? '引き伸ばし' : '中立');
-      const col = v <= -1.6 ? '#C82C33' : (v >= 1.6 ? '#6487A8' : 'rgba(244,239,230,0.28)');
-      const pct = Math.min(100, Math.abs(v) / 25 * 100).toFixed(1);
-      return `<div class="gv2-row"><span>${m.label_ja}</span><span class="gv2-val ${cls}">${v >= 0 ? '+' : ''}${v.toFixed(1)}%（${stTxt}）</span><div class="gv2-bar-track"><div class="gv2-bar-fill" style="width:${pct}%;background:${col};"></div></div></div>`;
-    }).join('');
+      const st = v <= -1.2 ? 'short' : (v >= 1.2 ? 'long' : 'neu');
+      const stJa = st === 'short' ? '短く緊張' : (st === 'long' ? '引き伸ばし' : '中立');
+      mp.textContent = `${v >= 0 ? '+' : ''}${v.toFixed(1)}%（${stJa}）`;
+      mp.className = `m-pct ${st}`;
+      mb.style.width = `${Math.min(100, Math.abs(v) / 25 * 100).toFixed(1)}%`;
+      mb.style.background = st === 'short' ? '#C8363B' : (st === 'long' ? '#5A82A8' : 'rgba(244,239,230,0.24)');
+    });
 
-    fBox.innerHTML = SHOW_MERIDIANS.map(key => {
-      const curve = report.meridian_curves[key];
+    fasciaList.innerHTML = SHOW_MERIDIANS.map(key => {
+      const c = report.meridian_curves[key];
       const lbl = report.meridian_labels_ja[key] || key;
-      if (!curve) return '';
-      const val = curve[idx];
-      const col = val >= 45 ? '#E5C882' : (val >= 28 ? '#8CE0B3' : '#6487A8');
-      return `<div class="gv2-row"><span>${lbl}</span><span class="gv2-val" style="color:${col};">${val.toFixed(0)} / 100</span><div class="gv2-bar-track"><div class="gv2-bar-fill" style="width:${Math.min(100, val).toFixed(1)}%;background:${col};"></div></div></div>`;
+      if (!c) return '';
+      const val = c[idx];
+      const col = val >= 45 ? '#E5C882' : (val >= 28 ? '#8CE0B3' : '#5A82A8');
+      return `<div class="f-row"><div class="f-head"><span>${lbl}</span><span class="f-val" style="color:${col};">${val.toFixed(0)} / 100</span></div><div class="m-bar"><div class="m-bar-fill" style="width:${Math.min(100,val).toFixed(1)}%;background:${col};"></div></div></div>`;
     }).join('');
   }
 
-  function syncPair(t, doPlay) {
-    vF.currentTime = t;
-    vB.currentTime = t;
-    if (doPlay) {
-      vF.play().catch(() => {});
-      vB.play().catch(() => {});
-    }
-    renderTelemetry(t);
+  function seekBoth(t) {
+    const dur = phaseSec.duration || 6.0;
+    const nt = Math.max(0, Math.min(dur - 0.01, t));
+    vF.currentTime = nt;
+    vB.currentTime = nt;
+    renderTelemetry(nt);
+  }
+  function pauseBoth() {
+    isPlaying = false;
+    vF.pause(); vB.pause();
+    btnPlay.textContent = '再生';
+  }
+  function playBoth() {
+    isPlaying = true;
+    vB.currentTime = vF.currentTime;
+    vF.play().catch(() => {});
+    vB.play().catch(() => {});
+    btnPlay.textContent = '一時停止';
   }
 
-  toggleBtn.addEventListener('click', () => {
-    if (isPlaying) {
-      isPlaying = false; vF.pause(); vB.pause(); toggleBtn.textContent = '再生';
-    } else {
-      isPlaying = true; vB.currentTime = vF.currentTime; vF.play().catch(() => {}); vB.play().catch(() => {}); toggleBtn.textContent = '一時停止';
-    }
-  });
+  btnPlay.addEventListener('click', () => isPlaying ? pauseBoth() : playBoth());
+  btnPrev.addEventListener('click', () => { pauseBoth(); seekBoth((vF.currentTime || 0) - 1 / FPS); });
+  btnNext.addEventListener('click', () => { pauseBoth(); seekBoth((vF.currentTime || 0) + 1 / FPS); });
 
-  phaseBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const key = btn.dataset.gv2Phase;
-      const t = phaseSec[key] ?? 0;
-      isPlaying = false; vF.pause(); vB.pause(); toggleBtn.textContent = '再生';
-      syncPair(t, false);
+  spdBtns.forEach(b => {
+    b.addEventListener('click', () => {
+      const r = parseFloat(b.dataset.spd) || 1;
+      vF.playbackRate = r; vB.playbackRate = r;
+      spdBtns.forEach(x => x.classList.toggle('is-on', x === b));
+    });
+  });
+  phBtns.forEach(b => {
+    b.addEventListener('click', () => {
+      pauseBoth();
+      seekBoth(phaseSec[b.dataset.phase] ?? 0);
+    });
+  });
+  scrub.addEventListener('input', () => { dragging = true; seekBoth(parseFloat(scrub.value) || 0); });
+  scrub.addEventListener('change', () => { dragging = false; if (isPlaying) playBoth(); });
+
+  tabBtns.forEach(tb => {
+    tb.addEventListener('click', () => {
+      const key = tb.dataset.tab;
+      tabBtns.forEach(x => x.classList.toggle('is-active', x === tb));
+      tabPanes.forEach(p => p.classList.toggle('is-active', p.id === `pane-${key}`));
     });
   });
 
-  scrub.addEventListener('input', () => {
-    dragging = true;
-    const t = parseFloat(scrub.value) || 0;
-    syncPair(t, false);
-  });
-  scrub.addEventListener('change', () => {
-    dragging = false;
-    if (isPlaying) { vF.play().catch(() => {}); vB.play().catch(() => {}); }
+  btnCopy.addEventListener('click', async () => {
+    const lines = ['【ゴルフスイング 色の修正指示】'];
+    let count = 0;
+    ALL_ITEMS.forEach(it => {
+      const cur = edits[it.id] || {};
+      const topS = cur.top || it.defTop;
+      const impS = cur.imp || it.defImp;
+      const memo = (cur.memo || '').trim();
+      if (topS !== it.defTop || impS !== it.defImp || memo) {
+        count++;
+        lines.push(`・${it.label}：トップ=${stateLabel(topS)}／インパクト=${stateLabel(impS)}${memo ? '／メモ：' + memo : ''}`);
+      }
+    });
+    if (count === 0) lines.push('・変更なし（現在のv3配色をそのまま採用）');
+    const txt = lines.join('\n');
+    try {
+      await navigator.clipboard.writeText(txt);
+      copyMsg.textContent = `コピーしました（${count}件の変更）`;
+    } catch {
+      const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta);
+      ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+      copyMsg.textContent = `コピーしました（${count}件の変更）`;
+    }
+    setTimeout(() => { copyMsg.textContent = ''; }, 3000);
   });
 
-  fetch('data/golf_swing_biomechanics_report.json?v=2')
+  btnReset.addEventListener('click', () => {
+    edits = {};
+    saveEdits(edits);
+    buildEditor();
+    renderTelemetry(vF.currentTime || 0);
+    copyMsg.textContent = '初期値に戻しました';
+    setTimeout(() => { copyMsg.textContent = ''; }, 2000);
+  });
+
+  buildEditor();
+  fetch('data/golf_swing_biomechanics_report.json?v=3')
     .then(r => r.json())
     .then(d => {
       report = d;
@@ -1160,12 +657,11 @@
     }
     requestAnimationFrame(tick);
   }
-  vF.play().catch(() => { isPlaying = false; toggleBtn.textContent = '再生'; });
+  vF.play().catch(() => pauseBoth());
   vB.play().catch(() => {});
   renderTelemetry(0);
   requestAnimationFrame(tick);
 })();
 </script>
-
 </body>
 </html>
