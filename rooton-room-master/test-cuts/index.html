@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>公式3D施術室 v7｜施術動画テストカット試写室</title>
+<style>
+  :root {
+    --bg: #141619;
+    --bg-elev: #1C1F24;
+    --card: #1F2227;
+    --walnut: #8A6546;
+    --walnut-soft: rgba(138, 101, 70, 0.22);
+    --iron: #0F1113;
+    --ink: #EDE8E0;
+    --muted: #A49E95;
+    --line: rgba(237, 232, 224, 0.12);
+    --gold: #C9A27E;
+    --radius: 18px;
+    --shadow: 0 18px 42px rgba(0, 0, 0, 0.42);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 28px 18px 72px;
+  }
+  header.hero-head {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 30px;
+  }
+  .top-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    color: var(--gold);
+    font-weight: 700;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 24px;
+    height: 1.5px;
+    background: var(--gold);
+    display: inline-block;
+  }
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(201, 162, 126, 0.42);
+    background: rgba(138, 101, 70, 0.14);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background 0.18s ease, border-color 0.18s ease;
+  }
+  .back-link:hover {
+    background: rgba(138, 101, 70, 0.28);
+    border-color: var(--gold);
+  }
+  h1 {
+    font-family: "Hiragino Mincho ProN", "Yu Mincho", "Shippori Mincho", Georgia, serif;
+    font-size: clamp(23px, 3.6vw, 35px);
+    font-weight: 600;
+    color: var(--ink);
+    margin: 0;
+    line-height: 1.32;
+    letter-spacing: 0.02em;
+  }
+  .lead {
+    margin: 0;
+    color: var(--muted);
+    font-size: 15px;
+    max-width: 780px;
+  }
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 34px 0 16px;
+  }
+  .section-head h2 {
+    font-family: "Hiragino Mincho ProN", "Yu Mincho", "Shippori Mincho", Georgia, serif;
+    font-size: clamp(19px, 2.4vw, 24px);
+    font-weight: 600;
+    margin: 0;
+    color: var(--ink);
+  }
+  .section-note {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* Featured 9:16 Vertical Card */
+  .reel-feature {
+    display: grid;
+    grid-template-columns: minmax(260px, 360px) 1fr;
+    gap: 24px;
+    align-items: center;
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+  }
+  .media-frame {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 14px;
+    background: #0A0B0D;
+    border: 1px solid rgba(237, 232, 224, 0.08);
+  }
+  .media-frame.vertical {
+    aspect-ratio: 9 / 16;
+  }
+  .media-frame.wide {
+    aspect-ratio: 16 / 9;
+  }
+  .media-frame video,
+  .media-frame img.still-view {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: #0A0B0D;
+  }
+  .media-frame img.still-view {
+    display: none;
+  }
+  .cut-card.show-still .media-frame video {
+    display: none;
+  }
+  .cut-card.show-still .media-frame img.still-view {
+    display: block;
+  }
+  .cut-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .cut-badge {
+    display: inline-flex;
+    align-self: flex-start;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--walnut-soft);
+    border: 1px solid rgba(201, 162, 126, 0.35);
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+  .cut-title {
+    margin: 0;
+    font-size: clamp(18px, 2.2vw, 22px);
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.38;
+  }
+  .cut-desc {
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.72;
+  }
+  .mode-bar {
+    display: inline-flex;
+    align-self: flex-start;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--iron);
+    padding: 3px;
+    gap: 2px;
+  }
+  .mode-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 7px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.16s ease, color 0.16s ease;
+  }
+  .mode-btn.active {
+    background: var(--walnut);
+    color: #FFF;
+  }
+  .mode-btn:hover:not(.active) {
+    color: var(--ink);
+  }
+  .check-list {
+    margin: 4px 0 0;
+    padding-left: 18px;
+    color: #D2CBC1;
+    font-size: 13.5px;
+  }
+  .check-list li {
+    margin-bottom: 5px;
+  }
+
+  /* 16:9 Horizontal Cards Grid */
+  .wide-grid {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 22px;
+  }
+  .wide-card {
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .card-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .card-foot-text {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-width: 680px;
+  }
+
+  footer.page-foot {
+    margin-top: 44px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 13px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  @media (max-width: 780px) {
+    .wrap {
+      padding: 20px 14px 56px;
+    }
+    .reel-feature {
+      grid-template-columns: 1fr;
+      padding: 16px;
+      gap: 18px;
+    }
+    .media-frame.vertical {
+      max-width: 340px;
+      margin: 0 auto;
+    }
+    .wide-card {
+      padding: 14px;
+    }
+    .card-foot {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero-head">
+    <div class="top-nav">
+      <div class="eyebrow">Mrボディハック｜Rootonカイロプラクティック</div>
+      <a class="back-link" href="../">← 公式3D施術室 v7 ギャラリーへ戻る</a>
+    </div>
+    <h1>公式3D施術室 v7｜<span style="display:inline-block;">施術動画テストカット試写室</span></h1>
+    <p class="lead">
+      確定したv7の部屋をそのまま固定し、WHO基準カイロプラクター 杉山慶彦先生とお客様を配置した最初の動画テストカットです。
+      縦型ショート用1本と横型解説用3本（昼・相談・夜）を、その場で再生して動きと雰囲気を確認できます。
+    </p>
+  </header>
+
+  <div class="section-head">
+    <h2>縦型ショート・リール用（9:16）</h2>
+    <div class="section-note">上部の天井にテロップ用スペースを確保した8秒カット（無音）</div>
+  </div>
+
+  <article class="reel-feature cut-card" data-cut="tc01">
+    <div class="media-frame vertical">
+      <video controls playsinline loop muted preload="metadata" poster="media/tc01_reel_vertical_day.jpg">
+        <source src="media/tc01_reel_vertical_day.mp4" type="video/mp4">
+      </video>
+      <img class="still-view" src="media/tc01_reel_vertical_day.jpg" alt="縦型リール昼テストカットの開始画">
+    </div>
+    <div class="cut-meta">
+      <span class="cut-badge">CUT 01｜9:16 昼・縦型</span>
+      <h3 class="cut-title">日差しが差す6Fの部屋で背中を整えるカット</h3>
+      <p class="cut-desc">
+        うねりのある木製カイロテーブル、壁のステンレス器具ディスプレイ、2鉢の盆栽とパキプスをそのまま背景に残し、
+        穏やかに背中をチェックする流れを収録しています。
+      </p>
+      <ul class="check-list">
+        <li>メガネ・黒スクラブ・髭なしの杉山先生で統一</li>
+        <li>顔側クッションは平らな白いペーパーシートのみ</li>
+        <li>上部は字幕を置いても人物に重ならない余白設計</li>
+      </ul>
+      <div class="mode-bar" role="group" aria-label="表示切替">
+        <button class="mode-btn active" type="button" data-mode="video">動画再生</button>
+        <button class="mode-btn" type="button" data-mode="still">静止画キーフレーム</button>
+      </div>
+    </div>
+  </article>
+
+  <div class="section-head">
+    <h2>横型解説・ブランド映像用（16:9）</h2>
+    <div class="section-note">同じ部屋・同じ人物のまま、昼・相談・夜へつながる3カット（各8秒・無音）</div>
+  </div>
+
+  <div class="wide-grid">
+    <article class="wide-card cut-card" data-cut="tc02">
+      <div class="media-frame wide">
+        <video controls playsinline loop muted preload="metadata" poster="media/tc02_side_adjust_day.jpg">
+          <source src="media/tc02_side_adjust_day.mp4" type="video/mp4">
+        </video>
+        <img class="still-view" src="media/tc02_side_adjust_day.jpg" alt="横型昼サイド施術テストカットの開始画">
+      </div>
+      <div class="card-foot">
+        <div class="card-foot-text">
+          <span class="cut-badge">CUT 02｜16:9 昼・横アングル</span>
+          <h3 class="cut-title">青空と6F東京の街並みを背にした背中ケア</h3>
+          <p class="cut-desc">
+            テーブルの側面に沿ってゆっくりカメラが移動し、ねじれた幹の土台と金属レバー、左奥のトレーニングマシンやストレッチポールまで隠さず見せる構図です。
+          </p>
+        </div>
+        <div class="mode-bar" role="group" aria-label="表示切替">
+          <button class="mode-btn active" type="button" data-mode="video">動画再生</button>
+          <button class="mode-btn" type="button" data-mode="still">静止画キーフレーム</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="wide-card cut-card" data-cut="tc03">
+      <div class="media-frame wide">
+        <video controls playsinline loop muted preload="metadata" poster="media/tc03_consult_resin_day.jpg">
+          <source src="media/tc03_consult_resin_day.mp4" type="video/mp4">
+        </video>
+        <img class="still-view" src="media/tc03_consult_resin_day.jpg" alt="海レジンテーブル相談テストカットの開始画">
+      </div>
+      <div class="card-foot">
+        <div class="card-foot-text">
+          <span class="cut-badge">CUT 03｜16:9 昼・相談シーン</span>
+          <h3 class="cut-title">海レジンテーブル越しのカウンセリング対話</h3>
+          <p class="cut-desc">
+            手前のカイロテーブル（左横のロールペーパー含む）をそのまま残し、奥の海レジンテーブルでお客様と向き合って体のしくみを説明するカットです。
+          </p>
+        </div>
+        <div class="mode-bar" role="group" aria-label="表示切替">
+          <button class="mode-btn active" type="button" data-mode="video">動画再生</button>
+          <button class="mode-btn" type="button" data-mode="still">静止画キーフレーム</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="wide-card cut-card" data-cut="tc04">
+      <div class="media-frame wide">
+        <video controls playsinline loop muted preload="metadata" poster="media/tc04_side_care_night.jpg">
+          <source src="media/tc04_side_care_night.mp4" type="video/mp4">
+        </video>
+        <img class="still-view" src="media/tc04_side_care_night.jpg" alt="横型夜景ケアテストカットの開始画">
+      </div>
+      <div class="card-foot">
+        <div class="card-foot-text">
+          <span class="cut-badge">CUT 04｜16:9 夜・横アングル</span>
+          <h3 class="cut-title">東京の夜景と温かな照明で包む肩・首まわりケア</h3>
+          <p class="cut-desc">
+            昼と同じ位置・同じ家具のまま夜景へ切り替えた連続カット。天井のスポットライトに照らされながら、首の付け根から肩をやさしくほぐす雰囲気を確認できます。
+          </p>
+        </div>
+        <div class="mode-bar" role="group" aria-label="表示切替">
+          <button class="mode-btn active" type="button" data-mode="video">動画再生</button>
+          <button class="mode-btn" type="button" data-mode="still">静止画キーフレーム</button>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <footer class="page-foot">
+    <span>確認用の限定ページ（検索エンジン非公開設定）</span>
+    <a class="back-link" href="../">← 公式3D施術室 v7 ギャラリーへ戻る</a>
+  </footer>
+</div>
+
+<script>
+  document.querySelectorAll('.cut-card').forEach(function(card) {
+    const video = card.querySelector('video');
+    card.querySelectorAll('.mode-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        const mode = btn.dataset.mode;
+        card.querySelectorAll('.mode-btn').forEach(function(b) {
+          b.classList.toggle('active', b === btn);
+        });
+        if (mode === 'still') {
+          if (video) video.pause();
+          card.classList.add('show-still');
+        } else {
+          card.classList.remove('show-still');
+        }
+      });
+    });
+  });
+</script>
+</body>
+</html>
