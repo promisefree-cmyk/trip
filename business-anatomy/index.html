@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>ビジネスアナトミー 企画・デザイン室</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F7F4EE;
+    --surface: #FFFFFF;
+    --surface-soft: #EFEAE0;
+    --ink: #12161E;
+    --ink-soft: #434D5B;
+    --board: #141C24;
+    --crimson: #C83E2B;
+    --gold: #B88E3E;
+    --slate: #2B4C6F;
+    --line: rgba(18, 22, 30, 0.12);
+    --line-strong: rgba(18, 22, 30, 0.22);
+    --radius: 14px;
+    --maxw: 1120px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", system-ui, sans-serif;
+    line-height: 1.72;
+    font-size: 15.5px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* Top editorial rule */
+  .masthead {
+    border-bottom: 1px solid var(--line-strong);
+    background: var(--paper);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+  .masthead-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 20px;
+  }
+  .brand-mark {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .brand-en {
+    font-family: "Inter", sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--crimson);
+  }
+  .brand-ja {
+    font-weight: 900;
+    font-size: 15px;
+    letter-spacing: 0.02em;
+  }
+  .nav-pills {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .nav-pills a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 12.5px;
+    font-weight: 700;
+    background: var(--surface);
+    transition: background 0.18s ease, color 0.18s ease;
+  }
+  .nav-pills a:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  /* Hero */
+  .hero {
+    padding: 56px 0 44px;
+    border-bottom: 1px solid var(--line);
+  }
+  .eyebrow {
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--crimson);
+    margin-bottom: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .eyebrow::before {
+    content: "";
+    display: inline-block;
+    width: 28px;
+    height: 2px;
+    background: var(--crimson);
+  }
+  h1 {
+    font-size: clamp(24px, 6.4vw, 48px);
+    font-weight: 900;
+    line-height: 1.24;
+    letter-spacing: -0.02em;
+    margin-bottom: 18px;
+  }
+  h1 .accent {
+    color: var(--crimson);
+  }
+  .hero-lead {
+    max-width: 720px;
+    font-size: clamp(15px, 2vw, 17.5px);
+    color: var(--ink-soft);
+    margin-bottom: 28px;
+  }
+  .contrast-strip {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 14px;
+    align-items: stretch;
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    padding: 20px;
+  }
+  .contrast-box {
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: var(--surface-soft);
+  }
+  .contrast-box.after {
+    background: var(--board);
+    color: #F4F1EA;
+  }
+  .contrast-label {
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 6px;
+  }
+  .contrast-box.after .contrast-label {
+    color: #E2BE74;
+  }
+  .contrast-title {
+    font-size: 18px;
+    font-weight: 900;
+    margin-bottom: 4px;
+  }
+  .contrast-desc {
+    font-size: 13.5px;
+    color: var(--ink-soft);
+  }
+  .contrast-box.after .contrast-desc {
+    color: rgba(244, 241, 234, 0.82);
+  }
+  .contrast-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: 900;
+    color: var(--crimson);
+    padding: 0 4px;
+  }
+
+  /* Section blocks */
+  section {
+    padding: 48px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .sec-head {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 26px;
+  }
+  .sec-num {
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    color: var(--gold);
+  }
+  h2 {
+    font-size: clamp(22px, 3vw, 29px);
+    font-weight: 900;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+  }
+  .sec-sub {
+    color: var(--ink-soft);
+    font-size: 14.5px;
+    max-width: 720px;
+  }
+
+  /* Strategy reallocation ledger */
+  .alloc-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .alloc-card {
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-top: 4px solid var(--slate);
+    border-radius: var(--radius);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .alloc-card.focus { border-top-color: var(--crimson); }
+  .alloc-card.stop { border-top-color: #7A7F88; background: #F1EEE8; }
+  .status-tag {
+    align-self: flex-start;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(43, 76, 111, 0.12);
+    color: var(--slate);
+  }
+  .alloc-card.focus .status-tag {
+    background: rgba(200, 62, 43, 0.12);
+    color: var(--crimson);
+  }
+  .alloc-card.stop .status-tag {
+    background: rgba(18, 22, 30, 0.1);
+    color: #4A515B;
+  }
+  .alloc-card h3 {
+    font-size: 18px;
+    font-weight: 900;
+  }
+  .alloc-card p {
+    font-size: 13.8px;
+    color: var(--ink-soft);
+  }
+  .alloc-meta {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px dashed var(--line-strong);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  /* Style A vs B comparison */
+  .style-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+  }
+  .style-card {
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .style-media {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: var(--board);
+    overflow: hidden;
+  }
+  .style-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .style-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+  }
+  .style-kicker {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .plan-badge {
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    padding: 3px 10px;
+    border-radius: 6px;
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .plan-badge.b { background: var(--slate); }
+  .fit-note {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--crimson);
+  }
+  .style-body h3 {
+    font-size: 19px;
+    font-weight: 900;
+    line-height: 1.35;
+  }
+  .style-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 14px;
+    color: var(--ink-soft);
+  }
+  .style-list li {
+    padding-left: 16px;
+    position: relative;
+  }
+  .style-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 10px;
+    width: 7px;
+    height: 2px;
+    background: var(--gold);
+  }
+
+  /* Funnel bar */
+  .funnel-strip {
+    background: var(--board);
+    color: #F4F1EA;
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    margin-bottom: 24px;
+    display: grid;
+    grid-template-columns: 1.1fr auto 1fr;
+    gap: 18px;
+    align-items: center;
+  }
+  .funnel-step small {
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: #E2BE74;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .funnel-step strong {
+    font-size: 17px;
+    font-weight: 900;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .funnel-step span {
+    font-size: 13.5px;
+    color: rgba(244, 241, 234, 0.8);
+  }
+  .funnel-arrow {
+    font-size: 24px;
+    font-weight: 900;
+    color: #E2BE74;
+  }
+
+  /* Episode accordion cards */
+  .ep-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  details.ep-card {
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  details.ep-card[open] {
+    border-color: var(--ink);
+  }
+  details.ep-card summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 18px 20px;
+    display: grid;
+    grid-template-columns: 74px 1fr auto;
+    gap: 14px;
+    align-items: center;
+    min-height: 64px;
+  }
+  details.ep-card summary::-webkit-details-marker { display: none; }
+  .ep-num {
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: var(--crimson);
+    background: rgba(200, 62, 43, 0.1);
+    padding: 6px 10px;
+    border-radius: 8px;
+    text-align: center;
+  }
+  .ep-title-wrap strong {
+    display: block;
+    font-size: 16.5px;
+    font-weight: 900;
+    line-height: 1.4;
+  }
+  .ep-title-wrap span {
+    display: block;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    margin-top: 2px;
+  }
+  .ep-toggle {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--slate);
+    white-space: nowrap;
+  }
+  .ep-content {
+    padding: 0 20px 20px 20px;
+    border-top: 1px solid var(--line);
+    background: #FCFAF6;
+  }
+  .ep-cols {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 20px;
+    padding-top: 16px;
+  }
+  .ep-block-lbl {
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--slate);
+    margin-bottom: 8px;
+  }
+  .ep-hook {
+    font-size: 14.5px;
+    font-weight: 700;
+    border-left: 3px solid var(--crimson);
+    padding: 8px 12px;
+    background: var(--surface);
+    margin-bottom: 14px;
+  }
+  .ep-ol {
+    padding-left: 18px;
+    font-size: 14px;
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .teaser-chip {
+    display: block;
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-left: 3px solid var(--gold);
+    border-radius: 8px;
+    padding: 9px 12px;
+    margin-bottom: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .teaser-chip small {
+    font-family: "Inter", sans-serif;
+    display: block;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    margin-bottom: 2px;
+  }
+
+  /* Decision checklist */
+  .decision-box {
+    background: var(--surface);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius);
+    padding: 26px;
+  }
+  .decision-box h3 {
+    font-size: 20px;
+    font-weight: 900;
+    margin-bottom: 14px;
+  }
+  .decision-items {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .d-item {
+    background: var(--surface-soft);
+    border-radius: 10px;
+    padding: 15px 16px;
+  }
+  .d-num {
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    color: var(--crimson);
+    margin-bottom: 4px;
+  }
+  .d-item strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 900;
+    margin-bottom: 4px;
+  }
+  .d-item p {
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+
+  .footer-links {
+    padding: 28px 0 48px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .footer-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--paper);
+    text-decoration: none;
+    font-weight: 700;
+  }
+  .footer-links a:hover { background: var(--crimson); }
+
+  @media (max-width: 820px) {
+    .contrast-strip { grid-template-columns: 1fr; }
+    .contrast-arrow { transform: rotate(90deg); }
+    .alloc-grid, .style-grid, .ep-cols, .decision-items { grid-template-columns: 1fr; }
+    .funnel-strip { grid-template-columns: 1fr; }
+    .funnel-arrow { transform: rotate(90deg); text-align: center; }
+    details.ep-card summary { grid-template-columns: 64px 1fr; }
+    .ep-toggle { display: none; }
+    .nav-pills { display: none; }
+  }
+</style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand-mark" href="#top">
+        <span class="brand-en">Business Anatomy</span>
+        <span class="brand-ja">ビジネスアナトミー</span>
+      </a>
+      <nav class="nav-pills" aria-label="ページ内移動">
+        <a href="#strategy">全体方針</a>
+        <a href="#styles">見た目2案</a>
+        <a href="#curriculum">5話カリキュラム</a>
+        <a href="#next">着工確認</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="wrap">
+      <div class="hero">
+        <div class="eyebrow">YouTube New Channel · 2027</div>
+        <h1>「見る側のどぱがき」から、<br><span class="accent">作る側のオーナー</span>へ。</h1>
+        <p class="hero-lead">
+          Geminiをただのチャット欄としてしか使っていない初心者へ、中田敦彦式の熱い・分かりやすい板書講義で、
+          スマホとPCの両方からアンチグラビティを常時動かす方法を届ける新チャンネル設計室です。
+        </p>
+
+        <div class="contrast-strip" aria-label="視聴者の変化">
+          <div class="contrast-box">
+            <div class="contrast-label">Before</div>
+            <div class="contrast-title">見る側のどぱがき</div>
+            <div class="contrast-desc">AIニュースやショート動画を眺めて「すごいな」で終わり、チャットで少し質問して閉じる毎日。</div>
+          </div>
+          <div class="contrast-arrow" aria-hidden="true">→</div>
+          <div class="contrast-box after">
+            <div class="contrast-label">After</div>
+            <div class="contrast-title">作る側・動かす側</div>
+            <div class="contrast-desc">スマホ1台とPCを連携させ、寝ている間・移動中にもAIが仕組みを作る側へ回る。</div>
+          </div>
+        </div>
+      </div>
+
+      <section id="strategy">
+        <div class="sec-head">
+          <div class="sec-num">01 / RESOURCE FOCUS</div>
+          <h2>チャンネル優先順位と制作枠の再配分</h2>
+          <p class="sec-sub">限りある制作枠とAI動画クレジットを、伸びる柱と高収益教育チャンネルに集中させます。</p>
+        </div>
+
+        <div class="alloc-grid">
+          <article class="alloc-card focus">
+            <span class="status-tag">最優先集中</span>
+            <h3>ビジネスアナトミー</h3>
+            <p>中田式の熱いAI教育YouTube。週1本の横長講義を核に、同じ映像から4倍AI高画質化で予告ショート3本を0クレジットで切り出して回します。</p>
+            <div class="alloc-meta">収益柱：高単価広告・無料テンプレ・講座・導入支援</div>
+          </article>
+
+          <article class="alloc-card">
+            <span class="status-tag">省エネ新体制</span>
+            <h3>WORLD ANATOMY</h3>
+            <p>毎週土曜20:00の横長本編1本＋月・水・金（2日おき）の予告ショート3本へ移行。ショートは本編映像を画質劣化ゼロで0クレジット流用し、本編へ送客します。</p>
+            <div class="alloc-meta">変更完了：新規ショート専用クレジット消費ゼロ</div>
+          </article>
+
+          <article class="alloc-card stop">
+            <span class="status-tag">新規制作停止</span>
+            <h3>アイマスク（NELAX）</h3>
+            <p>今後の新規動画制作を永久停止しました。浮いた時間・音声枠・動画制作枠を、ビジネスアナトミーへ集約します。</p>
+            <div class="alloc-meta">※完成・予約済みの62本は確認まで削除せず温存</div>
+          </article>
+        </div>
+      </section>
+
+      <section id="styles">
+        <div class="sec-head">
+          <div class="sec-num">02 / VISUAL DIRECTION</div>
+          <h2>動画スタイル 2案比較（1話目を選ぶ）</h2>
+          <p class="sec-sub">人物や図解に文字を重ねない、クリーンで視認性の高い2パターンを用意しました。</p>
+        </div>
+
+        <div class="style-grid">
+          <article class="style-card">
+            <div class="style-media">
+              <img src="media/style_a.jpg" alt="案A：2Dアニメ講師と大きなホワイトボードのスタジオ画面イメージ" width="1280" height="720" loading="eager">
+            </div>
+            <div class="style-body">
+              <div class="style-kicker">
+                <span class="plan-badge">案A</span>
+                <span class="fit-note">最速量産・撮影ゼロ</span>
+              </div>
+              <h3>中田式・2Dアニメ講師＋巨大ホワイトボード</h3>
+              <ul class="style-list">
+                <li>カメラ撮影・身支度ゼロ。台本から自動音声と図解で量産しやすい</li>
+                <li>スマホ→PC連携の流れや設定手順が、板書図解で初心者にも一目で伝わる</li>
+                <li>独自キャラクターとしてチャンネルの世界観を統一・横展開しやすい</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="style-card">
+            <div class="style-media">
+              <img src="media/style_b.jpg" alt="案B：モダンな放送スタジオデスクと大型モニター図解の画面イメージ" width="1280" height="720" loading="eager">
+            </div>
+            <div class="style-body">
+              <div class="style-kicker">
+                <span class="plan-badge b">案B</span>
+                <span class="fit-note" style="color:var(--slate)">信頼感・企業案件向け</span>
+              </div>
+              <h3>モダンAI放送スタジオ（顔出し／アバター対応）</h3>
+              <ul class="style-list">
+                <li>実写級のスタジオ質感で、法人向け案件や高単価講座への信頼感が高い</li>
+                <li>本人の表情と熱量、または高品質アバターのどちらにも対応可能</li>
+                <li>背面の大型モニターにクリーンな図解を投影してプロ番組感を出せる</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="curriculum">
+        <div class="sec-head">
+          <div class="sec-num">03 / SEASON 1 BLUEPRINT</div>
+          <h2>第1シーズン 全5話カリキュラム</h2>
+          <p class="sec-sub">各話クリックで「冒頭フック・板書3章・予告ショート3本」を開閉できます。</p>
+        </div>
+
+        <div class="funnel-strip" aria-label="週次動画ファネル">
+          <div class="funnel-step">
+            <small>WEEKLY MAIN · 16:9</small>
+            <strong>週1本：横長本編（10〜15分）</strong>
+            <span>熱血ホワイトボード講義＋スマホ/PC実機デモ＋今日やる5分の一歩</span>
+          </div>
+          <div class="funnel-arrow" aria-hidden="true">→</div>
+          <div class="funnel-step">
+            <small>REUSE TEASERS · 9:16 · 0 CREDIT</small>
+            <strong>週3本：予告ショート（2日おき）</strong>
+            <span>本編映像を4倍AI高画質化で画質を落とさず流用し、関連動画から本編へ送客</span>
+          </div>
+        </div>
+
+        <div class="ep-list">
+          <details class="ep-card" open>
+            <summary>
+              <span class="ep-num">EP 01</span>
+              <div class="ep-title-wrap">
+                <strong>Geminiをチャットだけで使う人の9割が損している理由｜アンチグラビティ完全入門</strong>
+                <span>想定尺 12〜14分 · チャット止まり卒業の最初の一歩</span>
+              </div>
+              <span class="ep-toggle">詳細を見る</span>
+            </summary>
+            <div class="ep-content">
+              <div class="ep-cols">
+                <div>
+                  <div class="ep-block-lbl">冒頭フック</div>
+                  <div class="ep-hook">まだAIに質問して『いい答え出たな』で閉じていませんか？それ、スマホを電卓だけで使っているのと同じです。</div>
+                  <div class="ep-block-lbl">板書3章構成</div>
+                  <ol class="ep-ol">
+                    <li>チャット止まりと『仕事を丸ごと任せるAI』の決定的な違い</li>
+                    <li>アンチグラビティって何？（調べて、作って、確認まで完結する相棒）</li>
+                    <li>今日から5分で始める初期設定と、最初に任せるべき1タスク</li>
+                  </ol>
+                </div>
+                <div>
+                  <div class="ep-block-lbl">本編流用 予告ショート3本（2日おき）</div>
+                  <span class="teaser-chip"><small>MON · TEASER 1</small>Geminiをチャットだけで使う人が損してる本当の理由</span>
+                  <span class="teaser-chip"><small>WED · TEASER 2</small>質問して終わり→作業が丸ごと終わる世界へ</span>
+                  <span class="teaser-chip"><small>FRI · TEASER 3</small>初心者でも5分で始めるアンチグラビティ最初の設定</span>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="ep-card">
+            <summary>
+              <span class="ep-num">EP 02</span>
+              <div class="ep-title-wrap">
+                <strong>スマホ1台で自宅PCのAIを24時間動かす神設定｜外出先から仕事が終わる仕組み</strong>
+                <span>想定尺 11〜13分 · スマホ×PC連携と安全ルール</span>
+              </div>
+              <span class="ep-toggle">詳細を見る</span>
+            </summary>
+            <div class="ep-content">
+              <div class="ep-cols">
+                <div>
+                  <div class="ep-block-lbl">冒頭フック</div>
+                  <div class="ep-hook">電車でスマホに一言送るだけ。帰宅したらPCの中に完成品が置いてある。この設定、意外と誰も教えてくれません。</div>
+                  <div class="ep-block-lbl">板書3章構成</div>
+                  <ol class="ep-ol">
+                    <li>なぜパソコンの前から動けない人ほどAIで損をするのか</li>
+                    <li>スマホ×PC連携の全体図（指示する場所と働く場所を分ける）</li>
+                    <li>寝ている間・移動中に安全に動かし続ける3つのルール</li>
+                  </ol>
+                </div>
+                <div>
+                  <div class="ep-block-lbl">本編流用 予告ショート3本（2日おき）</div>
+                  <span class="teaser-chip"><small>MON · TEASER 1</small>電車でスマホに一言→帰ったら完成品がある生活</span>
+                  <span class="teaser-chip"><small>WED · TEASER 2</small>スマホ1台で自宅PCのAIを動かす全体図</span>
+                  <span class="teaser-chip"><small>FRI · TEASER 3</small>24時間稼働させても暴走しない3つの安全ルール</span>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="ep-card">
+            <summary>
+              <span class="ep-num">EP 03</span>
+              <div class="ep-title-wrap">
+                <strong>「見る側のどぱがき」を今日で卒業！AIで1日1つ“自分の仕組み”を作る方法</strong>
+                <span>想定尺 10〜12分 · 消費側から制作側への転換</span>
+              </div>
+              <span class="ep-toggle">詳細を見る</span>
+            </summary>
+            <div class="ep-content">
+              <div class="ep-cols">
+                <div>
+                  <div class="ep-block-lbl">冒頭フック</div>
+                  <div class="ep-hook">毎日ショート動画を1時間眺めて寝る人。1年後、眺めるだけの側と仕組みを作る側で決定的な差がつきます。</div>
+                  <div class="ep-block-lbl">板書3章構成</div>
+                  <ol class="ep-ol">
+                    <li>刺激を受け続けるだけの『見る側』が抜け出せない罠</li>
+                    <li>プロじゃなくても今日から『作る側』へ回れる1日10分ルール</li>
+                    <li>アイデア出し→形にする→自動で回す、3ステップ最小ループ</li>
+                  </ol>
+                </div>
+                <div>
+                  <div class="ep-block-lbl">本編流用 予告ショート3本（2日おき）</div>
+                  <span class="teaser-chip"><small>MON · TEASER 1</small>見る側のどぱがきと、作る側の1年後の決定的な差</span>
+                  <span class="teaser-chip"><small>WED · TEASER 2</small>知識ゼロでも1日10分で『作る側』に回る方法</span>
+                  <span class="teaser-chip"><small>FRI · TEASER 3</small>今日1つだけ、消費するのをやめて作ってみよう</span>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="ep-card">
+            <summary>
+              <span class="ep-num">EP 04</span>
+              <div class="ep-title-wrap">
+                <strong>コピペ地獄を終わらせる！自分専用のAI社員チームを育てる3つの設定</strong>
+                <span>想定尺 12〜15分 · 記憶・手順書・チェック役</span>
+              </div>
+              <span class="ep-toggle">詳細を見る</span>
+            </summary>
+            <div class="ep-content">
+              <div class="ep-cols">
+                <div>
+                  <div class="ep-block-lbl">冒頭フック</div>
+                  <div class="ep-hook">毎回ゼロから『あなたはプロです』って打ち直していませんか？賢い人はAIにルールブックを持たせて育てています。</div>
+                  <div class="ep-block-lbl">板書3章構成</div>
+                  <ol class="ep-ol">
+                    <li>毎回チャットを打ち直す人が疲弊する理由</li>
+                    <li>記憶・手順書（スキル）・自動チェックの3点セット</li>
+                    <li>作る役とチェック役に役割分担してミスを激減させる方法</li>
+                  </ol>
+                </div>
+                <div>
+                  <div class="ep-block-lbl">本編流用 予告ショート3本（2日おき）</div>
+                  <span class="teaser-chip"><small>MON · TEASER 1</small>毎回『あなたはプロです』と打つのはもう卒業</span>
+                  <span class="teaser-chip"><small>WED · TEASER 2</small>AIを賢く育てるルールブック3点セット</span>
+                  <span class="teaser-chip"><small>FRI · TEASER 3</small>作るAIとチェックするAIを分けるとミスが消える</span>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="ep-card">
+            <summary>
+              <span class="ep-num">EP 05</span>
+              <div class="ep-title-wrap">
+                <strong>普通の個人がAI自動化で「時間とお金」を生み出す最短ロードマップ</strong>
+                <span>想定尺 13〜15分 · 収益化・横展開・30日設計</span>
+              </div>
+              <span class="ep-toggle">詳細を見る</span>
+            </summary>
+            <div class="ep-content">
+              <div class="ep-cols">
+                <div>
+                  <div class="ep-block-lbl">冒頭フック</div>
+                  <div class="ep-hook">AIを覚えたのに収入も自由時間も増えていない人、実は順番を間違えています。先に作るのは派手な作品ではありません。</div>
+                  <div class="ep-block-lbl">板書3章構成</div>
+                  <ol class="ep-ol">
+                    <li>時間短縮→自分のメディア資産→収益導線、正しい3階段</li>
+                    <li>少人数でも回る『週1長編＋週3流用ショート』発信モデル</li>
+                    <li>明日から30日間で最初に完成させるべきゴール設定</li>
+                  </ol>
+                </div>
+                <div>
+                  <div class="ep-block-lbl">本編流用 予告ショート3本（2日おき）</div>
+                  <span class="teaser-chip"><small>MON · TEASER 1</small>AIを覚えたのに時間もお金も増えない人の共通点</span>
+                  <span class="teaser-chip"><small>WED · TEASER 2</small>週1本から3本に増やす省エネ発信の正体</span>
+                  <span class="teaser-chip"><small>FRI · TEASER 3</small>普通の個人が30日で最初の仕組みを作る地図</span>
+                </div>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section id="next">
+        <div class="decision-box">
+          <h3>第1話の制作に入る前に決める3点</h3>
+          <div class="decision-items">
+            <div class="d-item">
+              <div class="d-num">CHECK 01</div>
+              <strong>見た目・出し方</strong>
+              <p>案A（撮影ゼロのアニメ講師＋板書）か、案B（実写寄りスタジオ・顔出し／アバター）か。</p>
+            </div>
+            <div class="d-item">
+              <div class="d-num">CHECK 02</div>
+              <strong>チャンネルURL</strong>
+              <p>ビジネスアナトミーのYouTubeチャンネルURLまたはハンドル名（予約・送客リンク連携用）。</p>
+            </div>
+            <div class="d-item">
+              <div class="d-num">CHECK 03</div>
+              <strong>既存アイマスク62本</strong>
+              <p>新規制作は永久停止済み。完成して予約済みの62本をそのまま消化するか停止するか。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="footer-links">
+        <span>Business Anatomy Launch Blueprint · Private Preview (noindex)</span>
+        <a href="https://promisefree-cmyk.github.io/trip/wa-factory/">ワールドアナトミー量産ボードを見る</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
