@@ -4,12 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>杉山先生モデル確認・デザイン選定ギャラリー</title>
+<title>杉山先生 Y2固定・全角度マスター設計室</title>
 <style>
   :root {
     --bg: #141619;
     --bg-elev: #1C1F24;
-    --card: #1F2227;
     --walnut: #8A6546;
     --walnut-soft: rgba(138, 101, 70, 0.22);
     --iron: #0F1113;
@@ -17,8 +16,7 @@
     --muted: #A49E95;
     --line: rgba(237, 232, 224, 0.12);
     --gold: #C9A27E;
-    --warn: #D87A6D;
-    --radius: 18px;
+    --ok: #88C99E;
     --shadow: 0 18px 42px rgba(0, 0, 0, 0.42);
   }
   * { box-sizing: border-box; }
@@ -90,6 +88,18 @@
     background: rgba(138, 101, 70, 0.28);
     border-color: var(--gold);
   }
+  .lock-pill {
+    display: inline-flex;
+    align-self: flex-start;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(118, 184, 142, 0.14);
+    border: 1px solid rgba(118, 184, 142, 0.4);
+    color: var(--ok);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
   h1 {
     font-family: "Hiragino Mincho ProN", "Yu Mincho", "Shippori Mincho", Georgia, serif;
     font-size: clamp(22px, 3.5vw, 34px);
@@ -105,31 +115,6 @@
     color: var(--muted);
     font-size: 14.5px;
     max-width: 820px;
-  }
-  .notice-card {
-    background: rgba(216, 122, 109, 0.08);
-    border: 1px solid rgba(216, 122, 109, 0.32);
-    border-radius: 18px;
-    padding: 18px;
-    margin-bottom: 30px;
-    box-shadow: var(--shadow);
-  }
-  .notice-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 12px;
-  }
-  .notice-title {
-    font-size: 15px;
-    font-weight: 700;
-    color: #F2AEA4;
-  }
-  .notice-sub {
-    font-size: 13px;
-    color: var(--muted);
   }
   .section-head {
     display: flex;
@@ -150,23 +135,23 @@
     font-size: 13px;
     color: var(--muted);
   }
-  .strip-card {
+  .proof-banner {
     background: var(--bg-elev);
-    border: 1px solid var(--line);
+    border: 1px solid rgba(136, 201, 158, 0.34);
     border-radius: 18px;
-    padding: 14px;
-    margin-bottom: 18px;
+    padding: 16px;
     box-shadow: var(--shadow);
-  }
-  .grid-3 {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
   }
   .grid-2 {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 18px;
+  }
+  .proof-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(240px, 0.85fr);
+    gap: 18px;
+    align-items: start;
   }
   .model-card {
     background: var(--bg-elev);
@@ -194,14 +179,7 @@
     height: auto;
     transition: transform 0.22s ease;
   }
-  .img-btn:hover img {
-    transform: scale(1.015);
-  }
-  .card-img-portrait {
-    aspect-ratio: 9 / 14;
-    object-fit: cover;
-    object-position: center top;
-  }
+  .img-btn:hover img { transform: scale(1.012); }
   .card-body {
     padding: 14px 16px 16px;
     display: flex;
@@ -224,7 +202,7 @@
     color: var(--gold);
     font-size: 12px;
     font-weight: 800;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.05em;
   }
   .tag-muted {
     font-size: 11.5px;
@@ -242,52 +220,8 @@
     margin: 0;
     line-height: 1.55;
   }
-  details.legacy-box {
-    margin-top: 32px;
-    background: var(--bg-elev);
-    border: 1px solid var(--line);
-    border-radius: 18px;
-    padding: 16px 18px;
-  }
-  details.legacy-box summary {
-    cursor: pointer;
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--muted);
-    list-style: none;
-  }
-  details.legacy-box summary::-webkit-details-marker { display: none; }
-  details.legacy-box[open] summary {
-    color: var(--ink);
-    margin-bottom: 14px;
-  }
-  .pick-guide {
-    margin-top: 34px;
-    background: var(--bg-elev);
-    border: 1px solid rgba(201, 162, 126, 0.35);
-    border-radius: 18px;
-    padding: 20px;
-  }
-  .pick-guide h3 {
-    margin: 0 0 10px;
-    font-size: 16px;
-    color: var(--gold);
-  }
-  .pick-examples {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .pick-chip {
-    background: var(--iron);
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 8px 13px;
-    font-size: 13px;
-    color: var(--ink);
-  }
   footer.page-foot {
-    margin-top: 40px;
+    margin-top: 42px;
     padding-top: 18px;
     border-top: 1px solid var(--line);
     color: var(--muted);
@@ -298,8 +232,6 @@
     justify-content: space-between;
     gap: 10px;
   }
-
-  /* Lightbox */
   .lightbox {
     position: fixed;
     inset: 0;
@@ -340,15 +272,12 @@
     line-height: 1;
     cursor: pointer;
   }
-
   @media (max-width: 860px) {
-    .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .grid-2 { grid-template-columns: 1fr; }
+    .grid-2, .proof-grid { grid-template-columns: 1fr; }
   }
   @media (max-width: 560px) {
     .wrap { padding: 20px 14px 56px; }
-    .grid-3 { grid-template-columns: 1fr; }
-    .notice-card { padding: 14px; }
+    .proof-banner { padding: 12px; }
   }
 </style>
 </head>
@@ -362,183 +291,109 @@
         <a class="nav-link" href="../">← 公式3D施術室 v7 へ</a>
       </div>
     </div>
-    <h1>杉山先生モデル確認・<span class="nowrap">デザイン選定ギャラリー</span></h1>
+    <span class="lock-pill">Y2 永久固定・全8角度マスター登録済</span>
+    <h1>杉山先生 Y2固定・<span class="nowrap">全角度マスター設計室</span></h1>
     <p class="lead">
-      今回の施術動画テストで誤って古い写真を参照してしまったため、顔が老けて別の印象に見えてしまいました。
-      現在の正本モデルをすべて並べましたので、画像をタップして拡大し、今後の固定基準にしたい番号を選んでください。
+      ご指定のY2の顔立ちを唯一の正本として固定し、正面・斜め・真横・施術時の下向き左右・後ろ斜め・相談笑顔まで計8角度の参照シートを作成しました。どの画像をタップしても拡大確認できます。
     </p>
   </header>
 
-  <section class="notice-card" aria-label="今回のズレ比較">
-    <div class="notice-head">
-      <div class="notice-title">今回の顔ズレ比較（原因の確認）</div>
-      <div class="notice-sub">タップで拡大表示できます</div>
+  <section class="proof-banner" aria-label="顔修正ビフォーアフター">
+    <div class="section-head" style="margin:0 0 12px;">
+      <h2 style="font-size:18px;">① 顔修正ビフォー／アフター（v7施術室での適用結果）</h2>
+      <div class="section-note">タップで拡大できます</div>
     </div>
-    <button class="img-btn" type="button" data-zoom="img/face_drift_compare.jpg" data-cap="左：今回のテスト動画（旧写真を参照して老け・面長にズレた顔）／右：若め正本（Y5）本来の顔印象">
-      <img src="img/face_drift_compare.jpg" alt="テスト動画でズレた顔と若め正本Y5の比較">
+    <button class="img-btn" type="button" data-zoom="img/y2_before_after_v7_proof.jpg" data-cap="左：旧写真を誤参照してズレた顔／中：確定基準Y2の下向き正本／右：Y2全角度正本を使ったv7施術室テスト画">
+      <img src="img/y2_before_after_v7_proof.jpg" alt="修正前・Y2確定基準・修正後v7施術室の顔比較">
     </button>
   </section>
 
   <div class="section-head">
-    <h2>① 若めリアル正本（Y0〜Y5・実写系ベース）</h2>
-    <div class="section-note">Instagram投稿で使っている若め・清潔感のある実写系モデル</div>
+    <h2>② 全8角度フェイス正本（水平4方向＋施術・相談4角度）</h2>
+    <div class="section-note">下を向く施術カットでも面長や老け顔にブレない基準シート</div>
   </div>
 
-  <div class="strip-card">
-    <button class="img-btn" type="button" data-zoom="img/y_faces_strip.jpg" data-cap="若めリアル正本の顔アップ比較（Y0 胸マーク付ホスト / Y2 正面自然光 / Y5 施術に近い下向き横顔）">
-      <img src="img/y_faces_strip.jpg" alt="Y0・Y2・Y5の顔アップ比較">
-    </button>
-  </div>
-
-  <div class="grid-3">
+  <div class="grid-2">
     <article class="model-card">
-      <button class="img-btn" type="button" data-zoom="img/y0_host_closeup.jpg" data-cap="Y0｜胸マーク付ホスト正本（黒背景バストアップ）">
-        <img class="card-img-portrait" src="img/y0_host_closeup.jpg" alt="Y0 胸マーク付ホスト正本">
+      <button class="img-btn" type="button" data-zoom="img/y2_head_horizontal_4view.jpg" data-cap="水平4方向：左上 正面 / 右上 左斜め45° / 左下 右斜め45° / 右下 真横90°">
+        <img src="img/y2_head_horizontal_4view.jpg" alt="Y2 水平4方向フェイス正本">
       </button>
       <div class="card-body">
-        <div class="id-row"><span class="id-badge">Y0</span><span class="tag-muted">胸マークあり</span></div>
-        <h3 class="card-title">ホスト正本バストアップ</h3>
-        <p class="card-desc">ほどよい丸みと清潔感。黒スクラブ胸にRootonマーク入り。</p>
+        <div class="id-row"><span class="id-badge">水平4方向</span><span class="tag-muted">0° / 45°左右 / 90°横</span></div>
+        <h3 class="card-title">正面・左右斜め・真横プロファイル</h3>
+        <p class="card-desc">丸みのある頬・コンパクトな顎ライン・メガネの形・アップバング・胸のRootonマークまで全方向で一致。</p>
       </div>
     </article>
 
     <article class="model-card">
-      <button class="img-btn" type="button" data-zoom="img/y1_tf3d_host.jpg" data-cap="Y1｜3D解説ホスト版（全身・胸マークあり）">
-        <img class="card-img-portrait" src="img/y1_tf3d_host.jpg" alt="Y1 3D解説ホスト版">
+      <button class="img-btn" type="button" data-zoom="img/y2_head_clinical_4angles.jpg" data-cap="施術・相談4角度：左上 下向き左 / 右上 下向き右 / 左下 後ろ斜め135° / 右下 相談の笑顔">
+        <img src="img/y2_head_clinical_4angles.jpg" alt="Y2 施術・相談4角度フェイス正本">
       </button>
       <div class="card-body">
-        <div class="id-row"><span class="id-badge">Y1</span><span class="tag-muted">全身・胸マークあり</span></div>
-        <h3 class="card-title">3D解説ホスト全身版</h3>
-        <p class="card-desc">体型・立ち姿・時計と靴のバランス確認用。</p>
-      </div>
-    </article>
-
-    <article class="model-card">
-      <button class="img-btn" type="button" data-zoom="img/y2_showcase_front.jpg" data-cap="Y2｜正面・自然光（やさしい語り口）">
-        <img class="card-img-portrait" src="img/y2_showcase_front.jpg" alt="Y2 正面自然光モデル">
-      </button>
-      <div class="card-body">
-        <div class="id-row"><span class="id-badge">Y2</span><span class="tag-muted">正面・自然光</span></div>
-        <h3 class="card-title">正面・解説ポーズ</h3>
-        <p class="card-desc">明るい室内光での肌色と若々しい表情の基準。</p>
-      </div>
-    </article>
-
-    <article class="model-card">
-      <button class="img-btn" type="button" data-zoom="img/y3_showcase_spine.jpg" data-cap="Y3｜正面・背骨模型持ち">
-        <img class="card-img-portrait" src="img/y3_showcase_spine.jpg" alt="Y3 背骨模型持ちモデル">
-      </button>
-      <div class="card-body">
-        <div class="id-row"><span class="id-badge">Y3</span><span class="tag-muted">正面・模型あり</span></div>
-        <h3 class="card-title">背骨模型を持つカット</h3>
-        <p class="card-desc">手元と顔のバランス、解説動画の定番構図。</p>
-      </div>
-    </article>
-
-    <article class="model-card">
-      <button class="img-btn" type="button" data-zoom="img/y4_yearend_loft.jpg" data-cap="Y4｜ロフト笑顔（2K最新・やわらかい笑顔）">
-        <img class="card-img-portrait" src="img/y4_yearend_loft.jpg" alt="Y4 ロフト笑顔モデル">
-      </button>
-      <div class="card-body">
-        <div class="id-row"><span class="id-badge">Y4</span><span class="tag-muted">明るい笑顔</span></div>
-        <h3 class="card-title">ロフト空間・歯を見せた笑顔</h3>
-        <p class="card-desc">カウンセリングやご挨拶向けの親しみやすい笑顔。</p>
-      </div>
-    </article>
-
-    <article class="model-card">
-      <button class="img-btn" type="button" data-zoom="img/y5_dx_side_desk.jpg" data-cap="Y5｜斜め横顔・下向き目線（施術ポーズに最も近い基準）">
-        <img class="card-img-portrait" src="img/y5_dx_side_desk.jpg" alt="Y5 斜め横顔・下向き目線">
-      </button>
-      <div class="card-body">
-        <div class="id-row"><span class="id-badge">Y5</span><span class="tag-muted">施術に近い角度</span></div>
-        <h3 class="card-title">斜め横顔・下向き目線</h3>
-        <p class="card-desc">今回の横アングル施術で参照すべき本来の横顔ライン。</p>
+        <div class="id-row"><span class="id-badge">施術・相談4角度</span><span class="tag-muted">下向き左右 / 背面135° / 笑顔</span></div>
+        <h3 class="card-title">下向き施術・後ろ斜め・相談笑顔</h3>
+        <p class="card-desc">老けて見えやすかった下向き目線を明るい光と丸み基準で固定。後ろ斜めは背中無地仕様です。</p>
       </div>
     </article>
   </div>
 
   <div class="section-head">
-    <h2>② リアル3Dデジタルヒューマン（M6・案A）</h2>
-    <div class="section-note">本人の雰囲気を保ちつつ血色・肌ツヤ・清潔感を整えたリアル3D版</div>
+    <h2>③ 全身4方向・4表情・元の基準Y2</h2>
+    <div class="section-note">体型・服装・腕時計・靴・笑顔のすべてを同じ基準で運用</div>
   </div>
 
   <div class="grid-2">
     <article class="model-card">
-      <button class="img-btn" type="button" data-zoom="img/m6_head_angles.jpg" data-cap="M6｜リアル3Dデジタルヒューマン（全身・正面・斜め・横顔）">
-        <img src="img/m6_head_angles.jpg" alt="M6 リアル3D 多角度">
+      <button class="img-btn" type="button" data-zoom="img/y2_body_4view_turnaround.jpg" data-cap="全身4方向ターンアラウンド（正面 / 斜め / 真横 / 背面）">
+        <img src="img/y2_body_4view_turnaround.jpg" alt="Y2 全身4方向ターンアラウンド">
       </button>
       <div class="card-body">
-        <div class="id-row"><span class="id-badge">M6</span><span class="tag-muted">正面・斜め・横顔</span></div>
-        <h3 class="card-title">全身＋3角度フェイス設計</h3>
-        <p class="card-desc">丸みと自然さを残しつつ、左胸に公式Rootonマーク入り。</p>
+        <div class="id-row"><span class="id-badge">全身4方向</span><span class="tag-muted">スクラブ・時計・靴統一</span></div>
+        <h3 class="card-title">立ち姿・背中側の統一基準</h3>
+        <p class="card-desc">左胸マーク・左手首の時計・背面無地をどのアングルでも固定します。</p>
       </div>
     </article>
 
     <article class="model-card">
-      <button class="img-btn" type="button" data-zoom="img/m6_expressions.jpg" data-cap="M6｜リアル3Dデジタルヒューマン 6表情シート">
-        <img src="img/m6_expressions.jpg" alt="M6 リアル3D 6表情">
+      <button class="img-btn" type="button" data-zoom="img/y2_expressions_2x2.jpg" data-cap="Y2統一4表情（通常・やわらかい語り・首かしげ・歯を見せた笑顔）">
+        <img src="img/y2_expressions_2x2.jpg" alt="Y2 統一4表情">
       </button>
       <div class="card-body">
-        <div class="id-row"><span class="id-badge">M6</span><span class="tag-muted">6表情バリエーション</span></div>
-        <h3 class="card-title">笑顔・説明・メガネ直し</h3>
-        <p class="card-desc">目が細くなりすぎない明るい表情と自然な手の動き。</p>
+        <div class="id-row"><span class="id-badge">表情4種</span><span class="tag-muted">目が細くなりすぎない設計</span></div>
+        <h3 class="card-title">通常・説明・傾聴・明るい笑顔</h3>
+        <p class="card-desc">笑顔のときも自然に目がしっかり開いた親しみやすい印象にそろえています。</p>
       </div>
     </article>
   </div>
 
   <div class="section-head">
-    <h2>③ 洗練ハンサム3D（M7・案B／3D映画CG主力）</h2>
-    <div class="section-note">顎ラインと立体髪をすっきり整えた映画CG調の3Dモデル</div>
+    <h2>④ v7施術室への適用テスト（Y2全角度ロック確認）</h2>
+    <div class="section-note">新しいY2全角度正本を当てはめた修正後の静止画2カット</div>
   </div>
 
-  <div class="grid-2">
+  <div class="proof-grid">
     <article class="model-card">
-      <button class="img-btn" type="button" data-zoom="img/m7_head_angles.jpg" data-cap="M7｜洗練ハンサム3D（全身・正面・斜め・横顔）">
-        <img src="img/m7_head_angles.jpg" alt="M7 洗練ハンサム3D 多角度">
+      <button class="img-btn" type="button" data-zoom="img/proof_y2_v7_side_cam02.jpg" data-cap="v7施術室・横アングル（Y2下向き右フェイス正本を適用）">
+        <img src="img/proof_y2_v7_side_cam02.jpg" alt="v7施術室 横アングル Y2適用テスト">
       </button>
       <div class="card-body">
-        <div class="id-row"><span class="id-badge">M7</span><span class="tag-muted">3D映画CG主力</span></div>
-        <h3 class="card-title">全身＋3角度フェイス設計</h3>
-        <p class="card-desc">若々しくすっきりした輪郭。3Dアニメーション解説に最適。</p>
+        <div class="id-row"><span class="id-badge">16:9 横アングル</span><span class="tag-muted">Y2 下向き右を固定適用</span></div>
+        <h3 class="card-title">昼・青空を背にした背中ケア</h3>
+        <p class="card-desc">顔にやわらかい光を回して老け感を解消。うねり幹テーブルやロゴなしマシンもそのまま維持しています。</p>
       </div>
     </article>
 
     <article class="model-card">
-      <button class="img-btn" type="button" data-zoom="img/m7_expressions.jpg" data-cap="M7｜洗練ハンサム3D 6表情シート">
-        <img src="img/m7_expressions.jpg" alt="M7 洗練ハンサム3D 6表情">
+      <button class="img-btn" type="button" data-zoom="img/proof_y2_v7_reel_cam03.jpg" data-cap="v7施術室・縦型9:16リール（Y2下向き左フェイス正本を適用）">
+        <img src="img/proof_y2_v7_reel_cam03.jpg" alt="v7施術室 縦型リール Y2適用テスト">
       </button>
       <div class="card-body">
-        <div class="id-row"><span class="id-badge">M7</span><span class="tag-muted">6表情バリエーション</span></div>
-        <h3 class="card-title">笑顔・納得・解説ジェスチャー</h3>
-        <p class="card-desc">サムネイルやショート動画でも一目で映える表情設計。</p>
+        <div class="id-row"><span class="id-badge">9:16 縦型リール</span><span class="tag-muted">Y2 下向き左を固定適用</span></div>
+        <h3 class="card-title">縦型ショート用の修正カット</h3>
+        <p class="card-desc">グラストン展示や盆栽もそのままに、若めY2の顔立ち・胸マーク・時計まで揃えました。</p>
       </div>
     </article>
   </div>
-
-  <details class="legacy-box">
-    <summary>▸ 参考比較：M5 旧クラシック3D（丸頬アニメ調・現在は新規不使用）</summary>
-    <article class="model-card">
-      <button class="img-btn" type="button" data-zoom="img/m5_head_angles.jpg" data-cap="M5｜旧クラシック3D（参考比較用）">
-        <img src="img/m5_head_angles.jpg" alt="M5 旧クラシック3D">
-      </button>
-      <div class="card-body">
-        <div class="id-row"><span class="id-badge">M5</span><span class="tag-muted">参考のみ</span></div>
-        <p class="card-desc">よりデフォルメ寄りの旧3D版です。今はM7が新しい標準になっています。</p>
-      </div>
-    </article>
-  </details>
-
-  <section class="pick-guide" aria-label="指定の例">
-    <h3>お伝え方の例（このまま一言でOKです）</h3>
-    <div class="pick-examples">
-      <div class="pick-chip">「Y0とY5の顔で作り直して」</div>
-      <div class="pick-chip">「Y2をベースに胸マークありで」</div>
-      <div class="pick-chip">「M6の顔で実写っぽく」</div>
-      <div class="pick-chip">「M7をベースに髪を少し短めに」</div>
-      <div class="pick-chip">「もう少し丸顔・若めに微調整して」</div>
-    </div>
-  </section>
 
   <footer class="page-foot">
     <span>確認用の限定ページ（検索エンジン非公開設定）</span>
@@ -560,7 +415,6 @@
   const lbImg = document.getElementById('lightbox-img');
   const lbCap = document.getElementById('lightbox-cap');
   const lbClose = document.getElementById('lightbox-close');
-
   function openLb(src, cap) {
     lbImg.src = src;
     lbImg.alt = cap || '';
@@ -573,20 +427,12 @@
     lb.setAttribute('aria-hidden', 'true');
     lbImg.src = '';
   }
-
   document.querySelectorAll('[data-zoom]').forEach(function(el) {
-    el.addEventListener('click', function() {
-      openLb(el.dataset.zoom, el.dataset.cap);
-    });
+    el.addEventListener('click', function() { openLb(el.dataset.zoom, el.dataset.cap); });
   });
   lb.addEventListener('click', closeLb);
-  lbClose.addEventListener('click', function(e) {
-    e.stopPropagation();
-    closeLb();
-  });
-  document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape') closeLb();
-  });
+  lbClose.addEventListener('click', function(e) { e.stopPropagation(); closeLb(); });
+  document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLb(); });
 </script>
 </body>
 </html>
