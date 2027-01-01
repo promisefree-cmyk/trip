@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>WORLD ANATOMY v6.0｜スマホ体感デモ試写室</title>
+<style>
+  :root {
+    --bg: #0B0E14;
+    --card: #121722;
+    --card-border: rgba(244, 239, 230, 0.10);
+    --gold: #F5C518;
+    --gold-soft: rgba(245, 197, 24, 0.14);
+    --text: #F4EFE6;
+    --muted: #A6B0C2;
+    --cyan: #67E8F9;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: 48px;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 20px 16px; }
+  .hero {
+    border-left: 4px solid var(--gold);
+    padding: 4px 0 4px 16px;
+    margin: 8px 0 22px;
+  }
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  h1 {
+    font-size: clamp(22px, 5vw, 32px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+  .lead {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 8px;
+    max-width: 68ch;
+  }
+  .sound-bar {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--gold-soft);
+    border: 1px solid rgba(245, 197, 24, 0.35);
+    color: #FDE68A;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 9px 14px;
+    border-radius: 999px;
+    margin: 6px 0 24px;
+  }
+  h2 {
+    font-size: 18px;
+    font-weight: 800;
+    margin: 28px 0 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2::before {
+    content: "";
+    width: 14px;
+    height: 3px;
+    background: var(--gold);
+    display: inline-block;
+  }
+  .demo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .video-box {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    background: #070A0F;
+    overflow: hidden;
+  }
+  .video-box video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .card-body { padding: 14px 14px 16px; }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.06em;
+    margin-bottom: 4px;
+  }
+  .card h3 { font-size: 16px; font-weight: 800; margin-bottom: 5px; }
+  .card p { font-size: 13px; color: var(--muted); }
+  .rules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+  }
+  .rule {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-top: 2px solid var(--gold);
+    border-radius: 10px;
+    padding: 13px 14px;
+  }
+  .rule strong { display: block; font-size: 14px; margin-bottom: 4px; color: var(--text); }
+  .rule span { font-size: 12.5px; color: var(--muted); }
+  .ep-list { display: grid; gap: 10px; }
+  .ep-row {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 13px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .ep-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .ep-tag {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: var(--gold-soft);
+    color: var(--gold);
+  }
+  .ep-vfx {
+    font-size: 11px;
+    color: var(--cyan);
+  }
+  .ep-title { font-size: 14.5px; font-weight: 700; color: var(--text); }
+  .ep-desc { font-size: 12.5px; color: var(--muted); }
+  footer {
+    margin-top: 32px;
+    padding-top: 16px;
+    border-top: 1px solid var(--card-border);
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">WORLD ANATOMY v6.0 — Immersive Science Preview</div>
+    <h1>スマホで「驚く・体感する・送りたくなる」<br>世界と体のサイエンス試写室</h1>
+    <p class="lead">
+      ご共有いただいた動画の「視線誘導×1人称没入」と、高品質ドキュメンタリー級の「世界の謎・生物の仕組み・日常の物理」を掛け合わせた、新しい7種の物理アニメーションを実動画にしました。
+    </p>
+  </header>
+
+  <div class="sound-bar">🔊 音ありで再生すると、画面割れ・3万Vの火花・鼓動の同期音が体感できます</div>
+
+  <h2>1. スマホ実機デモ5本（全本・新規物理合成）</h2>
+  <section class="demo-grid">
+    <article class="card">
+      <div class="video-box">
+        <video src="demo_01_glass_shatter.mp4" playsinline controls loop preload="metadata"></video>
+      </div>
+      <div class="card-body">
+        <div class="badge">VFX 01｜画面割れ × 屈折衝撃</div>
+        <h3>1,000気圧で画面が割れる瞬間</h3>
+        <p>透明な画面が内側から放射状に砕け、破片ごとに光のズレと一瞬の衝撃揺れが入ります。</p>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="video-box">
+        <video src="demo_02_pov_static_30kv.mp4" playsinline controls loop preload="metadata"></video>
+      </div>
+      <div class="card-body">
+        <div class="badge">VFX 02｜1人称POV × 静電気3万V</div>
+        <h3>触れる0.001秒前の小さな雷</h3>
+        <p>自分の指先が金属に近づく1人称レンズ → 顕微鏡ルーペ視線誘導 → 3万Vの放電衝撃を連続体感。</p>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="video-box">
+        <video src="demo_03_3d_natgeo_breakout.mp4" playsinline controls loop preload="metadata"></video>
+      </div>
+      <div class="card-body">
+        <div class="badge">VFX 03｜枠から3D飛び出し</div>
+        <h3>金色フレームを越えて迫る生き物</h3>
+        <p>奥の背景を柔らかくぼかし、落ちる影をフレームに乗せることで本当に飛び出して見える演出。</p>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="video-box">
+        <video src="demo_04_droplet_and_pressure.mp4" playsinline controls loop preload="metadata"></video>
+      </div>
+      <div class="card-body">
+        <div class="badge">VFX 04｜水滴レンズ × 圧力波</div>
+        <h3>画面につく水滴と深海の歪み</h3>
+        <p>ガラス面を滑る水滴が背景を本物のように拡大屈折し、後半で衝撃波と細かなヒビが走ります。</p>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="video-box">
+        <video src="demo_05_microscope_heartbeat.mp4" playsinline controls loop preload="metadata"></video>
+      </div>
+      <div class="card-body">
+        <div class="badge">VFX 05｜顕微鏡ルーペ × 鼓動</div>
+        <h3>視線をロックする光学レンズ＆脈拍</h3>
+        <p>見せてほしい場所へ丸い拡大鏡が滑らかに移動。後半は心臓の「トクン、トクン」に合わせて画面が脈打ちます。</p>
+      </div>
+    </article>
+  </section>
+
+  <h2>2. 共有動画から取り入れた4つの映像ルール</h2>
+  <section class="rules-grid">
+    <div class="rule">
+      <strong>引き → 寄り → 5cmの1人称</strong>
+      <span>遠い景色から一気に目の前5cmへ飛び込み、スマホが「窓」から「体験装置」に変わります。</span>
+    </div>
+    <div class="rule">
+      <strong>動きで視線を誘導</strong>
+      <span>ルーペ移動や押し込みズームで、説明を読まなくても自然と注目ポイントへ目が吸い込まれます。</span>
+    </div>
+    <div class="rule">
+      <strong>0.00秒ぴったりの触覚音</strong>
+      <span>割れる音・パチッという静電気・脈拍を映像の1フレーム目に完全同期させて思わず体が反応します。</span>
+    </div>
+    <div class="rule">
+      <strong>「もう1回見たい」無限ループ</strong>
+      <span>終わりの色味と静けさを冒頭へ自然につなぎ、思わずシェア＆見返ししたくなる流れにします。</span>
+    </div>
+  </section>
+
+  <h2>3. 本制作できる新5企画（品質ゲート全合格）</h2>
+  <section class="ep-list">
+    <div class="ep-row">
+      <div class="ep-top"><span class="ep-tag">1人称POV</span><span class="ep-vfx">静電気放電 ＋ 顕微鏡ルーペ ＋ 衝撃波</span></div>
+      <div class="ep-title">【1人称体験】冬のドアノブに触れる0.001秒前｜3万ボルトの火花が走る瞬間</div>
+      <div class="ep-desc">乾いた服に電子がたまるミクロ映像から、指先で起きる小さな雷までを自分の目線で体感。</div>
+    </div>
+    <div class="ep-row">
+      <div class="ep-top"><span class="ep-tag">生物の超能力</span><span class="ep-vfx">画面割れ ＋ 拡大ルーペ ＋ 水滴レンズ</span></div>
+      <div class="ep-title">時速80kmのシャコパンチ｜水槽ガラスを割る「水の泡」の正体</div>
+      <div class="ep-desc">拳そのものより強い「泡がつぶれる衝撃波」が、厚いガラスを砕く瞬間を分解。</div>
+    </div>
+    <div class="ep-row">
+      <div class="ep-top"><span class="ep-tag">生物の不思議</span><span class="ep-vfx">3D枠飛び出し ＋ 拡大ルーペ ＋ 水滴</span></div>
+      <div class="ep-title">ヤモリは接着剤ゼロでなぜガラスを歩ける？足裏100万本の「分子の力」</div>
+      <div class="ep-desc">吸盤でもノリでもない、スマホ画面の内側にくっつく不思議な引き合いの仕組み。</div>
+    </div>
+    <div class="ep-row">
+      <div class="ep-top"><span class="ep-tag">命の比較体験</span><span class="ep-vfx">鼓動パルス（148 vs 38 vs 68）＋ 3D飛び出し</span></div>
+      <div class="ep-title">ハチドリ毎分1,260回 vs シロナガスクジラ毎分2回｜同じ一生の鼓動数</div>
+      <div class="ep-desc">体の大きさが数万倍ちがっても、一生に打つ回数が約10億回前後でそろう生命の神秘。</div>
+    </div>
+    <div class="ep-row">
+      <div class="ep-top"><span class="ep-tag">深海11,000m</span><span class="ep-vfx">水深メモリ ＋ 圧力波 ＋ 画面割れ</span></div>
+      <div class="ep-title">深海1万mへスマホを沈めたら？1,000気圧で画面がゆがむ瞬間</div>
+      <div class="ep-desc">人間の道具すら限界を迎える底で、深海の魚が無事でいられる体の工夫まで一気に見せます。</div>
+    </div>
+  </section>
+
+  <footer>WORLD ANATOMY v6.0 社内プレビュー試写室（非公開・noindex）｜既存素材テスト制作（追加クレジット消費0）</footer>
+</div>
+</body>
+</html>
