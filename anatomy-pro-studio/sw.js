@@ -1,5 +1,5 @@
-const ASSET_VERSION = '20270101v34glow360';
-const CACHE_NAME = 'rooton-pro-studio-v34-glow360';
+const ASSET_VERSION = '20270101v35all30glow';
+const CACHE_NAME = 'rooton-pro-studio-v35-all30glow';
 
 const SHELL_ASSETS = [
   './',

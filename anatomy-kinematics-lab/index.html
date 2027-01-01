@@ -372,8 +372,8 @@
     <main class="cockpit">
       <section class="stage" aria-label="実写3D 再生・360度ステージ">
         <div class="preview-note" id="preview-note">
-          <span>360°全方位ぐるぐる回転は「食いしばり・顎引き」で先行公開中です。</span>
-          <button type="button" class="vbtn is-on" id="btn-jump-jb">食いしばり360°へ</button>
+          <span>全30動作が内部発光デザインへ刷新済み。360°回転は7動作で公開中（残り23動作は順次追加）。</span>
+          <button type="button" class="vbtn is-on" id="btn-jump-jb">横向き寝360°へ</button>
         </div>
 
         <div class="mode-switch" id="mode-switch" role="tablist" aria-label="表示モード切替">
@@ -410,7 +410,7 @@
             </div>
             <div class="view-bar" id="zoom-btns">
               <button type="button" class="vbtn is-on" data-zoom="1">全体 1.0x</button>
-              <button type="button" class="vbtn" data-zoom="1.5">あご拡大 1.5x</button>
+              <button type="button" class="vbtn" id="btn-zoom-mid" data-zoom="1.5">あご拡大 1.5x</button>
               <button type="button" class="vbtn" data-zoom="2.2">超拡大 2.2x</button>
             </div>
           </div>
@@ -495,7 +495,7 @@
 <script>
 (function(){
   const FPS = 24;
-  const VER = '20270101glow360';
+  const VER = '20270101all30glow360';
   const N_TURN = 72;
   const STORE_KEY = 'mbh_all30_v3_edits';
 
@@ -510,36 +510,36 @@
   ];
 
   const MOTIONS = [
-    { id:'desk', cat:'neck_shoulder', name:'首・肩こり', dur:6.0, peak:3.0 },
-    { id:'rounded_shoulder', cat:'neck_shoulder', name:'巻き肩・猫背', dur:6.0, peak:3.0 },
-    { id:'neck_crick', cat:'neck_shoulder', name:'寝違え・首のひねり', dur:6.0, peak:3.0 },
-    { id:'jaw_breath', cat:'neck_shoulder', name:'食いしばり・顎引き', dur:6.0, peak:3.0, has360:true, multiAngle:true },
-    { id:'rib_flare', cat:'neck_shoulder', name:'肋骨の開き・浅い呼吸', dur:6.0, peak:3.0 },
-    { id:'frozen_shoulder', cat:'arm_sleep', name:'腕が上がりにくい', dur:6.0, peak:3.0 },
-    { id:'back_hand', cat:'arm_sleep', name:'後ろ手が回らない', dur:6.0, peak:3.0 },
-    { id:'overhead_arch', cat:'arm_sleep', name:'バンザイで腰が反る', dur:6.0, peak:3.0 },
-    { id:'wrist_forearm', cat:'arm_sleep', name:'手首・ひじ・前腕', dur:6.0, peak:3.0 },
-    { id:'side_sleep', cat:'arm_sleep', name:'横向き寝の肩だるさ', dur:6.0, peak:3.0 },
-    { id:'swayback', cat:'waist_stand', name:'反り腰', dur:6.0, peak:3.0 },
-    { id:'forward_bend', cat:'waist_stand', name:'前かがみ腰・洗顔', dur:6.0, peak:3.0 },
-    { id:'heavy_lift', cat:'waist_stand', name:'重い物の持ち上げ', dur:7.0, peak:3.5 },
-    { id:'supine_gap', cat:'waist_stand', name:'仰向けで腰が浮く', dur:6.0, peak:3.0 },
-    { id:'side_carry', cat:'waist_stand', name:'抱っこ・片側カバン', dur:6.0, peak:3.0 },
-    { id:'sofa_slouch', cat:'sit_pelvis', name:'腰を丸めて座る・ソファー腰', dur:6.0, peak:3.0 },
-    { id:'sitting', cat:'sit_pelvis', name:'足組み・骨盤のねじれ', dur:6.0, peak:3.0 },
-    { id:'chair_stand', cat:'sit_pelvis', name:'椅子からの立ち上がり', dur:6.0, peak:3.0 },
-    { id:'agura_hip', cat:'sit_pelvis', name:'あぐら・床座り', dur:6.0, peak:3.0 },
-    { id:'sciatica', cat:'sit_pelvis', name:'片足重心・お尻の張り', dur:6.0, peak:3.0 },
-    { id:'hip_pinch', cat:'hip_sports', name:'股関節の詰まり', dur:6.0, peak:3.0 },
-    { id:'golf_swing', cat:'hip_sports', name:'ゴルフスイング', dur:6.0, peak:5.04, dual:true, twoPhase:true },
-    { id:'trunk_twist', cat:'hip_sports', name:'体のひねり・振り返り', dur:6.0, peak:5.04, twoPhase:true, p1Label:'右ひねり', p2Label:'左ひねり' },
-    { id:'squat_valgus', cat:'hip_sports', name:'スクワット膝の内入り', dur:6.0, peak:3.0 },
-    { id:'runner_knee', cat:'hip_sports', name:'ランニング外膝', dur:6.0, peak:3.0 },
-    { id:'knee_in', cat:'leg_foot', name:'階段の上り・前もも', dur:6.0, peak:3.0 },
-    { id:'o_x_leg', cat:'leg_foot', name:'O脚・膝のねじれ', dur:6.0, peak:3.0 },
-    { id:'cramp', cat:'leg_foot', name:'足がつる・ふくらはぎ', dur:6.0, peak:3.0 },
-    { id:'flat_foot', cat:'leg_foot', name:'足首のねじれ・すね', dur:6.0, peak:3.0 },
-    { id:'heel_toe', cat:'leg_foot', name:'ヒール・つま先重心', dur:6.0, peak:3.0 },
+    { id:'desk', cat:'neck_shoulder', name:'首・肩こり', dur:6.0, peak:3.0, has360:true, zoomY:0.42 },
+    { id:'rounded_shoulder', cat:'neck_shoulder', name:'巻き肩・猫背', dur:6.0, peak:3.0, has360:true, zoomY:0.46 },
+    { id:'neck_crick', cat:'neck_shoulder', name:'寝違え・首のひねり', dur:6.0, peak:3.0, has360:true, zoomY:0.42 },
+    { id:'jaw_breath', cat:'neck_shoulder', name:'食いしばり・顎引き', dur:6.0, peak:3.0, has360:true, multiAngle:true, zoomY:0.37 },
+    { id:'rib_flare', cat:'neck_shoulder', name:'肋骨の開き・浅い呼吸', dur:6.0, peak:3.0, has360:true, zoomY:0.52 },
+    { id:'frozen_shoulder', cat:'arm_sleep', name:'腕が上がりにくい', dur:6.0, peak:3.0, has360:true, zoomY:0.38 },
+    { id:'back_hand', cat:'arm_sleep', name:'後ろ手が回らない', dur:6.0, peak:3.0, zoomY:0.48 },
+    { id:'overhead_arch', cat:'arm_sleep', name:'バンザイで腰が反る', dur:6.0, peak:3.0, zoomY:0.40 },
+    { id:'wrist_forearm', cat:'arm_sleep', name:'手首・ひじ・前腕', dur:6.0, peak:3.0, zoomY:0.52 },
+    { id:'side_sleep', cat:'arm_sleep', name:'横向き寝の肩だるさ', dur:6.0, peak:3.0, has360:true, zoomY:0.60 },
+    { id:'swayback', cat:'waist_stand', name:'反り腰', dur:6.0, peak:3.0, zoomY:0.50 },
+    { id:'forward_bend', cat:'waist_stand', name:'前かがみ腰・洗顔', dur:6.0, peak:3.0, zoomY:0.42 },
+    { id:'heavy_lift', cat:'waist_stand', name:'重い物の持ち上げ', dur:7.0, peak:3.5, zoomY:0.46 },
+    { id:'supine_gap', cat:'waist_stand', name:'仰向けで腰が浮く', dur:6.0, peak:3.0, zoomY:0.62 },
+    { id:'side_carry', cat:'waist_stand', name:'抱っこ・片側カバン', dur:6.0, peak:3.0, zoomY:0.54 },
+    { id:'sofa_slouch', cat:'sit_pelvis', name:'腰を丸めて座る・ソファー腰', dur:6.0, peak:3.0, zoomY:0.46 },
+    { id:'sitting', cat:'sit_pelvis', name:'足組み・骨盤のねじれ', dur:6.0, peak:3.0, zoomY:0.50 },
+    { id:'chair_stand', cat:'sit_pelvis', name:'椅子からの立ち上がり', dur:6.0, peak:3.0, zoomY:0.50 },
+    { id:'agura_hip', cat:'sit_pelvis', name:'あぐら・床座り', dur:6.0, peak:3.0, zoomY:0.54 },
+    { id:'sciatica', cat:'sit_pelvis', name:'片足重心・お尻の張り', dur:6.0, peak:3.0, zoomY:0.52 },
+    { id:'hip_pinch', cat:'hip_sports', name:'股関節の詰まり', dur:6.0, peak:3.0, zoomY:0.48 },
+    { id:'golf_swing', cat:'hip_sports', name:'ゴルフスイング', dur:6.0, peak:5.04, dual:true, twoPhase:true, zoomY:0.44 },
+    { id:'trunk_twist', cat:'hip_sports', name:'体のひねり・振り返り', dur:6.0, peak:5.04, twoPhase:true, p1Label:'右ひねり', p2Label:'左ひねり', zoomY:0.46 },
+    { id:'squat_valgus', cat:'hip_sports', name:'スクワット膝の内入り', dur:6.0, peak:3.0, zoomY:0.50 },
+    { id:'runner_knee', cat:'hip_sports', name:'ランニング外膝', dur:6.0, peak:3.0, zoomY:0.46 },
+    { id:'knee_in', cat:'leg_foot', name:'階段の上り・前もも', dur:6.0, peak:3.0, zoomY:0.46 },
+    { id:'o_x_leg', cat:'leg_foot', name:'O脚・膝のねじれ', dur:6.0, peak:3.0, zoomY:0.52 },
+    { id:'cramp', cat:'leg_foot', name:'足がつる・ふくらはぎ', dur:6.0, peak:3.0, zoomY:0.60 },
+    { id:'flat_foot', cat:'leg_foot', name:'足首のねじれ・すね', dur:6.0, peak:3.0, zoomY:0.52 },
+    { id:'heel_toe', cat:'leg_foot', name:'ヒール・つま先重心', dur:6.0, peak:3.0, zoomY:0.62 },
   ];
 
   const catPills = document.getElementById('cat-pills');
@@ -565,6 +565,7 @@
   const spinLoadTxt = document.getElementById('spin-load-txt');
   const spinProg = document.getElementById('spin-prog');
   const btnAutorot = document.getElementById('btn-autorot');
+  const btnZoomMid = document.getElementById('btn-zoom-mid');
   const vidAngleBar = document.getElementById('vid-angle-bar');
   const videosRow = document.getElementById('videos-row');
   const vboxBack = document.getElementById('vbox-back');
@@ -605,10 +606,14 @@
   let dragging = false;
   let curSpeed = 1.0;
 
-  // Photoreal 360° Turntable state
-  const turnImgs = new Array(N_TURN).fill(null);
-  let loadedCount = 0;
-  let turnStarted = false;
+  // Per-motion lazy Photoreal 360° Turntable cache
+  const turnCache = {};
+  function getCache(id) {
+    if (!turnCache[id]) {
+      turnCache[id] = { imgs: new Array(N_TURN).fill(null), loaded: 0, started: false };
+    }
+    return turnCache[id];
+  }
   let angleDeg = 0;
   let velDeg = 0;
   let autoRot = false;
@@ -638,25 +643,41 @@
     return '左斜め前';
   }
 
-  function startTurnPreload() {
-    if (turnStarted) return;
-    turnStarted = true;
+  function startTurnPreload(id = curId) {
+    const c = getCache(id);
+    if (c.loaded >= N_TURN) {
+      if (id === curId) {
+        spinLoadTxt.textContent = `${N_TURN} / ${N_TURN}`;
+        spinProg.style.width = '100%';
+        spinLoading.classList.add('is-hidden');
+        drawTurnFrame();
+      }
+      return;
+    }
+    if (id === curId) {
+      spinLoadTxt.textContent = `高精細360°フレーム読込中… ${c.loaded} / ${N_TURN}`;
+      spinProg.style.width = `${(c.loaded / N_TURN * 100).toFixed(0)}%`;
+      spinLoading.classList.remove('is-hidden');
+    }
+    if (c.started) return;
+    c.started = true;
     for (let i = 0; i < N_TURN; i++) {
       const img = new Image();
       const idx = i;
       img.onload = () => {
-        turnImgs[idx] = img;
-        loadedCount++;
-        const pct = (loadedCount / N_TURN * 100).toFixed(0);
-        spinLoadTxt.textContent = `高精細360°フレーム読込中… ${loadedCount} / ${N_TURN}`;
+        c.imgs[idx] = img;
+        c.loaded++;
+        if (id !== curId) return;
+        const pct = (c.loaded / N_TURN * 100).toFixed(0);
+        spinLoadTxt.textContent = `高精細360°フレーム読込中… ${c.loaded} / ${N_TURN}`;
         spinProg.style.width = `${pct}%`;
-        if (loadedCount === 1 || idx === currentFrameIdx()) drawTurnFrame();
-        if (loadedCount >= N_TURN) {
+        if (c.loaded === 1 || idx === currentFrameIdx()) drawTurnFrame();
+        if (c.loaded >= N_TURN) {
           spinLoading.classList.add('is-hidden');
           drawTurnFrame();
         }
       };
-      img.src = `turntables/jaw_breath_360/f_${String(i).padStart(2,'0')}.webp?v=${VER}`;
+      img.src = `turntables/${id}_360/f_${String(i).padStart(2,'0')}.webp?v=${VER}`;
     }
   }
 
@@ -669,18 +690,20 @@
     const cw = spinCanvas.width, ch = spinCanvas.height;
     sCtx.fillStyle = '#091110';
     sCtx.fillRect(0, 0, cw, ch);
+    const c = getCache(curId);
+    const m = getMotion(curId);
     const targetIdx = currentFrameIdx();
-    let img = turnImgs[targetIdx];
+    let img = c.imgs[targetIdx];
     if (!img) {
       for (let d = 1; d < N_TURN; d++) {
-        if (turnImgs[(targetIdx + d) % N_TURN]) { img = turnImgs[(targetIdx + d) % N_TURN]; break; }
-        if (turnImgs[(targetIdx - d + N_TURN) % N_TURN]) { img = turnImgs[(targetIdx - d + N_TURN) % N_TURN]; break; }
+        if (c.imgs[(targetIdx + d) % N_TURN]) { img = c.imgs[(targetIdx + d) % N_TURN]; break; }
+        if (c.imgs[(targetIdx - d + N_TURN) % N_TURN]) { img = c.imgs[(targetIdx - d + N_TURN) % N_TURN]; break; }
       }
     }
     if (img) {
       const dw = cw * zoom, dh = ch * zoom;
-      // Focus zoom upward toward jaw/temporalis center (~y=0.38)
-      const anchorY = zoom > 1.01 ? (0.37 * ch - 0.37 * dh) : 0;
+      const ay = (typeof m.zoomY === 'number') ? m.zoomY : 0.45;
+      const anchorY = zoom > 1.01 ? (ay * ch - ay * dh) : 0;
       const maxPx = (dw - cw) * 0.5;
       const maxPy = Math.max(0, (dh - ch) * 0.5);
       panX = Math.max(-maxPx, Math.min(maxPx, panX));
@@ -765,18 +788,17 @@
   });
 
   function videoUrl(m) {
-    if (m.id === 'golf_swing') return `videos/after_golf_swing.mp4?v=3`;
+    if (m.id === 'golf_swing') return `videos/after_golf_swing.mp4?v=${VER}`;
     if (m.id === 'jaw_breath') {
       if (vidAngle === 'front') return `videos/jaw_breath_front.mp4?v=${VER}`;
       if (vidAngle === 'back') return `videos/jaw_breath_back.mp4?v=${VER}`;
       return `videos/jaw_breath.mp4?v=${VER}`;
     }
-    return `../anatomy-pro-studio/videos/${m.id}.mp4?v=${VER}`;
+    return `videos/${m.id}.mp4?v=${VER}`;
   }
   function posterUrl(m) {
-    if (m.id === 'golf_swing') return `images/poster_golf_swing.webp?v=3`;
-    if (m.id === 'jaw_breath') return `videos/jaw_breath_poster.webp?v=${VER}`;
-    return `../anatomy-pro-studio/videos/${m.id}_poster.webp?v=${VER}`;
+    if (m.id === 'golf_swing') return `images/poster_golf_swing.webp?v=${VER}`;
+    return `videos/${m.id}_poster.webp?v=${VER}`;
   }
 
   function setMode(mode) {
@@ -1066,8 +1088,8 @@
       vboxBack.style.display = '';
       vcapMain.textContent = '正面ビュー';
       vsubMain.textContent = '画面左＝右わき腹';
-      vB.src = `videos/after_golf_swing_back.mp4?v=3`;
-      vB.poster = `images/poster_golf_swing_back.webp?v=3`;
+      vB.src = `videos/after_golf_swing_back.mp4?v=${VER}`;
+      vB.poster = `images/poster_golf_swing_back.webp?v=${VER}`;
       vB.playbackRate = curSpeed;
     } else {
       videosRow.classList.add('is-single');
@@ -1091,6 +1113,11 @@
     curId = id;
     const m = getMotion(id);
     curTime = m.has360 ? m.peak : 0;
+    angleDeg = 0; tweenTarget = null; velDeg = 0;
+    zoom = 1.0; panX = 0; panY = 0;
+    if (btnZoomMid) btnZoomMid.textContent = id === 'jaw_breath' ? 'あご拡大 1.5x' : '拡大 1.5x';
+    document.querySelectorAll('#zoom-btns [data-zoom]').forEach(b => b.classList.toggle('is-on', parseFloat(b.dataset.zoom) === 1));
+    document.querySelectorAll('#spin-presets [data-ang]').forEach(b => b.classList.toggle('is-on', parseFloat(b.dataset.ang) === 0));
     buildSelect();
     buildPhaseButtons(m);
     ovGrid.querySelectorAll('.ov-card').forEach(c => c.classList.toggle('is-cur', c.dataset.oid === id));
@@ -1129,7 +1156,7 @@
 
   modeBtnSpin.addEventListener('click', () => setMode('spin'));
   modeBtnVid.addEventListener('click', () => setMode('video'));
-  btnJumpJb.addEventListener('click', () => { curMode = 'spin'; loadMotion('jaw_breath'); });
+  btnJumpJb.addEventListener('click', () => { curMode = 'spin'; loadMotion('side_sleep'); });
   btnPlay.addEventListener('click', () => isPlaying ? pauseBoth() : playBoth());
   btnPrev.addEventListener('click', () => { pauseBoth(); seekBoth((vF.currentTime || 0) - 1 / FPS); });
   btnNext.addEventListener('click', () => { pauseBoth(); seekBoth((vF.currentTime || 0) + 1 / FPS); });
@@ -1219,7 +1246,7 @@
   buildCatPills();
   buildOverview();
   const initM = new URLSearchParams(location.search).get('m');
-  loadMotion(MOTIONS.some(x => x.id === initM) ? initM : 'jaw_breath');
+  loadMotion(MOTIONS.some(x => x.id === initM) ? initM : 'side_sleep');
 
   fetch(`data/all30_biomechanics_summary.json?v=${VER}`)
     .then(r => r.json())
@@ -1262,7 +1289,7 @@
   window.__PHOTOREAL360__ = {
     setAngle, setZoom, setMode, setVideoAngle, loadMotion,
     getState: () => ({
-      mode: curMode, motionId: curId, loadedCount, angleDeg: Math.round(((angleDeg%360)+360)%360),
+      mode: curMode, motionId: curId, loadedCount: getCache(curId).loaded, angleDeg: Math.round(((angleDeg%360)+360)%360),
       zoom, vidAngle, videoSrc: vF.currentSrc || '', videoRS: vF.readyState, videoW: vF.videoWidth, videoH: vF.videoHeight,
       videoErr: vF.error ? vF.error.message : null,
     }),
