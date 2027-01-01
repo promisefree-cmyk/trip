@@ -396,7 +396,7 @@
                 <div class="compass-track"><div class="compass-dot" id="compass-dot"></div></div>
               </div>
               <div class="spin-loading" id="spin-loading">
-                <span id="spin-load-txt">高精細360°フレーム読込中… 0 / 72</span>
+                <span id="spin-load-txt">高精細360°フレーム読込中… 0 / 144</span>
                 <div class="prog-bar"><div class="prog-fill" id="spin-prog"></div></div>
               </div>
             </div>
@@ -494,9 +494,9 @@
 
 <script>
 (function(){
-  const FPS = 24;
-  const VER = '20270101all30glow360';
-  const N_TURN = 72;
+  const FPS = 30;
+  const VER = '20270101v48silk30fps';
+  const N_TURN = 144;
   const STORE_KEY = 'mbh_all30_v3_edits';
 
   const CATS = [
@@ -665,19 +665,27 @@
       const img = new Image();
       const idx = i;
       img.onload = () => {
-        c.imgs[idx] = img;
-        c.loaded++;
-        if (id !== curId) return;
-        const pct = (c.loaded / N_TURN * 100).toFixed(0);
-        spinLoadTxt.textContent = `高精細360°フレーム読込中… ${c.loaded} / ${N_TURN}`;
-        spinProg.style.width = `${pct}%`;
-        if (c.loaded === 1 || idx === currentFrameIdx()) drawTurnFrame();
-        if (c.loaded >= N_TURN) {
-          spinLoading.classList.add('is-hidden');
-          drawTurnFrame();
+        const markReady = () => {
+          if (c.imgs[idx]) return;
+          c.imgs[idx] = img;
+          c.loaded++;
+          if (id !== curId) return;
+          const pct = (c.loaded / N_TURN * 100).toFixed(0);
+          spinLoadTxt.textContent = `高精細360°フレーム読込中… ${c.loaded} / ${N_TURN}`;
+          spinProg.style.width = `${pct}%`;
+          if (c.loaded === 1 || idx === currentFrameIdx()) drawTurnFrame();
+          if (c.loaded >= N_TURN) {
+            spinLoading.classList.add('is-hidden');
+            drawTurnFrame();
+          }
+        };
+        if (typeof img.decode === 'function') {
+          img.decode().then(markReady).catch(markReady);
+        } else {
+          markReady();
         }
       };
-      img.src = `turntables/${id}_360/f_${String(i).padStart(2,'0')}.webp?v=${VER}`;
+      img.src = `turntables/${id}_360/f_${String(i).padStart(3,'0')}.webp?v=${VER}`;
     }
   }
 
@@ -688,19 +696,26 @@
 
   function drawTurnFrame() {
     const cw = spinCanvas.width, ch = spinCanvas.height;
+    sCtx.globalAlpha = 1;
     sCtx.fillStyle = '#091110';
     sCtx.fillRect(0, 0, cw, ch);
     const c = getCache(curId);
     const m = getMotion(curId);
-    const targetIdx = currentFrameIdx();
-    let img = c.imgs[targetIdx];
-    if (!img) {
+    const norm = ((angleDeg % 360) + 360) % 360;
+    const fPos = (norm / 360) * N_TURN;
+    const i0 = Math.floor(fPos) % N_TURN;
+    const i1 = (i0 + 1) % N_TURN;
+    const frac = fPos - Math.floor(fPos);
+    let img0 = c.imgs[i0];
+    let img1 = c.imgs[i1];
+    if (!img0) {
       for (let d = 1; d < N_TURN; d++) {
-        if (c.imgs[(targetIdx + d) % N_TURN]) { img = c.imgs[(targetIdx + d) % N_TURN]; break; }
-        if (c.imgs[(targetIdx - d + N_TURN) % N_TURN]) { img = c.imgs[(targetIdx - d + N_TURN) % N_TURN]; break; }
+        if (c.imgs[(i0 + d) % N_TURN]) { img0 = c.imgs[(i0 + d) % N_TURN]; break; }
+        if (c.imgs[(i0 - d + N_TURN) % N_TURN]) { img0 = c.imgs[(i0 - d + N_TURN) % N_TURN]; break; }
       }
+      img1 = null;
     }
-    if (img) {
+    if (img0) {
       const dw = cw * zoom, dh = ch * zoom;
       const ay = (typeof m.zoomY === 'number') ? m.zoomY : 0.45;
       const anchorY = zoom > 1.01 ? (ay * ch - ay * dh) : 0;
@@ -710,9 +725,15 @@
       panY = Math.max(-maxPy * 1.4, Math.min(maxPy * 1.4, panY));
       const x = (cw - dw) * 0.5 + panX;
       const y = anchorY + panY;
-      sCtx.drawImage(img, x, y, dw, dh);
+      sCtx.globalAlpha = 1;
+      sCtx.drawImage(img0, x, y, dw, dh);
+      if (img1 && frac > 0.04 && frac < 0.96) {
+        sCtx.globalAlpha = frac;
+        sCtx.drawImage(img1, x, y, dw, dh);
+        sCtx.globalAlpha = 1;
+      }
     }
-    const dispDeg = Math.round(((angleDeg % 360) + 360) % 360) % 360;
+    const dispDeg = Math.round(norm) % 360;
     hudAngle.textContent = `${dispDeg}° ${angleNameJa(dispDeg)}`;
     hudZoom.textContent = `${zoom.toFixed(1)}x`;
     if (compassDot) compassDot.style.left = `${(dispDeg / 360 * 100).toFixed(2)}%`;
@@ -938,7 +959,7 @@
       return 0.0;
     }
     const dur = m.dur || 6.0;
-    const hold0 = 4 / FPS, holdEnd = 4 / FPS, holdPk = 18 / FPS;
+    const hold0 = 6 / FPS, holdEnd = 6 / FPS, holdPk = (dur > 6.5 ? 24 : 22) / FPS;
     const fwdDur = (dur - hold0 - holdPk - holdEnd) / 2;
     if (t <= hold0) return 0.0;
     if (t <= hold0 + fwdDur) return (t - hold0) / fwdDur;
@@ -974,9 +995,18 @@
     return val <= -1.2 ? 'red' : (val >= 1.2 ? 'blue' : 'neu');
   }
 
+  let lastTelemIdx = -1;
+  let lastTelemId = '';
+
   function buildEditor() {
     const md = summary && summary.motions[curId];
     if (!md) { editorList.innerHTML = '<p class="ed-hint">データを読み込み中です…</p>'; return; }
+    lastTelemIdx = -1;
+    lastTelemId = curId;
+    fasciaList.innerHTML = Object.keys(md.meridian_curves).map(mk => {
+      const lbl = summary.meridian_labels_ja[mk] || mk;
+      return `<div class="f-row"><div class="f-head"><span>${lbl}</span><span class="f-val" id="fv-${mk}">0 / 100</span></div><div class="m-bar"><div class="m-bar-fill" id="fb-${mk}" style="width:0%;"></div></div></div>`;
+    }).join('');
     const mEd = edits[curId] || {};
     const eccSet = new Set(md.eccentric_muscles || []);
     const keys = Object.keys(md.muscles);
@@ -1046,6 +1076,9 @@
     if (!md) return;
     const phi = timeToPhi(m, clamped);
     const idx = Math.max(0, Math.min(md.phis.length - 1, Math.round((phi / md.phi_max) * (md.phis.length - 1))));
+    if (idx === lastTelemIdx && curId === lastTelemId) return;
+    lastTelemIdx = idx;
+    lastTelemId = curId;
 
     const showKin = Array.isArray(md.kinematics) && md.kinematics[idx];
     kExtras.forEach(el => el.style.display = showKin ? '' : 'none');
@@ -1072,12 +1105,14 @@
       mb.style.background = st === 'short' ? '#C8363B' : (st === 'long' ? '#5A82A8' : 'rgba(244,239,230,0.24)');
     });
 
-    fasciaList.innerHTML = Object.keys(md.meridian_curves).map(mk => {
+    Object.keys(md.meridian_curves).forEach(mk => {
       const val = md.meridian_curves[mk][idx] || 0;
-      const lbl = summary.meridian_labels_ja[mk] || mk;
       const col = val >= 45 ? '#E5C882' : (val >= 28 ? '#8CE0B3' : '#5A82A8');
-      return `<div class="f-row"><div class="f-head"><span>${lbl}</span><span class="f-val" style="color:${col};">${val.toFixed(0)} / 100</span></div><div class="m-bar"><div class="m-bar-fill" style="width:${Math.min(100,val).toFixed(1)}%;background:${col};"></div></div></div>`;
-    }).join('');
+      const fv = document.getElementById(`fv-${mk}`);
+      const fb = document.getElementById(`fb-${mk}`);
+      if (fv) { fv.textContent = `${val.toFixed(0)} / 100`; fv.style.color = col; }
+      if (fb) { fb.style.width = `${Math.min(100, val).toFixed(1)}%`; fb.style.background = col; }
+    });
   }
 
   function loadVideoSrc(m) {
@@ -1257,29 +1292,33 @@
     })
     .catch(() => {});
 
-  function tick() {
+  let lastTick = performance.now();
+  function tick(now) {
+    const dt = Math.min(0.05, Math.max(0.001, ((now || performance.now()) - lastTick) / 1000));
+    lastTick = now || performance.now();
     if (curMode === 'spin') {
       if (tweenTarget !== null) {
         let diff = ((tweenTarget - angleDeg + 540) % 360) - 180;
-        if (Math.abs(diff) < 0.8) {
+        if (Math.abs(diff) < 0.4) {
           angleDeg = tweenTarget;
           tweenTarget = null;
         } else {
-          angleDeg = ((angleDeg + diff * 0.22) % 360 + 360) % 360;
+          const ease = 1 - Math.pow(1 - 0.22, dt * 60);
+          angleDeg = ((angleDeg + diff * ease) % 360 + 360) % 360;
         }
         drawTurnFrame();
       } else if (autoRot) {
-        angleDeg = (angleDeg + 0.75) % 360;
+        angleDeg = (angleDeg + 34 * dt) % 360;
         drawTurnFrame();
       } else if (!pDown && Math.abs(velDeg) > 0.08) {
-        angleDeg = ((angleDeg + velDeg) % 360 + 360) % 360;
-        velDeg *= 0.91;
+        angleDeg = ((angleDeg + velDeg * (dt * 60)) % 360 + 360) % 360;
+        velDeg *= Math.pow(0.91, dt * 60);
         drawTurnFrame();
       }
     } else if (isPlaying && !dragging && !vF.paused) {
       const m = getMotion(curId);
       curTime = vF.currentTime || 0;
-      if (m.dual && Math.abs(vB.currentTime - curTime) > 0.08) vB.currentTime = curTime;
+      if (m.dual && Math.abs(vB.currentTime - curTime) > 0.22) vB.currentTime = curTime;
       renderTelemetry(curTime);
     }
     requestAnimationFrame(tick);
