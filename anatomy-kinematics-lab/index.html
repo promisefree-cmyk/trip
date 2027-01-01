@@ -144,11 +144,27 @@
       font-variant-numeric: tabular-nums; white-space: nowrap;
     }
     .spin-hint {
-      position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
-      background: rgba(12, 20, 17, 0.82);
+      position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%);
+      background: rgba(12, 20, 17, 0.78);
       border: 1px solid rgba(229, 200, 130, 0.25);
       border-radius: 999px; padding: 2px 10px;
       font-size: 10px; color: var(--ink-soft); white-space: nowrap; pointer-events: none;
+    }
+    .compass-bar {
+      position: absolute; bottom: 0; left: 0; right: 0; height: 20px;
+      background: linear-gradient(180deg, rgba(9,17,16,0.0), rgba(9,17,16,0.92));
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 12px; font-size: 9px; font-weight: 800; letter-spacing: 0.08em;
+      color: rgba(244,239,230,0.45); pointer-events: none;
+    }
+    .compass-track {
+      position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+      background: rgba(244,239,230,0.14);
+    }
+    .compass-dot {
+      position: absolute; bottom: -2px; width: 6px; height: 6px; border-radius: 50%;
+      background: var(--gold); box-shadow: 0 0 8px rgba(229,200,130,0.9);
+      transform: translateX(-50%); left: 0%;
     }
     .spin-loading {
       position: absolute; inset: 0;
@@ -332,8 +348,8 @@
       <div class="brand">
         <h1>全30動作 実写360° 3D筋膜解析＆比較ラボ</h1>
         <div class="legend">
-          <span class="pill-dot"><i class="dot" style="background:var(--red);"></i>赤：短くなり緊張</span>
-          <span class="pill-dot"><i class="dot" style="background:var(--blue);"></i>青：引き伸ばされ</span>
+          <span class="pill-dot"><i class="dot" style="background:#FF4A3A;box-shadow:0 0 6px #FF4A3A;"></i>赤発光：短くなり緊張（内部発光）</span>
+          <span class="pill-dot"><i class="dot" style="background:#2BC0FF;box-shadow:0 0 6px #2BC0FF;"></i>青発光：引き伸ばされ（内部発光）</span>
           <span class="pill-dot"><i class="dot" style="background:var(--gold);"></i>金光：ブレーキ負荷</span>
         </div>
       </div>
@@ -369,12 +385,16 @@
         <div id="stage-spin">
           <div class="spin-shell">
             <div class="spin-wrap" id="spin-wrap" aria-label="360度ドラッグで回転できる高精細3D実写モデル">
-              <canvas class="spin-canvas" id="spin-canvas" width="540" height="960"></canvas>
+              <canvas class="spin-canvas" id="spin-canvas" width="720" height="1280"></canvas>
               <div class="spin-hud">
                 <span class="hud-chip" id="hud-angle">0° 正面</span>
                 <span class="hud-chip" id="hud-zoom">1.0x</span>
               </div>
               <div class="spin-hint">左右ドラッグで360°回転 ／ ホイール・ピンチで拡大</div>
+              <div class="compass-bar">
+                <span>FRONT</span><span>RIGHT</span><span>BACK</span><span>LEFT</span><span>FRONT</span>
+                <div class="compass-track"><div class="compass-dot" id="compass-dot"></div></div>
+              </div>
               <div class="spin-loading" id="spin-loading">
                 <span id="spin-load-txt">高精細360°フレーム読込中… 0 / 72</span>
                 <div class="prog-bar"><div class="prog-fill" id="spin-prog"></div></div>
@@ -475,7 +495,7 @@
 <script>
 (function(){
   const FPS = 24;
-  const VER = '20270101p360';
+  const VER = '20270101glow360';
   const N_TURN = 72;
   const STORE_KEY = 'mbh_all30_v3_edits';
 
@@ -540,6 +560,7 @@
   const sCtx = spinCanvas.getContext('2d');
   const hudAngle = document.getElementById('hud-angle');
   const hudZoom = document.getElementById('hud-zoom');
+  const compassDot = document.getElementById('compass-dot');
   const spinLoading = document.getElementById('spin-loading');
   const spinLoadTxt = document.getElementById('spin-load-txt');
   const spinProg = document.getElementById('spin-prog');
@@ -671,15 +692,23 @@
     const dispDeg = Math.round(((angleDeg % 360) + 360) % 360) % 360;
     hudAngle.textContent = `${dispDeg}° ${angleNameJa(dispDeg)}`;
     hudZoom.textContent = `${zoom.toFixed(1)}x`;
+    if (compassDot) compassDot.style.left = `${(dispDeg / 360 * 100).toFixed(2)}%`;
   }
 
-  function setAngle(deg) {
-    angleDeg = ((deg % 360) + 360) % 360;
+  let tweenTarget = null;
+  function setAngle(deg, instant = false) {
+    const dest = ((deg % 360) + 360) % 360;
     velDeg = 0;
-    drawTurnFrame();
+    if (instant) {
+      tweenTarget = null;
+      angleDeg = dest;
+      drawTurnFrame();
+    } else {
+      tweenTarget = dest;
+    }
     document.querySelectorAll('#spin-presets [data-ang]').forEach(b => {
       const target = parseFloat(b.dataset.ang);
-      const diff = Math.min(Math.abs(angleDeg - target), 360 - Math.abs(angleDeg - target));
+      const diff = Math.min(Math.abs(dest - target), 360 - Math.abs(dest - target));
       b.classList.toggle('is-on', diff < 12);
     });
   }
@@ -696,7 +725,7 @@
   // Smooth drag spin + inertia + wheel zoom
   let pDown = false, lastX = 0, lastY = 0, lastMoveT = 0;
   spinWrap.addEventListener('pointerdown', (e) => {
-    pDown = true; autoRot = false; btnAutorot.classList.remove('is-on');
+    pDown = true; autoRot = false; tweenTarget = null; btnAutorot.classList.remove('is-on');
     lastX = e.clientX; lastY = e.clientY; lastMoveT = performance.now(); velDeg = 0;
     spinWrap.setPointerCapture(e.pointerId);
   });
@@ -1203,7 +1232,16 @@
 
   function tick() {
     if (curMode === 'spin') {
-      if (autoRot) {
+      if (tweenTarget !== null) {
+        let diff = ((tweenTarget - angleDeg + 540) % 360) - 180;
+        if (Math.abs(diff) < 0.8) {
+          angleDeg = tweenTarget;
+          tweenTarget = null;
+        } else {
+          angleDeg = ((angleDeg + diff * 0.22) % 360 + 360) % 360;
+        }
+        drawTurnFrame();
+      } else if (autoRot) {
         angleDeg = (angleDeg + 0.75) % 360;
         drawTurnFrame();
       } else if (!pDown && Math.abs(velDeg) > 0.08) {
