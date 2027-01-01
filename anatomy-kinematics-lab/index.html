@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#0C1411" />
-  <title>ゴルフスイング 3D 伸縮検証＆編集ラボ</title>
+  <title>全30動作 3D 伸縮検証＆編集ラボ</title>
   <style>
     :root {
       --bg: #0C1411;
@@ -33,193 +33,163 @@
       line-height: 1.45;
       -webkit-font-smoothing: antialiased;
     }
-    .app {
-      max-width: 1260px;
-      margin: 0 auto;
-      padding: 12px 14px 28px;
-    }
-    /* Compact Top Bar */
+    .app { max-width: 1280px; margin: 0 auto; padding: 10px 14px 28px; }
     .topbar {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 8px 12px;
+      gap: 6px 12px;
       background: rgba(18, 29, 25, 0.94);
       border: 1px solid rgba(229, 200, 130, 0.28);
-      border-radius: 14px;
-      padding: 9px 14px;
-      margin-bottom: 12px;
+      border-radius: 13px; padding: 8px 13px; margin-bottom: 8px;
     }
     .brand { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .brand h1 {
-      margin: 0; font-family: var(--serif); font-size: clamp(16px, 2vw, 20px);
-      letter-spacing: 0.01em; line-height: 1.25;
-    }
-    .legend { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 12px; color: var(--ink-soft); }
+    .brand h1 { margin: 0; font-family: var(--serif); font-size: clamp(15px, 1.9vw, 19px); line-height: 1.2; }
+    .legend { display: flex; flex-wrap: wrap; gap: 6px; font-size: 11.5px; color: var(--ink-soft); }
     .pill-dot {
       display: inline-flex; align-items: center; gap: 5px;
       background: rgba(9, 17, 16, 0.6); border: 1px solid var(--border);
-      border-radius: 999px; padding: 3px 9px; white-space: nowrap;
+      border-radius: 999px; padding: 2px 8px; white-space: nowrap;
     }
     .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
-    .nav-links { display: flex; gap: 8px; align-items: center; }
+    .nav-links { display: flex; gap: 7px; align-items: center; }
     .nav-link {
       font-size: 12px; font-weight: 700; text-decoration: none;
       color: var(--ink); background: var(--surface-2);
       border: 1px solid rgba(229, 200, 130, 0.30);
-      border-radius: 999px; padding: 6px 12px; white-space: nowrap;
-      min-height: 34px; display: inline-flex; align-items: center;
+      border-radius: 999px; padding: 5px 11px; white-space: nowrap;
+      min-height: 32px; display: inline-flex; align-items: center;
     }
     .nav-link.gold { background: var(--gold); color: #0C1411; border-color: var(--gold); }
+
+    /* Compact 30-Motion Selector Bar */
+    .picker-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 6px 10px;
+      background: rgba(18, 29, 25, 0.90);
+      border: 1px solid var(--border);
+      border-radius: 12px; padding: 7px 10px; margin-bottom: 10px;
+    }
+    .cat-pills { display: flex; flex-wrap: wrap; gap: 5px; }
+    .cat-btn {
+      min-height: 30px; padding: 3px 9px; border-radius: 999px;
+      border: 1px solid var(--border); background: rgba(9, 17, 16, 0.55);
+      color: var(--ink-soft); font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+    .cat-btn.is-on { background: rgba(229, 200, 130, 0.18); border-color: var(--gold); color: var(--gold); }
+    .nav-motion { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .m-select {
+      min-height: 32px; padding: 4px 10px; border-radius: 999px;
+      border: 1px solid rgba(229, 200, 130, 0.38);
+      background: #091110; color: var(--ink); font-size: 12.5px; font-weight: 700;
+      font-family: var(--sans); cursor: pointer; max-width: 260px;
+    }
+    .m-count { font-variant-numeric: tabular-nums; font-size: 11.5px; color: var(--gold); font-weight: 700; min-width: 38px; text-align: center; }
 
     /* Single-Viewport Split-Screen Studio Grid */
     .cockpit {
       display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(350px, 0.85fr);
+      grid-template-columns: minmax(0, 1.12fr) minmax(350px, 0.88fr);
       gap: 12px;
       align-items: start;
     }
     .stage {
-      position: sticky; top: 10px;
+      position: sticky; top: 8px;
       background: var(--surface);
       border: 1px solid rgba(229, 200, 130, 0.30);
-      border-radius: 16px;
-      padding: 12px;
+      border-radius: 15px; padding: 10px;
     }
     .videos-row {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
+      gap: 9px;
+    }
+    .videos-row.is-single {
+      grid-template-columns: minmax(0, 340px);
+      justify-content: center;
     }
     .vbox {
-      background: #091110;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      display: flex; flex-direction: column;
+      background: #091110; border: 1px solid var(--border);
+      border-radius: 12px; overflow: hidden; display: flex; flex-direction: column;
     }
     .vcap {
       display: flex; justify-content: space-between; align-items: center;
       padding: 5px 10px; font-size: 12px; font-weight: 700; color: var(--gold);
-      background: rgba(24, 39, 34, 0.78);
-      border-bottom: 1px solid var(--border);
+      background: rgba(24, 39, 34, 0.78); border-bottom: 1px solid var(--border);
     }
     .vcap span.sub { color: var(--ink-dim); font-weight: 600; font-size: 11px; }
     .vbox video {
-      width: 100%;
-      max-height: 52vh;
-      aspect-ratio: 9 / 16;
-      object-fit: contain;
-      background: #091110;
-      display: block;
-      margin: 0 auto;
+      width: 100%; max-height: 49vh; aspect-ratio: 9 / 16;
+      object-fit: contain; background: #091110; display: block; margin: 0 auto;
     }
-    /* Precision Controls */
+
     .controls {
-      margin-top: 10px;
+      margin-top: 9px;
       background: rgba(9, 17, 16, 0.68);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 9px 10px;
-      display: flex; flex-direction: column; gap: 8px;
+      border: 1px solid var(--border); border-radius: 12px;
+      padding: 8px 10px; display: flex; flex-direction: column; gap: 7px;
     }
-    .ctrl-bar {
-      display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
-    }
+    .ctrl-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
     .btn {
-      min-height: 36px; padding: 5px 11px; border-radius: 999px;
+      min-height: 34px; padding: 4px 10px; border-radius: 999px;
       border: 1px solid rgba(229, 200, 130, 0.28);
       background: var(--surface-2); color: var(--ink);
-      font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+      font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
     }
     .btn:hover { border-color: var(--gold); }
-    .btn.primary, .btn.is-on {
-      background: var(--gold); color: #0C1411; border-color: var(--gold);
-    }
-    .btn.spd { padding: 5px 9px; font-size: 11.5px; min-height: 32px; }
+    .btn.primary, .btn.is-on { background: var(--gold); color: #0C1411; border-color: var(--gold); }
+    .btn.spd { padding: 4px 8px; font-size: 11.5px; min-height: 30px; }
     .scrub-row { display: flex; align-items: center; gap: 8px; }
-    .scrub { flex: 1; accent-color: #E5C882; height: 22px; cursor: pointer; min-width: 120px; }
-    .readout {
-      font-variant-numeric: tabular-nums; font-size: 12px; color: var(--gold);
-      white-space: nowrap; min-width: 126px; text-align: right;
-    }
-    .kin-row { display: flex; flex-wrap: wrap; gap: 6px; font-size: 11.5px; color: var(--ink-soft); }
-    .kchip {
-      background: rgba(24, 39, 34, 0.72); border: 1px solid var(--border);
-      border-radius: 999px; padding: 2px 9px; font-variant-numeric: tabular-nums;
-    }
+    .scrub { flex: 1; accent-color: #E5C882; height: 20px; cursor: pointer; min-width: 120px; }
+    .readout { font-variant-numeric: tabular-nums; font-size: 11.5px; color: var(--gold); white-space: nowrap; min-width: 122px; text-align: right; }
+    .kin-row { display: flex; flex-wrap: wrap; gap: 5px; font-size: 11px; color: var(--ink-soft); }
+    .kchip { background: rgba(24, 39, 34, 0.72); border: 1px solid var(--border); border-radius: 999px; padding: 2px 8px; font-variant-numeric: tabular-nums; }
     .kchip strong { color: var(--gold); }
 
-    /* Right Inspector & Editor Panel */
+    /* Right Panel */
     .panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-      display: flex; flex-direction: column;
-      max-height: calc(100vh - 82px);
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 15px; overflow: hidden; display: flex; flex-direction: column;
+      max-height: calc(100vh - 118px);
     }
     .tabs {
       display: grid; grid-template-columns: repeat(3, 1fr);
-      background: rgba(9, 17, 16, 0.75);
-      border-bottom: 1px solid var(--border);
+      background: rgba(9, 17, 16, 0.75); border-bottom: 1px solid var(--border);
     }
     .tab-btn {
-      min-height: 44px; padding: 8px 6px; border: none; background: transparent;
-      color: var(--ink-soft); font-size: 12.5px; font-weight: 700; cursor: pointer;
+      min-height: 42px; padding: 7px 6px; border: none; background: transparent;
+      color: var(--ink-soft); font-size: 12px; font-weight: 700; cursor: pointer;
       border-bottom: 2px solid transparent;
     }
-    .tab-btn.is-active {
-      color: var(--gold); background: rgba(229, 200, 130, 0.08);
-      border-bottom-color: var(--gold);
-    }
-    .tab-body {
-      padding: 12px; overflow-y: auto; flex: 1;
-    }
+    .tab-btn.is-active { color: var(--gold); background: rgba(229, 200, 130, 0.08); border-bottom-color: var(--gold); }
+    .tab-body { padding: 11px; overflow-y: auto; flex: 1; }
     .tab-pane { display: none; }
     .tab-pane.is-active { display: block; }
 
-    /* Editor Toolbar */
     .ed-toolbar {
-      display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: space-between;
+      margin-bottom: 9px; padding-bottom: 8px; border-bottom: 1px solid var(--border);
     }
     .ed-hint { margin: 0; font-size: 11.5px; color: var(--ink-soft); }
-    .ed-actions { display: flex; gap: 6px; flex-wrap: wrap; }
-    .copy-msg { font-size: 11.5px; color: var(--ok); font-weight: 700; min-height: 16px; }
+    .ed-actions { display: flex; gap: 5px; flex-wrap: wrap; }
+    .copy-msg { font-size: 11.5px; color: var(--ok); font-weight: 700; min-height: 16px; width: 100%; }
 
-    .grp-title {
-      margin: 10px 0 6px; font-size: 12px; font-weight: 800; color: var(--gold);
-      display: flex; align-items: center; gap: 6px;
-    }
-    .grp-title::before { content: ""; width: 3px; height: 13px; border-radius: 99px; background: var(--gold); }
     .m-card {
-      background: rgba(9, 17, 16, 0.58);
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 8px 10px;
-      margin-bottom: 7px;
+      background: rgba(9, 17, 16, 0.58); border: 1px solid var(--border);
+      border-radius: 11px; padding: 7px 9px; margin-bottom: 6px;
     }
-    .m-card.is-edited { border-color: rgba(229, 200, 130, 0.62); }
-    .m-top {
-      display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
-      font-size: 12.5px; font-weight: 700;
-    }
-    .m-pct { font-variant-numeric: tabular-nums; font-size: 12px; font-weight: 800; }
+    .m-card.is-edited { border-color: rgba(229, 200, 130, 0.65); }
+    .m-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 12px; font-weight: 700; }
+    .m-pct { font-variant-numeric: tabular-nums; font-size: 11.5px; font-weight: 800; }
     .m-pct.short { color: var(--red-soft); }
     .m-pct.long { color: var(--blue-soft); }
     .m-pct.neu { color: var(--ink-dim); }
-    .m-bar { height: 5px; border-radius: 99px; background: rgba(244,239,230,0.08); margin: 4px 0 7px; overflow: hidden; }
+    .m-bar { height: 5px; border-radius: 99px; background: rgba(244,239,230,0.08); margin: 4px 0 6px; overflow: hidden; }
     .m-bar-fill { height: 100%; border-radius: 99px; transition: width 0.08s linear; }
-    .m-edit-grid {
-      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-bottom: 6px;
-    }
-    .ph-box { display: flex; align-items: center; justify-content: space-between; gap: 4px; font-size: 11px; color: var(--ink-soft); }
+    .m-edit-grid { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 5px; }
+    .ph-box { display: flex; align-items: center; gap: 4px; font-size: 11px; color: var(--ink-soft); }
     .seg-grp { display: inline-flex; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
     .seg {
       border: none; background: transparent; color: var(--ink-dim);
-      font-size: 11px; font-weight: 700; padding: 3px 8px; min-height: 26px; cursor: pointer;
+      font-size: 11px; font-weight: 700; padding: 2px 8px; min-height: 25px; cursor: pointer;
     }
     .seg.on-red { background: var(--red); color: #fff; }
     .seg.on-neu { background: rgba(244,239,230,0.18); color: var(--ink); }
@@ -227,27 +197,23 @@
     .m-memo {
       width: 100%; background: rgba(18, 29, 25, 0.9);
       border: 1px solid rgba(244,239,230,0.12); border-radius: 7px;
-      color: var(--ink); font-size: 12px; padding: 5px 8px; font-family: var(--sans);
+      color: var(--ink); font-size: 11.5px; padding: 4px 7px; font-family: var(--sans);
     }
     .m-memo::placeholder { color: var(--ink-dim); }
 
-    /* Fascia Meridian Bars */
-    .f-row {
-      background: rgba(9, 17, 16, 0.56); border: 1px solid var(--border);
-      border-radius: 10px; padding: 9px 11px; margin-bottom: 7px;
-    }
-    .f-head { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 5px; }
+    .f-row { background: rgba(9, 17, 16, 0.56); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; margin-bottom: 6px; }
+    .f-head { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; }
     .f-val { font-variant-numeric: tabular-nums; font-weight: 800; }
 
-    /* Archive 8 Grid */
-    .arc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-    .arc-card {
-      background: rgba(9, 17, 16, 0.6); border: 1px solid var(--border);
-      border-radius: 11px; overflow: hidden;
+    /* 30-Motion Overview Grid */
+    .ov-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+    .ov-card {
+      background: rgba(9, 17, 16, 0.62); border: 1px solid var(--border);
+      border-radius: 10px; overflow: hidden; cursor: pointer; text-align: left; padding: 0; color: var(--ink);
     }
-    .arc-cap { padding: 5px 8px; font-size: 12px; font-weight: 700; color: var(--gold); border-bottom: 1px solid var(--border); }
-    .arc-card video { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; display: block; background: #091110; }
-    .arc-note { margin: 0; padding: 6px 8px; font-size: 11px; color: var(--ink-soft); }
+    .ov-card.is-cur { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
+    .ov-card img { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; display: block; background: #091110; }
+    .ov-cap { padding: 5px 7px; font-size: 11.5px; font-weight: 700; color: var(--gold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     @media (max-width: 980px) {
       .cockpit { grid-template-columns: 1fr; }
@@ -257,12 +223,10 @@
     }
     @media (max-width: 520px) {
       .app { padding: 8px 10px 24px; }
-      .videos-row { gap: 6px; }
-      .btn { min-height: 40px; padding: 6px 10px; font-size: 12px; }
-      .tab-btn { font-size: 12px; }
-      .m-edit-grid { grid-template-columns: 1fr; }
-      .arc-grid { grid-template-columns: 1fr; }
-      .readout { min-width: 0; font-size: 11.5px; }
+      .btn { min-height: 38px; padding: 5px 9px; font-size: 11.5px; }
+      .m-select { max-width: 190px; }
+      .readout { min-width: 0; font-size: 11px; }
+      .ov-grid { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
 </head>
@@ -270,7 +234,7 @@
   <div class="app">
     <header class="topbar">
       <div class="brand">
-        <h1>ゴルフスイング 3D 伸縮検証＆編集ラボ</h1>
+        <h1>全30動作 3D 伸縮検証＆編集ラボ</h1>
         <div class="legend">
           <span class="pill-dot"><i class="dot" style="background:var(--red);"></i>赤：短くなり緊張</span>
           <span class="pill-dot"><i class="dot" style="background:var(--blue);"></i>青：引き伸ばされる</span>
@@ -282,17 +246,26 @@
       </div>
     </header>
 
+    <section class="picker-bar" aria-label="30動作の切り替え">
+      <div class="cat-pills" id="cat-pills"></div>
+      <div class="nav-motion">
+        <button type="button" class="btn" id="btn-prev-m" aria-label="前の動作">◀ 前</button>
+        <select class="m-select" id="m-select" aria-label="動作を選択"></select>
+        <button type="button" class="btn" id="btn-next-m" aria-label="次の動作">次 ▶</button>
+        <span class="m-count" id="m-count">1 / 30</span>
+      </div>
+    </section>
+
     <main class="cockpit">
-      <!-- Left: Synced Front + Back Videos + Precision Controls -->
-      <section class="stage" aria-label="正面・背面 同時再生ステージ">
-        <div class="videos-row">
-          <div class="vbox">
-            <div class="vcap"><span>正面ビュー</span><span class="sub">画面左＝右わき腹</span></div>
-            <video id="gv-front" src="videos/after_golf_swing.mp4?v=3" poster="images/poster_golf_swing.webp?v=3" loop muted playsinline preload="auto"></video>
+      <section class="stage" aria-label="3D動作 再生ステージ">
+        <div class="videos-row is-single" id="videos-row">
+          <div class="vbox" id="vbox-front">
+            <div class="vcap"><span id="vcap-main">首・肩こり</span><span class="sub" id="vsub-main">正面・標準再生</span></div>
+            <video id="gv-front" loop muted playsinline preload="auto"></video>
           </div>
-          <div class="vbox">
+          <div class="vbox" id="vbox-back" style="display:none;">
             <div class="vcap"><span>背面ビュー</span><span class="sub">画面右＝右腰・右背中</span></div>
-            <video id="gv-back" src="videos/after_golf_swing_back.mp4?v=3" poster="images/poster_golf_swing_back.webp?v=3" loop muted playsinline preload="auto"></video>
+            <video id="gv-back" loop muted playsinline preload="auto"></video>
           </div>
         </div>
 
@@ -305,67 +278,47 @@
             <button type="button" class="btn spd" data-spd="0.5">0.5x</button>
             <button type="button" class="btn spd is-on" data-spd="1">1.0x</button>
           </div>
-          <div class="ctrl-bar">
-            <button type="button" class="btn" data-phase="address">アドレス</button>
-            <button type="button" class="btn" data-phase="top">トップ</button>
-            <button type="button" class="btn" data-phase="transition">切り返し</button>
-            <button type="button" class="btn" data-phase="impact">インパクト</button>
-          </div>
+          <div class="ctrl-bar" id="phase-bar"></div>
           <div class="scrub-row">
             <input type="range" class="scrub" id="scrub" min="0" max="6" step="0.01" value="0" aria-label="再生位置" />
             <span class="readout" id="readout">f=0 · 0.00s / 6.00s</span>
           </div>
-          <div class="kin-row">
-            <span class="kchip">局面: <strong id="k-phase">アドレス</strong></span>
-            <span class="kchip">骨盤: <strong id="k-pelvis">0°</strong></span>
-            <span class="kchip">胸: <strong id="k-thorax">0°</strong></span>
-            <span class="kchip">ねじれ差: <strong id="k-xf">0°</strong></span>
-            <span class="kchip">側傾き: <strong id="k-bend">0°</strong></span>
+          <div class="kin-row" id="kin-row">
+            <span class="kchip">局面: <strong id="k-phase">開始</strong></span>
+            <span class="kchip" id="k-extra-1" style="display:none;">骨盤: <strong id="k-pelvis">0°</strong></span>
+            <span class="kchip" id="k-extra-2" style="display:none;">胸: <strong id="k-thorax">0°</strong></span>
+            <span class="kchip" id="k-extra-3" style="display:none;">ねじれ差: <strong id="k-xf">0°</strong></span>
+            <span class="kchip" id="k-extra-4" style="display:none;">側傾き: <strong id="k-bend">0°</strong></span>
           </div>
         </div>
       </section>
 
-      <!-- Right: 3-Tab Inspector & Color Editor -->
       <aside class="panel" aria-label="筋肉の色編集とデータ">
         <div class="tabs" role="tablist">
           <button type="button" class="tab-btn is-active" role="tab" data-tab="editor">筋肉の色・編集</button>
           <button type="button" class="tab-btn" role="tab" data-tab="fascia">筋膜ライン負担</button>
-          <button type="button" class="tab-btn" role="tab" data-tab="archive">他8動作アーカイブ</button>
+          <button type="button" class="tab-btn" role="tab" data-tab="overview">全30一覧</button>
         </div>
-
         <div class="tab-body">
-          <!-- Tab 1: Muscle Color Editor -->
           <div class="tab-pane is-active" id="pane-editor">
             <div class="ed-toolbar">
-              <p class="ed-hint">トップ／インパクトの色を赤・中立・青で切替え、変更分を1タップでコピーできます。</p>
+              <p class="ed-hint">各筋肉のピーク色を赤・中・青で切替え、変更分をまとめてコピーできます。</p>
               <div class="ed-actions">
-                <button type="button" class="btn primary" id="btn-copy">修正指示をコピー</button>
-                <button type="button" class="btn" id="btn-reset">初期値に戻す</button>
+                <button type="button" class="btn primary" id="btn-copy">この動作をコピー</button>
+                <button type="button" class="btn" id="btn-copy-all">全変更コピー</button>
+                <button type="button" class="btn" id="btn-reset">戻す</button>
               </div>
               <div class="copy-msg" id="copy-msg" aria-live="polite"></div>
             </div>
             <div id="editor-list"></div>
           </div>
-
-          <!-- Tab 2: Anatomy Trains Burden -->
           <div class="tab-pane" id="pane-fascia">
-            <p class="ed-hint" style="margin:0 0 10px;">再生位置に連動した筋膜ラインごとの負担スコア（0〜100）です。</p>
+            <p class="ed-hint" style="margin:0 0 9px;">再生位置に連動した筋膜ラインごとの負担スコア（0〜100）です。</p>
             <div id="fascia-list"></div>
           </div>
-
-          <!-- Tab 3: Archive 8 Fixed Motions -->
-          <div class="tab-pane" id="pane-archive">
-            <p class="ed-hint" style="margin:0 0 10px;">修正済み・本番反映済みの他8動作です（再生時のみ読み込みます）。</p>
-            <div class="arc-grid">
-              <div class="arc-card"><div class="arc-cap">手首・前腕</div><video src="videos/after_wrist_forearm.mp4?v=1" poster="images/poster_wrist_forearm.webp" loop muted playsinline controls preload="none"></video><p class="arc-note">前腕の内（赤）と外（青）だけ色分け。</p></div>
-              <div class="arc-card"><div class="arc-cap">椅子立ち上がり</div><video src="videos/after_chair_stand.mp4?v=1" poster="images/after_chair_stand_start.webp" loop muted playsinline controls preload="none"></video><p class="arc-note">スツールから直立まで完了。</p></div>
-              <div class="arc-card"><div class="arc-cap">重い物持ち上げ</div><video src="videos/after_heavy_lift.mp4?v=2" poster="images/after_heavy_lift_start.webp" loop muted playsinline controls preload="none"></video><p class="arc-note">手が届くまで箱は床で静止。</p></div>
-              <div class="arc-card"><div class="arc-cap">座り・足組み</div><video src="videos/after_sitting.mp4?v=1" poster="images/after_sitting_start.webp" loop muted playsinline controls preload="none"></video><p class="arc-note">脚を実際に組んで接地。</p></div>
-              <div class="arc-card"><div class="arc-cap">前屈・前かがみ</div><video src="videos/after_forward_bend.mp4?v=1" poster="images/after_forward_bend_peak.webp" loop muted playsinline controls preload="none"></video><p class="arc-note">深く折り畳んで腰うしろ青。</p></div>
-              <div class="arc-card"><div class="arc-cap">足がつる・ふくらはぎ</div><video src="videos/after_cramp.mp4?v=1" poster="images/after_cramp_peak.webp" loop muted playsinline controls preload="none"></video><p class="arc-note">つま先接地でかかと引き上げ。</p></div>
-              <div class="arc-card"><div class="arc-cap">食いしばり・浅い呼吸</div><video src="videos/after_jaw_breath.mp4?v=1" poster="images/jaw_breath_v2_poster.webp" loop muted playsinline controls preload="none"></video><p class="arc-note">あご〜首に限定して着色。</p></div>
-              <div class="arc-card"><div class="arc-cap">片側持ち</div><video src="videos/after_side_carry.mp4?v=1" poster="images/after_side_carry_start.webp" loop muted playsinline controls preload="none"></video><p class="arc-note">バッグを保持して左右差表示。</p></div>
-            </div>
+          <div class="tab-pane" id="pane-overview">
+            <p class="ed-hint" style="margin:0 0 9px;">タップした動作を左の再生ステージへ即座に読み込みます。</p>
+            <div class="ov-grid" id="ov-grid"></div>
           </div>
         </div>
       </aside>
@@ -375,12 +328,67 @@
 <script>
 (function(){
   const FPS = 24;
-  const STORE_KEY = 'mbh_golf_v3_muscle_edits';
+  const VER = '30v3';
+  const STORE_KEY = 'mbh_all30_v3_edits';
+
+  const CATS = [
+    { key: 'all', label: 'すべて(30)' },
+    { key: 'neck_shoulder', label: '首・肩・呼吸' },
+    { key: 'arm_sleep', label: '腕・肩・寝' },
+    { key: 'waist_stand', label: '腰・立位' },
+    { key: 'sit_pelvis', label: '座り・お尻' },
+    { key: 'hip_sports', label: '股関節・運動' },
+    { key: 'leg_foot', label: '膝・脚・足首' },
+  ];
+
+  const MOTIONS = [
+    { id:'desk', cat:'neck_shoulder', name:'首・肩こり', dur:6.0, peak:3.0 },
+    { id:'rounded_shoulder', cat:'neck_shoulder', name:'巻き肩・猫背', dur:6.0, peak:3.0 },
+    { id:'neck_crick', cat:'neck_shoulder', name:'寝違え・首のひねり', dur:6.0, peak:3.0 },
+    { id:'jaw_breath', cat:'neck_shoulder', name:'食いしばり・浅い呼吸', dur:6.0, peak:3.0 },
+    { id:'rib_flare', cat:'neck_shoulder', name:'肋骨の開き・浅い呼吸', dur:6.0, peak:3.0 },
+    { id:'frozen_shoulder', cat:'arm_sleep', name:'腕が上がりにくい', dur:6.0, peak:3.0 },
+    { id:'back_hand', cat:'arm_sleep', name:'後ろ手が回らない', dur:6.0, peak:3.0 },
+    { id:'overhead_arch', cat:'arm_sleep', name:'バンザイで腰が反る', dur:6.0, peak:3.0 },
+    { id:'wrist_forearm', cat:'arm_sleep', name:'手首・ひじ・前腕', dur:6.0, peak:3.0 },
+    { id:'side_sleep', cat:'arm_sleep', name:'横向き寝の肩だるさ', dur:6.0, peak:3.0 },
+    { id:'swayback', cat:'waist_stand', name:'反り腰', dur:6.0, peak:3.0 },
+    { id:'forward_bend', cat:'waist_stand', name:'前かがみ腰・洗顔', dur:6.0, peak:3.0 },
+    { id:'heavy_lift', cat:'waist_stand', name:'重い物の持ち上げ', dur:7.0, peak:3.5 },
+    { id:'supine_gap', cat:'waist_stand', name:'仰向けで腰が浮く', dur:6.0, peak:3.0 },
+    { id:'side_carry', cat:'waist_stand', name:'抱っこ・片側カバン', dur:6.0, peak:3.0 },
+    { id:'sofa_slouch', cat:'sit_pelvis', name:'腰を丸めて座る・ソファー腰', dur:6.0, peak:3.0 },
+    { id:'sitting', cat:'sit_pelvis', name:'足組み・骨盤のねじれ', dur:6.0, peak:3.0 },
+    { id:'chair_stand', cat:'sit_pelvis', name:'椅子からの立ち上がり', dur:6.0, peak:3.0 },
+    { id:'agura_hip', cat:'sit_pelvis', name:'あぐら・床座り', dur:6.0, peak:3.0 },
+    { id:'sciatica', cat:'sit_pelvis', name:'片足重心・お尻の張り', dur:6.0, peak:3.0 },
+    { id:'hip_pinch', cat:'hip_sports', name:'股関節の詰まり', dur:6.0, peak:3.0 },
+    { id:'golf_swing', cat:'hip_sports', name:'ゴルフスイング', dur:6.0, peak:5.04, dual:true, twoPhase:true },
+    { id:'trunk_twist', cat:'hip_sports', name:'体のひねり・振り返り', dur:6.0, peak:5.04, twoPhase:true, p1Label:'右ひねり', p2Label:'左ひねり' },
+    { id:'squat_valgus', cat:'hip_sports', name:'スクワット膝の内入り', dur:6.0, peak:3.0 },
+    { id:'runner_knee', cat:'hip_sports', name:'ランニング外膝', dur:6.0, peak:3.0 },
+    { id:'knee_in', cat:'leg_foot', name:'階段の上り・前もも', dur:6.0, peak:3.0 },
+    { id:'o_x_leg', cat:'leg_foot', name:'O脚・膝のねじれ', dur:6.0, peak:3.0 },
+    { id:'cramp', cat:'leg_foot', name:'足がつる・ふくらはぎ', dur:6.0, peak:3.0 },
+    { id:'flat_foot', cat:'leg_foot', name:'足首のねじれ・すね', dur:6.0, peak:3.0 },
+    { id:'heel_toe', cat:'leg_foot', name:'ヒール・つま先重心', dur:6.0, peak:3.0 },
+  ];
+
+  const catPills = document.getElementById('cat-pills');
+  const mSelect = document.getElementById('m-select');
+  const mCount = document.getElementById('m-count');
+  const btnPrevM = document.getElementById('btn-prev-m');
+  const btnNextM = document.getElementById('btn-next-m');
+  const videosRow = document.getElementById('videos-row');
+  const vboxBack = document.getElementById('vbox-back');
+  const vcapMain = document.getElementById('vcap-main');
+  const vsubMain = document.getElementById('vsub-main');
   const vF = document.getElementById('gv-front');
   const vB = document.getElementById('gv-back');
   const btnPlay = document.getElementById('btn-play');
   const btnPrev = document.getElementById('btn-prev');
   const btnNext = document.getElementById('btn-next');
+  const phaseBar = document.getElementById('phase-bar');
   const scrub = document.getElementById('scrub');
   const readout = document.getElementById('readout');
   const kPhase = document.getElementById('k-phase');
@@ -388,94 +396,187 @@
   const kTho = document.getElementById('k-thorax');
   const kXf = document.getElementById('k-xf');
   const kBend = document.getElementById('k-bend');
+  const kExtras = [1,2,3,4].map(i => document.getElementById(`k-extra-${i}`));
   const spdBtns = [...document.querySelectorAll('[data-spd]')];
-  const phBtns = [...document.querySelectorAll('[data-phase]')];
   const tabBtns = [...document.querySelectorAll('.tab-btn')];
   const tabPanes = [...document.querySelectorAll('.tab-pane')];
   const editorList = document.getElementById('editor-list');
   const fasciaList = document.getElementById('fascia-list');
+  const ovGrid = document.getElementById('ov-grid');
   const btnCopy = document.getElementById('btn-copy');
+  const btnCopyAll = document.getElementById('btn-copy-all');
   const btnReset = document.getElementById('btn-reset');
   const copyMsg = document.getElementById('copy-msg');
 
-  const GROUPS = [
-    {
-      title: '正面（わき腹・胸・わき下）',
-      items: [
-        { id: 'external_oblique_lateral_R', label: '右わき腹（画面左）', defTop: 'blue', defImp: 'red' },
-        { id: 'external_oblique_lateral_L', label: '左わき腹（画面右）', defTop: 'red', defImp: 'blue' },
-        { id: 'pectoralis_major_sternal_R', label: '右むね（画面左）', defTop: 'blue', defImp: 'red' },
-        { id: 'pectoralis_major_sternal_L', label: '左むね（画面右）', defTop: 'red', defImp: 'neu' },
-        { id: 'latissimus_dorsi_upper_L', label: '左わき下・広背筋上部', defTop: 'blue', defImp: 'neu' },
-      ]
-    },
-    {
-      title: '背面（背中・腰・おしり）',
-      items: [
-        { id: 'rhomboid_L', label: '左うしろ背中（画面左）', defTop: 'blue', defImp: 'neu' },
-        { id: 'rhomboid_R', label: '右うしろ背中（画面右）', defTop: 'red', defImp: 'neu' },
-        { id: 'quadratus_lumborum_R', label: '右腰・背中下部（画面右）', defTop: 'neu', defImp: 'red' },
-        { id: 'quadratus_lumborum_L', label: '左腰・背中下部（画面左）', defTop: 'neu', defImp: 'blue' },
-        { id: 'gluteus_maximus_R', label: '右おしり（画面右）', defTop: 'blue', defImp: 'neu' },
-        { id: 'gluteus_maximus_L', label: '左おしり（画面左）', defTop: 'neu', defImp: 'red' },
-      ]
-    }
-  ];
-
-  const ALL_ITEMS = GROUPS.flatMap(g => g.items);
-  const SHOW_MERIDIANS = ['BFL', 'SPL', 'LL', 'FFL', 'DFL', 'SBL'];
-  let phaseSec = { address: 0.0, top: 2.75, transition: 3.50, impact: 5.04, duration: 6.0 };
-  let report = null;
+  let summary = null;
+  let curCat = 'all';
+  let curId = 'golf_swing';
   let isPlaying = true;
   let dragging = false;
+  let curSpeed = 1.0;
 
   function loadEdits() {
     try { return JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; }
     catch { return {}; }
   }
-  function saveEdits(ed) {
-    try { localStorage.setItem(STORE_KEY, JSON.stringify(ed)); } catch {}
-  }
+  function saveEdits(ed) { try { localStorage.setItem(STORE_KEY, JSON.stringify(ed)); } catch {} }
   let edits = loadEdits();
 
+  function getMotion(id) { return MOTIONS.find(m => m.id === id) || MOTIONS[0]; }
+  function filteredList() { return curCat === 'all' ? MOTIONS : MOTIONS.filter(m => m.cat === curCat); }
   function stateLabel(s) { return s === 'red' ? '赤（短く緊張）' : (s === 'blue' ? '青（引き伸ばし）' : '中立'); }
 
+  function videoUrl(m) {
+    if (m.id === 'golf_swing') return `videos/after_golf_swing.mp4?v=3`;
+    return `../anatomy-pro-studio/videos/${m.id}.mp4?v=${VER}`;
+  }
+  function posterUrl(m) {
+    if (m.id === 'golf_swing') return `images/poster_golf_swing.webp?v=3`;
+    return `../anatomy-pro-studio/videos/${m.id}_poster.webp?v=${VER}`;
+  }
+
+  function buildCatPills() {
+    catPills.innerHTML = CATS.map(c =>
+      `<button type="button" class="cat-btn ${c.key===curCat?'is-on':''}" data-cat="${c.key}">${c.label}</button>`
+    ).join('');
+    catPills.querySelectorAll('button').forEach(b => {
+      b.addEventListener('click', () => {
+        curCat = b.dataset.cat;
+        const list = filteredList();
+        if (!list.some(m => m.id === curId)) curId = list[0].id;
+        buildCatPills();
+        buildSelect();
+        loadMotion(curId);
+      });
+    });
+  }
+
+  function buildSelect() {
+    const list = filteredList();
+    mSelect.innerHTML = list.map(m => {
+      const idx = MOTIONS.findIndex(x => x.id === m.id) + 1;
+      return `<option value="${m.id}" ${m.id===curId?'selected':''}>${String(idx).padStart(2,'0')}. ${m.name}</option>`;
+    }).join('');
+    const globalIdx = MOTIONS.findIndex(x => x.id === curId) + 1;
+    mCount.textContent = `${globalIdx} / ${MOTIONS.length}`;
+  }
+
+  function buildOverview() {
+    ovGrid.innerHTML = MOTIONS.map((m, i) => `
+      <button type="button" class="ov-card ${m.id===curId?'is-cur':''}" data-oid="${m.id}">
+        <img src="${posterUrl(m)}" alt="${m.name}" loading="lazy" />
+        <div class="ov-cap">${String(i+1).padStart(2,'0')}. ${m.name}</div>
+      </button>
+    `).join('');
+    ovGrid.querySelectorAll('button').forEach(b => {
+      b.addEventListener('click', () => {
+        curCat = 'all';
+        buildCatPills();
+        loadMotion(b.dataset.oid);
+        tabBtns[0].click();
+      });
+    });
+  }
+
+  function buildPhaseButtons(m) {
+    let items;
+    if (m.id === 'golf_swing') {
+      items = [['address','アドレス',0.0],['top','トップ',2.75],['transition','切り返し',3.50],['impact','インパクト',5.04]];
+    } else if (m.twoPhase) {
+      items = [['start','正面',0.0],['p1',m.p1Label||'局面1',2.75],['mid','切替',3.50],['p2',m.p2Label||'局面2',5.04]];
+    } else {
+      items = [['start','開始',0.0],['mid','途中',m.dur*0.24],['peak','最大負荷',m.peak],['ret','戻り',m.dur*0.76]];
+    }
+    phaseBar.innerHTML = items.map(([k, lbl, sec]) =>
+      `<button type="button" class="btn" data-sec="${sec}" data-pk="${k}">${lbl}</button>`
+    ).join('');
+    phaseBar.querySelectorAll('button').forEach(b => {
+      b.addEventListener('click', () => { pauseBoth(); seekBoth(parseFloat(b.dataset.sec)||0); });
+    });
+  }
+
+  function timeToPhi(m, t) {
+    if (m.twoPhase) {
+      if (t < 2.667) return Math.max(0, Math.min(1, t / 2.667));
+      if (t < 2.917) return 1.0;
+      if (t < 4.750) return 1.0 + Math.max(0, Math.min(1, (t - 2.917) / (4.750 - 2.917)));
+      if (t < 5.500) return 2.0;
+      return 0.0;
+    }
+    const dur = m.dur || 6.0;
+    const hold0 = 4 / FPS, holdEnd = 4 / FPS, holdPk = 18 / FPS;
+    const fwdDur = (dur - hold0 - holdPk - holdEnd) / 2;
+    if (t <= hold0) return 0.0;
+    if (t <= hold0 + fwdDur) return (t - hold0) / fwdDur;
+    if (t <= hold0 + fwdDur + holdPk) return 1.0;
+    if (t <= dur - holdEnd) return Math.max(0, 1.0 - (t - (hold0 + fwdDur + holdPk)) / fwdDur);
+    return 0.0;
+  }
+
+  function phaseName(m, t) {
+    if (m.id === 'golf_swing') {
+      if (t >= 5.50) return 'リセット';
+      if (t < 0.25) return 'アドレス';
+      if (t < 2.64) return '振り上げ中';
+      if (t < 2.94) return 'トップ';
+      if (t < 4.72) return '切り返し〜ダウン';
+      return 'インパクト';
+    }
+    if (m.twoPhase) {
+      if (t >= 5.50) return 'リセット';
+      if (t < 0.25) return '正面';
+      if (t < 2.64) return `${m.p1Label}へ`;
+      if (t < 2.94) return m.p1Label;
+      if (t < 4.72) return `${m.p2Label}へ`;
+      return m.p2Label;
+    }
+    const phi = timeToPhi(m, t);
+    if (phi < 0.08) return '開始（中立）';
+    if (phi > 0.92) return '最大負荷';
+    return t < m.peak ? '動作中' : '戻り中';
+  }
+
+  function defaultState(val) {
+    return val <= -1.2 ? 'red' : (val >= 1.2 ? 'blue' : 'neu');
+  }
+
   function buildEditor() {
-    editorList.innerHTML = GROUPS.map(g => {
-      const cards = g.items.map(it => {
-        const cur = edits[it.id] || {};
-        const topS = cur.top || it.defTop;
-        const impS = cur.imp || it.defImp;
-        const memo = cur.memo || '';
-        const changed = (topS !== it.defTop) || (impS !== it.defImp) || memo.trim().length > 0;
-        const seg = (ph, val) => `
-          <div class="seg-grp" data-mid="${it.id}" data-ph="${ph}">
-            <button type="button" class="seg ${val==='red'?'on-red':''}" data-val="red">赤</button>
-            <button type="button" class="seg ${val==='neu'?'on-neu':''}" data-val="neu">中</button>
-            <button type="button" class="seg ${val==='blue'?'on-blue':''}" data-val="blue">青</button>
-          </div>`;
-        return `
-          <div class="m-card ${changed?'is-edited':''}" id="mc-${it.id}">
-            <div class="m-top"><span>${it.label}</span><span class="m-pct neu" id="mp-${it.id}">0.0%</span></div>
-            <div class="m-bar"><div class="m-bar-fill" id="mb-${it.id}" style="width:0%;"></div></div>
-            <div class="m-edit-grid">
-              <div class="ph-box"><span>トップ</span>${seg('top', topS)}</div>
-              <div class="ph-box"><span>インパクト</span>${seg('imp', impS)}</div>
+    const m = getMotion(curId);
+    const md = summary && summary.motions[curId];
+    if (!md) { editorList.innerHTML = '<p class="ed-hint">データを読み込み中です…</p>'; return; }
+    const mEd = edits[curId] || {};
+    const keys = Object.keys(md.muscles);
+    editorList.innerHTML = keys.map(mid => {
+      const info = md.muscles[mid];
+      const pkVal = info.strain_pct[info.strain_pct.length - 1];
+      const defPeak = defaultState(pkVal);
+      const cur = mEd[mid] || {};
+      const sel = cur.peak || defPeak;
+      const memo = cur.memo || '';
+      const changed = (sel !== defPeak) || memo.trim().length > 0;
+      return `
+        <div class="m-card ${changed?'is-edited':''}" id="mc-${mid}">
+          <div class="m-top"><span>${info.label_ja}</span><span class="m-pct neu" id="mp-${mid}">0.0%</span></div>
+          <div class="m-bar"><div class="m-bar-fill" id="mb-${mid}" style="width:0%;"></div></div>
+          <div class="m-edit-grid">
+            <div class="ph-box"><span>ピーク時の色</span>
+              <div class="seg-grp" data-mid="${mid}">
+                <button type="button" class="seg ${sel==='red'?'on-red':''}" data-val="red">赤</button>
+                <button type="button" class="seg ${sel==='neu'?'on-neu':''}" data-val="neu">中</button>
+                <button type="button" class="seg ${sel==='blue'?'on-blue':''}" data-val="blue">青</button>
+              </div>
             </div>
-            <input type="text" class="m-memo" data-memo="${it.id}" value="${memo.replace(/"/g,'&quot;')}" placeholder="メモ（例：もう少し早めに赤く）" />
-          </div>`;
-      }).join('');
-      return `<div class="grp-title">${g.title}</div>${cards}`;
+          </div>
+          <input type="text" class="m-memo" data-memo="${mid}" value="${memo.replace(/"/g,'&quot;')}" placeholder="メモ（例：もう少し早めに赤く）" />
+        </div>`;
     }).join('');
 
     editorList.querySelectorAll('.seg-grp button').forEach(btn => {
       btn.addEventListener('click', () => {
-        const grp = btn.closest('.seg-grp');
-        const mid = grp.dataset.mid;
-        const ph = grp.dataset.ph;
-        const val = btn.dataset.val;
-        edits[mid] = edits[mid] || {};
-        edits[mid][ph] = val;
+        const mid = btn.closest('.seg-grp').dataset.mid;
+        edits[curId] = edits[curId] || {};
+        edits[curId][mid] = edits[curId][mid] || {};
+        edits[curId][mid].peak = btn.dataset.val;
         saveEdits(edits);
         buildEditor();
         renderTelemetry(vF.currentTime || 0);
@@ -484,60 +585,50 @@
     editorList.querySelectorAll('.m-memo').forEach(inp => {
       inp.addEventListener('input', () => {
         const mid = inp.dataset.memo;
-        edits[mid] = edits[mid] || {};
-        edits[mid].memo = inp.value;
+        edits[curId] = edits[curId] || {};
+        edits[curId][mid] = edits[curId][mid] || {};
+        edits[curId][mid].memo = inp.value;
         saveEdits(edits);
         const card = document.getElementById(`mc-${mid}`);
-        const item = ALL_ITEMS.find(x => x.id === mid);
-        const cur = edits[mid];
-        const changed = ((cur.top||item.defTop)!==item.defTop) || ((cur.imp||item.defImp)!==item.defImp) || (cur.memo||'').trim().length>0;
-        if (card) card.classList.toggle('is-edited', changed);
+        const md2 = summary.motions[curId].muscles[mid];
+        const defP = defaultState(md2.strain_pct[md2.strain_pct.length - 1]);
+        const cur = edits[curId][mid];
+        if (card) card.classList.toggle('is-edited', ((cur.peak||defP)!==defP) || (cur.memo||'').trim().length>0);
       });
     });
   }
 
-  function timeToPhi(t) {
-    if (t < 2.667) return Math.max(0, Math.min(1, t / 2.667));
-    if (t < 2.917) return 1.0;
-    if (t < 4.750) return 1.0 + Math.max(0, Math.min(1, (t - 2.917) / (4.750 - 2.917)));
-    if (t < 5.500) return 2.0;
-    return 0.0;
-  }
-  function phaseInfo(t) {
-    if (t >= 5.50) return ['address', 'リセット'];
-    if (t < 0.25) return ['address', 'アドレス'];
-    if (t < 2.64) return ['address', '振り上げ中'];
-    if (t < 2.94) return ['top', 'トップ'];
-    if (t < 4.72) return ['transition', '切り返し〜ダウン'];
-    return ['impact', 'インパクト'];
-  }
-
   function renderTelemetry(t) {
-    const dur = phaseSec.duration || 6.0;
+    const m = getMotion(curId);
+    const dur = m.dur || 6.0;
     const clamped = Math.max(0, Math.min(dur, t));
     if (!dragging) scrub.value = clamped.toFixed(2);
-    const frame = Math.min(143, Math.round(clamped * FPS));
-    readout.textContent = `f=${frame} · ${clamped.toFixed(2)}s / ${dur.toFixed(2)}s`;
-    const [pk, pn] = phaseInfo(clamped);
-    kPhase.textContent = pn;
-    phBtns.forEach(b => b.classList.toggle('is-on', b.dataset.phase === pk));
+    const fr = Math.min(Math.round(dur * FPS) - 1, Math.round(clamped * FPS));
+    readout.textContent = `f=${fr} · ${clamped.toFixed(2)}s / ${dur.toFixed(2)}s`;
+    kPhase.textContent = phaseName(m, clamped);
 
-    if (!report) return;
-    const phi = timeToPhi(clamped);
-    const idx = Math.max(0, Math.min(report.n_samples - 1, Math.round((phi / 2.0) * (report.n_samples - 1))));
-    const kin = report.kinematics[idx];
-    const fmtY = v => v === 0 ? '0°' : (v > 0 ? `右${v.toFixed(0)}°` : `左${Math.abs(v).toFixed(0)}°`);
-    kPel.textContent = fmtY(kin.pelvis_right_yaw_deg);
-    kTho.textContent = fmtY(kin.thorax_right_yaw_deg);
-    kXf.textContent = `${kin.x_factor_deg > 0 ? '+' : ''}${kin.x_factor_deg.toFixed(0)}°`;
-    kBend.textContent = `${kin.spine_right_bend_deg > 0 ? '右' : (kin.spine_right_bend_deg < 0 ? '左' : '')}${Math.abs(kin.spine_right_bend_deg).toFixed(0)}°`;
+    const md = summary && summary.motions[curId];
+    if (!md) return;
+    const phi = timeToPhi(m, clamped);
+    const idx = Math.max(0, Math.min(md.phis.length - 1, Math.round((phi / md.phi_max) * (md.phis.length - 1))));
 
-    ALL_ITEMS.forEach(it => {
-      const m = report.muscles[it.id];
-      const mp = document.getElementById(`mp-${it.id}`);
-      const mb = document.getElementById(`mb-${it.id}`);
-      if (!m || !mp || !mb) return;
-      const v = m.strain_pct[idx];
+    const showKin = Array.isArray(md.kinematics) && md.kinematics[idx];
+    kExtras.forEach(el => el.style.display = showKin ? '' : 'none');
+    if (showKin) {
+      const kin = md.kinematics[idx];
+      const fy = v => v === 0 ? '0°' : (v > 0 ? `右${v.toFixed(0)}°` : `左${Math.abs(v).toFixed(0)}°`);
+      kPel.textContent = fy(kin.pelvis_right_yaw_deg);
+      kTho.textContent = fy(kin.thorax_right_yaw_deg);
+      kXf.textContent = `${kin.x_factor_deg > 0 ? '+' : ''}${kin.x_factor_deg.toFixed(0)}°`;
+      kBend.textContent = `${kin.spine_right_bend_deg > 0 ? '右' : (kin.spine_right_bend_deg < 0 ? '左' : '')}${Math.abs(kin.spine_right_bend_deg).toFixed(0)}°`;
+    }
+
+    Object.keys(md.muscles).forEach(mid => {
+      const info = md.muscles[mid];
+      const mp = document.getElementById(`mp-${mid}`);
+      const mb = document.getElementById(`mb-${mid}`);
+      if (!mp || !mb) return;
+      const v = info.strain_pct[idx];
       const st = v <= -1.2 ? 'short' : (v >= 1.2 ? 'long' : 'neu');
       const stJa = st === 'short' ? '短く緊張' : (st === 'long' ? '引き伸ばし' : '中立');
       mp.textContent = `${v >= 0 ? '+' : ''}${v.toFixed(1)}%（${stJa}）`;
@@ -546,120 +637,176 @@
       mb.style.background = st === 'short' ? '#C8363B' : (st === 'long' ? '#5A82A8' : 'rgba(244,239,230,0.24)');
     });
 
-    fasciaList.innerHTML = SHOW_MERIDIANS.map(key => {
-      const c = report.meridian_curves[key];
-      const lbl = report.meridian_labels_ja[key] || key;
-      if (!c) return '';
-      const val = c[idx];
+    fasciaList.innerHTML = Object.keys(md.meridian_curves).map(mk => {
+      const val = md.meridian_curves[mk][idx] || 0;
+      const lbl = summary.meridian_labels_ja[mk] || mk;
       const col = val >= 45 ? '#E5C882' : (val >= 28 ? '#8CE0B3' : '#5A82A8');
       return `<div class="f-row"><div class="f-head"><span>${lbl}</span><span class="f-val" style="color:${col};">${val.toFixed(0)} / 100</span></div><div class="m-bar"><div class="m-bar-fill" style="width:${Math.min(100,val).toFixed(1)}%;background:${col};"></div></div></div>`;
     }).join('');
   }
 
+  function loadMotion(id) {
+    curId = id;
+    const m = getMotion(id);
+    buildSelect();
+    buildPhaseButtons(m);
+    ovGrid.querySelectorAll('.ov-card').forEach(c => c.classList.toggle('is-cur', c.dataset.oid === id));
+    scrub.max = String(m.dur || 6.0);
+    scrub.value = '0';
+
+    if (m.dual) {
+      videosRow.classList.remove('is-single');
+      vboxBack.style.display = '';
+      vcapMain.textContent = '正面ビュー';
+      vsubMain.textContent = '画面左＝右わき腹';
+      vB.src = `videos/after_golf_swing_back.mp4?v=3`;
+      vB.poster = `images/poster_golf_swing_back.webp?v=3`;
+      vB.playbackRate = curSpeed;
+    } else {
+      videosRow.classList.add('is-single');
+      vboxBack.style.display = 'none';
+      vB.pause();
+      vcapMain.textContent = m.name;
+      vsubMain.textContent = m.twoPhase ? '2局面連続' : '往復ループ';
+    }
+    vF.src = videoUrl(m);
+    vF.poster = posterUrl(m);
+    vF.playbackRate = curSpeed;
+    vF.currentTime = 0;
+    if (m.dual) vB.currentTime = 0;
+    buildEditor();
+    renderTelemetry(0);
+    if (isPlaying) {
+      vF.play().catch(() => {});
+      if (m.dual) vB.play().catch(() => {});
+    }
+  }
+
   function seekBoth(t) {
-    const dur = phaseSec.duration || 6.0;
-    const nt = Math.max(0, Math.min(dur - 0.01, t));
+    const m = getMotion(curId);
+    const nt = Math.max(0, Math.min((m.dur || 6.0) - 0.01, t));
     vF.currentTime = nt;
-    vB.currentTime = nt;
+    if (m.dual) vB.currentTime = nt;
     renderTelemetry(nt);
   }
-  function pauseBoth() {
-    isPlaying = false;
-    vF.pause(); vB.pause();
-    btnPlay.textContent = '再生';
-  }
+  function pauseBoth() { isPlaying = false; vF.pause(); vB.pause(); btnPlay.textContent = '再生'; }
   function playBoth() {
+    const m = getMotion(curId);
     isPlaying = true;
-    vB.currentTime = vF.currentTime;
+    if (m.dual) vB.currentTime = vF.currentTime;
     vF.play().catch(() => {});
-    vB.play().catch(() => {});
+    if (m.dual) vB.play().catch(() => {});
     btnPlay.textContent = '一時停止';
   }
 
   btnPlay.addEventListener('click', () => isPlaying ? pauseBoth() : playBoth());
   btnPrev.addEventListener('click', () => { pauseBoth(); seekBoth((vF.currentTime || 0) - 1 / FPS); });
   btnNext.addEventListener('click', () => { pauseBoth(); seekBoth((vF.currentTime || 0) + 1 / FPS); });
+  mSelect.addEventListener('change', () => loadMotion(mSelect.value));
+  btnPrevM.addEventListener('click', () => {
+    const list = filteredList();
+    const i = list.findIndex(x => x.id === curId);
+    loadMotion(list[(i - 1 + list.length) % list.length].id);
+  });
+  btnNextM.addEventListener('click', () => {
+    const list = filteredList();
+    const i = list.findIndex(x => x.id === curId);
+    loadMotion(list[(i + 1) % list.length].id);
+  });
 
-  spdBtns.forEach(b => {
-    b.addEventListener('click', () => {
-      const r = parseFloat(b.dataset.spd) || 1;
-      vF.playbackRate = r; vB.playbackRate = r;
-      spdBtns.forEach(x => x.classList.toggle('is-on', x === b));
-    });
-  });
-  phBtns.forEach(b => {
-    b.addEventListener('click', () => {
-      pauseBoth();
-      seekBoth(phaseSec[b.dataset.phase] ?? 0);
-    });
-  });
+  spdBtns.forEach(b => b.addEventListener('click', () => {
+    curSpeed = parseFloat(b.dataset.spd) || 1;
+    vF.playbackRate = curSpeed; vB.playbackRate = curSpeed;
+    spdBtns.forEach(x => x.classList.toggle('is-on', x === b));
+  }));
   scrub.addEventListener('input', () => { dragging = true; seekBoth(parseFloat(scrub.value) || 0); });
   scrub.addEventListener('change', () => { dragging = false; if (isPlaying) playBoth(); });
+  tabBtns.forEach(tb => tb.addEventListener('click', () => {
+    const k = tb.dataset.tab;
+    tabBtns.forEach(x => x.classList.toggle('is-active', x === tb));
+    tabPanes.forEach(p => p.classList.toggle('is-active', p.id === `pane-${k}`));
+  }));
 
-  tabBtns.forEach(tb => {
-    tb.addEventListener('click', () => {
-      const key = tb.dataset.tab;
-      tabBtns.forEach(x => x.classList.toggle('is-active', x === tb));
-      tabPanes.forEach(p => p.classList.toggle('is-active', p.id === `pane-${key}`));
-    });
-  });
-
-  btnCopy.addEventListener('click', async () => {
-    const lines = ['【ゴルフスイング 色の修正指示】'];
-    let count = 0;
-    ALL_ITEMS.forEach(it => {
-      const cur = edits[it.id] || {};
-      const topS = cur.top || it.defTop;
-      const impS = cur.imp || it.defImp;
-      const memo = (cur.memo || '').trim();
-      if (topS !== it.defTop || impS !== it.defImp || memo) {
-        count++;
-        lines.push(`・${it.label}：トップ=${stateLabel(topS)}／インパクト=${stateLabel(impS)}${memo ? '／メモ：' + memo : ''}`);
-      }
-    });
-    if (count === 0) lines.push('・変更なし（現在のv3配色をそのまま採用）');
-    const txt = lines.join('\n');
-    try {
-      await navigator.clipboard.writeText(txt);
-      copyMsg.textContent = `コピーしました（${count}件の変更）`;
-    } catch {
+  async function doCopy(txt, label) {
+    try { await navigator.clipboard.writeText(txt); }
+    catch {
       const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta);
       ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
-      copyMsg.textContent = `コピーしました（${count}件の変更）`;
     }
+    copyMsg.textContent = label;
     setTimeout(() => { copyMsg.textContent = ''; }, 3000);
+  }
+
+  function formatMotionEdits(id) {
+    const md = summary && summary.motions[id];
+    const mEd = edits[id] || {};
+    if (!md) return [];
+    const lines = [];
+    Object.keys(md.muscles).forEach(mid => {
+      const info = md.muscles[mid];
+      const defP = defaultState(info.strain_pct[info.strain_pct.length - 1]);
+      const cur = mEd[mid] || {};
+      const sel = cur.peak || defP;
+      const memo = (cur.memo || '').trim();
+      if (sel !== defP || memo) {
+        lines.push(`・${info.label_ja}：${stateLabel(sel)}${memo ? '／メモ：' + memo : ''}`);
+      }
+    });
+    return lines;
+  }
+
+  btnCopy.addEventListener('click', () => {
+    const m = getMotion(curId);
+    const lines = formatMotionEdits(curId);
+    const txt = [`【${m.name} 色の修正指示】`, ...(lines.length ? lines : ['・変更なし'])].join('\n');
+    doCopy(txt, `コピーしました（${lines.length}件）`);
+  });
+
+  btnCopyAll.addEventListener('click', () => {
+    const blocks = [];
+    let total = 0;
+    MOTIONS.forEach(m => {
+      const lines = formatMotionEdits(m.id);
+      if (lines.length) {
+        total += lines.length;
+        blocks.push(`【${m.name}】\n` + lines.join('\n'));
+      }
+    });
+    const txt = blocks.length ? blocks.join('\n\n') : '全30動作：変更なし';
+    doCopy(txt, `全動作コピー（${total}件）`);
   });
 
   btnReset.addEventListener('click', () => {
-    edits = {};
+    delete edits[curId];
     saveEdits(edits);
     buildEditor();
     renderTelemetry(vF.currentTime || 0);
-    copyMsg.textContent = '初期値に戻しました';
+    copyMsg.textContent = 'この動作を初期値に戻しました';
     setTimeout(() => { copyMsg.textContent = ''; }, 2000);
   });
 
-  buildEditor();
-  fetch('data/golf_swing_biomechanics_report.json?v=3')
+  buildCatPills();
+  buildOverview();
+  const initM = new URLSearchParams(location.search).get('m');
+  loadMotion(MOTIONS.some(x => x.id === initM) ? initM : 'golf_swing');
+
+  fetch(`data/all30_biomechanics_summary.json?v=${VER}`)
     .then(r => r.json())
     .then(d => {
-      report = d;
-      if (d.canonical_phase_sec) phaseSec = d.canonical_phase_sec;
-      scrub.max = String(phaseSec.duration || 6.0);
+      summary = d;
+      buildEditor();
       renderTelemetry(vF.currentTime || 0);
     })
     .catch(() => {});
 
   function tick() {
+    const m = getMotion(curId);
     if (isPlaying && !dragging && !vF.paused) {
-      if (Math.abs(vB.currentTime - vF.currentTime) > 0.08) vB.currentTime = vF.currentTime;
+      if (m.dual && Math.abs(vB.currentTime - vF.currentTime) > 0.08) vB.currentTime = vF.currentTime;
       renderTelemetry(vF.currentTime || 0);
     }
     requestAnimationFrame(tick);
   }
-  vF.play().catch(() => pauseBoth());
-  vB.play().catch(() => {});
-  renderTelemetry(0);
   requestAnimationFrame(tick);
 })();
 </script>
