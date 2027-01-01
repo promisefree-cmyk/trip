@@ -5,15 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#0C1411" />
-  <title>全30動作 360° 3D筋膜解析＆比較ラボ</title>
-  <script type="importmap">
-  {
-    "imports": {
-      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
-    }
-  }
-  </script>
+  <title>全30動作 実写360° 3D筋膜解析＆比較ラボ</title>
   <style>
     :root {
       --bg: #0C1411;
@@ -96,7 +88,7 @@
     /* Split-Screen Studio Grid */
     .cockpit {
       display: grid;
-      grid-template-columns: minmax(0, 1.18fr) minmax(340px, 0.82fr);
+      grid-template-columns: minmax(0, 1.15fr) minmax(340px, 0.85fr);
       gap: 12px;
       align-items: start;
     }
@@ -114,78 +106,98 @@
       border-radius: 999px; padding: 3px; margin-bottom: 8px;
     }
     .mode-btn {
-      min-height: 34px; border: none; border-radius: 999px;
+      min-height: 36px; border: none; border-radius: 999px;
       background: transparent; color: var(--ink-soft);
       font-size: 12px; font-weight: 800; cursor: pointer;
     }
     .mode-btn.is-on { background: var(--gold); color: #0C1411; }
 
-    /* 360° Interactive WebGL Stage */
-    .stage-3d-wrap {
-      position: relative;
-      background: #0C1411;
-      border: 1px solid rgba(229, 200, 130, 0.24);
-      border-radius: 12px;
-      overflow: hidden;
+    /* Photoreal 360° Turntable Stage */
+    .spin-shell {
+      display: flex; flex-direction: column; align-items: center;
     }
-    .stage-3d-canvas {
-      width: 100%;
-      height: clamp(360px, 50vh, 520px);
-      display: block;
+    .spin-wrap {
+      position: relative;
+      width: 100%; max-width: 340px;
+      aspect-ratio: 9 / 16;
+      max-height: 54vh;
+      background: #091110;
+      border: 1px solid rgba(229, 200, 130, 0.32);
+      border-radius: 13px;
+      overflow: hidden;
       touch-action: none;
       cursor: grab;
+      user-select: none;
     }
-    .stage-3d-canvas:active { cursor: grabbing; }
-    .stage-3d-hint {
-      position: absolute; top: 8px; left: 10px;
-      background: rgba(12, 20, 17, 0.80);
-      border: 1px solid rgba(229, 200, 130, 0.25);
-      border-radius: 999px; padding: 3px 9px;
-      font-size: 10.5px; color: var(--gold); pointer-events: none;
-    }
-    .stage-3d-loading {
-      position: absolute; inset: 0;
-      display: flex; align-items: center; justify-content: center;
-      background: #0C1411; color: var(--gold);
-      font-size: 13px; font-weight: 700; pointer-events: none;
-      transition: opacity 0.25s ease;
-    }
-    .stage-3d-loading.is-hidden { opacity: 0; }
-    .pick-pill {
-      position: absolute; bottom: 8px; left: 10px; right: 10px;
-      background: rgba(12, 20, 17, 0.88);
-      border: 1px solid rgba(229, 200, 130, 0.42);
-      border-radius: 10px; padding: 5px 10px;
-      font-size: 11.5px; display: none; align-items: center; justify-content: space-between; gap: 8px;
+    .spin-wrap:active { cursor: grabbing; }
+    .spin-canvas { width: 100%; height: 100%; display: block; }
+    .spin-hud {
+      position: absolute; top: 8px; left: 8px; right: 8px;
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
       pointer-events: none;
     }
-    .pick-pill.is-on { display: flex; }
-    .view-bar {
-      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 5px;
-      margin-top: 7px;
+    .hud-chip {
+      background: rgba(12, 20, 17, 0.84);
+      border: 1px solid rgba(229, 200, 130, 0.30);
+      border-radius: 999px; padding: 2px 9px;
+      font-size: 10.5px; font-weight: 700; color: var(--gold);
+      font-variant-numeric: tabular-nums; white-space: nowrap;
     }
-    .vp-group { display: flex; flex-wrap: wrap; gap: 4px; }
+    .spin-hint {
+      position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
+      background: rgba(12, 20, 17, 0.82);
+      border: 1px solid rgba(229, 200, 130, 0.25);
+      border-radius: 999px; padding: 2px 10px;
+      font-size: 10px; color: var(--ink-soft); white-space: nowrap; pointer-events: none;
+    }
+    .spin-loading {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+      background: #091110; color: var(--gold);
+      font-size: 12.5px; font-weight: 700; pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .spin-loading.is-hidden { opacity: 0; }
+    .prog-bar { width: 160px; height: 5px; background: rgba(244,239,230,0.12); border-radius: 99px; overflow: hidden; }
+    .prog-fill { height: 100%; width: 0%; background: var(--gold); transition: width 0.08s linear; }
+
+    .view-bar {
+      width: 100%;
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 5px;
+      margin-top: 8px;
+    }
     .vbtn {
-      min-height: 29px; padding: 3px 8px; border-radius: 999px;
+      min-height: 30px; padding: 3px 9px; border-radius: 999px;
       border: 1px solid var(--border); background: rgba(9, 17, 16, 0.65);
       color: var(--ink-soft); font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap;
     }
     .vbtn:hover { border-color: var(--gold); color: var(--ink); }
     .vbtn.is-on { background: rgba(229, 200, 130, 0.22); border-color: var(--gold); color: var(--gold); }
 
-    /* Photoreal Video Stage */
+    /* Non-360 notice banner */
+    .preview-note {
+      display: none; align-items: center; justify-content: space-between; gap: 8px;
+      background: rgba(229, 200, 130, 0.10);
+      border: 1px solid rgba(229, 200, 130, 0.28);
+      border-radius: 10px; padding: 5px 10px; margin-bottom: 8px;
+      font-size: 11.5px; color: var(--ink-soft);
+    }
+    .preview-note.is-on { display: flex; }
+
+    /* Multi-Angle Photoreal Video Stage */
     .videos-row {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 9px;
     }
     .videos-row.is-single {
-      grid-template-columns: minmax(0, 320px);
+      grid-template-columns: minmax(0, 340px);
       justify-content: center;
     }
     .vbox {
       background: #091110; border: 1px solid var(--border);
       border-radius: 12px; overflow: hidden; display: flex; flex-direction: column;
+      position: relative;
     }
     .vcap {
       display: flex; justify-content: space-between; align-items: center;
@@ -194,9 +206,10 @@
     }
     .vcap span.sub { color: var(--ink-dim); font-weight: 600; font-size: 11px; }
     .vbox video {
-      width: 100%; max-height: 49vh; aspect-ratio: 9 / 16;
+      width: 100%; max-height: 50vh; aspect-ratio: 9 / 16;
       object-fit: contain; background: #091110; display: block; margin: 0 auto;
     }
+    .vbox video.is-mirrored { transform: scaleX(-1); }
 
     .controls {
       margin-top: 8px;
@@ -301,7 +314,7 @@
       .cockpit { grid-template-columns: 1fr; }
       .stage { position: static; }
       .panel { max-height: none; }
-      .stage-3d-canvas { height: clamp(320px, 46vh, 420px); }
+      .spin-wrap { max-height: 50vh; }
       .vbox video { max-height: 46vh; }
     }
     @media (max-width: 520px) {
@@ -309,7 +322,7 @@
       .btn { min-height: 36px; padding: 4px 9px; font-size: 11px; }
       .m-select { max-width: 185px; }
       .readout { min-width: 0; font-size: 10.5px; }
-      .stage-3d-hint { font-size: 9.5px; padding: 2px 7px; }
+      .mode-btn { font-size: 11px; }
     }
   </style>
 </head>
@@ -317,11 +330,11 @@
   <div class="app">
     <header class="topbar">
       <div class="brand">
-        <h1>全30動作 360° 3D筋膜解析＆比較ラボ</h1>
+        <h1>全30動作 実写360° 3D筋膜解析＆比較ラボ</h1>
         <div class="legend">
           <span class="pill-dot"><i class="dot" style="background:var(--red);"></i>赤：短くなり緊張</span>
           <span class="pill-dot"><i class="dot" style="background:var(--blue);"></i>青：引き伸ばされ</span>
-          <span class="pill-dot"><i class="dot" style="background:var(--gold);"></i>金光：ブレーキ負荷／筋膜ライン</span>
+          <span class="pill-dot"><i class="dot" style="background:var(--gold);"></i>金光：ブレーキ負荷</span>
         </div>
       </div>
       <div class="nav-links">
@@ -341,46 +354,59 @@
     </section>
 
     <main class="cockpit">
-      <section class="stage" aria-label="3D動作 解析ステージ">
-        <div class="mode-switch" role="tablist" aria-label="表示モード切替">
-          <button type="button" class="mode-btn is-on" id="mode-3d" role="tab" aria-selected="true">360° 3D解析（回転・筋膜）</button>
-          <button type="button" class="mode-btn" id="mode-video" role="tab" aria-selected="false">実写3D動画（高精細）</button>
+      <section class="stage" aria-label="実写3D 再生・360度ステージ">
+        <div class="preview-note" id="preview-note">
+          <span>360°全方位ぐるぐる回転は「食いしばり・顎引き」で先行公開中です。</span>
+          <button type="button" class="vbtn is-on" id="btn-jump-jb">食いしばり360°へ</button>
         </div>
 
-        <!-- Mode 1: Real-time 360° 3D Muscle + Skeleton + Fascia Chains -->
-        <div id="stage-3d">
-          <div class="stage-3d-wrap">
-            <div class="stage-3d-canvas" id="canvas-3d" aria-label="360度回転できる3D人体モデル"></div>
-            <div class="stage-3d-hint">ドラッグで360°回転 ／ ホイール・ピンチで拡大 ／ 筋タップで数値</div>
-            <div class="stage-3d-loading" id="loading-3d">3D骨格・筋肉を読み込み中…</div>
-            <div class="pick-pill" id="pick-pill">
-              <strong id="pick-name"></strong>
-              <span id="pick-val"></span>
+        <div class="mode-switch" id="mode-switch" role="tablist" aria-label="表示モード切替">
+          <button type="button" class="mode-btn is-on" id="mode-spin" role="tab" aria-selected="true">360° 実写回転（全方位）</button>
+          <button type="button" class="mode-btn" id="mode-video" role="tab" aria-selected="false">実写動画（多方向・動作再生）</button>
+        </div>
+
+        <!-- Mode 1: Seamless 72-Frame Photoreal 360° Turntable -->
+        <div id="stage-spin">
+          <div class="spin-shell">
+            <div class="spin-wrap" id="spin-wrap" aria-label="360度ドラッグで回転できる高精細3D実写モデル">
+              <canvas class="spin-canvas" id="spin-canvas" width="540" height="960"></canvas>
+              <div class="spin-hud">
+                <span class="hud-chip" id="hud-angle">0° 正面</span>
+                <span class="hud-chip" id="hud-zoom">1.0x</span>
+              </div>
+              <div class="spin-hint">左右ドラッグで360°回転 ／ ホイール・ピンチで拡大</div>
+              <div class="spin-loading" id="spin-loading">
+                <span id="spin-load-txt">高精細360°フレーム読込中… 0 / 72</span>
+                <div class="prog-bar"><div class="prog-fill" id="spin-prog"></div></div>
+              </div>
             </div>
-          </div>
-          <div class="view-bar">
-            <div class="vp-group" id="cam-presets" aria-label="カメラ視点">
-              <button type="button" class="vbtn is-on" data-cam="focus">部位アップ</button>
-              <button type="button" class="vbtn" data-cam="front">正面</button>
-              <button type="button" class="vbtn" data-cam="back">背面</button>
-              <button type="button" class="vbtn" data-cam="right">右側面</button>
-              <button type="button" class="vbtn" data-cam="left">左側面</button>
-              <button type="button" class="vbtn" data-cam="top">上から</button>
+            <div class="view-bar" id="spin-presets">
+              <button type="button" class="vbtn is-on" data-ang="0">正面 0°</button>
+              <button type="button" class="vbtn" data-ang="45">右斜め前 45°</button>
+              <button type="button" class="vbtn" data-ang="90">右側面 90°</button>
+              <button type="button" class="vbtn" data-ang="180">背面 180°</button>
+              <button type="button" class="vbtn" data-ang="270">左側面 270°</button>
+              <button type="button" class="vbtn" id="btn-autorot">自動回転</button>
             </div>
-            <div class="vp-group" id="layer-btns" aria-label="表示レイヤー">
-              <button type="button" class="vbtn is-on" data-layer="full">筋肉＋骨格</button>
-              <button type="button" class="vbtn" data-layer="xray">深層透視</button>
-              <button type="button" class="vbtn" data-layer="skeleton">骨格のみ</button>
-              <button type="button" class="vbtn is-on" id="btn-fascia">筋膜ライン</button>
+            <div class="view-bar" id="zoom-btns">
+              <button type="button" class="vbtn is-on" data-zoom="1">全体 1.0x</button>
+              <button type="button" class="vbtn" data-zoom="1.5">あご拡大 1.5x</button>
+              <button type="button" class="vbtn" data-zoom="2.2">超拡大 2.2x</button>
             </div>
           </div>
         </div>
 
-        <!-- Mode 2: Photoreal 3D Videos -->
+        <!-- Mode 2: Multi-Angle Synchronized Photoreal Video Stage -->
         <div id="stage-video" style="display:none;">
+          <div class="view-bar" id="vid-angle-bar" style="margin:0 0 8px;display:none;">
+            <button type="button" class="vbtn" data-vang="front">正面</button>
+            <button type="button" class="vbtn is-on" data-vang="right3q">右斜め前</button>
+            <button type="button" class="vbtn" data-vang="back">背面</button>
+            <button type="button" class="vbtn" data-vang="left3q">左斜め前</button>
+          </div>
           <div class="videos-row is-single" id="videos-row">
             <div class="vbox" id="vbox-front">
-              <div class="vcap"><span id="vcap-main">食いしばり・浅い呼吸</span><span class="sub" id="vsub-main">往復ループ</span></div>
+              <div class="vcap"><span id="vcap-main">食いしばり・顎引き</span><span class="sub" id="vsub-main">左右ドラッグで視点切替</span></div>
               <video id="gv-front" loop muted playsinline preload="auto"></video>
             </div>
             <div class="vbox" id="vbox-back" style="display:none;">
@@ -390,9 +416,9 @@
           </div>
         </div>
 
-        <div class="controls">
+        <div class="controls" id="video-controls" style="display:none;">
           <div class="ctrl-bar">
-            <button type="button" class="btn primary" id="btn-play">再生</button>
+            <button type="button" class="btn primary" id="btn-play">一時停止</button>
             <button type="button" class="btn" id="btn-prev" aria-label="1コマ戻る">◀ 1コマ</button>
             <button type="button" class="btn" id="btn-next" aria-label="1コマ進む">1コマ ▶</button>
             <button type="button" class="btn spd" data-spd="0.25">0.25x</button>
@@ -423,7 +449,7 @@
         <div class="tab-body">
           <div class="tab-pane is-active" id="pane-editor">
             <div class="ed-toolbar">
-              <p class="ed-hint">赤・中・青の切替は360° 3Dモデルへ即座に反映されます。</p>
+              <p class="ed-hint">各筋肉のピーク色を赤・中・青で切替え、変更分をまとめてコピーできます。</p>
               <div class="ed-actions">
                 <button type="button" class="btn primary" id="btn-copy">この動作をコピー</button>
                 <button type="button" class="btn" id="btn-copy-all">全変更コピー</button>
@@ -438,7 +464,7 @@
             <div id="fascia-list"></div>
           </div>
           <div class="tab-pane" id="pane-overview">
-            <p class="ed-hint" style="margin:0 0 9px;">タップした動作を360°解析・動画ステージへ読み込みます。</p>
+            <p class="ed-hint" style="margin:0 0 9px;">タップした動作を左ステージへ読み込みます。</p>
             <div class="ov-grid" id="ov-grid"></div>
           </div>
         </div>
@@ -446,608 +472,764 @@
     </main>
   </div>
 
-<script type="module">
-import { Anatomy360Viewer } from './js/viewer360.js?v=20270101jaw360b';
+<script>
+(function(){
+  const FPS = 24;
+  const VER = '20270101p360';
+  const N_TURN = 72;
+  const STORE_KEY = 'mbh_all30_v3_edits';
 
-const FPS = 24;
-const VER = '20270101jaw360b';
-const STORE_KEY = 'mbh_all30_v3_edits';
+  const CATS = [
+    { key: 'all', label: 'すべて(30)' },
+    { key: 'neck_shoulder', label: '首・肩・呼吸' },
+    { key: 'arm_sleep', label: '腕・肩・寝' },
+    { key: 'waist_stand', label: '腰・立位' },
+    { key: 'sit_pelvis', label: '座り・お尻' },
+    { key: 'hip_sports', label: '股関節・運動' },
+    { key: 'leg_foot', label: '膝・脚・足首' },
+  ];
 
-const CATS = [
-  { key: 'all', label: 'すべて(30)' },
-  { key: 'neck_shoulder', label: '首・肩・呼吸' },
-  { key: 'arm_sleep', label: '腕・肩・寝' },
-  { key: 'waist_stand', label: '腰・立位' },
-  { key: 'sit_pelvis', label: '座り・お尻' },
-  { key: 'hip_sports', label: '股関節・運動' },
-  { key: 'leg_foot', label: '膝・脚・足首' },
-];
+  const MOTIONS = [
+    { id:'desk', cat:'neck_shoulder', name:'首・肩こり', dur:6.0, peak:3.0 },
+    { id:'rounded_shoulder', cat:'neck_shoulder', name:'巻き肩・猫背', dur:6.0, peak:3.0 },
+    { id:'neck_crick', cat:'neck_shoulder', name:'寝違え・首のひねり', dur:6.0, peak:3.0 },
+    { id:'jaw_breath', cat:'neck_shoulder', name:'食いしばり・顎引き', dur:6.0, peak:3.0, has360:true, multiAngle:true },
+    { id:'rib_flare', cat:'neck_shoulder', name:'肋骨の開き・浅い呼吸', dur:6.0, peak:3.0 },
+    { id:'frozen_shoulder', cat:'arm_sleep', name:'腕が上がりにくい', dur:6.0, peak:3.0 },
+    { id:'back_hand', cat:'arm_sleep', name:'後ろ手が回らない', dur:6.0, peak:3.0 },
+    { id:'overhead_arch', cat:'arm_sleep', name:'バンザイで腰が反る', dur:6.0, peak:3.0 },
+    { id:'wrist_forearm', cat:'arm_sleep', name:'手首・ひじ・前腕', dur:6.0, peak:3.0 },
+    { id:'side_sleep', cat:'arm_sleep', name:'横向き寝の肩だるさ', dur:6.0, peak:3.0 },
+    { id:'swayback', cat:'waist_stand', name:'反り腰', dur:6.0, peak:3.0 },
+    { id:'forward_bend', cat:'waist_stand', name:'前かがみ腰・洗顔', dur:6.0, peak:3.0 },
+    { id:'heavy_lift', cat:'waist_stand', name:'重い物の持ち上げ', dur:7.0, peak:3.5 },
+    { id:'supine_gap', cat:'waist_stand', name:'仰向けで腰が浮く', dur:6.0, peak:3.0 },
+    { id:'side_carry', cat:'waist_stand', name:'抱っこ・片側カバン', dur:6.0, peak:3.0 },
+    { id:'sofa_slouch', cat:'sit_pelvis', name:'腰を丸めて座る・ソファー腰', dur:6.0, peak:3.0 },
+    { id:'sitting', cat:'sit_pelvis', name:'足組み・骨盤のねじれ', dur:6.0, peak:3.0 },
+    { id:'chair_stand', cat:'sit_pelvis', name:'椅子からの立ち上がり', dur:6.0, peak:3.0 },
+    { id:'agura_hip', cat:'sit_pelvis', name:'あぐら・床座り', dur:6.0, peak:3.0 },
+    { id:'sciatica', cat:'sit_pelvis', name:'片足重心・お尻の張り', dur:6.0, peak:3.0 },
+    { id:'hip_pinch', cat:'hip_sports', name:'股関節の詰まり', dur:6.0, peak:3.0 },
+    { id:'golf_swing', cat:'hip_sports', name:'ゴルフスイング', dur:6.0, peak:5.04, dual:true, twoPhase:true },
+    { id:'trunk_twist', cat:'hip_sports', name:'体のひねり・振り返り', dur:6.0, peak:5.04, twoPhase:true, p1Label:'右ひねり', p2Label:'左ひねり' },
+    { id:'squat_valgus', cat:'hip_sports', name:'スクワット膝の内入り', dur:6.0, peak:3.0 },
+    { id:'runner_knee', cat:'hip_sports', name:'ランニング外膝', dur:6.0, peak:3.0 },
+    { id:'knee_in', cat:'leg_foot', name:'階段の上り・前もも', dur:6.0, peak:3.0 },
+    { id:'o_x_leg', cat:'leg_foot', name:'O脚・膝のねじれ', dur:6.0, peak:3.0 },
+    { id:'cramp', cat:'leg_foot', name:'足がつる・ふくらはぎ', dur:6.0, peak:3.0 },
+    { id:'flat_foot', cat:'leg_foot', name:'足首のねじれ・すね', dur:6.0, peak:3.0 },
+    { id:'heel_toe', cat:'leg_foot', name:'ヒール・つま先重心', dur:6.0, peak:3.0 },
+  ];
 
-const MOTIONS = [
-  { id:'desk', cat:'neck_shoulder', name:'首・肩こり', dur:6.0, peak:3.0 },
-  { id:'rounded_shoulder', cat:'neck_shoulder', name:'巻き肩・猫背', dur:6.0, peak:3.0 },
-  { id:'neck_crick', cat:'neck_shoulder', name:'寝違え・首のひねり', dur:6.0, peak:3.0 },
-  { id:'jaw_breath', cat:'neck_shoulder', name:'食いしばり・顎引き', dur:6.0, peak:3.0 },
-  { id:'rib_flare', cat:'neck_shoulder', name:'肋骨の開き・浅い呼吸', dur:6.0, peak:3.0 },
-  { id:'frozen_shoulder', cat:'arm_sleep', name:'腕が上がりにくい', dur:6.0, peak:3.0 },
-  { id:'back_hand', cat:'arm_sleep', name:'後ろ手が回らない', dur:6.0, peak:3.0 },
-  { id:'overhead_arch', cat:'arm_sleep', name:'バンザイで腰が反る', dur:6.0, peak:3.0 },
-  { id:'wrist_forearm', cat:'arm_sleep', name:'手首・ひじ・前腕', dur:6.0, peak:3.0 },
-  { id:'side_sleep', cat:'arm_sleep', name:'横向き寝の肩だるさ', dur:6.0, peak:3.0 },
-  { id:'swayback', cat:'waist_stand', name:'反り腰', dur:6.0, peak:3.0 },
-  { id:'forward_bend', cat:'waist_stand', name:'前かがみ腰・洗顔', dur:6.0, peak:3.0 },
-  { id:'heavy_lift', cat:'waist_stand', name:'重い物の持ち上げ', dur:7.0, peak:3.5 },
-  { id:'supine_gap', cat:'waist_stand', name:'仰向けで腰が浮く', dur:6.0, peak:3.0 },
-  { id:'side_carry', cat:'waist_stand', name:'抱っこ・片側カバン', dur:6.0, peak:3.0 },
-  { id:'sofa_slouch', cat:'sit_pelvis', name:'腰を丸めて座る・ソファー腰', dur:6.0, peak:3.0 },
-  { id:'sitting', cat:'sit_pelvis', name:'足組み・骨盤のねじれ', dur:6.0, peak:3.0 },
-  { id:'chair_stand', cat:'sit_pelvis', name:'椅子からの立ち上がり', dur:6.0, peak:3.0 },
-  { id:'agura_hip', cat:'sit_pelvis', name:'あぐら・床座り', dur:6.0, peak:3.0 },
-  { id:'sciatica', cat:'sit_pelvis', name:'片足重心・お尻の張り', dur:6.0, peak:3.0 },
-  { id:'hip_pinch', cat:'hip_sports', name:'股関節の詰まり', dur:6.0, peak:3.0 },
-  { id:'golf_swing', cat:'hip_sports', name:'ゴルフスイング', dur:6.0, peak:5.04, dual:true, twoPhase:true },
-  { id:'trunk_twist', cat:'hip_sports', name:'体のひねり・振り返り', dur:6.0, peak:5.04, twoPhase:true, p1Label:'右ひねり', p2Label:'左ひねり' },
-  { id:'squat_valgus', cat:'hip_sports', name:'スクワット膝の内入り', dur:6.0, peak:3.0 },
-  { id:'runner_knee', cat:'hip_sports', name:'ランニング外膝', dur:6.0, peak:3.0 },
-  { id:'knee_in', cat:'leg_foot', name:'階段の上り・前もも', dur:6.0, peak:3.0 },
-  { id:'o_x_leg', cat:'leg_foot', name:'O脚・膝のねじれ', dur:6.0, peak:3.0 },
-  { id:'cramp', cat:'leg_foot', name:'足がつる・ふくらはぎ', dur:6.0, peak:3.0 },
-  { id:'flat_foot', cat:'leg_foot', name:'足首のねじれ・すね', dur:6.0, peak:3.0 },
-  { id:'heel_toe', cat:'leg_foot', name:'ヒール・つま先重心', dur:6.0, peak:3.0 },
-];
+  const catPills = document.getElementById('cat-pills');
+  const mSelect = document.getElementById('m-select');
+  const mCount = document.getElementById('m-count');
+  const btnPrevM = document.getElementById('btn-prev-m');
+  const btnNextM = document.getElementById('btn-next-m');
+  const previewNote = document.getElementById('preview-note');
+  const btnJumpJb = document.getElementById('btn-jump-jb');
+  const modeSwitch = document.getElementById('mode-switch');
+  const modeBtnSpin = document.getElementById('mode-spin');
+  const modeBtnVid = document.getElementById('mode-video');
+  const stageSpin = document.getElementById('stage-spin');
+  const stageVid = document.getElementById('stage-video');
+  const videoControls = document.getElementById('video-controls');
+  const spinWrap = document.getElementById('spin-wrap');
+  const spinCanvas = document.getElementById('spin-canvas');
+  const sCtx = spinCanvas.getContext('2d');
+  const hudAngle = document.getElementById('hud-angle');
+  const hudZoom = document.getElementById('hud-zoom');
+  const spinLoading = document.getElementById('spin-loading');
+  const spinLoadTxt = document.getElementById('spin-load-txt');
+  const spinProg = document.getElementById('spin-prog');
+  const btnAutorot = document.getElementById('btn-autorot');
+  const vidAngleBar = document.getElementById('vid-angle-bar');
+  const videosRow = document.getElementById('videos-row');
+  const vboxBack = document.getElementById('vbox-back');
+  const vcapMain = document.getElementById('vcap-main');
+  const vsubMain = document.getElementById('vsub-main');
+  const vF = document.getElementById('gv-front');
+  const vB = document.getElementById('gv-back');
+  const btnPlay = document.getElementById('btn-play');
+  const btnPrev = document.getElementById('btn-prev');
+  const btnNext = document.getElementById('btn-next');
+  const phaseBar = document.getElementById('phase-bar');
+  const scrub = document.getElementById('scrub');
+  const readout = document.getElementById('readout');
+  const kPhase = document.getElementById('k-phase');
+  const kPel = document.getElementById('k-pelvis');
+  const kTho = document.getElementById('k-thorax');
+  const kXf = document.getElementById('k-xf');
+  const kBend = document.getElementById('k-bend');
+  const kExtras = [1,2,3,4].map(i => document.getElementById(`k-extra-${i}`));
+  const spdBtns = [...document.querySelectorAll('[data-spd]')];
+  const tabBtns = [...document.querySelectorAll('.tab-btn')];
+  const tabPanes = [...document.querySelectorAll('.tab-pane')];
+  const editorList = document.getElementById('editor-list');
+  const fasciaList = document.getElementById('fascia-list');
+  const ovGrid = document.getElementById('ov-grid');
+  const btnCopy = document.getElementById('btn-copy');
+  const btnCopyAll = document.getElementById('btn-copy-all');
+  const btnReset = document.getElementById('btn-reset');
+  const copyMsg = document.getElementById('copy-msg');
 
-const catPills = document.getElementById('cat-pills');
-const mSelect = document.getElementById('m-select');
-const mCount = document.getElementById('m-count');
-const btnPrevM = document.getElementById('btn-prev-m');
-const btnNextM = document.getElementById('btn-next-m');
-const modeBtn3d = document.getElementById('mode-3d');
-const modeBtnVid = document.getElementById('mode-video');
-const stage3d = document.getElementById('stage-3d');
-const stageVid = document.getElementById('stage-video');
-const canvas3d = document.getElementById('canvas-3d');
-const loading3d = document.getElementById('loading-3d');
-const pickPill = document.getElementById('pick-pill');
-const pickName = document.getElementById('pick-name');
-const pickVal = document.getElementById('pick-val');
-const btnFascia = document.getElementById('btn-fascia');
-const videosRow = document.getElementById('videos-row');
-const vboxBack = document.getElementById('vbox-back');
-const vcapMain = document.getElementById('vcap-main');
-const vsubMain = document.getElementById('vsub-main');
-const vF = document.getElementById('gv-front');
-const vB = document.getElementById('gv-back');
-const btnPlay = document.getElementById('btn-play');
-const btnPrev = document.getElementById('btn-prev');
-const btnNext = document.getElementById('btn-next');
-const phaseBar = document.getElementById('phase-bar');
-const scrub = document.getElementById('scrub');
-const readout = document.getElementById('readout');
-const kPhase = document.getElementById('k-phase');
-const kPel = document.getElementById('k-pelvis');
-const kTho = document.getElementById('k-thorax');
-const kXf = document.getElementById('k-xf');
-const kBend = document.getElementById('k-bend');
-const kExtras = [1,2,3,4].map(i => document.getElementById(`k-extra-${i}`));
-const spdBtns = [...document.querySelectorAll('[data-spd]')];
-const tabBtns = [...document.querySelectorAll('.tab-btn')];
-const tabPanes = [...document.querySelectorAll('.tab-pane')];
-const editorList = document.getElementById('editor-list');
-const fasciaList = document.getElementById('fascia-list');
-const ovGrid = document.getElementById('ov-grid');
-const btnCopy = document.getElementById('btn-copy');
-const btnCopyAll = document.getElementById('btn-copy-all');
-const btnReset = document.getElementById('btn-reset');
-const copyMsg = document.getElementById('copy-msg');
+  let summary = null;
+  let curCat = 'all';
+  let curId = 'jaw_breath';
+  let curMode = 'spin'; // 'spin' | 'video'
+  let vidAngle = 'right3q'; // 'front' | 'right3q' | 'back' | 'left3q'
+  let curTime = 3.0;
+  let isPlaying = true;
+  let dragging = false;
+  let curSpeed = 1.0;
 
-let summary = null;
-let curCat = 'all';
-let curId = 'jaw_breath';
-let curMode = '3d'; // '3d' | 'video'
-let curTime = 3.0;  // start cleanly at peak load for instant visual clarity
-let isPlaying = false;
-let dragging = false;
-let curSpeed = 1.0;
-let fasciaOn = true;
-let lastFrameTs = performance.now();
+  // Photoreal 360° Turntable state
+  const turnImgs = new Array(N_TURN).fill(null);
+  let loadedCount = 0;
+  let turnStarted = false;
+  let angleDeg = 0;
+  let velDeg = 0;
+  let autoRot = false;
+  let zoom = 1.0;
+  let panX = 0, panY = 0;
 
-function loadEdits() {
-  try { return JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; }
-  catch { return {}; }
-}
-function saveEdits(ed) { try { localStorage.setItem(STORE_KEY, JSON.stringify(ed)); } catch {} }
-let edits = loadEdits();
+  function loadEdits() {
+    try { return JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; }
+    catch { return {}; }
+  }
+  function saveEdits(ed) { try { localStorage.setItem(STORE_KEY, JSON.stringify(ed)); } catch {} }
+  let edits = loadEdits();
 
-const viewer = new Anatomy360Viewer(canvas3d, {
-  onReady: () => {
-    loading3d.classList.add('is-hidden');
-    sync3DOverrides();
+  function getMotion(id) { return MOTIONS.find(m => m.id === id) || MOTIONS[0]; }
+  function filteredList() { return curCat === 'all' ? MOTIONS : MOTIONS.filter(m => m.cat === curCat); }
+  function stateLabel(s) { return s === 'red' ? '赤（短く緊張）' : (s === 'blue' ? '青（引き伸ばし）' : '中立'); }
+
+  function angleNameJa(deg) {
+    const d = ((deg % 360) + 360) % 360;
+    if (d < 22.5 || d >= 337.5) return '正面';
+    if (d < 67.5) return '右斜め前';
+    if (d < 112.5) return '右側面';
+    if (d < 157.5) return '右斜め後ろ';
+    if (d < 202.5) return '背面';
+    if (d < 247.5) return '左斜め後ろ';
+    if (d < 292.5) return '左側面';
+    return '左斜め前';
+  }
+
+  function startTurnPreload() {
+    if (turnStarted) return;
+    turnStarted = true;
+    for (let i = 0; i < N_TURN; i++) {
+      const img = new Image();
+      const idx = i;
+      img.onload = () => {
+        turnImgs[idx] = img;
+        loadedCount++;
+        const pct = (loadedCount / N_TURN * 100).toFixed(0);
+        spinLoadTxt.textContent = `高精細360°フレーム読込中… ${loadedCount} / ${N_TURN}`;
+        spinProg.style.width = `${pct}%`;
+        if (loadedCount === 1 || idx === currentFrameIdx()) drawTurnFrame();
+        if (loadedCount >= N_TURN) {
+          spinLoading.classList.add('is-hidden');
+          drawTurnFrame();
+        }
+      };
+      img.src = `turntables/jaw_breath_360/f_${String(i).padStart(2,'0')}.webp?v=${VER}`;
+    }
+  }
+
+  function currentFrameIdx() {
+    const norm = ((angleDeg % 360) + 360) % 360;
+    return Math.floor((norm / 360) * N_TURN) % N_TURN;
+  }
+
+  function drawTurnFrame() {
+    const cw = spinCanvas.width, ch = spinCanvas.height;
+    sCtx.fillStyle = '#091110';
+    sCtx.fillRect(0, 0, cw, ch);
+    const targetIdx = currentFrameIdx();
+    let img = turnImgs[targetIdx];
+    if (!img) {
+      for (let d = 1; d < N_TURN; d++) {
+        if (turnImgs[(targetIdx + d) % N_TURN]) { img = turnImgs[(targetIdx + d) % N_TURN]; break; }
+        if (turnImgs[(targetIdx - d + N_TURN) % N_TURN]) { img = turnImgs[(targetIdx - d + N_TURN) % N_TURN]; break; }
+      }
+    }
+    if (img) {
+      const dw = cw * zoom, dh = ch * zoom;
+      // Focus zoom upward toward jaw/temporalis center (~y=0.38)
+      const anchorY = zoom > 1.01 ? (0.37 * ch - 0.37 * dh) : 0;
+      const maxPx = (dw - cw) * 0.5;
+      const maxPy = Math.max(0, (dh - ch) * 0.5);
+      panX = Math.max(-maxPx, Math.min(maxPx, panX));
+      panY = Math.max(-maxPy * 1.4, Math.min(maxPy * 1.4, panY));
+      const x = (cw - dw) * 0.5 + panX;
+      const y = anchorY + panY;
+      sCtx.drawImage(img, x, y, dw, dh);
+    }
+    const dispDeg = Math.round(((angleDeg % 360) + 360) % 360) % 360;
+    hudAngle.textContent = `${dispDeg}° ${angleNameJa(dispDeg)}`;
+    hudZoom.textContent = `${zoom.toFixed(1)}x`;
+  }
+
+  function setAngle(deg) {
+    angleDeg = ((deg % 360) + 360) % 360;
+    velDeg = 0;
+    drawTurnFrame();
+    document.querySelectorAll('#spin-presets [data-ang]').forEach(b => {
+      const target = parseFloat(b.dataset.ang);
+      const diff = Math.min(Math.abs(angleDeg - target), 360 - Math.abs(angleDeg - target));
+      b.classList.toggle('is-on', diff < 12);
+    });
+  }
+
+  function setZoom(z) {
+    zoom = Math.max(1.0, Math.min(2.6, z));
+    if (zoom <= 1.01) { panX = 0; panY = 0; }
+    drawTurnFrame();
+    document.querySelectorAll('#zoom-btns [data-zoom]').forEach(b => {
+      b.classList.toggle('is-on', Math.abs(parseFloat(b.dataset.zoom) - zoom) < 0.15);
+    });
+  }
+
+  // Smooth drag spin + inertia + wheel zoom
+  let pDown = false, lastX = 0, lastY = 0, lastMoveT = 0;
+  spinWrap.addEventListener('pointerdown', (e) => {
+    pDown = true; autoRot = false; btnAutorot.classList.remove('is-on');
+    lastX = e.clientX; lastY = e.clientY; lastMoveT = performance.now(); velDeg = 0;
+    spinWrap.setPointerCapture(e.pointerId);
+  });
+  spinWrap.addEventListener('pointermove', (e) => {
+    if (!pDown) return;
+    const dx = e.clientX - lastX;
+    const dy = e.clientY - lastY;
+    const now = performance.now();
+    const dt = Math.max(1, now - lastMoveT);
+    lastX = e.clientX; lastY = e.clientY; lastMoveT = now;
+    if (zoom > 1.15 && Math.abs(dy) > Math.abs(dx) * 1.2) {
+      panY += dy * 1.8;
+    } else {
+      const stepDeg = dx * (360 / Math.max(240, spinWrap.clientWidth * 0.92));
+      angleDeg = ((angleDeg + stepDeg) % 360 + 360) % 360;
+      velDeg = (stepDeg / dt) * 16.0;
+    }
+    drawTurnFrame();
+  });
+  const endDrag = () => { pDown = false; };
+  spinWrap.addEventListener('pointerup', endDrag);
+  spinWrap.addEventListener('pointercancel', endDrag);
+  spinWrap.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    setZoom(zoom + (e.deltaY < 0 ? 0.25 : -0.25));
+  }, { passive: false });
+
+  document.querySelectorAll('#spin-presets [data-ang]').forEach(b => {
+    b.addEventListener('click', () => { autoRot = false; btnAutorot.classList.remove('is-on'); setAngle(parseFloat(b.dataset.ang)); });
+  });
+  btnAutorot.addEventListener('click', () => {
+    autoRot = !autoRot;
+    btnAutorot.classList.toggle('is-on', autoRot);
+  });
+  document.querySelectorAll('#zoom-btns [data-zoom]').forEach(b => {
+    b.addEventListener('click', () => setZoom(parseFloat(b.dataset.zoom)));
+  });
+
+  function videoUrl(m) {
+    if (m.id === 'golf_swing') return `videos/after_golf_swing.mp4?v=3`;
+    if (m.id === 'jaw_breath') {
+      if (vidAngle === 'front') return `videos/jaw_breath_front.mp4?v=${VER}`;
+      if (vidAngle === 'back') return `videos/jaw_breath_back.mp4?v=${VER}`;
+      return `videos/jaw_breath.mp4?v=${VER}`;
+    }
+    return `../anatomy-pro-studio/videos/${m.id}.mp4?v=${VER}`;
+  }
+  function posterUrl(m) {
+    if (m.id === 'golf_swing') return `images/poster_golf_swing.webp?v=3`;
+    if (m.id === 'jaw_breath') return `videos/jaw_breath_poster.webp?v=${VER}`;
+    return `../anatomy-pro-studio/videos/${m.id}_poster.webp?v=${VER}`;
+  }
+
+  function setMode(mode) {
     const m = getMotion(curId);
-    viewer.applyMotionState(curId, timeToPhi(m, curTime), true);
-  },
-  onMuscleSelect: (info) => {
-    if (!info) { pickPill.classList.remove('is-on'); return; }
-    pickName.textContent = info.label;
-    pickName.style.color = info.color;
-    const sgn = info.pct >= 0 ? '+' : '';
-    pickVal.textContent = `${sgn}${info.pct.toFixed(1)}% · ${info.state}`;
-    pickPill.classList.add('is-on');
-  },
-});
-
-function getMotion(id) { return MOTIONS.find(m => m.id === id) || MOTIONS[0]; }
-function filteredList() { return curCat === 'all' ? MOTIONS : MOTIONS.filter(m => m.cat === curCat); }
-function stateLabel(s) { return s === 'red' ? '赤（短く緊張）' : (s === 'blue' ? '青（引き伸ばし）' : '中立'); }
-
-function videoUrl(m) {
-  if (m.id === 'golf_swing') return `videos/after_golf_swing.mp4?v=3`;
-  if (m.id === 'jaw_breath') return `videos/jaw_breath.mp4?v=${VER}`;
-  return `../anatomy-pro-studio/videos/${m.id}.mp4?v=${VER}`;
-}
-function posterUrl(m) {
-  if (m.id === 'golf_swing') return `images/poster_golf_swing.webp?v=3`;
-  if (m.id === 'jaw_breath') return `videos/jaw_breath_poster.webp?v=${VER}`;
-  return `../anatomy-pro-studio/videos/${m.id}_poster.webp?v=${VER}`;
-}
-
-function sync3DOverrides() {
-  const mEd = edits[curId] || {};
-  const map = {};
-  Object.keys(mEd).forEach(k => { if (mEd[k].peak) map[k] = mEd[k].peak; });
-  viewer.setOverrides(map);
-}
-
-function setMode(mode) {
-  curMode = mode;
-  const is3d = mode === '3d';
-  stage3d.style.display = is3d ? '' : 'none';
-  stageVid.style.display = is3d ? 'none' : '';
-  modeBtn3d.classList.toggle('is-on', is3d);
-  modeBtn3d.setAttribute('aria-selected', String(is3d));
-  modeBtnVid.classList.toggle('is-on', !is3d);
-  modeBtnVid.setAttribute('aria-selected', String(!is3d));
-  if (is3d) {
-    vF.pause(); vB.pause();
-    viewer.resize();
-    viewer.applyMotionState(curId, timeToPhi(getMotion(curId), curTime), false);
-  } else {
-    loadVideoSrc(getMotion(curId));
-    seekMedia(curTime);
-    if (isPlaying) { vF.play().catch(() => {}); if (getMotion(curId).dual) vB.play().catch(() => {}); }
+    if (mode === 'spin' && !m.has360) mode = 'video';
+    curMode = mode;
+    const isSpin = mode === 'spin';
+    stageSpin.style.display = isSpin ? '' : 'none';
+    stageVid.style.display = isSpin ? 'none' : '';
+    videoControls.style.display = isSpin ? 'none' : '';
+    modeBtnSpin.classList.toggle('is-on', isSpin);
+    modeBtnSpin.setAttribute('aria-selected', String(isSpin));
+    modeBtnVid.classList.toggle('is-on', !isSpin);
+    modeBtnVid.setAttribute('aria-selected', String(!isSpin));
+    if (isSpin) {
+      vF.pause(); vB.pause();
+      startTurnPreload();
+      drawTurnFrame();
+      renderTelemetry(m.peak);
+    } else {
+      loadVideoSrc(m);
+      vF.currentTime = curTime;
+      if (m.dual) vB.currentTime = curTime;
+      if (isPlaying) { vF.play().catch(() => {}); if (m.dual) vB.play().catch(() => {}); }
+    }
   }
-}
 
-function buildCatPills() {
-  catPills.innerHTML = CATS.map(c =>
-    `<button type="button" class="cat-btn ${c.key===curCat?'is-on':''}" data-cat="${c.key}">${c.label}</button>`
-  ).join('');
-  catPills.querySelectorAll('button').forEach(b => {
-    b.addEventListener('click', () => {
-      curCat = b.dataset.cat;
-      const list = filteredList();
-      if (!list.some(m => m.id === curId)) curId = list[0].id;
-      buildCatPills();
-      buildSelect();
-      loadMotion(curId);
-    });
-  });
-}
-
-function buildSelect() {
-  const list = filteredList();
-  mSelect.innerHTML = list.map(m => {
-    const idx = MOTIONS.findIndex(x => x.id === m.id) + 1;
-    return `<option value="${m.id}" ${m.id===curId?'selected':''}>${String(idx).padStart(2,'0')}. ${m.name}</option>`;
-  }).join('');
-  const globalIdx = MOTIONS.findIndex(x => x.id === curId) + 1;
-  mCount.textContent = `${globalIdx} / ${MOTIONS.length}`;
-}
-
-function buildOverview() {
-  ovGrid.innerHTML = MOTIONS.map((m, i) => `
-    <button type="button" class="ov-card ${m.id===curId?'is-cur':''}" data-oid="${m.id}">
-      <img src="${posterUrl(m)}" alt="${m.name}" loading="lazy" />
-      <div class="ov-cap">${String(i+1).padStart(2,'0')}. ${m.name}</div>
-    </button>
-  `).join('');
-  ovGrid.querySelectorAll('button').forEach(b => {
-    b.addEventListener('click', () => {
-      curCat = 'all';
-      buildCatPills();
-      loadMotion(b.dataset.oid);
-      tabBtns[0].click();
-    });
-  });
-}
-
-function buildPhaseButtons(m) {
-  let items;
-  if (m.id === 'golf_swing') {
-    items = [['address','アドレス',0.0],['top','トップ',2.75],['transition','切り返し',3.50],['impact','インパクト',5.04]];
-  } else if (m.twoPhase) {
-    items = [['start','正面',0.0],['p1',m.p1Label||'局面1',2.75],['mid','切替',3.50],['p2',m.p2Label||'局面2',5.04]];
-  } else {
-    items = [['start','開始',0.0],['mid','途中',m.dur*0.24],['peak','最大負荷',m.peak],['ret','戻り',m.dur*0.76]];
+  function setVideoAngle(ang) {
+    vidAngle = ang;
+    const m = getMotion(curId);
+    if (!m.multiAngle) return;
+    const prevT = vF.currentTime || curTime || 0;
+    const wasPlaying = isPlaying;
+    document.querySelectorAll('#vid-angle-bar [data-vang]').forEach(b => b.classList.toggle('is-on', b.dataset.vang === ang));
+    vF.classList.toggle('is-mirrored', ang === 'left3q');
+    vcapMain.textContent = `食いしばり・顎引き（${{front:'正面',right3q:'右斜め前',back:'背面',left3q:'左斜め前'}[ang]}）`;
+    const newSrc = videoUrl(m);
+    if (vF.getAttribute('src') !== newSrc) {
+      vF.src = newSrc;
+      vF.playbackRate = curSpeed;
+      vF.addEventListener('loadedmetadata', () => {
+        vF.currentTime = Math.min(vF.duration - 0.05, prevT);
+        if (wasPlaying) vF.play().catch(() => {});
+      }, { once: true });
+    } else {
+      vF.currentTime = prevT;
+      if (wasPlaying) vF.play().catch(() => {});
+    }
   }
-  phaseBar.innerHTML = items.map(([k, lbl, sec]) =>
-    `<button type="button" class="btn" data-sec="${sec}" data-pk="${k}">${lbl}</button>`
-  ).join('');
-  phaseBar.querySelectorAll('button').forEach(b => {
-    b.addEventListener('click', () => { pauseAll(); seekAll(parseFloat(b.dataset.sec)||0); });
-  });
-}
 
-function timeToPhi(m, t) {
-  if (m.twoPhase) {
-    if (t < 2.667) return Math.max(0, Math.min(1, t / 2.667));
-    if (t < 2.917) return 1.0;
-    if (t < 4.750) return 1.0 + Math.max(0, Math.min(1, (t - 2.917) / (4.750 - 2.917)));
-    if (t < 5.500) return 2.0;
+  document.querySelectorAll('#vid-angle-bar [data-vang]').forEach(b => {
+    b.addEventListener('click', () => setVideoAngle(b.dataset.vang));
+  });
+
+  // Horizontal swipe on video switches between the 4 camera angles smoothly
+  let vDownX = 0;
+  const angOrder = ['front', 'right3q', 'back', 'left3q'];
+  vF.addEventListener('pointerdown', (e) => { vDownX = e.clientX; });
+  vF.addEventListener('pointerup', (e) => {
+    const m = getMotion(curId);
+    if (!m.multiAngle) return;
+    const dx = e.clientX - vDownX;
+    if (Math.abs(dx) > 45) {
+      const idx = angOrder.indexOf(vidAngle);
+      const next = angOrder[(idx + (dx < 0 ? 1 : -1) + angOrder.length) % angOrder.length];
+      setVideoAngle(next);
+    }
+  });
+
+  function buildCatPills() {
+    catPills.innerHTML = CATS.map(c =>
+      `<button type="button" class="cat-btn ${c.key===curCat?'is-on':''}" data-cat="${c.key}">${c.label}</button>`
+    ).join('');
+    catPills.querySelectorAll('button').forEach(b => {
+      b.addEventListener('click', () => {
+        curCat = b.dataset.cat;
+        const list = filteredList();
+        if (!list.some(m => m.id === curId)) curId = list[0].id;
+        buildCatPills();
+        buildSelect();
+        loadMotion(curId);
+      });
+    });
+  }
+
+  function buildSelect() {
+    const list = filteredList();
+    mSelect.innerHTML = list.map(m => {
+      const idx = MOTIONS.findIndex(x => x.id === m.id) + 1;
+      const badge = m.has360 ? ' ★360°' : '';
+      return `<option value="${m.id}" ${m.id===curId?'selected':''}>${String(idx).padStart(2,'0')}. ${m.name}${badge}</option>`;
+    }).join('');
+    const globalIdx = MOTIONS.findIndex(x => x.id === curId) + 1;
+    mCount.textContent = `${globalIdx} / ${MOTIONS.length}`;
+  }
+
+  function buildOverview() {
+    ovGrid.innerHTML = MOTIONS.map((m, i) => `
+      <button type="button" class="ov-card ${m.id===curId?'is-cur':''}" data-oid="${m.id}">
+        <img src="${posterUrl(m)}" alt="${m.name}" loading="lazy" />
+        <div class="ov-cap">${String(i+1).padStart(2,'0')}. ${m.name}${m.has360?' ★360°':''}</div>
+      </button>
+    `).join('');
+    ovGrid.querySelectorAll('button').forEach(b => {
+      b.addEventListener('click', () => {
+        curCat = 'all';
+        buildCatPills();
+        loadMotion(b.dataset.oid);
+        tabBtns[0].click();
+      });
+    });
+  }
+
+  function buildPhaseButtons(m) {
+    let items;
+    if (m.id === 'golf_swing') {
+      items = [['address','アドレス',0.0],['top','トップ',2.75],['transition','切り返し',3.50],['impact','インパクト',5.04]];
+    } else if (m.twoPhase) {
+      items = [['start','正面',0.0],['p1',m.p1Label||'局面1',2.75],['mid','切替',3.50],['p2',m.p2Label||'局面2',5.04]];
+    } else {
+      items = [['start','開始',0.0],['mid','途中',m.dur*0.24],['peak','最大負荷',m.peak],['ret','戻り',m.dur*0.76]];
+    }
+    phaseBar.innerHTML = items.map(([k, lbl, sec]) =>
+      `<button type="button" class="btn" data-sec="${sec}" data-pk="${k}">${lbl}</button>`
+    ).join('');
+    phaseBar.querySelectorAll('button').forEach(b => {
+      b.addEventListener('click', () => { pauseBoth(); seekBoth(parseFloat(b.dataset.sec)||0); });
+    });
+  }
+
+  function timeToPhi(m, t) {
+    if (m.twoPhase) {
+      if (t < 2.667) return Math.max(0, Math.min(1, t / 2.667));
+      if (t < 2.917) return 1.0;
+      if (t < 4.750) return 1.0 + Math.max(0, Math.min(1, (t - 2.917) / (4.750 - 2.917)));
+      if (t < 5.500) return 2.0;
+      return 0.0;
+    }
+    const dur = m.dur || 6.0;
+    const hold0 = 4 / FPS, holdEnd = 4 / FPS, holdPk = 18 / FPS;
+    const fwdDur = (dur - hold0 - holdPk - holdEnd) / 2;
+    if (t <= hold0) return 0.0;
+    if (t <= hold0 + fwdDur) return (t - hold0) / fwdDur;
+    if (t <= hold0 + fwdDur + holdPk) return 1.0;
+    if (t <= dur - holdEnd) return Math.max(0, 1.0 - (t - (hold0 + fwdDur + holdPk)) / fwdDur);
     return 0.0;
   }
-  const dur = m.dur || 6.0;
-  const hold0 = 4 / FPS, holdEnd = 4 / FPS, holdPk = 18 / FPS;
-  const fwdDur = (dur - hold0 - holdPk - holdEnd) / 2;
-  if (t <= hold0) return 0.0;
-  if (t <= hold0 + fwdDur) return (t - hold0) / fwdDur;
-  if (t <= hold0 + fwdDur + holdPk) return 1.0;
-  if (t <= dur - holdEnd) return Math.max(0, 1.0 - (t - (hold0 + fwdDur + holdPk)) / fwdDur);
-  return 0.0;
-}
 
-function phaseName(m, t) {
-  if (m.id === 'golf_swing') {
-    if (t >= 5.50) return 'リセット';
-    if (t < 0.25) return 'アドレス';
-    if (t < 2.64) return '振り上げ中';
-    if (t < 2.94) return 'トップ';
-    if (t < 4.72) return '切り返し〜ダウン';
-    return 'インパクト';
+  function phaseName(m, t) {
+    if (m.id === 'golf_swing') {
+      if (t >= 5.50) return 'リセット';
+      if (t < 0.25) return 'アドレス';
+      if (t < 2.64) return '振り上げ中';
+      if (t < 2.94) return 'トップ';
+      if (t < 4.72) return '切り返し〜ダウン';
+      return 'インパクト';
+    }
+    if (m.twoPhase) {
+      if (t >= 5.50) return 'リセット';
+      if (t < 0.25) return '正面';
+      if (t < 2.64) return `${m.p1Label}へ`;
+      if (t < 2.94) return m.p1Label;
+      if (t < 4.72) return `${m.p2Label}へ`;
+      return m.p2Label;
+    }
+    const phi = timeToPhi(m, t);
+    if (phi < 0.08) return '開始（中立）';
+    if (phi > 0.92) return '最大負荷';
+    return t < m.peak ? '動作中' : '戻り中';
   }
-  if (m.twoPhase) {
-    if (t >= 5.50) return 'リセット';
-    if (t < 0.25) return '正面';
-    if (t < 2.64) return `${m.p1Label}へ`;
-    if (t < 2.94) return m.p1Label;
-    if (t < 4.72) return `${m.p2Label}へ`;
-    return m.p2Label;
+
+  function defaultState(val) {
+    return val <= -1.2 ? 'red' : (val >= 1.2 ? 'blue' : 'neu');
   }
-  const phi = timeToPhi(m, t);
-  if (phi < 0.08) return '開始（中立）';
-  if (phi > 0.92) return '最大負荷';
-  return t < m.peak ? '動作中' : '戻り中';
-}
 
-function defaultState(val) {
-  return val <= -1.2 ? 'red' : (val >= 1.2 ? 'blue' : 'neu');
-}
-
-function buildEditor() {
-  const md = summary && summary.motions[curId];
-  if (!md) { editorList.innerHTML = '<p class="ed-hint">データを読み込み中です…</p>'; return; }
-  const mEd = edits[curId] || {};
-  const eccSet = new Set(md.eccentric_muscles || []);
-  const keys = Object.keys(md.muscles);
-  editorList.innerHTML = keys.map(mid => {
-    const info = md.muscles[mid];
-    const pkVal = info.strain_pct[info.strain_pct.length - 1];
-    const defPeak = defaultState(pkVal);
-    const cur = mEd[mid] || {};
-    const sel = cur.peak || defPeak;
-    const memo = cur.memo || '';
-    const changed = (sel !== defPeak) || memo.trim().length > 0;
-    const eccHtml = eccSet.has(mid) ? '<span class="ecc-badge">ブレーキ負荷</span>' : '';
-    return `
-      <div class="m-card ${changed?'is-edited':''}" id="mc-${mid}">
-        <div class="m-top"><span>${info.label_ja}${eccHtml}</span><span class="m-pct neu" id="mp-${mid}">0.0%</span></div>
-        <div class="m-bar"><div class="m-bar-fill" id="mb-${mid}" style="width:0%;"></div></div>
-        <div class="m-edit-grid">
-          <div class="ph-box"><span>ピーク時の色</span>
-            <div class="seg-grp" data-mid="${mid}">
-              <button type="button" class="seg ${sel==='red'?'on-red':''}" data-val="red">赤</button>
-              <button type="button" class="seg ${sel==='neu'?'on-neu':''}" data-val="neu">中</button>
-              <button type="button" class="seg ${sel==='blue'?'on-blue':''}" data-val="blue">青</button>
+  function buildEditor() {
+    const md = summary && summary.motions[curId];
+    if (!md) { editorList.innerHTML = '<p class="ed-hint">データを読み込み中です…</p>'; return; }
+    const mEd = edits[curId] || {};
+    const eccSet = new Set(md.eccentric_muscles || []);
+    const keys = Object.keys(md.muscles);
+    editorList.innerHTML = keys.map(mid => {
+      const info = md.muscles[mid];
+      const pkVal = info.strain_pct[info.strain_pct.length - 1];
+      const defPeak = defaultState(pkVal);
+      const cur = mEd[mid] || {};
+      const sel = cur.peak || defPeak;
+      const memo = cur.memo || '';
+      const changed = (sel !== defPeak) || memo.trim().length > 0;
+      const eccHtml = eccSet.has(mid) ? '<span class="ecc-badge">ブレーキ負荷</span>' : '';
+      return `
+        <div class="m-card ${changed?'is-edited':''}" id="mc-${mid}">
+          <div class="m-top"><span>${info.label_ja}${eccHtml}</span><span class="m-pct neu" id="mp-${mid}">0.0%</span></div>
+          <div class="m-bar"><div class="m-bar-fill" id="mb-${mid}" style="width:0%;"></div></div>
+          <div class="m-edit-grid">
+            <div class="ph-box"><span>ピーク時の色</span>
+              <div class="seg-grp" data-mid="${mid}">
+                <button type="button" class="seg ${sel==='red'?'on-red':''}" data-val="red">赤</button>
+                <button type="button" class="seg ${sel==='neu'?'on-neu':''}" data-val="neu">中</button>
+                <button type="button" class="seg ${sel==='blue'?'on-blue':''}" data-val="blue">青</button>
+              </div>
             </div>
           </div>
-        </div>
-        <input type="text" class="m-memo" data-memo="${mid}" value="${memo.replace(/"/g,'&quot;')}" placeholder="メモ（例：もう少し早めに赤く）" />
-      </div>`;
-  }).join('');
+          <input type="text" class="m-memo" data-memo="${mid}" value="${memo.replace(/"/g,'&quot;')}" placeholder="メモ（例：もう少し早めに赤く）" />
+        </div>`;
+    }).join('');
 
-  editorList.querySelectorAll('.seg-grp button').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const mid = btn.closest('.seg-grp').dataset.mid;
-      edits[curId] = edits[curId] || {};
-      edits[curId][mid] = edits[curId][mid] || {};
-      edits[curId][mid].peak = btn.dataset.val;
-      saveEdits(edits);
-      sync3DOverrides();
-      buildEditor();
-      renderTelemetry(curTime);
+    editorList.querySelectorAll('.seg-grp button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const mid = btn.closest('.seg-grp').dataset.mid;
+        edits[curId] = edits[curId] || {};
+        edits[curId][mid] = edits[curId][mid] || {};
+        edits[curId][mid].peak = btn.dataset.val;
+        saveEdits(edits);
+        buildEditor();
+        renderTelemetry(curMode === 'spin' ? getMotion(curId).peak : (vF.currentTime || 0));
+      });
     });
-  });
-  editorList.querySelectorAll('.m-memo').forEach(inp => {
-    inp.addEventListener('input', () => {
-      const mid = inp.dataset.memo;
-      edits[curId] = edits[curId] || {};
-      edits[curId][mid] = edits[curId][mid] || {};
-      edits[curId][mid].memo = inp.value;
-      saveEdits(edits);
-      const card = document.getElementById(`mc-${mid}`);
-      const md2 = summary.motions[curId].muscles[mid];
-      const defP = defaultState(md2.strain_pct[md2.strain_pct.length - 1]);
-      const cur = edits[curId][mid];
-      if (card) card.classList.toggle('is-edited', ((cur.peak||defP)!==defP) || (cur.memo||'').trim().length>0);
+    editorList.querySelectorAll('.m-memo').forEach(inp => {
+      inp.addEventListener('input', () => {
+        const mid = inp.dataset.memo;
+        edits[curId] = edits[curId] || {};
+        edits[curId][mid] = edits[curId][mid] || {};
+        edits[curId][mid].memo = inp.value;
+        saveEdits(edits);
+        const card = document.getElementById(`mc-${mid}`);
+        const md2 = summary.motions[curId].muscles[mid];
+        const defP = defaultState(md2.strain_pct[md2.strain_pct.length - 1]);
+        const cur = edits[curId][mid];
+        if (card) card.classList.toggle('is-edited', ((cur.peak||defP)!==defP) || (cur.memo||'').trim().length>0);
+      });
     });
-  });
-}
-
-function renderTelemetry(t) {
-  const m = getMotion(curId);
-  const dur = m.dur || 6.0;
-  const clamped = Math.max(0, Math.min(dur, t));
-  if (!dragging) scrub.value = clamped.toFixed(2);
-  const fr = Math.min(Math.round(dur * FPS) - 1, Math.round(clamped * FPS));
-  readout.textContent = `f=${fr} · ${clamped.toFixed(2)}s / ${dur.toFixed(2)}s`;
-  kPhase.textContent = phaseName(m, clamped);
-
-  const md = summary && summary.motions[curId];
-  if (!md) return;
-  const phi = timeToPhi(m, clamped);
-  const idx = Math.max(0, Math.min(md.phis.length - 1, Math.round((phi / md.phi_max) * (md.phis.length - 1))));
-
-  const showKin = Array.isArray(md.kinematics) && md.kinematics[idx];
-  kExtras.forEach(el => el.style.display = showKin ? '' : 'none');
-  if (showKin) {
-    const kin = md.kinematics[idx];
-    const fy = v => v === 0 ? '0°' : (v > 0 ? `右${v.toFixed(0)}°` : `左${Math.abs(v).toFixed(0)}°`);
-    kPel.textContent = fy(kin.pelvis_right_yaw_deg);
-    kTho.textContent = fy(kin.thorax_right_yaw_deg);
-    kXf.textContent = `${kin.x_factor_deg > 0 ? '+' : ''}${kin.x_factor_deg.toFixed(0)}°`;
-    kBend.textContent = `${kin.spine_right_bend_deg > 0 ? '右' : (kin.spine_right_bend_deg < 0 ? '左' : '')}${Math.abs(kin.spine_right_bend_deg).toFixed(0)}°`;
   }
 
-  Object.keys(md.muscles).forEach(mid => {
-    const info = md.muscles[mid];
-    const mp = document.getElementById(`mp-${mid}`);
-    const mb = document.getElementById(`mb-${mid}`);
-    if (!mp || !mb) return;
-    const v = info.strain_pct[idx];
-    const st = v <= -1.2 ? 'short' : (v >= 1.2 ? 'long' : 'neu');
-    const stJa = st === 'short' ? '短く緊張' : (st === 'long' ? '引き伸ばし' : '中立');
-    mp.textContent = `${v >= 0 ? '+' : ''}${v.toFixed(1)}%（${stJa}）`;
-    mp.className = `m-pct ${st}`;
-    mb.style.width = `${Math.min(100, Math.abs(v) / 25 * 100).toFixed(1)}%`;
-    mb.style.background = st === 'short' ? '#C8363B' : (st === 'long' ? '#5A82A8' : 'rgba(244,239,230,0.24)');
-  });
+  function renderTelemetry(t) {
+    const m = getMotion(curId);
+    const dur = m.dur || 6.0;
+    const clamped = Math.max(0, Math.min(dur, t));
+    if (!dragging) scrub.value = clamped.toFixed(2);
+    const fr = Math.min(Math.round(dur * FPS) - 1, Math.round(clamped * FPS));
+    readout.textContent = `f=${fr} · ${clamped.toFixed(2)}s / ${dur.toFixed(2)}s`;
+    kPhase.textContent = phaseName(m, clamped);
 
-  fasciaList.innerHTML = Object.keys(md.meridian_curves).map(mk => {
-    const val = md.meridian_curves[mk][idx] || 0;
-    const lbl = summary.meridian_labels_ja[mk] || mk;
-    const col = val >= 45 ? '#E5C882' : (val >= 28 ? '#8CE0B3' : '#5A82A8');
-    return `<div class="f-row"><div class="f-head"><span>${lbl}</span><span class="f-val" style="color:${col};">${val.toFixed(0)} / 100</span></div><div class="m-bar"><div class="m-bar-fill" style="width:${Math.min(100,val).toFixed(1)}%;background:${col};"></div></div></div>`;
-  }).join('');
-}
+    const md = summary && summary.motions[curId];
+    if (!md) return;
+    const phi = timeToPhi(m, clamped);
+    const idx = Math.max(0, Math.min(md.phis.length - 1, Math.round((phi / md.phi_max) * (md.phis.length - 1))));
 
-function loadVideoSrc(m) {
-  if (m.dual) {
-    videosRow.classList.remove('is-single');
-    vboxBack.style.display = '';
-    vcapMain.textContent = '正面ビュー';
-    vsubMain.textContent = '画面左＝右わき腹';
-    vB.src = `videos/after_golf_swing_back.mp4?v=3`;
-    vB.poster = `images/poster_golf_swing_back.webp?v=3`;
-    vB.playbackRate = curSpeed;
-  } else {
-    videosRow.classList.add('is-single');
-    vboxBack.style.display = 'none';
-    vB.pause();
-    vcapMain.textContent = m.name;
-    vsubMain.textContent = m.twoPhase ? '2局面連続' : '往復ループ';
+    const showKin = Array.isArray(md.kinematics) && md.kinematics[idx];
+    kExtras.forEach(el => el.style.display = showKin ? '' : 'none');
+    if (showKin) {
+      const kin = md.kinematics[idx];
+      const fy = v => v === 0 ? '0°' : (v > 0 ? `右${v.toFixed(0)}°` : `左${Math.abs(v).toFixed(0)}°`);
+      kPel.textContent = fy(kin.pelvis_right_yaw_deg);
+      kTho.textContent = fy(kin.thorax_right_yaw_deg);
+      kXf.textContent = `${kin.x_factor_deg > 0 ? '+' : ''}${kin.x_factor_deg.toFixed(0)}°`;
+      kBend.textContent = `${kin.spine_right_bend_deg > 0 ? '右' : (kin.spine_right_bend_deg < 0 ? '左' : '')}${Math.abs(kin.spine_right_bend_deg).toFixed(0)}°`;
+    }
+
+    Object.keys(md.muscles).forEach(mid => {
+      const info = md.muscles[mid];
+      const mp = document.getElementById(`mp-${mid}`);
+      const mb = document.getElementById(`mb-${mid}`);
+      if (!mp || !mb) return;
+      const v = info.strain_pct[idx];
+      const st = v <= -1.2 ? 'short' : (v >= 1.2 ? 'long' : 'neu');
+      const stJa = st === 'short' ? '短く緊張' : (st === 'long' ? '引き伸ばし' : '中立');
+      mp.textContent = `${v >= 0 ? '+' : ''}${v.toFixed(1)}%（${stJa}）`;
+      mp.className = `m-pct ${st}`;
+      mb.style.width = `${Math.min(100, Math.abs(v) / 25 * 100).toFixed(1)}%`;
+      mb.style.background = st === 'short' ? '#C8363B' : (st === 'long' ? '#5A82A8' : 'rgba(244,239,230,0.24)');
+    });
+
+    fasciaList.innerHTML = Object.keys(md.meridian_curves).map(mk => {
+      const val = md.meridian_curves[mk][idx] || 0;
+      const lbl = summary.meridian_labels_ja[mk] || mk;
+      const col = val >= 45 ? '#E5C882' : (val >= 28 ? '#8CE0B3' : '#5A82A8');
+      return `<div class="f-row"><div class="f-head"><span>${lbl}</span><span class="f-val" style="color:${col};">${val.toFixed(0)} / 100</span></div><div class="m-bar"><div class="m-bar-fill" style="width:${Math.min(100,val).toFixed(1)}%;background:${col};"></div></div></div>`;
+    }).join('');
   }
-  vF.src = videoUrl(m);
-  vF.poster = posterUrl(m);
-  vF.playbackRate = curSpeed;
-}
 
-function loadMotion(id) {
-  curId = id;
-  const m = getMotion(id);
-  curTime = m.peak;
-  buildSelect();
-  buildPhaseButtons(m);
-  ovGrid.querySelectorAll('.ov-card').forEach(c => c.classList.toggle('is-cur', c.dataset.oid === id));
-  scrub.max = String(m.dur || 6.0);
-  scrub.value = String(curTime.toFixed(2));
-  pickPill.classList.remove('is-on');
-
-  sync3DOverrides();
-  viewer.applyMotionState(curId, timeToPhi(m, curTime), true);
-  document.querySelectorAll('#cam-presets .vbtn').forEach(b => b.classList.toggle('is-on', b.dataset.cam === 'focus'));
-
-  if (curMode === 'video') {
-    loadVideoSrc(m);
-    seekMedia(curTime);
-    if (isPlaying) { vF.play().catch(() => {}); if (m.dual) vB.play().catch(() => {}); }
+  function loadVideoSrc(m) {
+    vidAngleBar.style.display = m.multiAngle ? '' : 'none';
+    vF.classList.toggle('is-mirrored', !!(m.multiAngle && vidAngle === 'left3q'));
+    if (m.dual) {
+      videosRow.classList.remove('is-single');
+      vboxBack.style.display = '';
+      vcapMain.textContent = '正面ビュー';
+      vsubMain.textContent = '画面左＝右わき腹';
+      vB.src = `videos/after_golf_swing_back.mp4?v=3`;
+      vB.poster = `images/poster_golf_swing_back.webp?v=3`;
+      vB.playbackRate = curSpeed;
+    } else {
+      videosRow.classList.add('is-single');
+      vboxBack.style.display = 'none';
+      vB.pause();
+      if (m.multiAngle) {
+        vcapMain.textContent = `食いしばり・顎引き（${{front:'正面',right3q:'右斜め前',back:'背面',left3q:'左斜め前'}[vidAngle]}）`;
+        vsubMain.textContent = '左右スワイプで視点切替';
+      } else {
+        vcapMain.textContent = m.name;
+        vsubMain.textContent = m.twoPhase ? '2局面連続' : '往復ループ';
+      }
+    }
+    const url = videoUrl(m);
+    if (vF.getAttribute('src') !== url) vF.src = url;
+    vF.poster = posterUrl(m);
+    vF.playbackRate = curSpeed;
   }
-  buildEditor();
-  renderTelemetry(curTime);
-}
 
-function seekMedia(t) {
-  const m = getMotion(curId);
-  const nt = Math.max(0, Math.min((m.dur || 6.0) - 0.01, t));
-  vF.currentTime = nt;
-  if (m.dual) vB.currentTime = nt;
-}
+  function loadMotion(id) {
+    curId = id;
+    const m = getMotion(id);
+    curTime = m.has360 ? m.peak : 0;
+    buildSelect();
+    buildPhaseButtons(m);
+    ovGrid.querySelectorAll('.ov-card').forEach(c => c.classList.toggle('is-cur', c.dataset.oid === id));
+    scrub.max = String(m.dur || 6.0);
+    scrub.value = String(curTime.toFixed(2));
 
-function seekAll(t) {
-  const m = getMotion(curId);
-  curTime = Math.max(0, Math.min((m.dur || 6.0) - 0.01, t));
-  viewer.applyMotionState(curId, timeToPhi(m, curTime), false);
-  if (curMode === 'video') seekMedia(curTime);
-  renderTelemetry(curTime);
-}
+    modeSwitch.style.display = m.has360 ? '' : 'none';
+    previewNote.classList.toggle('is-on', !m.has360);
 
-function pauseAll() {
-  isPlaying = false;
-  vF.pause(); vB.pause();
-  btnPlay.textContent = '再生';
-}
-function playAll() {
-  const m = getMotion(curId);
-  isPlaying = true;
-  lastFrameTs = performance.now();
-  if (curMode === 'video') {
+    if (m.has360) {
+      setMode(curMode);
+    } else {
+      setMode('video');
+    }
+    buildEditor();
+    renderTelemetry(curMode === 'spin' ? m.peak : curTime);
+  }
+
+  function seekBoth(t) {
+    const m = getMotion(curId);
+    const nt = Math.max(0, Math.min((m.dur || 6.0) - 0.01, t));
+    curTime = nt;
+    vF.currentTime = nt;
+    if (m.dual) vB.currentTime = nt;
+    renderTelemetry(nt);
+  }
+  function pauseBoth() { isPlaying = false; vF.pause(); vB.pause(); btnPlay.textContent = '再生'; }
+  function playBoth() {
+    const m = getMotion(curId);
+    isPlaying = true;
     if (m.dual) vB.currentTime = vF.currentTime;
     vF.play().catch(() => {});
     if (m.dual) vB.play().catch(() => {});
+    btnPlay.textContent = '一時停止';
   }
-  btnPlay.textContent = '一時停止';
-}
 
-modeBtn3d.addEventListener('click', () => setMode('3d'));
-modeBtnVid.addEventListener('click', () => setMode('video'));
-btnPlay.addEventListener('click', () => isPlaying ? pauseAll() : playAll());
-btnPrev.addEventListener('click', () => { pauseAll(); seekAll(curTime - 1 / FPS); });
-btnNext.addEventListener('click', () => { pauseAll(); seekAll(curTime + 1 / FPS); });
-mSelect.addEventListener('change', () => loadMotion(mSelect.value));
-btnPrevM.addEventListener('click', () => {
-  const list = filteredList();
-  const i = list.findIndex(x => x.id === curId);
-  loadMotion(list[(i - 1 + list.length) % list.length].id);
-});
-btnNextM.addEventListener('click', () => {
-  const list = filteredList();
-  const i = list.findIndex(x => x.id === curId);
-  loadMotion(list[(i + 1) % list.length].id);
-});
-
-document.querySelectorAll('#cam-presets .vbtn').forEach(b => {
-  b.addEventListener('click', () => {
-    viewer.setCameraPreset(b.dataset.cam, false);
-    document.querySelectorAll('#cam-presets .vbtn').forEach(x => x.classList.toggle('is-on', x === b));
+  modeBtnSpin.addEventListener('click', () => setMode('spin'));
+  modeBtnVid.addEventListener('click', () => setMode('video'));
+  btnJumpJb.addEventListener('click', () => { curMode = 'spin'; loadMotion('jaw_breath'); });
+  btnPlay.addEventListener('click', () => isPlaying ? pauseBoth() : playBoth());
+  btnPrev.addEventListener('click', () => { pauseBoth(); seekBoth((vF.currentTime || 0) - 1 / FPS); });
+  btnNext.addEventListener('click', () => { pauseBoth(); seekBoth((vF.currentTime || 0) + 1 / FPS); });
+  mSelect.addEventListener('change', () => loadMotion(mSelect.value));
+  btnPrevM.addEventListener('click', () => {
+    const list = filteredList();
+    const i = list.findIndex(x => x.id === curId);
+    loadMotion(list[(i - 1 + list.length) % list.length].id);
   });
-});
-document.querySelectorAll('#layer-btns [data-layer]').forEach(b => {
-  b.addEventListener('click', () => {
-    viewer.setLayerMode(b.dataset.layer);
-    document.querySelectorAll('#layer-btns [data-layer]').forEach(x => x.classList.toggle('is-on', x === b));
+  btnNextM.addEventListener('click', () => {
+    const list = filteredList();
+    const i = list.findIndex(x => x.id === curId);
+    loadMotion(list[(i + 1) % list.length].id);
   });
-});
-btnFascia.addEventListener('click', () => {
-  fasciaOn = !fasciaOn;
-  viewer.setShowFascia(fasciaOn);
-  btnFascia.classList.toggle('is-on', fasciaOn);
-});
 
-spdBtns.forEach(b => b.addEventListener('click', () => {
-  curSpeed = parseFloat(b.dataset.spd) || 1;
-  vF.playbackRate = curSpeed; vB.playbackRate = curSpeed;
-  spdBtns.forEach(x => x.classList.toggle('is-on', x === b));
-}));
-scrub.addEventListener('input', () => { dragging = true; pauseAll(); seekAll(parseFloat(scrub.value) || 0); });
-scrub.addEventListener('change', () => { dragging = false; });
-tabBtns.forEach(tb => tb.addEventListener('click', () => {
-  const k = tb.dataset.tab;
-  tabBtns.forEach(x => x.classList.toggle('is-active', x === tb));
-  tabPanes.forEach(p => p.classList.toggle('is-active', p.id === `pane-${k}`));
-}));
+  spdBtns.forEach(b => b.addEventListener('click', () => {
+    curSpeed = parseFloat(b.dataset.spd) || 1;
+    vF.playbackRate = curSpeed; vB.playbackRate = curSpeed;
+    spdBtns.forEach(x => x.classList.toggle('is-on', x === b));
+  }));
+  scrub.addEventListener('input', () => { dragging = true; seekBoth(parseFloat(scrub.value) || 0); });
+  scrub.addEventListener('change', () => { dragging = false; if (isPlaying) playBoth(); });
+  tabBtns.forEach(tb => tb.addEventListener('click', () => {
+    const k = tb.dataset.tab;
+    tabBtns.forEach(x => x.classList.toggle('is-active', x === tb));
+    tabPanes.forEach(p => p.classList.toggle('is-active', p.id === `pane-${k}`));
+  }));
 
-async function doCopy(txt, label) {
-  try { await navigator.clipboard.writeText(txt); }
-  catch {
-    const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta);
-    ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+  async function doCopy(txt, label) {
+    try { await navigator.clipboard.writeText(txt); }
+    catch {
+      const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta);
+      ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+    }
+    copyMsg.textContent = label;
+    setTimeout(() => { copyMsg.textContent = ''; }, 3000);
   }
-  copyMsg.textContent = label;
-  setTimeout(() => { copyMsg.textContent = ''; }, 3000);
-}
 
-function formatMotionEdits(id) {
-  const md = summary && summary.motions[id];
-  const mEd = edits[id] || {};
-  if (!md) return [];
-  const lines = [];
-  Object.keys(md.muscles).forEach(mid => {
-    const info = md.muscles[mid];
-    const defP = defaultState(info.strain_pct[info.strain_pct.length - 1]);
-    const cur = mEd[mid] || {};
-    const sel = cur.peak || defP;
-    const memo = (cur.memo || '').trim();
-    if (sel !== defP || memo) {
-      lines.push(`・${info.label_ja}：${stateLabel(sel)}${memo ? '／メモ：' + memo : ''}`);
-    }
+  function formatMotionEdits(id) {
+    const md = summary && summary.motions[id];
+    const mEd = edits[id] || {};
+    if (!md) return [];
+    const lines = [];
+    Object.keys(md.muscles).forEach(mid => {
+      const info = md.muscles[mid];
+      const defP = defaultState(info.strain_pct[info.strain_pct.length - 1]);
+      const cur = mEd[mid] || {};
+      const sel = cur.peak || defP;
+      const memo = (cur.memo || '').trim();
+      if (sel !== defP || memo) {
+        lines.push(`・${info.label_ja}：${stateLabel(sel)}${memo ? '／メモ：' + memo : ''}`);
+      }
+    });
+    return lines;
+  }
+
+  btnCopy.addEventListener('click', () => {
+    const m = getMotion(curId);
+    const lines = formatMotionEdits(curId);
+    const txt = [`【${m.name} 色の修正指示】`, ...(lines.length ? lines : ['・変更なし'])].join('\n');
+    doCopy(txt, `コピーしました（${lines.length}件）`);
   });
-  return lines;
-}
 
-btnCopy.addEventListener('click', () => {
-  const m = getMotion(curId);
-  const lines = formatMotionEdits(curId);
-  const txt = [`【${m.name} 色の修正指示】`, ...(lines.length ? lines : ['・変更なし'])].join('\n');
-  doCopy(txt, `コピーしました（${lines.length}件）`);
-});
-
-btnCopyAll.addEventListener('click', () => {
-  const blocks = [];
-  let total = 0;
-  MOTIONS.forEach(m => {
-    const lines = formatMotionEdits(m.id);
-    if (lines.length) {
-      total += lines.length;
-      blocks.push(`【${m.name}】\n` + lines.join('\n'));
-    }
+  btnCopyAll.addEventListener('click', () => {
+    const blocks = [];
+    let total = 0;
+    MOTIONS.forEach(m => {
+      const lines = formatMotionEdits(m.id);
+      if (lines.length) {
+        total += lines.length;
+        blocks.push(`【${m.name}】\n` + lines.join('\n'));
+      }
+    });
+    const txt = blocks.length ? blocks.join('\n\n') : '全30動作：変更なし';
+    doCopy(txt, `全動作コピー（${total}件）`);
   });
-  const txt = blocks.length ? blocks.join('\n\n') : '全30動作：変更なし';
-  doCopy(txt, `全動作コピー（${total}件）`);
-});
 
-btnReset.addEventListener('click', () => {
-  delete edits[curId];
-  saveEdits(edits);
-  sync3DOverrides();
-  buildEditor();
-  renderTelemetry(curTime);
-  copyMsg.textContent = 'この動作を初期値に戻しました';
-  setTimeout(() => { copyMsg.textContent = ''; }, 2000);
-});
-
-buildCatPills();
-buildOverview();
-const initM = new URLSearchParams(location.search).get('m');
-loadMotion(MOTIONS.some(x => x.id === initM) ? initM : 'jaw_breath');
-
-fetch(`data/all30_biomechanics_summary.json?v=${VER}`)
-  .then(r => r.json())
-  .then(d => {
-    summary = d;
-    viewer.setSummary(d);
+  btnReset.addEventListener('click', () => {
+    delete edits[curId];
+    saveEdits(edits);
     buildEditor();
-    renderTelemetry(curTime);
-  })
-  .catch(() => {});
+    renderTelemetry(curMode === 'spin' ? getMotion(curId).peak : (vF.currentTime || 0));
+    copyMsg.textContent = 'この動作を初期値に戻しました';
+    setTimeout(() => { copyMsg.textContent = ''; }, 2000);
+  });
 
-function tick(ts) {
-  const dt = Math.min(0.05, Math.max(0, (ts - lastFrameTs) / 1000));
-  lastFrameTs = ts;
-  const m = getMotion(curId);
-  if (isPlaying && !dragging) {
-    if (curMode === 'video' && !vF.paused) {
+  buildCatPills();
+  buildOverview();
+  const initM = new URLSearchParams(location.search).get('m');
+  loadMotion(MOTIONS.some(x => x.id === initM) ? initM : 'jaw_breath');
+
+  fetch(`data/all30_biomechanics_summary.json?v=${VER}`)
+    .then(r => r.json())
+    .then(d => {
+      summary = d;
+      buildEditor();
+      renderTelemetry(curMode === 'spin' ? getMotion(curId).peak : (vF.currentTime || 0));
+    })
+    .catch(() => {});
+
+  function tick() {
+    if (curMode === 'spin') {
+      if (autoRot) {
+        angleDeg = (angleDeg + 0.75) % 360;
+        drawTurnFrame();
+      } else if (!pDown && Math.abs(velDeg) > 0.08) {
+        angleDeg = ((angleDeg + velDeg) % 360 + 360) % 360;
+        velDeg *= 0.91;
+        drawTurnFrame();
+      }
+    } else if (isPlaying && !dragging && !vF.paused) {
+      const m = getMotion(curId);
       curTime = vF.currentTime || 0;
       if (m.dual && Math.abs(vB.currentTime - curTime) > 0.08) vB.currentTime = curTime;
       renderTelemetry(curTime);
-    } else if (curMode === '3d') {
-      curTime = (curTime + dt * curSpeed) % (m.dur || 6.0);
-      viewer.applyMotionState(curId, timeToPhi(m, curTime), false);
-      renderTelemetry(curTime);
     }
+    requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);
-}
-requestAnimationFrame(tick);
 
-window.__LAB3D__ = { viewer, setMode, loadMotion, seekAll };
+  window.__PHOTOREAL360__ = {
+    setAngle, setZoom, setMode, setVideoAngle, loadMotion,
+    getState: () => ({
+      mode: curMode, motionId: curId, loadedCount, angleDeg: Math.round(((angleDeg%360)+360)%360),
+      zoom, vidAngle, videoSrc: vF.currentSrc || '', videoRS: vF.readyState, videoW: vF.videoWidth, videoH: vF.videoHeight,
+      videoErr: vF.error ? vF.error.message : null,
+    }),
+  };
+})();
 </script>
 </body>
 </html>
