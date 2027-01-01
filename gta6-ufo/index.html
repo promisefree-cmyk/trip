@@ -549,6 +549,7 @@
       top: 0;
       overflow: visible;
       pointer-events: none;
+      z-index: 1 !important;
     }
     .sub-pin {
       position: absolute;
@@ -558,7 +559,7 @@
       align-items: center;
       gap: 3px;
       white-space: nowrap;
-      background: rgba(2, 132, 199, 0.96);
+      background: #0284c7;
       color: #fff;
       font-size: 10.5px;
       font-weight: 800;
@@ -568,6 +569,7 @@
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.55);
       transform: translate(-50%, -50%);
       pointer-events: none;
+      z-index: 250;
     }
 
     /* Popups */
@@ -715,11 +717,12 @@
     }
     @media (max-width: 520px) {
       .progress-bar { display: none; }
-      .topbar { padding: 6px 8px; gap: 6px; }
-      .topbar-title { font-size: 11.5px; }
-      .progress-wrap { gap: 4px; }
+      .topbar { padding: 6px 8px; gap: 4px; flex-wrap: wrap; }
+      .topbar-left { flex: 1 1 100%; }
+      .topbar-title { font-size: 12px; }
+      .progress-wrap { width: 100%; justify-content: space-between; gap: 4px; flex-wrap: nowrap; overflow-x: auto; }
       .progress-pill { font-size: 11px; }
-      .btn-mini { padding: 3px 6px; font-size: 10.5px; }
+      .btn-mini { padding: 3px 6px; font-size: 10px; }
     }
   </style>
 </head>
@@ -732,6 +735,7 @@
       <div class="progress-wrap">
         <div class="progress-bar" aria-hidden="true"><div id="progressFill" class="progress-fill"></div></div>
         <div id="progressPill" class="progress-pill">0 / 5 完了</div>
+        <a class="btn-mini" href="../gta6-ch2-final/" style="text-decoration:none;">★2章仕上げ ↗</a>
         <a class="btn-mini" href="../gta6-ch2/" style="text-decoration:none;">2章 ↗</a>
         <a class="btn-mini" href="../gta6-secrets/" style="text-decoration:none;">★裏技 ↗</a>
         <a class="btn-mini" href="../gta6-money/" style="text-decoration:none;">💰金策 ↗</a>
@@ -791,7 +795,7 @@
   <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
     (function () {
-      const STORAGE_KEY = "gta6_ufo_v1";
+      const STORAGE_KEY = "gta6_ufo_v2";
       const PHASE_LABEL = {
         prep: "夢①〜②",
         secret: "夢③パズル",
@@ -826,15 +830,15 @@
     "n": 2,
     "cat": "prep",
     "title": "② 太陽系部屋で「地球」を調べる → 4桁の暗号を絶対メモ！",
-    "lat": 0.47574,
-    "lng": -0.6608,
+    "lat": 0.4902,
+    "lng": -0.65345,
     "short": "地球ホログラムでバンカー地図を確認 → キーパッド上の4桁をスマホ等にメモ！",
-    "desc": "<strong>太陽系の部屋：</strong>ホログラムの<strong>「地球」</strong>を調べると、現実世界で行くべき地下バンカー（Pelican Valley東・電波塔）の場所が映ります。<br><strong>⚠ 超重要（4桁暗号）：</strong>次のキーパッドの真上に表示される<strong>4桁の数字（または縦線の本数）</strong>を必ずメモしてください！<strong>プレイヤーごとに毎回ランダム（1〜4の並び替え）</strong>なので、見落とすと後のバンカーに入れません。",
+    "desc": "<strong>太陽系の部屋：</strong>ホログラムの<strong>「地球」</strong>を調べると、現実世界で行くべき地下バンカー（Pelican Valley東・電波塔）の場所が映ります。<br><strong>⚠ 超重要（4桁暗号）：</strong>次のキーパッドの真上に表示される<strong>4桁の数字（または縦線の本数）</strong>を必ずメモしてください！<strong>プレイヤーごとに毎回ランダム（1〜4の並び替え）</strong>なので、見落とすと後のバンカーに入れません（夢クリア後はスマホの <strong>Notes</strong> にも自動記録されます）。",
     "subs": [
       {
-        "label": "現実のバンカー目安(Southpoint)",
-        "lat": 0.4696,
-        "lng": -0.65936
+        "label": "本物の電波塔バンカー(滑走路北東)",
+        "lat": 0.4902,
+        "lng": -0.65345
       }
     ],
     "photos": [
@@ -848,8 +852,8 @@
     "n": 3,
     "cat": "secret",
     "title": "③ 4ボタン・ライトパズル必勝法（10秒で100%全部「青」！）",
-    "lat": 0.47574,
-    "lng": -0.6608,
+    "lat": 0.4902,
+    "lng": -0.65345,
     "short": "消灯→赤→青の3段階！一番右のボタン4から左へ順に青で固定するだけ",
     "desc": "ライトは押すたびに<strong>消灯 → 赤 → 青</strong>と変化します。どんな初期状態でも<strong>「右から左へ順に青に固定」</strong>すれば10秒で100%解けます！<br><strong>必勝手順：</strong>①<strong>ボタン4</strong>を押して右端ライト④を<strong>青</strong>にする（以後4は触らない） ②<strong>ボタン3</strong>でライト③を<strong>青</strong>にする ③<strong>ボタン2</strong>でライト②を<strong>青</strong>にする ④最後に<strong>ボタン1</strong>で左端ライト①を<strong>青</strong>にすれば全灯青で突破！",
     "subs": [],
@@ -864,8 +868,8 @@
     "n": 4,
     "cat": "weapon",
     "title": "④ 3つのドア（中央は罠！）→ 左でミルクを取り右の機械へ",
-    "lat": 0.47574,
-    "lng": -0.6608,
+    "lat": 0.4902,
+    "lng": -0.65345,
     "short": "中央ドアは放射線トラップでNG！左でMilk回収→右の機械にセットで起床",
     "desc": "3つのドアが並ぶ部屋に着いたら、<strong>真ん中のドアには絶対に入らない</strong>でください（放射線トラップで体力減少）。<br><strong>正解ルート：</strong>①まず<strong>左の部屋</strong>へ入り<strong>「Milk（ミルク容器）」</strong>を拾う ②<strong>右の部屋</strong>へ持って行き、機械のコンソールにセットする → これで夢が完了し、現実のベッドで目覚めます！",
     "subs": [],
@@ -880,20 +884,20 @@
     "n": 5,
     "cat": "money",
     "title": "⑤ 現実の地下バンカー潜入 → 宇宙人救出で全ステータス上限永久UP！",
-    "lat": 0.47574,
-    "lng": -0.6608,
-    "short": "Pelican Valley東／Southpoint Airfieldの電波塔！暗号入力→Yで宇宙人を救出",
-    "desc": "<strong>場所：</strong>Hamlet南・<strong>Pelican Valley東端／Southpoint Airfield</strong> 周辺のフェンス＆電波塔のある政府施設。<br><strong>潜入〜救出手順：</strong>①車や左の壊れたフェンスから敷地内へ → 建物裏のハシゴで屋上 → <strong>開いた屋上ハッチから中へ落下</strong> ②地下で<strong>夢の4桁暗号</strong>を入力 ③医療台の宇宙人（<strong>Subject NHI-01</strong>）を<strong>必ず<code>Y</code>で「助ける（Save）」</strong>（※撃つと即死！） ④毒ガス警報が出たら出口へ全力ダッシュ脱出 → <strong>体力・スタミナ・フォーカス上限が永久アップ！</strong>",
+    "lat": 0.4902,
+    "lng": -0.65345,
+    "short": "滑走路北東の電波塔バンカー！フェンス→屋上ハッチ→暗号→4-3-4-3-1→ミルク→Yで救出",
+    "desc": "<strong>場所：</strong>Southpoint Airfield <strong>滑走路の北東（電波塔と有刺鉄線フェンスの建物）</strong>。※南西のピンは飛行機の格納庫（倉庫）なので注意！<br><strong>完全突破手順：</strong>①フェンス左側を越える → 建物奥のハシゴで屋上 → <strong>開いた屋上ハッチから落下</strong> ②赤い地下廊下のキーパッドに<strong>スマホ Notes の4桁暗号</strong>を入力 → エレベーターで地下へ ③4ボタン装置は <strong><code>4→3→4→3→1</code> で全灯緑にしてレバーを引く</strong> ④3つの扉は<strong>中央NG</strong>、<strong>左でミルク回収 → 右の装置へセット</strong> ⑤宇宙人（<strong>Subject NHI-01</strong>）を<strong>必ず <code>Y</code> で救出</strong>（※撃つと即死！） → 毒ガス警報が出たらエレベーターへ全力脱出で<strong>2人とも体力・スタミナ・フォーカス上限が永久アップ！</strong>",
     "subs": [
+      {
+        "label": "※南西は倉庫(格納庫)なので北東へ",
+        "lat": 0.47574,
+        "lng": -0.6608
+      },
       {
         "label": "Southpoint滑走路南端",
         "lat": 0.4696,
         "lng": -0.65936
-      },
-      {
-        "label": "ATM(周辺目印)",
-        "lat": 0.46939,
-        "lng": -0.65292
       }
     ],
     "photos": [
@@ -942,7 +946,7 @@
       const ALL_BOUNDS = L.latLngBounds([0.455, -0.790], [0.835, -0.640]);
 
       const map = L.map("map", {
-        center: [0.47574, -0.66080],
+        center: [0.4902, -0.65345],
         zoom: 16,
         minZoom: 9,
         maxZoom: 17,
@@ -1426,7 +1430,7 @@
       }, 150);
 
       window.__gta6State = {
-        version: "gta6_ufo_v1",
+        version: "gta6_ufo_v2",
         getStep: () => currentStep,
         goToStep
       };
