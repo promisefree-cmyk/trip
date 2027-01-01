@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>WORLD ANATOMY v7.0｜オリジナル高画質・体感試写室</title>
+<style>
+  :root {
+    --bg: #070A0F;
+    --card: #0E141D;
+    --card-border: rgba(238, 243, 249, 0.11);
+    --pearl: #EEF3F9;
+    --teal: #3CE6D6;
+    --teal-soft: rgba(60, 230, 214, 0.12);
+    --coral: #F2846A;
+    --muted: #98A6B8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
+    background: var(--bg);
+    color: var(--pearl);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: 56px;
+  }
+  .wrap { max-width: 1020px; margin: 0 auto; padding: 24px 16px; }
+  .brand-lockup {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .brand-bar {
+    width: 34px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--pearl), var(--teal));
+  }
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    color: var(--teal);
+    text-transform: uppercase;
+  }
+  .hero {
+    border-left: 3px solid var(--pearl);
+    padding: 4px 0 4px 16px;
+    margin: 6px 0 20px;
+  }
+  h1 {
+    font-size: clamp(22px, 5vw, 33px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.28;
+  }
+  .lead {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 8px;
+    max-width: 68ch;
+  }
+  .sound-bar {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--teal-soft);
+    border: 1px solid rgba(60, 230, 214, 0.34);
+    color: var(--pearl);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 9px 15px;
+    border-radius: 999px;
+    margin: 4px 0 24px;
+  }
+  h2 {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    margin: 30px 0 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2::before {
+    content: "";
+    width: 18px;
+    height: 2px;
+    background: var(--teal);
+    display: inline-block;
+  }
+  .demo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .card.featured {
+    border-color: rgba(60, 230, 214, 0.38);
+  }
+  .video-box {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    background: #05070B;
+    overflow: hidden;
+  }
+  .video-box video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .card-body { padding: 14px 14px 16px; }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--teal);
+    letter-spacing: 0.08em;
+    margin-bottom: 5px;
+  }
+  .badge-coral { color: var(--coral); }
+  .card h3 { font-size: 15.5px; font-weight: 800; margin-bottom: 5px; }
+  .card p { font-size: 13px; color: var(--muted); }
+  .spec-pill {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: rgba(238, 243, 249, 0.07);
+    color: var(--pearl);
+    letter-spacing: 0.04em;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 12px;
+  }
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-top: 2px solid var(--pearl);
+    border-radius: 10px;
+    padding: 14px 15px;
+  }
+  .panel.teal-top { border-top-color: var(--teal); }
+  .panel strong { display: block; font-size: 14px; margin-bottom: 4px; color: var(--pearl); }
+  .panel span { font-size: 12.5px; color: var(--muted); }
+  .fix-list { display: grid; gap: 10px; }
+  .fix-row {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-left: 3px solid var(--teal);
+    border-radius: 8px;
+    padding: 12px 15px;
+    font-size: 13px;
+  }
+  .fix-row b { color: var(--pearl); }
+  .fix-row span { color: var(--muted); }
+  footer {
+    margin-top: 36px;
+    padding-top: 16px;
+    border-top: 1px solid var(--card-border);
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+    letter-spacing: 0.06em;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand-lockup">
+    <span class="brand-bar"></span>
+    <span class="eyebrow">WORLD ANATOMY v7.0 — Original Optical Identity</span>
+  </div>
+  <header class="hero">
+    <h1>高画質1080×1920<br>実3D画面割れ＆<br>独自ブランド切替 試写室</h1>
+    <p class="lead">
+      黄色の枠を完全に廃止し、黒（Obsidian）× 銀（Pearl Silver）× 極細プリズム光（Prism Teal）のオリジナル表現へ刷新。1本目は実3Dレイトレーシングでゼロから作り直し、2〜5本目も4倍AI超解像でくっきり化しました。
+    </p>
+  </header>
+
+  <div class="sound-bar">🔊 音あり再生推奨｜ガラス破砕・3万V火花・断面切替チャイムを0秒同期</div>
+
+  <h2>1. フルHD 1080×1920 実機デモ5本</h2>
+  <section class="demo-grid">
+    <article class="card featured">
+      <div class="video-box">
+        <video src="demo_01_glass_shatter.mp4" playsinline controls loop preload="metadata"></video>
+      </div>
+      <div class="card-body">
+        <div class="badge">VFX 01｜完全新規・実3D物理レンダリング</div>
+        <h3>中央1点ロック｜ガラスが内側から砕ける</h3>
+        <p>2Dの線を廃止。90枚超の厚みあるガラス破片と48片の飛散破片を光線計算で描画し、視線がブレず手前へ飛んでくる本物の衝撃に刷新。</p>
+        <span class="spec-pill">1080×1920｜24fps｜実3Dレイトレ</span>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="video-box">
+        <video src="demo_02_pov_static_30kv.mp4" playsinline controls loop preload="metadata"></video>
+      </div>
+      <div class="card-body">
+        <div class="badge">VFX 02｜1人称POV × 静電気3万V</div>
+        <h3>触れる0.001秒前の小さな雷</h3>
+        <p>より鮮明なマクロ素材へ差し替え＋4倍AI超解像。光学アイリス切替→断面スキャン切替で視線を途切れさせず誘導。</p>
+        <span class="spec-pill">1080×1920｜24fps｜4倍AI超解像</span>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="video-box">
+        <video src="demo_03_3d_anatomy_breakout.mp4" playsinline controls loop preload="metadata"></video>
+      </div>
+      <div class="card-body">
+        <div class="badge">VFX 03｜黄色枠なし・独自レイヤー飛び出し</div>
+        <h3>中性子星の1さじが落ちる瞬間</h3>
+        <p>黄色い四角枠を全廃し、銀と極細プリズム光の縦レール手前へ高精度切り抜きで立体浮上。影がレール上に落ちて奥行きを演出。</p>
+        <span class="spec-pill">1080×1920｜24fps｜AI切り抜き</span>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="video-box">
+        <video src="demo_04_droplet_and_pressure.mp4" playsinline controls loop preload="metadata"></video>
+      </div>
+      <div class="card-body">
+        <div class="badge">VFX 04｜水滴レンズ × 深海1,000気圧</div>
+        <h3>画面につく水滴と光の消える海</h3>
+        <p>高解像度の屈折水滴から断面スキャン切替で深海へ潜航。プリズム色の水深計＋圧力波＋実解像度ガラス亀裂で体感。</p>
+        <span class="spec-pill">1080×1920｜24fps｜4倍AI超解像</span>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="video-box">
+        <video src="demo_05_microscope_heartbeat.mp4" playsinline controls loop preload="metadata"></video>
+      </div>
+      <div class="card-body">
+        <div class="badge badge-coral">VFX 05｜銀色光学ルーペ × 鼓動</div>
+        <h3>視線をロックする顕微鏡と脈拍</h3>
+        <p>ブラシ加工シルバーの拡大レンズで脳の奥を追い、アイリス切替からコーラル色の心拍BPMに合わせて画面が脈打ちます。</p>
+        <span class="spec-pill">1080×1920｜24fps｜4倍AI超解像</span>
+      </div>
+    </article>
+  </section>
+
+  <h2>2. 名前が記憶に残る独自3大ブランド演出</h2>
+  <section class="grid-3">
+    <div class="panel teal-top">
+      <strong>断面スキャン切替</strong>
+      <span>斜めに走る銀＋極細プリズムの細い光が前の映像を切り開き、切替の一瞬に「WORLD ANATOMY」の文字が静かに浮かびます。</span>
+    </div>
+    <div class="panel">
+      <strong>光学アイリス切替</strong>
+      <span>カメラの絞りのように注目点へ視線を吸い込み、カシャッという精密シャッター音と同時に次の場面を開きます。</span>
+    </div>
+    <div class="panel teal-top">
+      <strong>WORLD ANATOMY 光学刻印</strong>
+      <span>動画の最後に箱も黄色も使わない一本の細い水平ラインと、広い字間の「WORLD / ANATOMY」を残してループへ繋ぎます。</span>
+    </div>
+  </section>
+
+  <h2>3. 前回「画質が悪く見えた」本当の原因と対策</h2>
+  <section class="fix-list">
+    <div class="fix-row"><b>全素材の作り直しは必要？ → 不要でした。</b> <span>元の縦型素材の多くは十分高精細。劣化の主因は「720p直出し」「横16:9映像の極端な縦切り（実質405px）」「半解像度の偽ノイズ」「ぼかし気味のリサイズ」「24→30fpsのコマ重複」の5つでした。</span></div>
+    <div class="fix-row"><b>今回の恒久対策（追加クレジット0）：</b> <span>ネイティブ1080×1920・24fps維持・4倍AI超解像・高精細補間・偽ノイズ廃止・黄色枠永久禁止を制作エンジン本体へ組み込み済みです。</span></div>
+  </section>
+
+  <footer>WORLD ANATOMY v7.0 社内プレビュー試写室（非公開・noindex）｜Obsidian × Pearl Silver × Prism Teal</footer>
+</div>
+</body>
+</html>
