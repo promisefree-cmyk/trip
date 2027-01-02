@@ -231,6 +231,10 @@
       background: #0b1120;
       cursor: zoom-in;
     }
+    .photo-card img[src^="data:image/svg"] {
+      max-height: none;
+      object-fit: contain;
+    }
     .photo-card figcaption {
       padding: 4px 6px;
       font-size: 10.5px;
@@ -549,6 +553,7 @@
       top: 0;
       overflow: visible;
       pointer-events: none;
+      z-index: 1 !important;
     }
     .sub-pin {
       position: absolute;
@@ -558,7 +563,7 @@
       align-items: center;
       gap: 3px;
       white-space: nowrap;
-      background: rgba(2, 132, 199, 0.96);
+      background: #0284c7;
       color: #fff;
       font-size: 10.5px;
       font-weight: 800;
@@ -568,6 +573,7 @@
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.55);
       transform: translate(-50%, -50%);
       pointer-events: none;
+      z-index: 250;
     }
 
     /* Popups */
@@ -715,11 +721,12 @@
     }
     @media (max-width: 520px) {
       .progress-bar { display: none; }
-      .topbar { padding: 6px 8px; gap: 6px; }
-      .topbar-title { font-size: 11.5px; }
-      .progress-wrap { gap: 4px; }
+      .topbar { padding: 6px 8px; gap: 4px; flex-wrap: wrap; }
+      .topbar-left { flex: 1 1 100%; }
+      .topbar-title { font-size: 12px; }
+      .progress-wrap { width: 100%; justify-content: space-between; gap: 4px; flex-wrap: nowrap; overflow-x: auto; }
       .progress-pill { font-size: 11px; }
-      .btn-mini { padding: 3px 6px; font-size: 10.5px; }
+      .btn-mini { padding: 3px 6px; font-size: 10px; }
     }
   </style>
 </head>
@@ -727,13 +734,14 @@
   <div class="app">
     <header class="topbar">
       <div class="topbar-left">
-        <div class="topbar-title">GTA6 最新裏技・隠しマップ（全6手）</div>
+        <div class="topbar-title">GTA6 最新裏技・隠しマップ（全9手）</div>
       </div>
       <div class="progress-wrap">
         <div class="progress-bar" aria-hidden="true"><div id="progressFill" class="progress-fill"></div></div>
-        <div id="progressPill" class="progress-pill">0 / 6 完了</div>
+        <div id="progressPill" class="progress-pill">0 / 9 完了</div>
+        <a class="btn-mini" href="../gta6-ch2-final/" style="text-decoration:none;">★2章仕上げ ↗</a>
         <a class="btn-mini" href="../gta6-ch2/" style="text-decoration:none;">2章 ↗</a>
-        <a class="btn-mini" href="../gta6-emerus/" style="text-decoration:none;">🏎車 ↗</a>
+        <a class="btn-mini" href="../gta6-ufo/" style="text-decoration:none;">👽宇宙人 ↗</a>
         <a class="btn-mini" href="../gta6-money/" style="text-decoration:none;">💰金策 ↗</a>
       </div>
     </header>
@@ -742,7 +750,7 @@
       <aside id="sidebar" class="sidebar list-collapsed" aria-label="ステップナビ">
         <section class="active-card" aria-live="polite">
           <div class="step-meta">
-            <span id="stepCounter" class="step-counter">STEP 1 / 6</span>
+            <span id="stepCounter" class="step-counter">STEP 1 / 9</span>
             <span id="phaseBadge" class="phase-badge phase-prep">v1.0.2.1特権</span>
             <span id="stepDoneChip" class="step-done-chip" hidden>✓ 完了済</span>
           </div>
@@ -758,7 +766,7 @@
         </section>
 
         <div class="drawer-bar">
-          <button id="drawerToggle" class="drawer-toggle" type="button">📋 全6ステップ一覧を開く ▾</button>
+          <button id="drawerToggle" class="drawer-toggle" type="button">📋 全9ステップ一覧を開く ▾</button>
           <button id="btnResetProgress" class="btn-mini" type="button">リセット</button>
         </div>
 
@@ -791,7 +799,7 @@
   <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
     (function () {
-      const STORAGE_KEY = "gta6_secrets_v1";
+      const STORAGE_KEY = "gta6_secrets_v2";
       const PHASE_LABEL = {
         prep: "v1.0.2.1特権",
         money: "最新金策",
@@ -919,6 +927,116 @@
       }
     ],
     "photos": []
+  },
+  {
+    "n": 7,
+    "cat": "secret",
+    "title": "⑦ 【2章OK・限定武器】幽霊船＆呪われたナイフ（Little Hardin灯台）",
+    "lat": 0.94051,
+    "lng": -0.51154,
+    "short": "夜22時以降の灯台で幽霊イベント → 隣島の日誌 → 東の沈没船に潜って緑に光る限定ナイフ＆幽霊船！",
+    "desc": "<strong>場所：</strong>北東の島 <strong>Little Hardin Island</strong> の <strong>St. Lucia灯台</strong>（2章からOK・スキューバ装備は島桟橋のボートで確保可／<strong>金属探知機</strong>も持参）。<br><strong>手順：</strong>①<strong>夜22:00以降</strong>に灯台の頂上へ登り、1909年の灯台守2人の幽霊イベントを見る ②階段下の<strong>古い写真</strong>を回収 → 北西の小島の廃屋暖炉で<strong>青い日誌</strong>を読む ③灯台すぐ東の沖（サブピン位置）の<strong>沈没船へ潜る</strong>と、緑に光る限定近接武器 <strong>Cursed Knife（呪われたナイフ）</strong> を入手！<br>④ そのまま再び灯台頂上へ登ると、水平線に<strong>幽霊船</strong>が出現します。",
+    "subs": [
+      {
+        "label": "呪われたナイフ(沈没船)",
+        "lat": 0.94083,
+        "lng": -0.50146
+      },
+      {
+        "label": "北西小島(廃屋・日誌)",
+        "lat": 0.94492,
+        "lng": -0.51813
+      }
+    ],
+    "photos": [
+      {
+        "url": "https://media.mapgenie.io/storage/media/0bc1518e-2827-49d5-9a98-773e4e9d50ce.png",
+        "cap": "St. Lucia灯台（夜22時以降に頂上へ登って幽霊イベント開始）"
+      },
+      {
+        "url": "https://media.mapgenie.io/storage/media/fd5f3302-08c5-4b31-a950-ce0f72cdf18a.png",
+        "cap": "北西の小島（廃屋の暖炉横にある青い日誌を読む）"
+      },
+      {
+        "url": "https://media.mapgenie.io/storage/media/7dc7be77-10f2-4eea-a8cb-ef6495bc5171.png",
+        "cap": "北東岸の桟橋（この東沖の沈没船に呪われたナイフ）"
+      }
+    ]
+  },
+  {
+    "n": 8,
+    "cat": "secret",
+    "title": "⑧ 【過去作異世界】変電所イースターエッグ（Malibu Club＆限定バイク）",
+    "lat": 0.51463,
+    "lng": -0.60698,
+    "short": "Key Lento電波塔→12変電所を徒歩/車/ヘリで巡回（ファストトラベル禁止！）→夜に発電所でPS2版Malibuへ！",
+    "desc": "<strong>⚠ 必須ルール：</strong><strong>ジェイソン単独（ソロ）</strong>で開始し、途中で<strong>タクシー・RydeMe等のファストトラベル／キャラ切替は絶対禁止</strong>（崩れると最初から）。<br><strong>手順：</strong>①南の <strong>Badger R&amp;D電波塔（Key Lento）</strong> で主電源レバーを入れ、TV左の配電盤を操作（画面に <strong>Malibu</strong> が点滅） ②マップ各地の <strong>12か所のLPL変電所</strong> を順番に操作（完了すると謎メール <code>U-235 REACTOR2 19-06</code> が届く） ③<strong>夜19:00〜翌6:00</strong>に <strong>Turtle Head発電所のReactor 2</strong>（火花が散る扉左のレバー）から突入！<br><strong>報酬：</strong>PS2時代風の <strong>Malibu Club異世界</strong> へ飛び、帰還後に<strong>トミーのハワイアンシャツ</strong>＋限定バイク <strong>Western Malibu Zombie Bobber</strong> を入手（必ず塗装屋/バイク屋で登録保存！）。",
+    "subs": [
+      {
+        "label": "開始点：Badger電波塔(Key Lento)",
+        "lat": 0.40997,
+        "lng": -0.65372
+      },
+      {
+        "label": "発電所南の目印(建設現場)",
+        "lat": 0.49579,
+        "lng": -0.61984
+      }
+    ],
+    "photos": [
+      {
+        "url": "https://media.mapgenie.io/storage/media/64f474cc-8854-48fc-8cf4-f80bc0600dff.png",
+        "cap": "開始点：Key LentoのBadger R&D電波塔（主電源→TV左の配電盤）"
+      },
+      {
+        "url": "https://media.mapgenie.io/storage/media/f08208b6-fc75-4b72-a8c0-4cbb4a54be0a.png",
+        "cap": "Turtle Head発電所周辺（12変電所クリア後に夜19〜6時でReactor 2へ）"
+      },
+      {
+        "url": "https://media.mapgenie.io/storage/media/bbf79934-7ecc-4de8-aa99-75b7471d5ef0.png",
+        "cap": "発電所南側の目印（ヘリか東側フェンス越えでReactor 2へ）"
+      }
+    ]
+  },
+  {
+    "n": 9,
+    "cat": "secret",
+    "title": "⑨ 【未確認生物】Skunk Ape（ビッグフット）＆限定スナイパー",
+    "lat": 0.44557,
+    "lng": -0.67604,
+    "short": "バーのチラシ1枚調べる→Kirkに電話→夜の湿地＆像3体探索で限定銃 Mister Mangrove Laird 350 確定入手！",
+    "desc": "<strong>手順①（開始）：</strong>Hamletの <strong>Skeeter's Bar</strong> 入口掲示板（またはKey Lentoの <strong>Rusty Anchor Bar</strong> 入口右の掲示板）で <strong>Skunk Apeのチラシ</strong> を1枚調べる → 連絡先に追加される <strong>Kirk（<code>461-555-0139</code>）</strong> へ電話。<br><strong>手順②（夜間イベント）：</strong>マップに <code>KK</code> が出たら<strong>夜</strong>に湿地帯へ行き、Kirkのイベントをこなす → 後日届くメール後に湿地で<strong>木彫りの像（Effigy）3体</strong>を探す（<strong>集中能力を使うとオレンジに光る</strong>のでボート探索が安全）。<br><strong>手順③（結末＆報酬）：</strong>夜22:30以降に <strong>Longneck Trail（Cottonmouth湖南）</strong> で再合流→ヘリ追跡イベントで限定スナイパー <strong>Mister Mangrove Laird 350</strong> を確定入手（結末で撃つとさらに <strong>$10,000</strong>）。",
+    "subs": [
+      {
+        "label": "チラシ最寄り：Skeeter's Bar",
+        "lat": 0.50204,
+        "lng": -0.65166
+      },
+      {
+        "label": "チラシ別候補：Rusty Anchor",
+        "lat": 0.44263,
+        "lng": -0.63695
+      },
+      {
+        "label": "第2合流：Longneck Trail(夜22:30〜)",
+        "lat": 0.45732,
+        "lng": -0.67881
+      }
+    ],
+    "photos": [
+      {
+        "url": "https://media.mapgenie.io/storage/media/3477f5fa-969d-4c1d-87b0-1de25a1f8f4e.png",
+        "cap": "確定入手の限定スナイパー：Mister Mangrove Laird 350"
+      },
+      {
+        "url": "https://media.mapgenie.io/storage/media/72973588-3ccd-478a-bb67-f8142e39de80.png",
+        "cap": "チラシ最寄り：HamletのSkeeter's Bar（入口掲示板）"
+      },
+      {
+        "url": "https://media.mapgenie.io/storage/media/7122d15d-ab74-46c0-b5f1-2e1a72d09896.png",
+        "cap": "後半の夜間合流エリア：Cottonmouth湖南のLongneck Trail"
+      }
+    ]
   }
 ];
 
@@ -952,7 +1070,7 @@
       let currentStep = parseStepParam() || firstIncompleteStep();
 
       // Map setup (real MapGenie GTA 6 Leonida tiles: {z}/{y}/{x}.jpg)
-      const ALL_BOUNDS = L.latLngBounds([0.535, -0.855], [0.840, -0.495]);
+      const ALL_BOUNDS = L.latLngBounds([0.400, -0.860], [0.955, -0.490]);
 
       const map = L.map("map", {
         center: [0.68719, -0.50497],
@@ -1118,6 +1236,16 @@
             b: lr.bottom - mapRect.top + 4
           });
         }
+        const floatEl = document.querySelector(".map-float");
+        if (floatEl) {
+          const fr = floatEl.getBoundingClientRect();
+          occupied.push({
+            l: fr.left - mapRect.left - 4,
+            t: fr.top - mapRect.top - 4,
+            r: fr.right - mapRect.left + 4,
+            b: fr.bottom - mapRect.top + 4
+          });
+        }
         const size = map.getSize();
         const padX = 12, padTop = 12, padBottom = window.innerWidth <= 820 ? 54 : 16;
 
@@ -1135,9 +1263,17 @@
           if (!pill) return;
           const candidates = [];
           const dxBase = Math.round(w / 2) + 34;
+          const clampShift = (dx) => {
+            const minCx = padX + w / 2;
+            const maxCx = size.x - padX - w / 2;
+            const targetCx = Math.max(minCx, Math.min(maxCx, pt.x + dx));
+            return Math.round(targetCx - pt.x);
+          };
           [
             [0, -24], [0, 26], [dxBase, 0], [-dxBase, 0],
+            [clampShift(0), -26], [clampShift(0), 28],
             [0, -54], [0, 56], [dxBase, -30], [-dxBase, -30], [dxBase, 30], [-dxBase, 30],
+            [clampShift(0), -56], [clampShift(0), 58],
             [0, -84], [0, 86], [dxBase, -60], [-dxBase, -60], [dxBase, 60], [-dxBase, 60],
             [0, -114], [0, 116], [dxBase + 20, -90], [-(dxBase + 20), 90]
           ].forEach(([dx, dy]) => candidates.push([dx, dy]));
@@ -1409,11 +1545,11 @@
         if (open) {
           sidebar.classList.remove("list-collapsed");
           sidebar.classList.add("list-open");
-          drawerToggle.textContent = "📋 全6ステップ一覧を閉じる ▴";
+          drawerToggle.textContent = "📋 全9ステップ一覧を閉じる ▴";
         } else {
           sidebar.classList.add("list-collapsed");
           sidebar.classList.remove("list-open");
-          drawerToggle.textContent = "📋 全6ステップ一覧を開く ▾";
+          drawerToggle.textContent = "📋 全9ステップ一覧を開く ▾";
         }
         setTimeout(() => map.invalidateSize(), 180);
       }
@@ -1427,7 +1563,7 @@
       if (window.innerWidth > 820) {
         sidebar.classList.remove("list-collapsed");
         sidebar.classList.add("list-open");
-        drawerToggle.textContent = "📋 全6ステップ一覧";
+        drawerToggle.textContent = "📋 全9ステップ一覧";
       }
 
       // Initialize without animation
@@ -1439,7 +1575,7 @@
       }, 150);
 
       window.__gta6State = {
-        version: "gta6_secrets_v1",
+        version: "gta6_secrets_v2",
         getStep: () => currentStep,
         goToStep
       };
