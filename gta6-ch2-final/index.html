@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>GTA6 2章仕上げ 完全一筆書きルート（防弾車2台＋最強銃＆永久ステUP 全18手）</title>
+  <title>GTA6 2章仕上げ 完全マップ（1場所1番号・全42地点）</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" />
   <style>
     :root {
@@ -18,8 +18,8 @@
       --prep-soft: rgba(239, 68, 68, 0.18);
       --weapon: #f59e0b;
       --weapon-soft: rgba(245, 158, 11, 0.18);
-      --secret: #a855f7;
-      --secret-soft: rgba(168, 85, 247, 0.20);
+      --car: #a855f7;
+      --car-soft: rgba(168, 85, 247, 0.20);
       --stat: #06b6d4;
       --stat-soft: rgba(6, 182, 212, 0.18);
       --ok: #22c55e;
@@ -46,7 +46,6 @@
       width: 100vw;
     }
 
-    /* Compact top progress bar */
     .topbar {
       background: #0b1120;
       border-bottom: 1px solid var(--border);
@@ -99,7 +98,6 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Main workspace */
     .workspace {
       position: relative;
       display: flex;
@@ -108,7 +106,6 @@
       overflow: hidden;
     }
 
-    /* Left sidebar (desktop) / Bottom navigator panel (mobile) */
     .sidebar {
       width: 420px;
       max-width: 100%;
@@ -121,24 +118,23 @@
       flex-shrink: 0;
     }
 
-    /* Active Step Card */
     .active-card {
       padding: 12px 14px;
       border-bottom: 1px solid var(--border);
       background: linear-gradient(180deg, rgba(30, 41, 59, 0.96), rgba(15, 23, 42, 0.98));
       flex-shrink: 0;
-      max-height: 76%;
+      max-height: 68%;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
       gap: 8px;
       -webkit-overflow-scrolling: touch;
     }
+    .active-card > * { flex-shrink: 0; }
     .step-meta {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      gap: 7px;
       flex-wrap: wrap;
     }
     .step-counter {
@@ -152,6 +148,15 @@
       border-radius: 999px;
       font-variant-numeric: tabular-nums;
     }
+    .area-chip {
+      font-size: 11px;
+      font-weight: 800;
+      color: #bae6fd;
+      background: rgba(14, 165, 233, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
     .phase-badge {
       font-size: 11px;
       font-weight: 800;
@@ -160,7 +165,7 @@
     }
     .phase-prep { background: var(--prep-soft); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.5); }
     .phase-weapon { background: var(--weapon-soft); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.5); }
-    .phase-secret { background: var(--secret-soft); color: #e9d5ff; border: 1px solid rgba(168, 85, 247, 0.5); }
+    .phase-car { background: var(--car-soft); color: #e9d5ff; border: 1px solid rgba(168, 85, 247, 0.5); }
     .phase-stat { background: var(--stat-soft); color: #67e8f9; border: 1px solid rgba(6, 182, 212, 0.5); }
 
     .step-done-chip {
@@ -193,14 +198,10 @@
       font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
     }
 
-    /* Photo Strip */
     .photo-strip {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
       gap: 6px;
-      flex-shrink: 0;
-    }
-    .active-card > * {
       flex-shrink: 0;
     }
     .photo-strip[hidden] { display: none; }
@@ -215,16 +216,12 @@
       flex-direction: column;
       transition: border-color 0.15s ease, transform 0.15s ease;
     }
-    .photo-card:hover {
-      border-color: #fde68a;
-    }
-    .photo-card:active {
-      transform: scale(0.98);
-    }
+    .photo-card:hover { border-color: #fde68a; }
+    .photo-card:active { transform: scale(0.98); }
     .photo-card img {
       width: 100%;
       aspect-ratio: 16 / 9;
-      max-height: 148px;
+      max-height: 136px;
       object-fit: cover;
       border-radius: 8px 8px 0 0;
       display: block;
@@ -241,16 +238,6 @@
       line-height: 1.32;
       color: #e2e8f0;
       font-weight: 700;
-    }
-
-    .sub-hint {
-      font-size: 11.5px;
-      color: #bae6fd;
-      background: rgba(14, 165, 233, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      border-radius: 8px;
-      padding: 5px 8px;
-      line-height: 1.4;
     }
 
     .action-row {
@@ -287,7 +274,6 @@
     }
     .btn-done-next:active { transform: scale(0.98); }
 
-    /* Drawer toggle bar */
     .drawer-bar {
       padding: 7px 12px;
       border-bottom: 1px solid var(--border);
@@ -322,7 +308,34 @@
       white-space: nowrap;
     }
 
-    /* Step list */
+    .filter-bar {
+      padding: 6px 10px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 5px;
+      overflow-x: auto;
+      background: rgba(11, 17, 32, 0.72);
+      flex-shrink: 0;
+      -webkit-overflow-scrolling: touch;
+    }
+    .filter-chip {
+      background: rgba(30, 41, 59, 0.8);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .filter-chip.active {
+      background: #e2e8f0;
+      color: #0f172a;
+      border-color: #ffffff;
+    }
+
     .step-list {
       flex: 1;
       overflow-y: auto;
@@ -349,7 +362,7 @@
       background: rgba(51, 65, 85, 0.96);
       box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35);
     }
-    .step-row.done { opacity: 0.56; }
+    .step-row.done { opacity: 0.52; }
     .step-row.done .row-title { text-decoration: line-through; }
 
     .row-num {
@@ -367,7 +380,7 @@
     }
     .cat-prep { background: var(--prep); color: #fff; }
     .cat-weapon { background: var(--weapon); color: #0f172a; }
-    .cat-secret { background: var(--secret); color: #fff; }
+    .cat-car { background: var(--car); color: #fff; }
     .cat-stat { background: var(--stat); color: #0f172a; }
 
     .row-body { flex: 1; min-width: 0; }
@@ -408,7 +421,6 @@
       color: var(--ok-dark);
     }
 
-    /* Map area */
     .map-wrap {
       position: relative;
       flex: 1;
@@ -420,6 +432,31 @@
       width: 100%;
       height: 100%;
       background: var(--sea);
+    }
+
+    .map-banner {
+      position: absolute;
+      top: 10px;
+      left: 52px;
+      right: 116px;
+      z-index: 880;
+      pointer-events: none;
+      display: flex;
+      justify-content: flex-start;
+    }
+    .map-banner-inner {
+      background: rgba(15, 23, 42, 0.92);
+      border: 1.5px solid rgba(254, 240, 138, 0.8);
+      color: #f8fafc;
+      border-radius: 10px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
     }
 
     .map-float {
@@ -443,6 +480,7 @@
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
       white-space: nowrap;
     }
+    .float-btn.off { opacity: 0.62; }
 
     .map-legend {
       position: absolute;
@@ -470,113 +508,110 @@
       border: 1px solid #fff;
     }
 
-    /* Markers */
-    .gta-pin-wrap { background: transparent; border: none; }
+    .gta-pin-wrap { background: transparent; border: none; overflow: visible !important; }
     .gta-pin {
-      width: 28px;
-      height: 28px;
+      width: 24px;
+      height: 24px;
       border-radius: 999px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 900;
       border: 2px solid #fff;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
-      opacity: 0.72;
-      transition: transform 0.16s ease, opacity 0.16s ease;
+      box-shadow: 0 2px 7px rgba(0, 0, 0, 0.55);
+      opacity: 0.88;
       position: relative;
       font-variant-numeric: tabular-nums;
+      transition: transform 0.14s ease, opacity 0.14s ease;
     }
+    .gta-pin:hover { transform: scale(1.15); opacity: 1; }
     .gta-pin.done {
-      opacity: 0.42;
-      filter: grayscale(0.4);
+      opacity: 0.44;
+      filter: grayscale(0.45);
     }
     .gta-pin.done::after {
       content: "✓";
       position: absolute;
       top: -5px;
       right: -5px;
-      width: 14px;
-      height: 14px;
+      width: 13px;
+      height: 13px;
       border-radius: 999px;
       background: var(--ok);
       color: var(--ok-dark);
-      font-size: 9px;
+      font-size: 8.5px;
       font-weight: 900;
       display: flex;
       align-items: center;
       justify-content: center;
       border: 1.5px solid #fff;
     }
-    .gta-pin.active {
-      width: 40px;
-      height: 40px;
-      font-size: 15px;
-      opacity: 1;
-      border-width: 3px;
-      filter: none;
-      box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.85), 0 6px 20px rgba(0, 0, 0, 0.65);
+
+    /* Precision active pointer: exact bullseye dot at (0,0) + numbered pointer badge above */
+    .pin-active-root {
+      position: relative;
+      width: 0;
+      height: 0;
     }
-    .gta-pin.active::before {
+    .pin-bullseye {
+      position: absolute;
+      left: -6px;
+      top: -6px;
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      background: #ef4444;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.85), 0 0 12px rgba(254, 240, 138, 0.95);
+    }
+    .pin-bullseye::after {
       content: "";
       position: absolute;
-      inset: -10px;
+      inset: -8px;
       border-radius: 999px;
       border: 3px solid #fef08a;
-      animation: pulseHalo 1.6s ease-out infinite;
+      animation: pulseHalo 1.5s ease-out infinite;
       pointer-events: none;
     }
-    @keyframes pulseHalo {
-      0% { transform: scale(0.75); opacity: 0.95; }
-      75% { transform: scale(1.45); opacity: 0.15; }
-      100% { transform: scale(1.6); opacity: 0; }
-    }
-
-    /* Secondary sub-pin for active step */
-    .sub-pin-wrap { background: transparent; border: none; overflow: visible !important; }
-    .sub-dot {
+    .pin-drop {
       position: absolute;
-      left: -5px;
-      top: -5px;
-      width: 10px;
-      height: 10px;
+      left: 0;
+      bottom: 12px;
+      transform: translateX(-50%);
+      min-width: 36px;
+      height: 36px;
+      padding: 0 8px;
       border-radius: 999px;
-      background: #38bdf8;
-      border: 2px solid #fff;
-      box-shadow: 0 0 8px rgba(56, 189, 248, 0.9);
-      pointer-events: none;
-    }
-    .sub-leader {
-      position: absolute;
-      left: 0;
-      top: 0;
-      overflow: visible;
-      pointer-events: none;
-      z-index: 1 !important;
-    }
-    .sub-pin {
-      position: absolute;
-      left: 0;
-      top: 0;
-      display: inline-flex;
+      display: flex;
       align-items: center;
-      gap: 3px;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 900;
+      border: 3px solid #ffffff;
+      box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.75), 0 6px 18px rgba(0, 0, 0, 0.65);
+      font-variant-numeric: tabular-nums;
       white-space: nowrap;
-      background: #0284c7;
-      color: #fff;
-      font-size: 10.5px;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 999px;
-      border: 1.5px solid #e0f2fe;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.55);
-      transform: translate(-50%, -50%);
-      pointer-events: none;
-      z-index: 250;
+    }
+    .pin-drop::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -9px;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 7px solid transparent;
+      border-right: 7px solid transparent;
+      border-top: 9px solid #ffffff;
     }
 
-    /* Popups */
+    @keyframes pulseHalo {
+      0% { transform: scale(0.7); opacity: 0.95; }
+      75% { transform: scale(1.7); opacity: 0.15; }
+      100% { transform: scale(1.9); opacity: 0; }
+    }
+
     .leaflet-popup-content-wrapper {
       background: #0f172a;
       color: #f8fafc;
@@ -607,7 +642,6 @@
     }
     .leaflet-container .leaflet-control-attribution a { color: #93c5fd; }
 
-    /* Fullscreen Lightbox */
     .lightbox {
       position: fixed;
       inset: 0;
@@ -657,29 +691,20 @@
       border: 1px solid rgba(148, 163, 184, 0.3);
     }
 
-    /* Mobile layout */
     @media (max-width: 820px) {
-      .workspace {
-        flex-direction: column-reverse;
-      }
-      .map-wrap {
-        flex: 1;
-        min-height: 40%;
-      }
+      .workspace { flex-direction: column-reverse; }
+      .map-wrap { flex: 1; min-height: 44%; }
       .sidebar {
         width: 100%;
         border-right: none;
         border-top: 1px solid rgba(255, 255, 255, 0.22);
         border-radius: 16px 16px 0 0;
         box-shadow: 0 -8px 26px rgba(0, 0, 0, 0.5);
-        max-height: 60%;
+        max-height: 56%;
       }
-      .sidebar.list-collapsed .step-list {
-        display: none;
-      }
-      .sidebar.list-open {
-        height: 60%;
-      }
+      .sidebar.list-collapsed .filter-bar,
+      .sidebar.list-collapsed .step-list { display: none; }
+      .sidebar.list-open { height: 60%; }
       .active-card {
         padding: 10px 12px;
         gap: 6px;
@@ -697,15 +722,13 @@
         padding-bottom: 2px;
         -webkit-overflow-scrolling: touch;
       }
-      .photo-card {
-        flex: 0 0 148px;
-      }
-      .photo-card img {
-        max-height: 86px;
-      }
+      .photo-card { flex: 0 0 144px; }
+      .photo-card img { max-height: 82px; }
       .btn-nav { padding: 8px 9px; font-size: 11.5px; }
       .btn-done-next { padding: 9px 8px; font-size: 12.5px; }
       .progress-bar { width: 50px; }
+      .map-banner { top: 8px; left: 48px; right: 98px; }
+      .map-banner-inner { font-size: 10.5px; padding: 4px 8px; }
       .map-legend {
         bottom: 22px;
         right: 6px;
@@ -717,7 +740,7 @@
         gap: 5px;
       }
       .map-float { top: 8px; right: 8px; }
-      .float-btn { font-size: 11px; padding: 5px 8px; }
+      .float-btn { font-size: 10.5px; padding: 5px 7px; }
     }
     @media (max-width: 520px) {
       .progress-bar { display: none; }
@@ -734,11 +757,11 @@
   <div class="app">
     <header class="topbar">
       <div class="topbar-left">
-        <div class="topbar-title">GTA6 2章仕上げ 完全ルート（防弾車＆最強銃・全18手）</div>
+        <div class="topbar-title">GTA6 2章仕上げ 完全マップ（1場所1番号・全42地点）</div>
       </div>
       <div class="progress-wrap">
         <div class="progress-bar" aria-hidden="true"><div id="progressFill" class="progress-fill"></div></div>
-        <div id="progressPill" class="progress-pill">0 / 18 完了</div>
+        <div id="progressPill" class="progress-pill">0 / 42 完了</div>
         <a class="btn-mini" href="../gta6-ch2/" style="text-decoration:none;">2章 ↗</a>
         <a class="btn-mini" href="../gta6-secrets/" style="text-decoration:none;">★裏技 ↗</a>
         <a class="btn-mini" href="../gta6-ufo/" style="text-decoration:none;">👽宇宙人 ↗</a>
@@ -750,14 +773,14 @@
       <aside id="sidebar" class="sidebar list-collapsed" aria-label="ステップナビ">
         <section class="active-card" aria-live="polite">
           <div class="step-meta">
-            <span id="stepCounter" class="step-counter">STEP 1 / 18</span>
-            <span id="phaseBadge" class="phase-badge phase-prep">⚠2章限定＆出発</span>
+            <span id="stepCounter" class="step-counter">地点 1 / 42</span>
+            <span id="areaChip" class="area-chip">Port Gellhorn 南</span>
+            <span id="phaseBadge" class="phase-badge phase-prep">⚠2章限定＆3章へ</span>
             <span id="stepDoneChip" class="step-done-chip" hidden>✓ 完了済</span>
           </div>
-          <h1 id="activeTitle" class="active-title">① 【2章限定】Delights Cabaret（Vicki）＋ 周辺2銃＆瞑想</h1>
+          <h1 id="activeTitle" class="active-title"></h1>
           <p id="activeDesc" class="active-desc"></p>
           <div id="photoStrip" class="photo-strip" hidden></div>
-          <div id="subHint" class="sub-hint" hidden></div>
           <div class="action-row">
             <button id="btnPrev" class="btn-nav" type="button">◀ 前へ</button>
             <button id="btnDoneNext" class="btn-done-next" type="button">✓ 完了して次へ ▶</button>
@@ -766,8 +789,16 @@
         </section>
 
         <div class="drawer-bar">
-          <button id="drawerToggle" class="drawer-toggle" type="button">📋 全18ステップ一覧を開く ▾</button>
+          <button id="drawerToggle" class="drawer-toggle" type="button">📋 全42地点一覧を開く ▾</button>
           <button id="btnResetProgress" class="btn-mini" type="button">リセット</button>
+        </div>
+
+        <div id="filterBar" class="filter-bar">
+          <button type="button" class="filter-chip active" data-filter="all">すべて(42)</button>
+          <button type="button" class="filter-chip" data-filter="car">🚗防弾・最速車</button>
+          <button type="button" class="filter-chip" data-filter="weapon">🔫最強銃</button>
+          <button type="button" class="filter-chip" data-filter="stat">💪永久ステUP</button>
+          <button type="button" class="filter-chip" data-filter="prep">⚠2章限定</button>
         </div>
 
         <div id="stepList" class="step-list"></div>
@@ -775,16 +806,18 @@
 
       <main class="map-wrap">
         <div id="map"></div>
+        <div class="map-banner"><div id="mapBannerText" class="map-banner-inner">📍 1｜Delights Cabaret</div></div>
         <div class="map-float">
-          <button id="btnFocusActive" class="float-btn" type="button">🎯 今のピンへ</button>
+          <button id="btnFocusActive" class="float-btn" type="button">🎯 拡大表示</button>
           <button id="btnOverview" class="float-btn" type="button">全体表示</button>
+          <button id="btnRouteToggle" class="float-btn off" type="button">ルート線: OFF</button>
           <button id="btnTileToggle" class="float-btn" type="button">🌙 夜</button>
         </div>
         <div class="map-legend">
-          <span><i class="ldot" style="background:var(--prep)"></i>⚠2章限定＆出発</span>
+          <span><i class="ldot" style="background:var(--prep)"></i>⚠2章限定</span>
           <span><i class="ldot" style="background:var(--stat)"></i>💪永久ステUP＆ヘリ</span>
-          <span><i class="ldot" style="background:var(--weapon)"></i>🔫最強銃＆秘宝</span>
-          <span><i class="ldot" style="background:var(--secret)"></i>🚗車登録＆3章へ</span>
+          <span><i class="ldot" style="background:var(--weapon)"></i>🔫最強銃</span>
+          <span><i class="ldot" style="background:var(--car)"></i>🚗防弾・最速車＆登録</span>
         </div>
       </main>
     </div>
@@ -799,115 +832,120 @@
   <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
     (function () {
-      const STORAGE_KEY = "gta6_ch2_final_v4";
+      const STORAGE_KEY = "gta6_ch2_final_v5";
       const PHASE_LABEL = {
-        prep: "⚠2章限定＆出発",
+        prep: "⚠2章限定＆3章へ",
         stat: "💪永久ステUP＆ヘリ",
         weapon: "🔫最強銃＆秘宝",
-        secret: "🚗車登録＆3章へ"
+        car: "🚗防弾・最速車＆登録"
       };
 
       const STEPS = [
   {
     "n": 1,
     "cat": "prep",
-    "title": "① 【2章限定】Delights Cabaret（Vicki）＋ 周辺2銃＆瞑想",
+    "area": "Port Gellhorn 南",
+    "title": "① 【2章限定】Delights Cabaret（Vicki）",
     "lat": 0.82244,
     "lng": -0.81363,
-    "short": "Vickiのダンス確認（2章限定）→ 吊りソファ銃＆June倉庫＆瞑想を地元で一気回収",
-    "desc": "<strong>⚠ チートはクリア後限定＆セーブ不可になるためNG！</strong>時短は<strong>携帯タクシー（乗って<code>LT</code>長押し＋<code>Y</code>で移動スキップ）</strong>か⑥の無料ヘリを使います。<br>① <strong>Delights Cabaret</strong> で <strong>Vicki のプライベートダンス</strong>を確認（2章残り取り逃し対策）。<br>② すぐ西の <strong>Tanglewood Ln</strong> で吊りソファのロープを撃って座り無料名銃 <strong>Couch Potato</strong>、すぐ南西の <strong>June倉庫</strong>（南ドア左）で <strong>Vatra重SMG＋金庫</strong>、東で<strong>2人瞑想チュートリアル</strong>を回収（※お金の種バッグが必要なら300m北西の敵ゼロ地点 <strong>Cocaine Flamingo 58</strong> で確保→しゃがみ増殖）。",
-    "subs": [
-      {
-        "label": "Couch Potato(吊りソファ)",
-        "lat": 0.82692,
-        "lng": -0.81685
-      },
-      {
-        "label": "June倉庫(Vatra+金庫)",
-        "lat": 0.82126,
-        "lng": -0.81909
-      },
-      {
-        "label": "瞑想(2人チュートリアル)",
-        "lat": 0.81448,
-        "lng": -0.79389
-      }
-    ],
+    "short": "2章残り取り逃し確認：Vickiのプライベートダンス",
+    "desc": "<strong>⚠ 2章限定の確認ポイント！</strong><br><strong>Delights Cabaret</strong> に入り、<strong>Vicki のプライベートダンス</strong>（Afternoon Delight／金庫2008）を済ませておきます（※すでに完了済ならスキップでOK！）。<br><em>※チートはクリア後限定＆セーブ不可なので使わず、携帯タクシー（乗って<code>LT</code>長押し＋<code>Y</code>）か⑯の無料ヘリで移動します。</em>",
     "photos": [
       {
-        "url": "https://media.mapgenie.io/storage/media/0fcd9b6b-2083-4ac6-a593-7e6a82753585.png",
-        "cap": "吊りソファのロープを撃って座るだけ：Couch Potato"
-      },
-      {
-        "url": "https://media.mapgenie.io/storage/media/2c304d00-767b-45a4-a36d-ed06f71258c2.png",
-        "cap": "June倉庫・南側ドア左すぐのVatra重SMG"
-      },
-      {
-        "url": "https://media.mapgenie.io/storage/media/cdc92745-1f83-4187-a018-e95dc4f7ea08.png",
-        "cap": "2人で開始できる瞑想スポット（Port Gellhorn東）"
+        "url": "https://media.mapgenie.io/storage/media/0a0e0ed7-f0dd-4057-96e1-05817e3d2b94.png",
+        "cap": "Delights Cabaret 入口・周辺"
       }
     ]
   },
   {
     "n": 2,
     "cat": "weapon",
-    "title": "② 北部ポートゲルホーン一気回収（銃3丁＋金庫3個）",
-    "lat": 0.83971,
-    "lng": -0.83411,
-    "short": "La Cascara→Brooks造船所→Gellhorn民家を北上しながら1本道回収",
-    "desc": "海岸線を北へ一気回収：<br>① <strong>La Cascara Motel</strong>：北階段から最上階の北西部屋（粘着爆弾があると確実）→ <strong>Scrapper VF5C（SMG）＋金庫</strong>。<br>② <strong>Brooks Boatworks</strong>：小屋2階に <strong>Clunker 556</strong> ＋水産棟・主倉庫の2階オフィスに<strong>金庫2個</strong>。<br>③ すぐ東・Gellhorn Ave の民家：<strong>右（南）側ドア</strong>からキッチンカウンターの <strong>Kolt &amp; Associates 556</strong> を回収（すぐ2軒北が③の赤いガレージ！）。",
-    "subs": [
-      {
-        "label": "Brooks造船所(Clunker556+金庫2)",
-        "lat": 0.85457,
-        "lng": -0.81997
-      },
-      {
-        "label": "Gellhorn民家(Kolt 556)",
-        "lat": 0.85403,
-        "lng": -0.81301
-      }
-    ],
+    "area": "Port Gellhorn 西",
+    "title": "② Tanglewood Ln（吊りソファ銃 Couch Potato）",
+    "lat": 0.82692,
+    "lng": -0.81685,
+    "short": "木から吊るされたソファのロープを撃って座ると無料名銃",
+    "desc": "トレーラーハウス前の木から吊るされたソファの<strong>ロープを銃で撃って落とし、座るだけ</strong>で無料ユニークリボルバー <strong>Couch Potato Mustang .357</strong> を入手できます（※済ならスキップ）。",
     "photos": [
       {
-        "url": "https://media.mapgenie.io/storage/media/8f68bd68-0eb7-4ec6-9db6-3d10e7caf2c2.png",
-        "cap": "La Cascaraモーテル最上階のScrapper VF5C"
-      },
-      {
-        "url": "https://media.mapgenie.io/storage/media/0278e485-6890-4d78-99df-6fef9b3e1d3c.png",
-        "cap": "Brooks造船所2階のClunker 556カービン"
-      },
-      {
-        "url": "https://media.mapgenie.io/storage/media/e1eb5200-cd36-4d9c-a963-92285d937668.png",
-        "cap": "すぐ東の民家キッチンにあるKolt 556"
+        "url": "https://media.mapgenie.io/storage/media/0fcd9b6b-2083-4ac6-a593-7e6a82753585.png",
+        "cap": "吊りソファのロープを撃って座るだけ：Couch Potato"
       }
     ]
   },
   {
     "n": 3,
+    "cat": "weapon",
+    "area": "Port Gellhorn 南西",
+    "title": "③ June倉庫（Vatra重SMG＋金庫）",
+    "lat": 0.82126,
+    "lng": -0.81909,
+    "short": "南側ドア左すぐのケースにVatra重SMG＋金庫",
+    "desc": "US-9沿いの <strong>June Warehouse</strong>。<strong>南側ドアから入ってすぐ左</strong>のケースに <strong>Kolt &amp; Associates Vatra（重SMG）</strong> と金庫があります（※済ならスキップ）。",
+    "photos": [
+      {
+        "url": "https://media.mapgenie.io/storage/media/2c304d00-767b-45a4-a36d-ed06f71258c2.png",
+        "cap": "June倉庫・南側ドア左すぐのVatra重SMG"
+      }
+    ]
+  },
+  {
+    "n": 4,
+    "cat": "weapon",
+    "area": "Port Gellhorn 北西",
+    "title": "④ La Cascaraモーテル（Scrapper VF5C＋金庫）",
+    "lat": 0.83971,
+    "lng": -0.83411,
+    "short": "北階段から最上階の北西部屋でSMG＆金庫（粘着爆弾スポーンあり）",
+    "desc": "海岸沿いの廃モーテル <strong>La Cascara Motel</strong>。<strong>北階段から最上階の北西部屋</strong>（外ドア）に入り、<strong>Scrapper VF5C（SMG）＋金庫</strong>を回収します（部屋内に無料の粘着爆弾も湧きます）。",
+    "photos": [
+      {
+        "url": "https://media.mapgenie.io/storage/media/8f68bd68-0eb7-4ec6-9db6-3d10e7caf2c2.png",
+        "cap": "La Cascaraモーテル最上階のScrapper VF5C"
+      }
+    ]
+  },
+  {
+    "n": 5,
+    "cat": "weapon",
+    "area": "Port Gellhorn 北",
+    "title": "⑤ Brooks造船所（Clunker 556＋金庫2）",
+    "lat": 0.85457,
+    "lng": -0.81997,
+    "short": "小屋2階にClunker 556＋水産棟・主倉庫の2階に金庫2個",
+    "desc": "<strong>Brooks Boatworks</strong>：敷地内の<strong>小屋2階</strong>に無料カービン <strong>Clunker 556</strong>、さらに水産棟と主倉庫の2階オフィスに<strong>金庫が2個</strong>あります。",
+    "photos": [
+      {
+        "url": "https://media.mapgenie.io/storage/media/0278e485-6890-4d78-99df-6fef9b3e1d3c.png",
+        "cap": "Brooks造船所2階のClunker 556カービン"
+      }
+    ]
+  },
+  {
+    "n": 6,
+    "cat": "weapon",
+    "area": "Port Gellhorn 北東",
+    "title": "⑥ Gellhorn Ave 民家（Kolt 556）",
+    "lat": 0.85403,
+    "lng": -0.81301,
+    "short": "右（南）側ドアから入りキッチンカウンターのKolt 556を回収",
+    "desc": "Gellhorn Ave 沿いの民家（すぐ2軒北が⑦の赤いガレージ！）。<strong>右（南）側ドア</strong>から中へ入り、キッチンカウンターの上にある <strong>Kolt &amp; Associates 556</strong> を回収します。",
+    "photos": [
+      {
+        "url": "https://media.mapgenie.io/storage/media/e1eb5200-cd36-4d9c-a963-92285d937668.png",
+        "cap": "民家キッチンにあるKolt 556"
+      }
+    ]
+  },
+  {
+    "n": 7,
     "cat": "stat",
-    "title": "③ 【永久体力UP＋最強SG】Hellhole（夜・ソロ）→ 射撃場（集中UP）",
+    "area": "Port Gellhorn 北東",
+    "title": "⑦ 【永久体力UP＋最強SG】Welcome to the Hellhole（夜・ソロ）",
     "lat": 0.85609,
     "lng": -0.81195,
-    "short": "夜22〜4時・ソロで赤ガレージ→悪魔討伐で永久体力UP＆SG！隣で瞑想＆射撃場",
-    "desc": "① <strong>Welcome to the Hellhole（Gellhorn Aveの黄色い角家）</strong>：<strong>夜22:00〜04:00にソロ（相棒なし！）</strong>で赤い光のガレージへ。2人と話して「Yes」を選び炎のバンに乗る→山の焚き火から悪魔討伐を突破すると<strong>永久体力UP＋Hellspawn Comshot 12（木の玉座横）＋Tシャツ</strong>！（※実行したキャラ本人のみ上昇）。<br>② 目覚めた玉座のすぐ西に <strong>Red Rocks瞑想スポット</strong>。<br>③ ガレージ東1分の <strong>Rodgers Ranch射撃場</strong> で各種目金メダルを取ると<strong>永久集中UP</strong>！<br><strong>🔥 動画でも最強SGに選出！</strong>ボス戦は回復不可のため、周りの敵を倒してボスのHPバーが赤く光った時だけ攻撃します。",
-    "subs": [
-      {
-        "label": "Hellspawn玉座(体力UP+SG)",
-        "lat": 0.88735,
-        "lng": -0.74757
-      },
-      {
-        "label": "Red Rocks瞑想",
-        "lat": 0.88783,
-        "lng": -0.76246
-      },
-      {
-        "label": "Rodgers射撃場(集中UP)",
-        "lat": 0.86408,
-        "lng": -0.79605
-      }
-    ],
+    "short": "夜22〜4時・ソロで赤い光のガレージへ→悪魔討伐で永久体力UP＆最強SG！",
+    "desc": "<strong>🔥 動画でも最強SGに選出！</strong>Gellhorn Ave の黄色い角家。<br>① <strong>夜22:00〜04:00にソロ（相棒なし！）</strong>で赤く光るガレージへ入り、2人と話して「Yes」→炎のバンに乗ります。<br>② 焚き火を<code>LT</code>で見つめて地獄へ→弾無限ショットガンで敵を全滅！<strong>ボス戦は回復不可のため、周りの雑魚を倒してボスのHPバーが赤く光った時だけ攻撃</strong>します。<br>③ 突破後に山の焚き火へ戻ると<strong>永久体力UP＋玉座横の「Hellspawn Comshot 12」</strong>を獲得（※実行キャラのみ上昇）。",
     "photos": [
       {
         "url": "https://media.mapgenie.io/storage/media/75b6d14b-c016-441b-b211-bcc0ee0eca12.png",
@@ -916,68 +954,94 @@
       {
         "url": "https://media.mapgenie.io/storage/media/c2bb521d-2658-47ab-be34-dec2abce0a56.png",
         "cap": "突破後に玉座へ立て掛けられるHellspawn Comshot 12"
-      },
-      {
-        "url": "https://media.mapgenie.io/storage/media/62129903-e66a-4b3e-8f9e-aacb803bd90f.png",
-        "cap": "目覚めた山のすぐ西：Red Rocks瞑想スポット"
       }
     ]
   },
   {
-    "n": 4,
+    "n": 8,
+    "cat": "stat",
+    "area": "Port Gellhorn 東",
+    "title": "⑧ 【永久集中UP】Rodgers Ranch 射撃場",
+    "lat": 0.86408,
+    "lng": -0.79605,
+    "short": "⑦ガレージ東1分！各種目金メダルで永久集中UP",
+    "desc": "⑦のガレージから東へ1分の <strong>Rodgers Ranch 射撃場</strong>。各種目で金メダルを取ると<strong>永久集中UP</strong>がもらえます。",
+    "photos": []
+  },
+  {
+    "n": 9,
+    "cat": "stat",
+    "area": "Port Gellhorn 東・道路工事",
+    "title": "⑨ 【永久集中UP】昼イグアナ射撃勝負（道路工事東の森）",
+    "lat": 0.82689,
+    "lng": -0.77554,
+    "short": "昼間に銃声が聞こえたら接近→45秒賭け勝負に勝って永久集中UP",
+    "desc": "<strong>昼間</strong>にオレンジ色の道路工事バリケード東の森で<strong>銃声</strong>が聞こえたら近づきます。生態学会3人組とのイグアナ射撃勝負（45秒）に勝つと<strong>永久集中UP</strong>！（※人への誤射・爆発物NG）。",
+    "photos": [
+      {
+        "url": "https://media.mapgenie.io/storage/media/bfa6d03d-b143-48c3-bc53-92866217ad78.png",
+        "cap": "目印：Port Gellhorn東の道路工事エリア"
+      }
+    ]
+  },
+  {
+    "n": 10,
+    "cat": "weapon",
+    "area": "Frogswater（SR-32沿い）",
+    "title": "⑩ Dino Golf バッティング場（伝説バット Buntosaurus Bat）",
+    "lat": 0.83641,
+    "lng": -0.73143,
+    "short": "バッティングケージ右側に永久保存の伝説バット",
+    "desc": "SR-32沿いの <strong>Dino Golf</strong>。バッティングケージに入って右側の打席にある、ロッカー永久保存の近接武器 <strong>Buntosaurus Bat</strong> を無料回収します。",
+    "photos": [
+      {
+        "url": "https://media.mapgenie.io/storage/media/b991cd98-2494-4a10-9a42-26e596572ded.png",
+        "cap": "Dino Golfバッティング場：Buntosaurus Bat"
+      }
+    ]
+  },
+  {
+    "n": 11,
     "cat": "prep",
-    "title": "④ 【2章限定スタミナUP】McKittrick農場（巨大イチゴ）＋ 昼イグアナ射撃",
+    "area": "McKittrick農場",
+    "title": "⑪ 【2章限定スタミナUP】McKittrick農場（ルシア巨大イチゴ）",
     "lat": 0.84399,
     "lng": -0.71405,
-    "short": "ルシア巨大イチゴ確認 → 昼イグアナ勝負 → 途中Dino Golfで伝説バット回収",
-    "desc": "① <strong>McKittrick農場（2章限定・ルシア専用）</strong>：農薬散布後にカイルから渡される<strong>巨大イチゴ（Mutated Strawberry）</strong>を<strong>ルシアで必ず「食べる」</strong>ことで<strong>永久スタミナUP</strong>！未完食なら2章の今ここで必ず済ませます。<br>② <strong>イグアナ射撃勝負（永久集中UP）</strong>：<strong>昼間</strong>にPort Gellhorn東の道路工事（オレンジのバリケード）周辺の森で<strong>銃声</strong>が聞こえたら近づく→生態学会3人組の賭け勝負（45秒）に勝つと<strong>永久集中UP</strong>（※人への誤射・爆発物NG）。<br>③ 東の⑤Ambrosiaへ向かう途中、<strong>Dino Golf（SR-32沿い）のバッティング場</strong>で永久保存の近接武器 <strong>Buntosaurus Bat</strong> も無料回収！",
-    "subs": [
-      {
-        "label": "昼イグアナ射撃エリア(道路工事東)",
-        "lat": 0.82689,
-        "lng": -0.77554
-      },
-      {
-        "label": "Buntosaurus Bat(Dino Golf)",
-        "lat": 0.83641,
-        "lng": -0.73143
-      }
-    ],
+    "short": "2章限定！ルシアで巨大イチゴを「食べる」ことで永久スタミナUP",
+    "desc": "<strong>⚠ 2章限定・ルシア専用！</strong><br>農薬散布のあとカイルから渡される<strong>巨大イチゴ（Mutated Strawberry）</strong>を、必ず<strong>ルシアで「食べる」</strong>ことで<strong>永久スタミナUP</strong>になります。未完食なら2章の今ここで済ませておきます。",
     "photos": [
       {
         "url": "https://media.mapgenie.io/storage/media/30c1c6f8-88c3-4d2b-b22f-cb733555b37f.png",
-        "cap": "McKittrick農場・滑走路エリア（ルシアで巨大イチゴ確認）"
-      },
-      {
-        "url": "https://media.mapgenie.io/storage/media/bfa6d03d-b143-48c3-bc53-92866217ad78.png",
-        "cap": "イグアナ射撃の目印：Port Gellhorn東の道路工事エリア"
-      },
-      {
-        "url": "https://media.mapgenie.io/storage/media/b991cd98-2494-4a10-9a42-26e596572ded.png",
-        "cap": "Dino Golfバッティング場：永久保存 Buntosaurus Bat"
+        "cap": "McKittrick農場・滑走路エリア"
       }
     ]
   },
   {
-    "n": 5,
+    "n": 12,
     "cat": "weapon",
-    "title": "⑤ 【自動SG＆防弾マッスル】Ambrosia（KVGA-12＋Devil's Rope Gauntlet）",
+    "area": "Ambrosia 西",
+    "title": "⑫ 【12発自動SG】Irons Building Supply（KVGA-12＋金庫）",
     "lat": 0.83916,
     "lng": -0.6699,
-    "short": "Ironsで12発フルオート自動SG→すぐ北Hog Starsで強化車体＆防弾ガラスのGauntlet確保！",
-    "desc": "<strong>Ambrosiaの2連コンボ！</strong><br>① <strong>Irons Building Supply</strong>（西ゲート横ハシゴ→屋上天窓から侵入）：1階階段下の武器庫壁に <strong>12発フルオート自動ショットガン「Final Chapter KVGA-12」</strong>（精度も全SG中トップクラス）＋2階オフィスに<strong>金庫</strong>！<br>② すぐ北の <strong>Hog Stars Garage</strong>（南西ハシゴ→天窓から犬に注意して侵入）：<strong>強化車体＋防弾ガラスの最強逃げ車「Bravado Devil's Rope Gauntlet」</strong>（無施錠・追跡なし・登録 <strong>$8,500</strong>）＋壁の <strong>Shortstraw</strong> ＋<strong>金庫</strong>！<br><strong>⚠ 注意：</strong>2章の車登録は<strong>Mosesだけ（塗り替え→登録）</strong>。今このまま乗るなら一度Mosesへ直行して登録し、未登録のまま放置・ガレージ収納しないでください（後でまとめて取りに戻るのもOK！）。",
-    "subs": [
-      {
-        "label": "防弾Gauntlet(登録$8,500)",
-        "lat": 0.84375,
-        "lng": -0.65915
-      }
-    ],
+    "short": "西ゲート横ハシゴ→屋上天窓から侵入！階段下武器庫に12発フルオートSG",
+    "desc": "Ambrosia の <strong>Irons Building Supply</strong>。西ゲート横のハシゴで屋上へ上がり、壊れた天窓から中へ降ります。<br>1階階段下の武器庫壁に <strong>12発フルオート自動ショットガン「Final Chapter KVGA-12」</strong>（精度も全SG中トップクラス！）、2階オフィスに<strong>金庫</strong>があります。",
     "photos": [
       {
         "url": "https://media.mapgenie.io/storage/media/1ea0efa8-9a9a-43d1-abca-e138369d5526.png",
-        "cap": "Irons Building Supply：12発フルオート自動SG KVGA-12"
-      },
+        "cap": "1階階段下武器庫：12発自動SG Final Chapter KVGA-12"
+      }
+    ]
+  },
+  {
+    "n": 13,
+    "cat": "car",
+    "area": "Ambrosia 中央",
+    "title": "⑬ 【防弾マッスル】Hog Stars Garage（Devil's Rope Gauntlet・登録$8,500）",
+    "lat": 0.84375,
+    "lng": -0.65915,
+    "short": "強化車体＋防弾ガラスの最強逃げ車！無施錠・追跡なし＋Shortstraw＆金庫",
+    "desc": "<strong>🚗 2章で今すぐ取れる防弾マッスルカー！</strong>（Acacia St. の Hog Stars Garage）<br>① 南西ハシゴから屋上天窓へ（犬に注意！）。目の前に<strong>強化車体＋防弾ガラスの「Bravado Devil's Rope Gauntlet」</strong>（無施錠・追跡なし・登録 <strong>$8,500</strong>）。奥バー壁に <strong>Shortstraw SG</strong> とオフィス<strong>金庫</strong>あり。<br><strong>⚠ 注意：</strong>2章の車登録は<strong>㊵Mosesだけ（塗り替え→登録）</strong>。今乗って確保するなら一度㊵Mosesへ直行して登録し、未登録のまま放置・ガレージ収納しないでください！",
+    "photos": [
       {
         "url": "https://media.mapgenie.io/storage/media/fed3189b-804c-4876-aa43-c671d557873f.png",
         "cap": "Hog Stars Garage：強化車体＋防弾ガラス Devil's Rope Gauntlet"
@@ -989,207 +1053,145 @@
     ]
   },
   {
-    "n": 6,
+    "n": 14,
     "cat": "stat",
-    "title": "⑥ 【永久スタミナUP】タラロコ湖 キノコ迷路（オレンジコンテナ）＋ 北部瞑想",
+    "area": "タラロコ湖 南東",
+    "title": "⑭ 【永久スタミナUP】タラロコ湖 伐採キャンプ（オレンジコンテナ迷路）",
     "lat": 0.96088,
     "lng": -0.60127,
-    "short": "M7すぐ南の伐採キャンプ・開いたオレンジ色コンテナの「???」→迷路突破で永久スタミナUP",
-    "desc": "タラロコ湖南東（北Millport・<strong>M7マークのすぐ南にある伐採・工事キャンプ</strong>）へ！<br>① 並んだコンテナの<strong>中央・扉が開いたオレンジ色コンテナ</strong>に入り、机の上の<strong>目が描かれた箱「<code>???</code>」</strong>を調べる。<br>② 幻覚迷路は<strong>行き止まりの壁レバーを引く</strong>ことで先に進みます（<strong>絶対に「Give Up」を選ばない！</strong>）。最後は踊る自分を見下ろして飛び降りると<strong>永久スタミナUP＋タトゥー解放</strong>！（※実行したキャラ本人のみ上昇。両名上げたい場合は交代して再挑戦／ついでに北側の瞑想2ヶ所も回収可）。",
-    "subs": [
-      {
-        "label": "M7目印(すぐ北の倉庫)",
-        "lat": 0.97402,
-        "lng": -0.59853
-      },
-      {
-        "label": "Waterfall瞑想",
-        "lat": 0.99632,
-        "lng": -0.63769
-      },
-      {
-        "label": "Jutting Cliff瞑想",
-        "lat": 0.97505,
-        "lng": -0.67141
-      }
-    ],
+    "short": "中央の開いたオレンジ色コンテナ「???」→壁レバーで迷路突破→永久スタミナUP",
+    "desc": "北Millport・伐採キャンプの<strong>中央にある扉の開いたオレンジ色コンテナ</strong>へ入り、机の上の<strong>目が描かれた箱「<code>???</code>」</strong>を調べます。<br>幻覚迷路は<strong>行き止まりの壁レバーを引く</strong>と先へ進みます（<strong>絶対に「Give Up」を選ばない！</strong>）。最後は飛び降りると<strong>永久スタミナUP＋タトゥー解放</strong>（※実行キャラのみ上昇。2人分上げるなら交代して再挑戦）。",
     "photos": [
       {
         "url": "https://media.mapgenie.io/storage/media/f7615059-53e7-4977-bcc8-f824baa5cbeb.png",
-        "cap": "タラロコ湖南東の伐採キャンプ（ここにオレンジコンテナ）"
-      },
-      {
-        "url": "https://media.mapgenie.io/storage/media/f93d5f62-34a2-4082-a060-6546b1efbcd0.png",
-        "cap": "すぐ北の目印：M7違法拠点（この真南へ下る）"
-      },
-      {
-        "url": "https://media.mapgenie.io/storage/media/094e9b16-6089-4e20-b503-5812959b3fce.png",
-        "cap": "ついでに寄れる北部のWaterfall瞑想スポット"
+        "cap": "タラロコ湖南東の伐採キャンプ（オレンジコンテナ）"
       }
     ]
   },
   {
-    "n": 7,
+    "n": 15,
+    "cat": "weapon",
+    "area": "Emerald River（Selkie Hole）",
+    "title": "⑮ Selkie Hole 水中洞窟（伝説ナイフ Explorer's Knife）",
+    "lat": 0.78539,
+    "lng": -0.73604,
+    "short": "スキューバ装備推奨：黄色ロープ沿いに潜り永久保存の伝説ナイフ回収",
+    "desc": "南下途中の <strong>Selkie Hole</strong>（水中洞窟）。スキューバ装備で警告看板の奥へ黄色いガイドロープ沿いに進むと、ロッカー永久保存の <strong>Explorer's Knife</strong> が手に入ります（※幽霊船の <strong>Cursed Knife</strong> は★裏技マップ参照）。",
+    "photos": [
+      {
+        "url": "https://media.mapgenie.io/storage/media/5d34385f-174d-4db2-985e-81ab3c974dca.png",
+        "cap": "Selkie Hole水中洞窟の奥：Explorer's Knife"
+      },
+      {
+        "url": "https://media.mapgenie.io/storage/media/e4d4b5ce-1e3d-4174-afd7-3d005e598166.png",
+        "cap": "洞窟入口：Selkie Hole"
+      }
+    ]
+  },
+  {
+    "n": 16,
     "cat": "stat",
-    "title": "⑦ 【チート代用の神移動】無料ヘリ「Sea Sparrow」＋ 瞑想2ヶ所＆伝説ナイフ",
+    "area": "Buckskin Swamp 水上",
+    "title": "⑯ 【チート代用の神移動】無料・手配ゼロヘリ「Sea Sparrow」",
     "lat": 0.70881,
     "lng": -0.72161,
     "short": "水陸両用ヘリが無施錠・敵ゼロで放置！ここから先を空から爆速巡回",
-    "desc": "南下しながら途中の瞑想2ヶ所（<strong>Worn Stone / Swamp</strong>）を踏み、<strong>Buckskin Swamp</strong> の水上へ！<br>ドローン開始地点のすぐ横に、<strong>無施錠・敵ゼロ・手配ゼロの無料ヘリ「Nagasaki Bogskimmer Sea Sparrow」</strong>が浮かんでいます。陸にも水にも着陸できるので、<strong>チートなしでセーブを壊さず</strong>⑧〜⑰の施設・湿地・豪邸まで一気に空から回れます！<br>※南下途中の <strong>Selkie Hole（水中洞窟・スキューバ推奨）</strong> で永久保存の <strong>Explorer's Knife</strong> も回収可能（幽霊船の <strong>Cursed Knife</strong> は★裏技マップ参照）。",
-    "subs": [
-      {
-        "label": "Worn Stone瞑想",
-        "lat": 0.75368,
-        "lng": -0.72681
-      },
-      {
-        "label": "Swamp瞑想",
-        "lat": 0.73914,
-        "lng": -0.70327
-      },
-      {
-        "label": "Explorer's Knife(水中洞窟)",
-        "lat": 0.78539,
-        "lng": -0.73604
-      }
-    ],
+    "desc": "ドローン開始地点のすぐ横に、<strong>無施錠・敵ゼロ・手配ゼロの無料水陸両用ヘリ「Nagasaki Bogskimmer Sea Sparrow」</strong>が浮かんでいます！陸にも水にも着陸できるので、<strong>チート無しでセーブを壊さず</strong>⑰〜㊴まで空から一気に回れます。",
     "photos": [
       {
         "url": "https://media.mapgenie.io/storage/media/b0232876-fd2e-47aa-ab50-1eaed3970f64.png",
         "cap": "無施錠・手配ゼロの無料ヘリ：Bogskimmer Sea Sparrow"
-      },
-      {
-        "url": "https://media.mapgenie.io/storage/media/1effea68-578e-4fb5-89be-8e95d98d7734.png",
-        "cap": "南下ルート途中のWorn Stone瞑想スポット"
-      },
-      {
-        "url": "https://media.mapgenie.io/storage/media/7cab69e6-e507-4de8-b413-2e8841215cda.png",
-        "cap": "ヘリすぐ北東のSwamp瞑想スポット"
-      },
-      {
-        "url": "https://media.mapgenie.io/storage/media/5d34385f-174d-4db2-985e-81ab3c974dca.png",
-        "cap": "Selkie Hole水中洞窟の奥：Explorer's Knife"
       }
     ]
   },
   {
-    "n": 8,
+    "n": 17,
     "cat": "weapon",
-    "title": "⑧ Balsero 4連コンボ：Black Eagle倉庫＋Griffin射撃場（集中UP）＋無料RPG",
+    "area": "Balsero 北",
+    "title": "⑰ Black Eagle倉庫（消音M306 TMR ＋ 金庫031462 Kalinga .50）",
     "lat": 0.72766,
     "lng": -0.65205,
-    "short": "扉789987→金庫031462で名銃2丁 → 隣で集中UP射撃 → 地下室で無料ロケラン＆Type9！",
-    "desc": "① <strong>Black Eagle倉庫</strong>：<strong>ルシア切替</strong>（またはフォークリフト）で奥の <strong>消音M306 TMR</strong> → オフィス扉 <strong><code>789987</code></strong> → 金庫 <strong><code>031462</code></strong>（先頭0必須）で <strong>Kalinga .50</strong>！<br>② すぐ東隣の <strong>Griffin射撃場</strong>（参加費$5）で金メダル→<strong>永久集中UP</strong>！<br>③ 射撃場すぐ南西のトレーラーハウス：横ドアから入り床ハッチを降りると<strong>無料ロケラン（Hauners H-AT）＋Conspiracist Type 9＋手榴弾</strong>を一気回収！",
-    "subs": [
-      {
-        "label": "Kalinga .50金庫(031462)",
-        "lat": 0.72849,
-        "lng": -0.65216
-      },
-      {
-        "label": "Griffin射撃場(集中UP)",
-        "lat": 0.72235,
-        "lng": -0.63973
-      },
-      {
-        "label": "地下武器庫(RPG+Type9)",
-        "lat": 0.71901,
-        "lng": -0.64272
-      }
-    ],
+    "short": "ルシア切替で奥の消音M306 TMR→扉789987→金庫031462でKalinga .50！",
+    "desc": "Black Eagle銃店隣の倉庫（同じ建物内で2丁同時回収！）：<br>① <strong>ルシア切替</strong>（またはフォークリフト）で段ボール隙間を抜けて奥の <strong>消音M306 TMR</strong> を回収。<br>② 倉庫内オフィス扉 <strong><code>789987</code></strong> → 金庫 <strong><code>031462</code></strong>（先頭0必須！）で <strong>Kalinga .50＋現金</strong> を回収します。",
     "photos": [
       {
         "url": "https://media.mapgenie.io/storage/media/fd49201f-9d17-464e-b97b-9e1d94ec3f92.png",
-        "cap": "ルシアかフォークリフトで奥へ：M306 TMR精鋭ライフル"
+        "cap": "ルシアで隙間を抜けて奥へ：M306 TMR精鋭ライフル"
       },
       {
         "url": "https://media.mapgenie.io/storage/media/1d04f218-5dbf-4ff9-a0b1-50bfd1fd3d42.png",
-        "cap": "オフィス扉789987→金庫031462：Kalinga .50＋現金"
-      },
-      {
-        "url": "https://media.mapgenie.io/storage/media/af8d6fe6-9be8-4629-8682-7627a000bf64.png",
-        "cap": "射撃場すぐ南西の地下室：無料RPG＋Conspiracist Type 9"
+        "cap": "オフィス扉789987→金庫031462：Kalinga .50"
       }
     ]
   },
   {
-    "n": 9,
+    "n": 18,
+    "cat": "stat",
+    "area": "Balsero 東",
+    "title": "⑱ 【永久集中UP】Griffin 射撃場",
+    "lat": 0.72235,
+    "lng": -0.63973,
+    "short": "参加費$5・金メダル獲得で永久集中UP！",
+    "desc": "⑰Black Eagleすぐ東の <strong>Griffin 射撃場</strong>（参加費$5）。金メダルを取ると<strong>永久集中UP</strong>になります。",
+    "photos": []
+  },
+  {
+    "n": 19,
     "cat": "weapon",
-    "title": "⑨ 西バイスシティ：Leonida倉庫（銃＆時計）→ Domestobot → Phil's武器屋（2人分）",
+    "area": "Balsero 南東",
+    "title": "⑲ Balsero トレーラー地下武器庫（無料RPG＋Type 9）",
+    "lat": 0.71901,
+    "lng": -0.64272,
+    "short": "横ドア→床ハッチを降りると無料ロケラン（Hauners H-AT）＋Type 9＋手榴弾！",
+    "desc": "⑱射撃場のすぐ南西にあるトレーラーハウス。横ドアから中へ入り、<strong>床ハッチを開けてハシゴを降りる</strong>と、<strong>無料ロケラン（Hauners H-AT）＋Conspiracist Type 9＋手榴弾</strong>を一気回収できます！",
+    "photos": [
+      {
+        "url": "https://media.mapgenie.io/storage/media/af8d6fe6-9be8-4629-8682-7627a000bf64.png",
+        "cap": "地下武器庫：無料RPG＋Conspiracist Type 9"
+      }
+    ]
+  },
+  {
+    "n": 20,
+    "cat": "weapon",
+    "area": "Balsero 南",
+    "title": "⑳ Leonida倉庫（GRX 556＋高級時計Midas＋6枠SUV）",
     "lat": 0.69843,
     "lng": -0.63991,
-    "short": "Phil'sで動画最強カスタム3丁＋2人分の改造パーツ・警察バトン・テーザー・防弾ベスト！",
-    "desc": "① <strong>Leonida Carrier Warehouse</strong>：西ガレージ武器庫に <strong>GRX 556</strong>、オフィス机に高級時計 <strong>Crowex Octane 'Midas'</strong>（6枠SUVの <strong>Gunrunner Kamacho</strong> も同所）。<br>② 南東1分の <strong>Domestobot倉庫</strong>：壊れたロボの前で<strong>素手（Unarmed）＋中指（狙う＋<code>RB</code>）</strong>→胸ハッチが開き高級時計 <strong>Crowex Submerge＋現金</strong>。<br>③ <strong>Phil's Ammu-Nation</strong>（最高級・拡張品揃え）で最強3丁＋便利品を整備：<br>・<strong>最強LMG「ADB M350」（$10,000）</strong>：18.5&quot;標準＋Aftermathグリップ＋<strong>200発マグ</strong>＋<strong>Deever Tech消音器</strong>＋3倍固定<br>・<strong>最強消音拳銃「Duke 1922」（$1,050）</strong>：ヘビー＋15発マグ＋<strong>Deever Tech消音器</strong>＋Competitionトリガー<br>・<strong>最強AR「Vom Feuer VF-G1」（$3,700）</strong>：40発マグ＋消音器カスタム<br>・<strong>必須アイテム：</strong>死んでも消えない<strong>警察バトン</strong>、静かに無力化する<strong>テーザー銃</strong>、<strong>防弾ベスト</strong>を補充！<br><strong>👥 2人共有ルール：</strong>店買い銃は共有ですが<strong>改造パーツはキャラ別に購入</strong>！拾ったユニーク銃は<strong>登録車のトランクかロッカーへ入れれば2人共有</strong>できます。<br><em>※店売り最強SR「Fairview FF-50」は3章解放のため、2章は⑯の無料消音SRで代用！</em>",
-    "subs": [
-      {
-        "label": "Domestobot倉庫(時計+現金)",
-        "lat": 0.68325,
-        "lng": -0.61496
-      },
-      {
-        "label": "Phil's武器屋(カスタム銃)",
-        "lat": 0.56266,
-        "lng": -0.61682
-      }
-    ],
+    "short": "西ガレージ武器庫にGRX 556、机に高級時計Midas、南東ガレージに6枠Kamacho",
+    "desc": "<strong>Leonida Carrier Warehouse</strong>（1棟で3つ回収）：<br>① 西ガレージ武器庫に <strong>GRX 556</strong>。<br>② オフィス机に高級時計 <strong>Crowex Octane 'Midas'</strong>。<br>③ 南東ガレージに無施錠・収納6枠のタフSUV <strong>Canis Gunrunner Kamacho</strong>（登録$6,700）もあります。",
     "photos": [
       {
         "url": "https://media.mapgenie.io/storage/media/d2951c9c-a35a-4015-a60c-6a57840f1b09.png",
-        "cap": "Leonida倉庫・西ガレージ武器庫のGRX 556"
+        "cap": "西ガレージ武器庫：GRX 556"
       },
       {
         "url": "https://media.mapgenie.io/storage/media/b31bea09-0925-4c9a-84d8-4143c0837075.png",
-        "cap": "同倉庫オフィスの机上：高級時計Midas"
+        "cap": "オフィス机上：高級時計Midas"
       }
     ]
   },
   {
-    "n": 10,
-    "cat": "stat",
-    "title": "⑩ 【永久体力UP＋最強SG】Mill Station 基地 → 無料VF-G1＆Cold War 556",
-    "lat": 0.55957,
-    "lng": -0.7524,
-    "short": "南西階段から屋上→中央ハッチ降下で実験薬注射器（永久体力UP）＋Hostile Super400＋金庫",
-    "desc": "Phil'sから西へ直行（ヘリなら30秒）、<strong>Mill Station Radar Base</strong> へ！<br>① 建物<strong>南西側の階段から屋上</strong>へ上がり、<strong>屋根の開口部から中央の実験室へ降下</strong>（ヘリなら屋上に直接着陸可！）。<br>② 椅子の横にある<strong>実験薬の注射器</strong>を使うと<strong>永久体力UP</strong>！（※実行キャラのみ上昇）。<br>③ 同じ部屋に最強クラスの重ショットガン <strong>Hostile Super400</strong>、さらに奥の物置に<strong>金庫</strong>があります。<br>④ ついでに南東2分の <strong>Watson Bay Safehouse</strong> 2階ケースで無料ユニークAR <strong>La Polilla Negra VF-G1</strong> も回収できます。<br>⑤ さらに北東の <strong>Big Pine 地下バンカー（暗号 <code>085355</code>）</strong> で、精度・射程特化の無料カスタムM4 <strong>Cold War 556</strong> も回収できます！",
-    "subs": [
-      {
-        "label": "Super400(中央室)",
-        "lat": 0.55905,
-        "lng": -0.75303
-      },
-      {
-        "label": "金庫(奥の物置)",
-        "lat": 0.55943,
-        "lng": -0.75295
-      },
-      {
-        "label": "無料VF-G1(Watson Bay)",
-        "lat": 0.54268,
-        "lng": -0.73631
-      },
-      {
-        "label": "Cold War 556(085355)",
-        "lat": 0.59867,
-        "lng": -0.78451
-      }
-    ],
+    "n": 21,
+    "cat": "weapon",
+    "area": "西バイスシティ",
+    "title": "㉑ Domestobot倉庫（素手中指で高級時計Submerge＋現金）",
+    "lat": 0.68325,
+    "lng": -0.61496,
+    "short": "壊れたロボの前で素手＋中指（狙う＋RB）→胸が開き時計＆現金！",
+    "desc": "⑳から南東すぐの <strong>Domestobot倉庫</strong>。壊れたロボットの前で<strong>素手（Unarmed）にして中指を立てる（狙う＋<code>RB</code>）</strong>と胸ハッチが開き、高級時計 <strong>Crowex Submerge＋現金</strong> が手に入ります。",
+    "photos": []
+  },
+  {
+    "n": 22,
+    "cat": "weapon",
+    "area": "Big Pine（北Mariana）",
+    "title": "㉒ Big Pine 地下バンカー（暗号085355：Cold War 556）",
+    "lat": 0.59867,
+    "lng": -0.78451,
+    "short": "南西入口で暗号085355→精度・射程特化の無料カスタムM4",
+    "desc": "Big Pine の地下バンカー。南西側から入り暗号 <strong><code>085355</code></strong> を入力すると、入って左奥の木箱に立て掛けてある <strong>Cold War 556</strong>（精度・射程特化の無料M4）を回収できます。",
     "photos": [
-      {
-        "url": "https://media.mapgenie.io/storage/media/dfb27225-1e5a-4015-848c-23d7aa578732.png",
-        "cap": "Mill Station レーダー基地外観（南西階段かヘリで屋上へ）"
-      },
-      {
-        "url": "https://media.mapgenie.io/storage/media/96cb03d0-68ad-421d-b20e-09ccd744e4de.jpg",
-        "cap": "屋上ハッチから降りた中央室：注射器（体力UP）＆Super400"
-      },
-      {
-        "url": "https://media.mapgenie.io/storage/media/adb26ba2-1a41-435a-aff3-9fbc5e4c8d25.png",
-        "cap": "中央室から両開き扉を直進→右の物置にある金庫"
-      },
-      {
-        "url": "https://media.mapgenie.io/storage/media/ffb39d9a-dcd7-442b-8d77-82a60ccdfa00.png",
-        "cap": "すぐ南東Watson Bay 2階：無料ユニーク La Polilla Negra VF-G1"
-      },
       {
         "url": "https://media.mapgenie.io/storage/media/4fccb4b2-3b50-495d-9c62-e5b66ca1a669.png",
         "cap": "Big Pine地下バンカー(085355)：Cold War 556"
@@ -1197,60 +1199,106 @@
     ]
   },
   {
-    "n": 11,
-    "cat": "weapon",
-    "title": "⑪ 湿地2丁同時回収（Pelican Valley）＋ Manateeモーテル ＋ Final Flush確認",
-    "lat": 0.49351,
-    "lng": -0.69324,
-    "short": "スーパーカー確保前にヘリ/船で！小屋20m内で2丁→東モーテル→西#NOFLUSHERS確認",
-    "desc": "<strong>⚠ 必ずスーパーカー入手前に済ますこと！</strong>（ヘリかボートで巡回）<br>① <strong>Pelican Valley 狩人小屋</strong>：木製デッキに <strong>Cruel Huntsman's SM-69（スナイパー）</strong>、すぐ横の小屋床に <strong>Swamp Bait Akulus（重リボルバー）</strong> を20m内で同時回収。<br>② 東隣の <strong>Manatee Motel</strong> で <strong>Laird 350 スナイパー＋金庫</strong>。<br>③ <strong>The Final Flush（#NOFLUSHERS）</strong>が未完走なら、続きをクリアすると<strong>永久スタミナUP</strong>（西のWetman Bay拠点もスキャン可能）。",
-    "subs": [
-      {
-        "label": "Cruel Huntsman(同小屋デッキ)",
-        "lat": 0.49359,
-        "lng": -0.69348
-      },
-      {
-        "label": "Manateeモーテル(Laird350+金庫)",
-        "lat": 0.49249,
-        "lng": -0.66986
-      },
-      {
-        "label": "NoFlusher拠点(Wetman Bay)",
-        "lat": 0.48669,
-        "lng": -0.74672
-      }
-    ],
+    "n": 23,
+    "cat": "stat",
+    "area": "Grassrivers（Mill Station）",
+    "title": "㉓ 【永久体力UP＋重SG】Mill Station レーダー基地",
+    "lat": 0.55957,
+    "lng": -0.7524,
+    "short": "屋上ハッチから中央室へ→実験薬注射器（永久体力UP）＋Hostile Super400＋金庫",
+    "desc": "<strong>ヘリなら屋上へ直接着陸可！</strong>（徒歩は南西階段から屋上へ）<br>① <strong>屋根の開口部から中央の実験室へ降下</strong>し、椅子横の<strong>実験薬の注射器</strong>を使うと<strong>永久体力UP</strong>（※実行キャラのみ上昇）。<br>② 同じ部屋に重ショットガン <strong>Hostile Super400</strong>、両開き扉を直進した右の物置に<strong>金庫</strong>があります。",
     "photos": [
       {
-        "url": "https://media.mapgenie.io/storage/media/445d7677-4bbd-4b67-b817-1001f507e34a.png",
-        "cap": "湿地小屋の床：Swamp Bait Akulus重リボルバー"
+        "url": "https://media.mapgenie.io/storage/media/dfb27225-1e5a-4015-848c-23d7aa578732.png",
+        "cap": "Mill Station レーダー基地外観（屋上へ）"
       },
       {
-        "url": "https://media.mapgenie.io/storage/media/36a41b4e-4154-44f5-803a-94e80ce98a31.png",
-        "cap": "同じ小屋のデッキ：Cruel Huntsmanスナイパー"
+        "url": "https://media.mapgenie.io/storage/media/96cb03d0-68ad-421d-b20e-09ccd744e4de.jpg",
+        "cap": "中央室：注射器（永久体力UP）＆Hostile Super400"
       },
       {
-        "url": "https://media.mapgenie.io/storage/media/5d861dcb-5ee6-4af4-8c63-447828c99936.png",
-        "cap": "すぐ東のManateeモーテル：Laird 350＋金庫"
+        "url": "https://media.mapgenie.io/storage/media/adb26ba2-1a41-435a-aff3-9fbc5e4c8d25.png",
+        "cap": "奥の物置：金庫"
       }
     ]
   },
   {
-    "n": 12,
+    "n": 24,
     "cat": "weapon",
-    "title": "⑫ 【動画最強グレラン＆消音AR】Sunrise Motel（GLR40＋Cockroach 556）",
+    "area": "Watson Bay",
+    "title": "㉔ Watson Bay Safehouse（無料ユニークAR La Polilla Negra VF-G1）",
+    "lat": 0.54268,
+    "lng": -0.73631,
+    "short": "2階正面入口近くのケースに無料VF-G1（下ガレージに6枠SUVも放置）",
+    "desc": "㉓Mill Stationからすぐ南東の <strong>Watson Bay Safehouse</strong>。2階の正面入口近くにあるケースから、無料ユニークAR <strong>La Polilla Negra VF-G1</strong> を回収できます（下ガレージには無施錠・6人乗り収納6枠の <strong>Black Moth Kamacho</strong> も駐車済）。",
+    "photos": [
+      {
+        "url": "https://media.mapgenie.io/storage/media/ffb39d9a-dcd7-442b-8d77-82a60ccdfa00.png",
+        "cap": "Watson Bay 2階ケース：La Polilla Negra VF-G1"
+      }
+    ]
+  },
+  {
+    "n": 25,
+    "cat": "weapon",
+    "area": "Pelican Valley 湿地",
+    "title": "㉕ Pelican Valley 狩人小屋（重リボルバー＋スナイパー2丁同所）",
+    "lat": 0.49351,
+    "lng": -0.69324,
+    "short": "必ずスーパーカー前にヘリ/船で！小屋20m内で2丁を同時回収",
+    "desc": "<strong>⚠ 湿地帯なのでヘリか船で訪問！</strong><br>同じ狩人小屋の20m内で2丁同時回収：木製デッキに <strong>Cruel Huntsman's SM-69（スナイパー）</strong>、すぐ横の小屋床に <strong>Swamp Bait Akulus（重リボルバー）</strong> があります。",
+    "photos": [
+      {
+        "url": "https://media.mapgenie.io/storage/media/445d7677-4bbd-4b67-b817-1001f507e34a.png",
+        "cap": "小屋の床：Swamp Bait Akulus重リボルバー"
+      },
+      {
+        "url": "https://media.mapgenie.io/storage/media/36a41b4e-4154-44f5-803a-94e80ce98a31.png",
+        "cap": "同じ小屋のデッキ：Cruel Huntsmanスナイパー"
+      }
+    ]
+  },
+  {
+    "n": 26,
+    "cat": "weapon",
+    "area": "Gullet Marsh 東",
+    "title": "㉖ Manateeモーテル（Kingfishers Laird 350 SR＋金庫）",
+    "lat": 0.49249,
+    "lng": -0.66986,
+    "short": "モーテル部屋内でスナイパーLaird 350＋金庫を回収",
+    "desc": "㉕からすぐ東の <strong>Manatee Motel</strong>。部屋内で <strong>Kingfishers Laird 350（スナイパー）＋金庫</strong> を回収します（※未完なら「The Final Flush (#NOFLUSHERS)」完走で永久スタミナUPも狙えます）。",
+    "photos": [
+      {
+        "url": "https://media.mapgenie.io/storage/media/5d861dcb-5ee6-4af4-8c63-447828c99936.png",
+        "cap": "Manateeモーテル：Kingfishers Laird 350＋金庫"
+      }
+    ]
+  },
+  {
+    "n": 27,
+    "cat": "weapon",
+    "area": "南バイスシティ",
+    "title": "㉗ 【最強カスタム3丁＆便利品】Phil's Ammu-Nation",
+    "lat": 0.56266,
+    "lng": -0.61682,
+    "short": "動画最強カスタム3丁（ADB M350・Duke 1922・VF-G1）＋バトン＆テーザー＆防弾ベスト！",
+    "desc": "最高級・拡張品揃えの <strong>Phil's Ammu-Nation</strong> で動画最強3丁＋必須アイテムを整備：<br>・<strong>最強LMG「ADB M350」（$10,000）</strong>：18.5&quot;標準＋Aftermathグリップ＋<strong>200発マグ</strong>＋<strong>Deever Tech消音器</strong>＋3倍固定<br>・<strong>最強消音拳銃「Duke 1922」（$1,050）</strong>：ヘビー＋15発マグ＋<strong>Deever Tech消音器</strong>＋Competitionトリガー<br>・<strong>最強AR「Vom Feuer VF-G1」（$3,700）</strong>：40発マグ＋消音器カスタム<br>・<strong>便利品：</strong>死んでも消えない<strong>警察バトン</strong>、静音無力化の<strong>テーザー銃</strong>、<strong>防弾ベスト</strong>を補充！<br><strong>👥 2人共有ルール：</strong>店買い銃は共有ですが<strong>改造パーツはキャラ別に購入</strong>！拾ったユニーク銃は登録車トランクかロッカーで2人共有できます（※店最強SR「Fairview FF-50」は3章解放のため、2章は㉞の無料消音SRで代用！）。",
+    "photos": [
+      {
+        "url": "https://media.mapgenie.io/storage/media/7a3f3209-afef-4e3b-8bec-b67aead9070a.png",
+        "cap": "Phil's Ammu-Nation（最高級・拡張武器屋）"
+      }
+    ]
+  },
+  {
+    "n": 28,
+    "cat": "weapon",
+    "area": "Tequesta",
+    "title": "㉘ 【6連グレラン＆消音AR】Sunrise Motel（GLR40＋Cockroach 556）",
     "lat": 0.62859,
     "lng": -0.58083,
-    "short": "Tequestaのガレージ奥トイレットペーパー裏で6連グレランGLR40＆消音ARを一気回収！",
-    "desc": "<strong>Tequesta・Sunrise Motel</strong>（看板下トンネルをくぐり右奥の中庭・南向き1台ガレージ）へ！<br>① シャッターを開けて奥の<strong>トイレットペーパーの山を崩す</strong>と、<strong>6連回転式グレネードランチャー「Deever Tech GLR40」</strong>＋<strong>消音40発スコープ付AR「Cockroach Xtreme 556」</strong>＋防弾ベスト＆金庫を一気回収！<br><strong>⚠ 超重要：</strong>Cockroach 556は永久保存されますが、<strong>GLR40は通常武器扱いで所持中に死ぬと消滅します！拾ったらすぐ車のトランクか次の⑮Iron &amp; Oakの武器ロッカーへ保管！</strong><br>② すぐ北東の <strong>Neo Paloma 屋上</strong>に無料の4人乗りヘリ <strong>Supervolito</strong> もあるので移動補充にも便利です。",
-    "subs": [
-      {
-        "label": "無料ヘリSupervolito",
-        "lat": 0.63299,
-        "lng": -0.57742
-      }
-    ],
+    "short": "中庭・南向き1台ガレージのトイレットペーパー裏！※GLR40は死ぬと消滅注意",
+    "desc": "看板下トンネルをくぐり右奥の中庭・<strong>南向き1台ガレージ</strong>へ！<br>① シャッターを開け奥の<strong>トイレットペーパーの山を崩す</strong>と、<strong>6連グレネードランチャー「Deever Tech GLR40」</strong>＋<strong>消音40発スコープ付AR「Cockroach Xtreme 556」</strong>＋防弾ベスト＆金庫を一気回収！<br><strong>⚠ 超重要：</strong>Cockroach 556は永久保存されますが、<strong>GLR40は通常武器扱いで所持中に死ぬと消滅！拾ったらすぐ車のトランクか㉜Iron &amp; Oakの武器ロッカーへ保管！</strong>（※すぐ北東Neo Paloma屋上に無料ヘリあり）。",
     "photos": [
       {
         "url": "https://media.mapgenie.io/storage/media/6813dacf-4180-4f46-be2d-4944231c6ed5.png",
@@ -1259,67 +1307,46 @@
       {
         "url": "https://media.mapgenie.io/storage/media/ae496fd2-4c49-4a8d-bd12-aad55137b61d.png",
         "cap": "Sunrise Motel中庭・南向きの1台ガレージ入口"
-      },
-      {
-        "url": "https://media.mapgenie.io/storage/media/2400dd34-aa75-4bc2-8984-592a986a5d9b.png",
-        "cap": "すぐ北東Neo Paloma屋上の無料ヘリ Supervolito"
       }
     ]
   },
   {
-    "n": 13,
+    "n": 29,
     "cat": "weapon",
-    "title": "⑬ 【AR単発火力1位】Little Cuba・Casa Guardia（FRA＋金庫＋高級時計）",
+    "area": "Little Cuba",
+    "title": "㉙ 【AR単発火力1位】Casa Guardia（Guardia Brothers FRA＋金庫＋金時計）",
     "lat": 0.68528,
     "lng": -0.58891,
-    "short": "正面入口すぐ左で全AR単発火力1位のGuardia Brothers FRA＋金庫＆金時計を回収！",
-    "desc": "<strong>Little Cuba の Casa Guardia</strong>（NW 3rd Ave）へ！<br>① <strong>正面入口のすぐ左</strong>に、<strong>全アサルトライフルで単発火力1位</strong>の7.62mm重バトルライフル <strong>「Guardia Brothers FRA」</strong>！（※改造不可の固定名銃）。<br>② 西側ハシゴで屋上→<strong>2階南西バルコニーの金庫</strong>、さらに<strong>3階北側の室内バルコニー机上に高級時計「Crowex Ambassador - Gold」</strong>があります。<br>③ 裏庭には無施錠・追跡なしの4ドアセダン <strong>Nightlight Schafter</strong>（収納4・登録$3,650）もあります。",
-    "subs": [
-      {
-        "label": "金庫(2階南西バルコニー)",
-        "lat": 0.68508,
-        "lng": -0.58895
-      },
-      {
-        "label": "金時計(3階北側机)",
-        "lat": 0.68589,
-        "lng": -0.58876
-      }
-    ],
+    "short": "正面入口すぐ左に全AR単発火力1位FRA！2階バルコニー金庫＆3階北に金時計",
+    "desc": "Little Cuba（NW 3rd Ave）の <strong>Casa Guardia</strong>（1棟で全部回収）：<br>① <strong>正面入口のすぐ左</strong>に、<strong>全アサルトライフルで単発火力1位</strong>の7.62mm重バトルライフル <strong>「Guardia Brothers FRA」</strong>！<br>② 西側ハシゴで屋上→<strong>2階南西バルコニーに金庫</strong>、<strong>3階北側の机上に高級時計「Crowex Ambassador - Gold」</strong>があります（裏庭に無施錠4ドアセダンも放置）。",
     "photos": [
       {
         "url": "https://media.mapgenie.io/storage/media/6e6a4352-c5a7-4ab5-ad00-aad15ea36c8a.png",
-        "cap": "Casa Guardia入口すぐ左：単発火力1位AR Guardia Brothers FRA"
+        "cap": "正面入口すぐ左：単発火力1位AR Guardia Brothers FRA"
       },
       {
         "url": "https://media.mapgenie.io/storage/media/c42cc4e3-3cd8-4735-9d8f-e589ac155942.png",
-        "cap": "同所3階北側の机上：高級時計 Crowex Ambassador - Gold"
+        "cap": "3階北側の机上：高級時計 Crowex Ambassador - Gold"
       },
       {
         "url": "https://media.mapgenie.io/storage/media/8db7723c-4bd4-4897-9901-d71fefd66d95.png",
-        "cap": "同所2階南西バルコニー：金庫"
+        "cap": "2階南西バルコニー：金庫"
       }
     ]
   },
   {
-    "n": 14,
+    "n": 30,
     "cat": "weapon",
-    "title": "⑭ 【動画最強消音SMG】La Perle拠点（Chromium W-10）＋ 収納6枠SUV",
+    "area": "La Perle",
+    "title": "㉚ 【最強消音SMG＋6枠SUV】La Perle Trap House（Chromium W-10）",
     "lat": 0.74208,
     "lng": -0.57363,
-    "short": "La Perle寝室ベッド上の最強消音SMGを回収！前庭に収納6枠の移動武器庫SUVも放置",
-    "desc": "北バイスシティの <strong>La Perle Trap House</strong>（San4San拠点）へ！<br>① 建物の<strong>南西側サイドドア</strong>から入り、ダイニング横の<strong>寝室ベッド上</strong>にある動画最強クラスの<strong>消音SMG「Chromium W-10 Micro SMG」</strong>を回収（警察に気づかれず敵拠点掃討が可能！）。<br>② 前庭には無施錠・追跡ゼロで<strong>収納6枠の移動武器庫SUV「Pegassi Charred Toros」</strong>（登録$8,950）も放置されています。<br>③ このまま北東すぐの <strong>⑮Sound4Sound Studio（防弾Windsor）＋ Iron &amp; Oak（武器ロッカー）</strong> へ直行！",
-    "subs": [
-      {
-        "label": "Charred Toros(収納6)",
-        "lat": 0.74212,
-        "lng": -0.5729
-      }
-    ],
+    "short": "南西側ドア→寝室ベッド上の最強消音SMG！前庭に収納6枠SUV Charred Toros",
+    "desc": "北バイスシティの <strong>La Perle Trap House</strong>（同じ家＆前庭で回収）：<br>① <strong>南西側サイドドア</strong>から入り、ダイニング横の<strong>寝室ベッド上</strong>にある動画最強クラスの<strong>消音SMG「Chromium W-10 Micro SMG」</strong>を回収（警察に気づかれず拠点掃討OK！）。<br>② 前庭には無施錠・追跡ゼロで<strong>収納6枠の移動武器庫SUV「Pegassi Charred Toros」</strong>（登録 <strong>$8,950</strong>）も放置されています。",
     "photos": [
       {
         "url": "https://media.mapgenie.io/storage/media/e6935ea7-59ac-4df1-89b0-8d2a263a52dd.png",
-        "cap": "La Perle寝室ベッド上：最強消音SMG Chromium W-10"
+        "cap": "寝室ベッド上：最強消音SMG Chromium W-10"
       },
       {
         "url": "https://media.mapgenie.io/storage/media/d86f9b52-12e9-4c57-8880-3d61d4e280a0.png",
@@ -1327,30 +1354,19 @@
       },
       {
         "url": "https://media.mapgenie.io/storage/media/3a80a4cc-0644-46c7-aacc-775a1ba75911.png",
-        "cap": "前庭の無料SUV Charred Toros（収納枠6）"
+        "cap": "前庭の無料SUV Charred Toros（収納枠6・登録$8,950）"
       }
     ]
   },
   {
-    "n": 15,
-    "cat": "weapon",
-    "title": "⑮ 【窓＋タイヤ防弾の王様】Sound4Sound（Bourbon Windsor）＋ Iron & Oak保管庫",
+    "n": 31,
+    "cat": "car",
+    "area": "Stockyard",
+    "title": "㉛ 【窓＋タイヤ防弾の王様】Sound4Sound Studio（Bourbon Windsor・登録$9,500）",
     "lat": 0.75161,
     "lng": -0.5576,
-    "short": "屋根を閉じれば窓もタイヤも防弾＋収納4枠の最強タフ車！すぐ東の銃店ロッカーでGLR40保管",
-    "desc": "<strong>2章で今すぐ取れる最強の防弾カー！</strong>（Stockyard・Sound4Sound Studio）<br>① 建物西側の両開きドア（日除けの左）から入り右の写真スタジオに、<strong>無施錠・追跡なしの「Buckingham Bourbon Windsor」</strong>（登録 <strong>$9,500</strong>・<strong>収納4枠</strong>）！<br>・<strong>屋根を閉めれば窓ガラスもタイヤも防弾仕様！</strong><br>・<strong>⚠ 改造注意：</strong>カスタムショップで<strong>ホイールや外装キットを変更すると防弾性能が消える恐れ</strong>あり（色・エンジンだけ触るのが安全！）。<br>② 同じ建物の「Employees Only」右の物置で <strong>San4San K17</strong>、東ドア側の録音室で<strong>金庫</strong>も回収可。<br>③ すぐ東の高級拡張銃店 <strong>Iron &amp; Oak</strong> で<strong>武器ロッカーへ⑫のGLR40を安全保管</strong>＆2人分のカスタム銃買い忘れを仕上げます！",
-    "subs": [
-      {
-        "label": "San4San K17+金庫",
-        "lat": 0.75048,
-        "lng": -0.55735
-      },
-      {
-        "label": "Iron & Oak(保管庫)",
-        "lat": 0.74803,
-        "lng": -0.55138
-      }
-    ],
+    "short": "屋根を閉じれば窓もタイヤも防弾＋収納4枠の最強タフ車！同建物にK17＆金庫",
+    "desc": "<strong>🚗 2章で今すぐ取れる最強の防弾カー！</strong>（Stockyard・Sound4Sound Studio）<br>① 建物西側の両開きドア（日除けの左）から入り右の写真スタジオに、<strong>無施錠・追跡なしの「Buckingham Bourbon Windsor」</strong>（登録 <strong>$9,500</strong>・<strong>収納4枠</strong>）！<br>・<strong>屋根を閉めれば窓ガラスもタイヤも防弾仕様！</strong><br>・<strong>⚠ 改造注意：</strong>カスタムショップで<strong>ホイールや外装キットを変えると防弾が消える恐れ</strong>あり（色・エンジンだけ触るのが安全！）。<br>② 同じ建物内の物置に <strong>San4San K17</strong>、録音室に<strong>金庫</strong>もあります。",
     "photos": [
       {
         "url": "https://media.mapgenie.io/storage/media/92db96b7-9a40-40b7-86fd-4f4bd1c70689.png",
@@ -1358,48 +1374,83 @@
       },
       {
         "url": "https://media.mapgenie.io/storage/media/7c97186a-59d1-4621-b995-917a090e4ede.jpg",
-        "cap": "同建物物置：San4San K17 ピストル"
+        "cap": "同建物物置：San4San K17"
       },
       {
         "url": "https://media.mapgenie.io/storage/media/64993dd0-c163-4cca-b7f2-f5e29076ed72.png",
-        "cap": "録音ブース内：金庫"
+        "cap": "同建物録音室：金庫"
       }
     ]
   },
   {
-    "n": 16,
+    "n": 32,
     "cat": "weapon",
-    "title": "⑯ 【動画最強無料消音SR】Washington Beach 夜イベント（Internal Affairs FF-SR＋3連SR）",
+    "area": "Stockyard 東",
+    "title": "㉜ Iron & Oak 高級武器屋（武器ロッカーでGLR40保管＆カスタム仕上げ）",
+    "lat": 0.74803,
+    "lng": -0.55138,
+    "short": "すぐ東の高級拡張銃店！武器ロッカーに㉘GLR40を安全保管＆買い忘れ回収",
+    "desc": "㉛Sound4Soundからすぐ東の高級拡張銃店 <strong>Iron &amp; Oak</strong>。ここで<strong>武器ロッカーへ㉘のGLR40を安全保管</strong>し、㉗で買い忘れた2人分のカスタム銃・パーツもまとめて仕上げられます。",
+    "photos": [
+      {
+        "url": "https://media.mapgenie.io/storage/media/e059603d-8de4-4a42-8f5d-e548bc136af4.png",
+        "cap": "Iron & Oak 高級拡張銃店（武器ロッカーあり）"
+      }
+    ]
+  },
+  {
+    "n": 33,
+    "cat": "weapon",
+    "area": "Washington Beach 北",
+    "title": "㉝ 【夜イベント①開始】立体駐車場屋上（青い車＆UFO）",
+    "lat": 0.77606,
+    "lng": -0.4816,
+    "short": "夜21:00〜03:00に屋上へ！青い車の男が狙撃＆UFO→トランク回収で㉞〜㊱が解放",
+    "desc": "<strong>2章から完全無料で最強消音SRを取るための開始地点！</strong><br><strong>夜21:00〜03:00</strong>にこの立体駐車場の<strong>最上階</strong>へ上がると、青いオープンカーの男が狙撃されUFOが出現します。<br><strong>車のトランクから現金・品を回収</strong>すると、すぐ隣の屋上3ヶ所（㉞・㉟・㊱）の無料スナイパーが解放されます！",
+    "photos": []
+  },
+  {
+    "n": 34,
+    "cat": "weapon",
+    "area": "Washington Beach（Crimson Palms）",
+    "title": "㉞ 【夜イベント②最強無料消音SR】Crimson Palms 屋上（Internal Affairs FF-SR）",
     "lat": 0.77782,
     "lng": -0.4712,
-    "short": "夜21時〜深夜に立体駐車場屋上で青い車イベント→屋上3ヶ所で無料最強消音SR回収！",
-    "desc": "<strong>2章から完全無料で手に入る最強消音スナイパー！</strong>（3章解放のFairview FF-50までの絶対エース）<br>① <strong>夜21:00〜03:00</strong>に北部Washington Beachの<strong>立体駐車場屋上</strong>へ→青いオープンカーの男が狙撃＆UFO出現→<strong>トランクの現金・品を回収</strong>すると屋上3ヶ所が解放！<br>② すぐ南東の<strong>Crimson Palms（Hヘリパッド付高層ビル）</strong>：ロビーのエレベーターで屋上へ→階段で2段目→左フェンスを越えた北西端に<strong>消音1発キル「Internal Affairs FF-SR」</strong>（屋上に脱出ヘリあり！）。<br>③ 同じ夜イベントで<strong>Aichi屋上「IAA SMS-01」</strong>・<strong>南ヘリパッド屋上「FIB SM-69」</strong>も回収可（※手持ちSRは2丁上限のため3丁とも持つなら車トランクかロッカー利用）。",
-    "subs": [
-      {
-        "label": "①夜・青い車(立体駐車場屋上)",
-        "lat": 0.77606,
-        "lng": -0.4816
-      },
-      {
-        "label": "IAA SMS-01(Aichi屋上)",
-        "lat": 0.78118,
-        "lng": -0.47653
-      },
-      {
-        "label": "FIB SM-69(南ヘリパッド屋上)",
-        "lat": 0.76826,
-        "lng": -0.46804
-      }
-    ],
+    "short": "ロビーEV→屋上→階段2段目→左フェンス奥に消音1発キルSR（脱出ヘリあり！）",
+    "desc": "<strong>2章最強の無料消音スナイパー！</strong>（Hヘリパッド付き高層ビル Crimson Palms）<br>㉝のトランク回収後、ロビーのエレベーターで屋上へ→階段で2段目→<strong>左フェンスを越えた北西端</strong>に、胴体1発＆消音の <strong>「Internal Affairs FF-SR」</strong> が置かれています（屋上に脱出ヘリあり！）。",
     "photos": [
       {
         "url": "https://media.mapgenie.io/storage/media/714e3d32-cead-4b50-ad0b-32dbeb124351.png",
-        "cap": "Crimson Palms屋上北西端：最強無料消音SR Internal Affairs FF-SR"
-      },
+        "cap": "Crimson Palms屋上北西端：Internal Affairs FF-SR"
+      }
+    ]
+  },
+  {
+    "n": 35,
+    "cat": "weapon",
+    "area": "Washington Beach（Aichi）",
+    "title": "㉟ 【夜イベント③】Aichi Condominiums 屋上（IAA SMS-01 SR）",
+    "lat": 0.78118,
+    "lng": -0.47653,
+    "short": "Aichiビルの最上階屋上で無料ユニークSR「IAA SMS-01」を回収",
+    "desc": "㉝の夜イベントで解放される2本目の無料スナイパー。<strong>Aichi Condominiums</strong> のロビーEV＆屋上ハシゴで最上階へ上がると <strong>IAA SMS-01</strong> を回収できます（※手持ちSRは2丁上限なので3丁とも持つなら車トランクやロッカーへ）。",
+    "photos": [
       {
         "url": "https://media.mapgenie.io/storage/media/f97f59bc-33b4-48ef-8682-3a9a79145e26.png",
         "cap": "Aichi屋上：IAA SMS-01 スナイパー"
-      },
+      }
+    ]
+  },
+  {
+    "n": 36,
+    "cat": "weapon",
+    "area": "Washington Beach 南",
+    "title": "㊱ 【夜イベント④】南ヘリパッド高層ビル屋上（FIB SM-69 SR）",
+    "lat": 0.76826,
+    "lng": -0.46804,
+    "short": "Wash Hausそばのヘリパッド屋上北東端で「FIB SM-69」回収",
+    "desc": "㉝の夜イベントで解放される3本目の無料スナイパー。ヘリパッドのある南側高層ビルの屋上（北東端）で <strong>FIB SM-69</strong> を回収できます。",
+    "photos": [
       {
         "url": "https://media.mapgenie.io/storage/media/428a72b0-7b5a-4bbc-a4e8-043cf0aaa234.png",
         "cap": "南ヘリパッド屋上：FIB SM-69 スナイパー"
@@ -1407,86 +1458,110 @@
     ]
   },
   {
-    "n": 17,
+    "n": 37,
     "cat": "weapon",
-    "title": "⑰ Vespucci豪邸 ＋ Chatfield（最強無料消音拳銃＆紫Emerus）→ 青Thrax確保",
+    "area": "Vespucci Island",
+    "title": "㊲ Vespucci豪邸（2階最強AR Kingpin Heathen＋金庫2）",
     "lat": 0.72098,
     "lng": -0.5195,
-    "short": "豪邸でKingpin Heathen→Chatfieldで最強無料消音拳銃ES9＆紫Emerus→本命車で⑱Moses直行！",
-    "desc": "① 北の <strong>Vespucci Mansion</strong>：2階プール側ガラス扉から最強AR <strong>Kingpin Heathen＋武器庫金庫2個</strong> を回収（※<strong>赤い Royal Ruby Emerus は一度未登録で失うと復活せず防犯付高級車に変わる</strong>ため、車は下の2台から選びます！）。<br>② 南の <strong>Chatfield Storage</strong>：フェンスを越えて倉庫2階オフィスで<strong>動画最強無料消音拳銃「Quarter Mile ES9」＋金庫</strong>を回収！さらに海沿いコンテナに無施錠・追跡ゼロの<strong>紫「Purple Drank Emerus」（登録$29,900）</strong>あり！<br>③ 収納2枠派ならすぐ東 Starfish島南側の<strong>青「Andrew Node's Thrax」（登録$70,000・無施錠）</strong>へ。<br><strong>⚠ 絶対ルール：本命スーパーカーに乗ったら手放さず、そのまま⑱Mosesへ直行！（未登録でガレージへ入れると消滅）</strong>",
-    "subs": [
-      {
-        "label": "Chatfield(ES9消音拳銃+紫Emerus)",
-        "lat": 0.68405,
-        "lng": -0.53495
-      },
-      {
-        "label": "青Thrax(登録$70,000・収納2)",
-        "lat": 0.68719,
-        "lng": -0.50497
-      }
-    ],
+    "short": "2階プール側ガラス扉から最強AR＆金庫2個！（※赤Emerusは未登録消滅後に復活せず）",
+    "desc": "<strong>Vespucci Mansion</strong> の2階プール側ガラス扉から入り、最強ブルパップAR <strong>Kingpin Heathen＋武器庫金庫2個</strong> を回収します。<br><em>※玄関ガレージの赤い Royal Ruby Emerus は一度未登録で失うと復活せず防犯付き高級車に変わるため、スーパーカーは次の㊳か㊴から確保します！</em>",
     "photos": [
       {
         "url": "https://media.mapgenie.io/storage/media/01ef71be-5290-4bc1-8717-6605e116883c.png",
         "cap": "Vespucci豪邸2階：最強AR Kingpin Heathen＋金庫2個"
-      },
-      {
-        "url": "https://media.mapgenie.io/storage/media/f4c836b8-9e2e-48b1-80b6-b638abb74693.png",
-        "cap": "Chatfield倉庫2階：最強無料消音拳銃 Quarter Mile ES9"
-      },
-      {
-        "url": "https://media.mapgenie.io/storage/media/2c43eba0-b3ed-4fef-9487-0fdec5858bb1.png",
-        "cap": "Chatfield海沿いコンテナ：紫 Purple Drank Emerus（登録$29,900）"
-      },
-      {
-        "url": "https://media.mapgenie.io/storage/media/b696a378-dfab-424f-8739-b0803532ff40.png",
-        "cap": "すぐ東Starfish島：青 Andrew Node's Thrax（収納2・登録$70,000）"
       }
     ]
   },
   {
-    "n": 18,
-    "cat": "secret",
-    "title": "⑱ Moses登録（2章はここだけ！）→ ガレージ → 別枠セーブ → 3章へ！",
-    "lat": 0.80973,
-    "lng": -0.81655,
-    "short": "塗り替え→登録(防弾$8.5k/$9.5k・Thrax$70k)→ガレージ→別枠セーブ→Checking Out",
-    "desc": "① <strong>2章の車登録は Moses のみ！（塗り替え → 登録）</strong><br>・<strong>窓＋タイヤ防弾・収納4：</strong>Bourbon Windsor（<strong>$9,500</strong>）<br>・<strong>強化車体＋窓防弾：</strong>Devil's Rope Gauntlet（<strong>$8,500</strong>）<br>・<strong>最速スーパー：</strong>青Thrax（<strong>$70,000</strong>）／ 紫Emerus（<strong>$29,900</strong>）<br>・<strong>収納6枠武器庫：</strong>Charred Toros（<strong>$8,950</strong>）<br><em>※未登録のままガレージへ入れると消滅！1台ずつ登録→ガレージ保管で全車そろいます。</em><br>② 最安1台ガレージを購入（<strong>Mitchel $5,000</strong> ／ <strong>Persistence Road $7,600</strong>）。<br>③ <strong>手動セーブを別枠で作成</strong> → <strong>Starlet Motel</strong> で <strong>Checking Out</strong> を開始！（3章『Welcome to Vice City』＋店銃14丁購入で最強店売りSR <strong>Fairview FF-50</strong> 解放、鍵複製ツールで防犯付 <strong>Zorrusso</strong> も狙えます）。",
-    "subs": [
+    "n": 38,
+    "cat": "car",
+    "area": "Waxman Island",
+    "title": "㊳ 【無料消音拳銃＋紫Emerus】Chatfield Storage & Logistics",
+    "lat": 0.68405,
+    "lng": -0.53495,
+    "short": "倉庫2階に動画最強無料消音拳銃ES9＋金庫！海沿いコンテナに紫Emerus（登録$29,900）",
+    "desc": "<strong>同じ敷地で最強消音拳銃＆スーパーカーを同時確保！</strong><br>① フェンスを越えて倉庫2階オフィスで<strong>動画最強無料消音拳銃「Quarter Mile ES9」＋金庫</strong>を回収！<br>② 海沿いのコンテナに、<strong>無施錠・追跡なしの紫「Progen Purple Drank Emerus」</strong>（登録 <strong>$29,900</strong>）が停まっています。<br><strong>⚠ 絶対ルール：</strong>スーパーカーに乗ったら手放さず、そのまま㊵Mosesへ直行して登録！",
+    "photos": [
       {
-        "label": "最安ガレージMitchel($5,000)",
-        "lat": 0.82321,
-        "lng": -0.77388
+        "url": "https://media.mapgenie.io/storage/media/f4c836b8-9e2e-48b1-80b6-b638abb74693.png",
+        "cap": "倉庫2階オフィス：最強無料消音拳銃 Quarter Mile ES9"
       },
       {
-        "label": "Starlet Motel(Checking Out)",
-        "lat": 0.81925,
-        "lng": -0.76916
+        "url": "https://media.mapgenie.io/storage/media/2c43eba0-b3ed-4fef-9487-0fdec5858bb1.png",
+        "cap": "海沿いコンテナ：紫 Purple Drank Emerus（登録$29,900）"
       }
-    ],
+    ]
+  },
+  {
+    "n": 39,
+    "cat": "car",
+    "area": "Starfish Island 南",
+    "title": "㊴ 【最速スーパー・収納2】Starfish島南側豪邸（青 Andrew Node's Thrax・登録$70,000）",
+    "lat": 0.68719,
+    "lng": -0.50497,
+    "short": "最高速トップクラス＋トランク収納2枠＋無施錠・追跡なし！乗ったら㊵Mosesへ直行",
+    "desc": "Starfish Island 南側（Sabal Cir）の豪邸ガレージにある、<strong>無施錠・追跡なしの青い「Truffade Andrew Node's Thrax」</strong>（最高速クラス・<strong>収納2枠</strong>・登録 <strong>$70,000</strong>）！<br><strong>⚠ 絶対ルール：</strong>乗ったら降りずにそのまま <strong>㊵Moses</strong> へ直行して登録します（未登録でガレージへ入れると消滅！）。",
+    "photos": [
+      {
+        "url": "https://media.mapgenie.io/storage/media/b696a378-dfab-424f-8739-b0803532ff40.png",
+        "cap": "Starfish島南側豪邸：青 Andrew Node's Thrax（収納2・登録$70,000）"
+      }
+    ]
+  },
+  {
+    "n": 40,
+    "cat": "car",
+    "area": "Port Gellhorn 西",
+    "title": "㊵ 【2章唯一の車登録】Moses ガレージ（塗り替え→登録！）",
+    "lat": 0.80973,
+    "lng": -0.81655,
+    "short": "必ずここで塗り替え→登録！防弾Windsor($9.5k)・防弾Gauntlet($8.5k)・Thrax($70k)",
+    "desc": "<strong>2章の自家用車登録は Moses のみ！（塗り替え → 登録）</strong><br>・<strong>窓＋タイヤ防弾・収納4：</strong>㉛Bourbon Windsor（<strong>$9,500</strong>）<br>・<strong>強化車体＋窓防弾：</strong>⑬Devil's Rope Gauntlet（<strong>$8,500</strong>）<br>・<strong>最速スーパー：</strong>㊴青Thrax（<strong>$70,000</strong>）／ ㊳紫Emerus（<strong>$29,900</strong>）<br>・<strong>収納6枠武器庫：</strong>㉚Charred Toros（<strong>$8,950</strong>）<br><em>※未登録のままガレージへ入れると消滅！1台ずつ登録→ガレージ保管で全車そろいます。</em>",
     "photos": [
       {
         "url": "https://media.mapgenie.io/storage/media/5e6816c6-3b30-40e8-b8de-f107e952d5ba.png",
-        "cap": "Moses周辺：必ずここで自家用車登録してからガレージ＆3章へ！"
+        "cap": "Mosesガレージ：必ずここで塗り替え→登録！"
+      }
+    ]
+  },
+  {
+    "n": 41,
+    "cat": "car",
+    "area": "Port Gellhorn 東",
+    "title": "㊶ Mitchel Auto Center（最安1台ガレージ $5,000）",
+    "lat": 0.82321,
+    "lng": -0.77388,
+    "short": "登録済の車を入れる最安ガレージ（$5,000）※未登録車は入れないこと！",
+    "desc": "登録し終えた自家用車を保管する最安1台ガレージ（<strong>Mitchel Auto Center $5,000</strong>／すぐ近くに <strong>Persistence Road $7,600</strong> も有）。必ず<strong>㊵Mosesで登録してから</strong>入れてください！",
+    "photos": []
+  },
+  {
+    "n": 42,
+    "cat": "prep",
+    "area": "Port Gellhorn 東",
+    "title": "㊷ 【3章へ出発】Starlet Motel（別枠セーブ → Checking Out）",
+    "lat": 0.81925,
+    "lng": -0.76916,
+    "short": "手動セーブを別枠で1つ作成してから2章ラスト Checking Out を開始！",
+    "desc": "<strong>仕上げ完了！</strong><br>① 念のため<strong>手動セーブを別枠で1つ作成</strong>。<br>② <strong>Starlet Motel</strong> で2章ラスト <strong>Checking Out</strong> を開始！（お金・武器・永久ステUP・登録車・トランク中身はすべて3章へ引き継ぎ。3章『Welcome to Vice City』＋店銃14丁購入で最強店売りSR <strong>Fairview FF-50</strong>、鍵複製ツールで防犯付 <strong>Zorrusso</strong> も解放！）。",
+    "photos": [
+      {
+        "url": "https://media.mapgenie.io/storage/media/6dd185c5-8bf7-4300-9682-8d5c6cbd26b9.png",
+        "cap": "Starlet Motel：別枠セーブ後にChecking Outで3章へ！"
       }
     ]
   }
 ];
 
-      // State
       let state = { done: {} };
       try {
         const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-        if (raw && typeof raw === "object") {
-          state.done = raw.done || {};
-        }
+        if (raw && typeof raw === "object") state.done = raw.done || {};
       } catch (e) {}
 
       function saveState() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch (e) {}
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
       }
 
       function parseStepParam() {
@@ -1502,8 +1577,9 @@
       }
 
       let currentStep = parseStepParam() || firstIncompleteStep();
+      let activeFilter = "all";
+      let showLines = false;
 
-      // Map setup (real MapGenie GTA 6 Leonida tiles: {z}/{y}/{x}.jpg)
       const ALL_BOUNDS = L.latLngBounds([0.475, -0.855], [1.005, -0.455]);
 
       const map = L.map("map", {
@@ -1518,23 +1594,14 @@
       const dayTiles = L.tileLayer(
         "https://tiles.mapgenie.io/games/grand-theft-auto-6/leonida/day-v2/{z}/{y}/{x}.jpg",
         {
-          minZoom: 9,
-          maxZoom: 17,
-          maxNativeZoom: 16,
-          tileSize: 256,
-          noWrap: true,
+          minZoom: 9, maxZoom: 17, maxNativeZoom: 16, tileSize: 256, noWrap: true,
           attribution: "Map tiles © MapGenie (GTA 6 Leonida)"
         }
       );
-
       const nightTiles = L.tileLayer(
         "https://tiles.mapgenie.io/games/grand-theft-auto-6/leonida/night-v3/{z}/{y}/{x}.jpg",
         {
-          minZoom: 9,
-          maxZoom: 17,
-          maxNativeZoom: 16,
-          tileSize: 256,
-          noWrap: true,
+          minZoom: 9, maxZoom: 17, maxNativeZoom: 16, tileSize: 256, noWrap: true,
           attribution: "Map tiles © MapGenie (GTA 6 Leonida Night)"
         }
       );
@@ -1542,15 +1609,14 @@
       let isNight = false;
       dayTiles.addTo(map);
 
-      // Layers for navigation line & active secondary pins
-      // Subtle dashed polyline showing complete 1->18 clockwise one-stroke route
+      // Clean toggleable route layers (OFF by default: ZERO lines extending from numbers!)
+      const routeLayer = L.layerGroup();
       L.polyline(
         STEPS.map((s) => [s.lat, s.lng]),
-        { color: "#38bdf8", weight: 3, opacity: 0.55, dashArray: "7 7", interactive: false }
-      ).addTo(map);
+        { color: "#38bdf8", weight: 2, opacity: 0.35, dashArray: "5 7", interactive: false }
+      ).addTo(routeLayer);
+      const navLineLayer = L.layerGroup().addTo(routeLayer);
 
-      const navLineLayer = L.layerGroup().addTo(map);
-      const subPinsLayer = L.layerGroup().addTo(map);
       const markers = {};
 
       function esc(s) {
@@ -1564,25 +1630,32 @@
       function makePinIcon(step) {
         const isActive = step.n === currentStep;
         const isDone = !!state.done[step.n];
+        if (isActive) {
+          return L.divIcon({
+            className: "gta-pin-wrap",
+            html: `<div class="pin-active-root"><div class="pin-bullseye"></div><div class="pin-drop cat-${step.cat}">${step.n}</div></div>`,
+            iconSize: [0, 0],
+            iconAnchor: [0, 0],
+            popupAnchor: [0, -48]
+          });
+        }
         const cls = ["gta-pin", `cat-${step.cat}`];
         if (isDone) cls.push("done");
-        if (isActive) cls.push("active");
-        const size = isActive ? 40 : 28;
         return L.divIcon({
           className: "gta-pin-wrap",
           html: `<div class="${cls.join(" ")}">${step.n}</div>`,
-          iconSize: [size, size],
-          iconAnchor: [size / 2, size / 2],
-          popupAnchor: [0, -size / 2]
+          iconSize: [24, 24],
+          iconAnchor: [12, 12],
+          popupAnchor: [0, -14]
         });
       }
 
       function buildPopupHtml(step) {
         return `
           <div>
-            <div class="pop-head">STEP ${step.n}｜${esc(step.title)}</div>
+            <div class="pop-head">地点 ${step.n}｜${esc(step.title)}</div>
             <div>${esc(step.short)}</div>
-            ${step.n !== currentStep ? `<button type="button" class="pop-jump" data-jump-step="${step.n}">このステップへ移動</button>` : ""}
+            ${step.n !== currentStep ? `<button type="button" class="pop-jump" data-jump-step="${step.n}">この地点へ移動</button>` : ""}
           </div>
         `;
       }
@@ -1590,14 +1663,12 @@
       STEPS.forEach((step) => {
         const m = L.marker([step.lat, step.lng], {
           icon: makePinIcon(step),
-          title: `STEP ${step.n}: ${step.title}`,
-          zIndexOffset: step.n === currentStep ? 1200 : 200 + step.n
+          title: `地点 ${step.n}: ${step.title}`,
+          zIndexOffset: step.n === currentStep ? 1500 : 200 + step.n
         }).addTo(map);
         m.bindPopup(() => buildPopupHtml(step), { maxWidth: 260 });
         m.on("click", () => {
-          if (step.n !== currentStep) {
-            goToStep(step.n, true);
-          }
+          if (step.n !== currentStep) goToStep(step.n, true);
         });
         markers[step.n] = m;
       });
@@ -1614,170 +1685,19 @@
         STEPS.forEach((s) => {
           const m = markers[s.n];
           m.setIcon(makePinIcon(s));
-          m.setZIndexOffset(s.n === currentStep ? 1200 : state.done[s.n] ? 100 : 200 + s.n);
+          m.setZIndexOffset(s.n === currentStep ? 1500 : state.done[s.n] ? 100 : 200 + s.n);
         });
 
         navLineLayer.clearLayers();
-        subPinsLayer.clearLayers();
-
-        // Bright dashed navigation line from previous step -> current step
         if (stepObj.n > 1) {
           const prev = STEPS[stepObj.n - 2];
-          if (prev.lat !== stepObj.lat || prev.lng !== stepObj.lng) {
-            L.polyline(
-              [[prev.lat, prev.lng], [stepObj.lat, stepObj.lng]],
-              { color: "#fef08a", weight: 4, opacity: 0.92, dashArray: "9, 8" }
-            ).addTo(navLineLayer);
-          }
+          L.polyline(
+            [[prev.lat, prev.lng], [stepObj.lat, stepObj.lng]],
+            { color: "#fef08a", weight: 3.5, opacity: 0.85, dashArray: "8, 7", interactive: false }
+          ).addTo(navLineLayer);
         }
-
-        // Secondary sub-pins for the active step (exact dot + collision-free pill label)
-        activeSubMarkers = [];
-        if (stepObj.subs && stepObj.subs.length) {
-          stepObj.subs.forEach((sub) => {
-            L.polyline(
-              [[stepObj.lat, stepObj.lng], [sub.lat, sub.lng]],
-              { color: "#38bdf8", weight: 2.5, opacity: 0.85, dashArray: "5, 6" }
-            ).addTo(subPinsLayer);
-
-            const sm = L.marker([sub.lat, sub.lng], {
-              icon: L.divIcon({
-                className: "sub-pin-wrap",
-                html: `<svg class="sub-leader" width="1" height="1"><line x1="0" y1="0" x2="0" y2="0" stroke="#e0f2fe" stroke-width="1.5" stroke-dasharray="3,2"/></svg><div class="sub-dot"></div><div class="sub-pin">★ ${esc(sub.label)}</div>`,
-                iconSize: [0, 0],
-                iconAnchor: [0, 0]
-              }),
-              zIndexOffset: 1100,
-              interactive: false
-            }).addTo(subPinsLayer);
-            activeSubMarkers.push({ marker: sm, lat: sub.lat, lng: sub.lng });
-          });
-        }
-        requestAnimationFrame(layoutSubPinLabels);
       }
 
-      let activeSubMarkers = [];
-      function rectOverlap(a, b, pad = 5) {
-        return !(a.r + pad < b.l || b.r + pad < a.l || a.b + pad < b.t || b.b + pad < a.t);
-      }
-      function layoutSubPinLabels() {
-        const s = STEPS[currentStep - 1];
-        if (!s || !activeSubMarkers.length) return;
-        const mainPt = map.latLngToContainerPoint([s.lat, s.lng]);
-        const occupied = [{ l: mainPt.x - 28, t: mainPt.y - 28, r: mainPt.x + 28, b: mainPt.y + 28 }];
-        const mapRect = map.getContainer().getBoundingClientRect();
-        const legendEl = document.querySelector(".map-legend");
-        if (legendEl) {
-          const lr = legendEl.getBoundingClientRect();
-          occupied.push({
-            l: lr.left - mapRect.left - 4,
-            t: lr.top - mapRect.top - 4,
-            r: lr.right - mapRect.left + 4,
-            b: lr.bottom - mapRect.top + 4
-          });
-        }
-        const floatEl = document.querySelector(".map-float");
-        if (floatEl) {
-          const fr = floatEl.getBoundingClientRect();
-          occupied.push({
-            l: fr.left - mapRect.left - 4,
-            t: fr.top - mapRect.top - 4,
-            r: fr.right - mapRect.left + 4,
-            b: fr.bottom - mapRect.top + 4
-          });
-        }
-        const zoomEl = document.querySelector(".leaflet-control-zoom");
-        if (zoomEl) {
-          const zr = zoomEl.getBoundingClientRect();
-          occupied.push({
-            l: zr.left - mapRect.left - 4,
-            t: zr.top - mapRect.top - 4,
-            r: zr.right - mapRect.left + 4,
-            b: zr.bottom - mapRect.top + 4
-          });
-        }
-        const size = map.getSize();
-        const padX = 12, padTop = 12, padBottom = window.innerWidth <= 820 ? 54 : 16;
-
-        const items = activeSubMarkers.map((item) => {
-          const el = item.marker.getElement();
-          const pill = el && el.querySelector(".sub-pin");
-          const line = el && el.querySelector(".sub-leader line");
-          const pt = map.latLngToContainerPoint([item.lat, item.lng]);
-          const w = pill ? pill.offsetWidth || 120 : 120;
-          const h = pill ? pill.offsetHeight || 22 : 22;
-          return { pill, line, pt, w, h };
-        }).sort((a, b) => a.pt.y - b.pt.y || a.pt.x - b.pt.x);
-
-        items.forEach(({ pill, line, pt, w, h }) => {
-          if (!pill) return;
-          const candidates = [];
-          const dxBase = Math.round(w / 2) + 34;
-          const clampShift = (dx) => {
-            const minCx = padX + w / 2;
-            const maxCx = size.x - padX - w / 2;
-            const targetCx = Math.max(minCx, Math.min(maxCx, pt.x + dx));
-            return Math.round(targetCx - pt.x);
-          };
-          const candRaw = [
-            [0, -24], [0, 26], [dxBase, 0], [-dxBase, 0],
-            [clampShift(0), -26], [clampShift(0), 28],
-            [clampShift(dxBase), 0], [clampShift(-dxBase), 0],
-            [0, -54], [0, 56], [dxBase, -30], [-dxBase, -30], [dxBase, 30], [-dxBase, 30],
-            [clampShift(0), -56], [clampShift(0), 58],
-            [clampShift(0), 0], [clampShift(-dxBase), -30], [clampShift(dxBase), 30],
-            [0, -84], [0, 86], [dxBase, -60], [-dxBase, -60], [dxBase, 60], [-dxBase, 60],
-            [clampShift(0), -86], [clampShift(0), 88],
-            [0, -114], [0, 116], [dxBase + 20, -90], [-(dxBase + 20), 90],
-            [clampShift(0), -116], [clampShift(0), 118]
-          ];
-          candRaw.forEach(([dx, dy]) => candidates.push([dx, dy]));
-
-          let best = null;
-          let bestRect = null;
-          for (const [dx, dy] of candidates) {
-            const cx = pt.x + dx;
-            const cy = pt.y + dy;
-            const rect = { l: cx - w / 2, t: cy - h / 2, r: cx + w / 2, b: cy + h / 2 };
-            const inView = rect.l >= padX && rect.r <= size.x - padX && rect.t >= padTop && rect.b <= size.y - padBottom;
-            const hit = occupied.some((o) => rectOverlap(rect, o, 5));
-            if (!hit && inView) { best = [dx, dy]; bestRect = rect; break; }
-          }
-          if (!bestRect) {
-            const minCx = padX + w / 2, maxCx = size.x - padX - w / 2;
-            const minCy = padTop + h / 2, maxCy = size.y - padBottom - h / 2;
-            for (const [dx, dy] of candidates) {
-              const cx = Math.max(minCx, Math.min(maxCx, pt.x + dx));
-              const cy = Math.max(minCy, Math.min(maxCy, pt.y + dy));
-              const rect = { l: cx - w / 2, t: cy - h / 2, r: cx + w / 2, b: cy + h / 2 };
-              if (!occupied.some((o) => rectOverlap(rect, o, 4))) {
-                best = [Math.round(cx - pt.x), Math.round(cy - pt.y)];
-                bestRect = rect;
-                break;
-              }
-            }
-          }
-          if (!bestRect) {
-            const minCx = padX + w / 2, maxCx = size.x - padX - w / 2;
-            const minCy = padTop + h / 2, maxCy = size.y - padBottom - h / 2;
-            const cx = Math.max(minCx, Math.min(maxCx, pt.x));
-            const cy = Math.max(minCy, Math.min(maxCy, pt.y + 32));
-            best = [Math.round(cx - pt.x), Math.round(cy - pt.y)];
-            bestRect = { l: cx - w / 2, t: cy - h / 2, r: cx + w / 2, b: cy + h / 2 };
-          }
-          occupied.push(bestRect);
-          pill.style.left = `${best[0]}px`;
-          pill.style.top = `${best[1]}px`;
-          if (line) {
-            const dist = Math.hypot(best[0], best[1]);
-            line.setAttribute("x2", dist > 14 ? String(best[0]) : "0");
-            line.setAttribute("y2", dist > 14 ? String(best[1]) : "0");
-          }
-        });
-      }
-      map.on("zoomend moveend", layoutSubPinLabels);
-
-      // Lightbox
       const lightbox = document.getElementById("lightbox");
       const lightboxImg = document.getElementById("lightboxImg");
       const lightboxCap = document.getElementById("lightboxCap");
@@ -1789,55 +1709,37 @@
         lightboxCap.textContent = cap;
         lightbox.hidden = false;
       }
-
       function closeLightbox() {
         lightbox.hidden = true;
         lightboxImg.src = "";
       }
-
       lightboxClose.addEventListener("click", closeLightbox);
-      lightbox.addEventListener("click", (e) => {
-        if (e.target === lightbox) closeLightbox();
-      });
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && !lightbox.hidden) closeLightbox();
-      });
+      lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !lightbox.hidden) closeLightbox(); });
 
       function focusCurrentMap(animate = true) {
         const s = STEPS[currentStep - 1];
         if (!s) return;
         map.closePopup();
         map.invalidateSize({ animate: false });
-        const isMob = window.innerWidth <= 820;
-        const optsBase = isMob
-          ? { paddingTopLeft: [26, 48], paddingBottomRight: [26, 60], maxZoom: 16 }
-          : { padding: [65, 65], maxZoom: 16 };
-        if (s.subs && s.subs.length) {
-          const pts = [[s.lat, s.lng], ...s.subs.map((x) => [x.lat, x.lng])];
-          const b = L.latLngBounds(pts);
-          if (animate) {
-            map.flyToBounds(b, { ...optsBase, duration: 0.65 });
-          } else {
-            map.fitBounds(b, optsBase);
-          }
+        if (animate) {
+          map.flyTo([s.lat, s.lng], 16, { duration: 0.55 });
         } else {
-          if (animate) {
-            map.flyTo([s.lat, s.lng], 16, { duration: 0.65 });
-          } else {
-            map.setView([s.lat, s.lng], 16);
-          }
+          map.setView([s.lat, s.lng], 16);
         }
       }
 
       function renderActiveCard() {
         const s = STEPS[currentStep - 1];
-        document.getElementById("stepCounter").textContent = `STEP ${s.n} / ${STEPS.length}`;
+        document.getElementById("stepCounter").textContent = `地点 ${s.n} / ${STEPS.length}`;
+        document.getElementById("areaChip").textContent = s.area;
         const badge = document.getElementById("phaseBadge");
         badge.textContent = PHASE_LABEL[s.cat];
         badge.className = `phase-badge phase-${s.cat}`;
         document.getElementById("stepDoneChip").hidden = !state.done[s.n];
         document.getElementById("activeTitle").textContent = s.title;
         document.getElementById("activeDesc").innerHTML = s.desc;
+        document.getElementById("mapBannerText").textContent = `📍 ${s.n}｜${s.area}：${s.title.replace(/^[①-⑳㉑-㉟㊱-㊿]\s*/, "")}`;
 
         const photoStrip = document.getElementById("photoStrip");
         if (s.photos && s.photos.length) {
@@ -1853,20 +1755,12 @@
           photoStrip.innerHTML = "";
         }
 
-        const subHint = document.getElementById("subHint");
-        if (s.subs && s.subs.length) {
-          subHint.hidden = false;
-          subHint.textContent = `青い★サブピンも同時表示中：${s.subs.map((x) => x.label).join(" ／ ")}`;
-        } else {
-          subHint.hidden = true;
-        }
-
         document.getElementById("btnPrev").disabled = s.n === 1;
         document.getElementById("btnSkip").disabled = s.n === STEPS.length;
 
         const doneNextBtn = document.getElementById("btnDoneNext");
         if (s.n === STEPS.length) {
-          doneNextBtn.textContent = state.done[s.n] ? "✓ 全手順完了！" : "✓ 完了にする";
+          doneNextBtn.textContent = state.done[s.n] ? "✓ 全地点完了！" : "✓ 完了にする";
         } else {
           doneNextBtn.textContent = "✓ 完了して次へ ▶";
         }
@@ -1889,7 +1783,8 @@
 
       function renderList() {
         const el = document.getElementById("stepList");
-        el.innerHTML = STEPS.map((s) => {
+        const filtered = activeFilter === "all" ? STEPS : STEPS.filter((s) => s.cat === activeFilter);
+        el.innerHTML = filtered.map((s) => {
           const isDone = !!state.done[s.n];
           const isActive = s.n === currentStep;
           return `
@@ -1897,7 +1792,7 @@
               <div class="row-num cat-${s.cat}">${s.n}</div>
               <div class="row-body">
                 <div class="row-title">${esc(s.title)}</div>
-                <div class="row-sub">${esc(s.short)}</div>
+                <div class="row-sub">${esc(s.area)}｜${esc(s.short)}</div>
               </div>
               <button type="button" class="row-chk ${isDone ? "checked" : ""}" data-chk="${s.n}" aria-label="完了切替">✓</button>
             </div>
@@ -1905,9 +1800,7 @@
         }).join("");
 
         const activeRow = el.querySelector(`.step-row[data-step="${currentStep}"]`);
-        if (activeRow) {
-          activeRow.scrollIntoView({ block: "nearest" });
-        }
+        if (activeRow) activeRow.scrollIntoView({ block: "nearest" });
       }
 
       function goToStep(stepNum, animate = true) {
@@ -1928,15 +1821,12 @@
         return fromStep < STEPS.length ? fromStep + 1 : STEPS.length;
       }
 
-      // Events
       document.getElementById("btnPrev").addEventListener("click", () => {
         if (currentStep > 1) goToStep(currentStep - 1, true);
       });
-
       document.getElementById("btnSkip").addEventListener("click", () => {
         if (currentStep < STEPS.length) goToStep(currentStep + 1, true);
       });
-
       document.getElementById("btnDoneNext").addEventListener("click", () => {
         state.done[currentStep] = true;
         saveState();
@@ -1949,6 +1839,14 @@
           refreshMarkersAndLines(STEPS[currentStep - 1]);
           renderList();
         }
+      });
+
+      document.getElementById("filterBar").addEventListener("click", (e) => {
+        const chip = e.target.closest("[data-filter]");
+        if (!chip) return;
+        activeFilter = chip.dataset.filter;
+        document.querySelectorAll(".filter-chip").forEach((c) => c.classList.toggle("active", c === chip));
+        renderList();
       });
 
       document.getElementById("stepList").addEventListener("click", (e) => {
@@ -1968,26 +1866,32 @@
         if (row) {
           const n = parseInt(row.dataset.step, 10);
           goToStep(n, true);
-          if (window.innerWidth <= 820) {
-            setMobileListOpen(false);
-          }
+          if (window.innerWidth <= 820) setMobileListOpen(false);
         }
       });
 
       document.addEventListener("click", (e) => {
         const jump = e.target.closest("[data-jump-step]");
-        if (jump) {
-          goToStep(parseInt(jump.dataset.jumpStep, 10), true);
-        }
+        if (jump) goToStep(parseInt(jump.dataset.jumpStep, 10), true);
       });
 
       document.getElementById("btnFocusActive").addEventListener("click", () => focusCurrentMap(true));
-
       document.getElementById("btnOverview").addEventListener("click", () => {
         map.closePopup();
         map.flyToBounds(ALL_BOUNDS, { padding: [26, 26], duration: 0.6 });
       });
-
+      document.getElementById("btnRouteToggle").addEventListener("click", (e) => {
+        showLines = !showLines;
+        if (showLines) {
+          routeLayer.addTo(map);
+          e.currentTarget.textContent = "ルート線: ON";
+          e.currentTarget.classList.remove("off");
+        } else {
+          map.removeLayer(routeLayer);
+          e.currentTarget.textContent = "ルート線: OFF";
+          e.currentTarget.classList.add("off");
+        }
+      });
       document.getElementById("btnTileToggle").addEventListener("click", (e) => {
         isNight = !isNight;
         if (isNight) {
@@ -2002,14 +1906,13 @@
       });
 
       document.getElementById("btnResetProgress").addEventListener("click", () => {
-        if (confirm("完了チェックをリセットして STEP 1 に戻しますか？")) {
+        if (confirm("完了チェックをリセットして 地点 1 に戻しますか？")) {
           state.done = {};
           saveState();
           goToStep(1, true);
         }
       });
 
-      // Collapsible list drawer
       const sidebar = document.getElementById("sidebar");
       const drawerToggle = document.getElementById("drawerToggle");
 
@@ -2017,11 +1920,11 @@
         if (open) {
           sidebar.classList.remove("list-collapsed");
           sidebar.classList.add("list-open");
-          drawerToggle.textContent = "📋 全18ステップ一覧を閉じる ▴";
+          drawerToggle.textContent = "📋 全42地点一覧を閉じる ▴";
         } else {
           sidebar.classList.add("list-collapsed");
           sidebar.classList.remove("list-open");
-          drawerToggle.textContent = "📋 全18ステップ一覧を開く ▾";
+          drawerToggle.textContent = "📋 全42地点一覧を開く ▾";
         }
         setTimeout(() => map.invalidateSize(), 180);
       }
@@ -2031,23 +1934,20 @@
         setMobileListOpen(!isOpen);
       });
 
-      // Desktop defaults to open list
       if (window.innerWidth > 820) {
         sidebar.classList.remove("list-collapsed");
         sidebar.classList.add("list-open");
-        drawerToggle.textContent = "📋 全18ステップ一覧";
+        drawerToggle.textContent = "📋 全42地点一覧";
       }
 
-      // Initialize without animation
       goToStep(currentStep, false);
       setTimeout(() => {
         map.invalidateSize({ animate: false });
         focusCurrentMap(false);
-        layoutSubPinLabels();
       }, 150);
 
       window.__gta6State = {
-        version: "gta6_ch2_final_v4",
+        version: "gta6_ch2_final_v5",
         getStep: () => currentStep,
         goToStep
       };
