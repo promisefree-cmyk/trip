@@ -1,5 +1,5 @@
-const ASSET_VERSION = '20270102v49bareskull';
-const CACHE_NAME = 'rooton-pro-studio-v49-bareskull';
+const ASSET_VERSION = '20270102v50matteangle';
+const CACHE_NAME = 'rooton-pro-studio-v50-matteangle';
 
 const SHELL_ASSETS = [
   './',
@@ -54,8 +54,8 @@ const MOTION_KEYS = [
   'heel_toe',
 ];
 
-const POSTER_ASSETS = MOTION_KEYS.map((k) => `./videos/${k}_poster.webp?v=${ASSET_VERSION}`);
-const VIDEO_ASSETS = MOTION_KEYS.map((k) => `./videos/${k}.mp4?v=${ASSET_VERSION}`);
+const POSTER_ASSETS = MOTION_KEYS.flatMap((k) => [`./videos/${k}_poster.webp?v=${ASSET_VERSION}`, `./videos/${k}_alt_poster.webp?v=${ASSET_VERSION}`]);
+const VIDEO_ASSETS = MOTION_KEYS.flatMap((k) => [`./videos/${k}.mp4?v=${ASSET_VERSION}`, `./videos/${k}_alt.mp4?v=${ASSET_VERSION}`]);
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
