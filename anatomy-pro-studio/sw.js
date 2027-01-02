@@ -1,5 +1,5 @@
-const ASSET_VERSION = '20270102v50matteangle';
-const CACHE_NAME = 'rooton-pro-studio-v50-matteangle';
+const ASSET_VERSION = '20270102v51uniform';
+const CACHE_NAME = 'rooton-pro-studio-v51-uniform';
 
 const SHELL_ASSETS = [
   './',

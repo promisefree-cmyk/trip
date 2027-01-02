@@ -366,7 +366,7 @@
 <script>
 (function(){
   const FPS = 30;
-  const VER = '20270102v50matteangle';
+  const VER = '20270102v51uniform';
   const STORE_KEY = 'mbh_all30_v50_edits';
 
   const CATS = [
@@ -692,7 +692,7 @@
       return 0.0;
     }
     const dur = m.dur || 6.0;
-    const hold0 = 4 / FPS, holdEnd = 4 / FPS, holdPk = (dur > 6.5 ? 22 : 20) / FPS;
+    const hold0 = 2 / FPS, holdEnd = 2 / FPS, holdPk = 8 / FPS;
     const fwdDur = (dur - hold0 - holdPk - holdEnd) / 2;
     if (t <= hold0) return 0.0;
     if (t <= hold0 + fwdDur) return (t - hold0) / fwdDur;
